@@ -1,0 +1,102 @@
+{
+  "sha256": "8c144f95a050eb4cedb02af92ef56b0ee4c10703b9afc5839f36398a9441e9bf",
+  "blender": "5.3.0",
+  "views": {
+    "east_breezeway": {
+      "eye": [
+        43,
+        -17,
+        1.7
+      ],
+      "target": [
+        4,
+        -10,
+        5.7
+      ],
+      "lens": 28,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "west_crown": {
+      "eye": [
+        -47,
+        39,
+        25
+      ],
+      "target": [
+        3,
+        -7,
+        31
+      ],
+      "lens": 46,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "library_aisle": {
+      "eye": [
+        -2.55,
+        -5.58,
+        9.65
+      ],
+      "target": [
+        -2.8,
+        5.15,
+        9.2
+      ],
+      "lens": 23,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "library_aisle_diagnostic": {
+      "eye": [
+        -2.55,
+        -5.58,
+        9.65
+      ],
+      "target": [
+        -2.8,
+        5.15,
+        9.2
+      ],
+      "lens": 23,
+      "ortho": null,
+      "diagnostic_fill": true,
+      "cutaway": false
+    },
+    "f10_lounge": {
+      "eye": [
+        6.2,
+        -14.15,
+        34.18
+      ],
+      "target": [
+        7.3,
+        -1.25,
+        34.18
+      ],
+      "lens": 22,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "north_lecture_wing": {
+      "eye": [
+        5.05,
+        19.55,
+        1.65
+      ],
+      "target": [
+        4.75,
+        31.45,
+        1.55
+      ],
+      "lens": 20,
+      "ortho": null,
+      "diagnostic_fill": true,
+      "cutaway": false
+    }
+  }
+}

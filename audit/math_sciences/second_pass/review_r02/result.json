@@ -1,0 +1,421 @@
+{
+  "building_id": "math_sciences",
+  "revision": "r02",
+  "asset_path": "modular/buildings/math_sciences.blend",
+  "asset_sha256": "8c144f95a050eb4cedb02af92ef56b0ee4c10703b9afc5839f36398a9441e9bf",
+  "reviewer": "Independent visual reviewer",
+  "mode": "exterior_and_interior",
+  "score": 8.98,
+  "exterior_score": 8.98,
+  "interior_score": 4.55,
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3,
+      "awarded": 2.77,
+      "citations": [
+        "audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg",
+        "https://www.flickr.com/photos/ataindy/4062109632/",
+        "audit/math_sciences/second_pass/sources/bot_2022_exhibit_b_f3_plan.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.15,
+          "reason": "The paired strips now show differing pane heights and sashes. White aluminum bars read comparably heavy between units, and lighter vision panes and sky reflections are less differentiated than in the photographs.",
+          "citations": [
+            "audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg",
+            "https://www.flickr.com/photos/ataindy/4062109632/"
+          ],
+          "reviewed_views": [
+            "audit/math_sciences/second_pass/r02/closeups/cu_west_strips.png",
+            "audit/math_sciences/second_pass/r02/eye_east.png"
+          ]
+        },
+        {
+          "points": 0.08,
+          "reason": "The north and south window rhythm is credible. Door pocket and core opening depth near the NW vestibule and north connector remain simplified, and the tower north east side-zone return has limited direct photography.",
+          "citations": [
+            "https://www.flickr.com/photos/ataindy/4062109632/",
+            "audit/math_sciences/second_pass/sources/wikimedia_hawkins_hall_2019_nw_crop.jpg",
+            "audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg"
+          ],
+          "reviewed_views": [
+            "audit/math_sciences/second_pass/r02/closeups/cu_north_neck.png",
+            "audit/math_sciences/second_pass/r02/closeups/cu_vestibule.png"
+          ]
+        }
+      ]
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.19,
+      "citations": [
+        "audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg",
+        "https://www.flickr.com/photos/ataindy/4062109632/",
+        "audit/math_sciences/second_pass/sources/brng_dji_0529_math_sw_crop.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.14,
+          "reason": "The open breezeway, split north doors and precast columns are now legible. Ground paving seams, canopy edges and the wall and door hardware are reduced compared with the photographed approach.",
+          "citations": [
+            "audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg"
+          ],
+          "reviewed_views": [
+            "audit/math_sciences/second_pass/review_r02/east_breezeway.jpg",
+            "audit/math_sciences/second_pass/r02/closeups/cu_east_ground.png"
+          ]
+        },
+        {
+          "points": 0.1,
+          "reason": "The solid crown and projecting paired pilasters are restored. The close crown still misses the visibly fine vertical screen finish and some coping articulation on the source.",
+          "citations": [
+            "https://www.flickr.com/photos/ataindy/4062109632/",
+            "audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg"
+          ],
+          "reviewed_views": [
+            "audit/math_sciences/second_pass/r02/closeups/cu_top_west.png",
+            "audit/math_sciences/second_pass/review_r02/west_crown.jpg"
+          ]
+        },
+        {
+          "points": 0.07,
+          "reason": "South service projections gain access detail. Stair, landing and frame hardware remain schematic where visible, with incomplete direct coverage on the dock returns.",
+          "citations": [
+            "audit/math_sciences/second_pass/sources/brng_dji_0529_math_sw_crop.jpg",
+            "audit/math_sciences/second_pass/sources/earchives_2616_2007_se_aerial_crop.jpg"
+          ],
+          "reviewed_views": [
+            "audit/math_sciences/second_pass/r02/closeups/cu_south_base.png",
+            "audit/math_sciences/second_pass/r02/southwest.png"
+          ]
+        }
+      ]
+    },
+    "proportions_and_roof": {
+      "max": 2,
+      "awarded": 1.79,
+      "citations": [
+        "audit/math_sciences/second_pass/sources/indiana_gio_2023_ortho_6in.jpg",
+        "https://www.flickr.com/photos/ataindy/4062109632/",
+        "audit/math_sciences/second_pass/sources/earchives_2616_2007_se_aerial_crop.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.15,
+          "reason": "The roof bands, central screened strip and side setbacks broadly align. Groups of fans and service elements remain idealized repeated boxes and the roof cut reads more orderly than the orthophoto.",
+          "citations": [
+            "audit/math_sciences/second_pass/sources/indiana_gio_2023_ortho_6in.jpg",
+            "https://www.flickr.com/photos/ataindy/4062109632/"
+          ],
+          "reviewed_views": [
+            "audit/math_sciences/second_pass/r02/closeups/cu_roof.png",
+            "audit/math_sciences/second_pass/r02/roof.png"
+          ]
+        },
+        {
+          "points": 0.06,
+          "reason": "The canopy outer projection remains limited to the saved placement envelope.",
+          "citations": [
+            "audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg",
+            "audit/math_sciences/second_pass/sources/indiana_gio_2023_ortho_6in.jpg"
+          ],
+          "reviewed_views": [
+            "audit/math_sciences/second_pass/r02/eye_east.png",
+            "audit/math_sciences/second_pass/r02/closeups/cu_east_ground.png"
+          ]
+        }
+      ]
+    },
+    "materials_colour_and_depth": {
+      "max": 1.5,
+      "awarded": 1.32,
+      "citations": [
+        "https://www.flickr.com/photos/ataindy/4062109632/",
+        "audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.18,
+          "reason": "Brick repeats strongly with lighter and more uniform mortar than the sources. Cool crown color, very dark vision glass and neutral precast flatten surface variation.",
+          "citations": [
+            "audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg",
+            "https://www.flickr.com/photos/ataindy/4062109632/"
+          ],
+          "reviewed_views": [
+            "audit/math_sciences/second_pass/r02/closeups/cu_west_strips.png",
+            "audit/math_sciences/second_pass/r02/closeups/cu_top_east.png",
+            "audit/math_sciences/second_pass/r02/closeups/cu_east_ground.png"
+          ]
+        }
+      ]
+    },
+    "whole_building_consistency": {
+      "max": 1,
+      "awarded": 0.91,
+      "citations": [
+        "https://www.flickr.com/photos/ataindy/4062109632/",
+        "audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg",
+        "audit/math_sciences/second_pass/sources/wikimedia_hawkins_hall_2019_nw_crop.jpg",
+        "audit/math_sciences/second_pass/sources/indiana_gio_2023_ortho_6in.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.09,
+          "reason": "The principal orientations agree on the corrected breezeway, twin long elevations and stepped crown. Minor north wing and service-side details are not verified at comparable ground resolution.",
+          "citations": [
+            "audit/math_sciences/second_pass/sources/wikimedia_hawkins_hall_2019_nw_crop.jpg",
+            "audit/math_sciences/second_pass/sources/brng_dji_0529_math_sw_crop.jpg"
+          ],
+          "reviewed_views": [
+            "audit/math_sciences/second_pass/r02/northwest.png",
+            "audit/math_sciences/second_pass/r02/southwest.png"
+          ]
+        }
+      ]
+    }
+  },
+  "interior": {
+    "score": 4.55,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_and_slabs": {
+        "max": 3,
+        "awarded": 2.0,
+        "citations": [
+          "research/second_pass/buildings/math_sciences/interior_layout.md",
+          "audit/math_sciences/second_pass/sources/bot_2022_exhibit_b_f3_plan.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.47,
+            "reason": "Nine upper plates exist, but the sampled plate heights drift from the surveyed schedule. F03 is 8.027 versus 8.156 m, F09 28.692 versus 29.492 m, and F10 32.350 versus 33.310 m.",
+            "citations": [
+              "research/second_pass/buildings/math_sciences/interior_layout.md"
+            ],
+            "reviewed_views": [
+              "audit/math_sciences/second_pass/r02/cutaways/cut_x_section_looking_east.jpg",
+              "audit/math_sciences/second_pass/review_r02/fresh_open.json"
+            ]
+          },
+          {
+            "points": 0.53,
+            "reason": "All plates bridge the CAD centers of the stair and lift wells. Only isolated third-floor doors and treads represent circulation, so they cannot connect the documented cores.",
+            "citations": [
+              "audit/math_sciences/second_pass/sources/bot_2022_exhibit_b_f3_plan.jpg",
+              "audit/math_sciences/second_pass/sources/int_f03_cad_plan_south_zoom.jpg",
+              "research/second_pass/buildings/math_sciences/interior_layout.md"
+            ],
+            "reviewed_views": [
+              "audit/math_sciences/second_pass/r02/cutaways/cut_z_plan_F03_library_z9.6.jpg",
+              "audit/math_sciences/second_pass/review_r02/fresh_open.json"
+            ]
+          }
+        ]
+      },
+      "layout_follows_evidence": {
+        "max": 3,
+        "awarded": 1.2,
+        "citations": [
+          "audit/math_sciences/second_pass/sources/bot_2022_exhibit_b_f3_plan.jpg",
+          "audit/math_sciences/second_pass/sources/int_f03_cad_plan_south_zoom.jpg",
+          "research/second_pass/buildings/math_sciences/interior_layout.md"
+        ],
+        "deductions": [
+          {
+            "points": 1.02,
+            "reason": "Most typical floors have edge liners and plates with no credible office, core and racetrack corridor layout. The south elevator and north twin-stair arrangement is schematic on the library floor.",
+            "citations": [
+              "audit/math_sciences/second_pass/sources/bot_2022_exhibit_b_f3_plan.jpg",
+              "audit/math_sciences/second_pass/sources/int_f03_cad_plan_south_zoom.jpg",
+              "research/second_pass/buildings/math_sciences/interior_layout.md"
+            ],
+            "reviewed_views": [
+              "audit/math_sciences/second_pass/r02/cutaways/cut_x_section_looking_east.jpg",
+              "audit/math_sciences/second_pass/r02/cutaways/cut_y_section_looking_north.jpg",
+              "audit/math_sciences/second_pass/r02/cutaways/cut_z_plan_F03_library_z9.6.jpg"
+            ]
+          },
+          {
+            "points": 0.78,
+            "reason": "F10 still presents a large walnut-parquet furnished conference lounge. Purdue room assignments and walk-up circulation describe shared graduate offices on that floor.",
+            "citations": [
+              "research/second_pass/buildings/math_sciences/interior_layout.md"
+            ],
+            "reviewed_views": [
+              "audit/math_sciences/second_pass/review_r02/f10_lounge.jpg",
+              "audit/math_sciences/second_pass/r02/cutaways/cut_x_section_looking_east.jpg"
+            ]
+          }
+        ]
+      },
+      "signature_spaces": {
+        "max": 2,
+        "awarded": 0.6,
+        "citations": [
+          "audit/math_sciences/second_pass/sources/int_math_175_registrar_seating_chart.jpg",
+          "audit/math_sciences/second_pass/sources/bot_2022_exhibit_b_f3_plan.jpg",
+          "audit/math_sciences/second_pass/sources/int_f03_library_reopening_2025.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.96,
+            "reason": "All inherited lecture hall 175 fixtures are rendered invisible. The north wing shell has no active 13-row, three-bank tiered lecture hall, stage, or entrance transition.",
+            "citations": [
+              "audit/math_sciences/second_pass/sources/int_math_175_registrar_seating_chart.jpg",
+              "research/second_pass/buildings/math_sciences/interior_layout.md"
+            ],
+            "reviewed_views": [
+              "audit/math_sciences/second_pass/r02/cutaways/cut_z_plan_ground_floor_z1.6.jpg",
+              "audit/math_sciences/second_pass/review_r02/north_lecture_wing.jpg",
+              "audit/math_sciences/second_pass/review_r02/fresh_open.json"
+            ]
+          },
+          {
+            "points": 0.44,
+            "reason": "Library stacks, carrels and study rooms exist on F03. Much of the wide CAD library perimeter and long, daylit carrel aisle seen in the 2025 photo remains generic or insufficiently represented.",
+            "citations": [
+              "audit/math_sciences/second_pass/sources/bot_2022_exhibit_b_f3_plan.jpg",
+              "audit/math_sciences/second_pass/sources/int_f03_library_reopening_2025.jpg"
+            ],
+            "reviewed_views": [
+              "audit/math_sciences/second_pass/r02/cutaways/cut_z_plan_F03_library_z9.6.jpg",
+              "audit/math_sciences/second_pass/review_r02/library_aisle_diagnostic.jpg"
+            ]
+          }
+        ]
+      },
+      "materials_ceilings_and_lighting": {
+        "max": 2,
+        "awarded": 0.75,
+        "citations": [
+          "audit/math_sciences/second_pass/sources/int_f03_library_reopening_2025.jpg",
+          "research/second_pass/buildings/math_sciences/interior_layout.md"
+        ],
+        "deductions": [
+          {
+            "points": 0.72,
+            "reason": "The library appears mostly dark with small localized practical lights. Four banker lights remain active, while the 2025 source shows a continuous, evenly lit troffer and suspended ceiling grid.",
+            "citations": [
+              "audit/math_sciences/second_pass/sources/int_f03_library_reopening_2025.jpg"
+            ],
+            "reviewed_views": [
+              "audit/math_sciences/second_pass/review_r02/library_aisle.jpg",
+              "audit/math_sciences/second_pass/r02/cutaways/cut_x_section_looking_east.jpg",
+              "audit/math_sciences/second_pass/review_r02/fresh_open.json"
+            ]
+          },
+          {
+            "points": 0.53,
+            "reason": "The photographed warm gray walls, blonde carrels, pale aisle flooring and high stacks are partially represented, and the finish/lighting of most floor plans and the lecture hall stays incomplete.",
+            "citations": [
+              "audit/math_sciences/second_pass/sources/int_f03_library_reopening_2025.jpg",
+              "audit/math_sciences/second_pass/sources/int_math_175_registrar_seating_chart.jpg",
+              "research/second_pass/buildings/math_sciences/interior_layout.md"
+            ],
+            "reviewed_views": [
+              "audit/math_sciences/second_pass/review_r02/library_aisle_diagnostic.jpg",
+              "audit/math_sciences/second_pass/r02/cutaways/cut_z_plan_F03_library_z9.6.jpg",
+              "audit/math_sciences/second_pass/review_r02/north_lecture_wing.jpg"
+            ]
+          }
+        ]
+      }
+    },
+    "scope_exclusions": [
+      "Ground and basement levels below grade"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg",
+    "https://www.flickr.com/photos/ataindy/4062109632/",
+    "audit/math_sciences/second_pass/sources/earchives_2616_2007_se_aerial_crop.jpg",
+    "audit/math_sciences/second_pass/sources/brng_dji_0529_math_sw_crop.jpg",
+    "audit/math_sciences/second_pass/sources/wikimedia_hawkins_hall_2019_nw_crop.jpg",
+    "audit/math_sciences/second_pass/sources/indiana_gio_2023_ortho_6in.jpg",
+    "audit/math_sciences/second_pass/sources/int_math_175_registrar_seating_chart.jpg",
+    "audit/math_sciences/second_pass/sources/int_f03_library_reopening_2025.jpg",
+    "audit/math_sciences/second_pass/sources/bot_2022_exhibit_b_f3_plan.jpg",
+    "audit/math_sciences/second_pass/sources/int_f03_cad_plan_south_zoom.jpg",
+    "research/second_pass/buildings/math_sciences/interior_layout.md"
+  ],
+  "reviewed_views": [
+    "audit/math_sciences/second_pass/r02/north.png",
+    "audit/math_sciences/second_pass/r02/south.png",
+    "audit/math_sciences/second_pass/r02/east.png",
+    "audit/math_sciences/second_pass/r02/west.png",
+    "audit/math_sciences/second_pass/r02/northeast.png",
+    "audit/math_sciences/second_pass/r02/northwest.png",
+    "audit/math_sciences/second_pass/r02/southeast.png",
+    "audit/math_sciences/second_pass/r02/southwest.png",
+    "audit/math_sciences/second_pass/r02/roof.png",
+    "audit/math_sciences/second_pass/r02/eye_south.png",
+    "audit/math_sciences/second_pass/r02/eye_north.png",
+    "audit/math_sciences/second_pass/r02/eye_east.png",
+    "audit/math_sciences/second_pass/r02/eye_west.png",
+    "audit/math_sciences/second_pass/r02/closeups/cu_east_ground.png",
+    "audit/math_sciences/second_pass/r02/closeups/cu_ne_corner.png",
+    "audit/math_sciences/second_pass/r02/closeups/cu_north_neck.png",
+    "audit/math_sciences/second_pass/r02/closeups/cu_nw_corner.png",
+    "audit/math_sciences/second_pass/r02/closeups/cu_roof.png",
+    "audit/math_sciences/second_pass/r02/closeups/cu_singles_south.png",
+    "audit/math_sciences/second_pass/r02/closeups/cu_south_base.png",
+    "audit/math_sciences/second_pass/r02/closeups/cu_top_east.png",
+    "audit/math_sciences/second_pass/r02/closeups/cu_top_west.png",
+    "audit/math_sciences/second_pass/r02/closeups/cu_vestibule.png",
+    "audit/math_sciences/second_pass/r02/closeups/cu_west_canopy.png",
+    "audit/math_sciences/second_pass/r02/closeups/cu_west_entrance.png",
+    "audit/math_sciences/second_pass/r02/closeups/cu_west_strips.png",
+    "audit/math_sciences/second_pass/r02/closeups/match_823_se.png",
+    "audit/math_sciences/second_pass/r02/closeups/match_824_w.png",
+    "audit/math_sciences/second_pass/r02/closeups/match_events_e.png",
+    "audit/math_sciences/second_pass/r02/closeups/match_flickr_wnw.png",
+    "audit/math_sciences/second_pass/r02/closeups/match_stats_sw.png",
+    "audit/math_sciences/second_pass/r02/cutaways/cut_x_section_looking_east.jpg",
+    "audit/math_sciences/second_pass/r02/cutaways/cut_y_section_looking_north.jpg",
+    "audit/math_sciences/second_pass/r02/cutaways/cut_z_plan_ground_floor_z1.6.jpg",
+    "audit/math_sciences/second_pass/r02/cutaways/cut_z_plan_F03_library_z9.6.jpg",
+    "audit/math_sciences/second_pass/review_r02/east_breezeway.jpg",
+    "audit/math_sciences/second_pass/review_r02/west_crown.jpg",
+    "audit/math_sciences/second_pass/review_r02/library_aisle.jpg",
+    "audit/math_sciences/second_pass/review_r02/library_aisle_diagnostic.jpg",
+    "audit/math_sciences/second_pass/review_r02/f10_lounge.jpg",
+    "audit/math_sciences/second_pass/review_r02/north_lecture_wing.jpg"
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Distinct brick tower, open colonnade, crown and tapered north lecture wing."
+    },
+    "reference_coverage": {
+      "result": "fail",
+      "evidence": "Principal exterior faces have sources. Typical private floors and portions of service openings and approach finishes remain underdocumented."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "No continuous core circulation, active lecture hall or evidenced F10 plan. Exterior glass/screen finishes and roof details remain approximate."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Exact byte SHA independently reopened in Blender 5.3.0."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Expected scene and collection, identity root and all active asset meshes under root."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "No linked libraries or unpacked file images."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Active bounds [-18.815,-33.961,0] to [18.580,33.805,40.5], within recorded placement bounds and consistent with orthophoto."
+    }
+  },
+  "acceptance_threshold": 10,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "valid": true
+}

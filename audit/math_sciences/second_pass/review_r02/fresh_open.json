@@ -1,0 +1,3980 @@
+{
+  "asset_sha256": "8c144f95a050eb4cedb02af92ef56b0ee4c10703b9afc5839f36398a9441e9bf",
+  "blender": "5.3.0",
+  "scene": "Building_math_sciences",
+  "collection": "Asset_math_sciences",
+  "root": "AssetRoot_math_sciences",
+  "root_identity": true,
+  "active_bounds": [
+    [
+      -18.815,
+      -33.961,
+      0.0
+    ],
+    [
+      18.58,
+      33.805,
+      40.5
+    ]
+  ],
+  "active_meshes": 363,
+  "font_count": 1,
+  "active_lights": [
+    "MATH_Lib_Bankers_Light_0_-5.8",
+    "MATH_Lib_Bankers_Light_0_-3.2",
+    "MATH_Lib_Bankers_Light_1_-5.8",
+    "MATH_Lib_Bankers_Light_1_-3.2",
+    "MATH_10th_Light_-5.0_-8.0",
+    "MATH_10th_Light_-5.0_0.0",
+    "MATH_10th_Light_-5.0_8.0",
+    "MATH_10th_Light_0.0_-8.0",
+    "MATH_10th_Light_0.0_0.0",
+    "MATH_10th_Light_0.0_8.0",
+    "MATH_10th_Light_5.0_-8.0",
+    "MATH_10th_Light_5.0_0.0",
+    "MATH_10th_Light_5.0_8.0",
+    "MATH_10th_Chandelier_Light"
+  ],
+  "unrooted_meshes": [],
+  "linked_libraries": [],
+  "unpacked_images": [],
+  "floor_probe_world_z_m": {
+    "MATH_2026_Typical_Floor_02": {
+      "mid_plate": 4.582,
+      "south_stair": 4.582,
+      "north_stair_west": 4.582,
+      "north_stair_east": 4.582,
+      "passenger_lift": 4.582,
+      "west_strip": null
+    },
+    "MATH_2026_Typical_Floor_03": {
+      "mid_plate": 8.027,
+      "south_stair": 8.027,
+      "north_stair_west": 8.027,
+      "north_stair_east": 8.027,
+      "passenger_lift": 8.027,
+      "west_strip": null
+    },
+    "MATH_2026_Typical_Floor_04": {
+      "mid_plate": 11.471,
+      "south_stair": 11.471,
+      "north_stair_west": 11.471,
+      "north_stair_east": 11.471,
+      "passenger_lift": 11.471,
+      "west_strip": null
+    },
+    "MATH_2026_Typical_Floor_05": {
+      "mid_plate": 14.915,
+      "south_stair": 14.915,
+      "north_stair_west": 14.915,
+      "north_stair_east": 14.915,
+      "passenger_lift": 14.915,
+      "west_strip": null
+    },
+    "MATH_2026_Typical_Floor_06": {
+      "mid_plate": 18.359,
+      "south_stair": 18.359,
+      "north_stair_west": 18.359,
+      "north_stair_east": 18.359,
+      "passenger_lift": 18.359,
+      "west_strip": null
+    },
+    "MATH_2026_Typical_Floor_07": {
+      "mid_plate": 21.804,
+      "south_stair": 21.804,
+      "north_stair_west": 21.804,
+      "north_stair_east": 21.804,
+      "passenger_lift": 21.804,
+      "west_strip": null
+    },
+    "MATH_2026_Typical_Floor_08": {
+      "mid_plate": 25.248,
+      "south_stair": 25.248,
+      "north_stair_west": 25.248,
+      "north_stair_east": 25.248,
+      "passenger_lift": 25.248,
+      "west_strip": null
+    },
+    "MATH_2026_Typical_Floor_09": {
+      "mid_plate": 28.692,
+      "south_stair": 28.692,
+      "north_stair_west": 28.692,
+      "north_stair_east": 28.692,
+      "passenger_lift": 28.692,
+      "west_strip": null
+    },
+    "MATH_2026_Typical_Floor_10": {
+      "mid_plate": 32.35,
+      "south_stair": 32.35,
+      "north_stair_west": 32.35,
+      "north_stair_east": 32.35,
+      "passenger_lift": 32.35,
+      "west_strip": null
+    }
+  },
+  "library_camera_sightline_probes": {
+    "-4.6,-8": [
+      "MATH_SP_Tower_Brick_RedBrown",
+      21.35
+    ],
+    "-3.9,-8": [
+      "MATH_SP_GlazingSupport_Int_Blind",
+      21.11
+    ],
+    "-2.45,-8": [
+      "MATH_2026_Library_2022_Plan_Room_Boundaries",
+      1.34
+    ],
+    "-1.8,-8": [
+      "MATH_2026_Library_2022_Plan_Room_Boundaries",
+      1.34
+    ],
+    "-0.4,-8": [
+      "MATH_2026_Library_2022_Plan_Room_Boundaries",
+      1.34
+    ],
+    "1.4,-8": [
+      "MATH_2026_Library_2022_Plan_Room_Boundaries",
+      1.34
+    ],
+    "4.8,-8": [
+      "MATH_2026_Inferred_Group_Room_Glazing",
+      8.11
+    ],
+    "6.1,-8": [
+      "MATH_2026_Library_2022_Plan_Room_Boundaries",
+      1.34
+    ],
+    "-4.6,-6": [
+      "MATH_SP_Tower_Brick_RedBrown",
+      19.35
+    ],
+    "-3.9,-6": [
+      "MATH_SP_GlazingSupport_Int_Blind",
+      19.11
+    ],
+    "-2.45,-6": [
+      "MATH_2026_Library_2022_Plan_Room_Boundaries",
+      0.0
+    ],
+    "-1.8,-6": [
+      "MATH_2026_Library_2022_Plan_Room_Boundaries",
+      10.74
+    ],
+    "-0.4,-6": [
+      "MATH_2026_Inferred_Group_Room_Glazing",
+      6.11
+    ],
+    "1.4,-6": [
+      "MATH_2026_Inferred_Group_Room_Glazing",
+      6.11
+    ],
+    "4.8,-6": [
+      "MATH_2026_Inferred_Group_Room_Glazing",
+      6.11
+    ],
+    "6.1,-6": [
+      "MATH_2026_Inferred_Group_Room_Doors",
+      6.12
+    ],
+    "-4.6,-4": [
+      "MATH_SP_Tower_Brick_RedBrown",
+      17.35
+    ],
+    "-3.9,-4": [
+      "MATH_SP_GlazingSupport_Int_Blind",
+      17.11
+    ],
+    "-2.45,-4": [
+      "MATH_2026_Library_2022_Plan_Room_Boundaries",
+      7.2
+    ],
+    "-1.8,-4": [
+      "MATH_2026_Library_2022_Plan_Room_Boundaries",
+      8.74
+    ],
+    "-0.4,-4": [
+      "MATH_2026_Inferred_Group_Room_Glazing",
+      4.11
+    ],
+    "1.4,-4": [
+      "MATH_2026_Inferred_Group_Room_Glazing",
+      4.11
+    ],
+    "4.8,-4": [
+      "MATH_2026_Inferred_Group_Room_Glazing",
+      4.11
+    ],
+    "6.1,-4": [
+      "MATH_2026_Inferred_Group_Room_Doors",
+      4.12
+    ],
+    "-4.6,-2": [
+      "MATH_SP_Tower_Brick_RedBrown",
+      15.35
+    ],
+    "-3.9,-2": [
+      "MATH_SP_GlazingSupport_Int_Blind",
+      15.11
+    ],
+    "-2.45,-2": [
+      "MATH_2026_Library_2022_Plan_Room_Boundaries",
+      5.2
+    ],
+    "-1.8,-2": [
+      "MATH_2026_Library_2022_Plan_Room_Boundaries",
+      6.74
+    ],
+    "-0.4,-2": [
+      "MATH_2026_Inferred_Group_Room_Glazing",
+      2.11
+    ],
+    "1.4,-2": [
+      "MATH_2026_Inferred_Group_Room_Glazing",
+      2.11
+    ],
+    "4.8,-2": [
+      "MATH_2026_Inferred_Group_Room_Glazing",
+      2.11
+    ],
+    "6.1,-2": [
+      "MATH_2026_Inferred_Group_Room_Doors",
+      2.12
+    ]
+  },
+  "active_shell_stairs_or_lifts": [
+    "MATH_2026_Third_Floor_Elevator_Frames",
+    "MATH_2026_Third_Floor_Elevator_Doors",
+    "MATH_2026_Third_Floor_Stair_Treads",
+    "MATH_2026_Third_Floor_Stair_Guards"
+  ],
+  "active_175_objects": [],
+  "active_175_seat_related": [],
+  "f10_objects": [
+    "MATH_10th_Floor_Walnut_Parquet",
+    "MATH_10th_Persian_Rug",
+    "MATH_10th_Ceiling",
+    "MATH_10th_Feature_Wall_North",
+    "MATH_10th_Feature_Wall_South",
+    "MATH_10th_Conf_Table",
+    "MATH_10th_Table_Pedestal_-3.2",
+    "MATH_10th_Table_Pedestal_0.0",
+    "MATH_10th_Table_Pedestal_3.2",
+    "MATH_10th_Chair_Stem_E_-3.8",
+    "MATH_10th_Chair_Seat_E_-3.8",
+    "MATH_10th_Chair_Back_E_-3.8",
+    "MATH_10th_Chair_Stem_W_-3.8",
+    "MATH_10th_Chair_Seat_W_-3.8",
+    "MATH_10th_Chair_Back_W_-3.8",
+    "MATH_10th_Chair_Stem_E_-2.5",
+    "MATH_10th_Chair_Seat_E_-2.5",
+    "MATH_10th_Chair_Back_E_-2.5",
+    "MATH_10th_Chair_Stem_W_-2.5",
+    "MATH_10th_Chair_Seat_W_-2.5",
+    "MATH_10th_Chair_Back_W_-2.5",
+    "MATH_10th_Chair_Stem_E_-1.2",
+    "MATH_10th_Chair_Seat_E_-1.2",
+    "MATH_10th_Chair_Back_E_-1.2",
+    "MATH_10th_Chair_Stem_W_-1.2",
+    "MATH_10th_Chair_Seat_W_-1.2",
+    "MATH_10th_Chair_Back_W_-1.2",
+    "MATH_10th_Chair_Stem_E_0.0",
+    "MATH_10th_Chair_Seat_E_0.0",
+    "MATH_10th_Chair_Back_E_0.0",
+    "MATH_10th_Chair_Stem_W_0.0",
+    "MATH_10th_Chair_Seat_W_0.0",
+    "MATH_10th_Chair_Back_W_0.0",
+    "MATH_10th_Chair_Stem_E_1.2",
+    "MATH_10th_Chair_Seat_E_1.2",
+    "MATH_10th_Chair_Back_E_1.2",
+    "MATH_10th_Chair_Stem_W_1.2",
+    "MATH_10th_Chair_Seat_W_1.2",
+    "MATH_10th_Chair_Back_W_1.2",
+    "MATH_10th_Chair_Stem_E_2.5",
+    "MATH_10th_Chair_Seat_E_2.5",
+    "MATH_10th_Chair_Back_E_2.5",
+    "MATH_10th_Chair_Stem_W_2.5",
+    "MATH_10th_Chair_Seat_W_2.5",
+    "MATH_10th_Chair_Back_W_2.5",
+    "MATH_10th_Chair_Stem_E_3.8",
+    "MATH_10th_Chair_Seat_E_3.8",
+    "MATH_10th_Chair_Back_E_3.8",
+    "MATH_10th_Chair_Stem_W_3.8",
+    "MATH_10th_Chair_Seat_W_3.8",
+    "MATH_10th_Chair_Back_W_3.8",
+    "MATH_10th_Chair_Head_Stem_-5.4",
+    "MATH_10th_Chair_Head_Seat_-5.4",
+    "MATH_10th_Chair_Head_Back_-5.4",
+    "MATH_10th_Chair_Head_Stem_5.4",
+    "MATH_10th_Chair_Head_Seat_5.4",
+    "MATH_10th_Chair_Head_Back_5.4",
+    "MATH_10th_Colloquium_Board_Frame",
+    "MATH_10th_Colloquium_Board_Panel",
+    "MATH_10th_Colloquium_Text",
+    "MATH_10th_Sofa_Base",
+    "MATH_10th_Sofa_Back",
+    "MATH_10th_Coffee_Table",
+    "MATH_10th_Credenza",
+    "MATH_10th_Espresso_Machine",
+    "MATH_10th_Light_-5.0_-8.0",
+    "MATH_10th_Light_-5.0_0.0",
+    "MATH_10th_Light_-5.0_8.0",
+    "MATH_10th_Light_0.0_-8.0",
+    "MATH_10th_Light_0.0_0.0",
+    "MATH_10th_Light_0.0_8.0",
+    "MATH_10th_Light_5.0_-8.0",
+    "MATH_10th_Light_5.0_0.0",
+    "MATH_10th_Light_5.0_8.0",
+    "MATH_10th_Chandelier_Ring",
+    "MATH_10th_Chandelier_Candle_0",
+    "MATH_10th_Chandelier_Candle_1",
+    "MATH_10th_Chandelier_Candle_2",
+    "MATH_10th_Chandelier_Candle_3",
+    "MATH_10th_Chandelier_Candle_4",
+    "MATH_10th_Chandelier_Candle_5",
+    "MATH_10th_Chandelier_Candle_6",
+    "MATH_10th_Chandelier_Candle_7",
+    "MATH_10th_Chandelier_Light",
+    "MATH_10th_Folio_-0.9_-3.5",
+    "MATH_10th_Pen_-0.9_-3.5",
+    "MATH_10th_Folio_0.9_-3.5",
+    "MATH_10th_Pen_0.9_-3.5",
+    "MATH_10th_Folio_-0.9_-1.8",
+    "MATH_10th_Pen_-0.9_-1.8",
+    "MATH_10th_Folio_0.9_-1.8",
+    "MATH_10th_Pen_0.9_-1.8",
+    "MATH_10th_Laptop_Base_-1.8",
+    "MATH_10th_Laptop_Screen_-1.8",
+    "MATH_10th_Folio_-0.9_0.0",
+    "MATH_10th_Pen_-0.9_0.0",
+    "MATH_10th_Folio_0.9_0.0",
+    "MATH_10th_Pen_0.9_0.0",
+    "MATH_10th_Folio_-0.9_1.8",
+    "MATH_10th_Pen_-0.9_1.8",
+    "MATH_10th_Folio_0.9_1.8",
+    "MATH_10th_Pen_0.9_1.8",
+    "MATH_10th_Laptop_Base_1.8",
+    "MATH_10th_Laptop_Screen_1.8",
+    "MATH_10th_Folio_-0.9_3.5",
+    "MATH_10th_Pen_-0.9_3.5",
+    "MATH_10th_Folio_0.9_3.5",
+    "MATH_10th_Pen_0.9_3.5"
+  ],
+  "geometry": {
+    "MATH_175_Floor_Navy_Carpet": {
+      "bounds": [
+        [
+          -11.5,
+          -26.385,
+          0.395
+        ],
+        [
+          2.5,
+          -4.385,
+          0.445
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Wall_West": {
+      "bounds": [
+        [
+          -11.7,
+          -26.385,
+          0.4
+        ],
+        [
+          -11.5,
+          -21.511,
+          4.4
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Wall_East": {
+      "bounds": [
+        [
+          2.5,
+          -26.385,
+          0.4
+        ],
+        [
+          2.7,
+          -4.385,
+          4.4
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Wall_South": {
+      "bounds": [
+        [
+          -11.5,
+          -26.585,
+          0.4
+        ],
+        [
+          2.5,
+          -26.385,
+          4.4
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Wall_North": {
+      "bounds": [
+        [
+          -6.068,
+          -4.385,
+          0.4
+        ],
+        [
+          2.5,
+          -4.185,
+          4.4
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Ceiling": {
+      "bounds": [
+        [
+          -11.5,
+          -26.385,
+          4.3
+        ],
+        [
+          2.5,
+          -4.385,
+          4.4
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Riser_Tier_1": {
+      "bounds": [
+        [
+          -11.0,
+          -22.235,
+          0.42
+        ],
+        [
+          2.0,
+          -20.535,
+          0.71
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Tier_1": {
+      "bounds": [
+        [
+          -10.6,
+          -22.01,
+          1.07
+        ],
+        [
+          1.6,
+          -21.56,
+          1.11
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_0_-5.0": {
+      "bounds": [
+        [
+          -9.53,
+          -21.815,
+          0.71
+        ],
+        [
+          -9.47,
+          -21.755,
+          1.09
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_0_-2.5": {
+      "bounds": [
+        [
+          -7.03,
+          -21.815,
+          0.71
+        ],
+        [
+          -6.97,
+          -21.755,
+          1.09
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_0_0.0": {
+      "bounds": [
+        [
+          -4.53,
+          -21.815,
+          0.71
+        ],
+        [
+          -4.47,
+          -21.755,
+          1.09
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_0_2.5": {
+      "bounds": [
+        [
+          -2.03,
+          -21.815,
+          0.71
+        ],
+        [
+          -1.97,
+          -21.755,
+          1.09
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_0_5.0": {
+      "bounds": [
+        [
+          0.47,
+          -21.815,
+          0.71
+        ],
+        [
+          0.53,
+          -21.755,
+          1.09
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_0_-1.0": {
+      "bounds": [
+        [
+          -5.54,
+          -21.175,
+          0.71
+        ],
+        [
+          -5.46,
+          -21.095,
+          1.07
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_0_-1.0": {
+      "bounds": [
+        [
+          -5.73,
+          -21.355,
+          1.06
+        ],
+        [
+          -5.27,
+          -20.915,
+          1.12
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_0_-1.0": {
+      "bounds": [
+        [
+          -5.72,
+          -20.965,
+          1.12
+        ],
+        [
+          -5.28,
+          -20.905,
+          1.54
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_0_1.0": {
+      "bounds": [
+        [
+          -3.54,
+          -21.175,
+          0.71
+        ],
+        [
+          -3.46,
+          -21.095,
+          1.07
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_0_1.0": {
+      "bounds": [
+        [
+          -3.73,
+          -21.355,
+          1.06
+        ],
+        [
+          -3.27,
+          -20.915,
+          1.12
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_0_1.0": {
+      "bounds": [
+        [
+          -3.72,
+          -20.965,
+          1.12
+        ],
+        [
+          -3.28,
+          -20.905,
+          1.54
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_0_2.9": {
+      "bounds": [
+        [
+          -1.64,
+          -21.175,
+          0.71
+        ],
+        [
+          -1.56,
+          -21.095,
+          1.07
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_0_2.9": {
+      "bounds": [
+        [
+          -1.83,
+          -21.355,
+          1.06
+        ],
+        [
+          -1.37,
+          -20.915,
+          1.12
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_0_2.9": {
+      "bounds": [
+        [
+          -1.82,
+          -20.965,
+          1.12
+        ],
+        [
+          -1.38,
+          -20.905,
+          1.54
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_0_4.8": {
+      "bounds": [
+        [
+          0.26,
+          -21.175,
+          0.71
+        ],
+        [
+          0.34,
+          -21.095,
+          1.07
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_0_4.8": {
+      "bounds": [
+        [
+          0.07,
+          -21.355,
+          1.06
+        ],
+        [
+          0.53,
+          -20.915,
+          1.12
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_0_4.8": {
+      "bounds": [
+        [
+          0.08,
+          -20.965,
+          1.12
+        ],
+        [
+          0.52,
+          -20.905,
+          1.54
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Riser_Tier_2": {
+      "bounds": [
+        [
+          -7.112,
+          -20.435,
+          0.42
+        ],
+        [
+          2.0,
+          -18.735,
+          0.97
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Tier_2": {
+      "bounds": [
+        [
+          -7.107,
+          -20.21,
+          1.33
+        ],
+        [
+          1.6,
+          -19.76,
+          1.37
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_1_-2.5": {
+      "bounds": [
+        [
+          -7.03,
+          -20.015,
+          0.97
+        ],
+        [
+          -6.97,
+          -19.955,
+          1.35
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_1_0.0": {
+      "bounds": [
+        [
+          -4.53,
+          -20.015,
+          0.97
+        ],
+        [
+          -4.47,
+          -19.955,
+          1.35
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_1_2.5": {
+      "bounds": [
+        [
+          -2.03,
+          -20.015,
+          0.97
+        ],
+        [
+          -1.97,
+          -19.955,
+          1.35
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_1_5.0": {
+      "bounds": [
+        [
+          0.47,
+          -20.015,
+          0.97
+        ],
+        [
+          0.53,
+          -19.955,
+          1.35
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_1_-1.0": {
+      "bounds": [
+        [
+          -5.54,
+          -19.375,
+          0.97
+        ],
+        [
+          -5.46,
+          -19.295,
+          1.33
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_1_-1.0": {
+      "bounds": [
+        [
+          -5.73,
+          -19.555,
+          1.32
+        ],
+        [
+          -5.27,
+          -19.115,
+          1.38
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_1_-1.0": {
+      "bounds": [
+        [
+          -5.72,
+          -19.165,
+          1.38
+        ],
+        [
+          -5.28,
+          -19.105,
+          1.8
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_1_1.0": {
+      "bounds": [
+        [
+          -3.54,
+          -19.375,
+          0.97
+        ],
+        [
+          -3.46,
+          -19.295,
+          1.33
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_1_1.0": {
+      "bounds": [
+        [
+          -3.73,
+          -19.555,
+          1.32
+        ],
+        [
+          -3.27,
+          -19.115,
+          1.38
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_1_1.0": {
+      "bounds": [
+        [
+          -3.72,
+          -19.165,
+          1.38
+        ],
+        [
+          -3.28,
+          -19.105,
+          1.8
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_1_2.9": {
+      "bounds": [
+        [
+          -1.64,
+          -19.375,
+          0.97
+        ],
+        [
+          -1.56,
+          -19.295,
+          1.33
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_1_2.9": {
+      "bounds": [
+        [
+          -1.83,
+          -19.555,
+          1.32
+        ],
+        [
+          -1.37,
+          -19.115,
+          1.38
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_1_2.9": {
+      "bounds": [
+        [
+          -1.82,
+          -19.165,
+          1.38
+        ],
+        [
+          -1.38,
+          -19.105,
+          1.8
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_1_4.8": {
+      "bounds": [
+        [
+          0.26,
+          -19.375,
+          0.97
+        ],
+        [
+          0.34,
+          -19.295,
+          1.33
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_1_4.8": {
+      "bounds": [
+        [
+          0.07,
+          -19.555,
+          1.32
+        ],
+        [
+          0.53,
+          -19.115,
+          1.38
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_1_4.8": {
+      "bounds": [
+        [
+          0.08,
+          -19.165,
+          1.38
+        ],
+        [
+          0.52,
+          -19.105,
+          1.8
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Riser_Tier_3": {
+      "bounds": [
+        [
+          -7.072,
+          -18.635,
+          0.42
+        ],
+        [
+          2.0,
+          -16.935,
+          1.23
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Tier_3": {
+      "bounds": [
+        [
+          -7.066,
+          -18.41,
+          1.59
+        ],
+        [
+          1.6,
+          -17.96,
+          1.63
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_2_-2.5": {
+      "bounds": [
+        [
+          -7.03,
+          -18.215,
+          1.23
+        ],
+        [
+          -6.97,
+          -18.155,
+          1.61
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_2_0.0": {
+      "bounds": [
+        [
+          -4.53,
+          -18.215,
+          1.23
+        ],
+        [
+          -4.47,
+          -18.155,
+          1.61
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_2_2.5": {
+      "bounds": [
+        [
+          -2.03,
+          -18.215,
+          1.23
+        ],
+        [
+          -1.97,
+          -18.155,
+          1.61
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_2_5.0": {
+      "bounds": [
+        [
+          0.47,
+          -18.215,
+          1.23
+        ],
+        [
+          0.53,
+          -18.155,
+          1.61
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_2_-1.0": {
+      "bounds": [
+        [
+          -5.54,
+          -17.575,
+          1.23
+        ],
+        [
+          -5.46,
+          -17.495,
+          1.59
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_2_-1.0": {
+      "bounds": [
+        [
+          -5.73,
+          -17.755,
+          1.58
+        ],
+        [
+          -5.27,
+          -17.315,
+          1.64
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_2_-1.0": {
+      "bounds": [
+        [
+          -5.72,
+          -17.365,
+          1.64
+        ],
+        [
+          -5.28,
+          -17.305,
+          2.06
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_2_1.0": {
+      "bounds": [
+        [
+          -3.54,
+          -17.575,
+          1.23
+        ],
+        [
+          -3.46,
+          -17.495,
+          1.59
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_2_1.0": {
+      "bounds": [
+        [
+          -3.73,
+          -17.755,
+          1.58
+        ],
+        [
+          -3.27,
+          -17.315,
+          1.64
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_2_1.0": {
+      "bounds": [
+        [
+          -3.72,
+          -17.365,
+          1.64
+        ],
+        [
+          -3.28,
+          -17.305,
+          2.06
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_2_2.9": {
+      "bounds": [
+        [
+          -1.64,
+          -17.575,
+          1.23
+        ],
+        [
+          -1.56,
+          -17.495,
+          1.59
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_2_2.9": {
+      "bounds": [
+        [
+          -1.83,
+          -17.755,
+          1.58
+        ],
+        [
+          -1.37,
+          -17.315,
+          1.64
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_2_2.9": {
+      "bounds": [
+        [
+          -1.82,
+          -17.365,
+          1.64
+        ],
+        [
+          -1.38,
+          -17.305,
+          2.06
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_2_4.8": {
+      "bounds": [
+        [
+          0.26,
+          -17.575,
+          1.23
+        ],
+        [
+          0.34,
+          -17.495,
+          1.59
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_2_4.8": {
+      "bounds": [
+        [
+          0.07,
+          -17.755,
+          1.58
+        ],
+        [
+          0.53,
+          -17.315,
+          1.64
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_2_4.8": {
+      "bounds": [
+        [
+          0.08,
+          -17.365,
+          1.64
+        ],
+        [
+          0.52,
+          -17.305,
+          2.06
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Riser_Tier_4": {
+      "bounds": [
+        [
+          -7.072,
+          -16.835,
+          0.42
+        ],
+        [
+          2.0,
+          -15.135,
+          1.49
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Tier_4": {
+      "bounds": [
+        [
+          -6.477,
+          -16.61,
+          1.85
+        ],
+        [
+          1.6,
+          -16.16,
+          1.89
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_3_0.0": {
+      "bounds": [
+        [
+          -4.53,
+          -16.415,
+          1.49
+        ],
+        [
+          -4.47,
+          -16.355,
+          1.87
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_3_2.5": {
+      "bounds": [
+        [
+          -2.03,
+          -16.415,
+          1.49
+        ],
+        [
+          -1.97,
+          -16.355,
+          1.87
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_3_5.0": {
+      "bounds": [
+        [
+          0.47,
+          -16.415,
+          1.49
+        ],
+        [
+          0.53,
+          -16.355,
+          1.87
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_3_-1.0": {
+      "bounds": [
+        [
+          -5.54,
+          -15.775,
+          1.49
+        ],
+        [
+          -5.46,
+          -15.695,
+          1.85
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_3_-1.0": {
+      "bounds": [
+        [
+          -5.73,
+          -15.955,
+          1.84
+        ],
+        [
+          -5.27,
+          -15.515,
+          1.9
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_3_-1.0": {
+      "bounds": [
+        [
+          -5.72,
+          -15.565,
+          1.9
+        ],
+        [
+          -5.28,
+          -15.505,
+          2.32
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_3_1.0": {
+      "bounds": [
+        [
+          -3.54,
+          -15.775,
+          1.49
+        ],
+        [
+          -3.46,
+          -15.695,
+          1.85
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_3_1.0": {
+      "bounds": [
+        [
+          -3.73,
+          -15.955,
+          1.84
+        ],
+        [
+          -3.27,
+          -15.515,
+          1.9
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_3_1.0": {
+      "bounds": [
+        [
+          -3.72,
+          -15.565,
+          1.9
+        ],
+        [
+          -3.28,
+          -15.505,
+          2.32
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_3_2.9": {
+      "bounds": [
+        [
+          -1.64,
+          -15.775,
+          1.49
+        ],
+        [
+          -1.56,
+          -15.695,
+          1.85
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_3_2.9": {
+      "bounds": [
+        [
+          -1.83,
+          -15.955,
+          1.84
+        ],
+        [
+          -1.37,
+          -15.515,
+          1.9
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_3_2.9": {
+      "bounds": [
+        [
+          -1.82,
+          -15.565,
+          1.9
+        ],
+        [
+          -1.38,
+          -15.505,
+          2.32
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_3_4.8": {
+      "bounds": [
+        [
+          0.26,
+          -15.775,
+          1.49
+        ],
+        [
+          0.34,
+          -15.695,
+          1.85
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_3_4.8": {
+      "bounds": [
+        [
+          0.07,
+          -15.955,
+          1.84
+        ],
+        [
+          0.53,
+          -15.515,
+          1.9
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_3_4.8": {
+      "bounds": [
+        [
+          0.08,
+          -15.565,
+          1.9
+        ],
+        [
+          0.52,
+          -15.505,
+          2.32
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Riser_Tier_5": {
+      "bounds": [
+        [
+          -7.08,
+          -15.035,
+          0.42
+        ],
+        [
+          2.0,
+          -13.335,
+          1.75
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Tier_5": {
+      "bounds": [
+        [
+          -7.076,
+          -14.81,
+          2.11
+        ],
+        [
+          1.6,
+          -14.36,
+          2.15
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_4_-2.5": {
+      "bounds": [
+        [
+          -7.03,
+          -14.615,
+          1.75
+        ],
+        [
+          -6.97,
+          -14.555,
+          2.13
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_4_0.0": {
+      "bounds": [
+        [
+          -4.53,
+          -14.615,
+          1.75
+        ],
+        [
+          -4.47,
+          -14.555,
+          2.13
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_4_2.5": {
+      "bounds": [
+        [
+          -2.03,
+          -14.615,
+          1.75
+        ],
+        [
+          -1.97,
+          -14.555,
+          2.13
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_4_5.0": {
+      "bounds": [
+        [
+          0.47,
+          -14.615,
+          1.75
+        ],
+        [
+          0.53,
+          -14.555,
+          2.13
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_4_-1.0": {
+      "bounds": [
+        [
+          -5.54,
+          -13.975,
+          1.75
+        ],
+        [
+          -5.46,
+          -13.895,
+          2.11
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_4_-1.0": {
+      "bounds": [
+        [
+          -5.73,
+          -14.155,
+          2.1
+        ],
+        [
+          -5.27,
+          -13.715,
+          2.16
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_4_-1.0": {
+      "bounds": [
+        [
+          -5.72,
+          -13.765,
+          2.16
+        ],
+        [
+          -5.28,
+          -13.705,
+          2.58
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_4_1.0": {
+      "bounds": [
+        [
+          -3.54,
+          -13.975,
+          1.75
+        ],
+        [
+          -3.46,
+          -13.895,
+          2.11
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_4_1.0": {
+      "bounds": [
+        [
+          -3.73,
+          -14.155,
+          2.1
+        ],
+        [
+          -3.27,
+          -13.715,
+          2.16
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_4_1.0": {
+      "bounds": [
+        [
+          -3.72,
+          -13.765,
+          2.16
+        ],
+        [
+          -3.28,
+          -13.705,
+          2.58
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_4_2.9": {
+      "bounds": [
+        [
+          -1.64,
+          -13.975,
+          1.75
+        ],
+        [
+          -1.56,
+          -13.895,
+          2.11
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_4_2.9": {
+      "bounds": [
+        [
+          -1.83,
+          -14.155,
+          2.1
+        ],
+        [
+          -1.37,
+          -13.715,
+          2.16
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_4_2.9": {
+      "bounds": [
+        [
+          -1.82,
+          -13.765,
+          2.16
+        ],
+        [
+          -1.38,
+          -13.705,
+          2.58
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_4_4.8": {
+      "bounds": [
+        [
+          0.26,
+          -13.975,
+          1.75
+        ],
+        [
+          0.34,
+          -13.895,
+          2.11
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_4_4.8": {
+      "bounds": [
+        [
+          0.07,
+          -14.155,
+          2.1
+        ],
+        [
+          0.53,
+          -13.715,
+          2.16
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_4_4.8": {
+      "bounds": [
+        [
+          0.08,
+          -13.765,
+          2.16
+        ],
+        [
+          0.52,
+          -13.705,
+          2.58
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Riser_Tier_6": {
+      "bounds": [
+        [
+          -7.087,
+          -13.235,
+          0.42
+        ],
+        [
+          2.0,
+          -11.535,
+          2.01
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Tier_6": {
+      "bounds": [
+        [
+          -7.083,
+          -13.01,
+          2.37
+        ],
+        [
+          1.6,
+          -12.56,
+          2.41
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_5_-2.5": {
+      "bounds": [
+        [
+          -7.03,
+          -12.815,
+          2.01
+        ],
+        [
+          -6.97,
+          -12.755,
+          2.39
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_5_0.0": {
+      "bounds": [
+        [
+          -4.53,
+          -12.815,
+          2.01
+        ],
+        [
+          -4.47,
+          -12.755,
+          2.39
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_5_2.5": {
+      "bounds": [
+        [
+          -2.03,
+          -12.815,
+          2.01
+        ],
+        [
+          -1.97,
+          -12.755,
+          2.39
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_5_5.0": {
+      "bounds": [
+        [
+          0.47,
+          -12.815,
+          2.01
+        ],
+        [
+          0.53,
+          -12.755,
+          2.39
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_5_-1.0": {
+      "bounds": [
+        [
+          -5.54,
+          -12.175,
+          2.01
+        ],
+        [
+          -5.46,
+          -12.095,
+          2.37
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_5_-1.0": {
+      "bounds": [
+        [
+          -5.73,
+          -12.355,
+          2.36
+        ],
+        [
+          -5.27,
+          -11.915,
+          2.42
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_5_-1.0": {
+      "bounds": [
+        [
+          -5.72,
+          -11.965,
+          2.42
+        ],
+        [
+          -5.28,
+          -11.905,
+          2.84
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_5_1.0": {
+      "bounds": [
+        [
+          -3.54,
+          -12.175,
+          2.01
+        ],
+        [
+          -3.46,
+          -12.095,
+          2.37
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_5_1.0": {
+      "bounds": [
+        [
+          -3.73,
+          -12.355,
+          2.36
+        ],
+        [
+          -3.27,
+          -11.915,
+          2.42
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_5_1.0": {
+      "bounds": [
+        [
+          -3.72,
+          -11.965,
+          2.42
+        ],
+        [
+          -3.28,
+          -11.905,
+          2.84
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_5_2.9": {
+      "bounds": [
+        [
+          -1.64,
+          -12.175,
+          2.01
+        ],
+        [
+          -1.56,
+          -12.095,
+          2.37
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_5_2.9": {
+      "bounds": [
+        [
+          -1.83,
+          -12.355,
+          2.36
+        ],
+        [
+          -1.37,
+          -11.915,
+          2.42
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_5_2.9": {
+      "bounds": [
+        [
+          -1.82,
+          -11.965,
+          2.42
+        ],
+        [
+          -1.38,
+          -11.905,
+          2.84
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_5_4.8": {
+      "bounds": [
+        [
+          0.26,
+          -12.175,
+          2.01
+        ],
+        [
+          0.34,
+          -12.095,
+          2.37
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_5_4.8": {
+      "bounds": [
+        [
+          0.07,
+          -12.355,
+          2.36
+        ],
+        [
+          0.53,
+          -11.915,
+          2.42
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_5_4.8": {
+      "bounds": [
+        [
+          0.08,
+          -11.965,
+          2.42
+        ],
+        [
+          0.52,
+          -11.905,
+          2.84
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Riser_Tier_7": {
+      "bounds": [
+        [
+          -6.96,
+          -11.435,
+          0.42
+        ],
+        [
+          2.0,
+          -9.735,
+          2.27
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Tier_7": {
+      "bounds": [
+        [
+          -6.166,
+          -11.21,
+          2.63
+        ],
+        [
+          1.6,
+          -10.76,
+          2.67
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_6_0.0": {
+      "bounds": [
+        [
+          -4.53,
+          -11.015,
+          2.27
+        ],
+        [
+          -4.47,
+          -10.955,
+          2.65
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_6_2.5": {
+      "bounds": [
+        [
+          -2.03,
+          -11.015,
+          2.27
+        ],
+        [
+          -1.97,
+          -10.955,
+          2.65
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_6_5.0": {
+      "bounds": [
+        [
+          0.47,
+          -11.015,
+          2.27
+        ],
+        [
+          0.53,
+          -10.955,
+          2.65
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_6_-1.0": {
+      "bounds": [
+        [
+          -5.54,
+          -10.375,
+          2.27
+        ],
+        [
+          -5.46,
+          -10.295,
+          2.63
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_6_-1.0": {
+      "bounds": [
+        [
+          -5.73,
+          -10.555,
+          2.62
+        ],
+        [
+          -5.27,
+          -10.115,
+          2.68
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_6_-1.0": {
+      "bounds": [
+        [
+          -5.72,
+          -10.165,
+          2.68
+        ],
+        [
+          -5.28,
+          -10.105,
+          3.1
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_6_1.0": {
+      "bounds": [
+        [
+          -3.54,
+          -10.375,
+          2.27
+        ],
+        [
+          -3.46,
+          -10.295,
+          2.63
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_6_1.0": {
+      "bounds": [
+        [
+          -3.73,
+          -10.555,
+          2.62
+        ],
+        [
+          -3.27,
+          -10.115,
+          2.68
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_6_1.0": {
+      "bounds": [
+        [
+          -3.72,
+          -10.165,
+          2.68
+        ],
+        [
+          -3.28,
+          -10.105,
+          3.1
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_6_2.9": {
+      "bounds": [
+        [
+          -1.64,
+          -10.375,
+          2.27
+        ],
+        [
+          -1.56,
+          -10.295,
+          2.63
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_6_2.9": {
+      "bounds": [
+        [
+          -1.83,
+          -10.555,
+          2.62
+        ],
+        [
+          -1.37,
+          -10.115,
+          2.68
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_6_2.9": {
+      "bounds": [
+        [
+          -1.82,
+          -10.165,
+          2.68
+        ],
+        [
+          -1.38,
+          -10.105,
+          3.1
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_6_4.8": {
+      "bounds": [
+        [
+          0.26,
+          -10.375,
+          2.27
+        ],
+        [
+          0.34,
+          -10.295,
+          2.63
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_6_4.8": {
+      "bounds": [
+        [
+          0.07,
+          -10.555,
+          2.62
+        ],
+        [
+          0.53,
+          -10.115,
+          2.68
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_6_4.8": {
+      "bounds": [
+        [
+          0.08,
+          -10.165,
+          2.68
+        ],
+        [
+          0.52,
+          -10.105,
+          3.1
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Riser_Tier_8": {
+      "bounds": [
+        [
+          -7.019,
+          -9.635,
+          0.42
+        ],
+        [
+          2.0,
+          -7.935,
+          2.53
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Tier_8": {
+      "bounds": [
+        [
+          -7.015,
+          -9.41,
+          2.89
+        ],
+        [
+          1.6,
+          -8.96,
+          2.93
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_7_-2.5": {
+      "bounds": [
+        [
+          -7.015,
+          -9.215,
+          2.53
+        ],
+        [
+          -6.97,
+          -9.155,
+          2.91
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_7_0.0": {
+      "bounds": [
+        [
+          -4.53,
+          -9.215,
+          2.53
+        ],
+        [
+          -4.47,
+          -9.155,
+          2.91
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_7_2.5": {
+      "bounds": [
+        [
+          -2.03,
+          -9.215,
+          2.53
+        ],
+        [
+          -1.97,
+          -9.155,
+          2.91
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Desk_Leg_7_5.0": {
+      "bounds": [
+        [
+          0.47,
+          -9.215,
+          2.53
+        ],
+        [
+          0.53,
+          -9.155,
+          2.91
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_7_-1.0": {
+      "bounds": [
+        [
+          -5.54,
+          -8.575,
+          2.53
+        ],
+        [
+          -5.46,
+          -8.495,
+          2.89
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_7_-1.0": {
+      "bounds": [
+        [
+          -5.73,
+          -8.755,
+          2.88
+        ],
+        [
+          -5.27,
+          -8.315,
+          2.94
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_7_-1.0": {
+      "bounds": [
+        [
+          -5.72,
+          -8.365,
+          2.94
+        ],
+        [
+          -5.28,
+          -8.305,
+          3.36
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_7_1.0": {
+      "bounds": [
+        [
+          -3.54,
+          -8.575,
+          2.53
+        ],
+        [
+          -3.46,
+          -8.495,
+          2.89
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_7_1.0": {
+      "bounds": [
+        [
+          -3.73,
+          -8.755,
+          2.88
+        ],
+        [
+          -3.27,
+          -8.315,
+          2.94
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_7_1.0": {
+      "bounds": [
+        [
+          -3.72,
+          -8.365,
+          2.94
+        ],
+        [
+          -3.28,
+          -8.305,
+          3.36
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_7_2.9": {
+      "bounds": [
+        [
+          -1.64,
+          -8.575,
+          2.53
+        ],
+        [
+          -1.56,
+          -8.495,
+          2.89
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_7_2.9": {
+      "bounds": [
+        [
+          -1.83,
+          -8.755,
+          2.88
+        ],
+        [
+          -1.37,
+          -8.315,
+          2.94
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_7_2.9": {
+      "bounds": [
+        [
+          -1.82,
+          -8.365,
+          2.94
+        ],
+        [
+          -1.38,
+          -8.305,
+          3.36
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Pedestal_7_4.8": {
+      "bounds": [
+        [
+          0.26,
+          -8.575,
+          2.53
+        ],
+        [
+          0.34,
+          -8.495,
+          2.89
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Seat_7_4.8": {
+      "bounds": [
+        [
+          0.07,
+          -8.755,
+          2.88
+        ],
+        [
+          0.53,
+          -8.315,
+          2.94
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Chair_Back_7_4.8": {
+      "bounds": [
+        [
+          0.08,
+          -8.365,
+          2.94
+        ],
+        [
+          0.52,
+          -8.305,
+          3.36
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Stage_Dais": {
+      "bounds": [
+        [
+          -11.0,
+          -26.385,
+          0.42
+        ],
+        [
+          2.0,
+          -23.385,
+          0.78
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Smart_Podium": {
+      "bounds": [
+        [
+          -2.45,
+          -24.935,
+          0.7
+        ],
+        [
+          -1.55,
+          -24.235,
+          1.8
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Podium_Mic": {
+      "bounds": [
+        [
+          -2.015,
+          -24.4,
+          1.7
+        ],
+        [
+          -1.985,
+          -24.37,
+          2.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Podium_Seal": {
+      "bounds": [
+        [
+          -2.175,
+          -24.955,
+          1.075
+        ],
+        [
+          -1.825,
+          -24.935,
+          1.425
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Blackboard_Frame": {
+      "bounds": [
+        [
+          -10.0,
+          -26.365,
+          1.3
+        ],
+        [
+          1.0,
+          -26.305,
+          3.5
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Blackboard_Panel_1": {
+      "bounds": [
+        [
+          -8.475,
+          -26.32,
+          1.4
+        ],
+        [
+          -6.125,
+          -26.29,
+          3.4
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Blackboard_Panel_2": {
+      "bounds": [
+        [
+          -5.975,
+          -26.32,
+          1.4
+        ],
+        [
+          -3.625,
+          -26.29,
+          3.4
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Blackboard_Panel_3": {
+      "bounds": [
+        [
+          -3.475,
+          -26.32,
+          1.4
+        ],
+        [
+          -1.125,
+          -26.29,
+          3.4
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Blackboard_Panel_4": {
+      "bounds": [
+        [
+          -0.975,
+          -26.32,
+          1.4
+        ],
+        [
+          1.375,
+          -26.29,
+          3.4
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Equation_1": {
+      "bounds": [
+        [
+          0.01,
+          -0.055,
+          0.0
+        ],
+        [
+          1.46,
+          0.175,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Screen_Housing_-7.5": {
+      "bounds": [
+        [
+          -8.4,
+          -26.41,
+          3.575
+        ],
+        [
+          -5.6,
+          -26.26,
+          3.725
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Screen_Display_-7.5": {
+      "bounds": [
+        [
+          -8.3,
+          -26.325,
+          2.2
+        ],
+        [
+          -5.7,
+          -26.305,
+          3.6
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Screen_Housing_-2.5": {
+      "bounds": [
+        [
+          -3.4,
+          -26.41,
+          3.575
+        ],
+        [
+          -0.6,
+          -26.26,
+          3.725
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Screen_Display_-2.5": {
+      "bounds": [
+        [
+          -3.3,
+          -26.325,
+          2.2
+        ],
+        [
+          -0.7,
+          -26.305,
+          3.6
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Stage_Spotlight": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Light_-8.0_-18.0": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Light_-8.0_-12.0": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Light_-8.0_-6.0": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Light_-5.0_-18.0": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Light_-5.0_-12.0": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Light_-5.0_-6.0": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Light_-2.0_-18.0": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Light_-2.0_-12.0": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Light_-2.0_-6.0": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_Lib_Floor_Terrazzo": {
+      "bounds": [
+        [
+          -4.9,
+          -13.385,
+          8.0
+        ],
+        [
+          15.1,
+          8.615,
+          8.05
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_Lib_Wall_East": {
+      "bounds": [
+        [
+          15.1,
+          -13.385,
+          8.055
+        ],
+        [
+          15.3,
+          8.615,
+          11.155
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_Lib_Wall_South": {
+      "bounds": [
+        [
+          -2.362,
+          -13.585,
+          8.055
+        ],
+        [
+          15.1,
+          -13.385,
+          11.155
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_Lib_Wall_North": {
+      "bounds": [
+        [
+          4.546,
+          8.615,
+          8.055
+        ],
+        [
+          15.1,
+          8.815,
+          11.155
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_Lib_Ceiling": {
+      "bounds": [
+        [
+          -4.9,
+          -13.385,
+          11.105
+        ],
+        [
+          15.1,
+          8.615,
+          11.205
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_Lib_Stack_1": {
+      "bounds": [
+        [
+          7.9,
+          -10.335,
+          8.055
+        ],
+        [
+          13.9,
+          -9.435,
+          10.555
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_Lib_Stack_2": {
+      "bounds": [
+        [
+          7.9,
+          -6.135,
+          8.055
+        ],
+        [
+          13.9,
+          -5.235,
+          10.555
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_Lib_Stack_3": {
+      "bounds": [
+        [
+          7.9,
+          -1.935,
+          8.055
+        ],
+        [
+          13.9,
+          -1.035,
+          10.555
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_Lib_Stack_4": {
+      "bounds": [
+        [
+          7.9,
+          2.265,
+          8.055
+        ],
+        [
+          13.9,
+          3.165,
+          10.555
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_Lib_Ceiling_-5.0_8.0": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_Lib_Ceiling_-5.0_16.0": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_Lib_Ceiling_-5.0_24.0": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_Lib_Ceiling_0.0_8.0": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_Lib_Ceiling_0.0_16.0": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_Lib_Ceiling_0.0_24.0": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_Lib_Ceiling_5.0_8.0": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_Lib_Ceiling_5.0_16.0": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_Lib_Ceiling_5.0_24.0": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_BB_Spot_-8.5": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_BB_Spot_-6.0": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_BB_Spot_-3.5": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_BB_Spot_-1.0": {
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Equation_2": {
+      "bounds": [
+        [
+          0.002,
+          -0.055,
+          0.0
+        ],
+        [
+          2.073,
+          0.175,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Equation_3": {
+      "bounds": [
+        [
+          0.002,
+          -0.055,
+          0.0
+        ],
+        [
+          5.954,
+          0.167,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_175_Equation_4": {
+      "bounds": [
+        [
+          0.002,
+          -0.055,
+          0.0
+        ],
+        [
+          2.586,
+          0.172,
+          0.0
+        ]
+      ],
+      "render_hidden": true
+    },
+    "MATH_SP_Roof_Roof_Membrane": {
+      "bounds": [
+        [
+          -5.3,
+          -28.15,
+          33.0
+        ],
+        [
+          17.1,
+          14.5,
+          37.1
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_Roof_Roof_Curb_Light": {
+      "bounds": [
+        [
+          -2.35,
+          -19.25,
+          37.1
+        ],
+        [
+          14.2,
+          5.85,
+          37.25
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_Roof_HVAC_White": {
+      "bounds": [
+        [
+          4.25,
+          -18.0,
+          37.1
+        ],
+        [
+          7.65,
+          3.75,
+          39.6
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_Roof_HVAC_Top_Dark": {
+      "bounds": [
+        [
+          4.3,
+          -23.3,
+          37.1
+        ],
+        [
+          7.6,
+          3.5,
+          39.65
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_Ground_Precast_White": {
+      "bounds": [
+        [
+          -10.8,
+          -27.05,
+          0.0
+        ],
+        [
+          18.55,
+          18.08,
+          4.4
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_Ground_Glass_Tinted": {
+      "bounds": [
+        [
+          -10.75,
+          -21.56,
+          0.0
+        ],
+        [
+          16.55,
+          18.08,
+          3.4
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_Ground_Aluminum_Clear_Anodized": {
+      "bounds": [
+        [
+          -10.87,
+          -21.55,
+          0.0
+        ],
+        [
+          16.545,
+          18.11,
+          3.4
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_Ground_Roof_Curb_Light": {
+      "bounds": [
+        [
+          17.35,
+          -27.05,
+          0.0
+        ],
+        [
+          17.75,
+          -21.46,
+          0.55
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_Ground_Int_Ceiling_Lit": {
+      "bounds": [
+        [
+          -10.7,
+          -24.0,
+          2.89
+        ],
+        [
+          17.35,
+          18.08,
+          3.59
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_Ground_Floor_Terrazzo": {
+      "bounds": [
+        [
+          -10.75,
+          -24.0,
+          0.003
+        ],
+        [
+          17.35,
+          18.08,
+          0.004
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_Ground_Int_Wall_Light": {
+      "bounds": [
+        [
+          -5.55,
+          -24.0,
+          0.0
+        ],
+        [
+          17.35,
+          12.4,
+          3.59
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_Ground_Paving_Concrete": {
+      "bounds": [
+        [
+          -7.15,
+          -27.05,
+          0.004
+        ],
+        [
+          18.58,
+          13.35,
+          0.004
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_Ground_Glass_Hopper": {
+      "bounds": [
+        [
+          -8.45,
+          11.8,
+          0.6
+        ],
+        [
+          -7.85,
+          11.8,
+          2.6
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_Ground_Frame_White": {
+      "bounds": [
+        [
+          -10.5,
+          11.89,
+          2.2
+        ],
+        [
+          -10.3,
+          11.96,
+          2.45
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_Ground_Roof_Membrane_Grey": {
+      "bounds": [
+        [
+          -10.8,
+          8.95,
+          3.65
+        ],
+        [
+          -5.55,
+          11.95,
+          3.65
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_Ground_Metal_Dark": {
+      "bounds": [
+        [
+          -10.81,
+          8.94,
+          3.65
+        ],
+        [
+          -5.55,
+          11.96,
+          3.7
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_Ground_Roof_Membrane": {
+      "bounds": [
+        [
+          -2.64,
+          14.75,
+          4.4
+        ],
+        [
+          15.0,
+          18.08,
+          4.4
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_Breezeway_Soffit_White": {
+      "bounds": [
+        [
+          -5.55,
+          -21.46,
+          3.6
+        ],
+        [
+          17.35,
+          6.87,
+          3.6
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_Breezeway_Paving_Concrete": {
+      "bounds": [
+        [
+          -5.55,
+          -21.46,
+          0.004
+        ],
+        [
+          17.35,
+          6.87,
+          0.004
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_Breezeway_Downlight": {
+      "bounds": [
+        [
+          -3.9,
+          -20.12,
+          3.595
+        ],
+        [
+          15.72,
+          4.12,
+          3.595
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_Breezeway_Precast_White": {
+      "bounds": [
+        [
+          -2.88,
+          -17.28,
+          0.0
+        ],
+        [
+          14.64,
+          1.89,
+          3.6
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_Breezeway_Brick_Joint_Dark": {
+      "bounds": [
+        [
+          -2.883,
+          -17.283,
+          0.894
+        ],
+        [
+          14.643,
+          1.893,
+          2.706
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_LowWings_Roof_Membrane_Grey": {
+      "bounds": [
+        [
+          -18.815,
+          -33.708,
+          3.7
+        ],
+        [
+          12.668,
+          -21.46,
+          5.05
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_SP_LowWings_Roof_Membrane": {
+      "bounds": [
+        [
+          -2.204,
+          -33.582,
+          4.45
+        ],
+        [
+          14.138,
+          33.385,
+          5.85
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_2026_Library_Group_Tables": {
+      "bounds": [
+        [
+          3.4,
+          -4.5,
+          8.085
+        ],
+        [
+          5.8,
+          -1.1,
+          8.865
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_2026_Library_Group_Seats": {
+      "bounds": [
+        [
+          3.75,
+          -5.06,
+          8.075
+        ],
+        [
+          5.45,
+          -0.54,
+          9.225
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_2026_Library_Carrel_Desks": {
+      "bounds": [
+        [
+          -4.34,
+          -5.26,
+          8.115
+        ],
+        [
+          -2.76,
+          4.31,
+          9.375
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_2026_Library_Carrel_Seats": {
+      "bounds": [
+        [
+          -3.79,
+          -5.91,
+          8.075
+        ],
+        [
+          -3.31,
+          3.25,
+          9.185
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_2026_Library_Curved_Carrel_Screens": {
+      "bounds": [
+        [
+          -4.33,
+          -4.148,
+          8.105
+        ],
+        [
+          -2.77,
+          4.608,
+          9.355
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_2026_Third_Floor_Core_Connector": {
+      "bounds": [
+        [
+          3.875,
+          -22.71,
+          8.052
+        ],
+        [
+          5.125,
+          -7.09,
+          8.07
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_2026_Typical_Floor_02": {
+      "bounds": [
+        [
+          -5.25,
+          -28.1,
+          4.422
+        ],
+        [
+          17.05,
+          14.45,
+          4.582
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_2026_Typical_Floor_03": {
+      "bounds": [
+        [
+          -5.25,
+          -28.1,
+          7.867
+        ],
+        [
+          17.05,
+          14.45,
+          8.027
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_2026_Typical_Floor_04": {
+      "bounds": [
+        [
+          -5.25,
+          -28.1,
+          11.311
+        ],
+        [
+          17.05,
+          14.45,
+          11.471
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_2026_Typical_Floor_05": {
+      "bounds": [
+        [
+          -5.25,
+          -28.1,
+          14.755
+        ],
+        [
+          17.05,
+          14.45,
+          14.915
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_2026_Typical_Floor_06": {
+      "bounds": [
+        [
+          -5.25,
+          -28.1,
+          18.199
+        ],
+        [
+          17.05,
+          14.45,
+          18.359
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_2026_Typical_Floor_07": {
+      "bounds": [
+        [
+          -5.25,
+          -28.1,
+          21.644
+        ],
+        [
+          17.05,
+          14.45,
+          21.804
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_2026_Typical_Floor_08": {
+      "bounds": [
+        [
+          -5.25,
+          -28.1,
+          25.088
+        ],
+        [
+          17.05,
+          14.45,
+          25.248
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_2026_Typical_Floor_09": {
+      "bounds": [
+        [
+          -5.25,
+          -28.1,
+          28.532
+        ],
+        [
+          17.05,
+          14.45,
+          28.692
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_2026_Typical_Floor_10": {
+      "bounds": [
+        [
+          -2.3,
+          -28.1,
+          32.19
+        ],
+        [
+          14.15,
+          14.45,
+          32.35
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_2026_Third_Floor_Elevator_Frames": {
+      "bounds": [
+        [
+          3.16,
+          -22.76,
+          8.095
+        ],
+        [
+          7.64,
+          -22.64,
+          10.525
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_2026_Third_Floor_Elevator_Doors": {
+      "bounds": [
+        [
+          3.29,
+          -22.78,
+          8.155
+        ],
+        [
+          7.51,
+          -22.72,
+          10.355
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_2026_Third_Floor_Stair_Treads": {
+      "bounds": [
+        [
+          -0.775,
+          -23.605,
+          8.075
+        ],
+        [
+          11.375,
+          12.905,
+          11.015
+        ]
+      ],
+      "render_hidden": false
+    },
+    "MATH_2026_Third_Floor_Stair_Guards": {
+      "bounds": [
+        [
+          -0.793,
+          -23.8,
+          8.85
+        ],
+        [
+          11.392,
+          13.1,
+          9.9
+        ]
+      ],
+      "render_hidden": false
+    }
+  }
+}
