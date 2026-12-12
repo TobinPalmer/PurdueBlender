@@ -1,0 +1,55 @@
+{
+  "asset_sha256": "8199925d3460870e50ce2b1517477050aebc071cb3d72d5159797ff98e62681a",
+  "blender": "5.3.0",
+  "official_asset_path": "modular/buildings/mechanical_engineering.blend",
+  "renders": [
+    {
+      "file": "final_views/cut_plan_z05_8.png",
+      "pixel_size": [
+        1008,
+        644
+      ],
+      "sha256": "ffc51fb13abf61542bb9e185e853eb628dce96f6130402817c3795bfa63e2e7f"
+    },
+    {
+      "file": "final_views/cut_plan_z10_0.png",
+      "pixel_size": [
+        1008,
+        644
+      ],
+      "sha256": "67c6e4272b602f77baacab811ed4defe675074c6b688b791293d1398cf54dfe5"
+    },
+    {
+      "file": "final_views/cut_plan_z14_0.png",
+      "pixel_size": [
+        1008,
+        644
+      ],
+      "sha256": "a60a747bacb46791c149bb10fee482673becb441d0cee4217f7d0c4fb29f24be"
+    },
+    {
+      "file": "final_views/int_1023_lower_entry.png",
+      "pixel_size": [
+        716,
+        448
+      ],
+      "sha256": "10d45d8193431c6eba491221783455486680527d7c0d6809048c61203739cc66"
+    },
+    {
+      "file": "final_views/int_1023_upper_landing.png",
+      "pixel_size": [
+        716,
+        448
+      ],
+      "sha256": "40061d7b6e471bb603107687355bc88c8c18e62700e3a1140a9fe5b0ea70b4ad"
+    },
+    {
+      "file": "final_views/rv_m20_portal_up.png",
+      "pixel_size": [
+        620,
+        744
+      ],
+      "sha256": "e81ad750fce2df452cafeae19f887f99e23a3a481419854a9d81f18560d8570c"
+    }
+  ]
+}

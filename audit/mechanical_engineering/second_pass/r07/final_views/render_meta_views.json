@@ -1,0 +1,120 @@
+{
+ "engine": "CYCLES",
+ "device": "CPU",
+ "denoiser": "OPENIMAGEDENOISE",
+ "view_transform": "AgX",
+ "sun": "3.5, 40 deg elevation from SW",
+ "world": "flat sky 1.0",
+ "scale": 0.56,
+ "views": [
+  {
+   "name": "int_1023_lower_entry",
+   "type": "perspective",
+   "eye": [
+    5.020889759063721,
+    32.148643493652344,
+    4.900000095367432
+   ],
+   "target": [
+    8.844159126281738,
+    27.847713470458984,
+    5.550000190734863
+   ],
+   "lens_mm": 19,
+   "exposure": 2.0,
+   "samples": 8,
+   "level_camera": true,
+   "shift_y": 0.0596,
+   "res": [
+    716,
+    448
+   ]
+  },
+  {
+   "name": "int_1023_upper_landing",
+   "type": "perspective",
+   "eye": [
+    11.506884574890137,
+    24.599653244018555,
+    6.599999904632568
+   ],
+   "target": [
+    7.576194763183594,
+    29.3944091796875,
+    4.75
+   ],
+   "lens_mm": 19,
+   "exposure": 2.0,
+   "samples": 8,
+   "level_camera": true,
+   "shift_y": -0.1575,
+   "res": [
+    716,
+    448
+   ]
+  },
+  {
+   "name": "cut_plan_z05_8",
+   "type": "cutaway_ortho",
+   "plane_point": [
+    0.0,
+    0.0,
+    5.800000190734863
+   ],
+   "removed_side_normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "camera_dir": "top",
+   "ortho_scale": 118,
+   "samples": 8,
+   "res": [
+    1008,
+    644
+   ]
+  },
+  {
+   "name": "cut_plan_z10_0",
+   "type": "cutaway_ortho",
+   "plane_point": [
+    0.0,
+    0.0,
+    10.0
+   ],
+   "removed_side_normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "camera_dir": "top",
+   "ortho_scale": 118,
+   "samples": 8,
+   "res": [
+    1008,
+    644
+   ]
+  },
+  {
+   "name": "cut_plan_z14_0",
+   "type": "cutaway_ortho",
+   "plane_point": [
+    0.0,
+    0.0,
+    14.0
+   ],
+   "removed_side_normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "camera_dir": "top",
+   "ortho_scale": 118,
+   "samples": 8,
+   "res": [
+    1008,
+    644
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "engine": "CYCLES CPU",
+ "denoiser": "OIDN",
+ "view_transform": "AgX",
+ "views": [
+  {
+   "name": "rv_m20_portal_up",
+   "eye": [
+    3.7478299140930176,
+    48.496925354003906,
+    1.5
+   ],
+   "target": [
+    8.869964599609375,
+    48.55813980102539,
+    10.0
+   ],
+   "lens": 22,
+   "exposure": 0.0,
+   "samples": 24
+  }
+ ]
+}
