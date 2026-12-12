@@ -1,0 +1,464 @@
+{
+  "asset_sha256": "f3e306073fe90dc1af517ad5e65ce442a070b47c766efb676dcefa164b3d3d3c",
+  "review_note": "Faces of the west elevator door are around x = -759.84 m. Samples extend 0.16\u20131.36 m in front of it across the leaf width.",
+  "floor_threshold_z_m": {
+    "F1": 0.08,
+    "F2": 4.57
+  },
+  "probes": {
+    "F1": [
+      {
+        "xy_m": [
+          -760.0,
+          -473.9
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -760.0,
+          -473.68
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -760.0,
+          -473.48
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -760.0,
+          -473.28
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -760.0,
+          -473.06
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -760.2,
+          -473.9
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -760.2,
+          -473.68
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -760.2,
+          -473.48
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -760.2,
+          -473.28
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -760.2,
+          -473.06
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -760.5,
+          -473.9
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -760.5,
+          -473.68
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -760.5,
+          -473.48
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -760.5,
+          -473.28
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -760.5,
+          -473.06
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -760.8,
+          -473.9
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -760.8,
+          -473.68
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -760.8,
+          -473.48
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -760.8,
+          -473.28
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -760.8,
+          -473.06
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -761.2,
+          -473.9
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -761.2,
+          -473.68
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -761.2,
+          -473.48
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -761.2,
+          -473.28
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      },
+      {
+        "xy_m": [
+          -761.2,
+          -473.06
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": true
+      }
+    ],
+    "F2": [
+      {
+        "xy_m": [
+          -760.0,
+          -473.9
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -760.0,
+          -473.68
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -760.0,
+          -473.48
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -760.0,
+          -473.28
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -760.0,
+          -473.06
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -760.2,
+          -473.9
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -760.2,
+          -473.68
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -760.2,
+          -473.48
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -760.2,
+          -473.28
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -760.2,
+          -473.06
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -760.5,
+          -473.9
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -760.5,
+          -473.68
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -760.5,
+          -473.48
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -760.5,
+          -473.28
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -760.5,
+          -473.06
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -760.8,
+          -473.9
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -760.8,
+          -473.68
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -760.8,
+          -473.48
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -760.8,
+          -473.28
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -760.8,
+          -473.06
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -761.2,
+          -473.9
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -761.2,
+          -473.68
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -761.2,
+          -473.48
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -761.2,
+          -473.28
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      },
+      {
+        "xy_m": [
+          -761.2,
+          -473.06
+        ],
+        "surface_z_m": 0.099,
+        "object": "Mann_Int_Architecture",
+        "near_threshold_elevation": false
+      }
+    ]
+  }
+}

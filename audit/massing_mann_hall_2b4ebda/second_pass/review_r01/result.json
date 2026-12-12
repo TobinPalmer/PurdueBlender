@@ -1,0 +1,351 @@
+{
+  "building_id": "massing_mann_hall_2b4ebda",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_mann_hall_2b4ebda.blend",
+  "asset_sha256": "f3e306073fe90dc1af517ad5e65ce442a070b47c766efb676dcefa164b3d3d3c",
+  "reviewer": "Independent Mann Hall visual reviewer (separate from the r01 builder)",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "reviewed_at": "2026-12-12T01:31:50+00:00",
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "evidence": [
+    "../sources/",
+    "../reference_index.json",
+    "../revision_r01/metadata.json",
+    "reopen.json",
+    "review_views.json",
+    "elevator_approach.json",
+    "../../../../research/second_pass/buildings/massing_mann_hall_2b4ebda/interior_layout.md",
+    "../../../../research/second_pass/buildings/massing_mann_hall_2b4ebda/coverage_matrix.md"
+  ],
+  "reviewed_views": {
+    "independent": [
+      "north.jpg",
+      "east.jpg",
+      "south.jpg",
+      "west.jpg",
+      "northeast.jpg",
+      "northwest.jpg",
+      "southeast.jpg",
+      "southwest.jpg",
+      "roof.jpg",
+      "rotunda.jpg",
+      "nw_stair.jpg",
+      "mezzanine.jpg",
+      "elevator_pod.jpg",
+      "cornice_curtainwall.jpg"
+    ],
+    "saved_revision": [
+      "../revision_r01/renders/ext_01_ne_hero_p01.png",
+      "../revision_r01/renders/ext_02_west_nw_p02.png",
+      "../revision_r01/renders/ext_03_sw_step_p03.png",
+      "../revision_r01/renders/ext_04_north_canopy_p04.png",
+      "../revision_r01/renders/ext_05_se_aerial_a01.png",
+      "../revision_r01/renders/ext_06_south_pavilion.png",
+      "../revision_r01/renders/ext_07_east_courtyards.png",
+      "../revision_r01/renders/ext_08_nadir_roof_ortho.png",
+      "../revision_r01/renders/int_01_rotunda_drum_p05.png",
+      "../revision_r01/renders/int_02_nw_stair_p06.png",
+      "../revision_r01/renders/int_03_f2_bridge_p07.png",
+      "../revision_r01/renders/int_04_elev_cherry_pod_p08.png",
+      "../revision_r01/renders/int_05_nw_reception_plaque.png",
+      "../revision_r01/renders/int_06_mann160_conference.png",
+      "../revision_r01/renders/int_07_lab154_hypersonics.png",
+      "../revision_r01/renders/int_08_south_seminar_break.png",
+      "../revision_r01/renders/int_09_f1_mens_restroom.png",
+      "../revision_r01/renders/int_10_f2_pari_boardroom.png",
+      "../revision_r01/renders/int_11_f2_sw_clerestory.png",
+      "../revision_r01/renders/int_12_f2_rotunda_lookdown.png",
+      "../revision_r01/renders/cut_01_floor1.png",
+      "../revision_r01/renders/cut_02_floor2.png"
+    ]
+  },
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "evidence": [
+        "P01 north/east 2007",
+        "P02 west/NW",
+        "P03/P04 2009 source details",
+        "A01 2023 ortho"
+      ],
+      "views": [
+        "principal_contact.jpg",
+        "ext_pairs.jpg",
+        "cornice_curtainwall.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.11,
+          "reason": "North NE wing retains six by three lites, but the opening sits 0.52 m above the stone plinth in the model. P01 shows the glass surround immediately above the stone. The associated visible window height and brick apron are wrong."
+        },
+        {
+          "points": 0.05,
+          "reason": "The west W1/W2 frame, door and transom relationships are simplified even though the larger curtain wall and recessed slot rhythm is recognizable."
+        },
+        {
+          "points": 0.08,
+          "reason": "Deep east courts and close south-facing openings cannot be fully verified from the oblique and aerial coverage."
+        }
+      ],
+      "awarded": 2.76
+    },
+    "signature_features": {
+      "max": 2.5,
+      "evidence": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "A01",
+        "PLAN1"
+      ],
+      "views": [
+        "north.jpg",
+        "northwest.jpg",
+        "northeast.jpg",
+        "cornice_curtainwall.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.08,
+          "reason": "The built entrance canopy appears compact relative to the A01 footprint. The size modeled in the builder is smaller than the source measurement. The exact underside and post profiles are unphotographed."
+        },
+        {
+          "points": 0.07,
+          "reason": "Drum and sawtooth are recognizable, but finished mullion/coping relief and the characteristic layered drum and facade edges are visually plainer than P01/P02."
+        },
+        {
+          "points": 0.05,
+          "reason": "Current north wall signage and exterior entry service details are unverified. The small light-colored north wall element in the saved asset is not identifiable from the sources."
+        }
+      ],
+      "awarded": 2.3
+    },
+    "proportions_and_roof": {
+      "max": 2.0,
+      "evidence": [
+        "A01 and A02 orthophotos",
+        "D1 LiDAR calibration",
+        "PLAN1 roof/site plan"
+      ],
+      "views": [
+        "roof.jpg",
+        "southeast.jpg",
+        "northeast.jpg",
+        "ext_pairs.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.07,
+          "reason": "Main perimeter, roof steps and drum are consistent in the orthophoto. Smaller roof curbs, fittings and terminations are less resolved than the aerial and detail photography."
+        }
+      ],
+      "awarded": 1.93
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "evidence": [
+        "P01 in daylight",
+        "P02 west exposure",
+        "P04 curtain-wall background"
+      ],
+      "views": [
+        "cornice_curtainwall.jpg",
+        "ext_pairs.jpg",
+        "principal_contact.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.18,
+          "reason": "The exterior window and drum glass still read pale, broadly translucent and evenly lit. The photographs show substantially darker and stronger green-blue reflections, with clearer variation between shadow, reflection and views into rooms."
+        },
+        {
+          "points": 0.1,
+          "reason": "The composite metal panels show cloudy mottling and heavier surface grain than the photographed smooth satin finish. Masonry and stone hue are broadly recognizable but insufficiently varied."
+        },
+        {
+          "points": 0.05,
+          "reason": "Facade tint and white roof detail lose contrast between the documented silver, darker spandrels and glazing in several views."
+        }
+      ],
+      "awarded": 1.17
+    },
+    "consistency_and_cleanliness": {
+      "max": 1.0,
+      "evidence": [
+        "The four distinct dated exterior photos and 2023 orthophoto"
+      ],
+      "views": [
+        "principal_contact.jpg",
+        "ext_pairs.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.11,
+          "reason": "The north and west evidence supports key identities, but several matched image labels do not describe geometrically matched views, especially the P03 and P04 context photographs. Current eye-level south and concealed east areas remain weakly covered."
+        }
+      ],
+      "awarded": 0.89
+    }
+  },
+  "interior_criteria": {
+    "floor_levels_and_slabs": {
+      "max": 3.0,
+      "evidence": [
+        "Mann Hall interior layout floor datums",
+        "P05 and P07 mezzanine forms"
+      ],
+      "views": [
+        "rotunda.jpg",
+        "mezzanine.jpg",
+        "elevator_approach.json",
+        "../revision_r01/renders/cut_02_floor2.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.37,
+          "reason": "F2 elevator doors at nominal z4.57 open onto the atrium void with no landing. At 25 points 0.16\u20131.36 m from the door face, every downward ray reached F1 at z0.099 m. The 25 F1 controls all hit the F1 finish as expected."
+        },
+        {
+          "points": 0.08,
+          "reason": "The cutaways establish the main floor levels and open rotunda, with only partial verification of the remaining partition/slab transitions and stair landing paths."
+        }
+      ],
+      "awarded": 2.55
+    },
+    "layout_follows_evidence": {
+      "max": 3.0,
+      "evidence": [
+        "Purdue BEP 2026 room records",
+        "PLAN1",
+        "P05 through P08 interior photos"
+      ],
+      "views": [
+        "interior_other.jpg",
+        "mezzanine.jpg",
+        "elevator_pod.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.22,
+          "reason": "Room designations establish use but detailed or dated as-built layouts for research labs, offices, seminar/kitchen, boardroom and restrooms were not available. Their fit-out and many positions are estimates."
+        },
+        {
+          "points": 0.16,
+          "reason": "The central rotunda, lobby and bridge are recognizable, but the placement and grouping of the pod windows and collaboration furniture do not match the visible source configurations closely."
+        }
+      ],
+      "awarded": 2.62
+    },
+    "signature_interior_spaces": {
+      "max": 2.0,
+      "evidence": [
+        "P05 rotunda",
+        "P06 open stair",
+        "P07 bridge",
+        "P08 cherry pod"
+      ],
+      "views": [
+        "rotunda.jpg",
+        "nw_stair.jpg",
+        "mezzanine.jpg",
+        "elevator_pod.jpg",
+        "int_pairs.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.16,
+          "reason": "The actual slate wall has luminous, strongly colored segmented strips, varied inactive strips and framed recesses. The model has shorter uniform bright strips and a simpler wall arrangement."
+        },
+        {
+          "points": 0.14,
+          "reason": "P08 shows the darker curved cherry pod with a continuous group of narrow glazed bays and explicitly articulated frame rods. In r01 the pod reads pale with separated sparse window patches."
+        },
+        {
+          "points": 0.17,
+          "reason": "The distinctive open brushed metal mesh encircles the real balcony and stair. The rendered r01 infill reads as continuous white/frosted panels, and the photographed stair and bridge silhouettes and furniture proportions are more clearly articulated."
+        }
+      ],
+      "awarded": 1.53
+    },
+    "materials_ceilings_lighting_glazing": {
+      "max": 2.0,
+      "evidence": [
+        "P05\u2013P08",
+        "P02 through-glazing view"
+      ],
+      "views": [
+        "int_pairs.jpg",
+        "rotunda.jpg",
+        "mezzanine.jpg",
+        "elevator_pod.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.14,
+          "reason": "The photographed slate is charcoal and shows reflective, textured variation. The r01 feature wall looks substantially paler, though the finish geometry is plausible."
+        },
+        {
+          "points": 0.12,
+          "reason": "The mezzanine carpet uses large areas of pale abstract blobs, whereas the photographed finish is a dense angular rectilinear interlock of tan, brown and slate-blue."
+        },
+        {
+          "points": 0.12,
+          "reason": "Interior color balance and light distribution flatten photographed dark-to-light contrast in the glass and circulation spaces. The plant and textile finish in P07 reads more detailed than the model."
+        }
+      ],
+      "awarded": 1.62
+    }
+  },
+  "findings": [
+    "Connect the F2 elevator threshold to an evidence-backed walkable F2 landing and verify the path to that landing in the saved geometry.",
+    "Correct the north NE wing ribbon window sill against the limestone datum and confirm canopy footprint lengths from A01.",
+    "Calibrate exterior glazing, visible lighting and satin aluminum to the real daylit P01 and P02 photographs.",
+    "Refine the rotunda's slate/LED sculpture, cherry pod glazing, stair/bridge mesh infill and angular mezzanine carpet against P05\u2013P08.",
+    "Gather direct east-court and south ground-level images and stronger current interior room plans or photographs."
+  ],
+  "uncertainties": [
+    "P01 predates the canopy. Aerial evidence supports its presence and outline but not its supports and soffit.",
+    "P03/P04 are context photographs. They cannot establish the hidden approach, south facade or north canopy details.",
+    "Room name/use records alone do not establish every room's current arrangement, equipment and finishes.",
+    "Basement and subterranean south dock remain the documented exclusions. The historically misidentified official photograph was excluded."
+  ],
+  "gates": {
+    "identity": {
+      "passed": true,
+      "findings": "Native Purdue and architect sources establish Mann Hall."
+    },
+    "reference_coverage": {
+      "passed": true,
+      "findings": "Evidence supports all broad visual categories; missing angles and room documentation limit the awarded points."
+    },
+    "no_unresolved_material_discrepancy": {
+      "passed": false,
+      "findings": "F2 elevator has no walkable landing; north wing glazing datum and several signature finishes differ from the photos."
+    },
+    "reopen": {
+      "passed": true,
+      "findings": "Exact saved SHA reopened independently under Blender 5.3.0."
+    },
+    "collection": {
+      "passed": true,
+      "findings": "Expected scene and export collection linked, with identity AssetRoot."
+    },
+    "portability": {
+      "passed": true,
+      "findings": "Zero external libraries, unpacked external images or materialless meshes. The eight image datablocks contain packed local paths."
+    },
+    "no_footprint_regression": {
+      "passed": true,
+      "findings": "Asset world-coordinate envelope and roof tier extents match the recorded asset contract and available orthophoto; this did not inspect master placement."
+    }
+  },
+  "max_score": 10,
+  "score": 9.05,
+  "score_unrounded": 9.05,
+  "interior_score": 8.32,
+  "interior_score_unrounded": 8.32,
+  "accepted": false
+}

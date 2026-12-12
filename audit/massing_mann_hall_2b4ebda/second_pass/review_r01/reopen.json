@@ -1,0 +1,105 @@
+{
+  "asset_sha256": "f3e306073fe90dc1af517ad5e65ce442a070b47c766efb676dcefa164b3d3d3c",
+  "blender_version": "5.3.0",
+  "saved_version": [
+    5,
+    3,
+    31
+  ],
+  "active_scene": "Building_massing_mann_hall_2b4ebda",
+  "named_scene_contains_export": true,
+  "export_collection": "Asset_massing_mann_hall_2b4ebda",
+  "objects": 29,
+  "mesh_objects": 6,
+  "external_libraries": [],
+  "packed_images": {
+    "MANN_Elev_Directory.png": {
+      "file": "//textures\\MANN_Elev_Directory.png",
+      "packed_paths": [
+        "//textures/MANN_Elev_Directory.png"
+      ]
+    },
+    "MANN_Exit_Sign.png": {
+      "file": "//textures\\MANN_Exit_Sign.png",
+      "packed_paths": [
+        "//textures/MANN_Exit_Sign.png"
+      ]
+    },
+    "MANN_F1_Blue_Carpet.png": {
+      "file": "//textures\\MANN_F1_Blue_Carpet.png",
+      "packed_paths": [
+        "//textures/MANN_F1_Blue_Carpet.png"
+      ]
+    },
+    "MANN_F2_Geo_Carpet.png": {
+      "file": "//textures\\MANN_F2_Geo_Carpet.png",
+      "packed_paths": [
+        "//textures/MANN_F2_Geo_Carpet.png"
+      ]
+    },
+    "MANN_Lobby_Plaque.png": {
+      "file": "//textures\\MANN_Lobby_Plaque.png",
+      "packed_paths": [
+        "//textures/MANN_Lobby_Plaque.png"
+      ]
+    },
+    "MANN_PARI_Screen.png": {
+      "file": "//textures\\MANN_PARI_Screen.png",
+      "packed_paths": [
+        "//textures/MANN_PARI_Screen.png"
+      ]
+    },
+    "MANN_Telemetry_Screen.png": {
+      "file": "//textures\\MANN_Telemetry_Screen.png",
+      "packed_paths": [
+        "//textures/MANN_Telemetry_Screen.png"
+      ]
+    },
+    "MANN_Whiteboard.png": {
+      "file": "//textures\\MANN_Whiteboard.png",
+      "packed_paths": [
+        "//textures/MANN_Whiteboard.png"
+      ]
+    }
+  },
+  "external_image_files": [],
+  "meshes_without_materials": [],
+  "asset_root_world_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "evaluated_mesh_bounds_m": [
+    [
+      -779.734130859375,
+      -519.2283935546875,
+      0.0026000000070780516
+    ],
+    [
+      -746.2298583984375,
+      -455.9672546386719,
+      15.456402778625488
+    ]
+  ]
+}
