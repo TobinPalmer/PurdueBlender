@@ -93,7 +93,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 51 | [Delta Tau Delta](modular/buildings/delta_tau_delta_e06b0b5.blend) | Tobin | **[10.0/10 (r07)](audit/delta_tau_delta_e06b0b5/second_pass/review_r07/result.json)** · [Gallery](finished_buildings/delta_tau_delta_e06b0b5/) |
 | 52 | [University Church](modular/buildings/massing_university_church_84b2a1b.blend) | Rossen | Remaining |
 | 53 | [Shoemaker Cooperative](modular/buildings/shoemaker_cooperative_2159ea4.blend) | Tobin | **[10.0/10 (r02)](audit/shoemaker_cooperative_2159ea4/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/shoemaker_cooperative_2159ea4/) |
-| 54 | Zeta Tau Alpha — **asset unavailable** (`modular/buildings/zeta_tau_alpha.blend`) | Rossen | Remaining |
+| 54 | [Zeta Tau Alpha](modular/buildings/zeta_tau_alpha.blend) | Rossen | Remaining |
 | 55 | [Phi Delta Theta](modular/buildings/phi_delta_theta_258cddd.blend) | Tobin | **[10.0/10 (r02)](audit/phi_delta_theta_258cddd/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/phi_delta_theta_258cddd/) |
 | 56 | [Purdue Lutheran Ministry](modular/buildings/massing_purdue_lutheran_ministry_5425b3c.blend) | Rossen | Remaining |
 | 57 | [Delta Sigma Phi](modular/buildings/house_860826641_2c90f97.blend) | Tobin | **[10.0/10 (r02)](audit/house_860826641_2c90f97/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_860826641_2c90f97/) |
