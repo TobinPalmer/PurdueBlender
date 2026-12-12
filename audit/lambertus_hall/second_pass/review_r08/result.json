@@ -1,0 +1,166 @@
+{
+  "building_id": "lambertus_hall",
+  "revision": "r08",
+  "asset_path": "modular/buildings/lambertus_hall.blend",
+  "asset_sha256": "b7421164bd8cb62b0309ddc696d52ac24796260f6c980b534cabcc2466583cea",
+  "baseline_sha256": "8ca98ad1bf8d2ee2c8aa38497a43d2869b921c6b20f61d00485a099fbe47e1c6",
+  "reviewer": "independent reviewer",
+  "reviewed_at": "2026-12-12T05:42:13.286731+00:00",
+  "scores_provisional": true,
+  "exterior": {
+    "score": 8.6,
+    "max_score": 10,
+    "criteria": {
+      "openings": {
+        "maximum": 3,
+        "awarded": 2.6,
+        "evidence": [
+          "ecn68_1340.jpg",
+          "render_r08/north_webcam_pose.jpg",
+          "r07 review north/west/east views"
+        ],
+        "deduction": "North arrangement broadly corresponds; east, south and per-floor counts not adequately verified."
+      },
+      "signature": {
+        "maximum": 2.5,
+        "awarded": 2.15,
+        "evidence": [
+          "ecn68_1340.jpg",
+          "render_r08/north_webcam_pose.jpg"
+        ],
+        "deduction": "Pale entrance surround present; remaining broad dark roof and heavy returns differ in appearance from source, exact thickness uncertain."
+      },
+      "proportions_roof": {
+        "maximum": 2,
+        "awarded": 1.8,
+        "evidence": [
+          "ecn68_1340.jpg",
+          "render_r08/north_webcam_pose.jpg"
+        ],
+        "deduction": "North massing broadly corresponds; whole roof and other facades not independently covered."
+      },
+      "materials_depth": {
+        "maximum": 1.5,
+        "awarded": 1.2,
+        "evidence": [
+          "ecn68_1340.jpg",
+          "render_r08/north_webcam_pose.jpg",
+          "r07 review west and east"
+        ],
+        "deduction": "North top still predominantly dark versus photo; glazing appearance varies and lighting does not match."
+      },
+      "whole_building": {
+        "maximum": 1,
+        "awarded": 0.85,
+        "evidence": [
+          "r07 review",
+          "comparison.json",
+          "data_comparison.json"
+        ],
+        "deduction": "Geometry continuity supports limited carry-forward; lacking full independent multi-view coverage."
+      }
+    }
+  },
+  "interior": {
+    "score": 7.85,
+    "max_score": 10,
+    "criteria": {
+      "layout": {
+        "maximum": 2,
+        "awarded": 1.6,
+        "evidence": [
+          "../sources/purdue_dedication_highbay_0067.jpg",
+          "render_r08/high_bay_cross.jpg",
+          "r07 review"
+        ],
+        "deduction": "High bay identifiable; remaining rooms and layout not comprehensively inspected."
+      },
+      "structure_ceiling": {
+        "maximum": 2.5,
+        "awarded": 2.0,
+        "evidence": [
+          "../sources/purdue_dedication_highbay_0067.jpg",
+          "render_r08/high_bay_cross.jpg",
+          "r08_inspect.json"
+        ],
+        "deduction": "Exposed deck and crane read plausibly; exact deck density and beam joins not established."
+      },
+      "fixtures_equipment": {
+        "maximum": 2,
+        "awarded": 1.55,
+        "evidence": [
+          "../sources/purdue_dedication_highbay_0067.jpg",
+          "render_r08/high_bay_cross.jpg",
+          "r08_inspect.json"
+        ],
+        "deduction": "Pendant surface contacts resolved against ribs; physical drop, support and other services remain unverified."
+      },
+      "materials_lighting": {
+        "maximum": 1.5,
+        "awarded": 1.2,
+        "evidence": [
+          "../sources/purdue_dedication_highbay_0067.jpg",
+          "render_r08/high_bay_cross.jpg"
+        ],
+        "deduction": "Viewpoint and illumination differ, limiting comparison; room material fidelity uncertain."
+      },
+      "coverage_consistency": {
+        "maximum": 2,
+        "awarded": 1.5,
+        "evidence": [
+          "r07 review",
+          "comparison.json"
+        ],
+        "deduction": "Alcove, teaching lab and other rooms remain approximate or unseen."
+      }
+    }
+  },
+  "evidence": [
+    "ecn68_1340.jpg",
+    "../sources/purdue_dedication_highbay_0067.jpg",
+    "render_r08/north_webcam_pose.jpg",
+    "render_r08/high_bay_cross.jpg",
+    "../r08/r07/north_webcam_pose.jpg",
+    "../r08/r07/high_bay_cross.jpg",
+    "r07_inspect.json",
+    "r08_inspect.json",
+    "comparison.json",
+    "data_comparison.json"
+  ],
+  "reviewed_views": [
+    "north elevated camera approximate pose",
+    "high bay cross approximate pose",
+    "r07 independent review findings (limited carry-forward)"
+  ],
+  "findings": [
+    "North portal front coping lightened but broad dark surface remains; investigate source geometry and material using matched close views.",
+    "Deck/pendant surface intersections present in r07 and absent in r08 for tested meshes; containment candidate check also found none.",
+    "Deck/beam intersections persist; possible structural joins, intent unverified.",
+    "Purdue photo shows suspended lights but cannot establish exact fixture drop or revised offsets.",
+    "East facade and other rooms require additional references and views."
+  ],
+  "uncertainties": [
+    "Camera, light and reflections differ between source and render.",
+    "Component collision and containment checks cover only named deck, pendant and beam mesh objects; they do not test all services or establish measured clearances and intent.",
+    "Geometry comparison rounds coordinates to 1e-6 and does not fully cover settings, dependencies or appearance.",
+    "No master alignment or integration assessed."
+  ],
+  "gates": {
+    "identity": "pass, bounded by photographed north facade and signage",
+    "exterior_reference_coverage": "fail: east and other views incomplete",
+    "material_exterior_discrepancies": "fail: north entrance roof appearance unresolved",
+    "interior_reference_coverage": "fail: several rooms not adequately photographed or independently inspected",
+    "interior_discrepancies": "fail: physical fixture and ceiling intent and room fidelity unresolved",
+    "saved_file_reopen": "pass: both exact assets in Blender 5.3.0",
+    "expected_collection": "pass: Asset_lambertus_hall",
+    "portable_dependencies": "partial: no linked libraries or unpacked FILE images; all other dependency types not audited",
+    "footprint_orientation_scale_regression": "partial: raw/evaluated geometry comparison supports unchanged meshes other than pendants; no master alignment verification",
+    "master_integration": "not assessed: coordinator/Tobin"
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "score": 8.6,
+  "exterior_score": 8.6,
+  "interior_score": 7.85
+}

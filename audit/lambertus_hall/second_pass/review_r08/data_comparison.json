@@ -1,0 +1,11 @@
+{
+  "object_added": [],
+  "object_removed": [],
+  "object_metadata_or_polygon_assignment_changed": [
+    "Exterior | parapet coping"
+  ],
+  "material_added": [],
+  "material_removed": [],
+  "material_nodes_or_basic_properties_changed": [],
+  "limits": "Partial fingerprints; modifier parameters, cameras, world, textures and other settings not fully compared."
+}
