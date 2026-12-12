@@ -1,7 +1,7 @@
-"""Mechanical Engineering second-pass rebuild, revision r06 (rank 2, Rossen; exterior and interior).
+"""Mechanical Engineering second-pass rebuild, revision r07 (rank 2, Rossen; exterior and interior).
 
 Run headless on the saved library, which it edits in place and saves:
-    blender -b <r05 asset copy.blend> --python modular/buildings/build_mechanical_engineering_second_pass_r06.py
+    blender -b <r06 asset copy.blend> --python modular/buildings/build_mechanical_engineering_second_pass_r07.py
 
 Assembled by audit/mechanical_engineering/second_pass/tools/assemble_r03.py from the Rossen local r5 builder
 (audit/mechanical_engineering/second_pass/rossen_local_2026-10-30/, r5 asset sha256 3fdad4c3...) and the r05 parts
@@ -19,8 +19,9 @@ What it does:
     2018 Indiana 3DEP LiDAR) and the r03 re-measured facade families; the detached RAIL block of r5 is dropped;
   - a full interior per wing (floor plates at the levels read from the sill/head lines, corridors, rooms, labs,
     classrooms, stairs, the Gatewood atrium with its balconies, columns, skylights and the Heavilon clock).
-r06 starts from the exact reviewed r05 library and recalibrates exterior openings, portal, roofs, and the
-photographed interior fixtures. See the r06 evidence notes for measurements and remaining uncertainties.
+r07 continues r06 with the 2025 historic bar room topology and a stepped link
+between the bar F1 and 1929 F1 at 1023. See the revision evidence notes for the
+underlying plan schematics and the geometric assumptions.
 
 All heights, opening sizes and estimated rooms are labelled in research/second_pass/buildings/mechanical_engineering/
 interior_layout.md and the dossier; nothing here is a survey value.
@@ -1041,13 +1042,9 @@ def build_1932(mb):
     # under a continuous stone head and sill (M01, M21, ren22_p01; widths estimated on the 2.10 m door frame)
     for k in (-0.95, 0.0, 0.95):
         extra.append((s_pc + k - 0.35, s_pc + k + 0.35, 13.2, 15.05, 0, None))
-    extra.append((s_pc - 1.05, s_pc + 1.05, 0.0, 5.15, 0, None, "void"))
-    # Rectangular jamb below the spring and a stepped arch aperture above it.
-    # The steps sit behind the stone soffit and the bronze fanlight frame.
-    for i in range(12):
-        za, zb = 5.15 + 1.11 * i / 12, 5.15 + 1.11 * (i + 1) / 12
-        hw = math.sqrt(1.11 ** 2 - (0.5 * (za + zb) - 5.15) ** 2)
-        extra.append((s_pc - hw, s_pc + hw, za, zb, 0, None, "void"))  # portal opening (built separately)
+    # Masonry opening behind the full limestone soffit. The stone and
+    # bronze fanlight supply the curved reveal without stepped masonry stubs.
+    extra.append((s_pc - 1.12, s_pc + 1.12, 0.0, 6.27, 0, None, "void"))
     facade(mb, A, B, 16.2, fam, openings_extra=extra, bands=old_bands, gaps=[(s_pc - 2.2, s_pc + 2.2)],
            gaps_z=8.0, bay_at=bay_at, pier_at=pier_at)
     for sg in (-1, 1):  # stone mullions of the triple window (M21)
@@ -2232,17 +2229,25 @@ def offices(a0, a1, kind="office", K=EK):
 # r04: mall-side rooms re-cut on PK (the r03 EK lines crossed the r04 mall windows at 19.16, 29.63, 40.10, 57.48 and
 # 64.54); F1 1057 (I32/I42) and its SW twin are sage-green collaboration rooms
 M_ROOMS = {
-    0: [(0.35, PK(5), "lab"), (PK(5), PK(11), "lab"), (PK(11), 46.3, "lab"), (46.3, 49.6, "elev"), (49.6, 52.2, "office"),
-        (52.2, 55.9, "hall"), (55.9, 58.92, "office"), (58.92, END_A, "lab")],
-    1: offices(0.35, PK(5), K=PK) + [(PK(5), PK(8), "class"), (PK(8), PK(11), "class"), (PK(11), 46.3, "class"),
+    # I10 mall side, southwest to northeast: G003, G009, G015 and G053.
+    # The schematic partitions are snapped to adjacent exterior piers.
+    0: [(0.35, PK(3), "lab"), (PK(3), PK(6), "lab"), (PK(6), PK(10), "lab"), (PK(10), 46.3, "lab"),
+        (46.3, 49.6, "elev"), (49.6, 52.2, "office"), (52.2, 55.9, "hall"),
+        (55.9, 58.92, "office"), (58.92, END_A, "lab")],
+    # I11 mall side, southwest to northeast: broad rooms 1003, 1009
+    # and 1015, followed by elevator/portal and collaboration rooms.
+    1: [(0.35, PK(2), "class"), (PK(2), PK(5), "class"), (PK(5), 46.3, "class"),
                                      (46.3, 49.6, "elev"), (49.6, 52.2, "collab"), (52.2, 55.9, "hall"),
                                      (55.9, 58.92, "collab"), (58.92, END_A, "office")],
-    2: offices(0.35, PK(8), K=PK) + [(PK(8), PK(11), "class"), (PK(11), 46.3, "class"), (46.3, 49.6, "elev"),
-                                     (49.6, 52.2, "office"), (52.2, 55.9, "hall"), (55.9, 58.92, "office"),
-                                     (58.92, END_A, "office")],
-    3: offices(0.35, PK(5), K=PK) + [(PK(5), PK(8), "class"), (PK(8), 46.3, "complab"), (46.3, 49.6, "elev"),
-                                     (49.6, 52.2, "office"), (52.2, 55.9, "hall"), (55.9, 58.92, "office"),
-                                     (58.92, END_A, "office")],
+    # I12 shows a broad 2007 group and broad 2051/2053 rooms
+    # among the small rooms; I13 shows the long 3021 room farther east.
+    2: offices(0.35, PK(2), K=PK) + [(PK(2), PK(4), "office"), (PK(4), PK(6), "class")]
+       + offices(PK(6), PK(8), K=PK) + [(PK(8), PK(10), "class"), (PK(10), 46.3, "class"),
+         (46.3, 49.6, "elev"), (49.6, 52.2, "office"), (52.2, 55.9, "hall"),
+         (55.9, 58.92, "office"), (58.92, END_A, "office")],
+    3: offices(0.35, PK(9), K=PK) + [(PK(9), 46.3, "complab"), (46.3, 49.6, "elev"),
+         (49.6, 52.2, "office"), (52.2, 55.9, "hall"), (55.9, 58.92, "office"),
+         (58.92, END_A, "office")],
 }
 # r04 (research REQ 12g): no second court stair - its bay EK(12)-EK(13) is a closed shaft / custodial room. F1 court
 # side per the lead's I11 sequence, snapped to the court piers (the lead's u values run ~1.2-1.5 m higher than this
@@ -2250,8 +2255,10 @@ M_ROOMS = {
 # wing, restroom core 1062/1064 with the I40 navy alcove at its NE corner, then the class behind the donor wall
 # (door moved past the donor wall: optional 4th item = door centre) and the offices.
 C_ROOMS = {
-    0: [(0.35, EK(3), "lab"), (EK(3), EK(4), "stair"), (EK(4), EK(7), "lab"), (EK(7), EK(12), "lab"),
-        (EK(12), EK(13), "shaft"), (EK(13), EK(14), "rest"), (EK(14), EK(15), "rest"), (EK(15), END_C, "lab")],
+    # I10 court side: G004, stair, long G010 and the smaller G020/G022 group.
+    0: [(0.35, EK(3), "lab"), (EK(3), EK(4), "stair"), (EK(4), EK(8), "lab"),
+        (EK(8), EK(10), "lab"), (EK(10), EK(12), "lab"), (EK(12), EK(13), "shaft"),
+        (EK(13), EK(14), "rest"), (EK(14), EK(15), "rest"), (EK(15), END_C, "lab")],
     1: offices(0.35, EK(3)) + [(EK(3), EK(4), "stair"), (EK(4), EK(6), "class"), (EK(6), EK(9), "class"),
                                (EK(9), EK(11), "lab"), (EK(11), EK(12), "corr"), (EK(12), EK(15), "core"),
                                (EK(15), EK(17), "class", EK(17) - 1.0)] + offices(EK(17), END_C),
@@ -2568,7 +2575,9 @@ def build_bar_interior(mb):
                         continue   # back wall of Classroom 1130 (tiered floor, ceiling 7.3): rows b and 1 bricked
                     if lab in ("b", "1", "2") and zb <= cov - 0.3 and u0 + 0.05 <= uc - w / 2 and uc + w / 2 <= u1 - 0.05:
                         wins.append((uc - w / 2, uc + w / 2, za, zb, r[4], r[5]))
-        party(mb, A, t, out, u0, u1, 0.0, cov, "int_wall_gw" if gw else "int_wall", "int_wall", wins)
+        links = [(max(u0 + 0.03, EK(11) + 0.10), min(u1 - 0.03, EK(12) - 0.10), 5.0, 7.18)]
+        cased = [h for h in links if not gw and h[1] - h[0] > 1.6 and h[3] <= cov]
+        party(mb, A, t, out, u0, u1, 0.0, cov, "int_wall_gw" if gw else "int_wall", "int_wall", wins, cased)
     A, t, out, L = _edge(uv(0, 0), uv(0, 19.55))   # SW end behind Gatewood: corridor openings at G and F2
     for (s0, s1, cov) in runs(A, t, out, L):
         if cov <= 0.0:
@@ -2647,24 +2656,23 @@ def bar_features(mb):
 
 
 def connector_1023(mb, F, a0, b0, a1, b1, z0, z1):
-    """r04 (research REQ 12g, I11 plan p13): connector 1023 from the bar corridor through the court-side rooms toward
-    the 1929 wing. The 1929 floor 1 is 1.55 m higher; that level change is not modelled: the connector ends at a
-    closed oak pair on the court party wall. a0 / a1 = partition lines, b0..b1 = corridor wall face to party wall."""
+    """I11: through link to the 1929 cross-corridor, rising 1.55 m across the modeled floors."""
     c0, c1 = a0 + 0.075, a1 - 0.075
-    F.box(mb, "terrazzo_check", c0, b0, c1, b1, z0, z0 + 0.008, skip=("bottom",))
-    F.box(mb, "ceil_corr", c0, b0, c1, b1, z1 - 0.012, z1 - 0.004, skip=("top", "f0", "f1", "f2", "f3"))
+    z_to = 5.0
+    step_start, step_end = b0 + 0.75, b0 + 3.90
+    F.box(mb, "terrazzo_check", c0, b0, c1, step_start, z0, z0 + 0.008, skip=("bottom",))
+    flight(mb, F, c0, step_start, c1, step_end, z0, z_to)
+    F.box(mb, "int_white", c0, step_end, c1, 19.55, z_to - 0.22, z_to,
+          fm={"top": "terrazzo"})
+    for u in (c0 + 0.075, c1 - 0.075):
+        sband(mb, F, "steel", u - 0.024, u + 0.024, step_start, z0, step_end, z_to, 0.89, 0.94)
+        sband(mb, F, "steel", u - 0.024, u + 0.024, step_end, z_to, b1, z_to, 0.89, 0.94)
+    F.box(mb, "ceil_corr", c0, b0, c1, b1, z1 - 0.012, z1 - 0.004,
+          skip=("top", "f0", "f1", "f2", "f3"))
     for k in range(3):
         cb = b0 + (b1 - b0) * (k + 0.5) / 3
-        F.box(mb, "led_slot", c0 + 0.3, cb - 0.05, c1 - 0.3, cb + 0.05, z1 - 0.017, z1 - 0.012, skip=("top",))
-    m = (a0 + a1) / 2
-    for l0, l1 in ((m - 0.865, m - 0.005), (m + 0.005, m + 0.865)):
-        lc = (l0 + l1) / 2
-        for (sa, sb, za, zb) in rect_fill(l0, l1, z0, z0 + 2.16, [(lc - 0.15, lc + 0.15, z0 + 0.55, z0 + 1.95)]):
-            F.box(mb, "oak_door", sa, b1 - 0.05, sb, b1 - 0.006, za, zb)
-        F.box(mb, "rail_glass", lc - 0.15, b1 - 0.034, lc + 0.15, b1 - 0.022, z0 + 0.55, z0 + 1.95)
-    for s in (m - 0.915, m + 0.865):
-        F.box(mb, "frame_grey", s, b1 - 0.07, s + 0.05, b1, z0, z0 + 2.16)
-    F.box(mb, "frame_grey", m - 0.915, b1 - 0.07, m + 0.915, b1, z0 + 2.16, z0 + 2.22)
+        F.box(mb, "led_slot", c0 + 0.3, cb - 0.05, c1 - 0.3, cb + 0.05,
+              z1 - 0.017, z1 - 0.012, skip=("top",))
 
 
 def core_f1(mb, F, a0, b0, a1, b1, z0, z1):
@@ -4097,8 +4105,8 @@ def main():
         ob.location = loc
         ob.rotation_euler = (math.pi / 2, spin[0] if spin else 0.0, h)   # r04: optional in-plane spin (clock)
         ob.data.materials.append(M.get(mk) or M["letter"])
-    root["revision"] = "r06"
-    root["evidence"] = "Mechanical Engineering r06: M02 M16 M17 M20 M21 M24 I14 I15 I18 I27"
+    root["revision"] = "r07"
+    root["evidence"] = "Mechanical Engineering r07: r06 exterior and I10 to I13 as-built interior topology"
     n_mesh = sum(1 for o in coll.all_objects if o.type == "MESH")
     print(PFX + "DONE", len(coll.all_objects), "objects", n_mesh, "meshes", n_int, "interior objects,",
           len(sub.objects), "superseded first-pass interior objects kept hidden")

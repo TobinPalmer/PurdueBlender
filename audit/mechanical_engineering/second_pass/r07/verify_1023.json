@@ -1,0 +1,115 @@
+{
+  "asset_sha256": "8199925d3460870e50ce2b1517477050aebc071cb3d72d5159797ff98e62681a",
+  "blender_version": "5.3.0",
+  "coordinate_frame": "building bar u, v and Z in meters",
+  "opening_ray": {
+    "start_v_m": 19.1,
+    "direction": "+v",
+    "distance_m": 1.65,
+    "probes": [
+      {
+        "u_m": 40.45,
+        "z_m": 5.23,
+        "collision": false
+      },
+      {
+        "u_m": 40.45,
+        "z_m": 5.85,
+        "collision": false
+      },
+      {
+        "u_m": 40.45,
+        "z_m": 6.93,
+        "collision": false
+      },
+      {
+        "u_m": 41.85,
+        "z_m": 5.23,
+        "collision": false
+      },
+      {
+        "u_m": 41.85,
+        "z_m": 5.85,
+        "collision": false
+      },
+      {
+        "u_m": 41.85,
+        "z_m": 6.93,
+        "collision": false
+      },
+      {
+        "u_m": 43.2,
+        "z_m": 5.23,
+        "collision": false
+      },
+      {
+        "u_m": 43.2,
+        "z_m": 5.85,
+        "collision": false
+      },
+      {
+        "u_m": 43.2,
+        "z_m": 6.93,
+        "collision": false
+      }
+    ]
+  },
+  "vertical_rays": {
+    "u_m": 41.85,
+    "start_z_m": 6.0,
+    "direction": "-z",
+    "distance_m": 3.2,
+    "hits": [
+      {
+        "v_m": 11.8,
+        "z_m": 3.458,
+        "source_object": "ME_SP_Interior_1932_Bar_terrazzo_check"
+      },
+      {
+        "v_m": 12.4,
+        "z_m": 3.622,
+        "source_object": "ME_SP_Interior_1932_Bar_terrazzo"
+      },
+      {
+        "v_m": 13.0,
+        "z_m": 3.967,
+        "source_object": "ME_SP_Interior_1932_Bar_terrazzo"
+      },
+      {
+        "v_m": 13.8,
+        "z_m": 4.311,
+        "source_object": "ME_SP_Interior_1932_Bar_terrazzo"
+      },
+      {
+        "v_m": 14.75,
+        "z_m": 4.828,
+        "source_object": "ME_SP_Interior_1932_Bar_terrazzo"
+      },
+      {
+        "v_m": 15.6,
+        "z_m": 5.0,
+        "source_object": "ME_SP_Interior_1932_Bar_terrazzo"
+      },
+      {
+        "v_m": 17.0,
+        "z_m": 5.0,
+        "source_object": "ME_SP_Interior_1932_Bar_terrazzo"
+      },
+      {
+        "v_m": 19.05,
+        "z_m": 5.0,
+        "source_object": "ME_SP_Interior_1932_Bar_terrazzo"
+      },
+      {
+        "v_m": 19.6,
+        "z_m": 5.008,
+        "source_object": "ME_SP_Interior_1929_terrazzo"
+      },
+      {
+        "v_m": 20.2,
+        "z_m": 5.008,
+        "source_object": "ME_SP_Interior_1929_terrazzo"
+      }
+    ]
+  }
+}
