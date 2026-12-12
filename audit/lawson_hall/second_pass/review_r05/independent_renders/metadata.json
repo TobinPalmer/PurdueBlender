@@ -1,0 +1,119 @@
+{
+  "sha256": "9ae0dfdc844e99be9ba3cb94e65171713970dd78a3e82c40ffefcaa4dbc42491",
+  "blender": "5.3.0",
+  "samples": 5,
+  "views": {
+    "commons_floor_unobstructed": {
+      "location": [
+        9.4,
+        -7.5,
+        2.45
+      ],
+      "target": [
+        0.6,
+        -11.75,
+        4.4
+      ],
+      "lens_mm": 17,
+      "exposure": 1.1,
+      "name": "commons_floor_unobstructed.jpg",
+      "diagnostic_fill_used": false
+    },
+    "commons_stair": {
+      "location": [
+        11.1,
+        -18.15,
+        2.52
+      ],
+      "target": [
+        2.2,
+        -15.4,
+        4.0
+      ],
+      "lens_mm": 17,
+      "exposure": 1.1,
+      "name": "commons_stair.jpg",
+      "diagnostic_fill_used": false
+    },
+    "commons_balcony": {
+      "location": [
+        0.1,
+        -4.5,
+        7.06
+      ],
+      "target": [
+        9.4,
+        -13.6,
+        4.9
+      ],
+      "lens_mm": 19,
+      "exposure": 1.05,
+      "name": "commons_balcony.jpg",
+      "diagnostic_fill_used": false
+    },
+    "east_commons": {
+      "location": [
+        59,
+        -13,
+        7.8
+      ],
+      "target": [
+        12,
+        -9,
+        7.7
+      ],
+      "lens_mm": 43,
+      "exposure": 0.35,
+      "name": "east_commons.jpg",
+      "diagnostic_fill_used": false
+    },
+    "south_entrance": {
+      "location": [
+        33.3,
+        -66.8,
+        2.35
+      ],
+      "target": [
+        10.4,
+        -38.3,
+        6.8
+      ],
+      "lens_mm": 35,
+      "exposure": 0.35,
+      "name": "south_entrance.jpg",
+      "diagnostic_fill_used": false
+    },
+    "lobby_oculus": {
+      "location": [
+        8.55,
+        -34.5,
+        2.51
+      ],
+      "target": [
+        2.7,
+        -24.0,
+        3.2
+      ],
+      "lens_mm": 17,
+      "exposure": 1.05,
+      "name": "lobby_oculus.jpg",
+      "diagnostic_fill_used": false
+    },
+    "lecture_1142": {
+      "location": [
+        3.67,
+        14.2,
+        3.26
+      ],
+      "target": [
+        10.5,
+        0.58,
+        2.17
+      ],
+      "lens_mm": 17,
+      "exposure": 1.05,
+      "name": "lecture_1142.jpg",
+      "diagnostic_fill_used": false
+    }
+  }
+}

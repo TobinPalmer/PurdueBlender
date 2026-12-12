@@ -1,0 +1,367 @@
+{
+  "building_id": "lawson_hall",
+  "building_name": "Lawson Computer Science Building (Lawson Hall)",
+  "revision": "r05",
+  "asset_path": "modular/buildings/lawson_hall.blend",
+  "asset_sha256": "9ae0dfdc844e99be9ba3cb94e65171713970dd78a3e82c40ffefcaa4dbc42491",
+  "reviewer": "Independent Lawson Hall visual reviewer (separate from the r04 builder)",
+  "reviewed_at": "2026-12-12T01:57:39+00:00",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "previous_published_score": {
+    "exterior": 7.6,
+    "interior": null,
+    "revision": "r01"
+  },
+  "scope_exclusions": [
+    "Fully below-grade basement per the recorded asset scope"
+  ],
+  "evidence": [
+    "../reference_index.json",
+    "../sources/",
+    "../r05/build_report.json",
+    "../r05/model_notes.md",
+    "../r05/fresh_open_r05.json",
+    "fresh_open.json",
+    "independent_renders/metadata.json",
+    "exterior_r04.json",
+    "exterior_r05.json",
+    "interior_changes.jpg",
+    "../review_r04/exterior_pairs.jpg"
+  ],
+  "reviewed_views": {
+    "independent": [
+      "independent_renders/commons_floor_unobstructed.jpg",
+      "independent_renders/commons_stair.jpg",
+      "independent_renders/commons_balcony.jpg",
+      "independent_renders/east_commons.jpg",
+      "independent_renders/south_entrance.jpg",
+      "independent_renders/lobby_oculus.jpg",
+      "independent_renders/lecture_1142.jpg"
+    ],
+    "saved_revision": [
+      "../r05/renders/exterior_southeast.jpg",
+      "../r05/renders/exterior_east_commons.jpg",
+      "../r05/renders/exterior_northwest.jpg",
+      "../r05/renders/exterior_roof.jpg",
+      "../r05/renders/commons_floor.jpg",
+      "../r05/renders/commons_gallery.jpg",
+      "../r05/renders/commons_stair.jpg",
+      "../r05/renders/data_center.jpg",
+      "../r05/renders/kurz_lobby.jpg",
+      "../r05/renders/lecture_1142.jpg",
+      "../r05/renders/ne_enclosed_stair.jpg",
+      "../r05/renders/sw_enclosed_stair.jpg"
+    ]
+  },
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3,
+      "evidence": [
+        "Gibraltar2017",
+        "Purdue2024",
+        "W23",
+        "2015 west obliques",
+        "Lawson L1\u2013L3 plans"
+      ],
+      "views": [
+        "../review_r04/independent_renders/south_wing.jpg",
+        "independent_renders/east_commons.jpg",
+        "../review_r04/independent_renders/north_entrance.jpg",
+        "fresh_open.json"
+      ],
+      "deductions": [
+        {
+          "points": 0.09,
+          "reason": "The six south windows and 10 by 6 Commons are correct. West porch glazing and several north window and vestibule details remain partly evidenced."
+        },
+        {
+          "points": 0.08,
+          "reason": "The conference bow visible external glazing and deep vision panel vary across the pane rows and shades in W23. Its modeled visual depth is simplified."
+        },
+        {
+          "points": 0.07,
+          "reason": "The terrace doorway and SE main box are present. Shaded door, sidelight and transom depth and thickness remain approximate."
+        }
+      ],
+      "awarded": 2.76
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "evidence": [
+        "Gibraltar2017",
+        "Purdue News 2006",
+        "Purdue Science 2024",
+        "Terrace guard and door photographs"
+      ],
+      "views": [
+        "../review_r04/exterior_pairs.jpg",
+        "independent_renders/south_entrance.jpg",
+        "../r05/renders/exterior_southeast.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.13,
+          "reason": "The pavilion moldings and stone upper edge remain slightly heavy at pedestrian height, and block part of the gallery door and transom band from comparison angles."
+        },
+        {
+          "points": 0.12,
+          "reason": "The bow surround, stone relief and several entry details including the lettering shadow and lighting recess depths are simplified."
+        },
+        {
+          "points": 0.08,
+          "reason": "The overall stair rail arrangement and paving are recognizable. The pad, planter, curb and detailed handrail geometry remain approximate."
+        }
+      ],
+      "awarded": 2.17
+    },
+    "proportions_and_roof": {
+      "max": 2,
+      "evidence": [
+        "2013 IGIO off-nadir",
+        "2023 IGIO orthophoto",
+        "archived LiDAR"
+      ],
+      "views": [
+        "../review_r04/exterior_pairs.jpg",
+        "../r05/renders/exterior_roof.jpg",
+        "../r05/renders/exterior_northwest.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.11,
+          "reason": "Four east crickets and one south cricket are present, but their graphic white ridges differ from the subtle membrane slope and diffuse weathering around the actual roof drains."
+        },
+        {
+          "points": 0.07,
+          "reason": "Aerials support the major penthouse and overrun. Small edge profile, louver, cap and vent details remain only partly recovered."
+        }
+      ],
+      "awarded": 1.82
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "evidence": [
+        "Gibraltar2017",
+        "Purdue News 2006",
+        "W23"
+      ],
+      "views": [
+        "../review_r04/exterior_pairs.jpg",
+        "../review_r04/independent_renders/south_wing.jpg",
+        "independent_renders/east_commons.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.21,
+          "reason": "The brick reads pale pink-beige and its mortar pattern is too bright. Direct photos show richer russet brick and subtler bed joints."
+        },
+        {
+          "points": 0.1,
+          "reason": "The tinted curtain wall is recognizable. Some visible long dark bands, specular patches and uniformly blue exterior reflections differ from the photographed darker green-grey glazing."
+        },
+        {
+          "points": 0.07,
+          "reason": "Sill and stone warmth and several clear-anodized frame finishes are too uniform."
+        }
+      ],
+      "awarded": 1.12
+    },
+    "whole_building_consistency": {
+      "max": 1,
+      "evidence": [
+        "2015 west obliques",
+        "2021 north crop",
+        "IGIO orthos",
+        "Lawson L1\u2013L3 plans"
+      ],
+      "views": [
+        "../review_r04/independent_renders/north_entrance.jpg",
+        "../review_r04/independent_renders/west_porches.jpg",
+        "../review_r04/research/commons_2021_ross_ade_lawson_north_crop.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.09,
+          "reason": "West porch and north street-level facial details cannot be checked directly from the high or partly occluded archival views."
+        },
+        {
+          "points": 0.05,
+          "reason": "The fabric and site at the known entrances retain simplifications across front, north and west views."
+        }
+      ],
+      "awarded": 0.86
+    }
+  },
+  "interior_criteria": {
+    "floor_levels_and_slabs": {
+      "max": 3,
+      "evidence": [
+        "Purdue L1\u2013L3 plans",
+        "Gibraltar Commons and stair photographs"
+      ],
+      "views": [
+        "fresh_open.json",
+        "../r05/renders/ne_enclosed_stair.jpg",
+        "../r05/renders/sw_enclosed_stair.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.1,
+          "reason": "Continuous sloped ray along the NE lower flight contacts one retained inherited rail at the 1.90 m test offset. Floor and intermediate turn support and broad entry clearances are present."
+        },
+        {
+          "points": 0.14,
+          "reason": "Secondary floor and partition transitions and the exact as-built shaft envelope still lack full verification."
+        },
+        {
+          "points": 0.1,
+          "reason": "The modeled Commons and enclosed stair tread and rail assemblies simplify the documented details."
+        }
+      ],
+      "awarded": 2.66
+    },
+    "layout_follows_evidence": {
+      "max": 3,
+      "evidence": [
+        "Purdue L1\u2013L3 plans",
+        "Gibraltar Commons and conference views",
+        "Purdue dedication"
+      ],
+      "views": [
+        "independent_renders/commons_balcony.jpg",
+        "../r05/renders/data_center.jpg",
+        "../review_r04/diagnostic_renders/bow_3102_diagnostic.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.08,
+          "reason": "The L2 Data Center window and equipment approximate the source. Exact rack, door and trim locations remain estimates."
+        },
+        {
+          "points": 0.27,
+          "reason": "The upper conference bow and 3114 lounge retain incomplete fit-out and several unverified relationships; the prior exact r04 diagnostic shows the inherited opaque band and empty view."
+        },
+        {
+          "points": 0.29,
+          "reason": "Private lab, office, elevator and lounge details remain schematic or unverified."
+        }
+      ],
+      "awarded": 2.36
+    },
+    "signature_interior_spaces": {
+      "max": 2,
+      "evidence": [
+        "Gibraltar portfolio",
+        "Purdue News lobby",
+        "Purdue dedication interiors"
+      ],
+      "views": [
+        "interior_changes.jpg",
+        "../r05/renders/commons_floor.jpg",
+        "../r05/renders/kurz_lobby.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.06,
+          "reason": "The rebuilt Commons tables and lounge seats read as supported. Six sample oak chair backrests are separated from their seats by a visible 64 mm gap."
+        },
+        {
+          "points": 0.17,
+          "reason": "The furnished conference, upper lounge and caf\u00e9 remain underdeveloped or omitted. Room 1142 is recognizable."
+        },
+        {
+          "points": 0.14,
+          "reason": "The oculus and spiral recall the photo, which shows a continuous brushed-metal profile with integrated screens and distinctive surrounding curved walls and displays."
+        }
+      ],
+      "awarded": 1.63
+    },
+    "materials_ceilings_lighting_glazing": {
+      "max": 2,
+      "evidence": [
+        "Gibraltar Commons and lobby",
+        "Gibraltar room 1142",
+        "Purdue dedication"
+      ],
+      "views": [
+        "interior_changes.jpg",
+        "../r05/renders/data_center.jpg",
+        "../r05/renders/lecture_1142.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.15,
+          "reason": "The patterned Commons carpet and soft furnishings are closer. The blue dots and two-tone finishes differ from the organic multi-colored pattern and exact palette."
+        },
+        {
+          "points": 0.1,
+          "reason": "The restored Data Center panes reflect large bright ovals and remain glossier and lighter than in the architect view. L1 panels still lack photo detail and light variation."
+        },
+        {
+          "points": 0.15,
+          "reason": "Stair surfacing, selected ceiling lights, lobby display and lecture furniture remain simplified in finish and form."
+        }
+      ],
+      "awarded": 1.6
+    }
+  },
+  "findings": [
+    "Exact exterior mesh fingerprint and principal comparisons show previous exterior findings continue.",
+    "All 288 enclosed tread and 24 turn checks passed. All 24 portal approach rays are clear. One of 1,056 sloped clearance rays intersects an inherited rail in the northeast lower flight.",
+    "All six caf\u00e9 table legs and top assemblies are present. Six sampled caf\u00e9 backrests are separated from their seats by 64 mm. The Data Center glass wall and racks are present.",
+    "Remaining differences include the conference and upper lounge, the L1 Commons partitions and exact lighting and finishes."
+  ],
+  "uncertainties": [
+    "The 2021 north crop verifies upper massing. Trees obscure lower openings.",
+    "Close west and north entry detail relies primarily on plans and dated aerials.",
+    "Most private interiors lack current detail photo coverage. Finished high-level room fit-outs are partly inferred.",
+    "Interior findings outside the refreshed subset carry forward from the r04 review."
+  ],
+  "gates": {
+    "identity": {
+      "passed": true,
+      "findings": "Official campus GIS, Lawson floor plans and dated architecture images establish Lawson Hall."
+    },
+    "reference_coverage": {
+      "passed": false,
+      "findings": "Current north and west close-up exterior evidence and most private interiors remain incomplete."
+    },
+    "no_unresolved_material_discrepancy": {
+      "passed": false,
+      "findings": "The exact NE rail contact, caf\u00e9 chair separation, remaining conference and L1 panel discrepancies, and exterior material differences remain unresolved."
+    },
+    "reopen": {
+      "passed": true,
+      "findings": "Exact frozen SHA reopened independently in Blender 5.3.0."
+    },
+    "collection": {
+      "passed": true,
+      "findings": "Expected named scene, collection and identity asset root."
+    },
+    "portability": {
+      "passed": true,
+      "findings": "No linked libraries, unpacked file images, missing assigned render-mesh materials or external dependencies found."
+    },
+    "no_footprint_regression": {
+      "passed": true,
+      "findings": "Whole-asset bounds and southern, western and exterior mesh group coordinates and face rings match the prior r04 geometry."
+    }
+  },
+  "previous_review": {
+    "revision": "r04",
+    "exterior_score": 8.73,
+    "interior_score": 7.41
+  },
+  "max_score": 10,
+  "score": 8.73,
+  "exterior_score": 8.73,
+  "score_unrounded": 8.73,
+  "interior_score": 8.25,
+  "interior_score_unrounded": 8.25,
+  "accepted": false,
+  "overall_accepted": false,
+  "valid": true
+}
