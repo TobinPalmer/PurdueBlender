@@ -1,0 +1,13 @@
+00:01.359  blend            | Read blend: "\\wsl.localhost\Ubuntu\tmp\mann_terra_r04\massing_mann_hall_2b4ebda.blend"
+{"version": "5.3.0", "sha256": "5696c3e26567eb078957b760936361774cba012107fb8c73edb616df9a45f19d", "sample_count": 1377, "misses": 0, "z_values": [4.58], "hits": {"Mann_Int_Architecture": 1377}, "obstructions": [[-759.9, 5.0, "Mann_Int_Rotunda_Stairs_Bridge", -477.43]], "collections": ["Asset_massing_mann_hall_2b4ebda"], "images": [{"name": "MANN_Elev_Directory.png", "path": "//..\\mann_terra_build\\textures\\MANN_Elev_Directory.png", "packed": true}, {"name": "MANN_Exit_Sign.png", "path": "//..\\mann_terra_build\\textures\\MANN_Exit_Sign.png", "packed": true}, {"name": "MANN_F1_Blue_Carpet.png", "path": "//..\\mann_terra_build\\textures\\MANN_F1_Blue_Carpet.png", "packed": true}, {"name": "MANN_Lobby_Plaque.png", "path": "//..\\mann_terra_build\\textures\\MANN_Lobby_Plaque.png", "packed": true}, {"name": "MANN_PARI_Screen.png", "path": "//..\\mann_terra_build\\textures\\MANN_PARI_Screen.png", "packed": true}, {"name": "MANN_R04_F2_Carpet", "path": "//..\\mann_terra_build\\final\\textures\\MANN_R04_F2_Carpet.png", "packed": true}, {"name": "MANN_Telemetry_Screen.png", "path": "//..\\mann_terra_build\\textures\\MANN_Telemetry_Screen.png", "packed": true}, {"name": "MANN_Whiteboard.png", "path": "//..\\mann_terra_build\\textures\\MANN_Whiteboard.png", "packed": true}], "libraries": [], "frame_object": {"exists": true, "vertices": 256}}
+\\wsl.localhost\Ubuntu\tmp\mann_r04_independent_20261211\audit\massing_mann_hall_2b4ebda\second_pass\review_r04\render.py:26: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+\\wsl.localhost\Ubuntu\tmp\mann_r04_independent_20261211\audit\massing_mann_hall_2b4ebda\second_pass\review_r04\render.py:50: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  gm.use_nodes = True
+00:06.844  render           | Saved: '\\wsl.localhost\Ubuntu\tmp\mann_r04_independent_20261211\audit\massing_mann_hall_2b4ebda\second_pass\review_r04\renders\ext_01_ne_hero_p01.png'
+00:11.390  render           | Saved: '\\wsl.localhost\Ubuntu\tmp\mann_r04_independent_20261211\audit\massing_mann_hall_2b4ebda\second_pass\review_r04\renders\ext_02_west_nw_p02.png'
+00:19.219  render           | Saved: '\\wsl.localhost\Ubuntu\tmp\mann_r04_independent_20261211\audit\massing_mann_hall_2b4ebda\second_pass\review_r04\renders\int_03_f2_bridge_p07.png'
+00:27.250  render           | Saved: '\\wsl.localhost\Ubuntu\tmp\mann_r04_independent_20261211\audit\massing_mann_hall_2b4ebda\second_pass\review_r04\renders\int_04_elev_cherry_pod_p08.png'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

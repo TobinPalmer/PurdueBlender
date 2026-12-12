@@ -1,0 +1,74 @@
+{
+  "asset_sha256": "5696c3e26567eb078957b760936361774cba012107fb8c73edb616df9a45f19d",
+  "samples": 10,
+  "shots": [
+    {
+      "name": "ext_01_ne_hero_p01",
+      "location": [
+        -714,
+        -432,
+        9
+      ],
+      "target": [
+        -761,
+        -480,
+        6.2
+      ],
+      "lens_mm": 34,
+      "sun_degrees": 125,
+      "exposure": -0.35,
+      "ortho_scale": null
+    },
+    {
+      "name": "ext_02_west_nw_p02",
+      "location": [
+        -814,
+        -468,
+        6.5
+      ],
+      "target": [
+        -769,
+        -486,
+        7.2
+      ],
+      "lens_mm": 30,
+      "sun_degrees": 225,
+      "exposure": -0.35,
+      "ortho_scale": null
+    },
+    {
+      "name": "int_03_f2_bridge_p07",
+      "location": [
+        -770.2,
+        -480.8,
+        6.2
+      ],
+      "target": [
+        -767.6,
+        -468.5,
+        6.6
+      ],
+      "lens_mm": 20,
+      "sun_degrees": 180,
+      "exposure": 1.05,
+      "ortho_scale": null
+    },
+    {
+      "name": "int_04_elev_cherry_pod_p08",
+      "location": [
+        -762.2,
+        -469.2,
+        1.72
+      ],
+      "target": [
+        -765.8,
+        -476.8,
+        1.9
+      ],
+      "lens_mm": 22,
+      "sun_degrees": 140,
+      "exposure": 1.25,
+      "ortho_scale": null
+    }
+  ]
+}

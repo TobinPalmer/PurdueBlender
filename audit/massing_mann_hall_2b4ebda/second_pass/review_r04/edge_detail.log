@@ -1,0 +1,19 @@
+00:02.062  blend            | Read blend: "\\wsl.localhost\Ubuntu\tmp\mann_terra_r04\massing_mann_hall_2b4ebda.blend"
+RAY True (-759.9000244140625, -477.42999267578125, 5.0) Mann_Int_Rotunda_Stairs_Bridge 3693
+FACE 3 MANN_Int_Steel_Dark [(-759.876, -477.43, 4.95), (-759.9114, -477.43, 4.95), (-759.9114, -477.43, 5.17), (-759.876, -477.43, 5.17)]
+MATERIAL MANN_Brick_Red
+Material Output ShaderNodeOutputMaterial []
+Principled BSDF ShaderNodeBsdfPrincipled [('Base Color', '<bpy_float[4], NodeSocketColor.default_value>')]
+Texture Coordinate ShaderNodeTexCoord []
+Brick Texture ShaderNodeTexBrick [('Color1', '<bpy_float[4], NodeSocketColor.default_value>'), ('Color2', '<bpy_float[4], NodeSocketColor.default_value>'), ('Mortar', '<bpy_float[4], NodeSocketColor.default_value>'), ('Scale', '3.799999952316284')]
+Bump ShaderNodeBump []
+MATERIAL Tex_F2_Geo_Carpet
+Material Output ShaderNodeOutputMaterial []
+Principled BSDF ShaderNodeBsdfPrincipled [('Base Color', '<bpy_float[4], NodeSocketColor.default_value>')]
+Texture Coordinate ShaderNodeTexCoord []
+Mapping ShaderNodeMapping [('Scale', '<Vector (0.2200, 0.2200, 1.0000)>')]
+Image Texture ShaderNodeTexImage []
+IMAGE MANN_R04_F2_Carpet (1024, 1024)
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
