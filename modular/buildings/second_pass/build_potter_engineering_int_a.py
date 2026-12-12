@@ -41,11 +41,25 @@ def top_vct(nn):
     return VCT if nn.z > 0.9 else None
 
 
+def set_back_precast_slab(rect, delta=0.12):
+    """Keep exposed slab edges behind the deeper north/east/south cladding."""
+    x0, y0, x1, y1 = rect
+    if abs(x1 - 57.82) < 0.025:
+        x1 -= delta
+    if abs(y1 - 51.27) < 0.025:
+        y1 -= delta
+    if abs(y0 - 2.63) < 0.025 and x0 >= 25.35:
+        y0 += delta
+    return x0, y0, x1, y1
+
+
 def build_slabs():
     for lv, z in LEVELS.items():
         acc = bucket(f"POTR_SP_Interior_{lv}_Floor_Slab", "M")
         th = 0.3 if lv == "B" else 0.4
         for r in plates(lv, 0.48):
+            if lv in ("F2", "F3"):
+                r = set_back_precast_slab(r)
             for (x0, y0, x1, y1) in rects_minus(r, HOLES[lv]):
                 box(acc, x0, y0, z - th, x1, y1, z, CONC, top_vct)
     if not BELOW_GRADE:
@@ -65,6 +79,8 @@ def build_ceilings():
     for lv, z in LEVELS.items():
         acc = bucket(f"POTR_SP_Interior_{lv}_Ceiling", "Est")
         for r in plates(lv, 0.49):
+            if lv in ("F2", "F3"):
+                r = set_back_precast_slab(r)
             for (x0, y0, x1, y1) in rects_minus(r, CEIL_HOLES[lv]):
                 quad_down(acc, x0, y0, x1, y1, z + CEIL_H, CEIL)
 

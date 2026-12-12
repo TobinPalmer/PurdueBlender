@@ -237,6 +237,11 @@ def build_penthouse():
             box(lt, x - 0.6, y - 0.08, S_ROOF - 0.42, x + 0.6, y + 0.08, S_ROOF - 0.36, LIGHT)
     for x in (17.0, 21.5, 25.5):
         box(lt, x - 0.6, 31.6, A_ROOF - 0.42, x + 0.6, 31.76, A_ROOF - 0.36, LIGHT)
+    for y in (33.1, 36.6):
+        box(lt, 16.0, y, A_ROOF - 0.49, 17.18, y + 0.14, A_ROOF - 0.43,
+            "POTR_SP_Interior_StripLight")
+    box(lt, 18.65, 33.9, A_ROOF - 0.49, 19.83, 34.04, A_ROOF - 0.43,
+        "POTR_SP_Interior_StripLight")
 
 
 def build_entrances():
@@ -290,7 +295,9 @@ def build_south_ramp():
     # The ramp photo establishes brick cheeks, light coping, and the center rail.
     ramp = bucket("POTR_SP_Ext_South_Terrace_Ramp", "M")
     rail = bucket("POTR_SP_Ext_Entrance_Rails", "Est")
-    x0, x1, y0, y1 = 23.15, 29.25, -7.18, -5.44
+    # The southwest projection runs to x = 25.4 in this y interval.
+    # Leave enough clearance for the west shoulder and cheek-wall coping.
+    x0, x1, y0, y1 = 25.63, 31.73, -7.18, -5.44
     deck = 0.46
     shape = [(x0, y0, 0.0), (x1, y0, 0.0), (x1, y0, deck), (x0, y0, 0.025)]
     prism(ramp, shape, (0, y1 - y0, 0), CONC)

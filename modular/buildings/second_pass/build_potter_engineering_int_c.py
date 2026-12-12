@@ -3,7 +3,11 @@
 All furnishing is an estimate [Est] except where interior_layout.md names the use (K.S. Fu Room 234 seats 50,
 Malott Commons, room 141 POTR lab with 12 workstations and a meeting table). Runs after int_b (uses int_b.WALLS).
 """
-from build_potter_engineering_lib import Frame, box, bucket, fbox, fprism_sz, prism, quad_down, quad_up
+import math
+
+from mathutils import Vector
+
+from build_potter_engineering_lib import Frame, add_poly, box, bucket, fbox, fprism_sz, prism, quad_down, quad_up
 from build_potter_engineering_ext_a import ZB, Z1, Z2, Z3, WALL
 from build_potter_engineering_int_b import WAFFLE, WALLS, hits_wall, inside
 from build_potter_engineering_int_a import CEIL_H, plates
@@ -162,6 +166,28 @@ def ks_fu_room():
             chair(a, xr, 43.4 + k * 0.78, z, (-1, 0), UR if k % 2 else UB)
 
 
+def couch(a, x0, y0, x1, y1, z, face):
+    frame = Frame((x0 + x1) / 2, (y0 + y1) / 2, *face)
+    span = max(x1 - x0, y1 - y0)
+    for u in (-0.24, 0.24):
+        for v in (-span / 2 + 0.14, span / 2 - 0.14):
+            fbox(a, frame, u - 0.025, u + 0.025, v - 0.025, v + 0.025, z, z + 0.16, MGREY)
+    fbox(a, frame, -0.35, 0.37, -span / 2, span / 2, z + 0.15, z + 0.32, UB)
+    for sign in (-1, 1):
+        rail = sign * (span / 2 - 0.059)
+        fbox(a, frame, -0.34, 0.33, rail - 0.059, rail + 0.059, z + 0.29, z + 0.60, UB)
+    count = 3 if span < 3 else 4
+    bay = (span - 0.24) / count
+    for i in range(count):
+        lo = -span / 2 + 0.12 + i * bay + 0.009
+        hi = lo + bay - 0.018
+        seat = rounded_rect(-0.27, lo, 0.34, hi, 0.045, z + 0.32)
+        prism(a, [frame.P(*p) for p in seat], (0, 0, 0.11), UB)
+        back = [(-0.30, z + 0.40), (-0.37, z + 0.78), (-0.32, z + 0.84),
+                (-0.205, z + 0.84), (-0.175, z + 0.78), (-0.17, z + 0.43)]
+        fprism_sz(a, frame, back, lo, hi, UB)
+
+
 def malott_commons():
     """Lobby 1H01 (donor wall, lounge seating) and room 102, the COE Flex Space / Malott Commons: open to the lobby
     (no west wall), laptop counter along the east storefronts, small teaming tables [M: plans pp. 128, 143; E: use,
@@ -174,16 +200,14 @@ def malott_commons():
             y = 8.2 + k * 0.8
             box(a, 46.56, y, z + 1.0 + j * 0.5, 46.58, y + 0.5, z + 1.3 + j * 0.5, MGREY)
     box(a, 46.56, 8.6, z + 2.75 - 0.35, 46.6, 11.4, z + 2.75 - 0.15, MGREY)  # name band
-    for (x0, y0, x1, y1, back) in ((47.6, 4.2, 49.8, 5.0, "S"), (47.6, 6.9, 49.8, 7.7, "N"), (50.6, 4.2, 51.4, 7.7, "E")):
-        box(a, x0, y0, z + 0.1, x1, y1, z + 0.44, UB)
-        if back == "S":
-            box(a, x0, y0, z + 0.44, x1, y0 + 0.2, z + 0.82, UB)
-        elif back == "N":
-            box(a, x0, y1 - 0.2, z + 0.44, x1, y1, z + 0.82, UB)
-        else:
-            box(a, x1 - 0.2, y0, z + 0.44, x1, y1, z + 0.82, UB)
-        box(a, x0, y0, z, x1, y1, z + 0.1, DARK)
-    box(a, 48.1, 5.55, z, 49.3, 6.35, z + 0.42, WOOD)  # low table
+    for (x0, y0, x1, y1, angle) in ((47.6, 4.2, 49.8, 5.0, (0, 1)),
+                                      (47.6, 6.9, 49.8, 7.7, (0, -1)),
+                                      (50.6, 4.2, 51.4, 7.7, (-1, 0))):
+        couch(a, x0, y0, x1, y1, z, angle)
+    prism(a, rounded_rect(48.1, 5.55, 49.3, 6.35, 0.10, z + 0.36), (0, 0, 0.05), WOOD)
+    for x in (48.24, 49.16):
+        for y in (5.68, 6.22):
+            box(a, x - 0.018, y - 0.018, z, x + 0.018, y + 0.018, z + 0.37, MGREY)
     # r03: room 102 laptop counter with stools along the storefronts, five 0.9 m teaming tables east of the diagonal
     box(a, 57.1, 6.5, z + 0.88, 57.65, 15.5, z + 0.92, WOOD)
     for y in (6.6, 9.5, 12.5, 15.4):
@@ -226,27 +250,54 @@ def workbench(a, x0, y0, x1, y1, z, back):
             xb += 0.18
 
 
+def tube(a, start, end, radius, mat, sides=10):
+    start, end = Vector(start), Vector(end)
+    axis = end - start
+    radial = axis.normalized().orthogonal().normalized()
+    second = axis.normalized().cross(radial)
+    ring = [start + radius * (math.cos(k * math.tau / sides) * radial
+                             + math.sin(k * math.tau / sides) * second)
+            for k in range(sides)]
+    prism(a, ring, axis, mat)
+
+
+def rounded_rect(x0, y0, x1, y1, radius, z):
+    corners = ((x1 - radius, y0 + radius, -math.pi / 2),
+               (x1 - radius, y1 - radius, 0),
+               (x0 + radius, y1 - radius, math.pi / 2),
+               (x0 + radius, y0 + radius, math.pi))
+    return [Vector((x + radius * math.cos(t + k * math.pi / 8),
+                    y + radius * math.sin(t + k * math.pi / 8), z))
+            for x, y, t in corners for k in range(5)]
+
+
 def robot_pool(a, px0, py0, px1, py1, z, h=0.84):
-    """r03: Intex rectangular frame pool for aquatic robots, 3.0 x 2.0 x 0.84 m [E: size, SMART Lab facilities page
-    (research answer RA8 e, commit a659c95d); look, smartlab_potr141 sheet photo: grey-white tube frame and legs,
-    light blue printed liner, no net; Est: position, water level]. Not netted: the net in the photo is the arena."""
-    t = 0.03
-    for (x0, y0, x1, y1, ix, iy) in ((px0, py0, px1, py0 + t, 0, 1), (px0, py1 - t, px1, py1, 0, -1),
-                                     (px0, py0 + t, px0 + t, py1 - t, 1, 0), (px1 - t, py0 + t, px1, py1 - t, -1, 0)):
-        box(a, x0, y0, z, x1, y1, z + h - 0.04, POOLF,
-            lambda nn, ix=ix, iy=iy: LINER if nn.x * ix + nn.y * iy > 0.9 else None)
-    quad_up(a, px0 + t, py0 + t, px1 - t, py1 - t, z + h - 0.16, WATER)
-    r, zr = 0.025, z + h - 0.05  # top rail tubes around the rim, just outside the liner
-    box(a, px0 - r, py0 - r, zr, px1 + r, py0 + r, z + h, POOLF)
-    box(a, px0 - r, py1 - r, zr, px1 + r, py1 + r, z + h, POOLF)
-    box(a, px0 - r, py0 + r - 0.005, zr, px0 + r, py1 - r + 0.005, z + h, POOLF)
-    box(a, px1 - r, py0 + r - 0.005, zr, px1 + r, py1 - r + 0.005, z + h, POOLF)
-    for (x0, y0, x1, y1, ox, oy) in ((px0, py0, px1, py0, 0, -1), (px1, py0, px1, py1, 1, 0),
-                                     (px1, py1, px0, py1, 0, 1), (px0, py1, px0, py0, -1, 0)):
-        n = max(2, round((abs(x1 - x0) + abs(y1 - y0)) / 0.75))  # legs every ~0.75 m, each corner once
-        for k in range(n):
-            x, y = x0 + (x1 - x0) * k / n + ox * 0.03, y0 + (y1 - y0) * k / n + oy * 0.03
-            box(a, x - 0.02, y - 0.02, z, x + 0.02, y + 0.02, z + h - 0.02, POOLF)
+    """Soft grey Intex pool wall, printed inner lining and rounded tubular rim."""
+    def outline(margin, radius, height):
+        return rounded_rect(px0 + margin, py0 + margin, px1 - margin, py1 - margin,
+                            radius, z + height)
+    lower = outline(0.06, 0.18, 0.03)
+    weld = outline(0.015, 0.22, 0.36)
+    rim = outline(0.025, 0.225, h - 0.045)
+    for i, pt in enumerate(rim):
+        j = (i + 1) % len(rim)
+        # Model the lining from the floor to the rim, with the slight fabric
+        # swelling seen halfway down the outer skirt.
+        for lo, hi in ((lower, weld), (weld, rim)):
+            face = [lo[i], lo[j], hi[j], hi[i]]
+            inset = Vector(((px0 + px1) / 2, (py0 + py1) / 2, 0))
+            inner = [Vector((v.x + 0.011 * math.copysign(1, inset.x - v.x),
+                             v.y + 0.011 * math.copysign(1, inset.y - v.y), v.z))
+                     for v in reversed(face)]
+            add_poly(a, face, "POTR_SP_Interior_Pool_Fabric")
+            add_poly(a, inner, LINER)
+        tube(a, pt, rim[j], 0.037, POOLF)
+    add_poly(a, [Vector((v.x, v.y, v.z + 0.008)) for v in lower], LINER)
+    for x in (px0 + 0.05, px1 - 0.05):
+        for y in (py0 + 0.4, (py0 + py1) / 2, py1 - 0.4):
+            side = -1 if x < (px0 + px1) / 2 else 1
+            tube(a, (x + side * 0.09, y, z + 0.025),
+                 (x, y, z + h - 0.045), 0.022, POOLF)
 
 
 def netted_arena(a, x0, y0, x1, y1, z, h=2.5, step=0.125, open_w=False, s=0.006):
@@ -344,7 +395,7 @@ def room_141_lab():
     # windows, the window desk and the pilaster screen all under the net): the arena now spans y 28.0-33.6 (encloses
     # the northern window triplet y 28.55-30.37 and the pilaster) and x 9.25-12.75 (clear of the cubicles at x 12.9;
     # ~5.6 x 3.5 m vs 5.0 x 3.5 m on the facilities page, Est); finer, thinner dark mesh.
-    netted_arena(a, 9.25, 28.0, 12.75, 33.6, z, step=0.1, s=0.003, open_w=True)
+    netted_arena(a, 9.25, 28.0, 12.75, 33.6, z, step=0.057, s=0.0016, open_w=True)
     robot_pool(a, 13.35, 30.25, 15.33, 33.25, z)
     box(a, 13.6, 33.55, z, 14.05, 34.1, z + 1.33, MGREY)  # file cabinet on the back wall
     box(a, 14.25, 34.105, z + 0.9, 15.3, 34.125, z + 2.1, WB)  # whiteboard on the back wall

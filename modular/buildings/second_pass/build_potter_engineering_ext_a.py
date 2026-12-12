@@ -78,7 +78,11 @@ def precast_face(tag, F, s0, s1, sa, sb, nmod, base_z0=2.7, windows=True, f1=Non
         fbox(af, F, s0, s1, face, HOOD_D, za, zb, PRE)
     for c in cents:
         for za, zb in WIN_ROWS:
-            window_unit(afr, ag, asl, F, c, WIN_W, za, zb, glass, fw=WIN_FRAME)
+            window_unit(afr, ag, asl, F, c, WIN_W, za, zb, glass, sill=False, fw=WIN_FRAME)
+            # The cream sill bridges the full cell and meets the vertical fins.
+            fprism_dz(asl, F, [(glass, za - 0.13), (face + 0.27, za - 0.13),
+                               (face + 0.27, za - 0.065), (glass, za + 0.008)],
+                      c - m / 2 + 0.09, c + m / 2 - 0.09, PRE)
     # first floor
     ab = bucket(f"POTR_SP_Ext_{tag}_F1_Brick_Piers", "M")
     dw = f1.get("wall", -0.25) if f1 else -0.25

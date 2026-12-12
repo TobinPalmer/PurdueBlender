@@ -150,7 +150,7 @@ WALLS = {}
 # y 26.8-39.0 between the traced walls]. Rooms 254/256 (pp. 231-233) are not located on the plans -> not applied.
 # F2 256 and 254 are identified on the registered second-floor plan (p. 55).
 WAFFLE = {
-    "F2": [(21.4, 26.8, 31.8, 32.95), (34.95, 26.8, 38.3, 31.2)],
+    "F2": [(21.4, 26.8, 31.8, 32.95), (31.8, 26.8, 38.3, 32.95)],
     "F3": [(21.4, 26.8, 31.75, 39.0)],
 }
 

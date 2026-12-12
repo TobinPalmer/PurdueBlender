@@ -420,6 +420,24 @@ def striped_carpet(name):
     nt.links.new(bsdf.outputs[0], out.inputs[0])
 
 
+def pool_liner(name):
+    _, nt, out = _mat(name)
+    uv = nt.nodes.new("ShaderNodeTexCoord").outputs["UV"]
+    mosaic = nt.nodes.new("ShaderNodeTexVoronoi")
+    mosaic.inputs["Scale"].default_value = 75.0
+    nt.links.new(uv, mosaic.inputs["Vector"])
+    grey = nt.nodes.new("ShaderNodeRGBToBW")
+    nt.links.new(mosaic.outputs["Color"], grey.inputs[0])
+    tints = nt.nodes.new("ShaderNodeValToRGB")
+    tints.color_ramp.elements[0].color = (0.041, 0.19, 0.37, 1)
+    tints.color_ramp.elements[1].color = (0.60, 0.75, 0.84, 1)
+    tints.color_ramp.elements.new(0.55).color = (0.18, 0.40, 0.67, 1)
+    nt.links.new(grey.outputs[0], tints.inputs[0])
+    shader = _bsdf(nt, (0.18, 0.40, 0.67), 0.48)
+    nt.links.new(tints.outputs[0], shader.inputs["Base Color"])
+    nt.links.new(shader.outputs[0], out.inputs[0])
+
+
 def make_materials():
     # r03 (~23:15Z): Blender's brick texture puts a mortar band of "Mortar Size" on EACH side of a brick, so the joint is
     # 2 x msize. The old 0.012 gave 24 mm joints (43 % mortar) and r02 rendered the brick mauve-grey (lit S face sRGB
@@ -481,7 +499,8 @@ def make_materials():
     plain("POTR_SP_Interior_Metal_Blue", (0.12, 0.20, 0.30), 0.45, 0.5)
     plain("POTR_SP_Interior_Cubicle_Fabric", (0.33, 0.33, 0.34), 0.95)
     plain("POTR_SP_Interior_Water", (0.30, 0.50, 0.62), 0.05, 0, 0.35, 6)  # r03: clear water over the printed liner
-    plain("POTR_SP_Interior_Pool_Liner", (0.55, 0.70, 0.80), 0.5, 0, 0.45, 12)  # Intex liner print (sheet photo)
+    pool_liner("POTR_SP_Interior_Pool_Liner")
+    plain("POTR_SP_Interior_Pool_Fabric", (0.22, 0.23, 0.225), 0.83, 0.0, 0.25, 15)
     plain("POTR_SP_Interior_Pool_Frame", (0.74, 0.75, 0.76), 0.4)  # grey-white frame tubes, outer liner walls
     plain("POTR_SP_Interior_Net", (0.08, 0.08, 0.08), 0.8)
     plain("POTR_SP_Interior_Cabinet_RedOrange", (0.55, 0.13, 0.04), 0.5)
