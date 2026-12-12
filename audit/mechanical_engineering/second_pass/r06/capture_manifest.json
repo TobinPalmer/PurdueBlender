@@ -1,0 +1,223 @@
+{
+  "asset_sha256": "331263918bb10ef60ff0d5cb66a1e245838536f5faf46af43a4b15975c1a6d79",
+  "blender": "5.3.0",
+  "official_asset_path": "modular/buildings/mechanical_engineering.blend",
+  "renders": [
+    {
+      "file": "east.png",
+      "pixel_size": [
+        1000,
+        620
+      ],
+      "sha256": "8ad9ad35056bbbd547a8481c1d103a1ea067d0bcafddfb0ea43f3c4fdb3c8d3e"
+    },
+    {
+      "file": "eye_east.png",
+      "pixel_size": [
+        1000,
+        620
+      ],
+      "sha256": "323ce5d9e12b279982e73ec2ba514102d59ad7d820f3df0f2a8ae4671491ea12"
+    },
+    {
+      "file": "eye_north.png",
+      "pixel_size": [
+        1000,
+        620
+      ],
+      "sha256": "5e57d498df89651922fbace9e64f4acd61e923dc3adf590ef22ab90362199662"
+    },
+    {
+      "file": "eye_south.png",
+      "pixel_size": [
+        1000,
+        620
+      ],
+      "sha256": "7dae416d5e00e185199429658204367b4abc96bc97ae19bc59d083b4e5247839"
+    },
+    {
+      "file": "eye_west.png",
+      "pixel_size": [
+        1000,
+        620
+      ],
+      "sha256": "66f2ee84810e85618b7efba342a4eb34d8da75c928179668d556248c57e633d0"
+    },
+    {
+      "file": "north.png",
+      "pixel_size": [
+        1000,
+        620
+      ],
+      "sha256": "8962e40e2118cecf5571c292de7a0c56f70f438c14614d88383d22fab0285469"
+    },
+    {
+      "file": "northeast.png",
+      "pixel_size": [
+        1000,
+        620
+      ],
+      "sha256": "b1cf677a4194e6336e666185bd8bddeb0985e749f874d2c2061679d087dfde2c"
+    },
+    {
+      "file": "northwest.png",
+      "pixel_size": [
+        1000,
+        620
+      ],
+      "sha256": "deca57956f23ac78145bdc85d636fc2fe5123673da1240b352867a18e696312c"
+    },
+    {
+      "file": "roof.png",
+      "pixel_size": [
+        1000,
+        620
+      ],
+      "sha256": "fa7260f7046eeb737977e38e88a379e8d8b8133622ff4f50ab263b657d4003de"
+    },
+    {
+      "file": "south.png",
+      "pixel_size": [
+        1000,
+        620
+      ],
+      "sha256": "06717a07929d87a5a5959879f06a4f32a621baff9bedba579ee8c190b7f26504"
+    },
+    {
+      "file": "southeast.png",
+      "pixel_size": [
+        1000,
+        620
+      ],
+      "sha256": "8479599e835b1b72fe965f26b67fabf330e0e02567d5714e8c01ac5ea4a1bda2"
+    },
+    {
+      "file": "southwest.png",
+      "pixel_size": [
+        1000,
+        620
+      ],
+      "sha256": "54af3f9718783edb43d1d6246d323abca78c643ee55894ceff96578ccc45bf68"
+    },
+    {
+      "file": "west.png",
+      "pixel_size": [
+        1000,
+        620
+      ],
+      "sha256": "7c9d2cc97cd5ae523c041b5d8c6b0b0fce1ff8776f432237f998b1431f9af667"
+    },
+    {
+      "file": "interior/cut_plan_z05_8.png",
+      "pixel_size": [
+        1224,
+        782
+      ],
+      "sha256": "65792f8fdede2f6c7176450de92f0230d793b888674415e64c1a3e396d79fb45"
+    },
+    {
+      "file": "interior/cut_sec_atrium_v30.png",
+      "pixel_size": [
+        1224,
+        435
+      ],
+      "sha256": "b1d3da8f8824cebb10273e5dc42e649eb4ca75aa320160b4c0d07fde115c036f"
+    },
+    {
+      "file": "interior/cut_sec_bar_v9_8.png",
+      "pixel_size": [
+        1224,
+        435
+      ],
+      "sha256": "d39bb6421e4dcf26d47c3040d0f5c003620b7354ee409f1ddef9cc89dd79fcaa"
+    },
+    {
+      "file": "interior/glz_1942_east.png",
+      "pixel_size": [
+        870,
+        544
+      ],
+      "sha256": "231c40021ef378617938a861c1b51d735292af04a60251766b1047f114548835"
+    },
+    {
+      "file": "interior/int_1929_f1_corridor.png",
+      "pixel_size": [
+        870,
+        544
+      ],
+      "sha256": "925f2b7370786cf385b6fbad22e14d51033ce37f2d226c2064417b31b2c5929e"
+    },
+    {
+      "file": "interior/int_1929_shop.png",
+      "pixel_size": [
+        870,
+        544
+      ],
+      "sha256": "b4da0465bf12a4361c14c8458ae2ce6d1ec685301e078445ab95f2e49e142835"
+    },
+    {
+      "file": "interior/int_atrium_clock.png",
+      "pixel_size": [
+        870,
+        544
+      ],
+      "sha256": "990627ca0e176441262069c24ee4b834d53cc35294640e7f74fb8d0b923f957f"
+    },
+    {
+      "file": "interior/int_bar_f1_donor.png",
+      "pixel_size": [
+        870,
+        544
+      ],
+      "sha256": "a2051d701d729b9d7b27de6bfbf3505f119ad2ae5f235596235c268233be0e73"
+    },
+    {
+      "file": "interior/int_bar_history_wall_g.png",
+      "pixel_size": [
+        870,
+        544
+      ],
+      "sha256": "531a10d7b87447029d6479c76b1b1bdcfa3c3f2de16fcfba724cfeea8c60e5cb"
+    },
+    {
+      "file": "interior/match_i14_atrium.png",
+      "pixel_size": [
+        870,
+        696
+      ],
+      "sha256": "acdfc8df0c1e149cb408af92cc11df23282b49e3758eb84c28941120a25870a1"
+    },
+    {
+      "file": "interior/match_i15_classroom.png",
+      "pixel_size": [
+        870,
+        544
+      ],
+      "sha256": "39feb3f0fef044d1f22533340dc169b88831aa4255bda50dbf51e88a9e5e5cde"
+    },
+    {
+      "file": "interior/match_i27_portal_stair.png",
+      "pixel_size": [
+        870,
+        652
+      ],
+      "sha256": "2d89d4923471a47c60bbc49cd808033afcec7fd71096c9aaead2f932165cd821"
+    },
+    {
+      "file": "interior/match_m01_old_portal.png",
+      "pixel_size": [
+        918,
+        612
+      ],
+      "sha256": "8e8a0a0ca6b37b4a4adf43e16c8f824608ec45a6df0f8fd46fd4e11470cbb0e8"
+    },
+    {
+      "file": "interior/match_m02_gatewood.png",
+      "pixel_size": [
+        1020,
+        680
+      ],
+      "sha256": "8bdd322fb21d977ef3a7ce844b62c317262d0cf336f3c1bc3dec63f150bd85f0"
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+ "engine": "CYCLES",
+ "device": "CPU",
+ "denoiser": "OPENIMAGEDENOISE",
+ "view_transform": "AgX",
+ "sun": "3.5, 40 deg elevation from SW",
+ "world": "flat sky 1.0",
+ "scale": 0.68,
+ "views": [
+  {
+   "name": "int_atrium_clock",
+   "type": "perspective",
+   "eye": [
+    -30.19370460510254,
+    -4.543039321899414,
+    1.600000023841858
+   ],
+   "target": [
+    -5.4768218994140625,
+    -9.495452880859375,
+    9.800000190734863
+   ],
+   "lens_mm": 18,
+   "exposure": 2.0,
+   "samples": 15,
+   "level_camera": true,
+   "shift_y": 0.1626,
+   "res": [
+    870,
+    544
+   ]
+  },
+  {
+   "name": "int_1929_shop",
+   "type": "perspective",
+   "eye": [
+    13.479475021362305,
+    18.328975677490234,
+    2.9000000953674316
+   ],
+   "target": [
+    37.165531158447266,
+    0.6351737976074219,
+    1.600000023841858
+   ],
+   "lens_mm": 18,
+   "exposure": 2.0,
+   "samples": 15,
+   "level_camera": true,
+   "shift_y": -0.022,
+   "res": [
+    870,
+    544
+   ]
+  },
+  {
+   "name": "int_bar_history_wall_g",
+   "type": "perspective",
+   "eye": [
+    0.2625908851623535,
+    29.088340759277344,
+    1.649999976158142
+   ],
+   "target": [
+    -14.316787719726562,
+    15.326010704040527,
+    1.899999976158142
+   ],
+   "lens_mm": 18,
+   "exposure": 2.0,
+   "samples": 15,
+   "level_camera": true,
+   "shift_y": 0.0062,
+   "res": [
+    870,
+    544
+   ]
+  },
+  {
+   "name": "int_bar_f1_donor",
+   "type": "perspective",
+   "eye": [
+    18.16872787475586,
+    44.15553283691406,
+    5.050000190734863
+   ],
+   "target": [
+    13.752182006835938,
+    34.716033935546875,
+    4.699999809265137
+   ],
+   "lens_mm": 18,
+   "exposure": 2.0,
+   "samples": 15,
+   "level_camera": true,
+   "shift_y": -0.0168,
+   "res": [
+    870,
+    544
+   ]
+  },
+  {
+   "name": "int_1929_f1_corridor",
+   "type": "perspective",
+   "eye": [
+    28.76772689819336,
+    11.983160018920898,
+    6.550000190734863
+   ],
+   "target": [
+    31.513811111450195,
+    -4.773895263671875,
+    6.349999904632568
+   ],
+   "lens_mm": 17,
+   "exposure": 2.0,
+   "samples": 15,
+   "level_camera": true,
+   "shift_y": -0.0056,
+   "res": [
+    870,
+    544
+   ]
+  },
+  {
+   "name": "glz_1942_east",
+   "type": "perspective",
+   "eye": [
+    53.56294250488281,
+    33.473793029785156,
+    1.7000000476837158
+   ],
+   "target": [
+    45.38092803955078,
+    26.766260147094727,
+    4.0
+   ],
+   "lens_mm": 28,
+   "exposure": 0.0,
+   "samples": 15,
+   "level_camera": true,
+   "shift_y": 0.1691,
+   "res": [
+    870,
+    544
+   ]
+  },
+  {
+   "name": "match_m01_old_portal",
+   "type": "perspective",
+   "eye": [
+    -0.7722949981689453,
+    51.64469528198242,
+    1.399999976158142
+   ],
+   "target": [
+    8.483291625976562,
+    48.24114990234375,
+    8.0
+   ],
+   "lens_mm": 18,
+   "exposure": 0.0,
+   "samples": 15,
+   "level_camera": false,
+   "shift_y": 0.0,
+   "res": [
+    918,
+    612
+   ]
+  },
+  {
+   "name": "match_m02_gatewood",
+   "type": "perspective",
+   "eye": [
+    -63.62249755859375,
+    -1.818861961364746,
+    1.5
+   ],
+   "target": [
+    -39.93946838378906,
+    5.570596694946289,
+    8.5
+   ],
+   "lens_mm": 20,
+   "exposure": 0.0,
+   "samples": 15,
+   "level_camera": false,
+   "shift_y": 0.0,
+   "res": [
+    1020,
+    680
+   ]
+  },
+  {
+   "name": "match_i14_atrium",
+   "type": "perspective",
+   "eye": [
+    -30.62621307373047,
+    -6.57861328125,
+    9.5
+   ],
+   "target": [
+    -5.4768218994140625,
+    -9.495452880859375,
+    9.0
+   ],
+   "lens_mm": 20,
+   "exposure": 2.0,
+   "samples": 15,
+   "level_camera": true,
+   "shift_y": -0.011,
+   "res": [
+    870,
+    696
+   ]
+  },
+  {
+   "name": "match_i15_classroom",
+   "type": "perspective",
+   "eye": [
+    -7.869023323059082,
+    5.094865798950195,
+    3.200000047683716
+   ],
+   "target": [
+    6.667470932006836,
+    -2.384462356567383,
+    2.0
+   ],
+   "lens_mm": 16,
+   "exposure": 2.0,
+   "samples": 15,
+   "level_camera": true,
+   "shift_y": -0.0326,
+   "res": [
+    870,
+    544
+   ]
+  },
+  {
+   "name": "match_i27_portal_stair",
+   "type": "perspective",
+   "eye": [
+    15.110864639282227,
+    41.260799407958984,
+    5.099999904632568
+   ],
+   "target": [
+    8.104268074035645,
+    47.28388977050781,
+    5.0
+   ],
+   "lens_mm": 22,
+   "exposure": 2.0,
+   "samples": 15,
+   "level_camera": true,
+   "shift_y": -0.0066,
+   "res": [
+    870,
+    652
+   ]
+  },
+  {
+   "name": "cut_plan_z05_8",
+   "type": "cutaway_ortho",
+   "plane_point": [
+    0.0,
+    0.0,
+    5.800000190734863
+   ],
+   "removed_side_normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "camera_dir": "top",
+   "ortho_scale": 118,
+   "samples": 15,
+   "res": [
+    1224,
+    782
+   ]
+  },
+  {
+   "name": "cut_sec_bar_v9_8",
+   "type": "cutaway_ortho",
+   "plane_point": [
+    -27.451128005981445,
+    6.110311508178711,
+    0.0
+   ],
+   "removed_side_normal": [
+    -0.633982241153717,
+    0.7733476161956787,
+    -0.0
+   ],
+   "camera_dir": [
+    0.633982241153717,
+    -0.7733476161956787,
+    0.0
+   ],
+   "ortho_scale": 118,
+   "samples": 15,
+   "res": [
+    1224,
+    435
+   ]
+  },
+  {
+   "name": "cut_sec_atrium_v30",
+   "type": "cutaway_ortho",
+   "plane_point": [
+    -14.64468765258789,
+    -9.511309623718262,
+    0.0
+   ],
+   "removed_side_normal": [
+    0.633982241153717,
+    -0.7733476161956787,
+    0.0
+   ],
+   "camera_dir": [
+    -0.633982241153717,
+    0.7733476161956787,
+    -0.0
+   ],
+   "ortho_scale": 118,
+   "samples": 15,
+   "res": [
+    1224,
+    435
+   ]
+  }
+ ]
+}
