@@ -1,0 +1,53 @@
+{
+ "asset": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\pgsc\\modular\\buildings\\massing_purdue_graduate_student_center_af9c5c7_r03.blend",
+ "asset_sha256": "d77f90a9a807fa37bd0232d9c74539d07a068e23449f129a5b9ed031bec388ac",
+ "blender": "5.3.0",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 109,
+ "mesh_count": 74,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -17.044,
+   15.634
+  ],
+  [
+   -13.963,
+   13.577
+  ],
+  [
+   0.0,
+   4.059
+  ]
+ ],
+ "evidence_tag_counts": {
+  "REF-01/REF-02/REF-11: three square brick piers (0.91 m, 4.5 brick lengths, estimate), outer face on the pier line VF=-13.555 (estimate, outside FID edge v3-v2 per REF-06/07/09); spacing from REF-01 soldier counts fitted to the GIS span v5..v2 (estimate)": 1,
+  "REF-13 course recount of REF-01: soldier 2.64-2.84, 6 stretcher courses, header course 3.25-3.32, 6 stretcher courses, soldier 3.73-3.93 (modular course counts); returns along the NW face to the garage edge (PRIOR-SV) and closes at the SE end (v2); underside dark brown painted steel (REF-02 4x crop: uniform, no mortar joints)": 1,
+  "REF-01/REF-11 dark metal coping; top 4.06 m (58 courses + 0.13 m coping) vs LiDAR 4.02 m above the pier base (REF-09, RESEARCH ANSWER 2)": 1,
+  "REF-01/REF-02: 2x4 grid, paired glazed doors under a glass transom, 1x4 sidelight; rails at 0.10/0.725/1.385/2.045 m and widths 2.76/1.56/0.42 m are photo-derived estimates (door/sidelight RESEARCH ANSWER 2 Q2; grid and lobby corner u=-7.50 from the REF-01 camera solve)": 1,
+  "REF-01/REF-02": 1,
+  "REF-01/REF-02 2025 window graphics (word order top-down, sizes and colours estimated from the photos)": 4,
+  "REF-01/REF-02: coloured panels PURDUE / GRADUATE / STUDENT / CENTER alternating with photo panels inside the 2x4 grid (2025 condition)": 1,
+  "REF-01 narrow brick corner column left of the graphics grid (u -7.50..-7.13, REF-01 camera solve, estimate); RESEARCH ANSWER 2 Q1: lobby NW wall glazed from the corner to v=-9.75, brick beyond (positions estimate)": 1,
+  "REF-02 dark 4-row glazing facing NW beside the storefront corner (RESEARCH ANSWER 2 Q1)": 1,
+  "REF-02": 1,
+  "REF-01: Bay 2 brick wall with two windows in soldier panels (2 soldiers below, 3 above, REF-13); RESEARCH ANSWER 2 Q1: NW jamb pier v -7.85..-6.79; walkway end wall at v6 is a simplification (the walkway continues into the garage bay)": 1,
+  "REF-01 two narrow windows in Bay 2 (0.61 x 1.22 m, sill 12 courses, head 30 courses, REF-13)": 1,
+  "GIS-01 ring; REF-12: windowless walls toward the garage; dossier: the S wall v2-v1 is unbroken brick (height = band top, estimate)": 1,
+  "flush (no overhang) so the asset stays inside the manifest bounds; colour as REF-01 coping": 1,
+  "soffit at 39 courses + 0.07 m (REF-01/REF-02 soffit set just above the band underside); strip roof 3.70-3.90 m behind the band, flat 3.90 m under the garage (estimates)": 1,
+  "REF-02 recessed round downlights in the Bay 1 soffit (count and spacing estimate)": 1,
+  "REF-02 black security camera hanging from the soffit next to Pier 1 (size estimate)": 1,
+  "REF-01/REF-02: two light precast concrete block benches on recessed bases in front of the lobby storefront; u from REF-01 against the storefront ruler with parallax, size from REF-01 proportions (estimate)": 1,
+  "REF-01 native x 1407-1615: long light precast concrete bench, 0.33 m seat slab on two low block legs (x 1425-1461 / 1556-1599), centred between the Bay 2 windows; u and front v from the REF-01 camera solve (f 900) with the leg base read against the local wall base (estimate, about +-0.15 m in v); 0.45 m depth assumed (seat top not readable)": 1,
+  "REF-01 native x 1279-1344 / 1700-1801 and REF-11: two round light precast bowl planters (rounded foot) centred under the Bay 2 windows; diameter about 0.89 m, height about 0.53 m from the REF-01 camera solve (estimate); centre about 0.6 m off the wall from the base read against the local wall base (estimate, about +-0.2 m); flowers omitted (no-foliage rule), soil top only": 1,
+  "REF-01/REF-02: one line of off-white dimensional capitals on the band, standing on the lower soldier course; cap height 3 courses (0.203 m); starts at Pier 1's SE face and runs 5.29 m (REF-01 camera solve at f 700-1100, scaled to this layout; estimate)": 1,
+  "first-pass floor plate at +0.12 m, clipped to the enclosed rooms": 1,
+  "Ground floor evidence REF-21 through REF-30": 49
+ }
+}
