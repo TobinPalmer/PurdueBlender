@@ -1,0 +1,29 @@
+{
+ "asset": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\psyc02\\modular\\buildings\\psychological_sciences.blend",
+ "asset_sha256": "8b07c1d8472ff3cd128ec1f0864dbb97a918b193c6f734d3d6812e77ba7c2be8",
+ "blender": "5.3.0",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 166,
+ "mesh_count": 125,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -38.918,
+   38.908
+  ],
+  [
+   -24.397,
+   24.841
+  ],
+  [
+   0.0,
+   20.31
+  ]
+ ],
+ "evidence_tag_counts": {}
+}

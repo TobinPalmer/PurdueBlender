@@ -1,0 +1,1881 @@
+{
+ "asset_sha256": "8b07c1d8472ff3cd128ec1f0864dbb97a918b193c6f734d3d6812e77ba7c2be8",
+ "type_counts": {
+  "EMPTY": 1,
+  "MESH": 125,
+  "FONT": 40
+ },
+ "hidden_render": [
+  "PSYC_Research_Chair_S4",
+  "Schematic_Room_Label_S2_Developmental_research",
+  "Schematic_Room_Label_S2_Faculty_offices",
+  "Schematic_Room_Label_S3_Cognitive_research_lab",
+  "Schematic_Room_Label_S3_Faculty_offices",
+  "Schematic_Room_Label_S4_Cognitive_research_lab",
+  "Schematic_Room_Label_S4_Faculty_offices"
+ ],
+ "materials": [
+  "PSYC | brushed utility metal",
+  "PSYC | charcoal gray terrazzo and carpet",
+  "PSYC | charcoal upholstery",
+  "PSYC | cutaway room labels",
+  "PSYC | oak furniture",
+  "PSYC | smoked bronze window glass",
+  "PSYC | warm painted interior partitions",
+  "PSYC | wayfinding charcoal",
+  "PSYC_SP_Brick",
+  "PSYC_SP_BrickReveal",
+  "PSYC_SP_Bronze",
+  "PSYC_SP_DarkBrickBand",
+  "PSYC_SP_Glass",
+  "PSYC_SP_LampGlass",
+  "PSYC_SP_MetalCoping",
+  "PSYC_SP_PanelJoint",
+  "PSYC_SP_Precast",
+  "PSYC_SP_RoofDoorOrange",
+  "PSYC_SP_RoofEquipment",
+  "PSYC_SP_RoofMembrane",
+  "PSYC_SP_ShadowJoint",
+  "PSYC_SP_SignGold",
+  "PSYC_SP_SignWhite",
+  "PSYC_SP_VentPipeWhite",
+  "PSYC_SP_WindowFrame"
+ ],
+ "objects": [
+  {
+   "name": "AssetRoot",
+   "type": "EMPTY",
+   "parent": null,
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [],
+   "verts": null
+  },
+  {
+   "name": "PSYC_Base_F1_Equip",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_RoofEquipment"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_Base_F1_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_WindowFrame"
+   ],
+   "verts": 1000
+  },
+  {
+   "name": "PSYC_Base_F1_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Glass"
+   ],
+   "verts": 240
+  },
+  {
+   "name": "PSYC_Base_F1_Reveal",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_BrickReveal"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_Base_F1_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Brick",
+    "PSYC_SP_Precast"
+   ],
+   "verts": 279
+  },
+  {
+   "name": "PSYC_Base_Upper_Brick",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Brick"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_Base_Upper_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_WindowFrame"
+   ],
+   "verts": 2400
+  },
+  {
+   "name": "PSYC_Base_Upper_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Glass"
+   ],
+   "verts": 480
+  },
+  {
+   "name": "PSYC_Base_Upper_Joint",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_ShadowJoint"
+   ],
+   "verts": 56
+  },
+  {
+   "name": "PSYC_Base_Upper_Reveal",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_BrickReveal"
+   ],
+   "verts": 64
+  },
+  {
+   "name": "PSYC_Base_Upper_Sealant",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_PanelJoint"
+   ],
+   "verts": 960
+  },
+  {
+   "name": "PSYC_Base_Upper_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Precast"
+   ],
+   "verts": 3452
+  },
+  {
+   "name": "PSYC_Base_Upper_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Precast",
+    "PSYC_SP_Precast"
+   ],
+   "verts": 1042
+  },
+  {
+   "name": "PSYC_Corridor_Wall_Return_S0",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | warm painted interior partitions"
+   ],
+   "verts": 464
+  },
+  {
+   "name": "PSYC_Corridor_Wall_Return_S1",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | warm painted interior partitions"
+   ],
+   "verts": 272
+  },
+  {
+   "name": "PSYC_Corridor_Wall_Return_S2",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | warm painted interior partitions"
+   ],
+   "verts": 272
+  },
+  {
+   "name": "PSYC_Corridor_Wall_Return_S3",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | warm painted interior partitions"
+   ],
+   "verts": 272
+  },
+  {
+   "name": "PSYC_Corridor_Wall_Return_S4",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | warm painted interior partitions"
+   ],
+   "verts": 224
+  },
+  {
+   "name": "PSYC_Desk_Monitor_S0",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | brushed utility metal"
+   ],
+   "verts": 96
+  },
+  {
+   "name": "PSYC_Desk_Monitor_S1",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | brushed utility metal"
+   ],
+   "verts": 64
+  },
+  {
+   "name": "PSYC_Desk_Monitor_S2",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | brushed utility metal"
+   ],
+   "verts": 96
+  },
+  {
+   "name": "PSYC_Desk_Monitor_S3",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | brushed utility metal"
+   ],
+   "verts": 64
+  },
+  {
+   "name": "PSYC_Desk_Monitor_S4",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | brushed utility metal"
+   ],
+   "verts": 56
+  },
+  {
+   "name": "PSYC_F4_Brick",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Brick"
+   ],
+   "verts": 64
+  },
+  {
+   "name": "PSYC_F4_Coping",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_MetalCoping"
+   ],
+   "verts": 40
+  },
+  {
+   "name": "PSYC_F4_Deck",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_RoofMembrane"
+   ],
+   "verts": 20
+  },
+  {
+   "name": "PSYC_F4_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_WindowFrame"
+   ],
+   "verts": 80
+  },
+  {
+   "name": "PSYC_F4_Orangedoor",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_RoofDoorOrange"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_F4_Parapet",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Precast"
+   ],
+   "verts": 40
+  },
+  {
+   "name": "PSYC_F4_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Precast",
+    "PSYC_SP_Precast"
+   ],
+   "verts": 36
+  },
+  {
+   "name": "PSYC_Interior_Floor_S0",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | charcoal gray terrazzo and carpet"
+   ],
+   "verts": 49
+  },
+  {
+   "name": "PSYC_Interior_Floor_S1",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | charcoal gray terrazzo and carpet"
+   ],
+   "verts": 41
+  },
+  {
+   "name": "PSYC_Interior_Floor_S2",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | charcoal gray terrazzo and carpet"
+   ],
+   "verts": 30
+  },
+  {
+   "name": "PSYC_Interior_Floor_S3",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | charcoal gray terrazzo and carpet"
+   ],
+   "verts": 30
+  },
+  {
+   "name": "PSYC_Interior_Floor_S4",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | charcoal gray terrazzo and carpet"
+   ],
+   "verts": 30
+  },
+  {
+   "name": "PSYC_MainN_DoorLettering",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_SignWhite"
+   ],
+   "verts": 2553
+  },
+  {
+   "name": "PSYC_MainN_DoorSlash",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_SignGold"
+   ],
+   "verts": 4
+  },
+  {
+   "name": "PSYC_Main_Coping",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Precast"
+   ],
+   "verts": 112
+  },
+  {
+   "name": "PSYC_Main_Deck",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_RoofMembrane"
+   ],
+   "verts": 38
+  },
+  {
+   "name": "PSYC_Main_Parapet",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Precast"
+   ],
+   "verts": 112
+  },
+  {
+   "name": "PSYC_NENeck_Coping",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_MetalCoping"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_NENeck_Deck",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_RoofMembrane"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_NENeck_Parapet",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Brick"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_NE_Coping",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_MetalCoping"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_NE_CornerPier",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Brick"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_NE_CornerPier_Reveals",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_BrickReveal"
+   ],
+   "verts": 72
+  },
+  {
+   "name": "PSYC_NE_Deck",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_RoofMembrane"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_NE_Parapet",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Brick"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_NE_Strip_Darkbrick",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_DarkBrickBand"
+   ],
+   "verts": 24
+  },
+  {
+   "name": "PSYC_NE_Strip_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_WindowFrame"
+   ],
+   "verts": 104
+  },
+  {
+   "name": "PSYC_NE_Strip_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Glass"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_NE_Strip_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Precast"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_NE_Strip_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Brick",
+    "PSYC_SP_Precast"
+   ],
+   "verts": 42
+  },
+  {
+   "name": "PSYC_Oak_Research_Desk_S1",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | oak furniture"
+   ],
+   "verts": 200
+  },
+  {
+   "name": "PSYC_Oak_Research_Desk_S2",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | oak furniture"
+   ],
+   "verts": 160
+  },
+  {
+   "name": "PSYC_Oak_Research_Desk_S3",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | oak furniture"
+   ],
+   "verts": 184
+  },
+  {
+   "name": "PSYC_Oak_Research_Desk_S4",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | oak furniture"
+   ],
+   "verts": 144
+  },
+  {
+   "name": "PSYC_Observation_Window_S1",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | smoked bronze window glass"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_Observation_Window_S2",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | smoked bronze window glass"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_One_Way_Observation_Glazing_S0",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | smoked bronze window glass"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_Penthouse_Coping",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_MetalCoping"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_Penthouse_Deck",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_RoofMembrane"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_Penthouse_Parapet",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Brick"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_Penthouse_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Brick",
+    "PSYC_SP_Precast"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_Reception_Counter_S0",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | oak furniture"
+   ],
+   "verts": 216
+  },
+  {
+   "name": "PSYC_Research_Chair_S1",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | charcoal upholstery"
+   ],
+   "verts": 104
+  },
+  {
+   "name": "PSYC_Research_Chair_S2",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | charcoal upholstery"
+   ],
+   "verts": 72
+  },
+  {
+   "name": "PSYC_Research_Chair_S3",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | charcoal upholstery"
+   ],
+   "verts": 160
+  },
+  {
+   "name": "PSYC_Research_Chair_S4",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": true,
+   "hide_viewport": true,
+   "materials": [
+    "PSYC | charcoal upholstery"
+   ],
+   "verts": 168
+  },
+  {
+   "name": "PSYC_Roof_ExhaustFan_0",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_RoofEquipment"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_Roof_ExhaustFan_1",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_RoofEquipment"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_Roof_F4SmallUnit",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_RoofEquipment"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_Roof_F4Unit",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_RoofEquipment"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_Roof_NE_Hood",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_MetalCoping"
+   ],
+   "verts": 14
+  },
+  {
+   "name": "PSYC_Roof_NE_StepOver",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_MetalCoping"
+   ],
+   "verts": 72
+  },
+  {
+   "name": "PSYC_Roof_Neck_Goosenecks",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_VentPipeWhite"
+   ],
+   "verts": 80
+  },
+  {
+   "name": "PSYC_Roof_NorthDuct",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_RoofEquipment"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_Roof_StemAHU",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_RoofEquipment"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_Roof_StemShaft",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Brick"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_Roof_StemShaftHood",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_WindowFrame"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_Roof_WestWing_Curbs",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_MetalCoping"
+   ],
+   "verts": 72
+  },
+  {
+   "name": "PSYC_SWBump_Coping",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Precast"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_SWBump_Deck",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_RoofMembrane"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_SWBump_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_WindowFrame"
+   ],
+   "verts": 128
+  },
+  {
+   "name": "PSYC_SWBump_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Glass"
+   ],
+   "verts": 32
+  },
+  {
+   "name": "PSYC_SWBump_Parapet",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Precast"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_SWBump_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Precast"
+   ],
+   "verts": 24
+  },
+  {
+   "name": "PSYC_SWBump_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Brick",
+    "PSYC_SP_Precast"
+   ],
+   "verts": 40
+  },
+  {
+   "name": "PSYC_Stem_F1_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_WindowFrame"
+   ],
+   "verts": 256
+  },
+  {
+   "name": "PSYC_Stem_F1_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Glass"
+   ],
+   "verts": 64
+  },
+  {
+   "name": "PSYC_Stem_F1_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Brick",
+    "PSYC_SP_Precast"
+   ],
+   "verts": 81
+  },
+  {
+   "name": "PSYC_Stem_Upper_Brick",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Brick"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_Stem_Upper_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_WindowFrame"
+   ],
+   "verts": 880
+  },
+  {
+   "name": "PSYC_Stem_Upper_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Glass"
+   ],
+   "verts": 176
+  },
+  {
+   "name": "PSYC_Stem_Upper_Joint",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_ShadowJoint"
+   ],
+   "verts": 40
+  },
+  {
+   "name": "PSYC_Stem_Upper_Sealant",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_PanelJoint"
+   ],
+   "verts": 352
+  },
+  {
+   "name": "PSYC_Stem_Upper_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Precast"
+   ],
+   "verts": 1092
+  },
+  {
+   "name": "PSYC_Stem_Upper_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Precast",
+    "PSYC_SP_Precast"
+   ],
+   "verts": 352
+  },
+  {
+   "name": "PSYC_Teaching_Display_S0",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | wayfinding charcoal"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_Teaching_Display_S3",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | wayfinding charcoal"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_Teaching_Display_S4",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | wayfinding charcoal"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_VestE_Coping",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_MetalCoping"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_VestE_Deck",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_RoofMembrane"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_VestE_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_WindowFrame"
+   ],
+   "verts": 56
+  },
+  {
+   "name": "PSYC_VestE_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Glass"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_VestE_Parapet",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Precast"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_VestE_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Precast"
+   ],
+   "verts": 24
+  },
+  {
+   "name": "PSYC_VestE_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Brick",
+    "PSYC_SP_Precast"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_VestW_Coping",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_MetalCoping"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_VestW_Deck",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_RoofMembrane"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_VestW_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_WindowFrame"
+   ],
+   "verts": 56
+  },
+  {
+   "name": "PSYC_VestW_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Glass"
+   ],
+   "verts": 8
+  },
+  {
+   "name": "PSYC_VestW_Parapet",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Precast"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_VestW_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Precast"
+   ],
+   "verts": 24
+  },
+  {
+   "name": "PSYC_VestW_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Brick",
+    "PSYC_SP_Precast"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_Waiting_Seat_S0",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | charcoal upholstery"
+   ],
+   "verts": 192
+  },
+  {
+   "name": "PSYC_WallLanterns_Bronze",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Bronze"
+   ],
+   "verts": 96
+  },
+  {
+   "name": "PSYC_WallLanterns_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_LampGlass"
+   ],
+   "verts": 16
+  },
+  {
+   "name": "PSYC_WestWing_Coping",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Precast"
+   ],
+   "verts": 28
+  },
+  {
+   "name": "PSYC_WestWing_Deck",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_RoofMembrane"
+   ],
+   "verts": 14
+  },
+  {
+   "name": "PSYC_WestWing_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_WindowFrame"
+   ],
+   "verts": 672
+  },
+  {
+   "name": "PSYC_WestWing_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Glass"
+   ],
+   "verts": 168
+  },
+  {
+   "name": "PSYC_WestWing_Parapet",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Precast"
+   ],
+   "verts": 28
+  },
+  {
+   "name": "PSYC_WestWing_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Precast"
+   ],
+   "verts": 72
+  },
+  {
+   "name": "PSYC_WestWing_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC_SP_Brick",
+    "PSYC_SP_Precast"
+   ],
+   "verts": 190
+  },
+  {
+   "name": "Schematic_Room_Label_S0_Behavioral_lab",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S0_Faculty_office",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S0_Graduate_research_hub",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S0_Participant_suite",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S0_Reception___waiting",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S0_Research_office",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S0_Research_seminar",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S0_Research_seminar.001",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S1_Cognitive_research_lab",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S1_Data_analysis_lab",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S1_Faculty_offices",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S1_Graduate_research_hub",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S1_Interview___testing",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S1_Interview___testing.001",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S1_Research_office",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S1_Research_support",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S2_Behavioral_lab",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S2_Developmental_research",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": true,
+   "hide_viewport": true,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S2_Faculty_offices",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": true,
+   "hide_viewport": true,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S2_Graduate_research_hub",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S2_Interview___testing",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S2_Interview___testing.001",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S2_Research_office",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S2_Research_support",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S3_Cognitive_research_lab",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": true,
+   "hide_viewport": true,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S3_Data_analysis_lab",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S3_Faculty_offices",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": true,
+   "hide_viewport": true,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S3_Graduate_research_hub",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S3_Research_office",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S3_Research_seminar",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S3_Research_seminar.001",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S3_Research_support",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S4_Cognitive_research_lab",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": true,
+   "hide_viewport": true,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S4_Data_analysis_lab",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S4_Faculty_offices",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": true,
+   "hide_viewport": true,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S4_Graduate_research_hub",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S4_Research_office",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S4_Research_seminar",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S4_Research_seminar.001",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  },
+  {
+   "name": "Schematic_Room_Label_S4_Research_support",
+   "type": "FONT",
+   "parent": "AssetRoot",
+   "hide_render": false,
+   "hide_viewport": false,
+   "materials": [
+    "PSYC | cutaway room labels"
+   ],
+   "verts": null
+  }
+ ]
+}
