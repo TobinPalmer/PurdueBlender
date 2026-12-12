@@ -143,6 +143,8 @@ for y in [-6,0,6]:
 box('checkout counter',(-.9,-8,.58),(4,1.1,1.16),wood)
 for x in [-2.1,-.5,.8]: box('register screen',(x,-7.9,1.4),(.38,.1,.4),dark)
 box('north stock partition',(-4.65,16.4,1.7),(19,.15,3.4),white)
+# Shared enhancement script runs before the library is saved.
+exec(compile(open(os.path.join(rev,'interior_enhance.py'), encoding='utf8').read(), 'interior_enhance.py', 'exec'))
 # Lighting/cameras are not in exported asset collection.
 aux=bpy.data.collections.new('Review setup'); scene.collection.children.link(aux)
 def moveaux(o):
