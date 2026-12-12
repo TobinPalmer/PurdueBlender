@@ -1,0 +1,255 @@
+{
+  "building_id": "hicks_library",
+  "building_name": "Hicks Undergraduate Library",
+  "rank": 28,
+  "revision": "r05",
+  "asset_path": "modular/buildings/hicks_library.blend",
+  "asset_sha256": "6778b8e563c809fb1509f6e872fc7b1c62d5d66c4bc3cc275a1fe695cace5a23",
+  "review_type": "primary",
+  "mode": "exterior_and_interior",
+  "review_mode": "exterior_and_interior",
+  "reviewer": "Independent Codex second-pass reviewer",
+  "reviewed_at": "2026-12-12T04:38:53+00:00",
+  "score": 9.59,
+  "exterior_score": 9.59,
+  "max_score": 10.0,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3,
+      "awarded": 2.88,
+      "deducted": 0.12,
+      "finding": "East and West have four fixed lights with brick sills and a south door pair. The East division is shifted about 0.18 m relative to the dossier's approximate reading. The North 3/4/3 groups and South 2/door/2 arrangement are coherent, with modern verification incomplete.",
+      "source_ids": [
+        "FL05_EAST_OBLIQUE",
+        "FL05_EAST_FRONTAL",
+        "WILCOX15_NE",
+        "LIB17_WEST",
+        "EA198_SE",
+        "EA150_S_AERIAL"
+      ],
+      "model_views": [
+        "exterior/east_storefront.png",
+        "exterior/west_entrance.png",
+        "exterior/north.png",
+        "exterior/south.png"
+      ]
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.44,
+      "deducted": 0.06,
+      "finding": "All four low recesses have the flush soldier header, dark reveal, horizontal soffit and integrated toe stone. Fine coping laps and flashing remain approximate.",
+      "source_ids": [
+        "WILCOX15_NE",
+        "LIB17_WEST",
+        "EA198_SE"
+      ],
+      "model_views": [
+        "exterior/phys23.png",
+        "exterior/northeast_toe.png",
+        "exterior/southeast.png",
+        "exterior/southwest.png"
+      ]
+    },
+    "proportions_massing_roof": {
+      "max": 2,
+      "awarded": 1.95,
+      "deducted": 0.05,
+      "finding": "The low flat roof, 4.80 m coping and four berms agree with the photos and orthophoto. Fine roof drains and the transition to the south sunken court remain unresolved.",
+      "source_ids": [
+        "WILCOX15_NE",
+        "EA150_S_AERIAL",
+        "ESRI_Z20_Z21"
+      ],
+      "model_views": [
+        "exterior/roof.png",
+        "exterior/northeast.png",
+        "exterior/southwest.png"
+      ]
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "awarded": 1.37,
+      "deducted": 0.13,
+      "finding": "Brown running bond, bronze glazing and buff terracotta pavers match the documented material families. Berm pavers read paler and less varied than the Northeast source, with subdued joint depth and runoff variation.",
+      "source_ids": [
+        "WILCOX15_NE",
+        "LIB17_WEST"
+      ],
+      "model_views": [
+        "exterior/phys23.png",
+        "exterior/northeast_toe.png",
+        "exterior/west_entrance.png"
+      ]
+    },
+    "whole_building_consistency": {
+      "max": 1,
+      "awarded": 0.95,
+      "deducted": 0.05,
+      "finding": "The East sill now matches the West family, and all four obliques read coherently. Current North/South eye-level detail remains less well evidenced. The four cardinal review renders expose several below-grade objects under the stage.",
+      "source_ids": [
+        "WILCOX15_NE",
+        "LIB17_WEST",
+        "EA150_S_AERIAL",
+        "EA198_SE"
+      ],
+      "model_views": [
+        "exterior/northeast.png",
+        "exterior/northwest.png",
+        "exterior/southeast.png",
+        "exterior/southwest.png",
+        "exterior/east.png",
+        "exterior/north.png",
+        "exterior/south.png",
+        "exterior/west.png"
+      ]
+    }
+  },
+  "exterior_accepted_10": false,
+  "interior_score": 7.03,
+  "interior_status": "partial",
+  "interior": {
+    "score": 7.03,
+    "max_score": 10.0,
+    "scored": true,
+    "status": "partial",
+    "criteria": {
+      "floor_levels_slabs_stairs": {
+        "max": 3,
+        "awarded": 2.35,
+        "deducted": 0.65,
+        "finding": "Four clear switchback flights, six turn samples and the continuous Ground threshold pass. The documented Ground and basement datums are present, but only 1/9 and 1/7 corresponding plan sample points hit the intended slabs.",
+        "source_ids": [
+          "EA240_275_STAIR_FLIGHTS",
+          "HIKS_EES_2026",
+          "HIKS_B_EES_2026"
+        ],
+        "model_views": [
+          "interior/east_stair_from_g.png",
+          "interior/west_stair_from_1f.png",
+          "interior/ground_entry.png",
+          "supplemental/stair_shell_detail.jpg"
+        ]
+      },
+      "evidence_based_layout": {
+        "max": 3,
+        "awarded": 1.58,
+        "deducted": 1.42,
+        "finding": "Bridge, three entries, paired wells, core and local Ground link are readable. Both underground wings and the east/west exits, the Stewart connection, the south court and many documented rooms are absent.",
+        "source_ids": [
+          "HIKS_EES_2026",
+          "HIKS_B_EES_2026",
+          "MASTERPLAN23",
+          "EA150_S_AERIAL"
+        ],
+        "model_views": [
+          "interior/bridge.png",
+          "interior/south_vestibule.png",
+          "interior/ground_entry.png",
+          "supplemental/ground_legacy_commons.jpg",
+          "supplemental/partial_basement.jpg"
+        ]
+      },
+      "signature_interior": {
+        "max": 2,
+        "awarded": 1.62,
+        "deducted": 0.38,
+        "finding": "The paired switchbacks and heavy oak/bronze rails compare well with Purdue's archive. The mural walls are plain and current mural survival is undocumented. The modern commons and compact repository remain incomplete.",
+        "source_ids": [
+          "EA233_EAST_STAIR_MURAL",
+          "EA240_275_STAIR_FLIGHTS",
+          "LIB25_GROUND_COMMONS",
+          "STORIES22_STACKS"
+        ],
+        "model_views": [
+          "interior/foyer_east.png",
+          "interior/foyer_west.png",
+          "supplemental/stair_shell_detail.jpg",
+          "supplemental/ground_legacy_commons.jpg",
+          "supplemental/partial_basement.jpg"
+        ]
+      },
+      "materials_ceilings_and_glazing": {
+        "max": 2,
+        "awarded": 1.48,
+        "deducted": 0.52,
+        "finding": "Pavilion quarry tile, deep oak rails, exposed brick, glazing and troffers are legible. Ground fit-out and continuous commons lighting remain schematic. Dark triangular seams are conspicuous in the basement slab.",
+        "source_ids": [
+          "EA233_EAST_STAIR_MURAL",
+          "LIB25_GROUND_COMMONS",
+          "STORIES22_STACKS"
+        ],
+        "model_views": [
+          "interior/foyer_east.png",
+          "interior/bridge.png",
+          "supplemental/ground_legacy_commons.jpg",
+          "supplemental/partial_basement.jpg"
+        ]
+      }
+    }
+  },
+  "gates": {
+    "identity": {
+      "status": "pass",
+      "evidence": "Exact SHA-256 and independently opened Blender 5.3.0 file."
+    },
+    "reference_coverage": {
+      "status": "fail",
+      "evidence": "Contemporary eye-level North/South and approximate East divider and roof detail lack sufficient coverage for perfect exterior verification. Contemporary 1F interior and architectural sections remain unavailable."
+    },
+    "no_unresolved_material_discrepancy": {
+      "status": "fail",
+      "evidence": "East knee wall passes, while the plan and photos document missing underground wings and fixtures, and the exact basement render shows triangular slab seams."
+    },
+    "reopen": {
+      "status": "pass",
+      "evidence": "Expected scene and collection independently opened with 332 active material-assigned meshes."
+    },
+    "collection": {
+      "status": "pass",
+      "evidence": "Asset_hicks_library and identity AssetRoot_hicks_library present."
+    },
+    "portability": {
+      "status": "pass",
+      "evidence": "No external images or linked libraries were found."
+    },
+    "no_footprint_regression": {
+      "status": "pass",
+      "evidence": "Active geometry bounds match the prior independent r04 reopen; the r05 roof extent is coherent with its aerial reference."
+    }
+  },
+  "failed_gates": [
+    "reference_coverage",
+    "no_unresolved_material_discrepancy"
+  ],
+  "reviewed_views": [
+    "exterior/east_storefront.png",
+    "exterior/east.png",
+    "exterior/west.png",
+    "exterior/north.png",
+    "exterior/south.png",
+    "exterior/northeast.png",
+    "exterior/northwest.png",
+    "exterior/southeast.png",
+    "exterior/southwest.png",
+    "exterior/roof.png",
+    "exterior/west_entrance.png",
+    "exterior/northeast_toe.png",
+    "exterior/phys23.png",
+    "interior/west_stair_from_1f.png",
+    "interior/ground_entry.png",
+    "interior/east_stair_from_g.png",
+    "interior/foyer_east.png",
+    "interior/foyer_west.png",
+    "interior/bridge.png",
+    "interior/south_vestibule.png",
+    "supplemental/ground_legacy_commons.jpg",
+    "supplemental/partial_basement.jpg",
+    "supplemental/stair_shell_detail.jpg"
+  ],
+  "reopen": "reopen.json",
+  "notes": "review.md",
+  "acceptance_threshold": 10.0,
+  "accepted": false,
+  "overall_accepted": false
+}
