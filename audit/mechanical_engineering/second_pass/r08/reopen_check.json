@@ -1,0 +1,46 @@
+{
+  "version": "5.3.0",
+  "collection": "Asset_mechanical_engineering",
+  "objects": 312,
+  "meshes": 302,
+  "roots": [
+    {
+      "name": "AssetRoot_mechanical_engineering",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "libraries": [],
+  "external_images": [],
+  "materials": {
+    "ME_SP_Interior_Gatewood_Atrium_ceil_bar": "ME_R08_Atrium_White_Ceiling_bar",
+    "ME_SP_Interior_Gatewood_Atrium_ceil_g3": "ME_R08_Atrium_White_Ceiling_g3",
+    "ME_SP_Gatewood_precast_buff": "ME_SP_Precast_Buff_Light_Well",
+    "ME_SP_Gatewood_brick_gw": "ME_SP_Brick_Gatewood_Red"
+  },
+  "asset_sha256": "6373312ecb0852bad399a8e8e3dd73fd26928e238e5ca7ffc297a62463972070"
+}
