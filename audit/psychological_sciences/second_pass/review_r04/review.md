@@ -1,0 +1,11 @@
+# Psychological Sciences r04 independent review
+
+**Exterior 8.88/10 and interior 7.15/10.** The exact Blender asset `23ed03716dbf23ffcd236b83c64579ab5221ad16015bb99672017d5468ed1e43` remains below the acceptance threshold.
+
+The taller, deeper south pier now fits the 2024 west inset photograph more closely. The recessed twin-bay west stem entry still reads as a single shallow glazed screen. The northern storefront carries the existing lettering, but three fresh-open ray probes hit a wall behind the outer glass at y≈23.366 m. The inner frame is present at y≈21.2 m and the exterior obstruction conceals it. The supplied north screen camera rendered black. [West pier](west_upper.jpg) [West stem entry](west_stem_entry.jpg) [North entrance and corridor ray probes](fresh_open.json) [North screen](../r04/inside/north_screen.jpg)
+
+The new F2 and F3 corridor partitions, lighting, floor and ceiling finishes are visible under the asset's own fixtures. The AED corner introduces the cabinet, red beacon and dark corner guard. Its cabinet label, hanging sign, fire gear, fountain and corridor context still differ from the source. The corridor geometry and use of frosted or darker fixtures outside the photographed public routes remain approximate. [F2 cross corridor](../r04/inside/cross_corridor.jpg) [F2 AED corner](../r04/inside/aed_corner.jpg) [Purdue OEP corridor photograph](../sources/OEP-2026_psyc_2f_corridor_aed_1600.jpg)
+
+The corridor ray reaches the NE strip wall at x=28.1 m, where it obstructs the proposed east return. Paired doors face a solid exterior party wall at y≈−24.337 m in the stem. The room plan still needs working floor-to-floor circulation, and the ground and fourth-floor spaces remain incomplete. The four slab elevations match r03, with no upper floor in the one-story west wing. No identified stair or elevator mesh is present. [Stem corridor](../r04/inside/stem.jpg) [Vertical and circulation probes](fresh_open.json)
+
+Blender 5.3.0 independently reopened the exact hash. The expected collection, identity root, 120 active meshes, 73 active lights, no floating fonts and no linked libraries or unpacked file images were verified. The active bounds match r03. [Scores and acceptance gates](result.json)
