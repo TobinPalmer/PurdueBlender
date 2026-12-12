@@ -1,0 +1,790 @@
+{
+  "asset_sha256": "9ee7bbc8c2b506d77d5ee90563b861f12eb12bb221fefbc3219b4effb8b83636",
+  "blender": "5.3.0",
+  "scene": "Building_massing_ralph_bettye_bailey_hall_406c4db",
+  "collection": "Asset_massing_ralph_bettye_bailey_hall_406c4db",
+  "root_identity": true,
+  "active_mesh_count": 275,
+  "active_bounds_m": [
+    [
+      -16.121,
+      14.89
+    ],
+    [
+      -21.299999,
+      19.245337
+    ],
+    [
+      0.0,
+      10.64
+    ]
+  ],
+  "official_gis_fid411": {
+    "vertices": 22,
+    "max_xy_offset_m": 6.728034280762013e-05,
+    "source_offset_by_vertex_m": [
+      6.026054324976133e-05,
+      3.9293315781445885e-05,
+      3.509336725171119e-05,
+      1.6222654674421474e-05,
+      3.4665046833455016e-05,
+      5.020102499734656e-05,
+      3.6470520044675524e-05,
+      3.201053313821482e-05,
+      3.191811624762353e-05,
+      2.7962550005444323e-05,
+      4.798411804493424e-05,
+      4.5756858197631056e-05,
+      4.011670899539004e-05,
+      3.9900048160120674e-05,
+      6.728034280762013e-05,
+      4.92583758516236e-05,
+      3.8275202619244715e-05,
+      1.592870768524412e-05,
+      4.453391989926205e-05,
+      4.407965005808685e-05,
+      5.2419344340388194e-05,
+      5.5364969669004414e-05
+    ]
+  },
+  "empty_meshes": [],
+  "missing_materials": [],
+  "linked_libraries": [],
+  "unpacked_external_images": [],
+  "stair_samples": {
+    "Hazleton lower": [
+      {
+        "expected_z": 0.8033333333333333,
+        "tread": {
+          "object": "Hazleton northbound lower flight nosed tread",
+          "position_m": [
+            -2.3,
+            12.81575,
+            0.80333
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 0.9866666666666666,
+        "tread": {
+          "object": "Hazleton northbound lower flight nosed tread",
+          "position_m": [
+            -2.3,
+            13.14075,
+            0.98667
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 1.17,
+        "tread": {
+          "object": "Hazleton northbound lower flight nosed tread",
+          "position_m": [
+            -2.3,
+            13.46575,
+            1.17
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 1.3533333333333333,
+        "tread": {
+          "object": "Hazleton northbound lower flight nosed tread",
+          "position_m": [
+            -2.3,
+            13.79075,
+            1.35333
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 1.5366666666666666,
+        "tread": {
+          "object": "Hazleton northbound lower flight nosed tread",
+          "position_m": [
+            -2.3,
+            14.11575,
+            1.53667
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 1.7199999999999998,
+        "tread": {
+          "object": "Hazleton northbound lower flight nosed tread",
+          "position_m": [
+            -2.3,
+            14.44075,
+            1.72
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 1.9033333333333333,
+        "tread": {
+          "object": "Hazleton northbound lower flight nosed tread",
+          "position_m": [
+            -2.3,
+            14.76575,
+            1.90333
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 2.0866666666666664,
+        "tread": {
+          "object": "Hazleton northbound lower flight nosed tread",
+          "position_m": [
+            -2.3,
+            15.09075,
+            2.08667
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 2.2699999999999996,
+        "tread": {
+          "object": "Hazleton northbound lower flight nosed tread",
+          "position_m": [
+            -2.3,
+            15.41575,
+            2.27
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 2.453333333333333,
+        "tread": {
+          "object": "Hazleton northbound lower flight nosed tread",
+          "position_m": [
+            -2.3,
+            15.74075,
+            2.45333
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 2.6366666666666663,
+        "tread": {
+          "object": "Hazleton northbound lower flight nosed tread",
+          "position_m": [
+            -2.3,
+            16.06575,
+            2.63667
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 2.82,
+        "tread": {
+          "object": "Hazleton northbound lower flight nosed tread",
+          "position_m": [
+            -2.3,
+            16.39075,
+            2.82
+          ]
+        },
+        "headroom": null
+      }
+    ],
+    "Hazleton upper": [
+      {
+        "expected_z": 3.003333333333333,
+        "tread": {
+          "object": "Hazleton southbound upper flight nosed tread",
+          "position_m": [
+            -0.6,
+            16.38425,
+            3.00333
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 3.1866666666666665,
+        "tread": {
+          "object": "Hazleton southbound upper flight nosed tread",
+          "position_m": [
+            -0.6,
+            16.05925,
+            3.18667
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 3.3699999999999997,
+        "tread": {
+          "object": "Hazleton southbound upper flight nosed tread",
+          "position_m": [
+            -0.6,
+            15.73425,
+            3.37
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 3.5533333333333332,
+        "tread": {
+          "object": "Hazleton southbound upper flight nosed tread",
+          "position_m": [
+            -0.6,
+            15.40925,
+            3.55333
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 3.7366666666666664,
+        "tread": {
+          "object": "Hazleton southbound upper flight nosed tread",
+          "position_m": [
+            -0.6,
+            15.08425,
+            3.73667
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 3.92,
+        "tread": {
+          "object": "Hazleton southbound upper flight nosed tread",
+          "position_m": [
+            -0.6,
+            14.75925,
+            3.92
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 4.1033333333333335,
+        "tread": {
+          "object": "Hazleton southbound upper flight nosed tread",
+          "position_m": [
+            -0.6,
+            14.43425,
+            4.10333
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 4.286666666666666,
+        "tread": {
+          "object": "Hazleton southbound upper flight nosed tread",
+          "position_m": [
+            -0.6,
+            14.10925,
+            4.28667
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 4.47,
+        "tread": {
+          "object": "Hazleton southbound upper flight nosed tread",
+          "position_m": [
+            -0.6,
+            13.78425,
+            4.47
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 4.653333333333332,
+        "tread": {
+          "object": "Hazleton southbound upper flight nosed tread",
+          "position_m": [
+            -0.6,
+            13.45925,
+            4.65333
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 4.836666666666666,
+        "tread": {
+          "object": "Hazleton southbound upper flight nosed tread",
+          "position_m": [
+            -0.6,
+            13.13425,
+            4.83667
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 5.02,
+        "tread": {
+          "object": "Hazleton southbound upper flight nosed tread",
+          "position_m": [
+            -0.6,
+            12.80925,
+            5.02
+          ]
+        },
+        "headroom": null
+      }
+    ],
+    "South lower": [
+      {
+        "expected_z": 0.8033333333333333,
+        "tread": {
+          "object": "South protected lower stair nosed tread",
+          "position_m": [
+            4.52,
+            -9.56828,
+            0.80333
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 0.9866666666666666,
+        "tread": {
+          "object": "South protected lower stair nosed tread",
+          "position_m": [
+            4.52,
+            -9.27077,
+            0.98667
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 1.17,
+        "tread": {
+          "object": "South protected lower stair nosed tread",
+          "position_m": [
+            4.52,
+            -8.97328,
+            1.17
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 1.3533333333333333,
+        "tread": {
+          "object": "South protected lower stair nosed tread",
+          "position_m": [
+            4.52,
+            -8.67577,
+            1.35333
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 1.5366666666666666,
+        "tread": {
+          "object": "South protected lower stair nosed tread",
+          "position_m": [
+            4.52,
+            -8.37827,
+            1.53667
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 1.7199999999999998,
+        "tread": {
+          "object": "South protected lower stair nosed tread",
+          "position_m": [
+            4.52,
+            -8.08078,
+            1.72
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 1.9033333333333333,
+        "tread": {
+          "object": "South protected lower stair nosed tread",
+          "position_m": [
+            4.52,
+            -7.78328,
+            1.90333
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 2.0866666666666664,
+        "tread": {
+          "object": "South protected lower stair nosed tread",
+          "position_m": [
+            4.52,
+            -7.48577,
+            2.08667
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 2.2699999999999996,
+        "tread": {
+          "object": "South protected lower stair nosed tread",
+          "position_m": [
+            4.52,
+            -7.18827,
+            2.27
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 2.453333333333333,
+        "tread": {
+          "object": "South protected lower stair nosed tread",
+          "position_m": [
+            4.52,
+            -6.89078,
+            2.45333
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 2.6366666666666663,
+        "tread": {
+          "object": "South protected lower stair nosed tread",
+          "position_m": [
+            4.52,
+            -6.59328,
+            2.63667
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 2.82,
+        "tread": {
+          "object": "South protected lower stair nosed tread",
+          "position_m": [
+            4.52,
+            -6.29577,
+            2.82
+          ]
+        },
+        "headroom": null
+      }
+    ],
+    "South upper": [
+      {
+        "expected_z": 3.003333333333333,
+        "tread": {
+          "object": "South protected upper stair nosed tread",
+          "position_m": [
+            6.52,
+            -6.30172,
+            3.00333
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 3.1866666666666665,
+        "tread": {
+          "object": "South protected upper stair nosed tread",
+          "position_m": [
+            6.52,
+            -6.59923,
+            3.18667
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 3.3699999999999997,
+        "tread": {
+          "object": "South protected upper stair nosed tread",
+          "position_m": [
+            6.52,
+            -6.89673,
+            3.37
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 3.5533333333333332,
+        "tread": {
+          "object": "South protected upper stair nosed tread",
+          "position_m": [
+            6.52,
+            -7.19422,
+            3.55333
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 3.7366666666666664,
+        "tread": {
+          "object": "South protected upper stair nosed tread",
+          "position_m": [
+            6.52,
+            -7.49172,
+            3.73667
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 3.92,
+        "tread": {
+          "object": "South protected upper stair nosed tread",
+          "position_m": [
+            6.52,
+            -7.78923,
+            3.92
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 4.1033333333333335,
+        "tread": {
+          "object": "South protected upper stair nosed tread",
+          "position_m": [
+            6.52,
+            -8.08673,
+            4.10333
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 4.286666666666666,
+        "tread": {
+          "object": "South protected upper stair nosed tread",
+          "position_m": [
+            6.52,
+            -8.38422,
+            4.28667
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 4.47,
+        "tread": {
+          "object": "South protected upper stair nosed tread",
+          "position_m": [
+            6.52,
+            -8.68172,
+            4.47
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 4.653333333333332,
+        "tread": {
+          "object": "South protected upper stair nosed tread",
+          "position_m": [
+            6.52,
+            -8.97923,
+            4.65333
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 4.836666666666666,
+        "tread": {
+          "object": "South protected upper stair nosed tread",
+          "position_m": [
+            6.52,
+            -9.27672,
+            4.83667
+          ]
+        },
+        "headroom": null
+      },
+      {
+        "expected_z": 5.02,
+        "tread": {
+          "object": "South protected upper stair nosed tread",
+          "position_m": [
+            6.52,
+            -9.57423,
+            5.02
+          ]
+        },
+        "headroom": null
+      }
+    ]
+  },
+  "floor_samples": {
+    "west_lobby": {
+      "object": "Lobby porcelain floor",
+      "position_m": [
+        -7.72,
+        8.7,
+        0.635
+      ]
+    },
+    "stewart_lounge": {
+      "object": "Stewart resilient floor",
+      "position_m": [
+        -8.43,
+        14.49,
+        0.636
+      ]
+    },
+    "north_lobby": {
+      "object": "Lobby porcelain floor",
+      "position_m": [
+        -2.15,
+        10.75,
+        0.635
+      ]
+    },
+    "smith_rehearsal": {
+      "object": "Resilient rehearsal floor",
+      "position_m": [
+        8.26,
+        1.4,
+        0.639
+      ]
+    },
+    "west_upper_office": {
+      "object": "Upright piano lacquer.001",
+      "position_m": [
+        -8.2,
+        10.54,
+        5.077
+      ]
+    },
+    "south_upper_office": {
+      "object": "Administrative desk pedestal",
+      "position_m": [
+        2.03,
+        -13.95,
+        5.051
+      ]
+    }
+  },
+  "route_samples": {
+    "west_inner_entrance": {
+      "start": [
+        -11.39,
+        8.11,
+        1.82
+      ],
+      "end": [
+        -8.3,
+        8.11,
+        1.82
+      ],
+      "scene_hit": {
+        "object": "BALY_Main_Glass",
+        "position_m": [
+          -11.05665,
+          8.11,
+          1.82
+        ]
+      },
+      "masonry_hit": null
+    },
+    "south_inner_entrance": {
+      "start": [
+        -0.88,
+        -15.65,
+        1.85
+      ],
+      "end": [
+        -0.88,
+        -13.85,
+        1.85
+      ],
+      "scene_hit": null,
+      "masonry_hit": null
+    },
+    "smith_internal_threshold": {
+      "start": [
+        0.78,
+        4.37,
+        1.68
+      ],
+      "end": [
+        2.19,
+        4.37,
+        1.68
+      ],
+      "scene_hit": null,
+      "masonry_hit": null
+    },
+    "north_curtainwall_vision": {
+      "start": [
+        -1.64,
+        18.63,
+        7.3
+      ],
+      "end": [
+        -1.64,
+        17.51,
+        7.3
+      ],
+      "scene_hit": {
+        "object": "BALY_Main_Frame",
+        "position_m": [
+          -1.64,
+          18.28139,
+          7.3
+        ]
+      },
+      "masonry_hit": null
+    },
+    "hazleton_upper_landing_toward_lobby": {
+      "start": [
+        -0.53,
+        12.48,
+        6.43
+      ],
+      "end": [
+        -0.53,
+        11.45,
+        6.43
+      ],
+      "scene_hit": null,
+      "masonry_hit": null
+    },
+    "south_upper_landing_transit": {
+      "start": [
+        6.48,
+        -9.8,
+        6.44
+      ],
+      "end": [
+        6.48,
+        -10.87,
+        6.44
+      ],
+      "scene_hit": null,
+      "masonry_hit": null
+    }
+  }
+}

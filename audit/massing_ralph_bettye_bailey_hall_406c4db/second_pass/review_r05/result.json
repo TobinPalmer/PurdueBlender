@@ -1,0 +1,256 @@
+{
+  "building_id": "massing_ralph_bettye_bailey_hall_406c4db",
+  "building_name": "Ralph & Bettye Bailey Hall",
+  "rank": 44,
+  "revision": "r05",
+  "asset_path": "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend",
+  "asset_sha256": "9ee7bbc8c2b506d77d5ee90563b861f12eb12bb221fefbc3219b4effb8b83636",
+  "review_type": "primary",
+  "reviewer": "Independent Codex second-pass reviewer",
+  "review_mode": "exterior_and_interior",
+  "mode": "exterior_and_interior",
+  "reviewed_at": "2026-12-12T05:31:04+00:00",
+  "score": 8.89,
+  "exterior_score": 8.89,
+  "exterior_accepted_10": false,
+  "max_score": 10.0,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3,
+      "awarded": 2.66,
+      "deducted": 0.34,
+      "finding": "The 9 by 8 northern curtain wall and three added flush south windows read in the exact views. The west window family is coherent. Close, current east and notch elevations remain sparse.",
+      "source_ids": [
+        "P1",
+        "P4",
+        "P5",
+        "D2",
+        "D4"
+      ],
+      "model_views": [
+        "renders/02_west_entrance.jpg",
+        "renders/03_north_curtainwall.jpg",
+        "renders/04_south_canopy.jpg",
+        "renders/05_east_high_bay.jpg"
+      ]
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.31,
+      "deducted": 0.19,
+      "finding": "The modeled switchback ramp, entrance planters, canopy and note displays correct prominent earlier omissions. Sculpture relief, railing detail and fine landscape edges remain simplified.",
+      "source_ids": [
+        "P1",
+        "P2",
+        "P4",
+        "P7",
+        "D3"
+      ],
+      "model_views": [
+        "renders/01_northwest_hero.jpg",
+        "renders/02_west_entrance.jpg",
+        "renders/03_north_curtainwall.jpg"
+      ]
+    },
+    "proportions_massing_roof": {
+      "max": 2,
+      "awarded": 1.9,
+      "deducted": 0.1,
+      "finding": "The C-plan, Smith high bay and stepped roof read correctly. The four-fan mechanical unit, well and basic drainage forms are modeled. Roof surface seams, drainage detailing and service fittings remain approximate.",
+      "source_ids": [
+        "A1",
+        "D1",
+        "D4",
+        "D5",
+        "G2"
+      ],
+      "model_views": [
+        "renders/01_northwest_hero.jpg",
+        "renders/05_east_high_bay.jpg",
+        "renders/06_roof_and_ahu.jpg"
+      ]
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "awarded": 1.23,
+      "deducted": 0.27,
+      "finding": "Material families read clearly and the white membrane is corrected. The model\u2019s brick reads muted and the front glass transmits light more evenly than the strongly reflective real window walls in daylight.",
+      "source_ids": [
+        "P1",
+        "P4",
+        "P5",
+        "A1"
+      ],
+      "model_views": [
+        "renders/02_west_entrance.jpg",
+        "renders/03_north_curtainwall.jpg",
+        "renders/06_roof_and_ahu.jpg"
+      ]
+    },
+    "whole_building_consistency": {
+      "max": 1,
+      "awarded": 0.79,
+      "deducted": 0.21,
+      "finding": "North, west, east, south and roof captures are coherent. The east and notch remain weakly documented and the close west entrance camera leaves some of the extended switchback outside the frame.",
+      "source_ids": [
+        "P1",
+        "P4",
+        "P5",
+        "A1",
+        "D4"
+      ],
+      "model_views": [
+        "renders/01_northwest_hero.jpg",
+        "renders/02_west_entrance.jpg",
+        "renders/03_north_curtainwall.jpg",
+        "renders/04_south_canopy.jpg",
+        "renders/05_east_high_bay.jpg",
+        "renders/06_roof_and_ahu.jpg"
+      ]
+    }
+  },
+  "interior_score": 8.34,
+  "interior_status": "partial",
+  "interior": {
+    "score": 8.34,
+    "max_score": 10.0,
+    "scored": true,
+    "status": "partial",
+    "criteria": {
+      "floor_levels_slabs_stairs": {
+        "max": 3,
+        "awarded": 2.64,
+        "deducted": 0.36,
+        "finding": "Both datum levels and the West and South threshold transitions are represented. Forty-eight stair tread and headroom stations pass in two switchbacks. Secondary connections and actual second-floor partitions have incomplete evidence.",
+        "source_ids": [
+          "P3",
+          "P11",
+          "P14",
+          "D8",
+          "D9"
+        ],
+        "model_views": [
+          "renders/07_deufel_lobby.jpg",
+          "renders/08_hazleton_stair.jpg",
+          "renders/14_first_floor_cutaway.jpg"
+        ]
+      },
+      "evidence_based_layout": {
+        "max": 3,
+        "awarded": 2.35,
+        "deducted": 0.65,
+        "finding": "The first-floor lobby, principal hall, lounge and named rehearsal zones follow the registered plan broadly. Minor support rooms and exact upper-floor office/practice layout remain estimated. The supplied renders concentrate on the first floor.",
+        "source_ids": [
+          "P3",
+          "D8",
+          "D9",
+          "H4"
+        ],
+        "model_views": [
+          "renders/07_deufel_lobby.jpg",
+          "renders/12_stewart_lounge.jpg",
+          "renders/13_history_gallery.jpg",
+          "renders/14_first_floor_cutaway.jpg"
+        ]
+      },
+      "signature_interior": {
+        "max": 2,
+        "awarded": 1.8,
+        "deducted": 0.2,
+        "finding": "The lobby, Hazleton stair, reception desk and materially distinct rehearsal rooms are recognizable. Generic piano and riser geometry and simplified donor, music history and trophy displays leave recognizable detail out.",
+        "source_ids": [
+          "P11",
+          "P12",
+          "P14",
+          "P15",
+          "P16"
+        ],
+        "model_views": [
+          "renders/07_deufel_lobby.jpg",
+          "renders/07a_reception_desk.jpg",
+          "renders/08_hazleton_stair.jpg",
+          "renders/09_smith_rehearsal.jpg",
+          "renders/10_rohrman_rehearsal.jpg",
+          "renders/11_luhman_handbells.jpg",
+          "renders/13_history_gallery.jpg"
+        ]
+      },
+      "materials_ceilings_and_glazing": {
+        "max": 2,
+        "awarded": 1.55,
+        "deducted": 0.45,
+        "finding": "Glass, plaster, acoustic panels, troffers and wood/metal families capture major finishes. Rehearsal floors, furnishings and exposed window reveals remain uniform or stylized compared with the available photo and walkthrough evidence.",
+        "source_ids": [
+          "P11",
+          "P12",
+          "P14",
+          "P15",
+          "P16"
+        ],
+        "model_views": [
+          "renders/07_deufel_lobby.jpg",
+          "renders/09_smith_rehearsal.jpg",
+          "renders/10_rohrman_rehearsal.jpg",
+          "renders/11_luhman_handbells.jpg",
+          "renders/12_stewart_lounge.jpg"
+        ]
+      }
+    }
+  },
+  "gates": {
+    "identity": {
+      "status": "pass",
+      "evidence": "Source FID, exact SHA-256, scene, identity root and export collection verified."
+    },
+    "reference_coverage": {
+      "status": "fail",
+      "evidence": "Current close east and notch exterior photos and detailed current second-floor room plan and photos remain unavailable."
+    },
+    "no_unresolved_material_discrepancy": {
+      "status": "fail",
+      "evidence": "Gloss and daylight glazing, upper and service rooms, music fixtures and display finish remain incomplete or approximate."
+    },
+    "reopen": {
+      "status": "pass",
+      "evidence": "Independent exact Blender 5.3.0 reopen with 275 active meshes."
+    },
+    "collection": {
+      "status": "pass",
+      "evidence": "Expected local asset and identity root."
+    },
+    "portability": {
+      "status": "pass",
+      "evidence": "No unpacked external images, linked libraries, empty meshes or missing materials."
+    },
+    "no_footprint_regression": {
+      "status": "pass",
+      "evidence": "All 22 source footprint vertices match within 0.000068 m in XY under the project transform. External paving and roof equipment extend the aggregate bounds."
+    }
+  },
+  "failed_gates": [
+    "reference_coverage",
+    "no_unresolved_material_discrepancy"
+  ],
+  "reviewed_views": [
+    "renders/01_northwest_hero.jpg",
+    "renders/02_west_entrance.jpg",
+    "renders/03_north_curtainwall.jpg",
+    "renders/04_south_canopy.jpg",
+    "renders/05_east_high_bay.jpg",
+    "renders/06_roof_and_ahu.jpg",
+    "renders/07_deufel_lobby.jpg",
+    "renders/07a_reception_desk.jpg",
+    "renders/08_hazleton_stair.jpg",
+    "renders/09_smith_rehearsal.jpg",
+    "renders/10_rohrman_rehearsal.jpg",
+    "renders/11_luhman_handbells.jpg",
+    "renders/12_stewart_lounge.jpg",
+    "renders/13_history_gallery.jpg",
+    "renders/14_first_floor_cutaway.jpg"
+  ],
+  "notes": "review.md",
+  "reopen": "reopen.json",
+  "acceptance_threshold": 10.0,
+  "accepted": false,
+  "overall_accepted": false
+}
