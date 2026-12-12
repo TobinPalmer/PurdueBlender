@@ -1,0 +1,1290 @@
+{
+  "return_floor": {
+    "5.71": {
+      "object": "PGSC basement cream block",
+      "hit_m": [
+        -1.48,
+        5.71,
+        -3.4
+      ]
+    },
+    "6.31": {
+      "object": "PGSC basement cream block",
+      "hit_m": [
+        -1.48,
+        6.31,
+        -3.4
+      ]
+    },
+    "6.92": {
+      "object": "PGSC basement cream block",
+      "hit_m": [
+        -1.48,
+        6.92,
+        -3.4
+      ]
+    },
+    "7.32": {
+      "object": "PGSC basement cream block",
+      "hit_m": [
+        -1.48,
+        7.32,
+        -3.4
+      ]
+    }
+  },
+  "basement_stair_points": [
+    {
+      "position_xy_m": [
+        -0.86,
+        2.4510699999999996
+      ],
+      "target_z": -0.1415,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.86,
+          2.45107,
+          -0.1415
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.42,
+        2.4510699999999996
+      ],
+      "target_z": -0.1415,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.42,
+          2.45107,
+          -0.1415
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        0.07,
+        2.4510699999999996
+      ],
+      "target_z": -0.1415,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          0.07,
+          2.45107,
+          -0.1415
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.86,
+        2.7080699999999998
+      ],
+      "target_z": -0.31299999999999994,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.86,
+          2.70807,
+          -0.313
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.42,
+        2.7080699999999998
+      ],
+      "target_z": -0.31299999999999994,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.42,
+          2.70807,
+          -0.313
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        0.07,
+        2.7080699999999998
+      ],
+      "target_z": -0.31299999999999994,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          0.07,
+          2.70807,
+          -0.313
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.86,
+        2.96507
+      ],
+      "target_z": -0.48449999999999993,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.86,
+          2.96507,
+          -0.4845
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.42,
+        2.96507
+      ],
+      "target_z": -0.48449999999999993,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.42,
+          2.96507,
+          -0.4845
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        0.07,
+        2.96507
+      ],
+      "target_z": -0.48449999999999993,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          0.07,
+          2.96507,
+          -0.4845
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.86,
+        3.2220699999999995
+      ],
+      "target_z": -0.6559999999999999,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.86,
+          3.22207,
+          -0.656
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.42,
+        3.2220699999999995
+      ],
+      "target_z": -0.6559999999999999,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.42,
+          3.22207,
+          -0.656
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        0.07,
+        3.2220699999999995
+      ],
+      "target_z": -0.6559999999999999,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          0.07,
+          3.22207,
+          -0.656
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.86,
+        3.47907
+      ],
+      "target_z": -0.8274999999999999,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.86,
+          3.47907,
+          -0.8275
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.42,
+        3.47907
+      ],
+      "target_z": -0.8274999999999999,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.42,
+          3.47907,
+          -0.8275
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        0.07,
+        3.47907
+      ],
+      "target_z": -0.8274999999999999,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          0.07,
+          3.47907,
+          -0.8275
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.86,
+        3.73607
+      ],
+      "target_z": -0.9989999999999999,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.86,
+          3.73607,
+          -0.999
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.42,
+        3.73607
+      ],
+      "target_z": -0.9989999999999999,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.42,
+          3.73607,
+          -0.999
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        0.07,
+        3.73607
+      ],
+      "target_z": -0.9989999999999999,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          0.07,
+          3.73607,
+          -0.999
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.86,
+        3.99307
+      ],
+      "target_z": -1.1704999999999999,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.86,
+          3.99307,
+          -1.1705
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.42,
+        3.99307
+      ],
+      "target_z": -1.1704999999999999,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.42,
+          3.99307,
+          -1.1705
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        0.07,
+        3.99307
+      ],
+      "target_z": -1.1704999999999999,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          0.07,
+          3.99307,
+          -1.1705
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.86,
+        4.25007
+      ],
+      "target_z": -1.3419999999999999,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.86,
+          4.25007,
+          -1.342
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.42,
+        4.25007
+      ],
+      "target_z": -1.3419999999999999,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.42,
+          4.25007,
+          -1.342
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        0.07,
+        4.25007
+      ],
+      "target_z": -1.3419999999999999,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          0.07,
+          4.25007,
+          -1.342
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.86,
+        4.50707
+      ],
+      "target_z": -1.5134999999999998,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.86,
+          4.50707,
+          -1.5135
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.42,
+        4.50707
+      ],
+      "target_z": -1.5134999999999998,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.42,
+          4.50707,
+          -1.5135
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        0.07,
+        4.50707
+      ],
+      "target_z": -1.5134999999999998,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          0.07,
+          4.50707,
+          -1.5135
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.86,
+        4.76407
+      ],
+      "target_z": -1.6849999999999998,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.86,
+          4.76407,
+          -1.685
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.42,
+        4.76407
+      ],
+      "target_z": -1.6849999999999998,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.42,
+          4.76407,
+          -1.685
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        0.07,
+        4.76407
+      ],
+      "target_z": -1.6849999999999998,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          0.07,
+          4.76407,
+          -1.685
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.86,
+        5.02107
+      ],
+      "target_z": -1.8564999999999998,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.86,
+          5.02107,
+          -1.8565
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.42,
+        5.02107
+      ],
+      "target_z": -1.8564999999999998,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.42,
+          5.02107,
+          -1.8565
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        0.07,
+        5.02107
+      ],
+      "target_z": -1.8564999999999998,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          0.07,
+          5.02107,
+          -1.8565
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.86,
+        5.27807
+      ],
+      "target_z": -2.028,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.86,
+          5.27807,
+          -2.028
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.42,
+        5.27807
+      ],
+      "target_z": -2.028,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.42,
+          5.27807,
+          -2.028
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        0.07,
+        5.27807
+      ],
+      "target_z": -2.028,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          0.07,
+          5.27807,
+          -2.028
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.86,
+        5.535069999999999
+      ],
+      "target_z": -2.1995,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.86,
+          5.53507,
+          -2.1995
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.42,
+        5.535069999999999
+      ],
+      "target_z": -2.1995,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.42,
+          5.53507,
+          -2.1995
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        0.07,
+        5.535069999999999
+      ],
+      "target_z": -2.1995,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          0.07,
+          5.53507,
+          -2.1995
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.86,
+        5.79207
+      ],
+      "target_z": -2.371,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.86,
+          5.79207,
+          -2.371
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.42,
+        5.79207
+      ],
+      "target_z": -2.371,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.42,
+          5.79207,
+          -2.371
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        0.07,
+        5.79207
+      ],
+      "target_z": -2.371,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          0.07,
+          5.79207,
+          -2.371
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.86,
+        6.04907
+      ],
+      "target_z": -2.5425,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.86,
+          6.04907,
+          -2.5425
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.42,
+        6.04907
+      ],
+      "target_z": -2.5425,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.42,
+          6.04907,
+          -2.5425
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        0.07,
+        6.04907
+      ],
+      "target_z": -2.5425,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          0.07,
+          6.04907,
+          -2.5425
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.86,
+        6.30607
+      ],
+      "target_z": -2.714,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.86,
+          6.30607,
+          -2.714
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.42,
+        6.30607
+      ],
+      "target_z": -2.714,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.42,
+          6.30607,
+          -2.714
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        0.07,
+        6.30607
+      ],
+      "target_z": -2.714,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          0.07,
+          6.30607,
+          -2.714
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.86,
+        6.56307
+      ],
+      "target_z": -2.8855,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.86,
+          6.56307,
+          -2.8855
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.42,
+        6.56307
+      ],
+      "target_z": -2.8855,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.42,
+          6.56307,
+          -2.8855
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        0.07,
+        6.56307
+      ],
+      "target_z": -2.8855,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          0.07,
+          6.56307,
+          -2.8855
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.86,
+        6.820070000000001
+      ],
+      "target_z": -3.057,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.86,
+          6.82007,
+          -3.057
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.42,
+        6.820070000000001
+      ],
+      "target_z": -3.057,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.42,
+          6.82007,
+          -3.057
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        0.07,
+        6.820070000000001
+      ],
+      "target_z": -3.057,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          0.07,
+          6.82007,
+          -3.057
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.86,
+        7.077070000000001
+      ],
+      "target_z": -3.2285,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.86,
+          7.07707,
+          -3.2285
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.42,
+        7.077070000000001
+      ],
+      "target_z": -3.2285,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.42,
+          7.07707,
+          -3.2285
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        0.07,
+        7.077070000000001
+      ],
+      "target_z": -3.2285,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          0.07,
+          7.07707,
+          -3.2285
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.86,
+        7.3340700000000005
+      ],
+      "target_z": -3.4,
+      "tread": {
+        "object": "PGSC basement grey laminate",
+        "hit_m": [
+          -0.86,
+          7.33407,
+          -3.4
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        -0.42,
+        7.3340700000000005
+      ],
+      "target_z": -3.4,
+      "tread": {
+        "object": "PGSC basement cream block",
+        "hit_m": [
+          -0.42,
+          7.33407,
+          -3.4
+        ]
+      },
+      "headroom": null
+    },
+    {
+      "position_xy_m": [
+        0.07,
+        7.3340700000000005
+      ],
+      "target_z": -3.4,
+      "tread": {
+        "object": "PGSC basement cream block",
+        "hit_m": [
+          0.07,
+          7.33407,
+          -3.4
+        ]
+      },
+      "headroom": null
+    }
+  ],
+  "basement_access": {
+    "upper_approach": {
+      "object": "PGSC interior floor | schematic",
+      "hit_m": [
+        -0.42,
+        2.25,
+        0.03
+      ]
+    },
+    "lower_landing": {
+      "object": "PGSC basement cream block",
+      "hit_m": [
+        -0.44,
+        7.65,
+        -3.4
+      ]
+    },
+    "study_floor_south": {
+      "object": "PGSC basement woven blue-grey",
+      "hit_m": [
+        -5.89,
+        -0.95,
+        -3.4
+      ]
+    },
+    "study_floor_north": {
+      "object": "PGSC basement woven blue-grey",
+      "hit_m": [
+        -5.89,
+        7.57,
+        -3.4
+      ]
+    },
+    "study_door_passage": null,
+    "return_lane_passage": null,
+    "stair_width_edge_return": {
+      "object": "PGSC basement grey laminate",
+      "hit_m": [
+        -1.03,
+        6.72,
+        -3.1
+      ]
+    },
+    "wall_width_edge_return": {
+      "object": "PGSC basement cream block",
+      "hit_m": [
+        -1.96,
+        7.5,
+        -3.1
+      ]
+    }
+  },
+  "asset_sha256": "ed33ed05766b88f0f192a96cb974318e14d3eb9ccb037f1af09796220fcc59f2",
+  "blender": "5.3.0",
+  "scene": "Building_massing_purdue_graduate_student_center_af9c5c7",
+  "collection": "Asset_massing_purdue_graduate_student_center_af9c5c7",
+  "root_identity": true,
+  "active_meshes": 84,
+  "active_bounds_m": [
+    [
+      -17.04372,
+      15.6343
+    ],
+    [
+      -13.96253,
+      13.57722
+    ],
+    [
+      -3.59,
+      4.05853
+    ]
+  ],
+  "shell_fingerprints": {
+    "PGSC arcade brick piers 1-3": "14907075b68db0aee005a576154c3b8fd7b85ffd7f92113d3ca92d01fa5f1f0d",
+    "PGSC brick fascia band (soldier, stretcher, header, stretcher, soldier)": "7d60c972e4d772007402019f6a461276574aae8f7e11728b1232ecb511982fc0",
+    "PGSC prefinished metal coping on the band": "f40f5ca5c2bc99423d2c7dca3fd419db3ccae4dfcd1864a87ac36dbe4c7d0997",
+    "PGSC Bay 1 dark bronze storefront frame and paired doors": "4773d0d8d0b8c8add23814bddaea9f45e705367505475304c3ecbd0e8d2ada0b",
+    "PGSC Bay 1 storefront glass": "684281000b398dd96df61cc6af3768f08bf51d1717d10f364274e520890d61d9",
+    "PGSC window graphic lettering PURDUE": "576a35e430df0247c7b0e33a6b77c1929233eb546b4461f95359f01fbe96e1ce",
+    "PGSC window graphic lettering GRADUATE": "1edb048513c1071488b8c08fb2eacffd951c9d9cd8a1b7ec6d1634514011a4a5",
+    "PGSC window graphic lettering STUDENT": "870ab5b5aa4dd580fdd564164307f3a4ef7e2d00592fb141fd59a624062499c0",
+    "PGSC window graphic lettering CENTER": "ba7df156cc55bad6d28124128289f02de9bb678ebbf63e7fbb2309943ac90023",
+    "PGSC Bay 1 2025 window graphic panels": "b1da9d98fa8bb6fd5b26a666c12e5fb8a70b8ccaf4aba9d1ebd7e1e554132132",
+    "PGSC lobby brick corner pier and NW lobby wall": "bd767aa536e6d8128e53625f1c08e272df313dffb215f226fbeb6fb1265e8244",
+    "PGSC lobby NW-facing storefront frame": "88d5f9b518699d70174f56a287448bd10a3fe2f9db3866ca580ca85c9fb82dcf",
+    "PGSC lobby NW-facing glass": "0093965720b66d0ffdab9ba1bc8dddde5e66b7a159be720762bb8d11605d3bf4",
+    "PGSC enclosure brick walls (step wall, Bay 2 wall, NW jamb pier, walkway end)": "c1b0274ea7f6c47bca458d5b5b39f19adb27b2534015e156a885bb71870612f8",
+    "PGSC Bay 2 windows (dark bronze frames, glass)": "d15b158e36803fe6bdc904c0657b0bba158532f7b90f321f4b4f7f3308bae621",
+    "PGSC S wall and garage-side enclosure walls (GIS FID 526 v2-v1-v0-v8-v7-v6)": "fdc9d77fb59dec73dcd1e36860b1af177a91a1cabf9244ae4f298ec60075635b",
+    "PGSC flush metal coping on the enclosure walls": "f2bf24e7f2eb97a1b0192d174a0446b6eb0c36d9dd722a6da3dbd3dde54b67b7",
+    "PGSC roof slab, arcade soffit and lobby ceiling": "e3040a3937d4158ae2111515ad8faebe06fc0d300954aeea7588c10dcdc6ee2d",
+    "PGSC arcade recessed downlights": "80384c1fc9c8f9e35b1b02f3775d79f169a9c642eed4d56121ec9f0efb1be7d3",
+    "PGSC security camera under the soffit": "b2f569a57e343d4721f034e48d0e8911750578b9618042d969dd00cc4b8b698a",
+    "PGSC precast concrete benches at the storefront": "3d0a25d5d431775898848d3c6b97d537f8d1d0b20813ea2c09e4dea411145914",
+    "PGSC precast concrete bench in Bay 2": "c143623655364575c3773d15a260b3f2a27f785de7ca6fc834e63581c3cda062",
+    "PGSC round precast planters in Bay 2": "0aaf2fe5cc13a60fcfc5c86f64a516cb4e1cb02f5301f947640d3e9a5cb1e1ad",
+    "PGSC fascia sign PURDUE GRADUATE STUDENT CENTER": "4bc7f2e0d26b448133474279f83415e7259e57033172cef64bf73cf3fa16f94e"
+  },
+  "unpacked_images": [],
+  "linked_libraries": [],
+  "missing_materials": [],
+  "empty_meshes": [],
+  "fid526_retained_base_vertices_max_distance_m": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.00947,
+    "6": 0.02655,
+    "7": 0.0,
+    "8": 0.0
+  },
+  "floor_plate_probes": {
+    "lobby": {
+      "object": "PGSC interior floor | schematic",
+      "hit_m": [
+        -11.80755,
+        -2.45038,
+        0.03
+      ]
+    },
+    "boardroom_108": {
+      "object": "PGSC interior floor | schematic",
+      "hit_m": [
+        -7.72598,
+        -6.66028,
+        0.03
+      ]
+    },
+    "conference_105": {
+      "object": "PGSC interior floor | schematic",
+      "hit_m": [
+        1.7,
+        -8.46,
+        0.03
+      ]
+    },
+    "kitchen": {
+      "object": "PGSC interior floor | schematic",
+      "hit_m": [
+        1.76,
+        -1.71,
+        0.03
+      ]
+    },
+    "lounge_120": {
+      "object": "PGSC interior floor | schematic",
+      "hit_m": [
+        10.8,
+        -8.87,
+        0.03
+      ]
+    },
+    "small_meeting_112": {
+      "object": "PGSC interior floor | schematic",
+      "hit_m": [
+        -3.32,
+        3.38,
+        0.03
+      ]
+    },
+    "north_center": {
+      "object": "PGSC interior floor | schematic",
+      "hit_m": [
+        0.65,
+        3.54,
+        0.03
+      ]
+    },
+    "south_east": {
+      "object": "PGSC interior floor | schematic",
+      "hit_m": [
+        12.6,
+        -12.2,
+        0.03
+      ]
+    },
+    "rear_east": {
+      "object": "PGSC interior floor | schematic",
+      "hit_m": [
+        12.56,
+        0.31,
+        0.03
+      ]
+    },
+    "outside_arcade": null
+  },
+  "door_and_wall_probes": {
+    "storefront_to_lobby": {
+      "a_m": [
+        -11.701725006103516,
+        -5.162810802459717,
+        1.54
+      ],
+      "b_m": [
+        -9.86102294921875,
+        -3.6072025299072266,
+        1.54
+      ],
+      "hit": {
+        "object": "PGSC Bay 1 dark bronze storefront frame and paired doors",
+        "hit_m": [
+          -11.30456,
+          -4.82716,
+          1.54
+        ]
+      }
+    },
+    "lobby_door_to_boardroom": {
+      "a_m": [
+        -7.709307670593262,
+        -2.4041152000427246,
+        1.56
+      ],
+      "b_m": [
+        -6.753996849060059,
+        -3.5345048904418945,
+        1.56
+      ],
+      "hit": null
+    },
+    "boardroom_to_rear": {
+      "a_m": [
+        -5.672289848327637,
+        -4.4271464347839355,
+        1.56
+      ],
+      "b_m": [
+        -4.900875091552734,
+        -3.7752113342285156,
+        1.56
+      ],
+      "hit": {
+        "object": "PGSC partition",
+        "hit_m": [
+          -5.34005,
+          -4.14636,
+          1.56
+        ]
+      }
+    },
+    "conference_door": {
+      "a_m": [
+        6.2,
+        -5.83,
+        1.58
+      ],
+      "b_m": [
+        7.77,
+        -5.83,
+        1.58
+      ],
+      "hit": null
+    },
+    "kitchen_door": {
+      "a_m": [
+        3.2,
+        0.66,
+        1.56
+      ],
+      "b_m": [
+        4.4,
+        0.66,
+        1.56
+      ],
+      "hit": null
+    },
+    "lounge_door": {
+      "a_m": [
+        7.93,
+        -6.82,
+        1.56
+      ],
+      "b_m": [
+        9.22,
+        -6.82,
+        1.56
+      ],
+      "hit": null
+    },
+    "small_meeting_door": {
+      "a_m": [
+        -3.08,
+        1.6,
+        1.56
+      ],
+      "b_m": [
+        -3.08,
+        2.96,
+        1.56
+      ],
+      "hit": null
+    }
+  }
+}
