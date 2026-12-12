@@ -1,0 +1,917 @@
+{
+  "asset_sha256": "37abae2fcdd325d547e959cbe8fb6eb606fd584cc46cc294fc9423fdf656ae8b",
+  "building_id": "massing_mann_hall_2b4ebda",
+  "door_approach": {
+    "F1": [
+      {
+        "xy_m": [
+          -760.0,
+          -473.9
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.0,
+          -473.68
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.0,
+          -473.48
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.0,
+          -473.28
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.0,
+          -473.06
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.2,
+          -473.9
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.2,
+          -473.68
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.2,
+          -473.48
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.2,
+          -473.28
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.2,
+          -473.06
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.5,
+          -473.9
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.5,
+          -473.68
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.5,
+          -473.48
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.5,
+          -473.28
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.5,
+          -473.06
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.9,
+          -473.9
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.9,
+          -473.68
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.9,
+          -473.48
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.9,
+          -473.28
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.9,
+          -473.06
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -761.2,
+          -473.9
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -761.2,
+          -473.68
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -761.2,
+          -473.48
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -761.2,
+          -473.28
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -761.2,
+          -473.06
+        ],
+        "z_m": 0.099,
+        "object": "Mann_Int_Architecture"
+      }
+    ],
+    "F2": [
+      {
+        "xy_m": [
+          -760.0,
+          -473.9
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.0,
+          -473.68
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.0,
+          -473.48
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.0,
+          -473.28
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.0,
+          -473.06
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.2,
+          -473.9
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.2,
+          -473.68
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.2,
+          -473.48
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.2,
+          -473.28
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.2,
+          -473.06
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.5,
+          -473.9
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.5,
+          -473.68
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.5,
+          -473.48
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.5,
+          -473.28
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.5,
+          -473.06
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.9,
+          -473.9
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.9,
+          -473.68
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.9,
+          -473.48
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.9,
+          -473.28
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -760.9,
+          -473.06
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -761.2,
+          -473.9
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -761.2,
+          -473.68
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -761.2,
+          -473.48
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -761.2,
+          -473.28
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      },
+      {
+        "xy_m": [
+          -761.2,
+          -473.06
+        ],
+        "z_m": 4.58,
+        "object": "Mann_Int_Architecture"
+      }
+    ]
+  },
+  "f2_gallery_to_south_bridge": [
+    {
+      "xy_m": [
+        -761.18,
+        -473.48
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.67,
+        -473.48
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.16,
+        -473.48
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -761.18,
+        -473.75
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.67,
+        -473.75
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.16,
+        -473.75
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -761.18,
+        -474.0
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.67,
+        -474.0
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.16,
+        -474.0
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -761.18,
+        -474.25
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.67,
+        -474.25
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.16,
+        -474.25
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -761.18,
+        -474.5
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.67,
+        -474.5
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.16,
+        -474.5
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -761.18,
+        -474.75
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.67,
+        -474.75
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.16,
+        -474.75
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -761.18,
+        -475.0
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.67,
+        -475.0
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.16,
+        -475.0
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -761.18,
+        -475.25
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.67,
+        -475.25
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.16,
+        -475.25
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -761.18,
+        -475.5
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.67,
+        -475.5
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.16,
+        -475.5
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -761.18,
+        -475.75
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.67,
+        -475.75
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.16,
+        -475.75
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -761.18,
+        -476.0
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.67,
+        -476.0
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.16,
+        -476.0
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -761.18,
+        -476.25
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.67,
+        -476.25
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.16,
+        -476.25
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -761.18,
+        -476.5
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.67,
+        -476.5
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.16,
+        -476.5
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -761.18,
+        -476.75
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.67,
+        -476.75
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.16,
+        -476.75
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -761.18,
+        -477.0
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.67,
+        -477.0
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.16,
+        -477.0
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -761.18,
+        -477.25
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.67,
+        -477.25
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.16,
+        -477.25
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -761.18,
+        -477.44
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.67,
+        -477.44
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.16,
+        -477.44
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -761.18,
+        -477.55
+      ],
+      "z_m": 4.5656,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.67,
+        -477.55
+      ],
+      "z_m": 4.5658,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.16,
+        -477.55
+      ],
+      "z_m": 4.5659,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -761.18,
+        -477.72
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.67,
+        -477.72
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.16,
+        -477.72
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -761.18,
+        -478.0
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.67,
+        -478.0
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.16,
+        -478.0
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -761.18,
+        -478.25
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.67,
+        -478.25
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "xy_m": [
+        -760.16,
+        -478.25
+      ],
+      "z_m": 4.58,
+      "object": "Mann_Int_Architecture"
+    }
+  ],
+  "f2_probe_width_m": 1.02
+}

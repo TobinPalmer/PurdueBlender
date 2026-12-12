@@ -24,13 +24,14 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
-REPO = Path("/Users/tobin/Documents/Code/Blender/PurdueMap")
+REPO = Path(__file__).resolve().parents[2]
 ASSET_ID = "massing_mann_hall_2b4ebda"
 SCENE_NAME = f"Building_{ASSET_ID}"
 COLL_NAME = f"Asset_{ASSET_ID}"
 ROOT_NAME = f"AssetRoot_{ASSET_ID}"
 GIS_SRC = REPO / "audit" / ASSET_ID / "sources/purdue_building_gis_fid_635.json"
 TEX_DIR = REPO / "audit" / ASSET_ID / "second_pass/revision_r01/textures"
+R02_TEX_DIR = REPO / "audit" / ASSET_ID / "second_pass/revision_r02/textures"
 BLEND_OUT = REPO / "modular/buildings" / f"{ASSET_ID}.blend"
 
 ORIGIN_LAT = 40.4274
@@ -476,7 +477,7 @@ def load_packed_textures() -> dict[str, bpy.types.Image]:
     }
     T = {}
     for k, fn in mapping.items():
-        p = TEX_DIR / fn
+        p = (R02_TEX_DIR if k == "F2_Geo_Carpet" else TEX_DIR) / fn
         if not p.exists():
             raise FileNotFoundError(f"Missing Mann Hall texture: {p}")
         img = bpy.data.images.load(str(p))
@@ -601,7 +602,8 @@ def make_materials(T: dict[str, bpy.types.Image]) -> dict[str, bpy.types.Materia
     make_brick_uv("MANN_Limestone_Plinth", (0.70, 0.61, 0.47), (0.64, 0.55, 0.42), (0.48, 0.42, 0.33),
                   scale=1.18, bw=0.95, bh=0.50, mortar_sz=0.014, rough=0.72, bump=0.08)
     # 3. West Silver-Grey Composite Metal Panels & All Parapet Fascias (sRGB #9BA09E)
-    make_noise_pbr("MANN_Metal_Panel", (0.31, 0.33, 0.33), (0.36, 0.38, 0.38), rough=0.33, metal=0.56, scale=6.0, bump=0.015)
+    make_noise_pbr("MANN_Metal_Panel", (0.339, 0.349, 0.349), (0.345, 0.355, 0.355),
+                   rough=0.37, metal=0.43, scale=6.0, bump=0.0, rough_var=0.008)
     # 4. Dark Reveal Joint Backing behind West 5x4 Metal Panel seams
     make_noise_pbr("MANN_Metal_Reveal", (0.04, 0.045, 0.048), (0.06, 0.065, 0.07), rough=0.45, metal=0.45, scale=8.0, bump=0.02)
     # 5. Clear-Anodized Satin Silver Aluminum Mullions & Doors (sRGB #C4C9CC — NEVER charcoal!)
@@ -614,10 +616,10 @@ def make_materials(T: dict[str, bpy.types.Image]) -> dict[str, bpy.types.Materia
     mr_gl.inputs["To Min"].default_value = 0.04
     mr_gl.inputs["To Max"].default_value = 0.08
     nt_gl.links.new(ns_gl.outputs["Fac"], mr_gl.inputs["Value"])
-    bsdf_gl.inputs["Base Color"].default_value = (0.30, 0.56, 0.54, 1.0)
+    bsdf_gl.inputs["Base Color"].default_value = (0.105, 0.265, 0.232, 1.0)
     bsdf_gl.inputs["IOR"].default_value = 1.52
-    bsdf_gl.inputs["Transmission Weight"].default_value = 0.72
-    bsdf_gl.inputs["Alpha"].default_value = 0.42
+    bsdf_gl.inputs["Transmission Weight"].default_value = 0.78
+    bsdf_gl.inputs["Alpha"].default_value = 0.88
     nt_gl.links.new(mr_gl.outputs["Result"], bsdf_gl.inputs["Roughness"])
     M["MANN_Glass_Vision"] = m_gl
     # 7. Interior Clear Glass (conference rooms, balustrade panels, whiteboards)
@@ -649,7 +651,7 @@ def make_materials(T: dict[str, bpy.types.Image]) -> dict[str, bpy.types.Materia
 
     # --- INTERIOR CALIBRATED PBR MATERIALS (P05..P08, 0 TEX_WAVE WOOD!) ---
     # Anisotropic stretched UV Noise wood shaders (silky real wood grain, 0 zebra stripes!)
-    make_noise_pbr("MANN_Int_Cherry", (0.30, 0.115, 0.042), (0.44, 0.185, 0.072), rough=0.34, metal=0.0,
+    make_noise_pbr("MANN_Int_Cherry", (0.24, 0.082, 0.027), (0.35, 0.124, 0.045), rough=0.34, metal=0.0,
                    scale=18.0, bump=0.02, uv_stretch=(1.0, 9.0, 1.0))
     make_noise_pbr("MANN_Int_Walnut", (0.11, 0.062, 0.034), (0.19, 0.11, 0.062), rough=0.38, metal=0.0,
                    scale=16.0, bump=0.025, uv_stretch=(1.0, 8.0, 1.0))
@@ -660,8 +662,8 @@ def make_materials(T: dict[str, bpy.types.Image]) -> dict[str, bpy.types.Materia
     make_noise_pbr("MANN_Int_Sage_Fascia", (0.68, 0.70, 0.62), (0.74, 0.75, 0.67), rough=0.72, metal=0.0, scale=10.0, bump=0.015)  # P05 curved mezzanine fascia!
     make_noise_pbr("MANN_Int_Slate_Teal", (0.048, 0.108, 0.132), (0.068, 0.138, 0.165), rough=0.68, metal=0.0, scale=10.0, bump=0.015)  # P07 teal accent wall!
     # P05 Monumental Dark Charcoal Slate-Tile Feature Wall (large-format rectangular tiles!)
-    make_brick_uv("MANN_Int_Slate_Wall", (0.085, 0.095, 0.102), (0.055, 0.064, 0.072), (0.028, 0.032, 0.036),
-                  scale=1.4, bw=1.2, bh=0.55, mortar_sz=0.008, rough=0.42, bump=0.08)
+    make_brick_uv("MANN_Int_Slate_Wall", (0.027, 0.030, 0.035), (0.017, 0.020, 0.023), (0.011, 0.014, 0.017),
+                  scale=1.4, bw=1.2, bh=0.55, mortar_sz=0.008, rough=0.30, bump=0.08)
     # 2x2 ft Crisp Acoustic Ceiling Tile Grid (strict UV Brick 1:1 square tiles!)
     make_brick_uv("MANN_Int_ACT_Ceil", (0.82, 0.81, 0.78), (0.79, 0.78, 0.75), (0.50, 0.50, 0.49),
                   scale=1.64, bw=0.50, bh=0.50, mortar_sz=0.015, rough=0.84, bump=0.03)
@@ -696,7 +698,7 @@ def make_materials(T: dict[str, bpy.types.Image]) -> dict[str, bpy.types.Materia
     bk_wm.inputs["Color2"].default_value = (0.0, 0.0, 0.0, 1.0)
     bk_wm.inputs["Mortar"].default_value = (1.0, 1.0, 1.0, 1.0)
     bk_wm.inputs["Scale"].default_value = 26.0
-    bk_wm.inputs["Mortar Size"].default_value = 0.14
+    bk_wm.inputs["Mortar Size"].default_value = 0.029
     bk_wm.inputs["Brick Width"].default_value = 0.5
     bk_wm.inputs["Row Height"].default_value = 0.5
     nt_wm.links.new(tc_wm.outputs["UV"], bk_wm.inputs["Vector"])
@@ -707,7 +709,7 @@ def make_materials(T: dict[str, bpy.types.Image]) -> dict[str, bpy.types.Materia
     mr_wm = nt_wm.nodes.new("ShaderNodeMapRange")
     mr_wm.inputs["From Min"].default_value = 0.0
     mr_wm.inputs["From Max"].default_value = 1.0
-    mr_wm.inputs["To Min"].default_value = 0.18
+    mr_wm.inputs["To Min"].default_value = 0.015
     mr_wm.inputs["To Max"].default_value = 0.94
     nt_wm.links.new(bk_wm.outputs["Fac"], mr_wm.inputs["Value"])
     nt_wm.links.new(mr_wm.outputs["Result"], bsdf_wm.inputs["Alpha"])
@@ -715,13 +717,13 @@ def make_materials(T: dict[str, bpy.types.Image]) -> dict[str, bpy.types.Materia
 
     # Emissive Luminaires & P05 Slate-Wall Sculptural LED Light Bars (Cyan / Amber-Orange / Emerald!)
     make_emissive("MANN_Luminaire", (1.0, 0.97, 0.91), strength=4.2)
-    make_emissive("MANN_LED_Cyan", (0.12, 0.82, 1.0), strength=6.5)
-    make_emissive("MANN_LED_Amber", (1.0, 0.48, 0.08), strength=6.5)
-    make_emissive("MANN_LED_Emerald", (0.10, 0.92, 0.52), strength=6.0)
+    make_emissive("MANN_LED_Cyan", (0.005, 0.26, 0.78), strength=2.1)
+    make_emissive("MANN_LED_Amber", (0.95, 0.22, 0.006), strength=2.2)
+    make_emissive("MANN_LED_Emerald", (0.008, 0.66, 0.19), strength=2.0)
     make_emissive("MANN_LED_Green", (0.15, 0.95, 0.35), strength=4.5)
 
     # Packed RGBA Image Materials
-    make_image_mat("Tex_F2_Geo_Carpet", T["F2_Geo_Carpet"], rough=0.88, emit=0.0, scale=(0.24, 0.24, 1.0))
+    make_image_mat("Tex_F2_Geo_Carpet", T["F2_Geo_Carpet"], rough=0.88, emit=0.0, scale=(0.22, 0.22, 1.0))
     make_image_mat("Tex_F1_Blue_Carpet", T["F1_Blue_Carpet"], rough=0.86, emit=0.0, scale=(2.20, 2.20, 1.0))
     make_image_mat("Tex_Lobby_Plaque", T["Lobby_Plaque"], rough=0.28, emit=0.0)
     make_image_mat("Tex_PARI_Screen", T["PARI_Screen"], rough=0.22, emit=1.6)
@@ -1066,7 +1068,7 @@ def build_exterior(V: list[tuple[float, float]], M: dict[str, bpy.types.Material
     # B. EAST 1-STORY RED-BRICK WINGS & COURTYARD NOTCHES (V37..V11)
     # ------------------------------------------------------------------
     # 1. NE 1-story wing: North face V37->V38 (6x3 ribbon window) + East face V38->V39 (4x3 window)
-    add_brick_wall_with_window(mb_shell, M, V[37], V[38], 0.0, Z_P1, 2.10, 9.85, 1.38, 3.68, w_cols=6, w_rows=3)
+    add_brick_wall_with_window(mb_shell, M, V[37], V[38], 0.0, Z_P1, 2.10, 9.85, Z_PLINTH + 0.045, 3.68, w_cols=6, w_rows=3)
     add_brick_wall_with_window(mb_shell, M, V[38], V[39], 0.0, Z_P1, 2.65, 8.75, 1.40, 3.60, w_cols=4, w_rows=3)
     # Notch 1 (V39->V00->V01->V02, 1.52m shallow slot)
     add_brick_wall_with_window(mb_shell, M, V[39], V[0], 0.0, Z_P1, None, None, 0, 0)
@@ -1807,12 +1809,20 @@ def build_interior_architecture(M: dict[str, bpy.types.Material],
     # Connect South end of F2 Bridge cleanly into South-West F2 Slab
     mb_arch.add_box(-771.20, -481.20, Z_F1_CEIL, -759.66, -477.50, Z_F2, M["MANN_Concrete"], 0.3)
     mb_arch.add_box(-771.15, -481.15, Z_F2 - 0.014, -759.68, -477.55, Z_F2 + 0.010, M["Tex_F2_Geo_Carpet"], uv_scale=1.0)
+    # F2 elevator reaches the south bridge via a protected east-edge gallery.
+    # P08 documents an elevator landing, but its concealed dimensions are estimated.
+    mb_arch.add_box(-761.47, -477.496, Z_F1_CEIL, -759.655, -472.23, Z_F2,
+                    M["MANN_Concrete"], 0.3)
+    mb_arch.add_box(-761.43, -477.491, Z_F2 - 0.014, -759.67, -472.26, Z_F2 + 0.010,
+                    M["Tex_F2_Geo_Carpet"], uv_scale=1.0)
     # Connect NW Stair top landing bridge finger cleanly from NW Stair (-773.1, -465.2) onto F2 Bridge!
     mb_arch.add_box(-773.30, -467.40, Z_F1_CEIL, -769.60, -463.80, Z_F2, M["MANN_Concrete"], 0.3)
     mb_arch.add_box(-773.25, -467.35, Z_F2 - 0.014, -769.62, -463.85, Z_F2 + 0.010, M["Tex_F2_Geo_Carpet"], uv_scale=1.0)
 
     # Continuous Signature Wire-Mesh + Brushed-Aluminum Guardrails along ALL open Rotunda & Atrium edges (0 duplicate posts!)
-    add_guardrail_run(mb_hero, M, [(-759.95, -477.55)] + well_arc_pts, Z_F2, height=1.07)
+    # Stop the return before the east landing link to leave that circulation open.
+    gallery_rail = [(-759.94, -472.29), (-761.43, -472.29), (-761.43, -477.55)]
+    add_guardrail_run(mb_hero, M, gallery_rail + well_arc_pts, Z_F2, height=1.07)
     add_guardrail_run(mb_hero, M, outer_arc_pts[1:13], Z_F2, height=1.07)
     # Guardrail along North edge of NW Stair finger landing (clear of stair entry at West side!)
     add_guardrail_run(mb_hero, M, [(-773.20, -463.88), (-766.75, -463.88)], Z_F2, height=1.07)
@@ -1927,11 +1937,24 @@ def build_interior_architecture(M: dict[str, bpy.types.Material],
         (-477.4, 7.55, 2.10, "MANN_LED_Amber"),
         (-473.5, 8.10, 2.25, "MANN_LED_Cyan"),
     ]
-    for ly, lz, lw, lmat in led_bars:
+    for index, (ly, lz, lw, lmat) in enumerate(led_bars):
         # Recessed brushed-silver housing embedded into slate wall + glowing colored LED bar
         mb_hero.add_box(-759.94, ly - lw * 0.5 - 0.04, lz - 0.065, -759.86, ly + lw * 0.5 + 0.04, lz + 0.065,
                         M["MANN_Alum_Silver"], 0.5)
-        mb_hero.add_box(-759.965, ly - lw * 0.5, lz - 0.038, -759.92, ly + lw * 0.5, lz + 0.038, M[lmat], 0.5)
+        materials = (lmat, "MANN_LED_Amber", "MANN_LED_Emerald") if index % 3 == 0 else (lmat, "MANN_LED_Cyan")
+        seg = lw / len(materials)
+        for k, material in enumerate(materials):
+            y0 = ly - lw * 0.5 + k * seg
+            mb_hero.add_box(-759.959, y0 + 0.018, lz - 0.026, -759.922,
+                            y0 + seg - 0.018, lz + 0.026, M[material], 0.5)
+    # Small dark shadow frames in the raking facade, seen in the 2007 rotunda image.
+    for y, z, width in ((-478.0, 1.05, 0.58), (-470.3, 1.47, 0.56),
+                        (-477.9, 4.95, 0.94), (-469.8, 6.82, 0.84)):
+        mb_hero.add_box(-759.927, y - width / 2, z, -759.876,
+                        y + width / 2, z + 0.22, M["MANN_Int_Steel_Dark"], 0.5)
+        for zz in (z - 0.008, z + 0.220):
+            mb_hero.add_box(-759.947, y - width / 2, zz, -759.925,
+                            y + width / 2, zz + 0.026, M["MANN_Alum_Silver"], 0.5)
 
     # ==================================================================
     # E. ICONIC CURVED HONEY-CHERRY WOOD ROTUNDA CONFERENCE POD (MANN 160 — P05, P08!)
@@ -1955,7 +1978,7 @@ def build_interior_architecture(M: dict[str, bpy.types.Material],
         po0 = (DRUM_CX + r_pod_out * math.cos(a0), DRUM_CY + r_pod_out * math.sin(a0))
         po1 = (DRUM_CX + r_pod_out * math.cos(a1), DRUM_CY + r_pod_out * math.sin(a1))
 
-        is_win = k in (2, 3, 5, 6, 8, 9)
+        is_win = 2 <= k <= 9
         if not is_win:
             # Full-height curved honey-cherry wood panel
             mb_hero.add_prism_3d(
@@ -2894,7 +2917,7 @@ def main():
     root["building_name"] = "Gerald D. and Edna E. Mann Hall"
     root["building_abbr"] = "MANN"
     root["gis_fid"] = 635
-    root["revision"] = "second_pass_r01"
+    root["revision"] = "second_pass_r02"
     root["placement_transform"] = "identity; object coordinates retained in campus world space"
 
     V = load_gis_footprint()
@@ -2930,7 +2953,7 @@ def main():
     bpy.data.use_autopack = False
     bpy.context.preferences.filepaths.save_version = 0
     BLEND_OUT.parent.mkdir(parents=True, exist_ok=True)
-    bpy.ops.wm.save_as_mainfile(filepath=str(BLEND_OUT))
+    bpy.ops.wm.save_as_mainfile(filepath=str(BLEND_OUT), compress=True, relative_remap=False)
     print(f"[BUILD-DONE] Saved {BLEND_OUT} ({BLEND_OUT.stat().st_size:,} bytes), meshes={len(all_meshes)}, objs={len(bpy.data.objects)}")
 
 

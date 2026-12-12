@@ -1,0 +1,20 @@
+{
+  "asset_id": "massing_mann_hall_2b4ebda",
+  "revision": "revision_r02",
+  "blend_sha256": "37abae2fcdd325d547e959cbe8fb6eb606fd584cc46cc294fc9423fdf656ae8b",
+  "render_group": "plans",
+  "render_count": 2,
+  "elapsed_sec": 49.8,
+  "shots": [
+    {
+      "name": "cut_01_floor1",
+      "file": "renders/cut_01_floor1.png",
+      "z_cut": 2.95
+    },
+    {
+      "name": "cut_02_floor2",
+      "file": "renders/cut_02_floor2.png",
+      "z_cut": 7.35
+    }
+  ]
+}
