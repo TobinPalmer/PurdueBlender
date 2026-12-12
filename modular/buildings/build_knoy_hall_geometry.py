@@ -350,11 +350,11 @@ def openings():
     # photo readings, featured / p38 / hist152; research gives 2.40-3.35) with the brick
     # apron directly below.  Wall from v21 to SED u 2.85 and ENT u 3.83..5.73 stays at the
     # face (brick piers).
-    o.append(_opening("SED", 1, RECESS_SED_U0, L("SED"), -0.15, FASCIA_Z[0], 1, "recess",
+    o.append(_opening("SED", 1, RECESS_SED_U0, L("SED"), -0.05, FASCIA_Z[0], 1, "recess",
                       corner_end="ENT"))
     o.append(strip("SED", 1, RECESS_SED_U0, L("SED"), 16, sill=2.05, head=2.84, corner_end="ENT",
                    inset=RECESS_DEP))
-    o.append(_opening("ENT", 1, 0.0, RECESS_ENT_U1, -0.15, FASCIA_Z[0], 1, "recess",
+    o.append(_opening("ENT", 1, 0.0, RECESS_ENT_U1, -0.05, FASCIA_Z[0], 1, "recess",
                       corner_start="SED"))
     o.append(strip("ENT", 1, 0.0, RECESS_ENT_U1, 4, sill=2.05, head=2.84, corner_start="SED",
                    inset=RECESS_DEP))
@@ -472,7 +472,7 @@ def panels():
                     below = k == 1 or (bool(dn) and on_boundary(mid, dn))
                     # bottom
                     if k == 1:
-                        zb = -0.15
+                        zb = -0.05  # match the plaza underside, avoid 10 cm air gap in grade renders
                     elif below:
                         zb = FFL[k]
                     else:
