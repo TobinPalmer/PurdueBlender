@@ -104,6 +104,72 @@ def main() -> None:
 
     add_interior_lights(coll, root)
 
+    # Photo-derived Revive units in the south/east wings. Unit demising lines
+    # and circulation dimensions are representative pending the actual plans.
+    from ato_furn_revive import kitchen_run, track_sofa, accent_chair, coffee_table
+    from ato_furn_revive import tv_console, dresser, tub_bath, round_table, stacked_wd
+    from ato_core import uv_to_world
+    modern = MeshBuilder("ATO_Revive_Units",mats)
+
+    for floor in (Z1,Z2,Z3,Z4):
+        top=floor+2.67
+        def box(a,b,c,d,z0,z1,m):
+            modern.add_box_uv(a,b,c,d,floor+z0,floor+z1,m)
+        def wall_with_door(x0,x1,y,u):
+            box(x0,u-.47,y-.075,y+.075,0,2.67,"paint_white")
+            box(u+.47,x1,y-.075,y+.075,0,2.67,"paint_white")
+            box(u-.47,u+.47,y-.075,y+.075,2.12,2.67,"paint_white")
+            box(u-.47,u+.47,y+.04,y+.077,0,2.10,"oak_dark")
+            box(u+.22,u+.38,y-.01,y+.13,1.01,1.04,"stainless_brushed")
+
+        for left,right,door in ((-21.93,-14.8,-19.15),(-14.8,-8.1,-12.45),(-8.1,-1.6,-6.5),
+                                 (-1.6,4.2,-.22),(4.2,11.48,7.1)):
+            w=right-left
+            box(left,right,-18.25,-11.3,.001,.018,"lvp_grey")
+            box(left,left+.12,-18.27,-11.38,.001,2.67,"paint_white")
+            wall_with_door(left,right,-11.32,door)
+            box(left,right,-18.25,-11.37,2.67,2.74,"paint_white")
+            kitchen_run(modern,left+.38,-12.0,floor+.018,0,length=min(3.6,w-1.2))
+            track_sofa(modern,left+1.25,-17.55,floor+.018,0,length=1.80)
+            coffee_table(modern,left+1.40,-16.15,floor+.018,0)
+            tv_console(modern,left+1.35,-14.9,floor+.018,2,width=1.20)
+            round_table(modern,left+2.55,-13.9,floor+.018,chairs=3)
+            x=right-2.84
+            box(x-.06,x+.06,-18.25,-15.05,0,2.67,"paint_grey")
+            box(x,right,-15.1,-15.01,2.12,2.67,"paint_white")
+            box(x,x+.44,-15.1,-15.01,0,2.12,"paint_white")
+            box(x+1.45,right,-15.1,-15.01,0,2.12,"paint_white")
+            box(x+.45,x+1.43,-15.084,-15.037,0,2.1,"oak_dark")
+            tub_bath(modern,x+.08,right-.10,-18.16,-15.19,floor+.018)
+        box(-21.93,11.48,-11.24,-9.10,.001,.017,"carpet_tile")
+        box(-21.93,11.48,-11.25,-9.08,2.67,2.74,"paint_white")
+        for y0,y1 in ((-6.25,0.0),(0.0,6.7),(6.7,13.95)):
+            box(8.05,11.43,y0,y1,.001,.016,"lvp_grey")
+            box(8.05,11.43,y0,y0+.12,.001,2.67,"paint_white")
+            box(8.01,8.13,y0,y0+1.11,2.11,2.67,"paint_white")
+            box(8.01,8.13,y0+1.11,y1,.001,2.67,"paint_white")
+            box(8.07,8.117,y0+.13,y0+1.1,0,2.1,"oak_dark")
+            u,v=9.83,y1-1.77
+            box(u-.74,u+.74,v-.99,v+.99,.14,.40,"walnut_furn")
+            box(u-.70,u+.70,v-.95,v+.95,.40,.56,"paint_white")
+            box(u-.70,u+.70,v-.44,v+.93,.56,.60,"fabric_grey")
+            box(u-.67,u-.05,v-.91,v-.48,.58,.685,"porcelain_white")
+            box(u+.05,u+.67,v-.91,v-.48,.58,.685,"porcelain_white")
+            dresser(modern,11.10,y0+2.03,floor+.018,1,width=1.0)
+        for u,v,energy in [(-18.7,-15.3,95),(-12.4,-15.3,95),(-5.1,-15.3,95),(1.1,-15.3,95),
+                           (8.1,-15.3,95),(-17,-10.2,65),(-6,-10.2,65),(4.8,-10.2,65),
+                           (9.9,-3.05,66),(9.9,3.45,66),(9.9,10.12,66)]:
+            panel=bpy.data.lights.new("ATO_Revive_Ceiling_Panel","AREA")
+            panel.energy,panel.size,panel.color=energy,1.03,(1,.94,.85)
+            lamp=bpy.data.objects.new(panel.name,panel)
+            coll.objects.link(lamp)
+            lamp.parent=root
+            lamp.location=uv_to_world(u,v,top-.065)
+            lamp.visible_camera=False
+            lamp.visible_glossy=False
+            lamp.visible_transmission=False
+    modern.build_object(coll,root)
+
     bpy.ops.file.pack_all()
     OUT_BLEND.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT_BLEND), compress=True)
