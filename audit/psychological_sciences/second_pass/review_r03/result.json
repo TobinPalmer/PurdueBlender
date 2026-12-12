@@ -1,0 +1,358 @@
+{
+  "building_id": "psychological_sciences",
+  "revision": "r03",
+  "asset_path": "modular/buildings/psychological_sciences.blend",
+  "asset_sha256": "975251c2df4e64940d79f121a716a8db2959ce5bba40b4e694f15241885559a8",
+  "reviewer": "Independent visual reviewer",
+  "mode": "exterior_and_interior",
+  "score": 8.78,
+  "exterior_score": 8.78,
+  "interior_score": 5.1,
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3,
+      "awarded": 2.61,
+      "citations": [
+        "audit/psychological_sciences/second_pass/sources/EVENTS-PSYC-2022_east_face_750px.jpg",
+        "audit/psychological_sciences/second_pass/sources/wayback_2001_psych_dept_building2_w004_x3.jpg",
+        "audit/psychological_sciences/second_pass/sources/EARCH-2617_psyc_south_courtyard_crop_x3.jpg",
+        "audit/psychological_sciences/second_pass/sources/CAPS-NW-2024_west_wing_leafoff.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.13,
+          "reason": "The upper west precast inset and piers are now visible. The southern pier is shallower and stops at the inset lintel; the photo shows it projecting strongly all the way up to the fourth-floor cap. The exact lower row is partly occluded.",
+          "citations": [
+            "audit/psychological_sciences/second_pass/sources/CAPS-NW-2024_west_wing_leafoff.jpg"
+          ],
+          "reviewed_views": [
+            "audit/psychological_sciences/second_pass/review_r03/west_upper.jpg",
+            "audit/psychological_sciences/second_pass/r03/matched/c_nw_corner.png"
+          ]
+        },
+        {
+          "points": 0.16,
+          "reason": "The eye-level west stem entry is a three-lite screen at the front of a brick rectangle. The camera records a recessed passage and two grouped banks of framed doors separated by a brick pier.",
+          "citations": [
+            "audit/psychological_sciences/second_pass/sources/CAPS-BANNER-2024_stem_west_vestibule_passthrough.jpg"
+          ],
+          "reviewed_views": [
+            "audit/psychological_sciences/second_pass/review_r03/west_stem_entry.jpg"
+          ]
+        },
+        {
+          "points": 0.1,
+          "reason": "East narrow windows and coffer rhythm align. Concrete joint contrast is too high and some lower stem and west-wing slots remain unverified.",
+          "citations": [
+            "audit/psychological_sciences/second_pass/sources/EVENTS-PSYC-2022_east_face_750px.jpg",
+            "audit/psychological_sciences/second_pass/sources/CAPS-NW-2024_west_wing_leafoff.jpg"
+          ],
+          "reviewed_views": [
+            "audit/psychological_sciences/second_pass/r03/eye_east.png",
+            "audit/psychological_sciences/second_pass/r03/matched/c_west_wing.png"
+          ]
+        }
+      ]
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.23,
+      "citations": [
+        "audit/psychological_sciences/second_pass/sources/wayback_2001_psych_dept_building2_w004_x3.jpg",
+        "audit/psychological_sciences/second_pass/sources/PSYC-V1_door_lettering_2014_1600.jpg",
+        "audit/psychological_sciences/second_pass/sources/CAPS-FRONT-2013_north_entrance_through_glass.jpg",
+        "audit/psychological_sciences/second_pass/sources/EARCH-2621_psyc_ne_crop_x2.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.18,
+          "reason": "The recessed north storefront and gold slash are present. The three-line letters read smaller, thinner and dimmer than the white vinyl reference, and door hardware and internal screen remain indistinct.",
+          "citations": [
+            "audit/psychological_sciences/second_pass/sources/PSYC-V1_door_lettering_2014_1600.jpg",
+            "audit/psychological_sciences/second_pass/sources/CAPS-FRONT-2013_north_entrance_through_glass.jpg"
+          ],
+          "reviewed_views": [
+            "audit/psychological_sciences/second_pass/review_r03/north_entry.jpg"
+          ]
+        },
+        {
+          "points": 0.09,
+          "reason": "The recess and wall thickness at the west stem passage still differ visibly, and exact west inset depth is estimated.",
+          "citations": [
+            "audit/psychological_sciences/second_pass/sources/CAPS-NW-2024_west_wing_leafoff.jpg",
+            "audit/psychological_sciences/second_pass/sources/CAPS-BANNER-2024_stem_west_vestibule_passthrough.jpg"
+          ],
+          "reviewed_views": [
+            "audit/psychological_sciences/second_pass/review_r03/west_upper.jpg",
+            "audit/psychological_sciences/second_pass/review_r03/west_stem_entry.jpg"
+          ]
+        }
+      ]
+    },
+    "proportions_and_roof": {
+      "max": 2,
+      "awarded": 1.78,
+      "citations": [
+        "audit/psychological_sciences/second_pass/sources/EARCH-2617_psyc_south_courtyard_crop_x3.jpg",
+        "audit/psychological_sciences/second_pass/sources/EARCH-2621_psyc_ne_crop_x2.jpg",
+        "audit/psychological_sciences/second_pass/sources/IND-ORT-2023_psyc_crop.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.22,
+          "reason": "The split-color fourth floor and north-east roof link align broadly. Groups of photographed vents, curbs and equipment footprints are missing or simplified, and the membranes read uniformly flat.",
+          "citations": [
+            "audit/psychological_sciences/second_pass/sources/EARCH-2621_psyc_ne_crop_x2.jpg",
+            "audit/psychological_sciences/second_pass/sources/IND-ORT-2023_psyc_crop.jpg"
+          ],
+          "reviewed_views": [
+            "audit/psychological_sciences/second_pass/r03/roof.png",
+            "audit/psychological_sciences/second_pass/r03/northeast.png",
+            "audit/psychological_sciences/second_pass/r03/southeast.png"
+          ]
+        }
+      ]
+    },
+    "materials_colour_and_depth": {
+      "max": 1.5,
+      "awarded": 1.28,
+      "citations": [
+        "audit/psychological_sciences/second_pass/sources/EVENTS-PSYC-2022_east_face_750px.jpg",
+        "audit/psychological_sciences/second_pass/sources/wayback_2001_psych_dept_building2_w004_x3.jpg",
+        "audit/psychological_sciences/second_pass/sources/CAPS-BANNER-2024_stem_west_vestibule_passthrough.jpg",
+        "audit/psychological_sciences/second_pass/sources/PSYC-V1_door_lettering_2014_1600.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.22,
+          "reason": "Principal precast faces are smoother and colder than their buff exposed-aggregate references. The brick bond resolves as bright repetitive mortar and sometimes strong aliasing, and storefront glass loses reflection and visibility.",
+          "citations": [
+            "audit/psychological_sciences/second_pass/sources/EVENTS-PSYC-2022_east_face_750px.jpg",
+            "audit/psychological_sciences/second_pass/sources/wayback_2001_psych_dept_building2_w004_x3.jpg",
+            "audit/psychological_sciences/second_pass/sources/CAPS-BANNER-2024_stem_west_vestibule_passthrough.jpg",
+            "audit/psychological_sciences/second_pass/sources/PSYC-V1_door_lettering_2014_1600.jpg"
+          ],
+          "reviewed_views": [
+            "audit/psychological_sciences/second_pass/r03/eye_east.png",
+            "audit/psychological_sciences/second_pass/review_r03/west_upper.jpg",
+            "audit/psychological_sciences/second_pass/review_r03/west_stem_entry.jpg",
+            "audit/psychological_sciences/second_pass/review_r03/north_entry.jpg"
+          ]
+        }
+      ]
+    },
+    "whole_building_consistency": {
+      "max": 1,
+      "awarded": 0.88,
+      "citations": [
+        "audit/psychological_sciences/second_pass/sources/EARCH-2621_psyc_ne_crop_x2.jpg",
+        "audit/psychological_sciences/second_pass/sources/IND-ORT-2023_psyc_crop.jpg",
+        "audit/psychological_sciences/second_pass/sources/CAPS-NW-2024_west_wing_leafoff.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.12,
+          "reason": "Massing reads consistently from all four cardinal directions, with vestibule, areaway and finer ground-level opening details still unresolved.",
+          "citations": [
+            "audit/psychological_sciences/second_pass/sources/EARCH-2621_psyc_ne_crop_x2.jpg",
+            "audit/psychological_sciences/second_pass/sources/IND-ORT-2023_psyc_crop.jpg",
+            "audit/psychological_sciences/second_pass/sources/CAPS-NW-2024_west_wing_leafoff.jpg"
+          ],
+          "reviewed_views": [
+            "audit/psychological_sciences/second_pass/r03/north.png",
+            "audit/psychological_sciences/second_pass/r03/south.png",
+            "audit/psychological_sciences/second_pass/r03/east.png",
+            "audit/psychological_sciences/second_pass/r03/west.png"
+          ]
+        }
+      ]
+    }
+  },
+  "interior": {
+    "score": 5.1,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_and_slabs": {
+        "max": 3,
+        "awarded": 2.52,
+        "citations": [
+          "research/second_pass/buildings/psychological_sciences/interior_layout.md",
+          "audit/psychological_sciences/second_pass/sources/EVENTS-PSYC-2022_east_face_750px.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.48,
+            "reason": "The four floor plates are now at the expected elevations, without the former west-wing upper floor. Sampled core and NE areas are bridged by continuous floor geometry, and the asset provides no verified stair flights or elevator openings connecting the levels.",
+            "citations": [
+              "research/second_pass/buildings/psychological_sciences/interior_layout.md",
+              "audit/psychological_sciences/second_pass/sources/EVENTS-PSYC-2022_east_face_750px.jpg"
+            ],
+            "reviewed_views": [
+              "audit/psychological_sciences/second_pass/review_r03/interior_stack.jpg",
+              "audit/psychological_sciences/second_pass/review_r03/fresh_open.json"
+            ]
+          }
+        ]
+      },
+      "layout_follows_evidence": {
+        "max": 3,
+        "awarded": 1.42,
+        "citations": [
+          "research/second_pass/buildings/psychological_sciences/interior_layout.md",
+          "audit/psychological_sciences/second_pass/sources/CAPS-FRONT-2013_north_entrance_through_glass.jpg",
+          "audit/psychological_sciences/second_pass/sources/CAPS-BANNER-2024_stem_west_vestibule_passthrough.jpg",
+          "audit/psychological_sciences/second_pass/sources/OEP-2026_psyc_2f_corridor_aed_1600.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 1.58,
+            "reason": "Reused room and furniture groups are clipped to the shell. They provide generic subdivisions; they do not establish the vestibule-to-corridor route, core relationships and pass-through transitions described by the operational and photographic evidence.",
+            "citations": [
+              "research/second_pass/buildings/psychological_sciences/interior_layout.md",
+              "audit/psychological_sciences/second_pass/sources/CAPS-FRONT-2013_north_entrance_through_glass.jpg",
+              "audit/psychological_sciences/second_pass/sources/CAPS-BANNER-2024_stem_west_vestibule_passthrough.jpg",
+              "audit/psychological_sciences/second_pass/sources/OEP-2026_psyc_2f_corridor_aed_1600.jpg"
+            ],
+            "reviewed_views": [
+              "audit/psychological_sciences/second_pass/review_r03/interior_f2_plan.jpg",
+              "audit/psychological_sciences/second_pass/review_r03/interior_stack.jpg",
+              "audit/psychological_sciences/second_pass/review_r03/north_entry.jpg"
+            ]
+          }
+        ]
+      },
+      "signature_spaces": {
+        "max": 2,
+        "awarded": 0.48,
+        "citations": [
+          "audit/psychological_sciences/second_pass/sources/OEP-2026_psyc_2f_corridor_aed_1600.jpg",
+          "audit/psychological_sciences/second_pass/sources/CLINIC-70TH-2018_psyc_1f_corridor_doors.jpg",
+          "audit/psychological_sciences/second_pass/sources/DEBRIS-2003_psyc_1120_sign_and_corridor.jpg",
+          "research/second_pass/buildings/psychological_sciences/interior_layout.md"
+        ],
+        "deductions": [
+          {
+            "points": 1.52,
+            "reason": "The modeled second-floor level fails to identify the photographed AED/restroom alcove or the documented clinical suite entrances and core transitions; inaccessible room configurations remain unverified.",
+            "citations": [
+              "audit/psychological_sciences/second_pass/sources/OEP-2026_psyc_2f_corridor_aed_1600.jpg",
+              "audit/psychological_sciences/second_pass/sources/CLINIC-70TH-2018_psyc_1f_corridor_doors.jpg",
+              "audit/psychological_sciences/second_pass/sources/DEBRIS-2003_psyc_1120_sign_and_corridor.jpg",
+              "research/second_pass/buildings/psychological_sciences/interior_layout.md"
+            ],
+            "reviewed_views": [
+              "audit/psychological_sciences/second_pass/review_r03/interior_f2_plan.jpg",
+              "audit/psychological_sciences/second_pass/review_r03/interior_f2_diagnostic.jpg"
+            ]
+          }
+        ]
+      },
+      "materials_ceilings_and_lighting": {
+        "max": 2,
+        "awarded": 0.68,
+        "citations": [
+          "audit/psychological_sciences/second_pass/sources/OEP-2026_psyc_2f_corridor_aed_1600.jpg",
+          "audit/psychological_sciences/second_pass/sources/CLINIC-70TH-2018_psyc_1f_corridor_doors.jpg",
+          "audit/psychological_sciences/second_pass/sources/DEBRIS-2003_psyc_1120_sign_and_corridor.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 1.32,
+            "reason": "Warm partitions exist. The reopened asset has no lights, ceiling-grid lights or a separate ceiling system. Charcoal floor finishes contrast with the lighting, warm ivory resilient tile, brown corner guards and suspended acoustic grid in the source views.",
+            "citations": [
+              "audit/psychological_sciences/second_pass/sources/OEP-2026_psyc_2f_corridor_aed_1600.jpg",
+              "audit/psychological_sciences/second_pass/sources/CLINIC-70TH-2018_psyc_1f_corridor_doors.jpg",
+              "audit/psychological_sciences/second_pass/sources/DEBRIS-2003_psyc_1120_sign_and_corridor.jpg"
+            ],
+            "reviewed_views": [
+              "audit/psychological_sciences/second_pass/review_r03/interior_f2.jpg",
+              "audit/psychological_sciences/second_pass/review_r03/interior_f2_diagnostic.jpg",
+              "audit/psychological_sciences/second_pass/review_r03/fresh_open.json"
+            ]
+          }
+        ]
+      }
+    },
+    "scope_exclusions": [
+      "Below-grade geometry"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/psychological_sciences/second_pass/sources/EVENTS-PSYC-2022_east_face_750px.jpg",
+    "audit/psychological_sciences/second_pass/sources/wayback_2001_psych_dept_building2_w004_x3.jpg",
+    "audit/psychological_sciences/second_pass/sources/EARCH-2617_psyc_south_courtyard_crop_x3.jpg",
+    "audit/psychological_sciences/second_pass/sources/EARCH-2621_psyc_ne_crop_x2.jpg",
+    "audit/psychological_sciences/second_pass/sources/IND-ORT-2023_psyc_crop.jpg",
+    "audit/psychological_sciences/second_pass/sources/CAPS-NW-2024_west_wing_leafoff.jpg",
+    "audit/psychological_sciences/second_pass/sources/CAPS-BANNER-2024_stem_west_vestibule_passthrough.jpg",
+    "audit/psychological_sciences/second_pass/sources/CAPS-FRONT-2013_north_entrance_through_glass.jpg",
+    "audit/psychological_sciences/second_pass/sources/PSYC-V1_door_lettering_2014_1600.jpg",
+    "audit/psychological_sciences/second_pass/sources/OEP-2026_psyc_2f_corridor_aed_1600.jpg",
+    "audit/psychological_sciences/second_pass/sources/CLINIC-70TH-2018_psyc_1f_corridor_doors.jpg",
+    "audit/psychological_sciences/second_pass/sources/DEBRIS-2003_psyc_1120_sign_and_corridor.jpg",
+    "research/second_pass/buildings/psychological_sciences/interior_layout.md"
+  ],
+  "reviewed_views": [
+    "audit/psychological_sciences/second_pass/r03/north.png",
+    "audit/psychological_sciences/second_pass/r03/south.png",
+    "audit/psychological_sciences/second_pass/r03/east.png",
+    "audit/psychological_sciences/second_pass/r03/west.png",
+    "audit/psychological_sciences/second_pass/r03/northeast.png",
+    "audit/psychological_sciences/second_pass/r03/northwest.png",
+    "audit/psychological_sciences/second_pass/r03/southeast.png",
+    "audit/psychological_sciences/second_pass/r03/southwest.png",
+    "audit/psychological_sciences/second_pass/r03/roof.png",
+    "audit/psychological_sciences/second_pass/r03/eye_south.png",
+    "audit/psychological_sciences/second_pass/r03/eye_north.png",
+    "audit/psychological_sciences/second_pass/r03/eye_east.png",
+    "audit/psychological_sciences/second_pass/r03/eye_west.png",
+    "audit/psychological_sciences/second_pass/r03/matched/c_west_wing.png",
+    "audit/psychological_sciences/second_pass/r03/matched/c_nw_corner.png",
+    "audit/psychological_sciences/second_pass/r03/matched/m_s7001.png",
+    "audit/psychological_sciences/second_pass/r03/matched/c_n_ribbons.png",
+    "audit/psychological_sciences/second_pass/review_r03/west_upper.jpg",
+    "audit/psychological_sciences/second_pass/review_r03/west_stem_entry.jpg",
+    "audit/psychological_sciences/second_pass/review_r03/north_entry.jpg",
+    "audit/psychological_sciences/second_pass/review_r03/interior_f2.jpg",
+    "audit/psychological_sciences/second_pass/review_r03/interior_f2_diagnostic.jpg",
+    "audit/psychological_sciences/second_pass/review_r03/interior_stack.jpg",
+    "audit/psychological_sciences/second_pass/review_r03/interior_f2_plan.jpg"
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Distinct precast main block, stem, narrow NE tower, west wing and split upper mass."
+    },
+    "reference_coverage": {
+      "result": "fail",
+      "evidence": "Principal exterior orientations are covered. Upper interior room-by-room plans, central stair flights and locked fourth-floor photos are unavailable, and several exterior small opening details remain occluded."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "West pier and passage articulation remain materially discrepant. Interior circulation, finishing, ceiling and illumination differ from evidence."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Exact SHA independently reopened in Blender 5.3.0."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Expected scene and Asset collection, identity root, all active meshes root-parented."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "No external libraries or unpacked file images."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Roof-top orthophoto and current 77.826 m east-west bounds show the principal ring is retained while detail at the north and Peirce boundary differs. No active geometry extends below reference grade."
+    }
+  },
+  "acceptance_threshold": 10,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "valid": true
+}

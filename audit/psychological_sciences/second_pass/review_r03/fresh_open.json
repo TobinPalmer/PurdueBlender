@@ -1,0 +1,479 @@
+{
+  "asset_sha256": "975251c2df4e64940d79f121a716a8db2959ce5bba40b4e694f15241885559a8",
+  "blender": "5.3.0",
+  "scene": "Building_psychological_sciences",
+  "collection": "Asset_psychological_sciences",
+  "root": "AssetRoot",
+  "root_identity": true,
+  "active_bounds": [
+    [
+      -38.918,
+      -24.397,
+      0.0
+    ],
+    [
+      38.908,
+      24.841,
+      20.31
+    ]
+  ],
+  "active_meshes": 119,
+  "font_count": 0,
+  "active_lights": [],
+  "unrooted_meshes": [],
+  "linked_libraries": [],
+  "unpacked_images": [],
+  "floor_probe_world_z_m": {
+    "PSYC_Interior_Floor_S0": {
+      "west_wing": 0.15,
+      "main": 0.15,
+      "south_stem": 0.15,
+      "northeast": 0.15,
+      "west_F4": 0.15
+    },
+    "PSYC_Interior_Floor_S1": {
+      "west_wing": null,
+      "main": 4.16,
+      "south_stem": 4.16,
+      "northeast": 4.16,
+      "west_F4": 4.16
+    },
+    "PSYC_Interior_Floor_S2": {
+      "west_wing": null,
+      "main": 8.33,
+      "south_stem": 8.33,
+      "northeast": 8.33,
+      "west_F4": 8.33
+    },
+    "PSYC_Interior_Floor_S3": {
+      "west_wing": null,
+      "main": 12.6,
+      "south_stem": null,
+      "northeast": 12.6,
+      "west_F4": 12.6
+    }
+  },
+  "physical_stair_or_elevator_meshes": [],
+  "geometry": {
+    "PSYC_Interior_Floor_S0": {
+      "bounds": [
+        [
+          -38.557,
+          -24.046,
+          0.0
+        ],
+        [
+          38.557,
+          23.82,
+          0.15
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_Interior_Floor_S1": {
+      "bounds": [
+        [
+          -12.843,
+          -24.046,
+          3.86
+        ],
+        [
+          38.557,
+          23.82,
+          4.16
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_Interior_Floor_S2": {
+      "bounds": [
+        [
+          -12.843,
+          -24.046,
+          8.03
+        ],
+        [
+          38.557,
+          23.82,
+          8.33
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_Interior_Floor_S3": {
+      "bounds": [
+        [
+          -12.72,
+          -7.3,
+          12.3
+        ],
+        [
+          38.557,
+          20.64,
+          12.6
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_Corridor_Wall_Return_S0": {
+      "bounds": [
+        [
+          -34.5,
+          -12.25,
+          0.15
+        ],
+        [
+          34.5,
+          12.33,
+          2.87
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_Corridor_Wall_Return_S1": {
+      "bounds": [
+        [
+          -8.55,
+          -12.25,
+          4.16
+        ],
+        [
+          34.5,
+          12.33,
+          6.88
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_Corridor_Wall_Return_S2": {
+      "bounds": [
+        [
+          -8.55,
+          -12.25,
+          8.33
+        ],
+        [
+          34.5,
+          12.33,
+          11.05
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_Corridor_Wall_Return_S3": {
+      "bounds": [
+        [
+          -8.55,
+          -2.73,
+          12.6
+        ],
+        [
+          28.2,
+          12.33,
+          15.32
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_Base_F1_Glass": {
+      "bounds": [
+        [
+          -9.801,
+          -3.15,
+          0.0
+        ],
+        [
+          35.223,
+          23.935,
+          2.4
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_Base_F1_Frame": {
+      "bounds": [
+        [
+          -9.801,
+          -3.2,
+          0.0
+        ],
+        [
+          35.273,
+          23.985,
+          2.4
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_Base_Upper_Glass": {
+      "bounds": [
+        [
+          -12.54,
+          -2.9,
+          4.71
+        ],
+        [
+          34.973,
+          23.697,
+          10.61
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_Base_Upper_Frame": {
+      "bounds": [
+        [
+          -12.59,
+          -2.95,
+          4.71
+        ],
+        [
+          35.023,
+          23.747,
+          10.61
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_Stem_F1_Glass": {
+      "bounds": [
+        [
+          -12.97,
+          -22.496,
+          0.98
+        ],
+        [
+          -3.23,
+          -4.168,
+          2.27
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_Stem_F1_Frame": {
+      "bounds": [
+        [
+          -13.02,
+          -22.496,
+          0.98
+        ],
+        [
+          -3.18,
+          -4.168,
+          2.27
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_Stem_Upper_Glass": {
+      "bounds": [
+        [
+          -12.72,
+          -22.612,
+          4.71
+        ],
+        [
+          -3.48,
+          -4.053,
+          10.61
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_Stem_Upper_Frame": {
+      "bounds": [
+        [
+          -12.77,
+          -22.612,
+          4.71
+        ],
+        [
+          -3.43,
+          -4.053,
+          10.61
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_NE_Strip_Glass": {
+      "bounds": [
+        [
+          35.171,
+          20.574,
+          5.76
+        ],
+        [
+          36.071,
+          20.586,
+          11.33
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_NE_Strip_Frame": {
+      "bounds": [
+        [
+          29.35,
+          16.551,
+          5.76
+        ],
+        [
+          36.071,
+          20.636,
+          14.75
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_F4_Frame": {
+      "bounds": [
+        [
+          -11.1,
+          -7.6,
+          12.75
+        ],
+        [
+          7.2,
+          0.5,
+          15.35
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_WestWing_Glass": {
+      "bounds": [
+        [
+          -35.174,
+          -6.222,
+          1.25
+        ],
+        [
+          -13.86,
+          20.755,
+          3.55
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_WestWing_Frame": {
+      "bounds": [
+        [
+          -35.224,
+          -6.272,
+          1.25
+        ],
+        [
+          -13.86,
+          20.805,
+          3.55
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_SWBump_Glass": {
+      "bounds": [
+        [
+          -38.687,
+          -3.03,
+          1.25
+        ],
+        [
+          -36.798,
+          0.796,
+          3.55
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_SWBump_Frame": {
+      "bounds": [
+        [
+          -38.737,
+          -3.08,
+          1.25
+        ],
+        [
+          -36.798,
+          0.846,
+          3.55
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_VestW_Glass": {
+      "bounds": [
+        [
+          -15.705,
+          -19.7,
+          0.0
+        ],
+        [
+          -15.689,
+          -16.7,
+          2.75
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_VestW_Frame": {
+      "bounds": [
+        [
+          -15.755,
+          -19.7,
+          0.0
+        ],
+        [
+          -15.694,
+          -16.7,
+          2.75
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_VestE_Glass": {
+      "bounds": [
+        [
+          -0.336,
+          -19.5,
+          0.0
+        ],
+        [
+          -0.321,
+          -16.5,
+          2.75
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_VestE_Frame": {
+      "bounds": [
+        [
+          -0.331,
+          -19.5,
+          0.0
+        ],
+        [
+          -0.271,
+          -16.5,
+          2.75
+        ]
+      ],
+      "render_hidden": false
+    },
+    "PSYC_WallLanterns_Glass": {
+      "bounds": [
+        [
+          -6.04,
+          24.413,
+          3.18
+        ],
+        [
+          26.99,
+          24.806,
+          3.76
+        ]
+      ],
+      "render_hidden": false
+    }
+  }
+}
