@@ -1,0 +1,285 @@
+{
+  "sha256": "0cf83733d9967f7b9e1a31aa07c1c46c62153898bb365fd29784026485b7594d",
+  "version": "5.3.0",
+  "scene": "Building_stewart_center",
+  "collection_objects": 1235,
+  "root_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "bounds": [
+    [
+      -74.30000305175781,
+      -58.025001525878906,
+      -5.960464477539063e-08
+    ],
+    [
+      64.25,
+      42.15999984741211,
+      24.0
+    ]
+  ],
+  "libraries": [],
+  "external_images": [],
+  "materialless_meshes": [],
+  "diffuser": {
+    "vertices": 1920,
+    "faces": 1680,
+    "zero_area_faces": 0,
+    "min_face_area": 0.0011258125305175781,
+    "hide_render": false,
+    "parent": "AssetRoot_stewart_center",
+    "bounds": [
+      [
+        -61.529998779296875,
+        -44.33000183105469,
+        8.505000114440918
+      ],
+      [
+        -47.06999969482422,
+        -36.66999816894531,
+        8.579999923706055
+      ]
+    ],
+    "rays": [
+      {
+        "center": [
+          -47.6,
+          -43.8
+        ],
+        "offset_x": 0,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.505
+      },
+      {
+        "center": [
+          -47.6,
+          -43.8
+        ],
+        "offset_x": 0.2,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.53687
+      },
+      {
+        "center": [
+          -47.6,
+          -43.8
+        ],
+        "offset_x": 0.4,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.50571
+      },
+      {
+        "center": [
+          -47.6,
+          -43.8
+        ],
+        "offset_x": 0.52,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.575
+      },
+      {
+        "center": [
+          -47.6,
+          -37.2
+        ],
+        "offset_x": 0,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.505
+      },
+      {
+        "center": [
+          -47.6,
+          -37.2
+        ],
+        "offset_x": 0.2,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.53687
+      },
+      {
+        "center": [
+          -47.6,
+          -37.2
+        ],
+        "offset_x": 0.4,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.50571
+      },
+      {
+        "center": [
+          -47.6,
+          -37.2
+        ],
+        "offset_x": 0.52,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.575
+      },
+      {
+        "center": [
+          -54.9,
+          -43.8
+        ],
+        "offset_x": 0,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.505
+      },
+      {
+        "center": [
+          -54.9,
+          -43.8
+        ],
+        "offset_x": 0.2,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.53687
+      },
+      {
+        "center": [
+          -54.9,
+          -43.8
+        ],
+        "offset_x": 0.4,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.50571
+      },
+      {
+        "center": [
+          -54.9,
+          -43.8
+        ],
+        "offset_x": 0.52,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.575
+      },
+      {
+        "center": [
+          -54.9,
+          -37.2
+        ],
+        "offset_x": 0,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.505
+      },
+      {
+        "center": [
+          -54.9,
+          -37.2
+        ],
+        "offset_x": 0.2,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.53687
+      },
+      {
+        "center": [
+          -54.9,
+          -37.2
+        ],
+        "offset_x": 0.4,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.50571
+      },
+      {
+        "center": [
+          -54.9,
+          -37.2
+        ],
+        "offset_x": 0.52,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.575
+      },
+      {
+        "center": [
+          -61,
+          -43.8
+        ],
+        "offset_x": 0,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.505
+      },
+      {
+        "center": [
+          -61,
+          -43.8
+        ],
+        "offset_x": 0.2,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.53688
+      },
+      {
+        "center": [
+          -61,
+          -43.8
+        ],
+        "offset_x": 0.4,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.50571
+      },
+      {
+        "center": [
+          -61,
+          -43.8
+        ],
+        "offset_x": 0.52,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.575
+      },
+      {
+        "center": [
+          -61,
+          -37.2
+        ],
+        "offset_x": 0,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.505
+      },
+      {
+        "center": [
+          -61,
+          -37.2
+        ],
+        "offset_x": 0.2,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.53688
+      },
+      {
+        "center": [
+          -61,
+          -37.2
+        ],
+        "offset_x": 0.4,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.50571
+      },
+      {
+        "center": [
+          -61,
+          -37.2
+        ],
+        "offset_x": 0.52,
+        "hit": "STW6_Fowler_ceiling_diffusers",
+        "z": 8.575
+      }
+    ]
+  }
+}

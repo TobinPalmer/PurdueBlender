@@ -1,0 +1,54 @@
+{
+  "faces_with_coincident_adjacent_vertices": 240,
+  "zero_area_faces": 0,
+  "rays_without_diffuser": [
+    {
+      "center": [
+        -47.6,
+        -43.8
+      ],
+      "hit": "STW2_Fowler_CeilingMaroon",
+      "z": 8.6
+    },
+    {
+      "center": [
+        -47.6,
+        -37.2
+      ],
+      "hit": "STW2_Fowler_CeilingMaroon",
+      "z": 8.6
+    },
+    {
+      "center": [
+        -54.9,
+        -43.8
+      ],
+      "hit": "STW2_Fowler_CeilingMaroon",
+      "z": 8.6
+    },
+    {
+      "center": [
+        -54.9,
+        -37.2
+      ],
+      "hit": "STW2_Fowler_CeilingMaroon",
+      "z": 8.6
+    },
+    {
+      "center": [
+        -61,
+        -43.8
+      ],
+      "hit": "STW2_Fowler_CeilingMaroon",
+      "z": 8.6
+    },
+    {
+      "center": [
+        -61,
+        -37.2
+      ],
+      "hit": "STW2_Fowler_CeilingMaroon",
+      "z": 8.6
+    }
+  ]
+}
