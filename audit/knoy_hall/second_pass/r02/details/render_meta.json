@@ -1,0 +1,476 @@
+{
+ "views": {
+  "match_p38": {
+   "group": "match",
+   "loc": [
+    24.27,
+    -27.41,
+    1.94
+   ],
+   "target": [
+    12.74,
+    -11.07,
+    1.94
+   ],
+   "lens": 47.9,
+   "aspect": 0.67,
+   "ref": "gateway2018_p38_knoy_hall_1984_entrance.jpg",
+   "note": "r02: solved camera. Level camera, principal point at image centre; f 1277 px on the 960 px width (47.9 mm on 36 mm), horizon y 461.6 = 140 px below centre (shift_y 140/960); position from the ENT coping/fascia lines (v22 x 631, v23 x 189) through the projective map along ENT; reprojects the porch north end (u 5.75) to x 488.7 vs 489.5 read.",
+   "shift_y": 0.146,
+   "file": "match_p38.jpg",
+   "res": [
+    820,
+    549
+   ],
+   "samples": 6,
+   "exposure": -0.4000000059604645,
+   "seconds": 4.8
+  },
+  "match_featured": {
+   "group": "match",
+   "loc": [
+    19.0,
+    -17.0,
+    1.6
+   ],
+   "target": [
+    9.0,
+    -9.2,
+    3.8
+   ],
+   "lens": 26,
+   "ref": "purdue_polytechnic_knoy_featured.jpg",
+   "file": "match_featured.jpg",
+   "res": [
+    820,
+    508
+   ],
+   "samples": 6,
+   "exposure": -0.4000000059604645,
+   "seconds": 5.5
+  },
+  "close_west_entrance": {
+   "group": "close",
+   "loc": [
+    -25.0,
+    9.0,
+    1.7
+   ],
+   "target": [
+    -15.9,
+    15.0,
+    1.9
+   ],
+   "lens": 28,
+   "note": "r02: W_N entrance alcove (y 12.5-16.2) and the seats north of it, from the south-west at eye height",
+   "file": "close_west_entrance.jpg",
+   "res": [
+    820,
+    508
+   ],
+   "samples": 6,
+   "exposure": -0.4000000059604645,
+   "seconds": 4.8
+  },
+  "close_south": {
+   "group": "close",
+   "loc": [
+    0.0,
+    -72.0,
+    4.0
+   ],
+   "target": [
+    0.0,
+    -46.5,
+    7.0
+   ],
+   "lens": 28,
+   "file": "close_south.jpg",
+   "res": [
+    820,
+    508
+   ],
+   "samples": 6,
+   "exposure": -0.4000000059604645,
+   "seconds": 4.5
+  },
+  "close_letters": {
+   "group": "close",
+   "loc": [
+    16.0,
+    -9.5,
+    3.5
+   ],
+   "target": [
+    10.1,
+    -10.0,
+    4.6
+   ],
+   "lens": 35,
+   "file": "close_letters.jpg",
+   "res": [
+    820,
+    508
+   ],
+   "samples": 6,
+   "exposure": -0.4000000059604645,
+   "seconds": 5.2
+  },
+  "close_r3_strip": {
+   "group": "close",
+   "loc": [
+    -30.0,
+    -50.0,
+    22.0
+   ],
+   "target": [
+    -11.0,
+    -32.0,
+    14.5
+   ],
+   "lens": 35,
+   "note": "r02: R3 strip with the RS4S_e door, exhaust duct and white curbs",
+   "file": "close_r3_strip.jpg",
+   "res": [
+    820,
+    508
+   ],
+   "samples": 6,
+   "exposure": -0.4000000059604645,
+   "seconds": 4.7
+  },
+  "int_lobby": {
+   "group": "int",
+   "loc": [
+    4.73,
+    -7.23,
+    1.6
+   ],
+   "target": [
+    2.6,
+    -14.2,
+    1.2
+   ],
+   "lens": 18,
+   "file": "int_lobby.jpg",
+   "res": [
+    820,
+    508
+   ],
+   "samples": 6,
+   "exposure": 0.30000001192092896,
+   "seconds": 7.1
+  },
+  "int_lab_L1": {
+   "group": "int",
+   "loc": [
+    11.0,
+    -28.8,
+    2.1
+   ],
+   "target": [
+    -6.0,
+    -40.0,
+    1.0
+   ],
+   "lens": 16,
+   "file": "int_lab_L1.jpg",
+   "res": [
+    820,
+    508
+   ],
+   "samples": 6,
+   "exposure": 0.30000001192092896,
+   "seconds": 7.4
+  },
+  "int_lab_L3": {
+   "group": "int",
+   "loc": [
+    10.6,
+    -30.9,
+    11.0
+   ],
+   "target": [
+    -2.0,
+    -38.0,
+    9.9
+   ],
+   "lens": 16,
+   "file": "int_lab_L3.jpg",
+   "res": [
+    820,
+    508
+   ],
+   "samples": 6,
+   "exposure": 0.30000001192092896,
+   "seconds": 7.8
+  },
+  "int_corridor_L1": {
+   "group": "int",
+   "loc": [
+    -9.0,
+    -24.0,
+    2.1
+   ],
+   "target": [
+    -9.0,
+    -6.0,
+    1.9
+   ],
+   "lens": 20,
+   "file": "int_corridor_L1.jpg",
+   "res": [
+    820,
+    508
+   ],
+   "samples": 6,
+   "exposure": 0.30000001192092896,
+   "seconds": 7.8
+  },
+  "int_stair_B": {
+   "group": "int",
+   "loc": [
+    -13.3,
+    4.3,
+    6.55
+   ],
+   "target": [
+    -14.6,
+    -1.6,
+    6.9
+   ],
+   "lens": 14,
+   "file": "int_stair_B.jpg",
+   "res": [
+    820,
+    508
+   ],
+   "samples": 6,
+   "exposure": 0.6000000238418579,
+   "seconds": 8.7
+  },
+  "plan_L1": {
+   "group": "cut",
+   "loc": [
+    0.0,
+    0.0,
+    100.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "ortho": 100,
+   "aspect": 1.75,
+   "cuts": [
+    [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      2.45
+     ]
+    ]
+   ],
+   "file": "plan_L1.jpg",
+   "res": [
+    469,
+    820
+   ],
+   "samples": 6,
+   "exposure": -0.20000000298023224,
+   "seconds": 2.7,
+   "cut_stats": {
+    "hidden_regex": 0,
+    "hidden_plane": 141,
+    "cut": 35,
+    "converted": 0
+   }
+  },
+  "plan_L2": {
+   "group": "cut",
+   "loc": [
+    0.0,
+    0.0,
+    100.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "ortho": 100,
+   "aspect": 1.75,
+   "cuts": [
+    [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      6.92
+     ]
+    ]
+   ],
+   "file": "plan_L2.jpg",
+   "res": [
+    469,
+    820
+   ],
+   "samples": 6,
+   "exposure": -0.20000000298023224,
+   "seconds": 3.6,
+   "cut_stats": {
+    "hidden_regex": 0,
+    "hidden_plane": 89,
+    "cut": 31,
+    "converted": 0
+   }
+  },
+  "plan_L3": {
+   "group": "cut",
+   "loc": [
+    0.0,
+    0.0,
+    100.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "ortho": 100,
+   "aspect": 1.75,
+   "cuts": [
+    [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      11.39
+     ]
+    ]
+   ],
+   "file": "plan_L3.jpg",
+   "res": [
+    469,
+    820
+   ],
+   "samples": 6,
+   "exposure": -0.20000000298023224,
+   "seconds": 3.4,
+   "cut_stats": {
+    "hidden_regex": 0,
+    "hidden_plane": 43,
+    "cut": 29,
+    "converted": 0
+   }
+  },
+  "plan_L4": {
+   "group": "cut",
+   "loc": [
+    0.0,
+    0.0,
+    100.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "ortho": 100,
+   "aspect": 1.75,
+   "cuts": [
+    [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      15.86
+     ]
+    ]
+   ],
+   "file": "plan_L4.jpg",
+   "res": [
+    469,
+    820
+   ],
+   "samples": 6,
+   "exposure": -0.20000000298023224,
+   "seconds": 3.5,
+   "cut_stats": {
+    "hidden_regex": 0,
+    "hidden_plane": 8,
+    "cut": 22,
+    "converted": 0
+   }
+  },
+  "plan_L5": {
+   "group": "cut",
+   "loc": [
+    0.0,
+    0.0,
+    100.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "ortho": 100,
+   "aspect": 1.75,
+   "cuts": [
+    [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      20.33
+     ]
+    ]
+   ],
+   "file": "plan_L5.jpg",
+   "res": [
+    469,
+    820
+   ],
+   "samples": 6,
+   "exposure": -0.20000000298023224,
+   "seconds": 3.6,
+   "cut_stats": {
+    "hidden_regex": 0,
+    "hidden_plane": 1,
+    "cut": 14,
+    "converted": 0
+   }
+  }
+ },
+ "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\knoy02\\knoy_hall.blend",
+ "asset_sha256": "a719f0b58c2cca41310bb8bc60e07807102ceeff9f0997b07a004c64cff982c2",
+ "renderer": "Cycles CPU",
+ "blender": "5.3.0",
+ "lighting": "uniform sky (0.62,0.72,0.85) x0.6 + sun 2.6 (angle 2 deg) at rotation (50,0,35) deg = elevation 40 deg from azimuth 145 deg; Standard view; max_bounces 4; OIDN; ground (0.32,0.33,0.30) at asset min z - 0.02 (as sp_render.py)",
+ "script": "audit/knoy_hall/second_pass/tools/render_knoy_extra.py",
+ "viewfile": "knoy_views.json",
+ "cut_rule": "cut [n, p] removes points with (x - p).n > 0, asset-local frame"
+}
