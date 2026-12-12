@@ -1,0 +1,202 @@
+{
+  "building_id": "peirce_hall",
+  "revision": "r03",
+  "asset_path": "modular/buildings/peirce_hall.blend",
+  "reviewed_candidate_path": "tmp/peirce_next/peirce_hall.blend",
+  "asset_sha256": "a63d677a54d4926d443a37b1379286f8ea96e2b31e149e35bee90691afd58abe",
+  "reviewer": "Independent visual reviewer (Codex availability agent)",
+  "reviewed_at": "2026-12-12T04:51:00Z",
+  "review_mode": "Independent exterior and interior review from a fresh saved-file open",
+  "max_score": 10,
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "exterior_criteria": {
+    "windows_and_openings": {
+      "max": "3.00",
+      "deductions": [
+        {
+          "points": "0.10",
+          "reason": "Ground schedule has strong CAD support. Unobscured current eye-level confirmation of the north center-west upper groups and parts of the rear upper schedule remains incomplete.",
+          "evidence": "Purdue OEP CAD, PS-SIGN, SC-SV, archive aerials",
+          "view": "a63d67/northwest.png; a63d67/northeast.png; comparisons/south_archives.jpg"
+        }
+      ]
+    },
+    "signature_architecture": {
+      "max": "2.50",
+      "deductions": [
+        {
+          "points": "0.05",
+          "reason": "The west blind-panel rhythm and SW louvre gate read correctly. Neutral-grade presentation and asset boundary leave the actual sunken well, stair approach and threshold relief simplified.",
+          "evidence": "Purdue Events photo and Purdue OEP CAD",
+          "view": "comparisons/west_purdue_events.jpg; a63d67/east_exit.png"
+        }
+      ]
+    },
+    "proportions_wings_roof_silhouette": {
+      "max": "2.00",
+      "deductions": [
+        {
+          "points": "0.05",
+          "reason": "Roof sequence, lowered shaft and rooftop group positions read plausibly in the oblique and overhead renders. Secondary roof equipment heights and small support profiles lack direct measured verification.",
+          "evidence": "Registered 2013/2018 orthos, LiDAR summary, and Purdue Archives",
+          "view": "a63d67/roof.png; comparisons/south_archives.jpg"
+        }
+      ]
+    },
+    "materials_and_colour": {
+      "max": "1.50",
+      "deductions": [
+        {
+          "points": "0.05",
+          "reason": "Brick, trim, membrane and shaft are differentiated and weathering is improved. The reference's more distinct surface wear and patch irregularity are only approximated.",
+          "evidence": "Purdue Events west facade and archives roof oblique",
+          "view": "comparisons/west_purdue_events.jpg; comparisons/south_archives.jpg"
+        }
+      ]
+    },
+    "consistency_across_views": {
+      "max": "1.00",
+      "deductions": [],
+      "notes": "Previously observed MainS slab and ceiling seams and both party-wall shelf protrusions are absent across the frozen south and angled views."
+    }
+  },
+  "interior_criteria": {
+    "spatial_layout_floor_heights_window_alignment": {
+      "max": "3.00",
+      "deductions": [
+        {
+          "points": "0.30",
+          "reason": "First floor follows the registered CAD. F2/F3 wall positions remain interpretive and the known partially below-grade first floor is modeled 0.08 m above the neutral grade datum.",
+          "evidence": "Purdue OEP first-floor plan and building description; public room-use references; interior dossier",
+          "view": "comparisons/first_floor_plan.jpg; a63d67/second_floor.jpg; a63d67/third_floor.jpg; a63d67/east_exit.png"
+        }
+      ]
+    },
+    "architectural_structure_walls_doors_and_circulation": {
+      "max": "2.50",
+      "deductions": [
+        {
+          "points": "0.20",
+          "reason": "Central stair flights and connector doors are modeled. Exact upper stair/landing and south connection details remain estimated, and the modeled stairs simplify the finish and fitting detail.",
+          "evidence": "Purdue OEP plan and adjacent-building connector references",
+          "view": "a63d67/central_stair.png; a63d67/south_archival_angle.png"
+        }
+      ]
+    },
+    "signature_spaces_and_furnishings": {
+      "max": "2.00",
+      "deductions": [
+        {
+          "points": "0.35",
+          "reason": "The lounge recreates two opposing mural walls but uses original abstract placeholders, a visible departure from Cobr\u00e9's portrait compositions. Room 171's configuration reads clearly and the classroom furniture faces its board, while the latter's actual seating layout and fit-out are undocumented.",
+          "evidence": "Based in Lafayette lounge photographs; Purdue OEP PRCE 171; Purdue IT PRCE 277 listing",
+          "view": "comparisons/room_171_oep.jpg; comparisons/lounge_north.jpg; comparisons/lounge_south.jpg; a63d67/room_277.png"
+        }
+      ]
+    },
+    "interior_materials_and_lighting": {
+      "max": "1.50",
+      "deductions": [
+        {
+          "points": "0.15",
+          "reason": "Native lighting, ceiling grid, tile, warm doors and painted walls establish a recognizable palette. Room 171 has a more uniform tile pattern and the lounge lacks the photographed carpet weave and detailed visible fixtures.",
+          "evidence": "Purdue OEP room 171 and 2022 third-floor lounge photos",
+          "view": "comparisons/room_171_oep.jpg; comparisons/lounge_north.jpg"
+        }
+      ]
+    },
+    "whole_interior_completeness": {
+      "max": "1.00",
+      "deductions": [
+        {
+          "points": "0.20",
+          "reason": "Usable representative interiors span all three levels. The plan cuts show many first-floor labs and upper research rooms as empty shells, and documented laboratory hood locations lack corresponding room-level fit-out. Upper offices use repeated placeholder furniture.",
+          "evidence": "Interior dossier's evidence and gaps register; Purdue OEP / departmental room-use descriptions",
+          "view": "a63d67/first_floor.jpg; a63d67/second_floor.jpg; a63d67/third_floor.jpg"
+        }
+      ]
+    }
+  },
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "notes": "Purdue Events, OEP and GIS identify PRCE and its connected envelope."
+    },
+    "reference_coverage": {
+      "result": "fail",
+      "notes": "Current direct exterior coverage remains incomplete for 10/10, especially on sheltered upper north and rear openings."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "notes": "Previously visible MainS seams and WingS protrusions are corrected in the frozen saved file."
+    },
+    "reopen": {
+      "result": "pass",
+      "notes": "Blender 5.3.0 fresh reopen with factory startup and automatic scripts disabled confirms exact SHA."
+    },
+    "collection": {
+      "result": "pass",
+      "notes": "Asset_peirce_hall is reachable from Building_peirce_hall; root at zero with unit scale."
+    },
+    "portability": {
+      "result": "pass",
+      "notes": "No linked libraries or unpacked external image files were found."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "notes": "Standalone envelope preserves prior left, north, south, minimum and maximum Z bounds. Maximum X increases from 19.690 m to 20.017 m due to the local east service railing. Campus alignment was not in scope."
+    }
+  },
+  "interior": {
+    "status": "modeled with evidence and documented interpretations",
+    "gates": {
+      "reference_coverage": {
+        "result": "fail",
+        "notes": "Current upper floor plans and photo coverage of significant rooms are unavailable in the evidence."
+      },
+      "signature_spaces": {
+        "result": "fail",
+        "notes": "Lounge wall compositions are abstract rather than faithful portrait reproductions."
+      },
+      "circulation_and_integration": {
+        "result": "pass",
+        "notes": "Reviewed views show three modeled levels, fitted teaching room, north/south connector doors and central stairs without observed exterior bleed."
+      }
+    }
+  },
+  "evidence": {
+    "reopened_asset": "a63d67/inspection.json",
+    "independent_renders": "a63d67/",
+    "comparisons": "comparisons/",
+    "source_index": "audit/peirce_hall/second_pass/reference_index.json",
+    "interior_dossier": "research/second_pass/buildings/peirce_hall/interior_layout.md",
+    "baseline_review": "audit/peirce_hall/second_pass/review_r02/review.md"
+  },
+  "reviewed_views": [
+    "west matched",
+    "northeast",
+    "northwest",
+    "south aerial oblique",
+    "east exit detail",
+    "roof",
+    "PRCE 171",
+    "PRCE 277",
+    "central stairs",
+    "north lounge",
+    "south lounge",
+    "first-floor north-up plan cut",
+    "second-floor north-up plan cut",
+    "third-floor north-up plan cut"
+  ],
+  "findings": [
+    "Corrected main south seams and party-wall protrusions verified on exact hash.",
+    "Classroom rows face the relocated teaching board.",
+    "Room 171 has paired insulated pipes, dark rear frame, and three oak chairs.",
+    "The lounge correctly places the two wall compositions opposite one another, with abstract interpretations instead of portraits."
+  ],
+  "uncertainties": [
+    "Unobstructed current photographs of all north center-west and rear upper bays, secondary roof unit heights, and measured F2/F3 drawings are missing.",
+    "Current PRCE 277, 250, 385 and research-room finish and furnishing arrangements remain interpretive."
+  ]
+}

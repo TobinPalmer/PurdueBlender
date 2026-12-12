@@ -1,0 +1,27 @@
+{
+  "sha256": "a63d677a54d4926d443a37b1379286f8ea96e2b31e149e35bee90691afd58abe",
+  "blender_version": "5.3.0",
+  "objects": 149,
+  "types": {
+    "EMPTY": 1,
+    "MESH": 53,
+    "LIGHT": 94,
+    "FONT": 1
+  },
+  "bounds_min": [
+    -19.755,
+    -12.75,
+    0.0
+  ],
+  "bounds_max": [
+    20.017,
+    12.77,
+    12.84
+  ],
+  "root_identity": true,
+  "orphaned_members": [],
+  "unmaterialled_meshes": [],
+  "external_libraries": [],
+  "external_images": [],
+  "hidden_members": []
+}
