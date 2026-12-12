@@ -41,21 +41,21 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | Rank | Building / asset | Owner | 10/10 status |
 | ---: | --- | --- | --- |
 | 1 | [Walc](modular/buildings/walc.blend) | Tobin | **[10.0/10 (r03)](audit/walc/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/walc/) |
-| 2 | [Mechanical Engineering](modular/buildings/mechanical_engineering.blend) | Rossen | [8.45/10 ext · 8.85/10 int (r05)](audit/mechanical_engineering/second_pass/review_r05/result.json) |
+| 2 | [Mechanical Engineering](modular/buildings/mechanical_engineering.blend) | Rossen | [9.22/10 ext · 9.18/10 int (r07)](audit/mechanical_engineering/second_pass/review_r07/result.json) |
 | 3 | [Bell Tower](modular/buildings/bell_tower.blend) | Tobin | **[10.0/10 (r05)](audit/bell_tower/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/bell_tower/) |
 | 4 | [R. B. Wetherill Laboratory of Chemistry](modular/buildings/wetherill_laboratory_of_chemistry.blend) | Rossen | **[10.0/10 (r04)](audit/wetherill_laboratory_of_chemistry/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/wetherill_laboratory_of_chemistry/) |
 | 5 | [University Hall](modular/buildings/university_hall.blend) | Tobin | **[10.0/10 (r06)](audit/university_hall/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/university_hall/) |
 | 6 | [Hovde Hall](modular/buildings/hovde_hall.blend) | Rossen | **[10.0/10 (r03)](audit/hovde_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/hovde_hall/) |
 | 7 | [Electrical Engineering](modular/buildings/electrical_engineering.blend) | Tobin | **[10.0/10 (r06)](audit/electrical_engineering/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/electrical_engineering/) |
-| 8 | [Potter Engineering](modular/buildings/potter_engineering.blend) | Rossen | [8.9/10 ext · 9.1/10 int (r04)](audit/potter_engineering/second_pass/review_r04/result.json) |
+| 8 | [Potter Engineering](modular/buildings/potter_engineering.blend) | Rossen | [9.51/10 ext · 9.5/10 int (r07)](audit/potter_engineering/second_pass/review_r07/result.json) |
 | 9 | [Stanley Coulter Hall](modular/buildings/stanley_coulter_hall.blend) | Tobin | **[10.0/10 (r05)](audit/stanley_coulter_hall/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/stanley_coulter_hall/) |
-| 10 | [Lambertus Hall](modular/buildings/lambertus_hall.blend) | Rossen | [8.65/10 ext · 8.1/10 int (r03)](audit/lambertus_hall/second_pass/review_r03/result.json) |
+| 10 | [Lambertus Hall](modular/buildings/lambertus_hall.blend) | Rossen | [9.38/10 ext · 9.14/10 int (r06)](audit/lambertus_hall/second_pass/review_r06/result.json) |
 | 11 | [Beering Hall](modular/buildings/beering_hall.blend) | Tobin | **[10.0/10 (r07)](audit/beering_hall/second_pass/review_r07/result.json)** · [Gallery](finished_buildings/beering_hall/) |
 | 12 | [Materials Science and Electrical Engineering](modular/buildings/materials_science_and_electrical_engineering_msee.blend) | Rossen | **[10.0/10 (r05)](audit/materials_science_and_electrical_engineering_msee/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/materials_science_and_electrical_engineering_msee/) |
 | 13 | [Purdue Memorial Union](modular/buildings/purdue_memorial_union.blend) | Tobin | **[10.0/10 (r04)](audit/purdue_memorial_union/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/purdue_memorial_union/) |
 | 14 | [Forney Hall of Chemical Engineering](modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend) | Rossen | **[10.0/10 (r05)](audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/forney_hall_of_chemical_engineering_frny_d94ba3a/) |
 | 15 | [Dudley Hall](modular/buildings/dudley_hall.blend) | Tobin | **[10.0/10 (r03)](audit/dudley_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/dudley_hall/) |
-| 16 | [Stewart Center](modular/buildings/stewart_center.blend) | Rossen | [8.9/10 ext · 8.15/10 int (r03)](audit/stewart_center/second_pass/review_r03/result.json) |
+| 16 | [Stewart Center](modular/buildings/stewart_center.blend) | Rossen | [9.18/10 ext · 8.88/10 int (r05)](audit/stewart_center/second_pass/review_r05/result.json) |
 | 17 | [Armory](modular/buildings/armory.blend) | Tobin | **[10.0/10 (r06)](audit/armory/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/armory/) |
 | 18 | [Neil Armstrong Hall](modular/buildings/neil_armstrong_hall.blend) | Rossen | [6.2/10 ext · 7.25/10 int (r09)](audit/neil_armstrong_hall/second_pass/review_r09/result.json) |
 | 19 | [Stone Hall (STON)](modular/buildings/stone_hall_ston_d3f479a.blend) | Tobin | **[10.0/10 (r06)](audit/stone_hall_ston_d3f479a/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/stone_hall_ston_d3f479a/) |
