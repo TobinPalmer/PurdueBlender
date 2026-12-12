@@ -1,0 +1,84 @@
+{
+  "building_id": "potter_engineering",
+  "revision": "r09",
+  "asset_sha256": "25497dfc6de2b674fdf25adffb8809514e4a397fd01dc9fdf2dfaaab30d0b608",
+  "baseline_sha256": "2f19190a875c66f17428fd86e51e61000cb45ace7d2c7a637852e0e54aa2b70a",
+  "blender_version": "5.3.0",
+  "score": 9.51,
+  "interior_score": 9.5,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "awarded": 2.92
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.36
+    },
+    "proportions_and_roof": {
+      "max": 2.0,
+      "awarded": 1.91
+    },
+    "materials_and_depth": {
+      "max": 1.5,
+      "awarded": 1.38
+    },
+    "consistency": {
+      "max": 1.0,
+      "awarded": 0.94
+    }
+  },
+  "interior_criteria": {
+    "levels_and_slabs": {
+      "max": 3.0,
+      "awarded": 2.97
+    },
+    "layout": {
+      "max": 3.0,
+      "awarded": 2.87
+    },
+    "signature_spaces": {
+      "max": 2.0,
+      "awarded": 1.82
+    },
+    "materials_ceilings_lighting": {
+      "max": 2.0,
+      "awarded": 1.84
+    }
+  },
+  "gates": {
+    "exact_identity_and_reopen": true,
+    "expected_collection_and_identity_root": true,
+    "no_linked_libraries_or_unpacked_file_images": true,
+    "raw_object_signatures_only_cross_pipe_changed": true,
+    "cross_vs_named_mains_and_conduit_separated": true,
+    "cross_surface_intersections_detected": false,
+    "complete_interior_clearance_and_endpoints": false,
+    "reference_coverage": false,
+    "exterior_discrepancy_resolved": false,
+    "all_applicable_criteria_pass": false,
+    "master_integration": "not assessed"
+  },
+  "accepted": false,
+  "acceptance_threshold": 10.0,
+  "limitations": [
+    "Raw signatures do not establish shader, modifier, visibility, lighting or scene equivalence.",
+    "Surface overlap cannot rule out containment; endpoint-center distances do not establish physical connections; remaining service pairs not comprehensively checked.",
+    "Photographic cameras approximate; ground plane assumed; study image does not establish pipe route or materials.",
+    "Basement and mezzanine excluded per prior scope; campus placement and integration not assessed."
+  ],
+  "evidence": [
+    "geometry.json",
+    "r09_254.png",
+    "r09_se.png",
+    "../review_r08/candidate_254.png",
+    "../review_r08/candidate_se.png",
+    "../review_r08/labs.jpg",
+    "../review_r08/source.jpg",
+    "../review_r08/review.md",
+    "review.md"
+  ],
+  "notes": "Criterion scores carry forward bounded r08 judgments: crossing repaired but unresolved endpoints, routing and room 256 retain signature-space deduction.",
+  "asset_path": "modular/buildings/potter_engineering.blend",
+  "exterior_score": 9.51
+}
