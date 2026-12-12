@@ -1,0 +1,468 @@
+{
+  "building_id": "neil_armstrong_hall",
+  "revision": "r11",
+  "asset_path": "modular/buildings/neil_armstrong_hall.blend",
+  "asset_sha256": "3a6e87d65e17930275d440a61fa9d1482efd01fd4bb5ddb350dfb8717f9033fc",
+  "reviewer": "independent visual reviewer",
+  "reviewed_at": "2026-12-12T01:26:08+00:00",
+  "review_mode": "exterior_and_interior",
+  "score": 8.68,
+  "exterior_score": 8.68,
+  "interior_score": 8.07,
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3,
+      "awarded": 2.78,
+      "strength": "The north 32-column upper rhythm and mixed lower bays, south 15-column brick run, and SE tower's five-plus-four curtain-wall wrap are present. NW entrance now has discernible door glazing.",
+      "citations": [
+        "dbwm_neil_armstrong_1.jpg",
+        "dbwm_neil_armstrong_4.jpg",
+        "kawneer_stadium_ave_hero.jpg",
+        "purdue_engr_vibrant_arts_l1_plan.jpg",
+        "user_provided_rear_entrance_2.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.12,
+          "reason": "Several glazed fields read as uniform very shallow light-gray panels compared with the deeper visually articulated jambs, edge caps and bays in daylight photos.",
+          "sources": [
+            "kawneer_stadium_ave_hero.jpg",
+            "dbwm_neil_armstrong_4.jpg"
+          ],
+          "model_views": [
+            "r11/comparisons/matched_close_north_windows.jpg",
+            "principal/e.jpg"
+          ]
+        },
+        {
+          "points": 0.1,
+          "reason": "The rear entrance has two door pairs, while the angled vestibule return remains flattened. Low fa\u00e7ade corner evidence and camera angle constrain exact east frame details.",
+          "sources": [
+            "user_provided_rear_entrance_2.jpg",
+            "purdue_engr_vibrant_arts_l1_plan.jpg",
+            "dbwm_neil_armstrong_1.jpg"
+          ],
+          "model_views": [
+            "r11/comparisons/matched_close_rear_doors.jpg",
+            "r11/comparisons/matched_close_east_entrance.jpg"
+          ]
+        }
+      ]
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.17,
+      "strength": "Roof prow cutout and strut, solid east tip, thin rear sunshades, full east stair tower and two-layer roof are represented.",
+      "citations": [
+        "Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg",
+        "Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_02.jpg",
+        "Purdue_University_West_Lafayette_Indiana_Estados_Unidos_2012-10-15_DD_24.jpg",
+        "purdue_engr_vibrant_arts_l1_plan.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.12,
+          "reason": "The thick rear entrance cap and flat front do not reproduce the recessed layered entrance and angled plan return.",
+          "sources": [
+            "Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_02.jpg",
+            "purdue_engr_vibrant_arts_l1_plan.jpg"
+          ],
+          "model_views": [
+            "r11/comparisons/matched_2016_02_courtyard.jpg"
+          ]
+        },
+        {
+          "points": 0.11,
+          "reason": "A thin bright vertical piece beside the legitimate limestone entrance pier projects from the SW fa\u00e7ade. The comparable west photograph supports the main pier but not this separate sliver.",
+          "sources": [
+            "Purdue_University_West_Lafayette_Indiana_Estados_Unidos_2012-10-15_DD_24.jpg"
+          ],
+          "model_views": [
+            "r11/comparisons/matched_close_SW_wing_curve.jpg"
+          ]
+        },
+        {
+          "points": 0.1,
+          "reason": "Roof prow and lobby are recognizable, with simpler soffit/vestibule edge profiles and mullion intersections than in the source.",
+          "sources": [
+            "Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg"
+          ],
+          "model_views": [
+            "r11/comparisons/matched_2016_01_NW.jpg",
+            "principal/nw.jpg"
+          ]
+        }
+      ]
+    },
+    "proportions_and_roof": {
+      "max": 2,
+      "awarded": 1.68,
+      "strength": "The long bar, southeast wedge, both swept high tips, lowered east court and upper penthouse are visible. The grade defect is resolved.",
+      "citations": [
+        "annotated_roof_and_east_end_req8.jpg",
+        "na_ortho_2023_hr.jpg",
+        "upstream r11 change_log.md"
+      ],
+      "deductions": [
+        {
+          "points": 0.24,
+          "reason": "The west-end model silhouette retains the user-directed wider geometry documented in the upstream audit. Its extent differs from the recorded footprint, and was left for the coordinator's human review.",
+          "sources": [
+            "na_ortho_2023_hr.jpg",
+            "upstream r11 change_log.md"
+          ],
+          "model_views": [
+            "principal/top.jpg",
+            "r11/comparisons/matched_drone_NW.jpg"
+          ]
+        },
+        {
+          "points": 0.08,
+          "reason": "Roof equipment and enclosure details are simplified compared with the aerial and the source annotations.",
+          "sources": [
+            "annotated_roof_and_east_end_req8.jpg",
+            "na_ortho_2023_hr.jpg"
+          ],
+          "model_views": [
+            "principal/top.jpg",
+            "principal/ne.jpg"
+          ]
+        }
+      ]
+    },
+    "materials_colour_and_depth": {
+      "max": 1.5,
+      "awarded": 1.17,
+      "strength": "Brick, buff limestone and smooth Mayflower Red ACM contrast coherently.",
+      "citations": [
+        "Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg",
+        "Purdue_University_West_Lafayette_Indiana_Estados_Unidos_2012-10-15_DD_24.jpg",
+        "color_sample_sheet.png",
+        "kawneer_stadium_ave_hero.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.23,
+          "reason": "White interior panels and dense fixtures dominate the NW wall and W3 ribbon in saved daylight renders. The source is more reflective, blue-green and comparatively subdued from outside.",
+          "sources": [
+            "kawneer_stadium_ave_hero.jpg",
+            "Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg"
+          ],
+          "model_views": [
+            "r11/comparisons/matched_2016_01_NW.jpg",
+            "r11/comparisons/matched_arch_W.jpg"
+          ]
+        },
+        {
+          "points": 0.1,
+          "reason": "Procedural brick and pale trim read more uniform than the red-brown varied brick with darker units and restrained limestone variation observed on the west wing.",
+          "sources": [
+            "Purdue_University_West_Lafayette_Indiana_Estados_Unidos_2012-10-15_DD_24.jpg",
+            "color_sample_sheet.png"
+          ],
+          "model_views": [
+            "r11/comparisons/matched_dd24_wing_side.jpg"
+          ]
+        }
+      ]
+    },
+    "whole_building_consistency": {
+      "max": 1,
+      "awarded": 0.88,
+      "strength": "The level floor lines and grounded envelope agree across principal and oblique angles.",
+      "citations": [
+        "coverage_matrix.md",
+        "dbwm_neil_armstrong_1.jpg",
+        "user_provided_rear_entrance_2.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.12,
+          "reason": "Remaining reference angle mismatches limit direct verification of rear vestibule depth and east corner glazing across the entire fa\u00e7ade.",
+          "sources": [
+            "dbwm_neil_armstrong_1.jpg",
+            "user_provided_rear_entrance_2.jpg",
+            "coverage_matrix.md"
+          ],
+          "model_views": [
+            "principal/se.jpg",
+            "r11/comparisons/matched_close_east_entrance.jpg"
+          ]
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "source_index": "audit/neil_armstrong_hall/second_pass/reference_index.json",
+    "sources": "audit/neil_armstrong_hall/second_pass/sources/",
+    "upstream_comparisons": "audit/neil_armstrong_hall/second_pass/r11/comparisons/",
+    "auditorium_chair_meshes": 150
+  },
+  "reviewed_views": [
+    "arms1010.jpg",
+    "arms1010_stage.jpg",
+    "atrium_balcony.jpg",
+    "atrium_sw.jpg",
+    "corridor_l2.jpg",
+    "nw_lobby.jpg",
+    "tower_lobby.jpg",
+    "principal/e.jpg",
+    "principal/n.jpg",
+    "principal/ne.jpg",
+    "principal/nw.jpg",
+    "principal/s.jpg",
+    "principal/se.jpg",
+    "principal/sw.jpg",
+    "principal/top.jpg",
+    "principal/w.jpg"
+  ],
+  "findings": [
+    {
+      "facade_or_feature": "Daylight exterior glazing",
+      "required_correction": "Improve reflected sky/grounds and reduce uniformly visible interior square fixtures. Confirm via matched NW and W3 angles."
+    },
+    {
+      "facade_or_feature": "Rear entrance and SW wing",
+      "required_correction": "Fit the 1036 return to the documented angled plan, and check the apparently stray bright piece next to the canopy pier."
+    },
+    {
+      "facade_or_feature": "Kurz Atrium and NW lobby",
+      "required_correction": "Adjust the Apollo replica geometry, gray metal and rounded dark heat shield. Improve bridge fascia, clear glass and local material articulation."
+    },
+    {
+      "facade_or_feature": "Floor corridors",
+      "required_correction": "Fit main L1 spine and core offsets from the drawing, and reproduce the observed glazed lab fronts in L2."
+    }
+  ],
+  "uncertainties": [
+    "West wing custom geometry remains a coordinator human-review item.",
+    "Exact upper room boundaries and other internal rooms remain partly estimated.",
+    "Interior sources cover multiple dates, and early photographs and later fixtures were used only where applicable."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Signature red high roof, NW prow, south courtyard, east stair tower and west lecture wing match the actual Armstrong Hall."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Multi-angle daylight images, user supplied aerial and courtyard photos, official orthophoto and L1 plans, and public interior photo/virtual tour evidence. Some exact upper room information remains uncertain."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "Exterior glazing and rear vestibule differ from references. Apollo replica, atrium and circulation details remain incomplete."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Fresh Blender 5.3 open of the upstream r11 saved asset. Independent render metadata verify the same SHA."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Asset_neil_armstrong_hall, identity AssetRoot and 1,804 objects including 1,768 meshes."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "No libraries, external images or no-material mesh objects."
+    },
+    "no_footprint_regression": {
+      "result": "fail",
+      "evidence": "Fixed -1.40 m stray; true envelope bottom -0.10 m. Existing coordinator-recorded west wing footprint difference is retained by explicit user design direction, pending human review. No master position work was part of this review."
+    }
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "interior": {
+    "score": 8.07,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_and_slabs": {
+        "max": 3,
+        "awarded": 2.7,
+        "strength": "Three upper levels, the west lecture rake, and atrium and NW voids are recognizable in the documented plans and saved sections. The floating exterior issue is resolved.",
+        "citations": [
+          "frp_nw_lobby_bridges_02.jpg",
+          "interior_layout.md",
+          "mdpi_sensors2020_fig4_entrance_plan.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.18,
+            "reason": "Broad floor plates are consistent with fa\u00e7ade levels, but upper subdivisions, exact level interfaces in the west wing and portions of the final east stair circulation are estimates.",
+            "sources": [
+              "interior_layout.md",
+              "mdpi_sensors2020_fig4_entrance_plan.jpg"
+            ],
+            "model_views": [
+              "r11/comparisons/plan_L1.jpg",
+              "tower_lobby.jpg"
+            ]
+          },
+          {
+            "points": 0.12,
+            "reason": "The NW bridges and interior closure depths read as wide white solid fascia in the saved views, while the photo shows thinner exposed concrete edges and clearer construction articulation.",
+            "sources": [
+              "frp_nw_lobby_bridges_02.jpg"
+            ],
+            "model_views": [
+              "nw_lobby.jpg"
+            ]
+          }
+        ]
+      },
+      "layout_follows_evidence": {
+        "max": 3,
+        "awarded": 2.32,
+        "strength": "The main functions and oblique wings, central rooms, atrium, high bay and large teaching spaces are identified.",
+        "citations": [
+          "coverage_matrix.md",
+          "interior_layout.md",
+          "purdue_engr_vibrant_arts_l1_plan.jpg",
+          "purdue_ofe_360tour_l2_corridor_lab.jpg",
+          "purdue_ofe_360tour_l2_skywalk.jpg",
+          "researchgate_sensors2020_fig4b_plan.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.32,
+            "reason": "The L1 cut shows a simplified straight corridor spine and uniform lab blocks. Fig. 4b shows offsets at the west lobby transition and the mid-core, multiple cores and less regular room widths.",
+            "sources": [
+              "researchgate_sensors2020_fig4b_plan.jpg",
+              "purdue_engr_vibrant_arts_l1_plan.jpg"
+            ],
+            "model_views": [
+              "r11/comparisons/plan_L1.jpg"
+            ]
+          },
+          {
+            "points": 0.21,
+            "reason": "Higher-grade corridors offer repeated blank wall and single doors in the model, but the verified L2 tour shows wider glazed lab frontage, doors and local corridor features.",
+            "sources": [
+              "purdue_ofe_360tour_l2_corridor_lab.jpg",
+              "purdue_ofe_360tour_l2_skywalk.jpg"
+            ],
+            "model_views": [
+              "corridor_l2.jpg"
+            ]
+          },
+          {
+            "points": 0.15,
+            "reason": "Room function is inferred in much of the upper bar and both wing ends where full measured plans and photographs are lacking.",
+            "sources": [
+              "interior_layout.md",
+              "coverage_matrix.md"
+            ],
+            "model_views": [
+              "r11/comparisons/interior_se_wing.jpg",
+              "tower_lobby.jpg"
+            ]
+          }
+        ]
+      },
+      "signature_spaces": {
+        "max": 2,
+        "awarded": 1.58,
+        "strength": "ARMS 1010 has a nine-tier recognizable shape and 150 visible chair meshes. The NW lobby includes the display and stair, and the Kurz Atrium includes the suspended Apollo replica.",
+        "citations": [
+          "commons_interior_capsule_2025.jpg",
+          "purdue2007_armstrong-apollo-rig.jpg",
+          "purdue2007_armstrong-atrium.jpg",
+          "purdue_ofe_360tour_arms1010.jpg",
+          "purdue_registrar_arms1010_seating.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.2,
+            "reason": "The replica is an overly white cone with a flat-topped gray base band. The 2025 photo shows a metallic gray, paneled profile with a deeper rounded heat shield and visible livery from the photographed approach.",
+            "sources": [
+              "commons_interior_capsule_2025.jpg",
+              "purdue2007_armstrong-apollo-rig.jpg"
+            ],
+            "model_views": [
+              "atrium_sw.jpg",
+              "atrium_balcony.jpg"
+            ]
+          },
+          {
+            "points": 0.12,
+            "reason": "The atrium facade glazing, rich slab and rail detail, and interior finish depth remain simplified relative to the photo.",
+            "sources": [
+              "purdue2007_armstrong-atrium.jpg",
+              "commons_interior_capsule_2025.jpg"
+            ],
+            "model_views": [
+              "atrium_sw.jpg"
+            ]
+          },
+          {
+            "points": 0.1,
+            "reason": "Lecture seating rake, count and large screen are closer, but chairs, stage and rows omit visibly curved branded chair backs and real desk/modesty panel detailing.",
+            "sources": [
+              "purdue_registrar_arms1010_seating.jpg",
+              "purdue_ofe_360tour_arms1010.jpg"
+            ],
+            "model_views": [
+              "arms1010.jpg",
+              "arms1010_stage.jpg"
+            ]
+          }
+        ]
+      },
+      "materials_ceilings_and_lighting": {
+        "max": 2,
+        "awarded": 1.47,
+        "strength": "The tiered room has maple, white desks and strip fixtures, and the public multi-storey interior has clear glass and suspended objects.",
+        "citations": [
+          "frp_nw_lobby_bridges_02.jpg",
+          "purdue2007_armstrong-atrium.jpg",
+          "purdue_ofe_360tour_arms1010.jpg",
+          "purdue_ofe_360tour_kurz_atrium.jpg",
+          "purdue_ofe_360tour_l2_corridor_lab.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.22,
+            "reason": "NW lobby and Kurz glass/bridge assembly lack the concrete and brick contrast, reflections and directional daylight of the FRP and Purdue photographs.",
+            "sources": [
+              "frp_nw_lobby_bridges_02.jpg",
+              "purdue2007_armstrong-atrium.jpg"
+            ],
+            "model_views": [
+              "nw_lobby.jpg",
+              "atrium_balcony.jpg"
+            ]
+          },
+          {
+            "points": 0.16,
+            "reason": "Hallway finishes remain flat and repetitive. The L2 tour has differentiated glazed and solid partitions, colored fixtures and recessed light bands.",
+            "sources": [
+              "purdue_ofe_360tour_l2_corridor_lab.jpg"
+            ],
+            "model_views": [
+              "corridor_l2.jpg"
+            ]
+          },
+          {
+            "points": 0.15,
+            "reason": "Displayed furniture finishes, equipment, and fixture strips and placements are simplified throughout the public and academic interiors.",
+            "sources": [
+              "purdue_ofe_360tour_arms1010.jpg",
+              "purdue_ofe_360tour_kurz_atrium.jpg"
+            ],
+            "model_views": [
+              "arms1010_stage.jpg",
+              "atrium_sw.jpg"
+            ]
+          }
+        ]
+      }
+    },
+    "accepted": false,
+    "scope_exclusions": [
+      "Below-grade level B"
+    ]
+  },
+  "valid": true,
+  "overall_accepted": false
+}
