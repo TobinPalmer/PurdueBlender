@@ -1,0 +1,17 @@
+{
+  "master_sha256": "6d3861ba30cd97943ed741b2b35a317da86426025a404960e4d358f22e932a3e",
+  "old_master_sha256": "eb8e3a71a18c871ad387f8f05279c67d0555b5dcb4ad4ece5327859b78f8f3fb",
+  "preserved_world_arrays": 198,
+  "old_to_new_roof_triangle_count": [
+    2187,
+    31
+  ],
+  "core_projected_area_m2": 402.94269946202746,
+  "new_shared_wall_triangles": 0,
+  "unmatched_internal_roof_edges": 0,
+  "roof_plan_overlap_m2": 0.0001389345159449524,
+  "seam_samples": 76,
+  "seam_vertical_gap_max_m": 0.043890183038740815,
+  "seam_vertical_gap_p95_m": 0.03674541654552854,
+  "limits": "Shared wall opening is unresolved. Roof planes follow the design concept; source pitch, breaks and exact heights are provisional. Small mesh distances establish numerical fit at the matching edge."
+}

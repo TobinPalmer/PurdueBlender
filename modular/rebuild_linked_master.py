@@ -80,7 +80,7 @@ for record in detailed:
     marker.instance_type = "COLLECTION"
     marker.instance_collection = collection
     xy = record["placement_origin_xy_m"]
-    marker.location = (xy[0], xy[1], 0.0)
+    marker.location = (xy[0], xy[1], record.get("placement_origin_z_m", 0.0))
     marker.rotation_euler = (0.0, 0.0, 0.0)
     marker.scale = (1.0, 1.0, 1.0)
     marker["asset_id"] = record["id"]
@@ -281,8 +281,8 @@ for record in detailed:
         if existing_local is None or max(abs(local[i][j] - existing_local[i][j])
                                          for i in range(3) for j in range(2)) > 0.00001:
             record['local_bounds_m'] = local
-        xy=record['placement_origin_xy_m']
-        world = [[v+xy[i] for v in local[i]] if i<2 else local[i] for i in range(3)]
+        offset = (*record['placement_origin_xy_m'], record.get('placement_origin_z_m', 0.0))
+        world = [[v + offset[i] for v in local[i]] for i in range(3)]
         existing_world = record.get('bounds_world_m')
         if existing_world is None or max(abs(world[i][j] - existing_world[i][j])
                                           for i in range(3) for j in range(2)) > 0.00001:
@@ -290,7 +290,7 @@ for record in detailed:
 
 # Persist the placement convention and current build details.
 manifest["detailed_asset_count"] = len(detailed)
-manifest["placement_model"] = "Detailed assets are local-coordinate linked collections. Placement_<id> empties in the master supply XY campus coordinates. Massing assets retain their original campus coordinates and are linked directly."
+manifest["placement_model"] = "Detailed assets are local-coordinate linked collections. Placement_<id> empties in the master supply XY campus coordinates and optional elevation. Massing assets retain their original campus coordinates and are linked directly."
 manifest["last_master_build"] = date.today().isoformat()
 manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
@@ -308,10 +308,10 @@ for name, record in expected.items():
     linked_path = resolve_library(marker.instance_collection)
     if linked_path != expected_path:
         errors.append(f"wrong source path on {name}: {linked_path}")
-    expected_xy = record["placement_origin_xy_m"]
-    actual_xy = marker.location[:2]
-    if any(abs(float(actual_xy[i]) - float(expected_xy[i])) > 0.001 for i in range(2)):
-        errors.append(f"wrong placement on {name}: actual={list(actual_xy)}, expected={expected_xy}")
+    expected = (*record["placement_origin_xy_m"], record.get("placement_origin_z_m", 0.0))
+    actual = marker.location
+    if any(abs(float(actual[i]) - expected[i]) > 0.001 for i in range(3)):
+        errors.append(f"wrong placement on {name}: actual={list(actual)}, expected={expected}")
 actual_marker_names = {o.name for o in scene.objects if o.name.startswith("Placement_")}
 if actual_marker_names != expected_marker_names:
     errors.append(

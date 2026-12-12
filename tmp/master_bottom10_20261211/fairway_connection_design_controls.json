@@ -1,0 +1,100 @@
+{
+  "staged_edge_xy_m": [
+    [
+      -1124.8740458807529,
+      515.0997743004299
+    ],
+    [
+      -1117.54736328125,
+      502.90472412109375
+    ]
+  ],
+  "staged_length_m": 14.226718764015281,
+  "controls": [
+    {
+      "story": "lower",
+      "source": "https://purduebyx.com/wp-content/uploads/2026/01/parking.png",
+      "image_horizontal_section_y_px": 500,
+      "approx_shared_edge_bounds_px": [
+        1097,
+        1323
+      ],
+      "approx_opening_bounds_px": [
+        1102,
+        1131
+      ],
+      "distance_along_staged_edge_from_courtyard_end_m": [
+        0.315,
+        2.14
+      ],
+      "approx_opening_campus_xy_m": [
+        [
+          -1124.712,
+          514.83
+        ],
+        [
+          -1123.772,
+          513.265
+        ]
+      ],
+      "visual_finding": "Proposed corridor beside the existing stairs at the west end."
+    },
+    {
+      "story": "first",
+      "source": "https://purduebyx.com/wp-content/uploads/2026/01/floors.png",
+      "image_horizontal_section_y_px": 445,
+      "approx_shared_edge_bounds_px": [
+        376,
+        563
+      ],
+      "approx_opening_bounds_px": [
+        462,
+        477
+      ],
+      "distance_along_staged_edge_from_courtyard_end_m": [
+        6.543,
+        7.684
+      ],
+      "approx_opening_campus_xy_m": [
+        [
+          -1121.505,
+          509.491
+        ],
+        [
+          -1120.917,
+          508.513
+        ]
+      ],
+      "visual_finding": "Clear passage from the proposed studies corridor through the mailroom."
+    },
+    {
+      "story": "second",
+      "source": "https://purduebyx.com/wp-content/uploads/2026/01/floors.png",
+      "image_horizontal_section_y_px": 454,
+      "approx_shared_edge_bounds_px": [
+        975,
+        1159
+      ],
+      "approx_opening_bounds_px": [
+        1057,
+        1076
+      ],
+      "distance_along_staged_edge_from_courtyard_end_m": [
+        6.34,
+        7.809
+      ],
+      "approx_opening_campus_xy_m": [
+        [
+          -1121.609,
+          509.665
+        ],
+        [
+          -1120.852,
+          508.406
+        ]
+      ],
+      "visual_finding": "Clear passage between the proposed studies and the remodeled lounge."
+    }
+  ],
+  "limits": "Design paths only. The schematic opening pixels are approximate image readings, and transfer uses the staged, roof-registered edge. Do not infer exact built doors, elevations, or slab/stair alignment. Existing Fairway interior was modeled schematically prior to expansion."
+}

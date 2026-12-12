@@ -1,0 +1,12 @@
+{
+  "master_sha256": "eb8e3a71a18c871ad387f8f05279c67d0555b5dcb4ad4ece5327859b78f8f3fb",
+  "prior_candidate_sha256": "18f4864384913447b14f57b408bf08cd2e76ffde3c07b50779f42cdc452853ee",
+  "identical_exported_mesh_arrays": 198,
+  "trim_removed_triangles": 22,
+  "trim_added_triangles": 58,
+  "old_to_new_upper_trim_xy_overlap_m2": [
+    8.68098182783045,
+    0.044916160954181314
+  ],
+  "roof_triangles_byte_identical": true
+}

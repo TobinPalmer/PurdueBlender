@@ -1,0 +1,1398 @@
+{
+  "master_sha256": "6d3861ba30cd97943ed741b2b35a317da86426025a404960e4d358f22e932a3e",
+  "objects": [
+    {
+      "id": "0",
+      "name": "FCH_Exterior_Masonry",
+      "category": "target",
+      "building": "206",
+      "count": 4360
+    },
+    {
+      "id": "1",
+      "name": "FCH_Roof_Dormers_RTUs",
+      "category": "target",
+      "building": "206",
+      "count": 2020
+    },
+    {
+      "id": "2",
+      "name": "FCH_Exterior_Glazing",
+      "category": "target",
+      "building": "206",
+      "count": 764
+    },
+    {
+      "id": "3",
+      "name": "FCH_Exterior_Inner_Drywall",
+      "category": "target",
+      "building": "206",
+      "count": 2404
+    },
+    {
+      "id": "4",
+      "name": "FCH_Site_Patios_Gazebo_Furn",
+      "category": "target",
+      "building": "206",
+      "count": 752
+    },
+    {
+      "id": "5",
+      "name": "FCH_Floor_Slabs",
+      "category": "target",
+      "building": "206",
+      "count": 672
+    },
+    {
+      "id": "6",
+      "name": "FCH_Interior_Partitions",
+      "category": "target",
+      "building": "206",
+      "count": 1908
+    },
+    {
+      "id": "7",
+      "name": "FCH_Interior_Trim_Doors",
+      "category": "target",
+      "building": "206",
+      "count": 8796
+    },
+    {
+      "id": "8",
+      "name": "FCH_Interior_Glazing",
+      "category": "target",
+      "building": "206",
+      "count": 108
+    },
+    {
+      "id": "9",
+      "name": "FCH_Ceilings",
+      "category": "target",
+      "building": "206",
+      "count": 228
+    },
+    {
+      "id": "10",
+      "name": "FCH_Stairwells_Elevator",
+      "category": "target",
+      "building": "206",
+      "count": 2608
+    },
+    {
+      "id": "11",
+      "name": "FCH_Furniture_L0_Basement",
+      "category": "target",
+      "building": "206",
+      "count": 20076
+    },
+    {
+      "id": "12",
+      "name": "FCH_Furniture_L1_Main",
+      "category": "target",
+      "building": "206",
+      "count": 29108
+    },
+    {
+      "id": "13",
+      "name": "FCH_Furniture_L2_Upper",
+      "category": "target",
+      "building": "206",
+      "count": 30088
+    },
+    {
+      "id": "14",
+      "name": "FCH_Exterior_Trim_Porches",
+      "category": "target",
+      "building": "206",
+      "count": 18544
+    },
+    {
+      "id": "15",
+      "name": "Fowler Memorial House",
+      "category": "neighbor",
+      "building": "massing_fowler_memorial_house_9970560",
+      "count": 41
+    },
+    {
+      "id": "16",
+      "name": "House_1072474689",
+      "category": "neighbor",
+      "building": "massing_house_1072474689_8bfed5e",
+      "count": 10
+    },
+    {
+      "id": "17",
+      "name": "House_1095763307",
+      "category": "neighbor",
+      "building": "massing_house_1095763307_9bc177c",
+      "count": 34
+    },
+    {
+      "id": "18",
+      "name": "House_1095763308",
+      "category": "neighbor",
+      "building": "massing_house_1095763308_1207499",
+      "count": 40
+    },
+    {
+      "id": "19",
+      "name": "House_1095763309",
+      "category": "neighbor",
+      "building": "massing_house_1095763309_5a378e2",
+      "count": 25
+    },
+    {
+      "id": "20",
+      "name": "House_1095763310",
+      "category": "neighbor",
+      "building": "massing_house_1095763310_0819a80",
+      "count": 70
+    },
+    {
+      "id": "21",
+      "name": "House_1095763311",
+      "category": "neighbor",
+      "building": "massing_house_1095763311_e597f1c",
+      "count": 31
+    },
+    {
+      "id": "22",
+      "name": "House_1095763312",
+      "category": "neighbor",
+      "building": "massing_house_1095763312_0b46f63",
+      "count": 40
+    },
+    {
+      "id": "23",
+      "name": "House_1095763313",
+      "category": "neighbor",
+      "building": "massing_house_1095763313_928099c",
+      "count": 22
+    },
+    {
+      "id": "24",
+      "name": "House_1095763314",
+      "category": "neighbor",
+      "building": "massing_house_1095763314_3ae3005",
+      "count": 37
+    },
+    {
+      "id": "25",
+      "name": "House_1095763315",
+      "category": "neighbor",
+      "building": "massing_house_1095763315_77ff7a6",
+      "count": 28
+    },
+    {
+      "id": "26",
+      "name": "House_1096999542",
+      "category": "neighbor",
+      "building": "massing_house_1096999542_ef8de05",
+      "count": 15
+    },
+    {
+      "id": "27",
+      "name": "House_1096999544",
+      "category": "neighbor",
+      "building": "massing_house_1096999544_0ac197f",
+      "count": 8
+    },
+    {
+      "id": "28",
+      "name": "House_1122575972",
+      "category": "neighbor",
+      "building": "massing_house_1122575972_943bd44",
+      "count": 16
+    },
+    {
+      "id": "29",
+      "name": "House_1193765873",
+      "category": "neighbor",
+      "building": "massing_house_1193765873_b32830c",
+      "count": 22
+    },
+    {
+      "id": "30",
+      "name": "House_301840194",
+      "category": "neighbor",
+      "building": "massing_house_301840194_bc45c5c",
+      "count": 19
+    },
+    {
+      "id": "31",
+      "name": "ZBT_Ext_Shell",
+      "category": "neighbor",
+      "building": "massing_house_301841332_9b3bd1f",
+      "count": 10
+    },
+    {
+      "id": "32",
+      "name": "ZBT_Ext_Trim",
+      "category": "neighbor",
+      "building": "massing_house_301841332_9b3bd1f",
+      "count": 8
+    },
+    {
+      "id": "33",
+      "name": "ZBT_Ext_Foliage",
+      "category": "neighbor",
+      "building": "massing_house_301841332_9b3bd1f",
+      "count": 290
+    },
+    {
+      "id": "34",
+      "name": "CP_Ext_BrickShell",
+      "category": "neighbor",
+      "building": "massing_house_301841609_c6c9ac4",
+      "count": 4042
+    },
+    {
+      "id": "35",
+      "name": "CP_Ext_Trim_Canopy_CP",
+      "category": "neighbor",
+      "building": "massing_house_301841609_c6c9ac4",
+      "count": 4785
+    },
+    {
+      "id": "36",
+      "name": "CP_Ext_Windows_Glass",
+      "category": "neighbor",
+      "building": "massing_house_301841609_c6c9ac4",
+      "count": 86
+    },
+    {
+      "id": "37",
+      "name": "CP_Ext_Site_Landscape",
+      "category": "neighbor",
+      "building": "massing_house_301841609_c6c9ac4",
+      "count": 426
+    },
+    {
+      "id": "38",
+      "name": "CP_Int_Architecture",
+      "category": "neighbor",
+      "building": "massing_house_301841609_c6c9ac4",
+      "count": 3856
+    },
+    {
+      "id": "39",
+      "name": "CP_Int_L1_Furnishings",
+      "category": "neighbor",
+      "building": "massing_house_301841609_c6c9ac4",
+      "count": 18638
+    },
+    {
+      "id": "40",
+      "name": "CP_Int_L2_Furnishings",
+      "category": "neighbor",
+      "building": "massing_house_301841609_c6c9ac4",
+      "count": 16756
+    },
+    {
+      "id": "41",
+      "name": "House_970455265",
+      "category": "neighbor",
+      "building": "massing_house_970455265_6a4cc52",
+      "count": 10
+    },
+    {
+      "id": "42",
+      "name": "House_988509816",
+      "category": "neighbor",
+      "building": "massing_house_988509816_d9662c5",
+      "count": 10
+    },
+    {
+      "id": "43",
+      "name": "House_988509817",
+      "category": "neighbor",
+      "building": "massing_house_988509817_c56a2a6",
+      "count": 10
+    },
+    {
+      "id": "44",
+      "name": "House_988509818",
+      "category": "neighbor",
+      "building": "massing_house_988509818_0151717",
+      "count": 11
+    },
+    {
+      "id": "45",
+      "name": "HNLY_Exterior_BrickWalls",
+      "category": "target",
+      "building": "152",
+      "count": 2368
+    },
+    {
+      "id": "46",
+      "name": "HNLY_Exterior_LimestoneAndStairs",
+      "category": "target",
+      "building": "152",
+      "count": 2904
+    },
+    {
+      "id": "47",
+      "name": "HNLY_Exterior_CanopiesClerestorySkybridge",
+      "category": "target",
+      "building": "152",
+      "count": 6448
+    },
+    {
+      "id": "48",
+      "name": "HNLY_Exterior_GlazingAndDoors",
+      "category": "target",
+      "building": "152",
+      "count": 10980
+    },
+    {
+      "id": "49",
+      "name": "HNLY_Exterior_StandingSeamRoofAndWells",
+      "category": "target",
+      "building": "152",
+      "count": 3056
+    },
+    {
+      "id": "50",
+      "name": "HNLY_Interior_SlabsCeilingsPartitions",
+      "category": "target",
+      "building": "152",
+      "count": 15200
+    },
+    {
+      "id": "51",
+      "name": "HNLY_Interior_FurnishingsAndSignage",
+      "category": "target",
+      "building": "152",
+      "count": 113260
+    },
+    {
+      "id": "52",
+      "name": "HNLY_Interior_SwitchbackStairs",
+      "category": "target",
+      "building": "152",
+      "count": 2456
+    },
+    {
+      "id": "53",
+      "name": "HNLY_Interior_LightingAndLifeSafety",
+      "category": "target",
+      "building": "152",
+      "count": 2016
+    },
+    {
+      "id": "54",
+      "name": "Samara_Foundations_Slabs_Terraces",
+      "category": "target",
+      "building": "192",
+      "count": 288
+    },
+    {
+      "id": "55",
+      "name": "Samara_Exterior_Brick_Walls",
+      "category": "target",
+      "building": "192",
+      "count": 744
+    },
+    {
+      "id": "56",
+      "name": "Samara_Windows_Doors_Glazing",
+      "category": "target",
+      "building": "192",
+      "count": 2316
+    },
+    {
+      "id": "57",
+      "name": "Samara_Roofs_Soffits_Pergola",
+      "category": "target",
+      "building": "192",
+      "count": 756
+    },
+    {
+      "id": "58",
+      "name": "Samara_Copper_Fascia_And_Chimney",
+      "category": "target",
+      "building": "192",
+      "count": 936
+    },
+    {
+      "id": "59",
+      "name": "Samara_Clerestory_Samara_Motif",
+      "category": "target",
+      "building": "192",
+      "count": 1680
+    },
+    {
+      "id": "60",
+      "name": "Samara_Exterior_Accessories",
+      "category": "target",
+      "building": "192",
+      "count": 3584
+    },
+    {
+      "id": "61",
+      "name": "Samara_Interior_Partitions_Woodwork",
+      "category": "target",
+      "building": "192",
+      "count": 1984
+    },
+    {
+      "id": "62",
+      "name": "Samara_Interior_Living_Dining_Furniture",
+      "category": "target",
+      "building": "192",
+      "count": 21180
+    },
+    {
+      "id": "63",
+      "name": "Samara_Interior_Kitchen_Utility",
+      "category": "target",
+      "building": "192",
+      "count": 3748
+    },
+    {
+      "id": "64",
+      "name": "Samara_Interior_Bedrooms_Study_Baths",
+      "category": "target",
+      "building": "192",
+      "count": 13952
+    },
+    {
+      "id": "65",
+      "name": "FW_Sign_West_Main",
+      "category": "target",
+      "building": "196",
+      "count": 1292
+    },
+    {
+      "id": "66",
+      "name": "FW_Sign_Fitness",
+      "category": "target",
+      "building": "196",
+      "count": 404
+    },
+    {
+      "id": "67",
+      "name": "FW_Sign_East_Main1",
+      "category": "target",
+      "building": "196",
+      "count": 148
+    },
+    {
+      "id": "68",
+      "name": "FW_Sign_East_Main2",
+      "category": "target",
+      "building": "196",
+      "count": 456
+    },
+    {
+      "id": "69",
+      "name": "FW_Sign_Preschool_West",
+      "category": "target",
+      "building": "196",
+      "count": 728
+    },
+    {
+      "id": "70",
+      "name": "FW_Sign_Preschool_East",
+      "category": "target",
+      "building": "196",
+      "count": 728
+    },
+    {
+      "id": "71",
+      "name": "FW_Cafe_Sculpture_FE",
+      "category": "target",
+      "building": "196",
+      "count": 80
+    },
+    {
+      "id": "72",
+      "name": "FW_Cafe_Sculpture_CA",
+      "category": "target",
+      "building": "196",
+      "count": 144
+    },
+    {
+      "id": "73",
+      "name": "FW_Exterior_Walls",
+      "category": "target",
+      "building": "196",
+      "count": 7860
+    },
+    {
+      "id": "74",
+      "name": "FW_Interior_Perimeter_Drywall",
+      "category": "target",
+      "building": "196",
+      "count": 9276
+    },
+    {
+      "id": "75",
+      "name": "FW_Exterior_Trim_Balconies",
+      "category": "target",
+      "building": "196",
+      "count": 36000
+    },
+    {
+      "id": "76",
+      "name": "FW_Glazing",
+      "category": "target",
+      "building": "196",
+      "count": 7392
+    },
+    {
+      "id": "77",
+      "name": "FW_Interior_Window_Casings",
+      "category": "target",
+      "building": "196",
+      "count": 22584
+    },
+    {
+      "id": "78",
+      "name": "FW_Roofs_And_HVAC",
+      "category": "target",
+      "building": "196",
+      "count": 2768
+    },
+    {
+      "id": "79",
+      "name": "FW_Patio_And_Playground",
+      "category": "target",
+      "building": "196",
+      "count": 9072
+    },
+    {
+      "id": "80",
+      "name": "FW_Structural_Slabs_And_Floors",
+      "category": "target",
+      "building": "196",
+      "count": 2232
+    },
+    {
+      "id": "81",
+      "name": "FW_Interior_Partitions",
+      "category": "target",
+      "building": "196",
+      "count": 6816
+    },
+    {
+      "id": "82",
+      "name": "FW_Interior_Doors_And_Trim",
+      "category": "target",
+      "building": "196",
+      "count": 35980
+    },
+    {
+      "id": "83",
+      "name": "FW_Interior_Glazing",
+      "category": "target",
+      "building": "196",
+      "count": 360
+    },
+    {
+      "id": "84",
+      "name": "FW_Ceiling_L1",
+      "category": "target",
+      "building": "196",
+      "count": 760
+    },
+    {
+      "id": "85",
+      "name": "FW_Ceilings_L2_L4",
+      "category": "target",
+      "building": "196",
+      "count": 360
+    },
+    {
+      "id": "86",
+      "name": "FW_Stairwells",
+      "category": "target",
+      "building": "196",
+      "count": 3816
+    },
+    {
+      "id": "87",
+      "name": "FW_Furniture_L1",
+      "category": "target",
+      "building": "196",
+      "count": 66322
+    },
+    {
+      "id": "88",
+      "name": "FW_Furniture_L2",
+      "category": "target",
+      "building": "196",
+      "count": 50486
+    },
+    {
+      "id": "89",
+      "name": "FW_Furniture_L3",
+      "category": "target",
+      "building": "196",
+      "count": 50486
+    },
+    {
+      "id": "90",
+      "name": "FW_Furniture_L4",
+      "category": "target",
+      "building": "196",
+      "count": 50486
+    },
+    {
+      "id": "91",
+      "name": "RLC_Ext_Shell",
+      "category": "target",
+      "building": "198",
+      "count": 1920
+    },
+    {
+      "id": "92",
+      "name": "RLC_Ext_Roof_Trim",
+      "category": "target",
+      "building": "198",
+      "count": 11289
+    },
+    {
+      "id": "93",
+      "name": "RLC_Ext_Glazing_Doors",
+      "category": "target",
+      "building": "198",
+      "count": 7552
+    },
+    {
+      "id": "94",
+      "name": "RLC_Int_Structure",
+      "category": "target",
+      "building": "198",
+      "count": 3272
+    },
+    {
+      "id": "95",
+      "name": "RLC_Int_Sanctuary_Furnishings",
+      "category": "target",
+      "building": "198",
+      "count": 9768
+    },
+    {
+      "id": "96",
+      "name": "RLC_Int_Wings_Furnishings",
+      "category": "target",
+      "building": "198",
+      "count": 19404
+    },
+    {
+      "id": "97",
+      "name": "Ext_Walls_Masonry",
+      "category": "target",
+      "building": "200",
+      "count": 4464
+    },
+    {
+      "id": "98",
+      "name": "Ext_Waffle_Trim",
+      "category": "target",
+      "building": "200",
+      "count": 3060
+    },
+    {
+      "id": "99",
+      "name": "Ext_Roof_Membrane",
+      "category": "target",
+      "building": "200",
+      "count": 396
+    },
+    {
+      "id": "100",
+      "name": "Ext_Roof_HVAC",
+      "category": "target",
+      "building": "200",
+      "count": 876
+    },
+    {
+      "id": "101",
+      "name": "Ext_Glazing_Frames",
+      "category": "target",
+      "building": "200",
+      "count": 7872
+    },
+    {
+      "id": "102",
+      "name": "Ext_Glazing_Glass",
+      "category": "target",
+      "building": "200",
+      "count": 3588
+    },
+    {
+      "id": "103",
+      "name": "Ext_Terrace_Canopy",
+      "category": "target",
+      "building": "200",
+      "count": 3968
+    },
+    {
+      "id": "104",
+      "name": "Ext_Site_Patio_Stairs",
+      "category": "target",
+      "building": "200",
+      "count": 24444
+    },
+    {
+      "id": "105",
+      "name": "Ext_Signage",
+      "category": "target",
+      "building": "200",
+      "count": 936
+    },
+    {
+      "id": "106",
+      "name": "Int_Slabs_Ceilings",
+      "category": "target",
+      "building": "200",
+      "count": 1332
+    },
+    {
+      "id": "107",
+      "name": "Int_Partitions",
+      "category": "target",
+      "building": "200",
+      "count": 7908
+    },
+    {
+      "id": "108",
+      "name": "Int_Millwork_Doors",
+      "category": "target",
+      "building": "200",
+      "count": 27936
+    },
+    {
+      "id": "109",
+      "name": "Int_Stairs_Railings",
+      "category": "target",
+      "building": "200",
+      "count": 9168
+    },
+    {
+      "id": "110",
+      "name": "Int_Lighting_Fixtures",
+      "category": "target",
+      "building": "200",
+      "count": 18216
+    },
+    {
+      "id": "111",
+      "name": "Int_Furnishings",
+      "category": "target",
+      "building": "200",
+      "count": 94320
+    },
+    {
+      "id": "112",
+      "name": "Int_Artwork",
+      "category": "target",
+      "building": "200",
+      "count": 2784
+    },
+    {
+      "id": "113",
+      "name": "MACK_Ext_brick",
+      "category": "neighbor",
+      "building": "mackey_arena",
+      "count": 332
+    },
+    {
+      "id": "114",
+      "name": "MACK_Ext_frame",
+      "category": "neighbor",
+      "building": "mackey_arena",
+      "count": 350
+    },
+    {
+      "id": "115",
+      "name": "MACK_Ext_lime",
+      "category": "neighbor",
+      "building": "mackey_arena",
+      "count": 484
+    },
+    {
+      "id": "116",
+      "name": "MACK_Ext_glass",
+      "category": "neighbor",
+      "building": "mackey_arena",
+      "count": 10
+    },
+    {
+      "id": "117",
+      "name": "MACK_Ext_black_mat",
+      "category": "neighbor",
+      "building": "mackey_arena",
+      "count": 12
+    },
+    {
+      "id": "118",
+      "name": "MACK_Ext_west_p_sign",
+      "category": "neighbor",
+      "building": "mackey_arena",
+      "count": 2
+    },
+    {
+      "id": "119",
+      "name": "MACK_Ext_led_linear",
+      "category": "neighbor",
+      "building": "mackey_arena",
+      "count": 24
+    },
+    {
+      "id": "120",
+      "name": "MACK_Int_terrazzo",
+      "category": "neighbor",
+      "building": "mackey_arena",
+      "count": 25
+    },
+    {
+      "id": "121",
+      "name": "MACK_Int_ceiling_act",
+      "category": "neighbor",
+      "building": "mackey_arena",
+      "count": 25
+    },
+    {
+      "id": "122",
+      "name": "MACK_Int_led_linear",
+      "category": "neighbor",
+      "building": "mackey_arena",
+      "count": 212
+    },
+    {
+      "id": "123",
+      "name": "MACK_Int_walnut",
+      "category": "neighbor",
+      "building": "mackey_arena",
+      "count": 24
+    },
+    {
+      "id": "124",
+      "name": "MACK_Int_granite",
+      "category": "neighbor",
+      "building": "mackey_arena",
+      "count": 24
+    },
+    {
+      "id": "125",
+      "name": "MACK_Int_sign_concessions",
+      "category": "neighbor",
+      "building": "mackey_arena",
+      "count": 4
+    },
+    {
+      "id": "126",
+      "name": "MACK_Int_sign_wayfinding",
+      "category": "neighbor",
+      "building": "mackey_arena",
+      "count": 4
+    },
+    {
+      "id": "127",
+      "name": "RA_Field_Turf_Goalposts",
+      "category": "target",
+      "building": "140",
+      "count": 1748
+    },
+    {
+      "id": "128",
+      "name": "RA_Embankment_Concourse_Deck",
+      "category": "target",
+      "building": "140",
+      "count": 2196
+    },
+    {
+      "id": "129",
+      "name": "RA_Bowl_Concrete_Structure",
+      "category": "target",
+      "building": "140",
+      "count": 19612
+    },
+    {
+      "id": "130",
+      "name": "RA_Bowl_Seating_Signage",
+      "category": "target",
+      "building": "140",
+      "count": 12564
+    },
+    {
+      "id": "131",
+      "name": "RA_South_EndZone_Rohrman",
+      "category": "target",
+      "building": "140",
+      "count": 11256
+    },
+    {
+      "id": "132",
+      "name": "RA_Tiller_Tunnel_RailYard",
+      "category": "target",
+      "building": "140",
+      "count": 7496
+    },
+    {
+      "id": "133",
+      "name": "RA_Concourse_Pavilions_Canopies",
+      "category": "target",
+      "building": "140",
+      "count": 10516
+    },
+    {
+      "id": "134",
+      "name": "RA_Musco_Lighting_System",
+      "category": "target",
+      "building": "140",
+      "count": 3640
+    },
+    {
+      "id": "135",
+      "name": "RA_West_Pavilion_Shell",
+      "category": "target",
+      "building": "140",
+      "count": 5824
+    },
+    {
+      "id": "136",
+      "name": "RA_West_Pavilion_Glazing",
+      "category": "target",
+      "building": "140",
+      "count": 3516
+    },
+    {
+      "id": "137",
+      "name": "RA_Pavilion_Interiors_Structure",
+      "category": "target",
+      "building": "140",
+      "count": 7392
+    },
+    {
+      "id": "138",
+      "name": "RA_Pavilion_Interiors_Furniture",
+      "category": "target",
+      "building": "140",
+      "count": 313076
+    },
+    {
+      "id": "139",
+      "name": "MCUT_Exterior_Towers_Shell",
+      "category": "target",
+      "building": "190",
+      "count": 3432
+    },
+    {
+      "id": "140",
+      "name": "MCUT_Exterior_Towers_Fenestration",
+      "category": "target",
+      "building": "190",
+      "count": 68184
+    },
+    {
+      "id": "141",
+      "name": "MCUT_Exterior_Towers_Penthouses",
+      "category": "target",
+      "building": "190",
+      "count": 2016
+    },
+    {
+      "id": "142",
+      "name": "MCUT_Exterior_Commons_Shell",
+      "category": "target",
+      "building": "190",
+      "count": 29344
+    },
+    {
+      "id": "143",
+      "name": "MCUT_Exterior_Commons_Glazing",
+      "category": "target",
+      "building": "190",
+      "count": 4536
+    },
+    {
+      "id": "144",
+      "name": "MCUT_Exterior_Signage_And_Courtyards",
+      "category": "target",
+      "building": "190",
+      "count": 34816
+    },
+    {
+      "id": "145",
+      "name": "MCUT_Sign_NorthTower_West",
+      "category": "target",
+      "building": "190",
+      "count": 720
+    },
+    {
+      "id": "146",
+      "name": "MCUT_Sign_SouthTower_West",
+      "category": "target",
+      "building": "190",
+      "count": 720
+    },
+    {
+      "id": "147",
+      "name": "MCUT_Commons_Interior_Architecture",
+      "category": "target",
+      "building": "190",
+      "count": 3384
+    },
+    {
+      "id": "148",
+      "name": "MCUT_Commons_Interior_Furnishings",
+      "category": "target",
+      "building": "190",
+      "count": 25724
+    },
+    {
+      "id": "149",
+      "name": "MCUT_NorthTower_Interior_Structure",
+      "category": "target",
+      "building": "190",
+      "count": 57128
+    },
+    {
+      "id": "150",
+      "name": "MCUT_NorthTower_Interior_Rooms_Furnishings",
+      "category": "target",
+      "building": "190",
+      "count": 316024
+    },
+    {
+      "id": "151",
+      "name": "MCUT_SouthTower_Interior_Structure",
+      "category": "target",
+      "building": "190",
+      "count": 57128
+    },
+    {
+      "id": "152",
+      "name": "MCUT_SouthTower_Interior_Rooms_Furnishings",
+      "category": "target",
+      "building": "190",
+      "count": 316024
+    },
+    {
+      "id": "153",
+      "name": "BRES_Exterior_Masonry_Plinth",
+      "category": "neighbor",
+      "building": "brees_student_athletic_academic_center",
+      "count": 1328
+    },
+    {
+      "id": "154",
+      "name": "BRES_Exterior_Bronze_Fascia_Roofs",
+      "category": "neighbor",
+      "building": "brees_student_athletic_academic_center",
+      "count": 1186
+    },
+    {
+      "id": "155",
+      "name": "BRES_Exterior_Glazing_Doors",
+      "category": "neighbor",
+      "building": "brees_student_athletic_academic_center",
+      "count": 1898
+    },
+    {
+      "id": "156",
+      "name": "BRES_Exterior_Signage_Ivy_Banner",
+      "category": "neighbor",
+      "building": "brees_student_athletic_academic_center",
+      "count": 18258
+    },
+    {
+      "id": "157",
+      "name": "BRES_Structural_Slabs_Ceilings_Trusses",
+      "category": "neighbor",
+      "building": "brees_student_athletic_academic_center",
+      "count": 208
+    },
+    {
+      "id": "158",
+      "name": "BRES_Circulation_Stairs",
+      "category": "neighbor",
+      "building": "brees_student_athletic_academic_center",
+      "count": 3006
+    },
+    {
+      "id": "159",
+      "name": "BRES_Interior_1F_Partitions_Glass",
+      "category": "neighbor",
+      "building": "brees_student_athletic_academic_center",
+      "count": 4926
+    },
+    {
+      "id": "160",
+      "name": "BRES_Interior_1F_Furnishings",
+      "category": "neighbor",
+      "building": "brees_student_athletic_academic_center",
+      "count": 45304
+    },
+    {
+      "id": "161",
+      "name": "BRES_Interior_2F_Partitions_Furnishings",
+      "category": "neighbor",
+      "building": "brees_student_athletic_academic_center",
+      "count": 12280
+    },
+    {
+      "id": "162",
+      "name": "BRES_Site_Walks_Landscaping",
+      "category": "neighbor",
+      "building": "brees_student_athletic_academic_center",
+      "count": 10390
+    },
+    {
+      "id": "163",
+      "name": "AXO_ExteriorShell",
+      "category": "neighbor",
+      "building": "alpha_chi_omega_fid765",
+      "count": 208
+    },
+    {
+      "id": "164",
+      "name": "AXO_ExteriorTrim",
+      "category": "neighbor",
+      "building": "alpha_chi_omega_fid765",
+      "count": 476
+    },
+    {
+      "id": "165",
+      "name": "AXO_ExteriorGlazing",
+      "category": "neighbor",
+      "building": "alpha_chi_omega_fid765",
+      "count": 12
+    },
+    {
+      "id": "166",
+      "name": "AXO_PatioAndSite",
+      "category": "neighbor",
+      "building": "alpha_chi_omega_fid765",
+      "count": 6876
+    },
+    {
+      "id": "167",
+      "name": "AXO_F1_Structure",
+      "category": "neighbor",
+      "building": "alpha_chi_omega_fid765",
+      "count": 6
+    },
+    {
+      "id": "168",
+      "name": "AXO_F1_Furnishings",
+      "category": "neighbor",
+      "building": "alpha_chi_omega_fid765",
+      "count": 424
+    },
+    {
+      "id": "169",
+      "name": "AXO_F2_Structure",
+      "category": "neighbor",
+      "building": "alpha_chi_omega_fid765",
+      "count": 8
+    },
+    {
+      "id": "170",
+      "name": "AXO_F2_Furnishings",
+      "category": "neighbor",
+      "building": "alpha_chi_omega_fid765",
+      "count": 753
+    },
+    {
+      "id": "171",
+      "name": "ChiPsi_Foundations_Slabs_Patio",
+      "category": "target",
+      "building": "204",
+      "count": 192
+    },
+    {
+      "id": "172",
+      "name": "ChiPsi_Exterior_Brick_Walls",
+      "category": "target",
+      "building": "204",
+      "count": 2744
+    },
+    {
+      "id": "173",
+      "name": "ChiPsi_Exterior_Portico_Trim_Signage",
+      "category": "target",
+      "building": "204",
+      "count": 2580
+    },
+    {
+      "id": "174",
+      "name": "ChiPsi_Windows_Doors_Glazing",
+      "category": "target",
+      "building": "204",
+      "count": 6444
+    },
+    {
+      "id": "175",
+      "name": "ChiPsi_Hipped_Roof_Gables_Vents",
+      "category": "target",
+      "building": "204",
+      "count": 512
+    },
+    {
+      "id": "176",
+      "name": "ChiPsi_Site_Shrubs_Patio_Furn",
+      "category": "target",
+      "building": "204",
+      "count": 5532
+    },
+    {
+      "id": "177",
+      "name": "ChiPsi_Interior_1F_Walls_Stairs_Trim",
+      "category": "target",
+      "building": "204",
+      "count": 5304
+    },
+    {
+      "id": "178",
+      "name": "ChiPsi_Interior_1F_Furnishings",
+      "category": "target",
+      "building": "204",
+      "count": 33480
+    },
+    {
+      "id": "179",
+      "name": "ChiPsi_Interior_2F_Walls_Ceiling_Trim",
+      "category": "target",
+      "building": "204",
+      "count": 5044
+    },
+    {
+      "id": "180",
+      "name": "ChiPsi_Interior_2F_Furnishings",
+      "category": "target",
+      "building": "204",
+      "count": 17168
+    },
+    {
+      "id": "181",
+      "name": "CC_Ext_Foundation_Site",
+      "category": "target",
+      "building": "150",
+      "count": 312
+    },
+    {
+      "id": "182",
+      "name": "CC_Ext_Clapboard_Shell",
+      "category": "target",
+      "building": "150",
+      "count": 5136
+    },
+    {
+      "id": "183",
+      "name": "CC_Ext_Roof_Shingles",
+      "category": "target",
+      "building": "150",
+      "count": 264
+    },
+    {
+      "id": "184",
+      "name": "CC_Ext_Wraparound_Porch",
+      "category": "target",
+      "building": "150",
+      "count": 5566
+    },
+    {
+      "id": "185",
+      "name": "CC_Ext_Windows_Shutters_Trim",
+      "category": "target",
+      "building": "150",
+      "count": 7740
+    },
+    {
+      "id": "186",
+      "name": "CC_Ext_South_Fire_Escape",
+      "category": "target",
+      "building": "150",
+      "count": 1448
+    },
+    {
+      "id": "187",
+      "name": "CC_Ext_Signage_Art",
+      "category": "target",
+      "building": "150",
+      "count": 144
+    },
+    {
+      "id": "188",
+      "name": "CC_Ext_Glazing",
+      "category": "target",
+      "building": "150",
+      "count": 724
+    },
+    {
+      "id": "189",
+      "name": "CC_Int_Floors_Ceilings",
+      "category": "target",
+      "building": "150",
+      "count": 408
+    },
+    {
+      "id": "190",
+      "name": "CC_Int_Partitions_Millwork",
+      "category": "target",
+      "building": "150",
+      "count": 3936
+    },
+    {
+      "id": "191",
+      "name": "CC_Int_Staircases",
+      "category": "target",
+      "building": "150",
+      "count": 2008
+    },
+    {
+      "id": "192",
+      "name": "CC_Int_L1_Communal_Furnishings",
+      "category": "target",
+      "building": "150",
+      "count": 11824
+    },
+    {
+      "id": "193",
+      "name": "CC_Int_L1_Kitchen_Pantry",
+      "category": "target",
+      "building": "150",
+      "count": 2580
+    },
+    {
+      "id": "194",
+      "name": "CC_Int_L2_Bedrooms_Bath",
+      "category": "target",
+      "building": "150",
+      "count": 11472
+    },
+    {
+      "id": "195",
+      "name": "CC_Int_L3_Attic_Dormitories",
+      "category": "target",
+      "building": "150",
+      "count": 3968
+    },
+    {
+      "id": "196",
+      "name": "Fairway_Addition_Trial_Exterior_Shell",
+      "category": "addition",
+      "building": "206",
+      "count": 68
+    },
+    {
+      "id": "197",
+      "name": "Fairway_Addition_Trial_Hipped_Roof",
+      "category": "addition",
+      "building": "206",
+      "count": 31
+    },
+    {
+      "id": "198",
+      "name": "Fairway_Addition_Trial_Window_Bands",
+      "category": "addition",
+      "building": "206",
+      "count": 160
+    }
+  ]
+}

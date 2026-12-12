@@ -773,7 +773,15 @@
       "registered_overlay": "tmp/master_bottom10_20261211/fairway_county/project-page/plan-registration-overlay.jpg",
       "finding": "Public plan matched by a similarity to the retained near-rectangular roof. The preliminary added outline is roughly 400 m\u00b2 in plan. Selected trench axes broadly agree with the added footprint, but construction lines, exterior walls and eaves require separate checks. Finishing dimensions and exact plan revision are unresolved."
     },
-    "fairway_source_date_scope": "User accepts mixed-date placement evidence, including older intact imagery when excavation obscures ground features. The staged wing uses the public owner plans; existing access and retained context can use the 2023 state ortho or July 2025 NAIP."
+    "fairway_source_date_scope": "User accepts mixed-date placement evidence, including older intact imagery when excavation obscures ground features. The staged wing uses the public owner plans; existing access and retained context can use the 2023 state ortho or July 2025 NAIP.",
+    "fairway_design_passages": {
+      "artifact": "tmp/master_bottom10_20261211/fairway_connection_design_controls.json",
+      "finding": "Owner drawings show preliminary corridor paths on all three levels. The transferred locations are design controls with uncertain construction dimensions and elevations. They do not yet validate openings through the existing schematic interior."
+    },
+    "fairway_retained_access_2023": {
+      "file": "tmp/master_bottom10_20261211/fairway_access_2023_measurement.json",
+      "finding": "The saved pavement overlaps about 429 m\u00b2 of the approximately 571 m\u00b2 traced west access and front loop in intact 2023 imagery. Paving-edge fit and the geometric road connection still require reconciliation."
+    }
   },
   "terrain_candidate_reviews": [
     {
@@ -931,13 +939,43 @@
     {
       "file": "purdue_campus_master_bottom10_fairway_junction_stage.blend",
       "master_sha256": "18f4864384913447b14f57b408bf08cd2e76ffde3c07b50779f42cdc452853ee",
-      "status": "INDEPENDENT_REVIEW_PENDING",
-      "scores": {},
+      "status": "INDEPENDENT_7_8_OF_10_CANDIDATE",
+      "scores": {
+        "206": 7.8
+      },
       "inspection": "tmp/master_bottom10_20261211/fairway-junction-verified.json",
       "preservation": "tmp/master_bottom10_20261211/fairway-junction-geometry.json",
       "junction_intersection_checks": "tmp/master_bottom10_20261211/fairway-junction-bvh.json",
       "findings": {
-        "206": "No new wall triangles on the attachment edge. Roof XY overlap under 0.0001 m\u00b2, and sampled seam variation max 0.0123 m. Retained trim remains in place, and the original interior wall opening is unverified. The addition retains provisional fa\u00e7ade and roof details."
+        "206": "No new wall triangles on the attachment edge. Roof XY overlap under 0.0001 m\u00b2, and sampled seam variation max 0.0123 m. Retained trim remains in place, and the original interior wall opening is unverified. The addition retains provisional fa\u00e7ade and roof details. Terra independently verified the saved hash and preserved arrays, and identified remaining fascia interruption, roof faceting, unverified interior passage and incomplete source support for individual wall and eave positions."
+      },
+      "grader": "GPT-6.1 Terra Medium",
+      "review_checks": "tmp/master_bottom10_20261211/fairway_junction_review/report.md"
+    },
+    {
+      "file": "purdue_campus_master_bottom10_fairway_fascia_stage.blend",
+      "master_sha256": "eb8e3a71a18c871ad387f8f05279c67d0555b5dcb4ad4ece5327859b78f8f3fb",
+      "status": "INDEPENDENT_7_8_OF_10_CANDIDATE",
+      "scores": {
+        "206": 7.8
+      },
+      "inspection": "tmp/master_bottom10_20261211/fairway-fascia-verified.json",
+      "geometry": "tmp/master_bottom10_20261211/fairway-fascia-geometry.json",
+      "findings": {
+        "206": "Three obsolete high trim prisms stop at the wing boundary. The measured upper-trim overlap drops from 8.681 to 0.045 m\u00b2. Roof shading is smoothed, with the same roof triangles and 198 identical evaluated arrays. Actual openings and exact fa\u00e7ade heights remain unverified. The reviewer confirmed the trim improvement and found the sampled grid roof still visibly faceted under smoothing."
+      },
+      "grader": "GPT-6.1 Terra Medium",
+      "review_checks": "tmp/master_bottom10_20261211/fairway_fascia_review/report.md"
+    },
+    {
+      "file": "purdue_campus_master_bottom10_fairway_planar_roof_stage.blend",
+      "master_sha256": "6d3861ba30cd97943ed741b2b35a317da86426025a404960e4d358f22e932a3e",
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "scores": {},
+      "inspection": "tmp/master_bottom10_20261211/fairway-planar-roof-verified.json",
+      "geometry": "tmp/master_bottom10_20261211/fairway-planar-roof-geometry.json",
+      "findings": {
+        "206": "Six planar roof sections and a localized transition replace the faceted grid. Export checks show no open internal roof edges, 198 unchanged object arrays, and 4.4 cm maximum sampled seam step. Both oblique renders show continuous slopes. Exact roof design and completed opening elevations remain provisional."
       }
     }
   ]
