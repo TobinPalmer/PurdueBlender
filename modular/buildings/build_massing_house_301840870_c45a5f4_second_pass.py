@@ -126,7 +126,10 @@ def main() -> None:
                                  (-1.6,4.2,-.22),(4.2,11.48,7.1)):
             w=right-left
             box(left,right,-18.25,-11.3,.001,.018,"lvp_grey")
-            box(left,left+.12,-18.27,-11.38,.001,2.67,"paint_white")
+            # The first unit meets the existing west façade, which already
+            # has a shaped internal liner around every window.
+            if left>-21.9:
+                box(left,left+.12,-17.85,-11.38,.001,2.67,"paint_white")
             wall_with_door(left,right,-11.32,door)
             box(left,right,-18.25,-11.37,2.67,2.74,"paint_white")
             kitchen_run(modern,left+.38,-12.0,floor+.018,0,length=min(3.6,w-1.2))
@@ -145,7 +148,7 @@ def main() -> None:
         box(-21.93,11.48,-11.25,-9.08,2.67,2.74,"paint_white")
         for y0,y1 in ((-6.25,0.0),(0.0,6.7),(6.7,13.95)):
             box(8.05,11.43,y0,y1,.001,.016,"lvp_grey")
-            box(8.05,11.43,y0,y0+.12,.001,2.67,"paint_white")
+            box(8.05,11.02,y0,y0+.12,.001,2.67,"paint_white")
             box(8.01,8.13,y0,y0+1.11,2.11,2.67,"paint_white")
             box(8.01,8.13,y0+1.11,y1,.001,2.67,"paint_white")
             box(8.07,8.117,y0+.13,y0+1.1,0,2.1,"oak_dark")

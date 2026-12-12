@@ -1,0 +1,383 @@
+{
+  "asset_id": "massing_house_301840870_c45a5f4",
+  "revision": "r05",
+  "blend_sha256": "e9b5dfa81843c97bdccc1e1581ede8886c66ade47a7e51026694ceb03e6db1ed",
+  "blend_size_mb": 8.603,
+  "objects": [
+    "ATO_Exterior_Glass",
+    "ATO_Exterior_Shell",
+    "ATO_Exterior_Trim",
+    "ATO_Floor1_Ceil",
+    "ATO_Floor1_Main",
+    "ATO_Floor2_Ceil",
+    "ATO_Floor2_Main",
+    "ATO_Floor3_Ceil",
+    "ATO_Floor3_Main",
+    "ATO_Light_F1_Billiards",
+    "ATO_Light_F1_Dining",
+    "ATO_Light_F1_Foyer",
+    "ATO_Light_F1_Kitchen",
+    "ATO_Light_F1_Library",
+    "ATO_Light_F1_LivingN",
+    "ATO_Light_F1_LivingW",
+    "ATO_Light_F1_Restroom",
+    "ATO_Light_F2_Bath",
+    "ATO_Light_F2_HallN",
+    "ATO_Light_F2_HallS",
+    "ATO_Light_F2_Oriel",
+    "ATO_Light_F2_SuiteNE",
+    "ATO_Light_F2_SuiteNW",
+    "ATO_Light_F2_SuiteSE",
+    "ATO_Light_F2_SuiteSW",
+    "ATO_Light_F3_Hall",
+    "ATO_Light_F3_Ritual",
+    "ATO_Light_F3_SuiteE",
+    "ATO_Light_F3_SuiteW",
+    "ATO_Manor_Floor1",
+    "ATO_Revive_Ceiling_Panel",
+    "ATO_Revive_Ceiling_Panel.001",
+    "ATO_Revive_Ceiling_Panel.002",
+    "ATO_Revive_Ceiling_Panel.003",
+    "ATO_Revive_Ceiling_Panel.004",
+    "ATO_Revive_Ceiling_Panel.005",
+    "ATO_Revive_Ceiling_Panel.006",
+    "ATO_Revive_Ceiling_Panel.007",
+    "ATO_Revive_Ceiling_Panel.008",
+    "ATO_Revive_Ceiling_Panel.009",
+    "ATO_Revive_Ceiling_Panel.010",
+    "ATO_Revive_Ceiling_Panel.011",
+    "ATO_Revive_Ceiling_Panel.012",
+    "ATO_Revive_Ceiling_Panel.013",
+    "ATO_Revive_Ceiling_Panel.014",
+    "ATO_Revive_Ceiling_Panel.015",
+    "ATO_Revive_Ceiling_Panel.016",
+    "ATO_Revive_Ceiling_Panel.017",
+    "ATO_Revive_Ceiling_Panel.018",
+    "ATO_Revive_Ceiling_Panel.019",
+    "ATO_Revive_Ceiling_Panel.020",
+    "ATO_Revive_Ceiling_Panel.021",
+    "ATO_Revive_Ceiling_Panel.022",
+    "ATO_Revive_Ceiling_Panel.023",
+    "ATO_Revive_Ceiling_Panel.024",
+    "ATO_Revive_Ceiling_Panel.025",
+    "ATO_Revive_Ceiling_Panel.026",
+    "ATO_Revive_Ceiling_Panel.027",
+    "ATO_Revive_Ceiling_Panel.028",
+    "ATO_Revive_Ceiling_Panel.029",
+    "ATO_Revive_Ceiling_Panel.030",
+    "ATO_Revive_Ceiling_Panel.031",
+    "ATO_Revive_Ceiling_Panel.032",
+    "ATO_Revive_Ceiling_Panel.033",
+    "ATO_Revive_Ceiling_Panel.034",
+    "ATO_Revive_Ceiling_Panel.035",
+    "ATO_Revive_Ceiling_Panel.036",
+    "ATO_Revive_Ceiling_Panel.037",
+    "ATO_Revive_Ceiling_Panel.038",
+    "ATO_Revive_Ceiling_Panel.039",
+    "ATO_Revive_Ceiling_Panel.040",
+    "ATO_Revive_Ceiling_Panel.041",
+    "ATO_Revive_Ceiling_Panel.042",
+    "ATO_Revive_Ceiling_Panel.043",
+    "ATO_Revive_FourthLevel",
+    "ATO_Revive_GardenLevel",
+    "ATO_Revive_Units",
+    "ATO_Site_Foliage",
+    "ATO_Site_Ground",
+    "AssetRoot_massing_house_301840870_c45a5f4"
+  ],
+  "shell_bounds_world": {
+    "x": [
+      -447.542,
+      -412.988
+    ],
+    "y": [
+      45.176,
+      84.813
+    ],
+    "z": [
+      -1.6,
+      15.1
+    ]
+  },
+  "full_asset_xy_world": [
+    -449.925,
+    -407.926,
+    41.438,
+    91.921
+  ],
+  "neighbor_collisions": [],
+  "images_count": 20,
+  "images_packed": 20,
+  "lights_count": 64,
+  "bad_lights": [],
+  "leaked_cameras": [],
+  "leaked_fonts": [],
+  "external_libraries": [],
+  "stray_objects": [],
+  "nan_verts": 0,
+  "glazing": {
+    "panes": 808,
+    "blocked": 17,
+    "details": [
+      {
+        "pane": 130,
+        "side": "outward",
+        "blocker": "ATO_Floor2_Main",
+        "dist_m": 0.369,
+        "center": [
+          -434.969,
+          69.837,
+          5.3
+        ]
+      },
+      {
+        "pane": 131,
+        "side": "inward",
+        "blocker": "ATO_Floor2_Main",
+        "dist_m": 0.369,
+        "center": [
+          -434.979,
+          70.253,
+          5.3
+        ]
+      },
+      {
+        "pane": 508,
+        "side": "inward",
+        "blocker": "ATO_Floor2_Main",
+        "dist_m": 0.455,
+        "center": [
+          -428.148,
+          46.263,
+          5.34
+        ]
+      },
+      {
+        "pane": 584,
+        "side": "outward",
+        "blocker": "ATO_Revive_Units",
+        "dist_m": 0.331,
+        "center": [
+          -413.141,
+          47.888,
+          2.29
+        ]
+      },
+      {
+        "pane": 586,
+        "side": "inward",
+        "blocker": "ATO_Revive_Units",
+        "dist_m": 0.331,
+        "center": [
+          -413.162,
+          48.732,
+          2.29
+        ]
+      },
+      {
+        "pane": 588,
+        "side": "outward",
+        "blocker": "ATO_Revive_Units",
+        "dist_m": 0.331,
+        "center": [
+          -413.141,
+          47.888,
+          5.34
+        ]
+      },
+      {
+        "pane": 589,
+        "side": "outward",
+        "blocker": "ATO_Revive_Units",
+        "dist_m": 0.331,
+        "center": [
+          -413.141,
+          47.888,
+          6.31
+        ]
+      },
+      {
+        "pane": 590,
+        "side": "inward",
+        "blocker": "ATO_Revive_Units",
+        "dist_m": 0.331,
+        "center": [
+          -413.162,
+          48.732,
+          5.34
+        ]
+      },
+      {
+        "pane": 591,
+        "side": "outward",
+        "blocker": "ATO_Revive_Units",
+        "dist_m": 0.331,
+        "center": [
+          -413.162,
+          48.732,
+          6.31
+        ]
+      },
+      {
+        "pane": 592,
+        "side": "outward",
+        "blocker": "ATO_Revive_Units",
+        "dist_m": 0.331,
+        "center": [
+          -413.141,
+          47.888,
+          8.39
+        ]
+      },
+      {
+        "pane": 593,
+        "side": "inward",
+        "blocker": "ATO_Revive_Units",
+        "dist_m": 0.331,
+        "center": [
+          -413.141,
+          47.888,
+          9.36
+        ]
+      },
+      {
+        "pane": 594,
+        "side": "inward",
+        "blocker": "ATO_Revive_Units",
+        "dist_m": 0.331,
+        "center": [
+          -413.162,
+          48.732,
+          8.39
+        ]
+      }
+    ]
+  },
+  "sat": {
+    "sat_inter_count": 320,
+    "sat_intra_count": 1433,
+    "inter_samples": [
+      {
+        "a": "ATO_Exterior_Trim:18422",
+        "b": "ATO_Floor1_Main:2361",
+        "area_m2": 0.0344
+      },
+      {
+        "a": "ATO_Exterior_Shell:595",
+        "b": "ATO_Manor_Floor1:333",
+        "area_m2": 0.0348
+      },
+      {
+        "a": "ATO_Exterior_Shell:601",
+        "b": "ATO_Manor_Floor1:339",
+        "area_m2": 0.1325
+      },
+      {
+        "a": "ATO_Floor1_Main:2377",
+        "b": "ATO_Revive_Units:0",
+        "area_m2": 49.5534
+      },
+      {
+        "a": "ATO_Floor1_Main:2377",
+        "b": "ATO_Revive_Units:6",
+        "area_m2": 0.3465
+      },
+      {
+        "a": "ATO_Floor1_Main:2377",
+        "b": "ATO_Revive_Units:12",
+        "area_m2": 0.582
+      },
+      {
+        "a": "ATO_Floor1_Main:2377",
+        "b": "ATO_Revive_Units:24",
+        "area_m2": 0.0348
+      },
+      {
+        "a": "ATO_Floor1_Main:2377",
+        "b": "ATO_Revive_Units:922",
+        "area_m2": 0.384
+      },
+      {
+        "a": "ATO_Floor1_Main:2377",
+        "b": "ATO_Revive_Units:934",
+        "area_m2": 0.0396
+      },
+      {
+        "a": "ATO_Floor1_Main:2377",
+        "b": "ATO_Revive_Units:940",
+        "area_m2": 0.1251
+      }
+    ],
+    "intra_samples": [
+      {
+        "a": "ATO_Revive_Units:0",
+        "b": "ATO_Revive_Units:6",
+        "area_m2": 0.2194
+      },
+      {
+        "a": "ATO_Revive_Units:0",
+        "b": "ATO_Revive_Units:12",
+        "area_m2": 0.3686
+      },
+      {
+        "a": "ATO_Revive_Units:0",
+        "b": "ATO_Revive_Units:922",
+        "area_m2": 0.384
+      },
+      {
+        "a": "ATO_Revive_Units:0",
+        "b": "ATO_Revive_Units:934",
+        "area_m2": 0.0396
+      },
+      {
+        "a": "ATO_Revive_Units:0",
+        "b": "ATO_Revive_Units:940",
+        "area_m2": 0.1251
+      },
+      {
+        "a": "ATO_Revive_Units:0",
+        "b": "ATO_Revive_Units:946",
+        "area_m2": 0.0461
+      },
+      {
+        "a": "ATO_Revive_Units:922",
+        "b": "ATO_Revive_Units:934",
+        "area_m2": 0.003
+      },
+      {
+        "a": "ATO_Revive_Units:1136",
+        "b": "ATO_Revive_Units:1142",
+        "area_m2": 0.7764
+      },
+      {
+        "a": "ATO_Revive_Units:1136",
+        "b": "ATO_Revive_Units:1148",
+        "area_m2": 0.1786
+      },
+      {
+        "a": "ATO_Revive_Units:1136",
+        "b": "ATO_Revive_Units:1154",
+        "area_m2": 0.3686
+      }
+    ]
+  },
+  "checks": {
+    "scene_name_ok": true,
+    "collection_ok": true,
+    "root_at_origin": true,
+    "shell_bounds_world_ok": false,
+    "height_lidar_ok": true,
+    "zero_neighbor_collisions": true,
+    "all_images_packed": true,
+    "all_lights_invisible": true,
+    "zero_leaked_cameras": true,
+    "zero_leaked_fonts": true,
+    "zero_external_libraries": true,
+    "zero_stray_objects": true,
+    "zero_nan_verts": true,
+    "glazing_zero_blocked": false,
+    "sat_zero_inter": false,
+    "sat_zero_intra": false
+  },
+  "PASS_ALL": false
+}
