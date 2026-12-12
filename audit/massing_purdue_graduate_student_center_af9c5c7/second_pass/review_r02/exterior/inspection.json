@@ -1,0 +1,23 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\pgsc\\modular\\buildings\\massing_purdue_graduate_student_center_af9c5c7_r02_final.blend",
+  "asset_sha256": "1a600677440b18174a498e7fe7dc8e0cb49789cffd761aba67d3e6a4ce33f25a",
+  "collection": "Asset_massing_purdue_graduate_student_center_af9c5c7",
+  "object_count": 84,
+  "mesh_objects": 49,
+  "bounds_min": [
+    -17.043720245361328,
+    -13.962532997131348,
+    0.0
+  ],
+  "bounds_max": [
+    15.634297370910645,
+    13.577221870422363,
+    4.058533191680908
+  ],
+  "size_m": [
+    32.678016662597656,
+    27.53975486755371,
+    4.058533191680908
+  ],
+  "blender": "5.3.0"
+}
