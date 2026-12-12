@@ -1,7 +1,7 @@
 # Windsor Halls — r03 change log (responds to review_r02, score 7.95: ext 7.3 / int 8.6)
 
 - Asset: `modular/buildings/massing_windsor_halls_80aeb51.blend`
-- Recovered local r03 draft. Blender 5.3 reopened the 17,808,284-byte library, SHA-256 `95ef156233051123f18869686305285d310ccce410482e2f24a02cd7aacef7aa`. The previous note referred to an earlier save. The original source files and local draft were preserved. A fresh render set is being generated for independent review.
+- Recovered local r03 draft. Blender 5.3 reopened the 17,808,284-byte library, SHA-256 `95ef156233051123f18869686305285d310ccce410482e2f24a02cd7aacef7aa`. The previous note referred to an earlier save. The original source files and local draft were preserved. All 41 views were regenerated in Blender 5.3 from this exact save for independent review.
 - Preserved: scene `Building_massing_windsor_halls_80aeb51`, collection `Asset_massing_windsor_halls_80aeb51`, root `AssetRoot_massing_windsor_halls_80aeb51` at the origin, the 8 mesh names, the local frame and the hall cores (Wood/Warren/Vawter), and the GIS footprint placement.
 - r02 had no change log. This file also covers that gap.
 
