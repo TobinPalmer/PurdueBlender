@@ -95,6 +95,8 @@ for side,xface,xback,peak in [('west',295.25,301.95,7.87),('east',308.65,301.95,
  facade(side+' dormer face','x',xface,ylo,yhi,base,eave,[(ym,1.35,5.28,6.34)])
  obj(side+' dormer triangle',[(xface,ylo,eave),(xface,yhi,eave),(xface,ym,peak)],[(0,1,2)],siding)
  obj(side+' dormer roof',[(xface,ylo-.12,eave),(xback,ylo-.12,eave),(xback,ym,peak),(xface,ym,peak),(xface,yhi+.12,eave),(xback,yhi+.12,eave)],[(0,1,2,3),(3,2,5,4)],roof)
+ for yy in (ylo,yhi):
+  box(side+' dormer side', (xface+xback)/2,yy,(base+eave)/2,abs(xface-xback),.12,eave-base,siding)
  for yy in (ylo,yhi): box(side+' dormer corner',xface,yy,5.8,.14,.12,1.45,trim)
 # North cellar bulkhead based on lidar, with sloped paired covers.
 obj('north cellar bulkhead',[(299.5,156.4,.05),(301.5,156.4,.05),(301.5,159,.05),(299.5,159,.05),(299.5,156.4,1.55),(301.5,156.4,1.55),(301.5,159,.3),(299.5,159,.3)],[(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(4,5,6,7)],foundation)
@@ -136,7 +138,9 @@ for x in (300.12,301.48):
 # Sloping handrails run along the enclosed flight.
 for x in (300.22,301.38):
  rail=box('sloping stair handrail',x,153.89,3.15,.07,4.65,.08,wood)
- rail.rotation_euler.x=math.atan2(3.0,3.38)
+ 
+ for v in rail.data.vertices: v.co -= Vector((x,153.89,3.15))
+ rail.location=(x,153.89,3.15); rail.rotation_euler.x=math.atan2(3.0,3.38)
 # Landing bridges the stair head and a continuous guarded opening.
 box('upper landing',300.75,155.85,3.85,1.2,.85,.12,wood)
 for x in (300.25,301.35):

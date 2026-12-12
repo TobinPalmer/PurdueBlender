@@ -1,7 +1,7 @@
 # Moosehead Lounge — revision r02
 
 Asset: `modular/buildings/massing_the_moosehead_lounge_f81529e.blend`  
-SHA-256: `c977de1184dff8c12a45072f6f84f2311b51f9cedc4aa4bf583044f236f6571c`
+SHA-256: `8891c1db6c0e88bd235c0b2198dddd5d4d5b0f83791f59142abc3396a140163d`
 
 Built with Windows Blender 5.3.1 using `build.py`; it preserves the r01 campus-coordinate frame, scene and exported collection. `render.py` and `views.py` reopen the saved file and add temporary review cameras and lighting without saving them. R01 evidence remains intact.
 
