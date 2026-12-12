@@ -4,14 +4,15 @@
 # rebuilds the exterior from research/second_pass/buildings/lawson_hall/facade_schedule.md and saves compressed.
 # Run:  python audit/second_pass_rossen_next30/tools/run_blender.py --building lawson_hall -- --python <abs path of this file>
 import bpy, sys, os, json, hashlib, math, importlib
+from pathlib import Path
 
-WC = r"C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\PurdueBlender-next30"
+WC = str(Path(__file__).resolve().parents[2])
 SP = os.path.join(WC, "modular", "buildings", "second_pass")
 if SP not in sys.path:
     sys.path.insert(0, SP)
-REV = os.environ.get("LWSN_REV", "r01")
+REV = os.environ.get("LWSN_REV", "r04")
 LIB = os.environ.get("LWSN_LIB", "build_lawson_hall_lib")
-BASE = r"C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\lawson_hall\assets\base_7a190341cef8.blend"
+BASE = os.environ.get("LWSN_BASE", os.path.join(WC, "base_7a190341cef8.blend"))
 BASE_SHA = "7a190341cef8c612672c6460850abddfd0f4b1b45165ef9dcbd4e41b1e5cc0eb"
 OUT = os.environ.get("LWSN_OUT", os.path.join(WC, "modular", "buildings", "lawson_hall.blend"))
 REPORT = os.environ.get("LWSN_REPORT", os.path.join(WC, "audit", "lawson_hall", "second_pass", REV, "build_report.json"))
@@ -215,6 +216,11 @@ for o in sorted((o for o in interior if o.type in ("MESH", "CURVE", "FONT")), ke
         bpy.context.view_layer.update()
         REP["raised_below_grade"].append({"name": o.name, "type": o.type, "parent": o.parent.name if o.parent else None,
                                           "hidden": bool(o.hide_render), "zmin_before": round(zmin, 3)})
+
+# Interior changes follow inherited-object audits and preserve the exterior shell.
+import build_lawson_hall_interiors_r04 as I
+I.build(coll, root, P1, P3, cut_slab, REP)
+bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
 
 # ------------------------------------------------------------------ save
 bpy.context.view_layer.update()

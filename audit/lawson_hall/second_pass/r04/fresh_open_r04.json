@@ -1,0 +1,368 @@
+{
+  "asset_sha256": "e063728774fe387af1d406f0c36f83754301dc9e8b32fb38006c4a65d784b175",
+  "blender": "5.3.0",
+  "scene": "Building_lawson_hall",
+  "collection": "Asset_lawson_hall",
+  "root_is_identity": true,
+  "active_meshes": 328,
+  "world_bounds": [
+    [
+      -26.0,
+      22.0
+    ],
+    [
+      -55.0,
+      52.0
+    ],
+    [
+      0.0,
+      19.25
+    ]
+  ],
+  "linked_libraries": [],
+  "external_images": [],
+  "unassigned_active_meshes": [],
+  "commons_opening_clear_below_5_4_m": [
+    {
+      "x": 6.2,
+      "y": -15.0,
+      "start_z": 6.85,
+      "object": "LWSN_R04_commons_carpet",
+      "z": 0.924
+    },
+    {
+      "x": 6.2,
+      "y": -10.0,
+      "start_z": 6.85,
+      "object": "LWSN_R04_commons_carpet",
+      "z": 0.924
+    },
+    {
+      "x": 6.2,
+      "y": -4.0,
+      "start_z": 6.85,
+      "object": "LWSN_R04_commons_carpet",
+      "z": 0.924
+    },
+    {
+      "x": 9.0,
+      "y": -15.0,
+      "start_z": 6.85,
+      "object": "LWSN_R04_commons_carpet",
+      "z": 0.924
+    },
+    {
+      "x": 9.0,
+      "y": -10.0,
+      "start_z": 6.85,
+      "object": "LWSN_R04_commons_carpet",
+      "z": 0.924
+    },
+    {
+      "x": 9.0,
+      "y": -4.0,
+      "start_z": 6.85,
+      "object": "LWSN_R04_commons_carpet",
+      "z": 0.924
+    },
+    {
+      "x": 12.8,
+      "y": -15.0,
+      "start_z": 6.85,
+      "object": "LWSN_R04_commons_carpet",
+      "z": 0.924
+    },
+    {
+      "x": 12.8,
+      "y": -10.0,
+      "start_z": 6.85,
+      "object": "LWSN_R04_commons_carpet",
+      "z": 0.924
+    },
+    {
+      "x": 12.8,
+      "y": -4.0,
+      "start_z": 6.85,
+      "object": "LWSN_R04_commons_carpet",
+      "z": 0.924
+    }
+  ],
+  "commons_stair": [
+    {
+      "x": 2.5,
+      "y": -19.96666666666667,
+      "start_z": 1.1624999999999999,
+      "object": "LWSN_R04_carpet",
+      "z": 1.0875
+    },
+    {
+      "x": 2.5,
+      "y": -19.700000000000003,
+      "start_z": 1.3499999999999999,
+      "object": "LWSN_R04_carpet",
+      "z": 1.275
+    },
+    {
+      "x": 2.5,
+      "y": -19.433333333333334,
+      "start_z": 1.5374999999999999,
+      "object": "LWSN_R04_carpet",
+      "z": 1.4625
+    },
+    {
+      "x": 2.5,
+      "y": -19.166666666666668,
+      "start_z": 1.7249999999999999,
+      "object": "LWSN_R04_carpet",
+      "z": 1.65
+    },
+    {
+      "x": 2.5,
+      "y": -18.900000000000002,
+      "start_z": 1.9124999999999999,
+      "object": "LWSN_R04_carpet",
+      "z": 1.8375
+    },
+    {
+      "x": 2.5,
+      "y": -18.633333333333333,
+      "start_z": 2.1,
+      "object": "LWSN_R04_carpet",
+      "z": 2.025
+    },
+    {
+      "x": 2.5,
+      "y": -18.366666666666667,
+      "start_z": 2.2875,
+      "object": "LWSN_R04_carpet",
+      "z": 2.2125
+    },
+    {
+      "x": 2.5,
+      "y": -18.1,
+      "start_z": 2.475,
+      "object": "LWSN_R04_carpet",
+      "z": 2.4
+    },
+    {
+      "x": 2.5,
+      "y": -17.833333333333336,
+      "start_z": 2.6625,
+      "object": "LWSN_R04_carpet",
+      "z": 2.5875
+    },
+    {
+      "x": 2.5,
+      "y": -17.566666666666666,
+      "start_z": 2.85,
+      "object": "LWSN_R04_carpet",
+      "z": 2.775
+    },
+    {
+      "x": 2.5,
+      "y": -17.3,
+      "start_z": 3.0375,
+      "object": "LWSN_R04_carpet",
+      "z": 2.9625
+    },
+    {
+      "x": 2.5,
+      "y": -17.033333333333335,
+      "start_z": 3.225,
+      "object": "LWSN_R04_carpet",
+      "z": 3.15
+    },
+    {
+      "x": 4.6,
+      "y": -19.96666666666667,
+      "start_z": 5.4750000000000005,
+      "object": "LWSN_R04_carpet",
+      "z": 5.4
+    },
+    {
+      "x": 4.6,
+      "y": -19.700000000000003,
+      "start_z": 5.2875000000000005,
+      "object": "LWSN_R04_carpet",
+      "z": 5.2125
+    },
+    {
+      "x": 4.6,
+      "y": -19.433333333333334,
+      "start_z": 5.1000000000000005,
+      "object": "LWSN_R04_carpet",
+      "z": 5.025
+    },
+    {
+      "x": 4.6,
+      "y": -19.166666666666668,
+      "start_z": 4.9125000000000005,
+      "object": "LWSN_R04_carpet",
+      "z": 4.8375
+    },
+    {
+      "x": 4.6,
+      "y": -18.900000000000002,
+      "start_z": 4.7250000000000005,
+      "object": "LWSN_R04_carpet",
+      "z": 4.65
+    },
+    {
+      "x": 4.6,
+      "y": -18.633333333333333,
+      "start_z": 4.5375000000000005,
+      "object": "LWSN_R04_carpet",
+      "z": 4.4625
+    },
+    {
+      "x": 4.6,
+      "y": -18.366666666666667,
+      "start_z": 4.3500000000000005,
+      "object": "LWSN_R04_carpet",
+      "z": 4.275
+    },
+    {
+      "x": 4.6,
+      "y": -18.1,
+      "start_z": 4.1625000000000005,
+      "object": "LWSN_R04_carpet",
+      "z": 4.0875
+    },
+    {
+      "x": 4.6,
+      "y": -17.833333333333336,
+      "start_z": 3.9750000000000005,
+      "object": "LWSN_R04_carpet",
+      "z": 3.9
+    },
+    {
+      "x": 4.6,
+      "y": -17.566666666666666,
+      "start_z": 3.7875000000000005,
+      "object": "LWSN_R04_carpet",
+      "z": 3.7125
+    },
+    {
+      "x": 4.6,
+      "y": -17.3,
+      "start_z": 3.6000000000000005,
+      "object": "LWSN_R04_carpet",
+      "z": 3.525
+    },
+    {
+      "x": 4.6,
+      "y": -17.033333333333335,
+      "start_z": 3.4125000000000005,
+      "object": "LWSN_R04_carpet",
+      "z": 3.3375
+    }
+  ],
+  "commons_portal_and_landings": {
+    "entry": [
+      {
+        "x": 2.5,
+        "y": -20.5,
+        "start_z": 1.1,
+        "object": "LWSN_SP_floor",
+        "z": 0.9
+      },
+      {
+        "x": 2.5,
+        "y": -20.3,
+        "start_z": 1.1,
+        "object": "LWSN_SP_floor",
+        "z": 0.9
+      },
+      {
+        "x": 2.5,
+        "y": -20.15,
+        "start_z": 1.1,
+        "object": "LWSN_SP_floor",
+        "z": 0.9
+      }
+    ],
+    "semicircle": [
+      {
+        "x": 1.75,
+        "y": -16.72,
+        "start_z": 3.3,
+        "object": "LWSN_R04_carpet",
+        "z": 3.15
+      },
+      {
+        "x": 2.5,
+        "y": -16.72,
+        "start_z": 3.3,
+        "object": "LWSN_R04_carpet",
+        "z": 3.15
+      },
+      {
+        "x": 3.55,
+        "y": -16.72,
+        "start_z": 3.3,
+        "object": "LWSN_R04_carpet",
+        "z": 3.15
+      },
+      {
+        "x": 4.6,
+        "y": -16.72,
+        "start_z": 3.3,
+        "object": "LWSN_R04_carpet",
+        "z": 3.15
+      },
+      {
+        "x": 5.38,
+        "y": -16.72,
+        "start_z": 3.3,
+        "object": "LWSN_R04_carpet",
+        "z": 3.15
+      }
+    ],
+    "arrival": [
+      {
+        "x": 4.6,
+        "y": -20.13,
+        "start_z": 5.57,
+        "object": "LWSN_R8_Floor_2_GIS_Outline_Slab",
+        "z": 5.4
+      },
+      {
+        "x": 4.6,
+        "y": -20.3,
+        "start_z": 5.57,
+        "object": "LWSN_R8_Floor_2_GIS_Outline_Slab",
+        "z": 5.4
+      },
+      {
+        "x": 4.6,
+        "y": -20.55,
+        "start_z": 5.57,
+        "object": "LWSN_R8_Floor_2_GIS_Outline_Slab",
+        "z": 5.4
+      }
+    ],
+    "gallery": [
+      {
+        "x": 0.7,
+        "y": -15.5,
+        "start_z": 5.59,
+        "object": "LWSN_R8_Floor_2_GIS_Outline_Slab",
+        "z": 5.4
+      },
+      {
+        "x": 0.7,
+        "y": -10.0,
+        "start_z": 5.59,
+        "object": "LWSN_R8_Floor_2_GIS_Outline_Slab",
+        "z": 5.4
+      },
+      {
+        "x": 0.7,
+        "y": -4.0,
+        "start_z": 5.59,
+        "object": "LWSN_R8_Floor_2_GIS_Outline_Slab",
+        "z": 5.4
+      }
+    ]
+  }
+}
