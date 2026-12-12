@@ -1,0 +1,493 @@
+{
+ "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\psyc02/modular/buildings/psychological_sciences.blend",
+ "asset_sha256": "8b07c1d8472ff3cd128ec1f0864dbb97a918b193c6f734d3d6812e77ba7c2be8",
+ "engine": "CYCLES CPU",
+ "samples": 6,
+ "world": "sp_render.setup_scene (uniform sky 0.6 + sun 2.6, Standard, exposure -0.4)",
+ "cameras": {
+  "m_events_e": {
+   "loc": [
+    58.045,
+    10.667,
+    1.6
+   ],
+   "target": [
+    33.718,
+    7.702,
+    6.542
+   ],
+   "lens_mm": 41.22,
+   "hfov_deg": 47.2,
+   "ortho_scale": null,
+   "roll_deg": 0.0,
+   "res": [
+    900,
+    676
+   ],
+   "note": "EVENTS-PSYC-2022 (Purdue Events place photo, main-block E face): camera solved from hand-read pixels, Z fixed 1.6 m, k1 -0.007, rms 0.42 px (measure_events_e.py solve_fix_Z); roll -0.02 deg ignored"
+  },
+  "c_e_windows": {
+   "loc": [
+    44.0,
+    9.0,
+    7.0
+   ],
+   "target": [
+    35.4,
+    9.0,
+    7.6
+   ],
+   "lens_mm": 35.0,
+   "hfov_deg": 54.4,
+   "ortho_scale": null,
+   "roll_deg": 0.0,
+   "res": [
+    900,
+    600
+   ],
+   "note": "close-up: E face narrow windows, blank recesses, sills, panel joints (EVENTS measured)"
+  },
+  "c_e_face": {
+   "loc": [
+    52.0,
+    6.0,
+    2.0
+   ],
+   "target": [
+    35.4,
+    6.0,
+    6.5
+   ],
+   "lens_mm": 30.0,
+   "hfov_deg": 61.9,
+   "ortho_scale": null,
+   "roll_deg": 0.0,
+   "res": [
+    900,
+    600
+   ],
+   "note": "close-up: main block east face (EVENTS-PSYC-2022 measured layout)"
+  },
+  "c_n_ribbons": {
+   "loc": [
+    12.0,
+    36.0,
+    8.0
+   ],
+   "target": [
+    12.0,
+    24.0,
+    8.0
+   ],
+   "lens_mm": 45.0,
+   "hfov_deg": 43.6,
+   "ortho_scale": null,
+   "roll_deg": 0.0,
+   "res": [
+    900,
+    600
+   ],
+   "note": "close-up: N face window rows and spandrel"
+  },
+  "m_w004": {
+   "loc": [
+    45.5,
+    35.2,
+    1.7
+   ],
+   "target": [
+    8.0,
+    19.3,
+    3.2
+   ],
+   "lens_mm": 31.2,
+   "hfov_deg": 60.0,
+   "ortho_scale": null,
+   "roll_deg": 0.0,
+   "res": [
+    900,
+    423
+   ],
+   "note": "w004 Building2.jpg: N face east part from the NE, eye level, heading ~247 deg (r02: farther back)"
+  },
+  "m_w001": {
+   "loc": [
+    -0.8,
+    46.0,
+    1.7
+   ],
+   "target": [
+    -5.0,
+    24.0,
+    8.5
+   ],
+   "lens_mm": 44.6,
+   "hfov_deg": 44.0,
+   "ortho_scale": null,
+   "roll_deg": 0.0,
+   "res": [
+    900,
+    619
+   ],
+   "note": "w001 psychmap: N face west part from the north (r02: x fitted to the flush F4/precast NW edge, framed higher)"
+  },
+  "c_stem_e": {
+   "loc": [
+    12.0,
+    -24.0,
+    2.0
+   ],
+   "target": [
+    -3.06,
+    -12.0,
+    6.0
+   ],
+   "lens_mm": 28.0,
+   "hfov_deg": 65.5,
+   "ortho_scale": null,
+   "roll_deg": 0.0,
+   "res": [
+    900,
+    600
+   ],
+   "note": "close-up: stem east face + vestibule + main block SW corner (r02 LiDAR wall)"
+  },
+  "c_lantern_slots": {
+   "loc": [
+    24.0,
+    29.0,
+    2.2
+   ],
+   "target": [
+    27.0,
+    24.0,
+    3.2
+   ],
+   "lens_mm": 35.0,
+   "hfov_deg": 54.4,
+   "ortho_scale": null,
+   "roll_deg": 0.0,
+   "res": [
+    900,
+    600
+   ],
+   "note": "close-up: F1 slots + lantern east part of N face"
+  },
+  "c_main_door": {
+   "loc": [
+    -8.0,
+    34.0,
+    1.7
+   ],
+   "target": [
+    -8.0,
+    24.0,
+    3.0
+   ],
+   "lens_mm": 32.0,
+   "hfov_deg": 58.7,
+   "ortho_scale": null,
+   "roll_deg": 0.0,
+   "res": [
+    900,
+    600
+   ],
+   "note": "close-up: north main entrance x=-8.0"
+  },
+  "c_s_face": {
+   "loc": [
+    16.0,
+    -20.0,
+    2.0
+   ],
+   "target": [
+    16.0,
+    -3.3,
+    6.5
+   ],
+   "lens_mm": 30.0,
+   "hfov_deg": 61.9,
+   "ortho_scale": null,
+   "roll_deg": 0.0,
+   "res": [
+    900,
+    600
+   ],
+   "note": "close-up: main block south face from the courtyard (estimate facade)"
+  },
+  "c_ne_corner": {
+   "loc": [
+    41.0,
+    29.5,
+    2.0
+   ],
+   "target": [
+    32.5,
+    22.0,
+    6.5
+   ],
+   "lens_mm": 28.0,
+   "hfov_deg": 65.5,
+   "ortho_scale": null,
+   "roll_deg": 0.0,
+   "res": [
+    900,
+    600
+   ],
+   "note": "close-up: NE corner pier, NE door, NE strip"
+  },
+  "m_peirce_p1": {
+   "loc": [
+    -56.0,
+    -37.0,
+    1.6
+   ],
+   "target": [
+    -26.047,
+    -35.954,
+    2.909
+   ],
+   "lens_mm": 22.6,
+   "hfov_deg": 77.1,
+   "ortho_scale": null,
+   "roll_deg": 0.0,
+   "res": [
+    900,
+    599
+   ],
+   "note": "PEIRCE-P1 (Purdue Events Peirce Hall photo 2022): research-lead camera position (-56,-37,1.6), heading 88 deg; focal 470.6 px (HFOV 77 deg) and pitch +2.5 deg fitted by hand to the F4 SW/SE top corners (orig px 77,102 / 135,142) = ESTIMATE; Peirce Hall is not modelled, so compare only the PSYC stem W face / F4 brick at the left"
+  },
+  "m_k7006": {
+   "loc": [
+    0.5,
+    50.0,
+    1.6
+   ],
+   "target": [
+    -3.0,
+    24.0,
+    7.0
+   ],
+   "lens_mm": 35.0,
+   "hfov_deg": 54.4,
+   "ortho_scale": null,
+   "roll_deg": 0.0,
+   "res": [
+    900,
+    684
+   ],
+   "note": "k7_006 buildfr.jpg: N face from Third Street (r02: x re-fitted to the NW edge)"
+  },
+  "m_s7001": {
+   "loc": [
+    -82.0,
+    -16.0,
+    1.7
+   ],
+   "target": [
+    -24.0,
+    6.0,
+    6.0
+   ],
+   "lens_mm": 50.0,
+   "hfov_deg": 39.6,
+   "ortho_scale": null,
+   "roll_deg": 0.0,
+   "res": [
+    900,
+    647
+   ],
+   "note": "s7_001 1995 QuickTake: from the WSW across the lawn (r02: tighter lens)"
+  },
+  "m_k7005_north_elev": {
+   "loc": [
+    0.0,
+    120.0,
+    9.0
+   ],
+   "target": [
+    0.0,
+    0.0,
+    9.0
+   ],
+   "lens_mm": null,
+   "hfov_deg": null,
+   "ortho_scale": 84.0,
+   "roll_deg": 0.0,
+   "res": [
+    900,
+    442
+   ],
+   "note": "k7_005 cartoon: north elevation (orthographic)"
+  },
+  "m_ortho_roof": {
+   "loc": [
+    0.0,
+    0.0,
+    120.0
+   ],
+   "target": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lens_mm": null,
+   "hfov_deg": null,
+   "ortho_scale": 92.0,
+   "roll_deg": 0.0,
+   "res": [
+    900,
+    587
+   ],
+   "note": "PSYC-ORT-1: top orthographic x -46..46, y -30..30"
+  },
+  "c_e_vestibule": {
+   "loc": [
+    7.0,
+    -13.0,
+    1.7
+   ],
+   "target": [
+    -1.0,
+    -18.5,
+    2.0
+   ],
+   "lens_mm": 30.0,
+   "hfov_deg": 61.9,
+   "ortho_scale": null,
+   "roll_deg": 0.0,
+   "res": [
+    900,
+    600
+   ],
+   "note": "close-up: east vestibule storefront (PSYC-V1 colour)"
+  },
+  "c_n_door_lettering": {
+   "loc": [
+    -9.1,
+    27.0,
+    1.65
+   ],
+   "target": [
+    -9.1,
+    23.4,
+    1.65
+   ],
+   "lens_mm": 35.0,
+   "hfov_deg": 54.4,
+   "ortho_scale": null,
+   "roll_deg": 0.0,
+   "res": [
+    900,
+    600
+   ],
+   "note": "close-up: PSYC-V1 lettering + gold slash on the north main door west leaf (r02, research answer 3; size/position estimate)"
+  },
+  "c_nw_corner": {
+   "loc": [
+    -30.0,
+    40.0,
+    2.0
+   ],
+   "target": [
+    -12.0,
+    21.0,
+    9.0
+   ],
+   "lens_mm": 30.0,
+   "hfov_deg": 61.9,
+   "ortho_scale": null,
+   "roll_deg": 0.0,
+   "res": [
+    900,
+    600
+   ],
+   "note": "close-up: NW returns, west brick and 4th-floor west face (r02)"
+  },
+  "c_west_wing": {
+   "loc": [
+    -52.0,
+    12.0,
+    2.0
+   ],
+   "target": [
+    -38.9,
+    8.0,
+    3.5
+   ],
+   "lens_mm": 30.0,
+   "hfov_deg": 61.9,
+   "ortho_scale": null,
+   "roll_deg": 0.0,
+   "res": [
+    900,
+    600
+   ],
+   "note": "close-up: west wing west face + fascia, brick main block behind"
+  },
+  "c_f4_split": {
+   "loc": [
+    42.0,
+    -30.0,
+    32.0
+   ],
+   "target": [
+    8.0,
+    6.0,
+    14.0
+   ],
+   "lens_mm": 35.0,
+   "hfov_deg": 54.4,
+   "ortho_scale": null,
+   "roll_deg": 0.0,
+   "res": [
+    900,
+    600
+   ],
+   "note": "close-up from the SE, elevated: 4th floor light east part with the south-wall door, brick west part + penthouse, stem shaft (r02, EARCH-2617/2618/2621 reading)"
+  },
+  "m_earch2618": {
+   "loc": [
+    58.861,
+    -1375.546,
+    379.884
+   ],
+   "target": [
+    12.328,
+    5.201,
+    26.748
+   ],
+   "lens_mm": 683.479,
+   "hfov_deg": 3.0,
+   "ortho_scale": null,
+   "roll_deg": -0.506,
+   "res": [
+    900,
+    582
+   ],
+   "note": "EARCH-2618 2007 aerial from the S (lead crop EARCH-2618_2007_psyc_sw2_crop_x3p5.jpg): camera ESTIMATE from fit_aerial_cams.py solve, 9 hand-read points, rms 5.45 px / max 11.44 px (research/aerial_cam_fits.json)"
+  },
+  "m_earch2621": {
+   "loc": [
+    178.278,
+    165.173,
+    82.847
+   ],
+   "target": [
+    25.63,
+    0.867,
+    7.59
+   ],
+   "lens_mm": 108.749,
+   "hfov_deg": 18.8,
+   "ortho_scale": null,
+   "roll_deg": -3.805,
+   "res": [
+    900,
+    612
+   ],
+   "note": "EARCH-2621 2007 aerial from the NE (lead crop EARCH-2621_psyc_ne_crop_x2.jpg): camera ESTIMATE from fit_aerial_cams.py solve, 9 hand-read points, rms 6.65 px / max 8.69 px (research/aerial_cam_fits.json)"
+  }
+ },
+ "skipped_unknown": []
+}

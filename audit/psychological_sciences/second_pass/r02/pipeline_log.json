@@ -1,0 +1,30 @@
+{
+ "rev": "r02",
+ "started": "2026-12-11T20:36:43",
+ "stages": {
+  "build": {
+   "seconds": 0.8,
+   "exit": 0
+  },
+  "fresh_open": {
+   "seconds": 0.0,
+   "exit": 0
+  },
+  "sp_render": {
+   "seconds": 111.3,
+   "exit": 0
+  },
+  "matched": {
+   "seconds": 262.8,
+   "exit": 0
+  }
+ },
+ "asset": {
+  "path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\psyc02/modular/buildings/psychological_sciences.blend",
+  "sha256": "8b07c1d8472ff3cd128ec1f0864dbb97a918b193c6f734d3d6812e77ba7c2be8",
+  "size_bytes": 570119,
+  "cache_copy": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\cache\\psychological_sciences\\assets\\r02_8b07c1d8472f.blend",
+  "cache_copy_sha256": "8b07c1d8472ff3cd128ec1f0864dbb97a918b193c6f734d3d6812e77ba7c2be8"
+ },
+ "finished": "2026-12-11T20:42:58"
+}
