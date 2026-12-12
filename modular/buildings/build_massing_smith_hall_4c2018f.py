@@ -45,7 +45,7 @@ def window(axis,pos,c,width,lo,hi,spandrel=0):
  for zz in (lo,hi,(lo+hi-spandrel)/2):b('Bronze frames',c,0,zz,width,.10,.07)
  b('Bronze frames',c,0,z,.055,.1,hi-lo)
  if spandrel:b('Wing spandrel' if spandrel>.8 else 'Bronze frames',c,0,hi-spandrel/2,width-.1,.085,spandrel)
- b('Buff limestone',c,0,lo-.065,width+.16,.42,.13)
+ b('Buff limestone',c,0,max(.065,lo-.065),width+.16,.42,.13)
 def facade(axis,pos,start,end,h,centers,levels,doors=(),extra=()):
  op=list(extra)
  for c in centers:
@@ -70,8 +70,8 @@ for z in (1.42,1.68,8.63,8.97):box('Buff limestone',-267.43,-411.70,z,36.5,.42,.
 for x in (-285.3,-278.5,-269.7,-265.1,-256.5,-249.5):box('Red brown brick',x,-411.51,5.0,.45,.25,7.2);box('Buff limestone',x,-411.47,8.4,.65,.40,.45)
 # side clerestories and south wall
 ys=[-414.2,-417,-419.8,-424.6,-427.4,-430.2]
-for x in (-285.62,-249.24):facade('y',x,-432.89,-411.73,9.1,ys,[(6.05,8.13,1.55,0)])
-facade('x',-432.89,-285.62,-249.24,9.1,xs,[(5.60,7.98,1.55,0)])
+for x in (-285.62,-249.24):facade('y',x,-432.89,-411.73,9.1,ys,[(6.05,8.13,1.55,0)], extra=[(-423.1,-420.9,0,3.0)])
+facade('x',-432.89,-285.62,-249.24,9.1,xs,[(5.60,7.98,1.55,0)], extra=[(-268.5,-266.3,0,3.0)])
 hip(-287.12,-247.50,-434.38,-410.85,8.95,14.87,-276,-256.8,-423.13,'Terracotta roof')
 for x in (-271.8,-262.3):box('Bronze frames',x,-428.2,12.9,3.8,3.3,.76);box('Membrane roof',x,-428.2,13.31,4,3.5,.15)
 # 1950 side wings, U-shaped frontage.
@@ -116,6 +116,9 @@ for i in range(20):box('Slate',-283+2.6*(i/20),-422,1.0+i*.19,1.0,2.0,.15)
 box('Metal',-282.5,-423.15,3.1,.08,.08,3.7)
 box('Metal',-280.4,-423.15,3.1,.08,.08,3.7)
 box('Metal',-281.45,-423.15,3.35,2.2,.08,.08)
+# Interior-facing painted wall surfaces.
+box('Interior warm plaster',-305.48,-421,3.0,.06,33,4.0)
+box('Interior warm plaster',-307.02,-459.3,3.5,.06,40,5.0)
 # Auditorium 108: 15 stepped rows, 14 seats except 205-seat abbreviated final row.
 for i in range(15):
  x=-304.0+i*.91; z=.99+i*.055
