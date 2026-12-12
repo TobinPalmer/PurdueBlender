@@ -1,0 +1,9 @@
+{
+  "id": "massing_kappa_sigma_c1b36ec",
+  "sha256": "a23a9b8de937eaa8502b8dcc64aa6714a32fe833a3b76a59573db4ab6e8582f9",
+  "version": "5.3.1",
+  "objects": 2725,
+  "libraries": 0,
+  "unpacked_images": [],
+  "check": "Factory startup reopen of the saved modular asset. Collection and dependency checks only."
+}
