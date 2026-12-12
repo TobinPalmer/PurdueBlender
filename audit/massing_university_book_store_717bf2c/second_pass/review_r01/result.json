@@ -1,0 +1,41 @@
+{
+  "asset_sha256": "6c8adbd5a55419e12e626e2c3c72c0077cf1aff34a37914090eccc5ed9f99924",
+  "exterior_score": 5.0,
+  "interior_score": 4.5,
+  "score": 4.5,
+  "score_definition": "minimum of exterior and interior scores",
+  "target_score": 7.0,
+  "passed_7": false,
+  "accepted": false,
+  "criteria": {
+    "exterior": [
+      {"criterion":"identity, silhouette and footprint", "score":1.4,"max_score":2,"evidence":"recognizable chamfered corner and stepped wings; rectangle-based outline rather than surveyed polygon"},
+      {"criterion":"facades and openings", "score":0.9,"max_score":3,"evidence":"S01/S02/S06/S07 versus entrance and northwest: misplaced, simplified openings and entrance; flat, dark glazing"},
+      {"criterion":"architectural details and materials", "score":0.8,"max_score":2,"evidence":"standing-seam ribs project free of awning slopes; flat brick, generic frieze and small signage"},
+      {"criterion":"roof and rear", "score":0.9,"max_score":1.5,"evidence":"stepped roof, cupola, chimney and four HVAC blocks present; fewer than documented units, simplified heights and forms"},
+      {"criterion":"asset integrity and evidence", "score":1.0,"max_score":1.5,"evidence":"clean reopen, hash and collection verified; no external image paths; hidden rear and eastern frontage remain uncertain"}
+    ],
+    "interior": [
+      {"criterion":"spatial layout and circulation", "score":1.1,"max_score":2.5,"evidence":"large hall and column spine present, but annex is empty and upper floor lacks stair"},
+      {"criterion":"source-matched furnishing and functions", "score":1.2,"max_score":3,"evidence":"S17/S22-S27 show dense, varied displays, checkout and portal; model uses sparse schematic shelves and racks"},
+      {"criterion":"openings and connection to exterior", "score":0.5,"max_score":1.5,"evidence":"storefront panes appear opaque; entrance and showcase lack source-backed depth and interior detail"},
+      {"criterion":"surfaces and lighting", "score":0.8,"max_score":1.5,"evidence":"ceiling, simple troffers and floor zones exist, but lacks observed grid and finished material detail; review lights added"},
+      {"criterion":"evidence and unresolved spaces", "score":0.9,"max_score":1.5,"evidence":"retail photo sources are substantive but back-of-house and east upper floor are undocumented and unverified"}
+    ]
+  },
+  "findings": [
+    "Awning seams rise as detached rods above canopy surfaces, visibly unlike standing seam metal in S06-S08.",
+    "West entrance positions and display opening schedule depart from S01-S03 and the dossier; south entry lacks the deep splayed vestibule and full-width steps, while display panes appear opaque.",
+    "Brick, EIFS framing, signage and lantern are simplified; roof plant is sparse against S11/S16.",
+    "Interior is sparse and schematic compared with S17/S22-S27, with an empty annex, rudimentary fixtures and no observed source-matched showcase totem, postal alcove, or convincing checkout.",
+    "The east upper floor has no stair; connection and circulation require further verification. Rear and annex details must remain explicitly uncertain."
+  ],
+  "targeted_fixes": [
+    "Place canopy ribs directly on correctly sloped panels; match per-bay panel counts, soffits, fascia and supported end cheeks.",
+    "Rebuild west and south openings to the sourced bay schedule, including recessed glazed doors, splayed south vestibule, full-width steps and transparent turret/display glazing.",
+    "Match brick bond, serif signage, molded frieze/pilasters, turret clerestory and roof plant to S01-S08/S11/S16; conform perimeter to the documented polygon.",
+    "Develop a denser source-matched retail hall with varied merchandise, checkout, blue textbook portal, showcase and postal alcove; furnish annex only to evidenced or clearly estimated level.",
+    "Provide a plausible documented service stair and verify usable connections; preserve evidence gaps and do not invent rear openings."
+  ],
+  "evidence": {"sources":"../sources/ and ../../../..\/research/second_pass/buildings/massing_university_book_store_717bf2c/", "renders":["exterior_southwest.png","exterior_northwest.png","exterior_southeast.png","entrance.png","roof.png","interior_main.png","interior_textbooks.png","interior_annex.png","cutaway.png"], "geometry":"geometry.json", "note":"Fresh review-only lights and cameras; cutaway hides roof and ceiling in memory. No asset save. Scores are independent visual judgments, not calculated geometric certification."}
+}
