@@ -1,0 +1,9 @@
+{
+  "id": "massing_the_moosehead_lounge_f81529e",
+  "sha256": "1f6578d52277b328c658a404b624ef3b597e947cc6fc616767b2bcba189238b5",
+  "version": "5.3.1",
+  "objects": 856,
+  "libraries": 0,
+  "unpacked_images": [],
+  "check": "Factory startup reopen of the saved modular asset. Collection and dependency checks only."
+}
