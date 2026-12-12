@@ -1,0 +1,327 @@
+[
+  {
+    "target": [
+      -1,
+      35.65,
+      8.92
+    ],
+    "hit": "Exterior | northwest silver entrance surround",
+    "location": [
+      -0.973,
+      35.565,
+      8.9
+    ]
+  },
+  {
+    "target": [
+      -1,
+      35.5,
+      8.92
+    ],
+    "hit": "Exterior | northwest silver entrance surround",
+    "location": [
+      -0.973,
+      35.414,
+      8.9
+    ]
+  },
+  {
+    "target": [
+      -1,
+      35.3,
+      8.92
+    ],
+    "hit": "Exterior | parapet coping",
+    "location": [
+      -1.034,
+      35.409,
+      8.945
+    ]
+  },
+  {
+    "target": [
+      -1,
+      35.1,
+      8.92
+    ],
+    "hit": "Exterior | parapet coping",
+    "location": [
+      -1.093,
+      35.401,
+      8.99
+    ]
+  },
+  {
+    "target": [
+      -1,
+      34.9,
+      8.92
+    ],
+    "hit": "Exterior | parapet coping",
+    "location": [
+      -1.093,
+      35.202,
+      8.99
+    ]
+  },
+  {
+    "target": [
+      1,
+      35.65,
+      8.92
+    ],
+    "hit": "Exterior | northwest silver entrance surround",
+    "location": [
+      1.029,
+      35.565,
+      8.9
+    ]
+  },
+  {
+    "target": [
+      1,
+      35.5,
+      8.92
+    ],
+    "hit": "Exterior | parapet coping",
+    "location": [
+      1.027,
+      35.42,
+      8.901
+    ]
+  },
+  {
+    "target": [
+      1,
+      35.3,
+      8.92
+    ],
+    "hit": "Exterior | parapet coping",
+    "location": [
+      0.959,
+      35.42,
+      8.948
+    ]
+  },
+  {
+    "target": [
+      1,
+      35.1,
+      8.92
+    ],
+    "hit": "Exterior | parapet coping",
+    "location": [
+      0.898,
+      35.401,
+      8.99
+    ]
+  },
+  {
+    "target": [
+      1,
+      34.9,
+      8.92
+    ],
+    "hit": "Exterior | parapet coping",
+    "location": [
+      0.898,
+      35.202,
+      8.99
+    ]
+  },
+  {
+    "target": [
+      3,
+      35.65,
+      8.92
+    ],
+    "hit": "Exterior | northwest silver entrance surround",
+    "location": [
+      3.032,
+      35.565,
+      8.9
+    ]
+  },
+  {
+    "target": [
+      3,
+      35.5,
+      8.92
+    ],
+    "hit": "Exterior | northwest silver entrance surround",
+    "location": [
+      3.032,
+      35.414,
+      8.9
+    ]
+  },
+  {
+    "target": [
+      3,
+      35.3,
+      8.92
+    ],
+    "hit": "Exterior | NW projection brick walls",
+    "location": [
+      3.091,
+      35.055,
+      8.863
+    ]
+  },
+  {
+    "target": [
+      3,
+      35.1,
+      8.92
+    ],
+    "hit": "Exterior | parapet coping",
+    "location": [
+      3.002,
+      35.095,
+      8.919
+    ]
+  },
+  {
+    "target": [
+      3,
+      34.9,
+      8.92
+    ],
+    "hit": "Exterior | parapet coping",
+    "location": [
+      2.928,
+      35.094,
+      8.965
+    ]
+  },
+  {
+    "target": [
+      5,
+      35.65,
+      8.92
+    ],
+    "hit": "Exterior | northwest silver entrance surround",
+    "location": [
+      5.034,
+      35.565,
+      8.9
+    ]
+  },
+  {
+    "target": [
+      5,
+      35.5,
+      8.92
+    ],
+    "hit": "Exterior | northwest silver entrance surround",
+    "location": [
+      5.034,
+      35.414,
+      8.9
+    ]
+  },
+  {
+    "target": [
+      5,
+      35.3,
+      8.92
+    ],
+    "hit": "Exterior | NW projection brick walls",
+    "location": [
+      5.095,
+      35.064,
+      8.865
+    ]
+  },
+  {
+    "target": [
+      5,
+      35.1,
+      8.92
+    ],
+    "hit": "Exterior | parapet coping",
+    "location": [
+      4.999,
+      35.104,
+      8.921
+    ]
+  },
+  {
+    "target": [
+      5,
+      34.9,
+      8.92
+    ],
+    "hit": "Exterior | parapet coping",
+    "location": [
+      4.919,
+      35.103,
+      8.967
+    ]
+  },
+  {
+    "target": [
+      7,
+      35.65,
+      8.92
+    ],
+    "hit": "Exterior | northwest silver entrance surround",
+    "location": [
+      7.037,
+      35.565,
+      8.9
+    ]
+  },
+  {
+    "target": [
+      7,
+      35.5,
+      8.92
+    ],
+    "hit": "Exterior | northwest silver entrance surround",
+    "location": [
+      7.037,
+      35.414,
+      8.9
+    ]
+  },
+  {
+    "target": [
+      7,
+      35.3,
+      8.92
+    ],
+    "hit": "Exterior | NW projection brick walls",
+    "location": [
+      7.059,
+      35.164,
+      8.888
+    ]
+  },
+  {
+    "target": [
+      7,
+      35.1,
+      8.92
+    ],
+    "hit": "Exterior | parapet coping",
+    "location": [
+      6.995,
+      35.112,
+      8.923
+    ]
+  },
+  {
+    "target": [
+      7,
+      34.9,
+      8.92
+    ],
+    "hit": "Exterior | parapet coping",
+    "location": [
+      6.909,
+      35.112,
+      8.969
+    ]
+  }
+]

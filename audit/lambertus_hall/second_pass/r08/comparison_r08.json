@@ -1,0 +1,20 @@
+{
+  "blender": "5.3.0",
+  "r07_sha256": "8ca98ad1bf8d2ee2c8aa38497a43d2869b921c6b20f61d00485a099fbe47e1c6",
+  "r08_sha256": "b7421164bd8cb62b0309ddc696d52ac24796260f6c980b534cabcc2466583cea",
+  "added_meshes": [],
+  "removed_meshes": [],
+  "changed_raw_mesh_geometry": [
+    "High-bay | round high-bay pendants"
+  ],
+  "changed_evaluated_mesh_geometry": [
+    "High-bay | round high-bay pendants"
+  ],
+  "changed_material_slots": [
+    "Exterior | parapet coping"
+  ],
+  "deck_surface_overlap_pairs": {
+    "High-bay | exposed roof beams": 516
+  },
+  "limits": "Mesh signatures use world-space vertices rounded to six decimals and polygon indices. Material values, shader nodes and lighting are outside the comparison. Surface contacts indicate intersecting faces among tested objects. They do not establish design intent or exclude complete containment."
+}

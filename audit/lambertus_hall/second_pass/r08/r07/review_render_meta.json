@@ -1,0 +1,93 @@
+{
+  "asset_sha256": "8ca98ad1bf8d2ee2c8aa38497a43d2869b921c6b20f61d00485a099fbe47e1c6",
+  "engine": "CYCLES",
+  "samples": 8,
+  "lighting": "Saved asset lights, daylight world and sun",
+  "cameras": {
+    "north_webcam_pose": {
+      "location": [
+        -21.0,
+        100.0,
+        24.0
+      ],
+      "target": [
+        7.3,
+        20.0,
+        10.0
+      ],
+      "lens_mm": 49,
+      "resolution": [
+        1030,
+        650
+      ]
+    },
+    "east_cycles": {
+      "location": [
+        82,
+        11.0,
+        11.0
+      ],
+      "target": [
+        10.0,
+        0.0,
+        9.9
+      ],
+      "lens_mm": 31,
+      "resolution": [
+        1120,
+        650
+      ]
+    },
+    "west_cycles": {
+      "location": [
+        -65,
+        16.0,
+        16.0
+      ],
+      "target": [
+        9.0,
+        0.0,
+        9.5
+      ],
+      "lens_mm": 30,
+      "resolution": [
+        1120,
+        650
+      ]
+    },
+    "high_bay_cross": {
+      "location": [
+        9.8,
+        12,
+        1.75
+      ],
+      "target": [
+        0,
+        1,
+        4.6
+      ],
+      "lens_mm": 17,
+      "resolution": [
+        950,
+        630
+      ]
+    },
+    "east_alcove": {
+      "location": [
+        17.3,
+        11.2,
+        1.45
+      ],
+      "target": [
+        25.1,
+        40.2,
+        1.45
+      ],
+      "lens_mm": 16,
+      "resolution": [
+        650,
+        850
+      ]
+    }
+  }
+}
