@@ -1,0 +1,12 @@
+# Potter Engineering r06
+
+Saved asset SHA-256 `2bbfb6f826ffec17d876d42d813537371b4b4954dfa79d80065bc54ab221d346`. Built and independently reopenable in Windows Blender 5.3.0. [Fresh-open geometry checks](fresh_open.json).
+
+- Set upper edge slabs behind the recessed north, east and south cladding and added low, continuous cream sills that meet the fins beneath the windows. The r05 view exposed the projecting slab edges as grey rectangles under the openings. Opening dimensions, counts and outer fin coordinates still match the source measurements. [Archives exterior](../sources/archives_166_potter_ne_entrance.jpg) and [r05 north close-up](../review_r05/north_precise.jpg).
+- Shifted the modeled ramp east of the south projection while retaining its parapet and rail construction. The fresh-open probe measures the west ramp edge at x = 25.63 m against the projection's east wall at x = 25.40 m. Its precise path and the southeast entrance forecourt grade remain estimates. [Civil plan p. 67](../sources/study2016_p067_civil_and_p271_minutes.jpg) and [2016 renovation study](https://engineering.purdue.edu/~frosch/Renderings/Masterplans/POTR%20Study.pdf#page=60).
+- Extended the Room 254 waffle field to its registered room envelope. Added penthouse wall/landing fixture geometry and a view facing the top of 4S04. Captured the NE tower from the lower flight itself. [Second-floor plan](../sources/plan2016_second_registered_local.jpg) and [2016 lab photo sheet](../sources/study2016_potr_labs_interior_sheet.jpg).
+- Reshaped the SMART Lab pool as a dry, fabric-lined, clipped-corner assembly with a separate rounded perimeter frame. Matched blue mosaic liner and added finer netting. Reworked the lounge seating with separate cushions, arms, inclined backs and legs. Malott Commons furniture details and exact placement are estimates because the public sources document the room's use without a clear furniture view. [SMART Lab photo sheet](../sources/smartlab_potr141_interior_sheet.jpg) and [2016 civil plan and meeting minutes](../sources/study2016_p067_civil_and_p271_minutes.jpg).
+
+Pending independent review. The grade-controlled entrance thresholds and building-library footprint preserve the prior local coordinate frame.
+
+The original 4S04 camera intersected equipment. Its unusable image was excluded. See the independent review for the corrected camera. The south ramp clears the wall but its lower approach still requires a usable entry.
