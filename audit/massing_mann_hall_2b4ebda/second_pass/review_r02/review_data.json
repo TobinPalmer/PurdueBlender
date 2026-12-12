@@ -1,0 +1,309 @@
+{
+  "building_id": "massing_mann_hall_2b4ebda",
+  "asset_path": "modular/buildings/massing_mann_hall_2b4ebda.blend",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "revision": "r02",
+  "asset_sha256": "37abae2fcdd325d547e959cbe8fb6eb606fd584cc46cc294fc9423fdf656ae8b",
+  "reviewer": "Independent Mann Hall visual reviewer (separate from the builder)",
+  "reviewed_at": "2026-12-12T01:43:00+00:00",
+  "evidence": [
+    "../sources/",
+    "../reference_index.json",
+    "reopen.json",
+    "review_views.json",
+    "elevator_probe.json",
+    "../revision_r02/audit_report.json",
+    "../revision_r02/model_change_notes.md",
+    "../../../../research/second_pass/buildings/massing_mann_hall_2b4ebda/interior_layout.md"
+  ],
+  "reviewed_views": {
+    "independent": [
+      "new_landing_from_door.jpg",
+      "new_landing_from_bridge.jpg",
+      "north_ribbon.jpg",
+      "rotunda.jpg",
+      "nw_stair.jpg",
+      "mezzanine.jpg",
+      "elevator_pod.jpg",
+      "cornice_curtainwall.jpg",
+      "north.jpg",
+      "east.jpg",
+      "south.jpg",
+      "west.jpg",
+      "northeast.jpg",
+      "northwest.jpg",
+      "southeast.jpg",
+      "southwest.jpg",
+      "roof.jpg"
+    ],
+    "saved_revision": [
+      "../revision_r02/renders/ext_01_ne_hero_p01.png",
+      "../revision_r02/renders/ext_02_west_nw_p02.png",
+      "../revision_r02/renders/ext_04_north_canopy_p04.png",
+      "../revision_r02/renders/ext_08_nadir_roof_ortho.png",
+      "../revision_r02/renders/int_00_f2_elevator_landing.png",
+      "../revision_r02/renders/int_01_rotunda_drum_p05.png",
+      "../revision_r02/renders/int_02_nw_stair_p06.png",
+      "../revision_r02/renders/int_03_f2_bridge_p07.png",
+      "../revision_r02/renders/int_04_elev_cherry_pod_p08.png",
+      "../revision_r02/renders/cut_01_floor1.png",
+      "../revision_r02/renders/cut_02_floor2.png"
+    ]
+  },
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3,
+      "evidence": [
+        "P01\u2013P04",
+        "A01"
+      ],
+      "views": [
+        "north_ribbon.jpg",
+        "cornice_curtainwall.jpg",
+        "exterior_reference_pairs.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.05,
+          "reason": "The west frame, door and transom detail remains simplified."
+        },
+        {
+          "points": 0.07,
+          "reason": "The exact opening detail and glazing rhythm in the east courts and along the south remain partly verified."
+        }
+      ]
+    },
+    "signature_features": {
+      "max": 2.5,
+      "evidence": [
+        "P01\u2013P04",
+        "A01",
+        "PLAN1"
+      ],
+      "views": [
+        "primary_contact.jpg",
+        "exterior_reference_pairs.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.08,
+          "reason": "The north canopy appears compact, and its post profile and soffit remain unverified."
+        },
+        {
+          "points": 0.07,
+          "reason": "The drum and sawtooth tiers retain simplified coping and mullion relief."
+        },
+        {
+          "points": 0.05,
+          "reason": "The small light detail on the north brick mass and the current entry signage are unverified."
+        }
+      ]
+    },
+    "proportions_and_roof": {
+      "max": 2,
+      "evidence": [
+        "A01",
+        "A02",
+        "D1",
+        "PLAN1"
+      ],
+      "views": [
+        "roof.jpg",
+        "southeast.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.07,
+          "reason": "Minor equipment curbs and roof terminations are simplified relative to the aerial and available oblique images."
+        }
+      ]
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "evidence": [
+        "P01",
+        "P02",
+        "P04"
+      ],
+      "views": [
+        "cornice_curtainwall.jpg",
+        "exterior_reference_pairs.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.12,
+          "reason": "Glazing is darker and greener, with residual bright patches and more even reflection than the real west and north views."
+        },
+        {
+          "points": 0.08,
+          "reason": "Green cast, brick shades and some spandrel/stone contrast remain visibly uneven across the comparisons."
+        },
+        {
+          "points": 0.07,
+          "reason": "The western aluminum reads smoother, with remaining panel reflectance and darker seam differences."
+        }
+      ]
+    },
+    "consistency_and_cleanliness": {
+      "max": 1,
+      "evidence": [
+        "P01\u2013P04",
+        "A01"
+      ],
+      "views": [
+        "primary_contact.jpg",
+        "exterior_reference_pairs.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.11,
+          "reason": "Current canopy, deep east courts and eye-level south comparisons lack direct detail photos. P03 and P04 are context shots."
+        }
+      ]
+    }
+  },
+  "interior_criteria": {
+    "floor_levels_and_slabs": {
+      "max": 3,
+      "evidence": [
+        "P05",
+        "P07",
+        "P08",
+        "Mann Hall interior layout datums"
+      ],
+      "views": [
+        "new_landing_from_door.jpg",
+        "new_landing_from_bridge.jpg",
+        "elevator_probe.json"
+      ],
+      "deductions": [
+        {
+          "points": 0.03,
+          "reason": "Fine centerline casts expose a local 1\u20132 cm slab seam and 14 mm height offset along the connected F2 route."
+        },
+        {
+          "points": 0.07,
+          "reason": "Only partial evidence establishes secondary partition, slab and stair landing transitions."
+        }
+      ]
+    },
+    "layout_follows_evidence": {
+      "max": 3,
+      "evidence": [
+        "Purdue BEP room records",
+        "PLAN1",
+        "P05\u2013P08"
+      ],
+      "views": [
+        "interior_contact.jpg",
+        "mezzanine.jpg",
+        "elevator_pod.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.18,
+          "reason": "Room labels and use are established. Inferred detailed room fit-out and partition placement remain for private rooms."
+        },
+        {
+          "points": 0.06,
+          "reason": "The exact as-built alignment of the restored F2 connection is not visible in the images."
+        }
+      ]
+    },
+    "signature_interior_spaces": {
+      "max": 2,
+      "evidence": [
+        "P05\u2013P08"
+      ],
+      "views": [
+        "rotunda.jpg",
+        "nw_stair.jpg",
+        "elevator_pod.jpg",
+        "interior_reference_pairs.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.1,
+          "reason": "The source artwork has longer and stronger individual colour segments, distinct inactive tubes and more articulated holder profiles."
+        },
+        {
+          "points": 0.09,
+          "reason": "The cherry pod\u2019s glazing and rod grouping are closer, with remaining window depth, bay and transition differences."
+        },
+        {
+          "points": 0.08,
+          "reason": "The mesh and rails are now recognizable. Stair and bridge silhouettes and furniture still differ in several details."
+        }
+      ]
+    },
+    "materials_ceilings_lighting_glazing": {
+      "max": 2,
+      "evidence": [
+        "P05\u2013P08",
+        "P02"
+      ],
+      "views": [
+        "rotunda.jpg",
+        "mezzanine.jpg",
+        "interior_reference_pairs.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.07,
+          "reason": "The charcoal slate remains visually flatter than the varying reflected light, texture and sheen in the photograph."
+        },
+        {
+          "points": 0.06,
+          "reason": "The carpet is now angular and closer in colour. The source has larger filled rectangular fields and stronger brown colour."
+        },
+        {
+          "points": 0.09,
+          "reason": "Window depth, furniture shading, daylight gradients and local contrast differ from the photographs."
+        }
+      ]
+    }
+  },
+  "findings": [
+    "The north ribbon now touches the limestone datum in the saved model. Exterior glass tint and metal panels are closer to the photos.",
+    "The missing F2 approach is restored. All 40 threshold and 78 routine F2 surface probes passed, as did all nine height lines. The local fine seam still measures roughly one to two centimetres.",
+    "The rotunda, rail mesh, carpet and cherry glazing move closer to P05\u2013P08, with documented residuals in tone, geometry and material appearance."
+  ],
+  "uncertainties": [
+    "The exact as-built F2 approach is not visible in the published photos.",
+    "Canopy supports and soffit, current ground-level south and inner east openings, and detailed private interior fit-out remain partly inferred.",
+    "Basement and subterranean dock remain outside the documented scope."
+  ],
+  "gates": {
+    "identity": {
+      "passed": true,
+      "findings": "Purdue and architect sources independently establish Mann Hall."
+    },
+    "reference_coverage": {
+      "passed": false,
+      "findings": "Current close canopy, east courts, south ground level and detailed private interiors lack a complete comparison set."
+    },
+    "no_unresolved_material_discrepancy": {
+      "passed": false,
+      "findings": "Visible residuals remain in the glass, slate/light art, pod glazing, and bridge carpet and furniture."
+    },
+    "reopen": {
+      "passed": true,
+      "findings": "Exact frozen SHA reopened independently in Blender 5.3.0."
+    },
+    "collection": {
+      "passed": true,
+      "findings": "Expected named scene links the asset collection with an identity asset root."
+    },
+    "portability": {
+      "passed": true,
+      "findings": "Eight packed images, no external image dependency, no external libraries and no materialless meshes."
+    },
+    "no_footprint_regression": {
+      "passed": true,
+      "findings": "Exact evaluated mesh bounds and world root match r01; ortho roof footprint remains consistent."
+    }
+  }
+}

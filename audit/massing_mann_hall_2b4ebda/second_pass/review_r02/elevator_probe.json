@@ -1,0 +1,1193 @@
+{
+  "asset_sha256": "37abae2fcdd325d547e959cbe8fb6eb606fd584cc46cc294fc9423fdf656ae8b",
+  "approaches": {
+    "F1": [
+      {
+        "x": -760.08,
+        "y": -473.82,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 0.099,
+          "distance": 1.2
+        }
+      },
+      {
+        "x": -760.08,
+        "y": -473.61,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 0.099,
+          "distance": 1.2
+        }
+      },
+      {
+        "x": -760.08,
+        "y": -473.43,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 0.099,
+          "distance": 1.2
+        }
+      },
+      {
+        "x": -760.08,
+        "y": -473.18,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 0.099,
+          "distance": 1.2
+        }
+      },
+      {
+        "x": -760.37,
+        "y": -473.82,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 0.099,
+          "distance": 1.2
+        }
+      },
+      {
+        "x": -760.37,
+        "y": -473.61,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 0.099,
+          "distance": 1.2
+        }
+      },
+      {
+        "x": -760.37,
+        "y": -473.43,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 0.099,
+          "distance": 1.2
+        }
+      },
+      {
+        "x": -760.37,
+        "y": -473.18,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 0.099,
+          "distance": 1.2
+        }
+      },
+      {
+        "x": -760.68,
+        "y": -473.82,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 0.099,
+          "distance": 1.2
+        }
+      },
+      {
+        "x": -760.68,
+        "y": -473.61,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 0.099,
+          "distance": 1.2
+        }
+      },
+      {
+        "x": -760.68,
+        "y": -473.43,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 0.099,
+          "distance": 1.2
+        }
+      },
+      {
+        "x": -760.68,
+        "y": -473.18,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 0.099,
+          "distance": 1.2
+        }
+      },
+      {
+        "x": -760.95,
+        "y": -473.82,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 0.099,
+          "distance": 1.2
+        }
+      },
+      {
+        "x": -760.95,
+        "y": -473.61,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 0.099,
+          "distance": 1.2
+        }
+      },
+      {
+        "x": -760.95,
+        "y": -473.43,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 0.099,
+          "distance": 1.2
+        }
+      },
+      {
+        "x": -760.95,
+        "y": -473.18,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 0.099,
+          "distance": 1.2
+        }
+      },
+      {
+        "x": -761.14,
+        "y": -473.82,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 0.099,
+          "distance": 1.2
+        }
+      },
+      {
+        "x": -761.14,
+        "y": -473.61,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 0.099,
+          "distance": 1.2
+        }
+      },
+      {
+        "x": -761.14,
+        "y": -473.43,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 0.099,
+          "distance": 1.2
+        }
+      },
+      {
+        "x": -761.14,
+        "y": -473.18,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 0.099,
+          "distance": 1.2
+        }
+      }
+    ],
+    "F2": [
+      {
+        "x": -760.08,
+        "y": -473.82,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 4.58,
+          "distance": 1.19
+        }
+      },
+      {
+        "x": -760.08,
+        "y": -473.61,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 4.58,
+          "distance": 1.19
+        }
+      },
+      {
+        "x": -760.08,
+        "y": -473.43,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 4.58,
+          "distance": 1.19
+        }
+      },
+      {
+        "x": -760.08,
+        "y": -473.18,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 4.58,
+          "distance": 1.19
+        }
+      },
+      {
+        "x": -760.37,
+        "y": -473.82,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 4.58,
+          "distance": 1.19
+        }
+      },
+      {
+        "x": -760.37,
+        "y": -473.61,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 4.58,
+          "distance": 1.19
+        }
+      },
+      {
+        "x": -760.37,
+        "y": -473.43,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 4.58,
+          "distance": 1.19
+        }
+      },
+      {
+        "x": -760.37,
+        "y": -473.18,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 4.58,
+          "distance": 1.19
+        }
+      },
+      {
+        "x": -760.68,
+        "y": -473.82,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 4.58,
+          "distance": 1.19
+        }
+      },
+      {
+        "x": -760.68,
+        "y": -473.61,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 4.58,
+          "distance": 1.19
+        }
+      },
+      {
+        "x": -760.68,
+        "y": -473.43,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 4.58,
+          "distance": 1.19
+        }
+      },
+      {
+        "x": -760.68,
+        "y": -473.18,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 4.58,
+          "distance": 1.19
+        }
+      },
+      {
+        "x": -760.95,
+        "y": -473.82,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 4.58,
+          "distance": 1.19
+        }
+      },
+      {
+        "x": -760.95,
+        "y": -473.61,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 4.58,
+          "distance": 1.19
+        }
+      },
+      {
+        "x": -760.95,
+        "y": -473.43,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 4.58,
+          "distance": 1.19
+        }
+      },
+      {
+        "x": -760.95,
+        "y": -473.18,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 4.58,
+          "distance": 1.19
+        }
+      },
+      {
+        "x": -761.14,
+        "y": -473.82,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 4.58,
+          "distance": 1.19
+        }
+      },
+      {
+        "x": -761.14,
+        "y": -473.61,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 4.58,
+          "distance": 1.19
+        }
+      },
+      {
+        "x": -761.14,
+        "y": -473.43,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 4.58,
+          "distance": 1.19
+        }
+      },
+      {
+        "x": -761.14,
+        "y": -473.18,
+        "surface": {
+          "hit": "Mann_Int_Architecture",
+          "z": 4.58,
+          "distance": 1.19
+        }
+      }
+    ]
+  },
+  "upper_walk_lines": [
+    {
+      "x": -761.14,
+      "floors": [
+        {
+          "y": -473.35,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -473.55,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -473.75,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -473.95,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -474.15,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -474.35,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -474.55,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -474.75,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -474.95,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -475.15,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -475.35,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -475.55,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -475.75,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -475.95,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -476.15,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -476.35,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -476.55,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -476.75,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -476.95,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -477.15,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -477.35,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -477.55,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.5656,
+            "distance": 1.1844
+          }
+        },
+        {
+          "y": -477.75,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -477.95,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -478.15,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -478.35,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        }
+      ],
+      "whole_gallery_line_at_height": [
+        {
+          "z": 5.15,
+          "first_collision": null
+        },
+        {
+          "z": 5.55,
+          "first_collision": null
+        },
+        {
+          "z": 6.05,
+          "first_collision": null
+        }
+      ]
+    },
+    {
+      "x": -760.69,
+      "floors": [
+        {
+          "y": -473.35,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -473.55,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -473.75,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -473.95,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -474.15,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -474.35,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -474.55,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -474.75,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -474.95,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -475.15,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -475.35,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -475.55,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -475.75,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -475.95,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -476.15,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -476.35,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -476.55,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -476.75,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -476.95,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -477.15,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -477.35,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -477.55,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.5658,
+            "distance": 1.1842
+          }
+        },
+        {
+          "y": -477.75,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -477.95,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -478.15,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -478.35,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        }
+      ],
+      "whole_gallery_line_at_height": [
+        {
+          "z": 5.15,
+          "first_collision": null
+        },
+        {
+          "z": 5.55,
+          "first_collision": null
+        },
+        {
+          "z": 6.05,
+          "first_collision": null
+        }
+      ]
+    },
+    {
+      "x": -760.24,
+      "floors": [
+        {
+          "y": -473.35,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -473.55,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -473.75,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -473.95,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -474.15,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -474.35,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -474.55,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -474.75,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -474.95,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -475.15,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -475.35,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -475.55,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -475.75,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -475.95,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -476.15,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -476.35,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -476.55,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -476.75,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -476.95,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -477.15,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -477.35,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -477.55,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.5659,
+            "distance": 1.1841
+          }
+        },
+        {
+          "y": -477.75,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -477.95,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -478.15,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        },
+        {
+          "y": -478.35,
+          "surface": {
+            "hit": "Mann_Int_Architecture",
+            "z": 4.58,
+            "distance": 1.17
+          }
+        }
+      ],
+      "whole_gallery_line_at_height": [
+        {
+          "z": 5.15,
+          "first_collision": null
+        },
+        {
+          "z": 5.55,
+          "first_collision": null
+        },
+        {
+          "z": 6.05,
+          "first_collision": null
+        }
+      ]
+    }
+  ],
+  "seam": [
+    {
+      "y": -477.4,
+      "surface": {
+        "hit": "Mann_Int_Architecture",
+        "z": 4.58,
+        "distance": 1.17
+      }
+    },
+    {
+      "y": -477.44,
+      "surface": {
+        "hit": "Mann_Int_Architecture",
+        "z": 4.58,
+        "distance": 1.17
+      }
+    },
+    {
+      "y": -477.48,
+      "surface": {
+        "hit": "Mann_Int_Architecture",
+        "z": 4.58,
+        "distance": 1.17
+      }
+    },
+    {
+      "y": -477.5,
+      "surface": null
+    },
+    {
+      "y": -477.52,
+      "surface": {
+        "hit": "Mann_Int_Architecture",
+        "z": 4.5658,
+        "distance": 1.1842
+      }
+    },
+    {
+      "y": -477.54,
+      "surface": {
+        "hit": "Mann_Int_Architecture",
+        "z": 4.5658,
+        "distance": 1.1842
+      }
+    },
+    {
+      "y": -477.58,
+      "surface": {
+        "hit": "Mann_Int_Architecture",
+        "z": 4.58,
+        "distance": 1.17
+      }
+    },
+    {
+      "y": -477.65,
+      "surface": {
+        "hit": "Mann_Int_Architecture",
+        "z": 4.58,
+        "distance": 1.17
+      }
+    }
+  ],
+  "fine_joint": [
+    {
+      "y": -477.49,
+      "surface": null
+    },
+    {
+      "y": -477.494,
+      "surface": null
+    },
+    {
+      "y": -477.496,
+      "surface": null
+    },
+    {
+      "y": -477.497,
+      "surface": null
+    },
+    {
+      "y": -477.498,
+      "surface": null
+    },
+    {
+      "y": -477.499,
+      "surface": null
+    },
+    {
+      "y": -477.5,
+      "surface": null
+    },
+    {
+      "y": -477.501,
+      "surface": {
+        "hit": "Mann_Int_Architecture",
+        "z": 4.5658,
+        "distance": 1.1842
+      }
+    },
+    {
+      "y": -477.502,
+      "surface": {
+        "hit": "Mann_Int_Architecture",
+        "z": 4.5658,
+        "distance": 1.1842
+      }
+    },
+    {
+      "y": -477.503,
+      "surface": {
+        "hit": "Mann_Int_Architecture",
+        "z": 4.5658,
+        "distance": 1.1842
+      }
+    },
+    {
+      "y": -477.504,
+      "surface": {
+        "hit": "Mann_Int_Architecture",
+        "z": 4.5658,
+        "distance": 1.1842
+      }
+    },
+    {
+      "y": -477.506,
+      "surface": {
+        "hit": "Mann_Int_Architecture",
+        "z": 4.5658,
+        "distance": 1.1842
+      }
+    },
+    {
+      "y": -477.51,
+      "surface": {
+        "hit": "Mann_Int_Architecture",
+        "z": 4.5658,
+        "distance": 1.1842
+      }
+    }
+  ],
+  "test_is_model_geometry": true
+}

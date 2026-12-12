@@ -1,0 +1,330 @@
+{
+  "asset_sha256": "37abae2fcdd325d547e959cbe8fb6eb606fd584cc46cc294fc9423fdf656ae8b",
+  "blender": "5.3.0",
+  "samples": 5,
+  "views": {
+    "new_landing_from_door": {
+      "camera": [
+        -760.17,
+        -473.52,
+        6.13
+      ],
+      "target": [
+        -760.59,
+        -478.45,
+        5.4
+      ],
+      "lens_mm": 16,
+      "exposure": 1.05,
+      "resolution_px": [
+        760,
+        540
+      ],
+      "ortho_scale_m": null
+    },
+    "new_landing_from_bridge": {
+      "camera": [
+        -761.35,
+        -478.95,
+        6.15
+      ],
+      "target": [
+        -759.78,
+        -473.5,
+        5.85
+      ],
+      "lens_mm": 17,
+      "exposure": 1.05,
+      "resolution_px": [
+        760,
+        540
+      ],
+      "ortho_scale_m": null
+    },
+    "north_ribbon": {
+      "camera": [
+        -739.0,
+        -438.0,
+        2.25
+      ],
+      "target": [
+        -756.0,
+        -458.0,
+        3.9
+      ],
+      "lens_mm": 30,
+      "exposure": 0.15,
+      "resolution_px": [
+        760,
+        540
+      ],
+      "ortho_scale_m": null
+    },
+    "rotunda": {
+      "camera": [
+        -766.7,
+        -475.2,
+        1.7
+      ],
+      "target": [
+        -762.4,
+        -473.8,
+        8.7
+      ],
+      "lens_mm": 17,
+      "exposure": 1.2,
+      "resolution_px": [
+        760,
+        540
+      ],
+      "ortho_scale_m": null
+    },
+    "nw_stair": {
+      "camera": [
+        -771.5,
+        -469.7,
+        1.75
+      ],
+      "target": [
+        -776.7,
+        -466.5,
+        3.9
+      ],
+      "lens_mm": 19,
+      "exposure": 1.1,
+      "resolution_px": [
+        760,
+        540
+      ],
+      "ortho_scale_m": null
+    },
+    "mezzanine": {
+      "camera": [
+        -770.35,
+        -480.35,
+        6.2
+      ],
+      "target": [
+        -767.5,
+        -468.3,
+        6.5
+      ],
+      "lens_mm": 19,
+      "exposure": 1.05,
+      "resolution_px": [
+        760,
+        540
+      ],
+      "ortho_scale_m": null
+    },
+    "elevator_pod": {
+      "camera": [
+        -762.2,
+        -469.4,
+        1.78
+      ],
+      "target": [
+        -765.8,
+        -476.9,
+        2.05
+      ],
+      "lens_mm": 21,
+      "exposure": 1.2,
+      "resolution_px": [
+        760,
+        540
+      ],
+      "ortho_scale_m": null
+    },
+    "cornice_curtainwall": {
+      "camera": [
+        -795.0,
+        -445.0,
+        3.2
+      ],
+      "target": [
+        -773.0,
+        -465.0,
+        5.2
+      ],
+      "lens_mm": 25,
+      "exposure": 0.15,
+      "resolution_px": [
+        760,
+        540
+      ],
+      "ortho_scale_m": null
+    },
+    "north": {
+      "camera": [
+        -762.9819946289062,
+        -424.3367004394531,
+        6.5
+      ],
+      "target": [
+        -762.9819946289062,
+        -487.59783935546875,
+        6.5
+      ],
+      "lens_mm": 0,
+      "exposure": 0.15,
+      "resolution_px": [
+        900,
+        480
+      ],
+      "ortho_scale_m": 38.8649560546875
+    },
+    "east": {
+      "camera": [
+        -699.7208557128906,
+        -487.59783935546875,
+        6.5
+      ],
+      "target": [
+        -762.9819946289062,
+        -487.59783935546875,
+        6.5
+      ],
+      "lens_mm": 0,
+      "exposure": 0.15,
+      "resolution_px": [
+        900,
+        480
+      ],
+      "ortho_scale_m": 73.38292114257813
+    },
+    "south": {
+      "camera": [
+        -762.9819946289062,
+        -550.8589782714844,
+        6.5
+      ],
+      "target": [
+        -762.9819946289062,
+        -487.59783935546875,
+        6.5
+      ],
+      "lens_mm": 0,
+      "exposure": 0.15,
+      "resolution_px": [
+        900,
+        480
+      ],
+      "ortho_scale_m": 38.8649560546875
+    },
+    "west": {
+      "camera": [
+        -826.2431335449219,
+        -487.59783935546875,
+        6.5
+      ],
+      "target": [
+        -762.9819946289062,
+        -487.59783935546875,
+        6.5
+      ],
+      "lens_mm": 0,
+      "exposure": 0.15,
+      "resolution_px": [
+        900,
+        480
+      ],
+      "ortho_scale_m": 73.38292114257813
+    },
+    "northeast": {
+      "camera": [
+        -715.9819946289062,
+        -440.59783935546875,
+        23.0
+      ],
+      "target": [
+        -762.9819946289062,
+        -487.59783935546875,
+        6.8
+      ],
+      "lens_mm": 31,
+      "exposure": 0.15,
+      "resolution_px": [
+        930,
+        540
+      ],
+      "ortho_scale_m": null
+    },
+    "northwest": {
+      "camera": [
+        -809.9819946289062,
+        -440.59783935546875,
+        23.0
+      ],
+      "target": [
+        -762.9819946289062,
+        -487.59783935546875,
+        6.8
+      ],
+      "lens_mm": 31,
+      "exposure": 0.15,
+      "resolution_px": [
+        930,
+        540
+      ],
+      "ortho_scale_m": null
+    },
+    "southeast": {
+      "camera": [
+        -715.9819946289062,
+        -534.5978393554688,
+        23.0
+      ],
+      "target": [
+        -762.9819946289062,
+        -487.59783935546875,
+        6.8
+      ],
+      "lens_mm": 31,
+      "exposure": 0.15,
+      "resolution_px": [
+        930,
+        540
+      ],
+      "ortho_scale_m": null
+    },
+    "southwest": {
+      "camera": [
+        -809.9819946289062,
+        -534.5978393554688,
+        23.0
+      ],
+      "target": [
+        -762.9819946289062,
+        -487.59783935546875,
+        6.8
+      ],
+      "lens_mm": 31,
+      "exposure": 0.15,
+      "resolution_px": [
+        930,
+        540
+      ],
+      "ortho_scale_m": null
+    },
+    "roof": {
+      "camera": [
+        -762.9819946289062,
+        -487.59783935546875,
+        110.0
+      ],
+      "target": [
+        -762.9819946289062,
+        -487.59783935546875,
+        0
+      ],
+      "lens_mm": 0,
+      "exposure": 0.15,
+      "resolution_px": [
+        720,
+        930
+      ],
+      "ortho_scale_m": 69.58725280761719
+    }
+  }
+}
