@@ -1,0 +1,197 @@
+{
+  "asset_sha256": "43c9d5deca832504d8c49775ebc70642f02ccccc9d36fbb7ae4fbdfaa395c6d3",
+  "blender": "5.3.0",
+  "scene": "Building_lambertus_hall",
+  "collection": "Asset_lambertus_hall",
+  "objects": 526,
+  "bounds": [
+    [
+      -4.371246337890625,
+      -34.196922302246094,
+      0.0
+    ],
+    [
+      24.649999618530273,
+      35.735897064208984,
+      22.799999237060547
+    ]
+  ],
+  "root_transforms": {
+    "AssetRoot": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "linked_libraries": [],
+  "external_images": [],
+  "catwalk_objects": [],
+  "west_recess_slab_checks": [
+    {
+      "xyz": [
+        -2.6,
+        -13,
+        8.4
+      ],
+      "hit": null
+    },
+    {
+      "xyz": [
+        -2.6,
+        -13,
+        12.4
+      ],
+      "hit": null
+    },
+    {
+      "xyz": [
+        -2.6,
+        -13,
+        16.2
+      ],
+      "hit": null
+    },
+    {
+      "xyz": [
+        -2.6,
+        -12.5,
+        8.4
+      ],
+      "hit": null
+    },
+    {
+      "xyz": [
+        -2.6,
+        -12.5,
+        12.4
+      ],
+      "hit": null
+    },
+    {
+      "xyz": [
+        -2.6,
+        -12.5,
+        16.2
+      ],
+      "hit": null
+    },
+    {
+      "xyz": [
+        -2.6,
+        -12,
+        8.4
+      ],
+      "hit": null
+    },
+    {
+      "xyz": [
+        -2.6,
+        -12,
+        12.4
+      ],
+      "hit": null
+    },
+    {
+      "xyz": [
+        -2.6,
+        -12,
+        16.2
+      ],
+      "hit": null
+    },
+    {
+      "xyz": [
+        -1.8,
+        -13,
+        8.4
+      ],
+      "hit": "Interior | carpet tile areas"
+    },
+    {
+      "xyz": [
+        -1.8,
+        -13,
+        12.4
+      ],
+      "hit": "Interior | teaching lab graphite finish"
+    },
+    {
+      "xyz": [
+        -1.8,
+        -13,
+        16.2
+      ],
+      "hit": "Interior | carpet tile areas"
+    },
+    {
+      "xyz": [
+        -1.8,
+        -12.5,
+        8.4
+      ],
+      "hit": "Interior | carpet tile areas"
+    },
+    {
+      "xyz": [
+        -1.8,
+        -12.5,
+        12.4
+      ],
+      "hit": "Interior | teaching lab graphite finish"
+    },
+    {
+      "xyz": [
+        -1.8,
+        -12.5,
+        16.2
+      ],
+      "hit": "Interior | carpet tile areas"
+    },
+    {
+      "xyz": [
+        -1.8,
+        -12,
+        8.4
+      ],
+      "hit": "Interior | carpet tile areas"
+    },
+    {
+      "xyz": [
+        -1.8,
+        -12,
+        12.4
+      ],
+      "hit": "Interior | teaching lab graphite finish"
+    },
+    {
+      "xyz": [
+        -1.8,
+        -12,
+        16.2
+      ],
+      "hit": "Interior | carpet tile areas"
+    }
+  ],
+  "lights": {}
+}
