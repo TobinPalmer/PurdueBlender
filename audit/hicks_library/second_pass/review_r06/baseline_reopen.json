@@ -1,0 +1,2233 @@
+{
+  "above_grade_fingerprints": {
+    "HIKS_Subterranean_Foundation_Walls": "bfac1b93ba61239a35e920480f4c37f1182f584156975837145a1681c1b8791f",
+    "HIKS_SP_Roof_Coping": "330b99ebe5356ee6b4604597454931754d500b39bcc575686041469364e95d7d",
+    "HIKS_SP_Roof_Membrane": "36faa70be0ca6cc43aadde053d9cc1458ee85a4a5db2c02c79c5f5b77368ba16",
+    "HIKS_SP_Brick_Walls": "b3ed4424e077c25df88040e4f1b082db81c4aa28516f8cefdfe01b987e913340",
+    "HIKS_SP_Storefront_Frames": "7b2aadc66222ff7d846b25fa75ab5db42a617e32df7c98923dfe0e2dee3ff7f3",
+    "HIKS_SP_Storefront_Glass": "9d5f67ebb338a2da1a0b7904085ab646f05b1a450120e396df6a5f312996c75d",
+    "HIKS_SP_Recess_Soffits": "7fb0bde22fd86c802b9194d3523173dccc92b57975ea0a11852e24779dcd3631",
+    "HIKS_SP_Berm_Pavers": "10cb2be00161f93651bb73ceee3613413849af0d6750ea95e1401af51b4c1cce",
+    "HIKS_SP_Berm_Hip_Bands": "676125c6765b893002c656ce669fc6f595fc6961546db8950a5197365c49c107",
+    "HIKS_SP_Berm_Toe_Curbs": "59f480e0805f92172cfc89be0340e78488855f2697b3c987eeb68611fb7efcf6",
+    "HIKS_SP_Berm_Cheek_Walls": "dd35a0684fa49609f5db9dbf249965922b1304b58710e55bf0858061cdc0cff1",
+    "HIKS_SP_Berm_Hip_Stones": "ac963ee8cfd11e0ed05c8005244d858c48953fb498dc5b57046bd5433180c1e7",
+    "HIKS_SP_Brick_Details": "aeedded0799708e86edb75b3d689494b66dac337ee5e22b3f7d44f5b98016973",
+    "HIKS_R04_East_Door_Identification": "7510a09d8b2fe2c206b21de68280b26fcb331c434617cb81a7015e689c76a814",
+    "HIKS_R04_West_Door_Identification": "2bc8a85ebf3c9247e989eac37807a892c3c5a716ca5522f9a21290fdc7b1e335",
+    "HIKS_SP_Earth_Plinth": "c7f1b80bc16f27b6f360004829deb5df0a78a1af28ff3ae66e532ae5569ae488",
+    "HIKS_SP_Lawn": "ba2edfdfcb3fcb3545a589551d28595bb52a757e8d89d8677bf41fe36f95236c",
+    "HIKS_SP_Paving": "104f98ddf9cb6bd3ec0bffb58f8fd7f28b71581821030c6584977e554af69fce",
+    "HIKS_SP_Lobby_Bulkheads": "f188f9c2dec04f793158a55950a618bdbc6ef2b54889be7514fb7c8d12ed79e3",
+    "HIKS_R04_West_EXIT": "36a9be28b11abdc0260630cd1e02bdde28a823d61d789e94156ab14fb75f3b46",
+    "HIKS_R04_East_EXIT": "252bed50d46716e816aed7e5210d705da510751e118153670869f80aa54cf8d3",
+    "HIKS_R04_Quarry_Tile": "19136fb8a218c82cfba3950251855fba3ba1aec72190ed9f3ead93672ce55506",
+    "HIKS_R04_Pavilion_Slab": "921b388dcd86bc68cd178d495d2787c3d8217d4a8b8cc1a520c50ef32be47c9e",
+    "HIKS_R04_Vestibule_Runners": "9194b643f51576b32a2e5a38301a93354026ea32a3cfce6cae7fc39f4f39e00e",
+    "HIKS_R04_Foyer_Stair_Walls": "9917e51167ebc06fae3e56cbd9e1518f89a65601ca9683d2c7916972642fa639",
+    "HIKS_R04_Vestibule_Inner_Glazing": "feb7c69b36dd83d83bc9023d8fc2521b2e151b05ce2ea0b2bc6d17f9a7f44eb0",
+    "HIKS_R04_Vestibule_Bronze_Doors": "0a8290c900474094a419e22259e08353e6405a8ebc4eca75baa0d22536b86103",
+    "HIKS_R04_Acoustic_Grid": "5d12ed623cb1ddcdee99d20a5ea3522b9f2c8d00f200d7ba7b9eea06d2f9ff8d",
+    "HIKS_R04_Linear_Troffers": "4a80caa84b4d54880c9ce61996ec1cf86f7ebd18f8961c3e096b6aebe5191a05",
+    "HIKS_R04_Oak_Bronze_Guards": "7f435745e03bbd13008276ff360b947761fc2ac57e4c7a142a6e5c913a6cc019",
+    "HIKS_R04_Foyer_Urns": "711ccf2f69e8ef766846471a3da3c3276365da996ee127403b1a2e1287608d7d"
+  },
+  "asset_sha256": "6778b8e563c809fb1509f6e872fc7b1c62d5d66c4bc3cc275a1fe695cace5a23",
+  "blender": "5.3.0",
+  "scene": "Building_hicks_library",
+  "collection": "Asset_hicks_library",
+  "root_is_identity": true,
+  "active_mesh_count": 332,
+  "all_objects_in_asset": 341,
+  "active_vertex_bounds_m": [
+    [
+      -20.302,
+      20.293
+    ],
+    [
+      -14.834,
+      14.983
+    ],
+    [
+      -10.05,
+      4.8
+    ]
+  ],
+  "roof_world_vertex_digest": "ed24ef185cfc7ccfb6f6990d44db3c5ee6df34601703ccd81a98b72158f99221",
+  "roof_world_vertex_count": 20,
+  "east_fixed_frame_low_edges_m": [
+    0.66
+  ],
+  "east_fixed_frame_y_edges_m": [
+    0.05,
+    1.1637,
+    1.2137,
+    2.3525,
+    2.4025,
+    3.5412,
+    3.5912,
+    4.705
+  ],
+  "stair_column_intrusions": [],
+  "links": [],
+  "external_images": [],
+  "materialless": [],
+  "floor_probes": {
+    "pavilion_bridge": [
+      {
+        "x": -1.65,
+        "y": 0.72,
+        "z": 0.03,
+        "object": "HIKS_R04_Quarry_Tile",
+        "material": "HIKS_R04_Quarry_Tile_5"
+      },
+      {
+        "x": -1.65,
+        "y": 2.8,
+        "z": 0.028,
+        "object": "HIKS_R04_Pavilion_Slab",
+        "material": "HIKS_R04_Quarry_Grout"
+      },
+      {
+        "x": -1.65,
+        "y": 5.14,
+        "z": 0.03,
+        "object": "HIKS_R04_Quarry_Tile",
+        "material": "HIKS_R04_Quarry_Tile_4"
+      },
+      {
+        "x": 0.0,
+        "y": 0.72,
+        "z": 0.028,
+        "object": "HIKS_R04_Pavilion_Slab",
+        "material": "HIKS_R04_Quarry_Grout"
+      },
+      {
+        "x": 0.0,
+        "y": 2.8,
+        "z": 0.028,
+        "object": "HIKS_R04_Pavilion_Slab",
+        "material": "HIKS_R04_Quarry_Grout"
+      },
+      {
+        "x": 0.0,
+        "y": 5.14,
+        "z": 0.028,
+        "object": "HIKS_R04_Pavilion_Slab",
+        "material": "HIKS_R04_Quarry_Grout"
+      },
+      {
+        "x": 1.62,
+        "y": 0.72,
+        "z": 0.03,
+        "object": "HIKS_R04_Quarry_Tile",
+        "material": "HIKS_R04_Quarry_Tile_5"
+      },
+      {
+        "x": 1.62,
+        "y": 2.8,
+        "z": 0.028,
+        "object": "HIKS_R04_Pavilion_Slab",
+        "material": "HIKS_R04_Quarry_Grout"
+      },
+      {
+        "x": 1.62,
+        "y": 5.14,
+        "z": 0.03,
+        "object": "HIKS_R04_Quarry_Tile",
+        "material": "HIKS_R04_Quarry_Tile_1"
+      }
+    ],
+    "pavilion_south_path": [
+      {
+        "x": -12.1,
+        "y": -1.25,
+        "z": 0.036,
+        "object": "HIKS_R04_Vestibule_Runners",
+        "material": "HIKS_R04_Cocoa_Runners"
+      },
+      {
+        "x": -9.3,
+        "y": -1.25,
+        "z": 0.036,
+        "object": "HIKS_R04_Vestibule_Runners",
+        "material": "HIKS_R04_Cocoa_Runners"
+      },
+      {
+        "x": -6.3,
+        "y": -1.25,
+        "z": 0.036,
+        "object": "HIKS_R04_Vestibule_Runners",
+        "material": "HIKS_R04_Cocoa_Runners"
+      },
+      {
+        "x": -3.0,
+        "y": -1.25,
+        "z": 0.036,
+        "object": "HIKS_R04_Vestibule_Runners",
+        "material": "HIKS_R04_Cocoa_Runners"
+      },
+      {
+        "x": 0.0,
+        "y": -6.3,
+        "z": 0.036,
+        "object": "HIKS_R04_Vestibule_Runners",
+        "material": "HIKS_R04_Cocoa_Runners"
+      },
+      {
+        "x": 0.0,
+        "y": -4.2,
+        "z": 0.036,
+        "object": "HIKS_R04_Vestibule_Runners",
+        "material": "HIKS_R04_Cocoa_Runners"
+      },
+      {
+        "x": 0.0,
+        "y": -1.25,
+        "z": 0.036,
+        "object": "HIKS_R04_Vestibule_Runners",
+        "material": "HIKS_R04_Cocoa_Runners"
+      },
+      {
+        "x": 4.0,
+        "y": -1.25,
+        "z": 0.036,
+        "object": "HIKS_R04_Vestibule_Runners",
+        "material": "HIKS_R04_Cocoa_Runners"
+      },
+      {
+        "x": 9.3,
+        "y": -1.25,
+        "z": 0.036,
+        "object": "HIKS_R04_Vestibule_Runners",
+        "material": "HIKS_R04_Cocoa_Runners"
+      },
+      {
+        "x": 12.1,
+        "y": -1.25,
+        "z": 0.036,
+        "object": "HIKS_R04_Vestibule_Runners",
+        "material": "HIKS_R04_Cocoa_Runners"
+      }
+    ],
+    "stair_wells": [
+      {
+        "x": -7.2,
+        "y": 1.9,
+        "z": -2.637,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Quarry_Tile_2"
+      },
+      {
+        "x": -7.2,
+        "y": 4.45,
+        "z": -2.637,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Quarry_Tile_2"
+      },
+      {
+        "x": -5.8,
+        "y": 1.9,
+        "z": -3.1684,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Stair_Nosings"
+      },
+      {
+        "x": -5.8,
+        "y": 4.45,
+        "z": -2.1036,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -4.3,
+        "y": 1.9,
+        "z": -4.0594,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -4.3,
+        "y": 4.45,
+        "z": -1.2146,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -2.7,
+        "y": 1.9,
+        "z": -4.9484,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -2.7,
+        "y": 4.45,
+        "z": -0.3256,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 2.7,
+        "y": 1.9,
+        "z": -4.9484,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 2.7,
+        "y": 4.45,
+        "z": -0.3236,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Stair_Nosings"
+      },
+      {
+        "x": 4.3,
+        "y": 1.9,
+        "z": -4.0594,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 4.3,
+        "y": 4.45,
+        "z": -1.2146,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 5.8,
+        "y": 1.9,
+        "z": -3.1704,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 5.8,
+        "y": 4.45,
+        "z": -2.1036,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 7.2,
+        "y": 1.9,
+        "z": -2.637,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Quarry_Tile_2"
+      },
+      {
+        "x": 7.2,
+        "y": 4.45,
+        "z": -2.637,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Quarry_Tile_2"
+      }
+    ],
+    "public_ground": [
+      {
+        "x": -56.5,
+        "y": -6.2,
+        "z": null,
+        "object": null
+      },
+      {
+        "x": -38,
+        "y": -8,
+        "z": null,
+        "object": null
+      },
+      {
+        "x": -18,
+        "y": -12,
+        "z": -10.05,
+        "object": "HIKS_SP_Earth_Plinth",
+        "material": "HIKS_SP_Soil_Section"
+      },
+      {
+        "x": -8,
+        "y": -12,
+        "z": -10.05,
+        "object": "HIKS_SP_Earth_Plinth",
+        "material": "HIKS_SP_Soil_Section"
+      },
+      {
+        "x": 0,
+        "y": -14,
+        "z": -10.05,
+        "object": "HIKS_SP_Earth_Plinth",
+        "material": "HIKS_SP_Soil_Section"
+      },
+      {
+        "x": 16,
+        "y": -12,
+        "z": -10.05,
+        "object": "HIKS_SP_Earth_Plinth",
+        "material": "HIKS_SP_Soil_Section"
+      },
+      {
+        "x": 36,
+        "y": -6,
+        "z": null,
+        "object": null
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": 29,
+        "y": 8,
+        "z": null,
+        "object": null
+      }
+    ],
+    "lower_vestibule_shoulder": [
+      {
+        "x": -3.16,
+        "y": -1.38,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": -3.16,
+        "y": -0.75,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": -3.16,
+        "y": 0.05,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": -3.16,
+        "y": 0.65,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": -2.85,
+        "y": -1.38,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": -2.85,
+        "y": -0.75,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": -2.85,
+        "y": 0.05,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": -2.85,
+        "y": 0.65,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": -2.55,
+        "y": -1.38,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": -2.55,
+        "y": -0.75,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": -2.55,
+        "y": 0.05,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": -2.55,
+        "y": 0.65,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": 2.55,
+        "y": -1.38,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": 2.55,
+        "y": -0.75,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": 2.55,
+        "y": 0.05,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": 2.55,
+        "y": 0.65,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": 2.85,
+        "y": -1.38,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": 2.85,
+        "y": -0.75,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": 2.85,
+        "y": 0.05,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": 2.85,
+        "y": 0.65,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": 3.16,
+        "y": -1.38,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": 3.16,
+        "y": -0.75,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": 3.16,
+        "y": 0.05,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      },
+      {
+        "x": 3.16,
+        "y": 0.65,
+        "z": -5.304,
+        "object": "HIKS_FloorSlab_Ground_Subterranean",
+        "material": "Mat_HIKS_Interior_Terrazzo"
+      }
+    ],
+    "basement": [
+      {
+        "x": -52,
+        "y": -9,
+        "z": null,
+        "object": null
+      },
+      {
+        "x": -28,
+        "y": -11,
+        "z": null,
+        "object": null
+      },
+      {
+        "x": -10,
+        "y": -8,
+        "z": -9.449,
+        "object": "HIKS_FloorSlab_Basement_Foundation",
+        "material": "Mat_HIKS_Subterranean_Concrete"
+      },
+      {
+        "x": 8,
+        "y": -15,
+        "z": null,
+        "object": null
+      },
+      {
+        "x": 24,
+        "y": -12,
+        "z": null,
+        "object": null
+      },
+      {
+        "x": 38,
+        "y": -10,
+        "z": null,
+        "object": null
+      },
+      {
+        "x": 42,
+        "y": 5,
+        "z": null,
+        "object": null
+      }
+    ]
+  },
+  "storefront_probes": {
+    "east": [
+      {
+        "x": 16,
+        "y": -3.1,
+        "z": 1.36,
+        "object": "HIKS_SP_Berm_Pavers",
+        "material": "HIKS_SP_Brick_Berm_Pavers",
+        "height": 1.36
+      },
+      {
+        "x": 16,
+        "y": -3.1,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Walls",
+        "material": "HIKS_SP_Brick_Wall",
+        "height": 2.55
+      },
+      {
+        "x": 16,
+        "y": -3.1,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Walls",
+        "material": "HIKS_SP_Brick_Wall",
+        "height": 2.61
+      },
+      {
+        "x": 16,
+        "y": -2.1,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": 16,
+        "y": -2.1,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": 16,
+        "y": -2.1,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": 16,
+        "y": -1.1,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": 16,
+        "y": -1.1,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": 16,
+        "y": -1.1,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": 16,
+        "y": 0,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Frames",
+        "material": "HIKS_SP_Dark_Bronze_Metal",
+        "height": 1.36
+      },
+      {
+        "x": 16,
+        "y": 0,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": 16,
+        "y": 0,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": 16,
+        "y": 0.45,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": 16,
+        "y": 0.45,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": 16,
+        "y": 0.45,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": 16,
+        "y": 1.05,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": 16,
+        "y": 1.05,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": 16,
+        "y": 1.05,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": 16,
+        "y": 2.05,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": 16,
+        "y": 2.05,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": 16,
+        "y": 2.05,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": 16,
+        "y": 3.05,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": 16,
+        "y": 3.05,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": 16,
+        "y": 3.05,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      }
+    ],
+    "west": [
+      {
+        "x": -16,
+        "y": -3.1,
+        "z": 1.36,
+        "object": "HIKS_SP_Berm_Pavers",
+        "material": "HIKS_SP_Brick_Berm_Pavers",
+        "height": 1.36
+      },
+      {
+        "x": -16,
+        "y": -3.1,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": -16,
+        "y": -3.1,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": -16,
+        "y": -2.1,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": -16,
+        "y": -2.1,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": -16,
+        "y": -2.1,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": -16,
+        "y": -1.1,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": -16,
+        "y": -1.1,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": -16,
+        "y": -1.1,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": -16,
+        "y": 0,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": -16,
+        "y": 0,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": -16,
+        "y": 0,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": -16,
+        "y": 0.45,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": -16,
+        "y": 0.45,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": -16,
+        "y": 0.45,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": -16,
+        "y": 1.05,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Frames",
+        "material": "HIKS_SP_Dark_Bronze_Metal",
+        "height": 1.36
+      },
+      {
+        "x": -16,
+        "y": 1.05,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": -16,
+        "y": 1.05,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": -16,
+        "y": 2.05,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": -16,
+        "y": 2.05,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": -16,
+        "y": 2.05,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": -16,
+        "y": 3.05,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": -16,
+        "y": 3.05,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": -16,
+        "y": 3.05,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      }
+    ],
+    "north": [
+      {
+        "x": -3.1,
+        "y": 10,
+        "z": 1.36,
+        "object": "HIKS_SP_Brick_Walls",
+        "material": "HIKS_SP_Brick_Wall",
+        "height": 1.36
+      },
+      {
+        "x": -3.1,
+        "y": 10,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": -3.1,
+        "y": 10,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": -2.1,
+        "y": 10,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": -2.1,
+        "y": 10,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": -2.1,
+        "y": 10,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": -1.1,
+        "y": 10,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": -1.1,
+        "y": 10,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": -1.1,
+        "y": 10,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": 0,
+        "y": 10,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Frames",
+        "material": "HIKS_SP_Dark_Bronze_Metal",
+        "height": 1.36
+      },
+      {
+        "x": 0,
+        "y": 10,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": 0,
+        "y": 10,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": 0.45,
+        "y": 10,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": 0.45,
+        "y": 10,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": 0.45,
+        "y": 10,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": 1.05,
+        "y": 10,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": 1.05,
+        "y": 10,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": 1.05,
+        "y": 10,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": 2.05,
+        "y": 10,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": 2.05,
+        "y": 10,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": 2.05,
+        "y": 10,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": 3.05,
+        "y": 10,
+        "z": 1.36,
+        "object": "HIKS_SP_Brick_Walls",
+        "material": "HIKS_SP_Brick_Wall",
+        "height": 1.36
+      },
+      {
+        "x": 3.05,
+        "y": 10,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": 3.05,
+        "y": 10,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      }
+    ],
+    "south": [
+      {
+        "x": -3.1,
+        "y": -11,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": -3.1,
+        "y": -11,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": -3.1,
+        "y": -11,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": -2.1,
+        "y": -11,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": -2.1,
+        "y": -11,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": -2.1,
+        "y": -11,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": -1.1,
+        "y": -11,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": -1.1,
+        "y": -11,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": -1.1,
+        "y": -11,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": 0,
+        "y": -11,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Frames",
+        "material": "HIKS_SP_Dark_Bronze_Metal",
+        "height": 1.36
+      },
+      {
+        "x": 0,
+        "y": -11,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": 0,
+        "y": -11,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": 0.45,
+        "y": -11,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": 0.45,
+        "y": -11,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": 0.45,
+        "y": -11,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": 1.05,
+        "y": -11,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": 1.05,
+        "y": -11,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": 1.05,
+        "y": -11,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": 2.05,
+        "y": -11,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": 2.05,
+        "y": -11,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": 2.05,
+        "y": -11,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      },
+      {
+        "x": 3.05,
+        "y": -11,
+        "z": 1.36,
+        "object": "HIKS_SP_Storefront_Glass",
+        "material": "HIKS_SP_Storefront_Glass",
+        "height": 1.36
+      },
+      {
+        "x": 3.05,
+        "y": -11,
+        "z": 2.55,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.55
+      },
+      {
+        "x": 3.05,
+        "y": -11,
+        "z": 2.61,
+        "object": "HIKS_SP_Brick_Details",
+        "material": "HIKS_SP_Brick_Soldier_Course",
+        "height": 2.61
+      }
+    ]
+  },
+  "independent_stair_tread_and_headroom_probes": {
+    "west_lower": [
+      {
+        "x": -2.2608,
+        "y": 2.18,
+        "z": -5.1262,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -2.2608,
+        "y": 2.99,
+        "z": -5.1262,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -2.5958,
+        "y": 2.18,
+        "z": -4.9484,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -2.5958,
+        "y": 2.99,
+        "z": -4.9484,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -2.9308,
+        "y": 2.18,
+        "z": -4.7706,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -2.9308,
+        "y": 2.99,
+        "z": -4.7706,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -3.2657999999999996,
+        "y": 2.18,
+        "z": -4.5928,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -3.2657999999999996,
+        "y": 2.99,
+        "z": -4.5928,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -3.6008,
+        "y": 2.18,
+        "z": -4.415,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -3.6008,
+        "y": 2.99,
+        "z": -4.415,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -3.9358000000000004,
+        "y": 2.18,
+        "z": -4.2372,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -3.9358000000000004,
+        "y": 2.99,
+        "z": -4.2372,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -4.2707999999999995,
+        "y": 2.18,
+        "z": -4.0594,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -4.2707999999999995,
+        "y": 2.99,
+        "z": -4.0594,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -4.6058,
+        "y": 2.18,
+        "z": -3.8816,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -4.6058,
+        "y": 2.99,
+        "z": -3.8816,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -4.9408,
+        "y": 2.18,
+        "z": -3.7038,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -4.9408,
+        "y": 2.99,
+        "z": -3.7038,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -5.2758,
+        "y": 2.18,
+        "z": -3.526,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -5.2758,
+        "y": 2.99,
+        "z": -3.526,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -5.610799999999999,
+        "y": 2.18,
+        "z": -3.3482,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -5.610799999999999,
+        "y": 2.99,
+        "z": -3.3482,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -5.9458,
+        "y": 2.18,
+        "z": -3.1704,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -5.9458,
+        "y": 2.99,
+        "z": -3.1704,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -6.280799999999999,
+        "y": 2.18,
+        "z": -2.9926,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -6.280799999999999,
+        "y": 2.99,
+        "z": -2.9926,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -6.6158,
+        "y": 2.18,
+        "z": -2.8148,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -6.6158,
+        "y": 2.99,
+        "z": -2.8148,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      }
+    ],
+    "west_upper": [
+      {
+        "x": -6.6292,
+        "y": 4.08,
+        "z": -2.4592,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -6.6292,
+        "y": 4.99,
+        "z": -2.4592,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -6.2942,
+        "y": 4.08,
+        "z": -2.2814,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -6.2942,
+        "y": 4.99,
+        "z": -2.2814,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -5.9592,
+        "y": 4.08,
+        "z": -2.1036,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -5.9592,
+        "y": 4.99,
+        "z": -2.1036,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -5.6242,
+        "y": 4.08,
+        "z": -1.9258,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -5.6242,
+        "y": 4.99,
+        "z": -1.9258,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -5.2892,
+        "y": 4.08,
+        "z": -1.748,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -5.2892,
+        "y": 4.99,
+        "z": -1.748,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -4.9542,
+        "y": 4.08,
+        "z": -1.5702,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -4.9542,
+        "y": 4.99,
+        "z": -1.5702,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -4.6192,
+        "y": 4.08,
+        "z": -1.3924,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -4.6192,
+        "y": 4.99,
+        "z": -1.3924,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -4.2842,
+        "y": 4.08,
+        "z": -1.2146,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -4.2842,
+        "y": 4.99,
+        "z": -1.2146,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -3.9492,
+        "y": 4.08,
+        "z": -1.0368,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -3.9492,
+        "y": 4.99,
+        "z": -1.0368,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -3.6142000000000003,
+        "y": 4.08,
+        "z": -0.859,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -3.6142000000000003,
+        "y": 4.99,
+        "z": -0.859,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -3.2792000000000003,
+        "y": 4.08,
+        "z": -0.6812,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -3.2792000000000003,
+        "y": 4.99,
+        "z": -0.6812,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -2.9442000000000004,
+        "y": 4.08,
+        "z": -0.5034,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -2.9442000000000004,
+        "y": 4.99,
+        "z": -0.5034,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -2.6092000000000004,
+        "y": 4.08,
+        "z": -0.3256,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -2.6092000000000004,
+        "y": 4.99,
+        "z": -0.3256,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -2.2742000000000004,
+        "y": 4.08,
+        "z": -0.1478,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": -2.2742000000000004,
+        "y": 4.99,
+        "z": -0.1478,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      }
+    ],
+    "east_lower": [
+      {
+        "x": 2.2101142857142855,
+        "y": 2.18,
+        "z": -5.1262,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 2.2101142857142855,
+        "y": 2.99,
+        "z": -5.1262,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 2.543685714285714,
+        "y": 2.18,
+        "z": -4.9484,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 2.543685714285714,
+        "y": 2.99,
+        "z": -4.9484,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 2.8772571428571427,
+        "y": 2.18,
+        "z": -4.7706,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 2.8772571428571427,
+        "y": 2.99,
+        "z": -4.7706,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 3.2108285714285714,
+        "y": 2.18,
+        "z": -4.5928,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 3.2108285714285714,
+        "y": 2.99,
+        "z": -4.5928,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 3.5444,
+        "y": 2.18,
+        "z": -4.415,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 3.5444,
+        "y": 2.99,
+        "z": -4.415,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 3.8779714285714286,
+        "y": 2.18,
+        "z": -4.2372,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 3.8779714285714286,
+        "y": 2.99,
+        "z": -4.2372,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 4.211542857142858,
+        "y": 2.18,
+        "z": -4.0594,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 4.211542857142858,
+        "y": 2.99,
+        "z": -4.0594,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 4.545114285714286,
+        "y": 2.18,
+        "z": -3.8816,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 4.545114285714286,
+        "y": 2.99,
+        "z": -3.8816,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 4.878685714285714,
+        "y": 2.18,
+        "z": -3.7038,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 4.878685714285714,
+        "y": 2.99,
+        "z": -3.7038,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 5.212257142857142,
+        "y": 2.18,
+        "z": -3.526,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 5.212257142857142,
+        "y": 2.99,
+        "z": -3.526,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 5.545828571428571,
+        "y": 2.18,
+        "z": -3.3482,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 5.545828571428571,
+        "y": 2.99,
+        "z": -3.3482,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 5.8794,
+        "y": 2.18,
+        "z": -3.1704,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 5.8794,
+        "y": 2.99,
+        "z": -3.1704,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 6.212971428571429,
+        "y": 2.18,
+        "z": -2.9926,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 6.212971428571429,
+        "y": 2.99,
+        "z": -2.9926,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 6.546542857142857,
+        "y": 2.18,
+        "z": -2.8148,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 6.546542857142857,
+        "y": 2.99,
+        "z": -2.8148,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      }
+    ],
+    "east_upper": [
+      {
+        "x": 6.559885714285714,
+        "y": 4.08,
+        "z": -2.4592,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 6.559885714285714,
+        "y": 4.99,
+        "z": -2.4592,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 6.2263142857142855,
+        "y": 4.08,
+        "z": -2.2814,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 6.2263142857142855,
+        "y": 4.99,
+        "z": -2.2814,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 5.892742857142857,
+        "y": 4.08,
+        "z": -2.1036,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 5.892742857142857,
+        "y": 4.99,
+        "z": -2.1036,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 5.559171428571428,
+        "y": 4.08,
+        "z": -1.9258,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 5.559171428571428,
+        "y": 4.99,
+        "z": -1.9258,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 5.2256,
+        "y": 4.08,
+        "z": -1.748,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 5.2256,
+        "y": 4.99,
+        "z": -1.748,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 4.892028571428571,
+        "y": 4.08,
+        "z": -1.5702,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 4.892028571428571,
+        "y": 4.99,
+        "z": -1.5702,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 4.558457142857142,
+        "y": 4.08,
+        "z": -1.3924,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 4.558457142857142,
+        "y": 4.99,
+        "z": -1.3924,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 4.224885714285714,
+        "y": 4.08,
+        "z": -1.2146,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 4.224885714285714,
+        "y": 4.99,
+        "z": -1.2146,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 3.891314285714285,
+        "y": 4.08,
+        "z": -1.0368,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 3.891314285714285,
+        "y": 4.99,
+        "z": -1.0368,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 3.557742857142857,
+        "y": 4.08,
+        "z": -0.859,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 3.557742857142857,
+        "y": 4.99,
+        "z": -0.859,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 3.2241714285714282,
+        "y": 4.08,
+        "z": -0.6812,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 3.2241714285714282,
+        "y": 4.99,
+        "z": -0.6812,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 2.8905999999999996,
+        "y": 4.08,
+        "z": -0.5034,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 2.8905999999999996,
+        "y": 4.99,
+        "z": -0.5034,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 2.557028571428571,
+        "y": 4.08,
+        "z": -0.3256,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 2.557028571428571,
+        "y": 4.99,
+        "z": -0.3256,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 2.223457142857143,
+        "y": 4.08,
+        "z": -0.1478,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      },
+      {
+        "x": 2.223457142857143,
+        "y": 4.99,
+        "z": -0.1478,
+        "object": "HIKS_R04_Four_Switchback_Flights",
+        "material": "HIKS_R04_Brown_Composition_Treads"
+      }
+    ]
+  },
+  "intermediate_turn_probes": {
+    "west_2.05": {
+      "x": -7.65,
+      "y": 2.05,
+      "z": -2.637,
+      "object": "HIKS_R04_Four_Switchback_Flights",
+      "material": "HIKS_R04_Quarry_Tile_2"
+    },
+    "west_3.52": {
+      "x": -7.65,
+      "y": 3.52,
+      "z": -2.637,
+      "object": "HIKS_R04_Four_Switchback_Flights",
+      "material": "HIKS_R04_Quarry_Tile_2"
+    },
+    "west_4.98": {
+      "x": -7.65,
+      "y": 4.98,
+      "z": -2.637,
+      "object": "HIKS_R04_Four_Switchback_Flights",
+      "material": "HIKS_R04_Quarry_Tile_2"
+    },
+    "east_2.05": {
+      "x": 7.58,
+      "y": 2.05,
+      "z": -2.637,
+      "object": "HIKS_R04_Four_Switchback_Flights",
+      "material": "HIKS_R04_Quarry_Tile_2"
+    },
+    "east_3.52": {
+      "x": 7.58,
+      "y": 3.52,
+      "z": -2.637,
+      "object": "HIKS_R04_Four_Switchback_Flights",
+      "material": "HIKS_R04_Quarry_Tile_2"
+    },
+    "east_4.98": {
+      "x": 7.58,
+      "y": 4.98,
+      "z": -2.637,
+      "object": "HIKS_R04_Four_Switchback_Flights",
+      "material": "HIKS_R04_Quarry_Tile_2"
+    }
+  },
+  "all_asset_collections": [
+    "04_Subterranean_Structure",
+    "07_Inspection_Cameras",
+    "HIKS_2013_Study_Furnishing_Interpretation",
+    "HIKS_R2_2013_Furnishing_Details",
+    "HIKS_SP_Exterior",
+    "HIKS_SP_Site",
+    "HIKS_SP_GlazingSupport",
+    "HIKS_R04_Pavilion_Interior"
+  ],
+  "stair_geometry": [
+    "HIKS_R04_Foyer_Stair_Walls"
+  ]
+}

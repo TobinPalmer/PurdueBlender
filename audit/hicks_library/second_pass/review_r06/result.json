@@ -1,0 +1,233 @@
+{
+  "building_id": "hicks_library",
+  "building_name": "Hicks Undergraduate Library",
+  "rank": 28,
+  "revision": "r06",
+  "asset_path": "modular/buildings/hicks_library.blend",
+  "asset_sha256": "6d80cb7a800f68d5ed7f95d20b41a8cfc39d25acef2052de5c55813071615c8b",
+  "review_type": "primary",
+  "mode": "exterior_and_interior",
+  "review_mode": "exterior_and_interior",
+  "reviewer": "Independent Codex second-pass reviewer",
+  "reviewed_at": "2026-12-12T04:47:54+00:00",
+  "score": 9.59,
+  "exterior_score": 9.59,
+  "max_score": 10.0,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3,
+      "awarded": 2.88,
+      "deducted": 0.12,
+      "finding": "East and West have four fixed lights with brick sills and a south door pair. The East division is shifted about 0.18 m relative to the dossier's approximate reading. The North 3/4/3 groups and South 2/door/2 arrangement are coherent, with modern verification incomplete.",
+      "source_ids": [
+        "FL05_EAST_OBLIQUE",
+        "FL05_EAST_FRONTAL",
+        "WILCOX15_NE",
+        "LIB17_WEST",
+        "EA198_SE",
+        "EA150_S_AERIAL"
+      ],
+      "model_views": [
+        "exterior/east_storefront.png",
+        "exterior/west_entrance.png",
+        "exterior/north.png",
+        "exterior/south.png"
+      ]
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.44,
+      "deducted": 0.06,
+      "finding": "All four low recesses have the flush soldier header, dark reveal, horizontal soffit and integrated toe stone. Fine coping laps and flashing remain approximate.",
+      "source_ids": [
+        "WILCOX15_NE",
+        "LIB17_WEST",
+        "EA198_SE"
+      ],
+      "model_views": [
+        "exterior/phys23.png",
+        "exterior/northeast_toe.png",
+        "exterior/southeast.png",
+        "exterior/southwest.png"
+      ]
+    },
+    "proportions_massing_roof": {
+      "max": 2,
+      "awarded": 1.95,
+      "deducted": 0.05,
+      "finding": "The low flat roof, 4.80 m coping and four berms agree with the photos and orthophoto. Fine roof drains and the transition to the south sunken court remain unresolved.",
+      "source_ids": [
+        "WILCOX15_NE",
+        "EA150_S_AERIAL",
+        "ESRI_Z20_Z21"
+      ],
+      "model_views": [
+        "exterior/roof.png",
+        "exterior/northeast.png",
+        "exterior/southwest.png"
+      ]
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "awarded": 1.37,
+      "deducted": 0.13,
+      "finding": "Brown running bond, bronze glazing and buff terracotta pavers match the documented material families. Berm pavers read paler and less varied than the Northeast source, with subdued joint depth and runoff variation.",
+      "source_ids": [
+        "WILCOX15_NE",
+        "LIB17_WEST"
+      ],
+      "model_views": [
+        "exterior/phys23.png",
+        "exterior/northeast_toe.png",
+        "exterior/west_entrance.png"
+      ]
+    },
+    "whole_building_consistency": {
+      "max": 1,
+      "awarded": 0.95,
+      "deducted": 0.05,
+      "finding": "The verified standing pavilion, roofing, four oblique relationships and storefront widths are inherited unchanged. Current North and South eye-level evidence remains limited.",
+      "source_ids": [
+        "WILCOX15_NE",
+        "LIB17_WEST",
+        "EA150_S_AERIAL",
+        "EA198_SE"
+      ],
+      "model_views": [
+        "exterior/northeast.png",
+        "exterior/northwest.png",
+        "exterior/southeast.png",
+        "exterior/southwest.png",
+        "exterior/east.png",
+        "exterior/north.png",
+        "exterior/south.png",
+        "exterior/west.png"
+      ]
+    }
+  },
+  "exterior_accepted_10": false,
+  "interior_score": 8.13,
+  "interior_status": "partial",
+  "interior": {
+    "score": 8.13,
+    "status": "partial",
+    "scored": true,
+    "max_score": 10.0,
+    "criteria": {
+      "floor_levels_slabs_stairs": {
+        "max": 3,
+        "awarded": 2.68,
+        "deducted": 0.32,
+        "finding": "Broad Ground and Basement slabs now hit the correct datums at all tested extent locations. The pavilion stair system still passes. Secondary exit stairs and interlevel routes are not all represented.",
+        "source_ids": [
+          "HIKS_EES_2026",
+          "HIKS_B_EES_2026",
+          "EA240_275_STAIR_FLIGHTS"
+        ],
+        "model_views": [
+          "lower/ground_plan.png",
+          "lower/basement_plan.png"
+        ]
+      },
+      "evidence_based_layout": {
+        "max": 3,
+        "awarded": 2,
+        "deducted": 1,
+        "finding": "Stepped lower envelopes and some Ground partitions are present. Most perimeter study rooms and institutional suites, tunnel connections, South light court, Basement service rooms and exits remain absent or schematic.",
+        "source_ids": [
+          "HIKS_EES_2026",
+          "HIKS_B_EES_2026",
+          "MASTERPLAN23"
+        ],
+        "model_views": [
+          "lower/ground_plan.png",
+          "lower/basement_plan.png"
+        ]
+      },
+      "signature_interior": {
+        "max": 2,
+        "awarded": 1.79,
+        "deducted": 0.21,
+        "finding": "Pavilion switchbacks remain coherent. Representative study seating and two compact stack banks give the Ground and Basement recognizable major uses. Commons computers, 2013 lounge and service areas, books and shelf hardware remain underrepresented.",
+        "source_ids": [
+          "EA240_275_STAIR_FLIGHTS",
+          "LIB25_GROUND_COMMONS",
+          "STORIES22_STACKS"
+        ],
+        "model_views": [
+          "lower/ground_from_west.png",
+          "supplemental/basement_stacks.png"
+        ]
+      },
+      "materials_ceilings_and_glazing": {
+        "max": 2,
+        "awarded": 1.66,
+        "deducted": 0.34,
+        "finding": "Former Basement slab seams are gone in the supplemental view. The Ground and Basement are materially schematic. Ground carpet, visible ceiling troffer runs and maple power fins and Basement tracks and actual shelving detail are limited.",
+        "source_ids": [
+          "LIB25_GROUND_COMMONS",
+          "STORIES22_STACKS"
+        ],
+        "model_views": [
+          "lower/ground_commons.png",
+          "lower/ground_from_west.png",
+          "supplemental/basement_stacks.png"
+        ]
+      }
+    }
+  },
+  "gates": {
+    "identity": {
+      "status": "pass",
+      "evidence": "Exact independent SHA check and Blender 5.3.0 reopen."
+    },
+    "reference_coverage": {
+      "status": "fail",
+      "evidence": "Contemporary eye-level North/South and approximate East divider and roof detail lack sufficient coverage for perfect exterior verification. Contemporary 1F interior and architectural sections remain unavailable."
+    },
+    "no_unresolved_material_discrepancy": {
+      "status": "fail",
+      "evidence": "Ground room partitions, connects and fit-out remain sparse, and Basement stacks remain solid proxies versus photographed shelving."
+    },
+    "reopen": {
+      "status": "pass",
+      "evidence": "Expected asset, collection and identity root reopened with no active meshes lacking materials."
+    },
+    "collection": {
+      "status": "pass",
+      "evidence": "Asset_hicks_library and identity AssetRoot_hicks_library present."
+    },
+    "portability": {
+      "status": "pass",
+      "evidence": "No external images or linked libraries were found."
+    },
+    "no_footprint_regression": {
+      "status": "pass",
+      "evidence": "All 30 active standing pavilion mesh fingerprints match r05, including the roof. The only omitted crossing mesh is a hidden legacy foundation. Bounds expanded below grade for the plan-backed wings."
+    }
+  },
+  "failed_gates": [
+    "reference_coverage",
+    "no_unresolved_material_discrepancy"
+  ],
+  "reviewed_views": [
+    "lower/ground_commons.png",
+    "lower/ground_from_west.png",
+    "lower/basement_stacks.png",
+    "lower/ground_plan.png",
+    "lower/basement_plan.png",
+    "supplemental/basement_stacks.png",
+    "exterior/east.png",
+    "exterior/north.png",
+    "exterior/south.png",
+    "exterior/west.png",
+    "exterior/roof.png",
+    "exterior/phys23.png"
+  ],
+  "reopen": "reopen.json",
+  "notes": "review.md",
+  "acceptance_threshold": 10.0,
+  "accepted": false,
+  "overall_accepted": false,
+  "inherited_exterior_review": "r05 validated by comparison of standing mesh fingerprints and roof digest"
+}

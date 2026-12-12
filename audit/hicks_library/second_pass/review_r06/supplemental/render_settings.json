@@ -1,0 +1,27 @@
+{
+  "asset_sha256": "6d80cb7a800f68d5ed7f95d20b41a8cfc39d25acef2052de5c55813071615c8b",
+  "blender": "5.3.0",
+  "group": "lower",
+  "grade_section_z": -0.014,
+  "views": {
+    "basement_stacks": {
+      "location": [
+        -48.400001525878906,
+        -17.100000381469727,
+        -7.829999923706055
+      ],
+      "aim": [
+        -48.4,
+        1.6,
+        -7.93
+      ],
+      "projection": "PERSP",
+      "size_or_lens": 22,
+      "resolution": [
+        960,
+        600
+      ]
+    }
+  },
+  "samples": 7
+}
