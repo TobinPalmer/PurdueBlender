@@ -1,0 +1,113 @@
+{
+  "building_id": "massing_windsor_halls_80aeb51",
+  "revision": "r05",
+  "asset_path": "modular/buildings/massing_windsor_halls_80aeb51.blend",
+  "asset_sha256": "f563066547134fbcb063ea8e47458c84499e14c2d784b0a13acd34acfc418176",
+  "baseline_sha256": "d62f137c5170d21b3edeb5441a416f079180104f54052661e5e2f8b5e00e4187",
+  "reviewer": "independent review agent",
+  "reviewed_at": "2026-12-12T05:09:13.304359+00:00",
+  "score": 8.67,
+  "exterior_score": 8.67,
+  "interior_score": 7.44,
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "awarded": 2.62,
+      "evidence_and_deductions": "Prior r04 sources and model views; retained fa\u00e7ade glazing, 10 removed interior-positioned guard-like panes. Repeated casements, lower-level relationships remain approximate."
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.1,
+      "evidence_and_deductions": "Prior Vawter source and r04 facade; terrace and portal details remain simplified."
+    },
+    "proportions_and_roof": {
+      "max": 2.0,
+      "awarded": 1.8,
+      "evidence_and_deductions": "r04 aerial and LiDAR; unchanged shell/roof geometry; dining north lobe and trim peaks remain uncertain."
+    },
+    "materials_colour_and_depth": {
+      "max": 1.5,
+      "awarded": 1.28,
+      "evidence_and_deductions": "Reference exterior contact versus r04/r05 facade; brick and limestone vary less than source."
+    },
+    "whole_building_consistency": {
+      "max": 1.0,
+      "awarded": 0.87,
+      "evidence_and_deductions": "r04 matched views, unchanged geometry; courtyard and dining facade remain insufficiently documented."
+    }
+  },
+  "interior": {
+    "score": 7.44,
+    "criteria": {
+      "floor_levels_and_slabs": {
+        "max": 3.0,
+        "awarded": 2.25,
+        "evidence_and_deductions": "r04 2.35 less 0.10 for unbounded filter deleting upper wall/ceiling faces, requiring cutaway audit. Below-grade datum and links remain unverified."
+      },
+      "layout_follows_evidence": {
+        "max": 3.0,
+        "awarded": 1.86,
+        "evidence_and_deductions": "Prior residence uncertainty and dining program remain; new zones do not verify room boundaries, eight stations, 500 seats, circulation or position."
+      },
+      "signature_spaces": {
+        "max": 2.0,
+        "awarded": 1.6,
+        "evidence_and_deductions": "r04 1.53 plus 0.07 for photo-informed dining zones/fireplace. Fireplace room and layout remain schematic; Wood parlor details unresolved."
+      },
+      "materials_ceilings_and_lighting": {
+        "max": 2.0,
+        "awarded": 1.73,
+        "evidence_and_deductions": "r04 1.60 plus 0.13 for grid ceilings, tile, oak and counter guards matching 2005 photos in broad character; furniture, glazing and lights still simplified."
+      }
+    },
+    "accepted": false
+  },
+  "evidence": [
+    "review.md",
+    "geometry_probe.py",
+    "geometry_compare.py",
+    "dining_reference_contact.jpg",
+    "exterior_reference_contact.jpg",
+    "../review_r03/sources/wood_living_room.jpg",
+    "../r04/int_01_dining_grand_marketplace.png",
+    "../r05/int_service.png",
+    "../r05/int_seating.png",
+    "../r05/int_fireplace.png",
+    "../review_r04/result.json"
+  ],
+  "reviewed_views": [
+    "r05 service, seating, fireplace and Vawter indicative renders",
+    "r04 dining and Wood parlor",
+    "exterior and interior source contacts"
+  ],
+  "findings": [
+    "Audit and repair unintended upper wall and ceiling removals using cutaways and verified function.",
+    "Verify dining level, actual layout and station program from dated plans; do not assert unknown relationships.",
+    "Match window-side daylight, transparent sightlines, fireplace room and service details to identified reference while respecting dated evidence.",
+    "Correct inherited exterior portal, terrace, windows and north lobe discrepancies; refine Wood parlor.",
+    "Update dedicated builder so future rebuilds retain reviewed work."
+  ],
+  "uncertainties": [
+    "Scholer photos depict 2005 design, not established current condition.",
+    "Interior positions, layout, floor datum and exact exterior window mapping remain unverified.",
+    "Glazing removed at internal counter positions is consistent with counter guards; full exterior glazing equivalence is supported by polygon comparison but appearance and visibility are limited by render.",
+    "Filter impacts outside intended zone remain unverified."
+  ],
+  "gates": {
+    "identity": "pass based on previous source review and retained shell",
+    "reference_coverage": "fail; exterior courtyard and most interiors insufficiently documented",
+    "no_unresolved_material_discrepancy": "fail",
+    "saved_file_reopen": "pass Blender 5.3.0 exact hash",
+    "expected_collection_export": "pass expected collection present; 63 objects, root retained",
+    "portable_dependencies": "pass 20 packed images; no linked libraries",
+    "no_structural_footprint_regression": "pass for retained shell geometry and transform; no master alignment checked",
+    "interior_geometry_integrity": "fail pending spatial deletion audit",
+    "master_integration": "not assessed; coordinator/Tobin only"
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "valid": true
+}
