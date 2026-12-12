@@ -1,0 +1,74 @@
+{
+  "asset_sha256": "49b0597aeefe8bbc5342cdcbf9505c61b44eff7199943031aadb4ac26913a046",
+  "blender": "5.3.0",
+  "views": {
+    "east": {
+      "location_local": [
+        165,
+        60,
+        8
+      ],
+      "aim_local": [
+        21,
+        60,
+        8
+      ],
+      "orthographic_scale": 126,
+      "resolution": [
+        1160,
+        315
+      ]
+    },
+    "west": {
+      "location_local": [
+        -120,
+        60,
+        8
+      ],
+      "aim_local": [
+        21,
+        60,
+        8
+      ],
+      "orthographic_scale": 126,
+      "resolution": [
+        1160,
+        315
+      ]
+    },
+    "north": {
+      "location_local": [
+        21,
+        216,
+        8
+      ],
+      "aim_local": [
+        21,
+        60,
+        8
+      ],
+      "orthographic_scale": 52,
+      "resolution": [
+        900,
+        480
+      ]
+    },
+    "south": {
+      "location_local": [
+        21,
+        -100,
+        8
+      ],
+      "aim_local": [
+        21,
+        60,
+        8
+      ],
+      "orthographic_scale": 52,
+      "resolution": [
+        900,
+        480
+      ]
+    }
+  }
+}
