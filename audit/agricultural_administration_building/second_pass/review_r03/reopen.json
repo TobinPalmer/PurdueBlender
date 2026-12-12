@@ -1,0 +1,2628 @@
+{
+  "asset_sha256": "525f4060458bbfe6273c035e632e208dc6b2e99e101f14aa3aa6015963daf52d",
+  "blender": "5.3.0",
+  "scene": "Scene",
+  "collection": "Asset_agricultural_administration_building",
+  "root_identity": true,
+  "active_mesh_count": 248,
+  "active_bounds_m": [
+    [
+      -34.47989,
+      29.57671
+    ],
+    [
+      -25.88572,
+      16.88391
+    ],
+    [
+      -0.0832,
+      21.8
+    ]
+  ],
+  "empty_meshes": [],
+  "materials_missing": [],
+  "unpacked_images": [],
+  "linked_libraries": [],
+  "gis_fid_267_ring": {
+    "source_vertices": 24,
+    "model_vertices": 24,
+    "max_symmetric_xy_offset_m": 0.0006457322801846527
+  },
+  "floor_datums": {
+    "basement": [
+      {
+        "sample_xy_m": [
+          8.8,
+          9.2
+        ],
+        "hit": {
+          "object": "B lower-level walking surface",
+          "world_location_m": [
+            8.8,
+            9.2,
+            0.025
+          ]
+        }
+      },
+      {
+        "sample_xy_m": [
+          -18.15,
+          5.55
+        ],
+        "hit": {
+          "object": "B lower-level walking surface",
+          "world_location_m": [
+            -18.15,
+            5.55,
+            0.025
+          ]
+        }
+      },
+      {
+        "sample_xy_m": [
+          7.8,
+          -0.44
+        ],
+        "hit": {
+          "object": "B lower-level walking surface",
+          "world_location_m": [
+            7.8,
+            -0.44,
+            0.025
+          ]
+        }
+      },
+      {
+        "sample_xy_m": [
+          -24.5,
+          -8.45
+        ],
+        "hit": {
+          "object": "B lower-level walking surface",
+          "world_location_m": [
+            -24.5,
+            -8.45,
+            0.025
+          ]
+        }
+      },
+      {
+        "sample_xy_m": [
+          19.53,
+          -18.77
+        ],
+        "hit": {
+          "object": "B lower-level walking surface",
+          "world_location_m": [
+            19.53,
+            -18.77,
+            0.025
+          ]
+        }
+      }
+    ],
+    "first": [
+      {
+        "sample_xy_m": [
+          8.8,
+          9.2
+        ],
+        "hit": {
+          "object": "AGAD floor 01 finish",
+          "world_location_m": [
+            8.8,
+            9.2,
+            2.508
+          ]
+        }
+      },
+      {
+        "sample_xy_m": [
+          -18.15,
+          5.55
+        ],
+        "hit": {
+          "object": "AGAD floor 01 finish",
+          "world_location_m": [
+            -18.15,
+            5.55,
+            2.508
+          ]
+        }
+      },
+      {
+        "sample_xy_m": [
+          7.8,
+          -0.44
+        ],
+        "hit": {
+          "object": "AGAD floor 01 finish",
+          "world_location_m": [
+            7.8,
+            -0.44,
+            2.508
+          ]
+        }
+      },
+      {
+        "sample_xy_m": [
+          -24.5,
+          -8.45
+        ],
+        "hit": {
+          "object": "AGAD floor 01 finish",
+          "world_location_m": [
+            -24.5,
+            -8.45,
+            2.508
+          ]
+        }
+      },
+      {
+        "sample_xy_m": [
+          19.53,
+          -18.77
+        ],
+        "hit": {
+          "object": "AGAD floor 01 finish",
+          "world_location_m": [
+            19.53,
+            -18.77,
+            2.508
+          ]
+        }
+      }
+    ],
+    "second": [
+      {
+        "sample_xy_m": [
+          8.8,
+          9.2
+        ],
+        "hit": {
+          "object": "AGAD floor 02 finish",
+          "world_location_m": [
+            8.8,
+            9.2,
+            7.538
+          ]
+        }
+      },
+      {
+        "sample_xy_m": [
+          -18.15,
+          5.55
+        ],
+        "hit": {
+          "object": "AGAD floor 02 finish",
+          "world_location_m": [
+            -18.15,
+            5.55,
+            7.538
+          ]
+        }
+      },
+      {
+        "sample_xy_m": [
+          7.8,
+          -0.44
+        ],
+        "hit": {
+          "object": "AGAD floor 02 finish",
+          "world_location_m": [
+            7.8,
+            -0.44,
+            7.538
+          ]
+        }
+      },
+      {
+        "sample_xy_m": [
+          -24.5,
+          -8.45
+        ],
+        "hit": {
+          "object": "AGAD floor 02 finish",
+          "world_location_m": [
+            -24.5,
+            -8.45,
+            7.538
+          ]
+        }
+      },
+      {
+        "sample_xy_m": [
+          19.53,
+          -18.77
+        ],
+        "hit": {
+          "object": "AGAD floor 02 finish",
+          "world_location_m": [
+            19.53,
+            -18.77,
+            7.538
+          ]
+        }
+      }
+    ],
+    "attic": [
+      {
+        "sample_xy_m": [
+          8.8,
+          9.2
+        ],
+        "hit": {
+          "object": "AGAD floor 03 finish",
+          "world_location_m": [
+            8.8,
+            9.2,
+            12.488
+          ]
+        }
+      },
+      {
+        "sample_xy_m": [
+          -18.15,
+          5.55
+        ],
+        "hit": {
+          "object": "AGAD floor 03 finish",
+          "world_location_m": [
+            -18.15,
+            5.55,
+            12.488
+          ]
+        }
+      },
+      {
+        "sample_xy_m": [
+          7.8,
+          -0.44
+        ],
+        "hit": {
+          "object": "AGAD floor 03 finish",
+          "world_location_m": [
+            7.8,
+            -0.44,
+            12.488
+          ]
+        }
+      },
+      {
+        "sample_xy_m": [
+          -24.5,
+          -8.45
+        ],
+        "hit": {
+          "object": "AGAD floor 03 finish",
+          "world_location_m": [
+            -24.5,
+            -8.45,
+            12.488
+          ]
+        }
+      },
+      {
+        "sample_xy_m": [
+          19.53,
+          -18.77
+        ],
+        "hit": {
+          "object": "AGAD floor 03 finish",
+          "world_location_m": [
+            19.53,
+            -18.77,
+            12.488
+          ]
+        }
+      }
+    ]
+  },
+  "stairs": {
+    "east0": [
+      {
+        "x": 25.634999999999998,
+        "y": 2.847857142857143,
+        "design_top_z": 0.2017857142857143,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            25.635,
+            2.84786,
+            0.20179
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 25.634999999999998,
+        "y": 3.3635714285714284,
+        "design_top_z": 0.3785714285714286,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            25.635,
+            3.36357,
+            0.37857
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 25.634999999999998,
+        "y": 3.8792857142857144,
+        "design_top_z": 0.5553571428571429,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            25.635,
+            3.87929,
+            0.55536
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 25.634999999999998,
+        "y": 4.395,
+        "design_top_z": 0.7321428571428572,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            25.635,
+            4.395,
+            0.73214
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 25.634999999999998,
+        "y": 4.910714285714286,
+        "design_top_z": 0.9089285714285715,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            25.635,
+            4.91071,
+            0.90893
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 25.634999999999998,
+        "y": 5.426428571428572,
+        "design_top_z": 1.0857142857142856,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            25.635,
+            5.42643,
+            1.08571
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 25.634999999999998,
+        "y": 5.942142857142858,
+        "design_top_z": 1.2625,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            25.635,
+            5.94214,
+            1.2625
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 27.785,
+        "y": 5.932142857142857,
+        "design_top_z": 1.4392857142857143,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            27.785,
+            5.93214,
+            1.43929
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 27.785,
+        "y": 5.416428571428571,
+        "design_top_z": 1.6160714285714284,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            27.785,
+            5.41643,
+            1.61607
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 27.785,
+        "y": 4.900714285714285,
+        "design_top_z": 1.792857142857143,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            27.785,
+            4.90071,
+            1.79286
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 27.785,
+        "y": 4.385,
+        "design_top_z": 1.969642857142857,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            27.785,
+            4.385,
+            1.96964
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 27.785,
+        "y": 3.8692857142857138,
+        "design_top_z": 2.1464285714285714,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            27.785,
+            3.86929,
+            2.14643
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 27.785,
+        "y": 3.353571428571428,
+        "design_top_z": 2.3232142857142857,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            27.785,
+            3.35357,
+            2.32321
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 27.785,
+        "y": 2.8378571428571417,
+        "design_top_z": 2.5,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            27.785,
+            2.83786,
+            2.5
+          ]
+        },
+        "clearance_hit": null
+      }
+    ],
+    "east1": [
+      {
+        "x": 25.634999999999998,
+        "y": 2.718928571428571,
+        "design_top_z": 2.679642857142857,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            25.635,
+            2.71893,
+            2.67964
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 25.634999999999998,
+        "y": 2.976785714285714,
+        "design_top_z": 2.8592857142857144,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            25.635,
+            2.97679,
+            2.85929
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 25.634999999999998,
+        "y": 3.234642857142857,
+        "design_top_z": 3.0389285714285714,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            25.635,
+            3.23464,
+            3.03893
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 25.634999999999998,
+        "y": 3.4924999999999997,
+        "design_top_z": 3.2185714285714284,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            25.635,
+            3.4925,
+            3.21857
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 25.634999999999998,
+        "y": 3.7503571428571427,
+        "design_top_z": 3.398214285714286,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            25.635,
+            3.75036,
+            3.39821
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 25.634999999999998,
+        "y": 4.008214285714286,
+        "design_top_z": 3.577857142857143,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            25.635,
+            4.00821,
+            3.57786
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 25.634999999999998,
+        "y": 4.266071428571429,
+        "design_top_z": 3.7575000000000003,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            25.635,
+            4.26607,
+            3.7575
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 25.634999999999998,
+        "y": 4.523928571428572,
+        "design_top_z": 3.937142857142857,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            25.635,
+            4.52393,
+            3.93714
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 25.634999999999998,
+        "y": 4.781785714285714,
+        "design_top_z": 4.116785714285714,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            25.635,
+            4.78179,
+            4.11679
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 25.634999999999998,
+        "y": 5.039642857142857,
+        "design_top_z": 4.296428571428572,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            25.635,
+            5.03964,
+            4.29643
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 25.634999999999998,
+        "y": 5.297499999999999,
+        "design_top_z": 4.476071428571428,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            25.635,
+            5.2975,
+            4.47607
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 25.634999999999998,
+        "y": 5.555357142857143,
+        "design_top_z": 4.655714285714286,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            25.635,
+            5.55536,
+            4.65571
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 25.634999999999998,
+        "y": 5.813214285714286,
+        "design_top_z": 4.835357142857143,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            25.635,
+            5.81321,
+            4.83536
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 25.634999999999998,
+        "y": 6.071071428571429,
+        "design_top_z": 5.015000000000001,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            25.635,
+            6.07107,
+            5.015
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 27.785,
+        "y": 6.061071428571428,
+        "design_top_z": 5.194642857142857,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            27.785,
+            6.06107,
+            5.19464
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 27.785,
+        "y": 5.803214285714285,
+        "design_top_z": 5.374285714285714,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            27.785,
+            5.80321,
+            5.37429
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 27.785,
+        "y": 5.545357142857142,
+        "design_top_z": 5.553928571428571,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            27.785,
+            5.54536,
+            5.55393
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 27.785,
+        "y": 5.2875,
+        "design_top_z": 5.7335714285714285,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            27.785,
+            5.2875,
+            5.73357
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 27.785,
+        "y": 5.029642857142857,
+        "design_top_z": 5.913214285714286,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            27.785,
+            5.02964,
+            5.91321
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 27.785,
+        "y": 4.771785714285714,
+        "design_top_z": 6.092857142857143,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            27.785,
+            4.77179,
+            6.09286
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 27.785,
+        "y": 4.51392857142857,
+        "design_top_z": 6.2725,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            27.785,
+            4.51393,
+            6.2725
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 27.785,
+        "y": 4.256071428571428,
+        "design_top_z": 6.452142857142857,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            27.785,
+            4.25607,
+            6.45214
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 27.785,
+        "y": 3.998214285714285,
+        "design_top_z": 6.631785714285714,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            27.785,
+            3.99821,
+            6.63179
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 27.785,
+        "y": 3.740357142857142,
+        "design_top_z": 6.811428571428572,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            27.785,
+            3.74036,
+            6.81143
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 27.785,
+        "y": 3.4824999999999995,
+        "design_top_z": 6.991071428571429,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            27.785,
+            3.4825,
+            6.99107
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 27.785,
+        "y": 3.2246428571428565,
+        "design_top_z": 7.170714285714286,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            27.785,
+            3.22464,
+            7.17071
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 27.785,
+        "y": 2.9667857142857135,
+        "design_top_z": 7.350357142857143,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            27.785,
+            2.96679,
+            7.35036
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": 27.785,
+        "y": 2.7089285714285705,
+        "design_top_z": 7.53,
+        "tread_hit": {
+          "object": "East iron and slate stair closed risers",
+          "world_location_m": [
+            27.785,
+            2.70893,
+            7.53
+          ]
+        },
+        "clearance_hit": null
+      }
+    ],
+    "middle0": [
+      {
+        "x": -3.6475,
+        "y": -2.8385714285714285,
+        "design_top_z": 0.2017857142857143,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -2.83857,
+            0.20179
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -2.1957142857142857,
+        "design_top_z": 0.3785714285714286,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -2.19571,
+            0.37857
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -1.552857142857143,
+        "design_top_z": 0.5553571428571429,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -1.55286,
+            0.55536
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -0.9100000000000001,
+        "design_top_z": 0.7321428571428572,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -0.91,
+            0.73214
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -0.26714285714285735,
+        "design_top_z": 0.9089285714285715,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -0.26714,
+            0.90893
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": 0.37571428571428545,
+        "design_top_z": 1.0857142857142856,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            0.37571,
+            1.08571
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": 1.0185714285714287,
+        "design_top_z": 1.2625,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            1.01857,
+            1.2625
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": 1.0085714285714287,
+        "design_top_z": 1.4392857142857143,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            1.00857,
+            1.43929
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": 0.36571428571428577,
+        "design_top_z": 1.6160714285714284,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            0.36571,
+            1.61607
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -0.27714285714285714,
+        "design_top_z": 1.792857142857143,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -0.27714,
+            1.79286
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -0.9199999999999999,
+        "design_top_z": 1.969642857142857,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -0.92,
+            1.96964
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -1.5628571428571427,
+        "design_top_z": 2.1464285714285714,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -1.56286,
+            2.14643
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -2.2057142857142855,
+        "design_top_z": 2.3232142857142857,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -2.20571,
+            2.32321
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -2.8485714285714288,
+        "design_top_z": 2.5,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -2.84857,
+            2.5
+          ]
+        },
+        "clearance_hit": null
+      }
+    ],
+    "middle1": [
+      {
+        "x": -3.6475,
+        "y": -2.9992857142857146,
+        "design_top_z": 2.679642857142857,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -2.99929,
+            2.67964
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -2.677857142857143,
+        "design_top_z": 2.8592857142857144,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -2.67786,
+            2.85929
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -2.3564285714285713,
+        "design_top_z": 3.0389285714285714,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -2.35643,
+            3.03893
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -2.035,
+        "design_top_z": 3.2185714285714284,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -2.035,
+            3.21857
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -1.7135714285714287,
+        "design_top_z": 3.398214285714286,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -1.71357,
+            3.39821
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -1.3921428571428573,
+        "design_top_z": 3.577857142857143,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -1.39214,
+            3.57786
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -1.0707142857142857,
+        "design_top_z": 3.7575000000000003,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -1.07071,
+            3.7575
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -0.7492857142857146,
+        "design_top_z": 3.937142857142857,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -0.74929,
+            3.93714
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -0.42785714285714294,
+        "design_top_z": 4.116785714285714,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -0.42786,
+            4.11679
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -0.10642857142857176,
+        "design_top_z": 4.296428571428572,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -0.10643,
+            4.29643
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": 0.21499999999999986,
+        "design_top_z": 4.476071428571428,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            0.215,
+            4.47607
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": 0.5364285714285715,
+        "design_top_z": 4.655714285714286,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            0.53643,
+            4.65571
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": 0.8578571428571431,
+        "design_top_z": 4.835357142857143,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            0.85786,
+            4.83536
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": 1.1792857142857143,
+        "design_top_z": 5.015000000000001,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            1.17929,
+            5.015
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": 1.1692857142857143,
+        "design_top_z": 5.194642857142857,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            1.16929,
+            5.19464
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": 0.8478571428571429,
+        "design_top_z": 5.374285714285714,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            0.84786,
+            5.37429
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": 0.5264285714285715,
+        "design_top_z": 5.553928571428571,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            0.52643,
+            5.55393
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": 0.20500000000000007,
+        "design_top_z": 5.7335714285714285,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            0.205,
+            5.73357
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -0.11642857142857133,
+        "design_top_z": 5.913214285714286,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -0.11643,
+            5.91321
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -0.4378571428571427,
+        "design_top_z": 6.092857142857143,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -0.43786,
+            6.09286
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -0.7592857142857143,
+        "design_top_z": 6.2725,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -0.75929,
+            6.2725
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -1.0807142857142855,
+        "design_top_z": 6.452142857142857,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -1.08071,
+            6.45214
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -1.4021428571428571,
+        "design_top_z": 6.631785714285714,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -1.40214,
+            6.63179
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -1.7235714285714283,
+        "design_top_z": 6.811428571428572,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -1.72357,
+            6.81143
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -2.045,
+        "design_top_z": 6.991071428571429,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -2.045,
+            6.99107
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -2.3664285714285715,
+        "design_top_z": 7.170714285714286,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -2.36643,
+            7.17071
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -2.687857142857143,
+        "design_top_z": 7.350357142857143,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -2.68786,
+            7.35036
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -3.0092857142857143,
+        "design_top_z": 7.53,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -3.00929,
+            7.53
+          ]
+        },
+        "clearance_hit": null
+      }
+    ],
+    "middle2": [
+      {
+        "x": -3.6475,
+        "y": -2.9992857142857146,
+        "design_top_z": 7.706785714285714,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -2.99929,
+            7.70679
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -2.677857142857143,
+        "design_top_z": 7.883571428571429,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -2.67786,
+            7.88357
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -2.3564285714285713,
+        "design_top_z": 8.060357142857143,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -2.35643,
+            8.06036
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -2.035,
+        "design_top_z": 8.237142857142857,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -2.035,
+            8.23714
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -1.7135714285714287,
+        "design_top_z": 8.413928571428572,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -1.71357,
+            8.41393
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -1.3921428571428573,
+        "design_top_z": 8.590714285714286,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -1.39214,
+            8.59071
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -1.0707142857142857,
+        "design_top_z": 8.7675,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -1.07071,
+            8.7675
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -0.7492857142857146,
+        "design_top_z": 8.944285714285714,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -0.74929,
+            8.94429
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -0.42785714285714294,
+        "design_top_z": 9.12107142857143,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -0.42786,
+            9.12107
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": -0.10642857142857176,
+        "design_top_z": 9.297857142857143,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            -0.10643,
+            9.29786
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": 0.21499999999999986,
+        "design_top_z": 9.474642857142857,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            0.215,
+            9.47464
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": 0.5364285714285715,
+        "design_top_z": 9.651428571428571,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            0.53643,
+            9.65143
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": 0.8578571428571431,
+        "design_top_z": 9.828214285714285,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            0.85786,
+            9.82821
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -3.6475,
+        "y": 1.1792857142857143,
+        "design_top_z": 10.005,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -3.6475,
+            1.17929,
+            10.005
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": 1.1692857142857143,
+        "design_top_z": 10.181785714285715,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            1.16929,
+            10.18179
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": 0.8478571428571429,
+        "design_top_z": 10.358571428571429,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            0.84786,
+            10.35857
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": 0.5264285714285715,
+        "design_top_z": 10.535357142857142,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            0.52643,
+            10.53536
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": 0.20500000000000007,
+        "design_top_z": 10.712142857142858,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            0.205,
+            10.71214
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -0.11642857142857133,
+        "design_top_z": 10.888928571428572,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -0.11643,
+            10.88893
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -0.4378571428571427,
+        "design_top_z": 11.065714285714286,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -0.43786,
+            11.06571
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -0.7592857142857143,
+        "design_top_z": 11.2425,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -0.75929,
+            11.2425
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -1.0807142857142855,
+        "design_top_z": 11.419285714285714,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -1.08071,
+            11.41929
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -1.4021428571428571,
+        "design_top_z": 11.59607142857143,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -1.40214,
+            11.59607
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -1.7235714285714283,
+        "design_top_z": 11.772857142857143,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -1.72357,
+            11.77286
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -2.045,
+        "design_top_z": 11.949642857142857,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -2.045,
+            11.94964
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -2.3664285714285715,
+        "design_top_z": 12.126428571428573,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -2.36643,
+            12.12643
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -2.687857142857143,
+        "design_top_z": 12.303214285714287,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -2.68786,
+            12.30321
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -1.7624999999999997,
+        "y": -3.0092857142857143,
+        "design_top_z": 12.48,
+        "tread_hit": {
+          "object": "Middle iron and slate stair closed risers",
+          "world_location_m": [
+            -1.7625,
+            -3.00929,
+            12.48
+          ]
+        },
+        "clearance_hit": null
+      }
+    ],
+    "west0": [
+      {
+        "x": -32.845,
+        "y": 4.948571428571428,
+        "design_top_z": 0.2017857142857143,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -32.845,
+            4.94857,
+            0.20179
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -32.845,
+        "y": 5.2857142857142865,
+        "design_top_z": 0.3785714285714286,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -32.845,
+            5.28571,
+            0.37857
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -32.845,
+        "y": 5.622857142857143,
+        "design_top_z": 0.5553571428571429,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -32.845,
+            5.62286,
+            0.55536
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -32.845,
+        "y": 5.960000000000001,
+        "design_top_z": 0.7321428571428572,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -32.845,
+            5.96,
+            0.73214
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -32.845,
+        "y": 6.297142857142857,
+        "design_top_z": 0.9089285714285715,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -32.845,
+            6.29714,
+            0.90893
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -32.845,
+        "y": 6.634285714285715,
+        "design_top_z": 1.0857142857142856,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -32.845,
+            6.63429,
+            1.08571
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -32.845,
+        "y": 6.9714285714285715,
+        "design_top_z": 1.2625,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -32.845,
+            6.97143,
+            1.2625
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -30.695,
+        "y": 6.961428571428572,
+        "design_top_z": 1.4392857142857143,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -30.695,
+            6.96143,
+            1.43929
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -30.695,
+        "y": 6.624285714285714,
+        "design_top_z": 1.6160714285714284,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -30.695,
+            6.62429,
+            1.61607
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -30.695,
+        "y": 6.287142857142857,
+        "design_top_z": 1.792857142857143,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -30.695,
+            6.28714,
+            1.79286
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -30.695,
+        "y": 5.949999999999999,
+        "design_top_z": 1.969642857142857,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -30.695,
+            5.95,
+            1.96964
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -30.695,
+        "y": 5.612857142857143,
+        "design_top_z": 2.1464285714285714,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -30.695,
+            5.61286,
+            2.14643
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -30.695,
+        "y": 5.275714285714285,
+        "design_top_z": 2.3232142857142857,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -30.695,
+            5.27571,
+            2.32321
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -30.695,
+        "y": 4.938571428571429,
+        "design_top_z": 2.5,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -30.695,
+            4.93857,
+            2.5
+          ]
+        },
+        "clearance_hit": null
+      }
+    ],
+    "west1": [
+      {
+        "x": -32.845,
+        "y": 4.864285714285715,
+        "design_top_z": 2.679642857142857,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -32.845,
+            4.86429,
+            2.67964
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -32.845,
+        "y": 5.032857142857143,
+        "design_top_z": 2.8592857142857144,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -32.845,
+            5.03286,
+            2.85929
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -32.845,
+        "y": 5.201428571428572,
+        "design_top_z": 3.0389285714285714,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -32.845,
+            5.20143,
+            3.03893
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -32.845,
+        "y": 5.37,
+        "design_top_z": 3.2185714285714284,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -32.845,
+            5.37,
+            3.21857
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -32.845,
+        "y": 5.538571428571429,
+        "design_top_z": 3.398214285714286,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -32.845,
+            5.53857,
+            3.39821
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -32.845,
+        "y": 5.707142857142857,
+        "design_top_z": 3.577857142857143,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -32.845,
+            5.70714,
+            3.57786
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -32.845,
+        "y": 5.875714285714286,
+        "design_top_z": 3.7575000000000003,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -32.845,
+            5.87571,
+            3.7575
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -32.845,
+        "y": 6.0442857142857145,
+        "design_top_z": 3.937142857142857,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -32.845,
+            6.04429,
+            3.93714
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -32.845,
+        "y": 6.2128571428571435,
+        "design_top_z": 4.116785714285714,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -32.845,
+            6.21286,
+            4.11679
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -32.845,
+        "y": 6.381428571428572,
+        "design_top_z": 4.296428571428572,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -32.845,
+            6.38143,
+            4.29643
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -32.845,
+        "y": 6.550000000000001,
+        "design_top_z": 4.476071428571428,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -32.845,
+            6.55,
+            4.47607
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -32.845,
+        "y": 6.718571428571429,
+        "design_top_z": 4.655714285714286,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -32.845,
+            6.71857,
+            4.65571
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -32.845,
+        "y": 6.887142857142857,
+        "design_top_z": 4.835357142857143,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -32.845,
+            6.88714,
+            4.83536
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -32.845,
+        "y": 7.055714285714286,
+        "design_top_z": 5.015000000000001,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -32.845,
+            7.05571,
+            5.015
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -30.695,
+        "y": 7.045714285714285,
+        "design_top_z": 5.194642857142857,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -30.695,
+            7.04571,
+            5.19464
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -30.695,
+        "y": 6.877142857142857,
+        "design_top_z": 5.374285714285714,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -30.695,
+            6.87714,
+            5.37429
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -30.695,
+        "y": 6.708571428571428,
+        "design_top_z": 5.553928571428571,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -30.695,
+            6.70857,
+            5.55393
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -30.695,
+        "y": 6.54,
+        "design_top_z": 5.7335714285714285,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -30.695,
+            6.54,
+            5.73357
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -30.695,
+        "y": 6.371428571428571,
+        "design_top_z": 5.913214285714286,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -30.695,
+            6.37143,
+            5.91321
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -30.695,
+        "y": 6.202857142857143,
+        "design_top_z": 6.092857142857143,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -30.695,
+            6.20286,
+            6.09286
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -30.695,
+        "y": 6.034285714285714,
+        "design_top_z": 6.2725,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -30.695,
+            6.03429,
+            6.2725
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -30.695,
+        "y": 5.865714285714286,
+        "design_top_z": 6.452142857142857,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -30.695,
+            5.86571,
+            6.45214
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -30.695,
+        "y": 5.697142857142857,
+        "design_top_z": 6.631785714285714,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -30.695,
+            5.69714,
+            6.63179
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -30.695,
+        "y": 5.5285714285714285,
+        "design_top_z": 6.811428571428572,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -30.695,
+            5.52857,
+            6.81143
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -30.695,
+        "y": 5.359999999999999,
+        "design_top_z": 6.991071428571429,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -30.695,
+            5.36,
+            6.99107
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -30.695,
+        "y": 5.191428571428571,
+        "design_top_z": 7.170714285714286,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -30.695,
+            5.19143,
+            7.17071
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -30.695,
+        "y": 5.022857142857143,
+        "design_top_z": 7.350357142857143,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -30.695,
+            5.02286,
+            7.35036
+          ]
+        },
+        "clearance_hit": null
+      },
+      {
+        "x": -30.695,
+        "y": 4.854285714285714,
+        "design_top_z": 7.53,
+        "tread_hit": {
+          "object": "West iron and slate stair closed risers",
+          "world_location_m": [
+            -30.695,
+            4.85429,
+            7.53
+          ]
+        },
+        "clearance_hit": null
+      }
+    ]
+  },
+  "routes": {
+    "formal_inner_assembly": {
+      "start_m": [
+        -2.02,
+        12.46,
+        3.78
+      ],
+      "end_m": [
+        -2.02,
+        11.4,
+        3.78
+      ],
+      "hit": {
+        "object": "North internal vestibule vision glass",
+        "world_location_m": [
+          -2.02,
+          11.97,
+          3.78
+        ]
+      }
+    },
+    "formal_upper_landing": {
+      "start_m": [
+        -2.02,
+        12.22,
+        2.53
+      ],
+      "end_m": [
+        -2.02,
+        11.9,
+        2.53
+      ],
+      "hit": {
+        "object": "Lobby limestone inset",
+        "world_location_m": [
+          -2.02,
+          12.14,
+          2.53
+        ]
+      }
+    },
+    "basement_north_corridor": {
+      "start_m": [
+        -27.7,
+        5.7,
+        1.48
+      ],
+      "end_m": [
+        -6.4,
+        5.33,
+        1.48
+      ],
+      "hit": null
+    },
+    "first_north_corridor": {
+      "start_m": [
+        -27.7,
+        5.7,
+        3.97
+      ],
+      "end_m": [
+        -6.4,
+        5.33,
+        3.97
+      ],
+      "hit": null
+    },
+    "second_east_corridor": {
+      "start_m": [
+        6.95,
+        5.32,
+        9.11
+      ],
+      "end_m": [
+        24.35,
+        4.81,
+        9.11
+      ],
+      "hit": null
+    },
+    "east_basement_stair_entrance": {
+      "start_m": [
+        26.75,
+        4.54,
+        1.42
+      ],
+      "end_m": [
+        29.01,
+        4.54,
+        1.42
+      ],
+      "hit": {
+        "object": "AGAD_Glass",
+        "world_location_m": [
+          28.69755,
+          4.54,
+          1.42
+        ]
+      }
+    },
+    "west_first_stair_to_corridor": {
+      "start_m": [
+        -31.28,
+        4.12,
+        3.77
+      ],
+      "end_m": [
+        -29.26,
+        4.12,
+        3.77
+      ],
+      "hit": null
+    },
+    "north_upper_arched_window_interior": {
+      "start_m": [
+        -2.05,
+        14.25,
+        9.48
+      ],
+      "end_m": [
+        -2.05,
+        13.07,
+        9.48
+      ],
+      "hit": null
+    }
+  },
+  "interior_collections": {
+    "AGAD B raised basement and terrace": 79,
+    "AGAD F01 administration and advising": 75,
+    "AGAD F02 extension and ceremonial room": 80,
+    "AGAD F03 storage attic": 7,
+    "AGAD Vertical circulation and formal entry": 50,
+    "AGAD Named administrative and ceremonial spaces": 60
+  }
+}

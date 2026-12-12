@@ -1,0 +1,242 @@
+{
+  "building_id": "agricultural_administration_building",
+  "building_name": "Agricultural Administration Building",
+  "rank": 38,
+  "revision": "r03",
+  "asset_path": "modular/buildings/agricultural_administration_building.blend",
+  "asset_sha256": "525f4060458bbfe6273c035e632e208dc6b2e99e101f14aa3aa6015963daf52d",
+  "review_type": "primary",
+  "reviewer": "Independent Codex second-pass reviewer",
+  "mode": "exterior_and_interior",
+  "review_mode": "exterior_and_interior",
+  "reviewed_at": "2026-12-12T05:08:34+00:00",
+  "score": 8.62,
+  "exterior_score": 8.62,
+  "exterior_accepted_10": false,
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3,
+      "awarded": 2.55,
+      "deducted": 0.45,
+      "finding": "Wider paired sash divisions, East AGAD3 jamb/head and tall stair opening, and North transom are readable. South courtyard and modern West lower openings have weaker photo verification. The East approach is shown level at the fa\u00e7ade in the render, while the source has a recessed approach.",
+      "source_ids": [
+        "S03",
+        "S07",
+        "S08",
+        "S09",
+        "S12"
+      ],
+      "model_views": [
+        "renders/02_north_elevation.jpg",
+        "renders/03_north_portal.jpg",
+        "renders/04_east_AGAD3.jpg",
+        "renders/05_south_courtyard.jpg",
+        "renders/06_west_terrace.jpg"
+      ]
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.16,
+      "deducted": 0.34,
+      "finding": "Tuscan columns, hipped wings, central portico, gray cornice and pediment corrections read clearly. The modeled North wording and relief lose detail, and the lower inscription is pinched under the stone band. The South porch and West trim are less well evidenced.",
+      "source_ids": [
+        "S04",
+        "S09",
+        "S10",
+        "S12"
+      ],
+      "model_views": [
+        "renders/03_north_portal.jpg",
+        "renders/05_south_courtyard.jpg",
+        "renders/06_west_terrace.jpg"
+      ]
+    },
+    "proportions_massing_roof": {
+      "max": 2,
+      "awarded": 1.87,
+      "deducted": 0.13,
+      "finding": "The full U-shaped GIS base, stepped wings, west terrace and roof form are clear. Roof equipment and ground approach transitions remain simplified.",
+      "source_ids": [
+        "S01",
+        "S02",
+        "S03",
+        "S12"
+      ],
+      "model_views": [
+        "renders/01_north_hero.jpg",
+        "renders/06_west_terrace.jpg",
+        "renders/07_roof.jpg"
+      ]
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "awarded": 1.23,
+      "deducted": 0.27,
+      "finding": "Standing-seam relief, mottled brick, gray-painted cornice and glass are legible. Bright interior lighting and weaker blue ambient reflection remain prominent differences in exterior close views.",
+      "source_ids": [
+        "S03",
+        "S07",
+        "S09"
+      ],
+      "model_views": [
+        "renders/03_north_portal.jpg",
+        "renders/04_east_AGAD3.jpg",
+        "renders/07_roof.jpg"
+      ]
+    },
+    "whole_building_consistency": {
+      "max": 1,
+      "awarded": 0.81,
+      "deducted": 0.19,
+      "finding": "The principal fa\u00e7ades, roof and courtyard are all rendered in coherent proportions. Two elevations still lack suitable close contemporary photographic coverage.",
+      "source_ids": [
+        "S01",
+        "S03",
+        "S07",
+        "S10",
+        "S12",
+        "S13"
+      ],
+      "model_views": [
+        "renders/01_north_hero.jpg",
+        "renders/02_north_elevation.jpg",
+        "renders/04_east_AGAD3.jpg",
+        "renders/05_south_courtyard.jpg",
+        "renders/06_west_terrace.jpg",
+        "renders/07_roof.jpg"
+      ]
+    }
+  },
+  "interior_score": 7.84,
+  "interior_status": "partial",
+  "interior": {
+    "score": 7.84,
+    "max_score": 10,
+    "status": "partial",
+    "scored": true,
+    "criteria": {
+      "floor_levels_slabs_stairs": {
+        "max": 3,
+        "awarded": 2.43,
+        "deducted": 0.57,
+        "finding": "All four floor datums register at 20 sampled positions, and the 154 tread and overhead samples at three stairs pass. A single fixed glass pane blocks the formal entry-to-gallery line. Raised basement daylight level and terrace relationship are schematic.",
+        "source_ids": [
+          "S11",
+          "S16",
+          "S17",
+          "S21"
+        ],
+        "model_views": [
+          "renders/08_formal_vestibule.jpg",
+          "renders/08a_formal_gallery.jpg",
+          "renders/11_east_stair.jpg"
+        ]
+      },
+      "evidence_based_layout": {
+        "max": 3,
+        "awarded": 2.18,
+        "deducted": 0.82,
+        "finding": "The 1951 bearing axes and three documented stair zones are represented. Public material confirms room uses and stair counts, while current room layouts, secondary vestibules and restricted spaces remain partly inferred.",
+        "source_ids": [
+          "S16",
+          "S17",
+          "S20"
+        ],
+        "model_views": [
+          "renders/08a_formal_gallery.jpg",
+          "renders/10_hageman_center.jpg"
+        ]
+      },
+      "signature_interior": {
+        "max": 2,
+        "awarded": 1.68,
+        "deducted": 0.32,
+        "finding": "The formal gallery, arched-window meeting room, advising space and three stair zones read distinctly. Furniture, wall art, room character and historic details are representative.",
+        "source_ids": [
+          "S18",
+          "S19",
+          "S20",
+          "S21"
+        ],
+        "model_views": [
+          "renders/08a_formal_gallery.jpg",
+          "renders/09_arched_conference_room.jpg",
+          "renders/10_hageman_center.jpg"
+        ]
+      },
+      "materials_ceilings_and_glazing": {
+        "max": 2,
+        "awarded": 1.55,
+        "deducted": 0.45,
+        "finding": "Representative administrative finishes, iron/slate stair family, bronze glazing and office ceilings read. Fit-out remains generic in several areas, and room-specific material and light references are sparse.",
+        "source_ids": [
+          "S16",
+          "S18",
+          "S19",
+          "S20",
+          "S21"
+        ],
+        "model_views": [
+          "renders/08_formal_vestibule.jpg",
+          "renders/09_arched_conference_room.jpg",
+          "renders/10_hageman_center.jpg"
+        ]
+      }
+    }
+  },
+  "gates": {
+    "identity": {
+      "status": "pass",
+      "evidence": "Exact independent SHA, manifest scene and asset collection, local identity root."
+    },
+    "reference_coverage": {
+      "status": "fail",
+      "evidence": "Current West and South close eye-level and restricted interior evidence remain incomplete."
+    },
+    "no_unresolved_material_discrepancy": {
+      "status": "fail",
+      "evidence": "North formal inner glazing is a single fixed panel across the route. Inscription relief and approach/finish details remain partial."
+    },
+    "reopen": {
+      "status": "pass",
+      "evidence": "Independently reopened in Blender 5.3.0 with 248 active meshes."
+    },
+    "collection": {
+      "status": "pass",
+      "evidence": "Expected local export collection and identity root present."
+    },
+    "portability": {
+      "status": "pass",
+      "evidence": "No active materials absent, external images, linked libraries or empty active meshes."
+    },
+    "no_footprint_regression": {
+      "status": "pass",
+      "evidence": "The independent comparison with the official Purdue GIS snapshot returns all 24 base vertices with a 0.000646 m maximum XY offset."
+    }
+  },
+  "failed_gates": [
+    "reference_coverage",
+    "no_unresolved_material_discrepancy"
+  ],
+  "reviewed_views": [
+    "renders/01_north_hero.jpg",
+    "renders/02_north_elevation.jpg",
+    "renders/03_north_portal.jpg",
+    "renders/04_east_AGAD3.jpg",
+    "renders/05_south_courtyard.jpg",
+    "renders/06_west_terrace.jpg",
+    "renders/07_roof.jpg",
+    "renders/08_formal_vestibule.jpg",
+    "renders/08a_formal_gallery.jpg",
+    "renders/09_arched_conference_room.jpg",
+    "renders/10_hageman_center.jpg",
+    "renders/11_east_stair.jpg",
+    "renders/12_dean_suite.jpg"
+  ],
+  "notes": "review.md",
+  "reopen": "reopen.json",
+  "acceptance_threshold": 10.0,
+  "accepted": false,
+  "overall_accepted": false
+}
