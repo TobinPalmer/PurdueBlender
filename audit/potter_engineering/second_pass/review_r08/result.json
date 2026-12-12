@@ -1,0 +1,158 @@
+{
+  "building_id": "potter_engineering",
+  "revision": "r08",
+  "asset_path": "modular/buildings/potter_engineering.blend",
+  "asset_sha256": "2f19190a875c66f17428fd86e51e61000cb45ace7d2c7a637852e0e54aa2b70a",
+  "baseline_sha256": "936a81ef714e4bf24e5eb2f85dcae6e2e4b4da61cb9e7d3617bd7494bfd7c2ac",
+  "reviewer": "Independent reviewer (did not model r08)",
+  "reviewed_at": "2026-12-12T05:06:44.547980+00:00",
+  "score": 9.51,
+  "exterior_score": 9.51,
+  "interior_score": 9.5,
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "awarded": 2.92,
+      "deductions": [
+        0.08
+      ],
+      "evidence": [
+        "North archival photo vs ../review_r06/north_precise.jpg; west.png and cam18; SW 1S05 opening lacks direct confirmation."
+      ]
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.36,
+      "deductions": [
+        0.06,
+        0.03,
+        0.05
+      ],
+      "evidence": [
+        "source.jpg vs candidate_se.png: SE flight/forecourt shallow; archive vs north detail fin feet simplified; south terrace and retaining offsets incomplete. Grade at stair is not measured."
+      ]
+    },
+    "proportions_roof": {
+      "max": 2.0,
+      "awarded": 1.91,
+      "deductions": [
+        0.05,
+        0.04
+      ],
+      "evidence": [
+        "Roof r07/exterior/roof.png vs IndianaMap ortho; west.png vs cam18: roof vent details simplified, penthouse north/east finishes unseen."
+      ]
+    },
+    "materials_and_depth": {
+      "max": 1.5,
+      "awarded": 1.38,
+      "deductions": [
+        0.07,
+        0.05
+      ],
+      "evidence": [
+        "source.jpg and archive photo vs candidate_se.png and north detail: brick and precast surface/weather variation simplified; lighting differs."
+      ]
+    },
+    "consistency": {
+      "max": 1.0,
+      "awarded": 0.94,
+      "deductions": [
+        0.06
+      ],
+      "evidence": [
+        "Multiple principal and oblique r07 views, matched only approximately; ground west view remains occluded."
+      ]
+    }
+  },
+  "interior_criteria": {
+    "floor_levels_and_slabs": {
+      "max": 3.0,
+      "awarded": 2.97,
+      "deductions": [
+        0.03
+      ],
+      "evidence": [
+        "2016 plans, r07 4S04 arrival: whole penthouse circulation path not established."
+      ]
+    },
+    "layout_follows_evidence": {
+      "max": 3.0,
+      "awarded": 2.87,
+      "deductions": [
+        0.08,
+        0.05
+      ],
+      "evidence": [
+        "2016 registered plans and labs photos: equipment placement uncertain; 2016, later SMART and 2023 fit-outs mixed."
+      ]
+    },
+    "signature_spaces": {
+      "max": 2.0,
+      "awarded": 1.82,
+      "deductions": [
+        0.05,
+        0.1,
+        0.03
+      ],
+      "evidence": [
+        "pool.jpg vs ../r06/details/int_room141_pool_arena_F1.png: arena rigid; labs.jpg vs candidate_254.png and ../review_r06/lab_256.jpg: services and equipment simplified, added 254 crossing intersects mains; Malott and Fu furnishings undocumented."
+      ]
+    },
+    "materials_ceilings_lighting_glazing": {
+      "max": 2.0,
+      "awarded": 1.84,
+      "deductions": [
+        0.06,
+        0.06,
+        0.04
+      ],
+      "evidence": [
+        "labs.jpg vs candidate_254.png and ../review_r06/lab_256.jpg: fixtures and concrete lack photo complexity; stairs aggregate and lighting, markers and hardware simplified. New service colors are approximate, not sampled materials."
+      ]
+    }
+  },
+  "evidence": [
+    "candidate_254.png",
+    "candidate_se.png",
+    "labs.jpg",
+    "source.jpg",
+    "pool.jpg",
+    "../review_r06/lab_256.jpg",
+    "../r06/details/int_room141_pool_arena_F1.png",
+    "../review_r06/north_precise.jpg",
+    "candidate.json",
+    "baseline.json",
+    "../review_r07/review.md",
+    "../review_r07/result.json"
+  ],
+  "reviewed_views": [
+    "SE entrance and 254 newly rendered from exact r08; 256, pool and north r06; r07 roof and west; actual reference images. Prior images reused only for unchanged geometry; full material/node and lighting equivalence not established."
+  ],
+  "findings": [
+    "SE stair shallower than photo; grade and historic tread elevations not established.",
+    "Room 254 cross pipe intersects dark and pale mains in world-space surface test; add evidence-backed routing and clear junctions.",
+    "Room 256 services and equipment under-modeled; 141 arena rigid; obtain evidence for Malott, Fu, penthouse route and west/penthouse."
+  ],
+  "uncertainties": [
+    "Reference coverage incomplete; exact pipe routing and light/dark pipe material composition not identified by photograph.",
+    "No whole-scene material-node or evaluated-modifier equivalence proven; object signature checks raw geometry, object transforms and material slot names only.",
+    "No site grade at the SE stair; render ground plane is a visualization assumption.",
+    "Basement and mezzanine excluded per prior scope; no campus master or placement examined."
+  ],
+  "gates": {
+    "identity": true,
+    "reopen_blender_5_3": true,
+    "collection": true,
+    "portable_external_files": true,
+    "geometry_no_existing_object_regression": true,
+    "adequate_reference_coverage": false,
+    "no_unresolved_exterior_material_discrepancy": false,
+    "interior_service_clearance": false,
+    "master_integration": "not assessed"
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}
