@@ -1,0 +1,94 @@
+{
+  "building_id": "native_american_educational_and_cultural_center_nacc",
+  "revision": "r04",
+  "asset_path": "modular/buildings/native_american_educational_and_cultural_center_nacc.blend",
+  "asset_sha256": "786be8dd918c559b33a40026f1b110fd520fe4f410645d447194b36225c4ec7f",
+  "reviewed_at": "2026-12-12T05:49:00Z",
+  "reviewer": "Independent visual reviewer (Codex availability agent)",
+  "score": 8.66,
+  "exterior_score": 8.66,
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "awarded": 2.7,
+      "finding": "The photographed northern four-wide lower sash, three upper sash and eastern wraparound banks are represented. Sash subdivisions, depth and tone vary, and the private elevations are inferred."
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.31,
+      "finding": "The gabled Fifth Street bay, arched door, main steps and glazed wing capture the front photo. Door molding, light and grade details are simplified."
+    },
+    "proportions_and_roof": {
+      "max": 2.0,
+      "awarded": 1.61,
+      "finding": "The foundation matches the Purdue GIS outline and the roof/chimney read in the north view. The exact model’s east roof hip replaces the photographed clapboard gable and rake returns."
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "awarded": 1.28,
+      "finding": "Pale lap siding, dark shingles, trim and foundation are differentiated. Siding and roof texture are uniform, and sash glass and fine shade contrasts differ from source views."
+    },
+    "cross_view_consistency": {
+      "max": 1.0,
+      "awarded": 0.76,
+      "finding": "Registered wings, parking ramp and three physical entrance zones are present. South and west opening details, garage placement and the site grade are incomplete or uncertain."
+    }
+  },
+  "interior_score": 7.26,
+  "interior": {
+    "score": 7.26,
+    "status": "partial",
+    "criteria": {
+      "spatial_layout_levels": {
+        "max": 3.0,
+        "awarded": 2.2,
+        "finding": "Two occupied levels and the basement carry the directory’s main functions. The tour’s conference wall and sash arrangement disagrees with its assigned east projection, and the map room’s exact location and partitions are inferred."
+      },
+      "structure_and_circulation": {
+        "max": 2.5,
+        "awarded": 1.98,
+        "finding": "Fifth Street reaches the living area and the basement stair is beside the kitchen/back door zone. The living area has squared passages where the tour shows a rounded portal, and private doors and connections are unverified."
+      },
+      "signature_spaces_and_furniture": {
+        "max": 2.0,
+        "awarded": 1.38,
+        "finding": "Fireplace breast, mantel, shelves, lounge furniture, conference table and library stacks provide recognisable anchors. The visible TV is obscured, the firebox looks filled, and the fireplace alcove is on the opposite side."
+      },
+      "materials_and_lighting": {
+        "max": 1.5,
+        "awarded": 1.08,
+        "finding": "Timber floors, paint and gray masonry establish the house character. Maps, muted green walls, dark sash lining and blinds, open hearth contrast and upholstered furniture profiles remain weak matches."
+      },
+      "interior_completeness": {
+        "max": 1.0,
+        "awarded": 0.62,
+        "finding": "Multiple public rooms, representative private rooms and a basement furnace are modeled. The smaller closets, artwork and room-by-room dimensions and finishes remain incomplete or unverified."
+      }
+    }
+  },
+  "acceptance_threshold": 10,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "valid": true,
+  "gates": {
+    "identity": "pass",
+    "reopen": "pass",
+    "collection": "pass",
+    "portability": "pass",
+    "footprint": "pass",
+    "sampled_shell_manifold": "pass",
+    "sampled_openings": "pass",
+    "exterior_source_fidelity": "fail",
+    "interior_completeness": "fail"
+  },
+  "evidence": {
+    "fresh_reopen": "reopen_report.json",
+    "fresh_reopen_log": "fresh_open.log",
+    "exterior": "comparisons/exterior.jpg",
+    "interior": "comparisons/interior.jpg",
+    "tour": "https://www.youtube.com/watch?v=DDTBffO3YEo",
+    "purdue_directory": "https://www.purdue.edu/operations/emergency-preparedness/nacc/"
+  }
+}
