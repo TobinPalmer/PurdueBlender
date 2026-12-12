@@ -1,0 +1,127 @@
+{
+  "building_id": "massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451",
+  "revision": "r01",
+  "asset_path": "/tmp/purdue-five/58/build/modular/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451.blend",
+  "asset_sha256": "e877dfa3616531af0aee7f808b822e4b5486ea8c13af1641da2b1032fcde1875",
+  "reviewer": "independent reviewer",
+  "reviewed_at": "2026-12-12T14:18:11.732374+00:00",
+  "score": 6.7,
+  "interior_score": 2.0,
+  "interior_score_explanation": "Provisional evidence-weighted judgment: one-storey shell, floor, partitions and furniture exist, but room plan and finishes unverified, and the model lacks the historic photographed assembly-space features. No precise interior rubric was supplied.",
+  "max_score": 10,
+  "criteria": {
+    "openings": {
+      "max": 3.0,
+      "awarded": 2.0,
+      "evidence": [
+        "ref01",
+        "ref03",
+        "ref04",
+        "west.png",
+        "east.png",
+        "north.png",
+        "south.png"
+      ],
+      "deductions": "West six windows and north entry resemble observed scheme; east exact six and south blank face are unverified; dark opaque panels lack convincing glazing and east paired mullion."
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 1.7,
+      "evidence": [
+        "ref01",
+        "ref03",
+        "west.png",
+        "northwest.png"
+      ],
+      "deductions": "Entrance recess and plaque represented, but ramp/stair and rails simplified, canopy and storefront proportions require matched close views."
+    },
+    "proportions_roof": {
+      "max": 2.0,
+      "awarded": 1.6,
+      "evidence": [
+        "ref05",
+        "ref07",
+        "northwest.png",
+        "southwest.png",
+        "roof.png"
+      ],
+      "deductions": "Flat center and surrounding skirt reflect aerial broadly; roof drainage and surface detail missing; height and exact proportions not independently verified."
+    },
+    "materials_depth": {
+      "max": 1.5,
+      "awarded": 0.8,
+      "evidence": [
+        "ref01",
+        "ref03",
+        "west.png",
+        "east.png"
+      ],
+      "deductions": "Uniform red material and smooth roof lack observed masonry/shingle courses; glazing is opaque and window detailing minimal."
+    },
+    "consistency": {
+      "max": 1.0,
+      "awarded": 0.6,
+      "evidence": [
+        "ref04",
+        "ref06",
+        "north.png",
+        "east.png",
+        "south.png",
+        "southwest.png"
+      ],
+      "deductions": "Consistent shell but critical portions of east/south lack adequate direct observation; same level of fidelity cannot be established."
+    }
+  },
+  "evidence": [
+    "ref01\u2013ref16 extracted from git commit 9c9b23b; images are source composites where indicated",
+    "independent rendered views and probe.json",
+    "build_notes.md and builder script"
+  ],
+  "reviewed_views": [
+    "west",
+    "north",
+    "east",
+    "south",
+    "northwest",
+    "southwest",
+    "roof",
+    "cutaway"
+  ],
+  "findings": [
+    "East openings and south solid wall cannot be confirmed from available street imagery.",
+    "Interior is a repetitive speculative office grid with no evidenced assembly hall, accordion partition or ceiling grid.",
+    "Roof is uniformly flat with simplified vents and no visible drainage detail; shingle/brick patterns absent.",
+    "Opaque dark glazing and simplified storefront, ramp, stairs and rails fall short of frontage reference."
+  ],
+  "objections": [
+    "A shared width with a generic standard plan does not establish this building\u2019s actual interior layout or room assignments.",
+    "Archival photographs establish past features only, not current arrangement; detailed color, fixture and room-location claims are unsupported.",
+    "Aerial pads do not prove a south door, and oblique east imagery does not resolve a precise opening schedule.",
+    "Roof crop omits ends; oblique renders cover full outline."
+  ],
+  "prioritized_fixes": [
+    "Obtain current building-specific interior plan and images, plus clear east and south photos; do not present inferred rooms as verified.",
+    "Rebuild interior against direct evidence, including documented assembly and lounge features when current status is established.",
+    "Refine west entrance, ramp, storefront glazing and material courses using matched photographs.",
+    "Verify roof surface, drainage, penetrations and south equipment with direct roof/south evidence."
+  ],
+  "uncertainties": [
+    "Current interior plan, finishes and use",
+    "East window locations/count and south wall",
+    "Exact height, roof details and independent footprint tolerances",
+    "Texture appearance varies with lighting"
+  ],
+  "gates": {
+    "identity": "pass: official organization/address evidence and source index",
+    "adequate_exterior_reference_coverage": "fail: east grazing, south obscured",
+    "no_unresolved_material_exterior_discrepancies": "fail",
+    "saved_file_reopen": "pass: reopened in Blender 5.3 and rendered",
+    "expected_collection_export": "pass: Asset collection present; integration not tested",
+    "portable_dependencies": "pass for unpacked external FILE images: none; broader non-image dependencies not comprehensively audited",
+    "no_regression_to_verified_footprint_orientation_scale": "unverified: structural wall comparison not independently measured; master placement excluded",
+    "interior_evidence_and_fidelity": "fail"
+  },
+  "acceptance_threshold": 10,
+  "threshold_approval": null,
+  "accepted": false
+}
