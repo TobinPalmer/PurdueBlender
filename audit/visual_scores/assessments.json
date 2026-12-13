@@ -113,11 +113,11 @@
     "sha256": "01d824a8396f24905dbc6c3722305e2e448d7c314dac4afad041b8e300be6abf"
   },
   "massing_johnson_hall_of_nursing_jnsn_823fca7": {
-    "evidence": "audit/grade8/README.md#rank-50",
-    "exterior_score": 8.05,
-    "interior_score": 8.25,
+    "evidence": "audit/grade9/50.md",
+    "exterior_score": 9.18,
+    "interior_score": 9.07,
     "previous_review": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/review_r04/result.json",
-    "sha256": "189dccfa12f75265c049edee95b3859d17483ecd4fe6b1489d98b05d43feb3a1"
+    "sha256": "4eede3c43b9338a2e430ac3249949b2bdbfbe4de60e475aad8e9e54faaeed04e"
   },
   "massing_kappa_sigma_c1b36ec": {
     "evidence": "audit/grade8/README.md#rank-72",
