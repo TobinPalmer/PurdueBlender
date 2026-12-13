@@ -273,7 +273,7 @@ Each row shows **exterior** and **interior** scores out of 10. Bold scores link 
 | 229 | [West Lafayette Intermediate School](modular/buildings/massing_west_lafayette_intermediate_school_d72f0fa.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r02)](audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_west_lafayette_intermediate_school_d72f0fa/) |
 | 230 | [Village Bottle Shoppe](modular/buildings/massing_village_bottle_shoppe_6a17e23.blend) | Tobin Mac | [9.24/10 ext · 9.11/10 int (solo)](audit/grade9/230.md) |
 | 231 | [Horizon Bank](modular/buildings/massing_horizon_bank_debc8f2.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r02)](audit/massing_horizon_bank_debc8f2/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_horizon_bank_debc8f2/) |
-| 232 | [Felix Haas Hall](modular/buildings/felix_haas_hall.blend) | Rossen | [8.35/10 ext · 8.25/10 int (solo interior)](audit/grade8/README.md#rank-232) · [Exterior review](audit/felix_haas_hall/second_pass/review_r05/result.json) |
+| 232 | [Felix Haas Hall](modular/buildings/felix_haas_hall.blend) | Rossen | [9.14/10 ext · 9.09/10 int (solo)](audit/grade9/232.md) · [Earlier review](audit/felix_haas_hall/second_pass/review_r05/result.json) |
 <!-- building-upgrades-table:end -->
 
 ---

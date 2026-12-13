@@ -26,12 +26,11 @@
     "sha256": "aeecbc1b97044d00fb1fffa1b033e318470da3512b3f6ab3dc7d09dcdd04163c"
   },
   "felix_haas_hall": {
-    "evidence": "audit/grade8/README.md#rank-232",
-    "exterior_from_previous_review": true,
-    "exterior_score": 8.35,
-    "interior_score": 8.25,
+    "evidence": "audit/grade9/232.md",
+    "exterior_score": 9.14,
+    "interior_score": 9.09,
     "previous_review": "audit/felix_haas_hall/second_pass/review_r05/result.json",
-    "sha256": "80cefdec169a789b49d21957ec0d2aab3e27b1c5035c0800d7b8b0ae021779a9"
+    "sha256": "d97035ef11f5e7ac7a24f2caab11a54a1de52bf8c5c0bc09f221159f80904cb2"
   },
   "flex_lab": {
     "evidence": "audit/grade9/180.md",
