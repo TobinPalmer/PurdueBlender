@@ -58,6 +58,13 @@
     "previous_review": "audit/lambertus_hall/second_pass/review_r08/result.json",
     "sha256": "8c3b8f7881eca128f21276283f41798addf49d4089a83924a2cb325ab62e7e61"
   },
+  "lawson_hall": {
+    "evidence": "audit/grade9/26.md",
+    "exterior_score": 9.1,
+    "interior_score": 9.17,
+    "previous_review": "audit/lawson_hall/second_pass/review_r05/result.json",
+    "sha256": "7202f6c5b4a1d8e91fde7797773364af5fce575d18c6f5493439c261e48cc480"
+  },
   "massing_alpha_kappa_lambda_88dda6c": {
     "evidence": "audit/grade9/74.md",
     "exterior_score": 9.14,
