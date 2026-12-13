@@ -447,3 +447,250 @@ if rank==24:
   for x in [-2,4.94,11.34,17.82,24.55]:
    B('Spine',x,17.96,z+.009,.09,1.71,.016,teal)
   for x in [-2.51,5.66,12.11,18.68,25.1]:sign(x,16.84,z+1.62,1.57,'RESEARCH',pi)
+if rank==120:
+ for k,(l,r,b,t) in enumerate([(14,47.57,48.21,60.34),(-35.12,47.24,33.52,46.29),(-35.12,47.24,16.29,32.67),(-35.12,47.24,2.45,13.31),(-25.98,47.24,-13.08,-2.02),(-25.98,47.24,-27.56,-16.7),(-30.27,31.24,-60.76,-35.86)]):
+  for y in [b,t]:
+   B('Rain channel',(l+r)/2,y,3.58,r-l,.22,.21,steel)
+   for x in [r-.21,l+.22]:B('Storm drain',x,y,1.85,.17,.19,3.59,steel)
+  mid=(b+t)/2
+  for y in [mid-1.5,mid+1.5]:B('Door frame',r+.39,y,1.57,.21,.17,3.13,steel)
+  B('Porch roof',r+.81,mid,3.45,1.71,3.67,.14,teal)
+  for y in [mid-.89,mid+.89]:B('Guide',r+.96,y,.063,1.97,.074,.093,ochre)
+  for y in [mid-1.73,mid+1.73]:
+   for z in [2.73,2.9]:B('Irrigation main',(l+r)/2,y,z,r-l,.074,.069,teal)
+   for x in range(int(l)+3,int(r),3):
+    B('Dropper',x,y,2.55,.044,.047,.51,steel);B('Nozzle',x,y,2.29,.139,.13,.091,ochre)
+ for ob in list(asset.all_objects):
+  if ob.name!='Pots':continue
+  for f in ob.data.polygons:
+   p=ob.matrix_world@f.center
+   if p.z<1.32 or f.normal.z<.9:continue
+   for k in range(9):
+    t=k*2.4+p.x;h=.19+.046*k
+    leafball(p.x+.155*cos(t),p.y+.161*sin(t),p.z+h,.136,[pine,moss,jade][k%3])
+   if int(p.x*5)%3==0:
+    for k in range(4):leafball(p.x+.094*cos(k*1.58),p.y+.094*sin(k*1.58),p.z+.711,.079,ochre if k%2 else wine)
+ for j in range(6):
+  for y in [-23.74+j*12.04,-19.74+j*12.04]:
+   for x in [-44.35,-39.74]:B('Lamp support',x,y,4.87,.04,.04,3.16,frame)
+   B('Grow hood',-42.04,y,3.29,5.03,.66,.17,steel)
+   B('Grow light',-42.04,y,3.19,4.89,.58,.043,light)
+   for k in range(7):
+    x=-44+k*.64
+    B('Tag',x,y-.19,1.44,.023,.024,.42,wood)
+    B('Card',x,y-.21,1.64,.186,.042,.123,linen)
+    leafball(x,y,1.79,.212,pine);leafball(x+.12,y,1.97,.121,ochre)
+if rank==114:
+ for x in [14,26]:garden(x,-20.39,.16,3.37)
+ for x in [-15,-10,-5,0]:garden(x,-11.44,.16,4.48)
+ for x in [17.11,26.16]:
+  for k in range(8):B('Banner bracket',x,-19.58,5.26+.77*k,1.56,.74,.045,steel)
+ for j in range(4):
+  storey(j,.55+j*3.43,3.43)
+  for x in [-22,-12,-1.97]:
+   for y in [-7.4,-3]:
+    for k in [-1,0,1]:
+     u=x+.51*k
+     disk('Canopy',u,y,F+2.94,.12,.08,gold)
+     disk('Pendant',u,y,F+2.61,.014,.64,gold)
+     disk('Prism',u,y,F+2.28,.085,.36,light)
+  for x in [9,13,19,22]:
+   for k in range(9):B('Walnut rib',x-.39+.097*k,1.847,F+1.49,.059,.123,2.97,wood)
+  for x in [15.4,22.6]:urn(x,-12.61,F,.51)
+  for x in [17.4,20.6]:B('Alumni inlay',x,-15.47,F+.012,.12,5.66,.023,gold)
+  for x in [-20,-10,0,10,20]:
+   for u in [-2.91,2.38]:art(x+u,10.65,F+1.82,1.08,1.4)
+if rank==118:
+ for x in [-10,-5,0,5,10]:garden(x,-16.32,.22,4.28)
+ for y in [-6.22,-11.14]:urn(12.96,y,.25,.61)
+ for y in [-7.26,-10.04]:lamp(13.27,y,2.52,.21)
+ for k in range(46):B('Dentil',-12.99+k*.55,-15.93+.0074*k,7.09,.25,.29,.18,linen)
+ for y in [1,5,9,13,17]:
+  for x in [-6.16,7.32]:B('Leader',x-.013*y,y,3.85,.172,.133,6.65,steel)
+ dorm(.46,-3.34,4,6.07,3.96,2)
+ for x in [-5,4]:
+  for k in range(8):B('Ceiling slat',x-1.53+.44*k,-8.43,3.664,.124,7.29,.149,wood)
+ for x in [-3,3.8]:
+  for y in [0,4,8]:B('Rug',x,y,.605,3.73,3.31,.028,teal)
+if rank==156:
+ for x in [-754,-760]:
+  for y in [-510,-503,-496]:hvac(x,y,10.1)
+ for y in [-491,-499,-508]:
+  for u in range(9):leafball(-780.2,y+.54*u,.52,.56,moss if u%2 else pine)
+ for j in range(12):
+  t=math.radians(178+118*(j+.5)/12);x=-764.48+4.625*cos(t);y=-473.48+4.625*sin(t)
+  for z in [.39,.62,.85,3.29,3.62,3.95]:B('Pod fillet',x,y,z,.77,.074,.029,gold,t+pi/2)
+  B('Light reveal',x,y,4.021,.76,.08,.048,light,t+pi/2)
+ for y in [-478,-469]:
+  urn(-762.42,y,.08,.37)
+ for k in range(18):
+  z=2.34+.29*k
+  for y in [-479.07,-468.67]:B('Glass clips',-760.13,y,z,.3,.28,.094,steel)
+ for y in [-479.19,-468.48]:B('Vertical reveal',-760.17,y,5.12,.124,.128,7.83,light)
+ B('Skylight trim',-765.87,-480.21,4.02,5.2,3,.092,wood)
+ for x in [-766.6,-765.2]:books(x,-479.76,.87)
+if rank==220:
+ local_frame(-1100.333722,674.566003,-10.1215)
+ for x in [22.6,26.32]:
+  lamp(x,-.43,3.39,.24)
+  urn(x,-2.22,1.4,.62)
+ for x in [34,37.9]:urn(x,-2.51,1.4,.59)
+ for x in [11,16]:garden(x,-.93,0,4.03)
+ for j in range(3):
+  z=[2.75,5.5,8.15][j]
+  for x in [4.1,9,14]:
+   for y in [6.1,16.5]:
+    for k in range(9):B('Runner detail',x+2.15,y+1.56+k*.38,z+.039,1.18,.042,.012,wine)
+    art(x+1.69,y+6.64,z+1.61,1.35,1.15)
+if rank==50:
+ local_frame(-176.384,226.407,-50.795)
+ for x,y in [(-2.33,20.34),(-2.33,14.16),(5.11,22.62),(12.08,22.62),(16.28,22.62)]:
+  for k in range(4):
+   u=x+2.72+.14*k
+   disk('Supply canister',u,y+.4,1.058,.062,.22,linen)
+   disk('Cap',u,y+.4,1.184,.063,.034,teal if k%2 else ochre)
+  label('SIMULATION',x+1.27,y+.174,2.424,.153,teal,pi)
+  B('Ceiling recess',x+1.36,y+1.7,2.66,2.29,1.75,.088,steel)
+  for k in range(3):B('Exam light',x+.63+k*.72,y+1.71,2.595,.63,1.62,.05,light)
+ for x in [-2,2,8,12,18]:
+  garden(x,-.87,0,3.33)
+if rank==112:
+ for y in [402.4,406.24]:
+  urn(-328.47,y,0,.62);lamp(-327.81,y,1.91,.24)
+ sign(-327.83,404.3,3.29,4.13,'SIGMA PHI EPSILON',-pi/2)
+ for y in [393,397,410,414]:
+  for k in range(10):leafball(-328.06,y+.32*k,.41,.42,moss if k%2 else pine)
+ for x in [-324.27,-318.93]:
+  B('Border',x,411.97,.383,.094,4.67,.019,gold)
+ for y in [409.69,414.21]:B('Border',-321.59,y,.383,5.39,.09,.019,gold)
+ for x in [-324.12,-318.58]:urn(x,413.98,.37,.46)
+ view((-344,398,4),(-327,404,3),28)
+ view((-324.64,408.83,1.94),(-320.6,412,1.39))
+ view((-321,391.23,5.56),(-323,389,5.13))
+ view((-324.95,390.21,8.94),(-320,386.6,8.38))
+if rank==156:
+ for v in [-478.46,-468.72]:
+  rod('Mount',(-760.04,v,1.01),(-760.04,v,8.62),.039,steel)
+ for j in range(8):
+  t=math.radians(187+12*j)
+  B('Inset',-764.48+4.91*cos(t),-473.48+4.91*sin(t),.094,.921,.075,.025,teal,t+pi/2)
+if rank==50:
+ for x in [7,14,21]:
+  hvac(x,10,8.14)
+ for x,y in [(1.5,4.38),(31.2,23.7)]:
+  urn(x,y,0,.53)
+ for x,y in [(-2.33,20.34),(-2.33,14.16),(5.11,22.62),(12.08,22.62),(16.28,22.62)]:
+  B('Task rail',x+1.43,y+.166,2.31,2.76,.09,.064,teal)
+  B('Hygiene panel',x+3.71,y+.142,1.63,.41,.18,.58,steel)
+  B('Dispenser',x+3.71,y+.23,1.62,.31,.11,.46,white)
+  B('Indicator',x+3.71,y+.293,1.62,.061,.035,.24,teal)
+if rank==112:
+ for ob in list(asset.all_objects):
+  if ob.type=='MESH' and ('DeskTop' in ob.name or 'CoffeeTop' in ob.name):
+   for (x,y,z),w,d,a1 in faces(ob):books(x,y,z,a1)
+ for x in [-324,-318]:
+  urn(x,387.48,7.47,.42)
+ for x in [-323,-320,-317]:
+  for z in [9.34,9.41]:B('Light trim',x,387.14,z,1.5,.26,.052,light if z<9.4 else frame)
+if rank==110:
+ ob=bpy.data.objects['PKRW_Exterior_Glazing']
+ vision=mat('Slate vision glass',(.047,.112,.168),.19,.35)
+ p=vision.node_tree.nodes.get('Principled BSDF');p.inputs['Transmission Weight'].default_value=.24
+ for k,m in enumerate(ob.data.materials):
+  if m and m.name=='PKRW_Glass_Ext':ob.data.materials[k]=vision
+ seen=set()
+ for f in ob.data.polygons:
+  ps=[ob.matrix_world@ob.data.vertices[j].co for j in f.vertices]
+  if len(ps)!=4:continue
+  x,y,z=sum(ps,Vector())/4
+  h=max(p.z for p in ps)-min(p.z for p in ps)
+  if h<1.8 or z<5:continue
+  p,q,*_=sorted(ps,key=lambda p:p.z);a1=math.atan2(q.y-p.y,q.x-p.x);w=(p-q).length
+  key=tuple(round(v*3) for v in [x,y,z])
+  if key in seen or w<1:continue
+  seen.add(key)
+  for b in [-1,1]:B('Window hood',x,y,z+b*(h/2+.066),w+.26,.78,.136,stone,a1)
+  for j in range(1,max(2,round(w/.99))):
+   u=w*(j/max(2,round(w/.99))-.5)
+   B('Paired sash',x+u*cos(a1),y+u*sin(a1),z,.089,.39,h,steel if w>2.2 else frame,a1)
+ for x in [-40,-32,-24,-16,-8]:
+  B('Clerestory hood',x,-32.29,3.76,7.99,1.19,.16,frame)
+  for k in [-3,-1,1,3]:B('Fin',x+k,-32.39,3.59,.094,1.12,.25,steel)
+ view((28,-66,7.5),(-8,-14,9),28)
+ view((-38.8,-28.2,1.8),(-33.5,-18.2,1.6),18)
+ view((-24.8,-28,1.9),(-19.2,-19.2,1.6),18)
+ view((3.6,-24.2,1.9),(-9.5,-20.5,1.5),18)
+if rank==156:
+ for y in [-491,-499,-508]:B('Bed curb',-780.2,y+2.16,.195,1.22,5.46,.39,stone)
+if rank==50:
+ for x,y in [(1.484,4.34),(30.94,24.05)]:
+  for u in [-1.48,1.48]:
+   B('Vestibule pilaster',x,y+u,1.4,.43,.23,2.8,stone)
+   B('Vestibule sconce',x,y+u,2.08,.51,.16,.66,light)
+  B('Vestibule cornice',x,y,2.78,.89,3.37,.16,frame)
+if rank==58:
+ local_frame(-328.4901,-290.2452,1.4183)
+ for x in [1.62,5.91]:
+  B('Sconce',x,15.81,1.92,.24,.22,1.16,gold)
+  B('Diffuser',x,15.69,1.92,.19,.056,1,light)
+ for x in [3.57,3.81]:
+  B('Cover',x,14.19,1.623,.24,.32,.026,wine)
+  B('Pages',x,14.19,1.65,.228,.304,.03,linen)
+  for j in range(10):B('Script',x,14.08+j*.023,1.666,.18,.006,.002,frame)
+ B('Aisle',4.31,7.58,.349,1.32,12.15,.017,navy)
+ for x in [3.74,4.88]:B('Selvedge',x,7.58,.36,.04,12.12,.006,ochre)
+ art(5,.47,1.98,3.44,1.36)
+ for x in [-6.2,-1.2,3.8]:garden(x,16.74,0,4.86)
+ for y in [-13,-10,-7,-4,12,14]:
+  urn(-9.44,y,0,.51)
+ for y in [4.4,7.62]:
+  B('Pier',-8.98,y,1.58,.4,.34,3.16,stone)
+  B('Lantern',-9.19,y,2.14,.23,.21,.71,light)
+if rank==232:
+ for j in range(3):
+  f=.15+3.73*j
+  for x in [-14.74,-10.13]:
+   B('Floor border',x,.25,f+.01,.12,51,.02,navy)
+  for k,y in enumerate([-21,-11,0,10,21]):
+   for x in [-15.09,-9.76]:
+    if x>-10 and not y:continue
+    sideart(x,y+2.62,f+1.73,2.46,1.44)
+   for x in [-20.55,-3.92]:
+    if x>-10 and not y or x<-15 and y==21:continue
+    hi=[-15.4,-5.2,5.2,15.7,26.3][k]
+    B('Board',x-3.37,hi-.16,f+1.82,2.79,.09,1.43,teal)
+    label(['STATISTICS','ALGEBRA','ANALYSIS','GEOMETRY','COMPUTING'][k],x-3.37,hi-.22,f+2.22,.19,white)
+    for v in range(11):B('Histogram',x-4.44+.21*v,hi-.22,f+1.31+.028*(10-abs(5-v)),.14,.018,.056*(10-abs(5-v)),gold)
+    for u in range(9):B('Acoustic blade',x,hi-1.35-u*.89,f+3.31,7.32,.071,.18,wood)
+  for x in [3.7,6,8.3]:
+   rod('Drop',(x,4.42,f+2.46),(x,4.42,f+3.57),.017,frame)
+   disk('Shade',x,4.42,f+2.41,.25,.13,gold)
+   disk('Diffuser',x,4.42,f+2.34,.22,.024,light)
+if rank==112:
+ for x in [-322.69,-320.51]:bouquet(x,415.84,2.14)
+ for ob in list(asset.all_objects):
+  if ob.type=='MESH' and '_Throw' in ob.name:
+   for (x,y,z),w,d,a1 in faces(ob):
+    for j in [-1,0,1]:B('Woven stripe',x+j*.081,y,z+.006,.045,d,.01,linen if j else gold)
+def notebook(x,y,z,a=0):
+ def part(u,v,h,w,d,t,m):B('Laptop',x+u*cos(a)-v*sin(a),y+u*sin(a)+v*cos(a),z+h,w,d,t,m,a)
+ part(0,0,.014,.42,.28,.028,steel)
+ part(0,.13,.156,.42,.024,.269,frame)
+ part(0,.115,.156,.39,.009,.238,blue)
+ for j in range(5):
+  part(0,.057-j*.027,.03,.36,.019,.005,frame)
+  part(-.04,.108,.216-j*.025,.22-j*.019,.003,.009,white)
+if rank==42:
+ for x in [.1,3.65]:
+  for j,y in enumerate([-11.71,-9.43,-7.09,-4.81]):
+   notebook(x+.65,y,.78)
+   if j%2:books(x-.7,y,.78)
+   else:B('Portfolio',x-.64,y,.8,.4,.32,.04,teal,.19)
+ for j in range(6):
+  x=12.44+j*.29
+  B('Back pad',x,-10.58,1.01,.28,.19,.91,navy if j%2 else teal)
+ for y in [-6,-7.5,-9]:B('Seat runner',13.31,y,.554,2.06,.43,.02,ochre)
+ view((-26,-25,4),(0,0,2),28)
+ view((-1.6,-12.38,1.65),(3,-4,1.37),19)
+ view((8.54,-5.96,1.56),(12.9,-9,1.23))
+ view((-4.6,-8,1.61),(-8.83,-5,1.42))

@@ -165,3 +165,83 @@ Added street displays and a bookstore sign, shelf labels, front-facing books and
 Retained the prior exterior score. Added upper-floor research rooms, office equipment, lighting tracks and corridor identification. The north rooms are furnished but the original core and cross-corridor connectivity remain approximate.
 
 ![Psychological Sciences Building review](24.jpg)
+
+## Rank 120
+
+**Life Science Ranges Greenhouse & Service Building (LSR)** · Exterior 7.2 → 8.15 · Interior 7.2 → 8.2
+
+Suspended grow lights, irrigation runs, tags and fruit clusters give the bays a working scale. The glazing remains pale at distance.
+
+![Life Science Ranges Greenhouse & Service Building (LSR) review](120.jpg)
+
+## Rank 114
+
+**Dauch Alumni Center** · Exterior 7.2 → 8.2 · Interior 7.3 → 8.25
+
+Brackets and planting frame the approach. Pendants, floor inlays, art and banquet settings distinguish the gathering spaces. Some seating repeats.
+
+![Dauch Alumni Center review](114.jpg)
+
+## Rank 118
+
+**Delta Chi** · Exterior 7.2 → 8.1 · Interior 7.3 → 8.15
+
+Cornice and porch lighting articulate the entry. Slatted ceilings, dining rugs and suite numbers distinguish the rooms. Secondary elevations remain simpler.
+
+![Delta Chi review](118.jpg)
+
+## Rank 156
+
+**Mann Hall** · Exterior 7.45 → 8.1 · Interior 7.25 → 8.2
+
+Roof plant and low beds help establish scale. The curved pod has continuous metallic courses and a light reveal. The long service wall remains plain.
+
+![Mann Hall review](156.jpg)
+
+## Rank 220
+
+**Theta Chi** · Exterior 7.8 → 8.15 · Interior 7.25 → 8.2
+
+Entry planting and lanterns reinforce the brick arch. Lounge, stair and reading room have distinct finishes and layered furnishings. The library remains schematic.
+
+![Theta Chi review](220.jpg)
+
+## Rank 50
+
+**Johnson Hall of Nursing (JNSN)** · Exterior 7.8 → 8.05 · Interior 7.3 → 8.25
+
+Entry piers, planting and mechanical equipment break up the boxy nursing block. Bed rails, dispensers, supplies and lighting give the simulation rooms convincing detail. Upper brick walls remain spare.
+
+![Johnson Hall of Nursing (JNSN) review](50.jpg)
+
+## Rank 112
+
+**Sigma Phi Epsilon** · Exterior 7.8 → 8.15 · Interior 7.3 → 8.1
+
+Entry signage, planting and brick detailing read clearly. Mantel decoration, floor borders and textiles tie the furnished common rooms together. Upper rooms have less detail.
+
+![Sigma Phi Epsilon review](112.jpg)
+
+## Rank 110
+
+**Winifred Parker Hall** · Exterior 7.3 → 8.4 · Interior 8.6 → 8.6
+
+Paired sashes, stone hoods, sills and deeper glass improve window spacing and contrast. The furnished interior keeps its earlier grade. Repetitive elevations remain an approximation.
+
+![Winifred Parker Hall review](110.jpg)
+
+## Rank 58
+
+**The Church of Jesus Christ of Latter-day Saints Institute of Religion** · Exterior 7.35 → 8.1 · Interior 7.4 → 8.2
+
+Ramp entrance piers and lanterns establish the approach. Matched sconces, a bound volume and aisle edging reinforce the chapel axis. The roof is still simple.
+
+![The Church of Jesus Christ of Latter-day Saints Institute of Religion review](58.jpg)
+
+## Rank 232
+
+**Felix Haas Hall** · Exterior 8.35 → 8.35 · Interior 7.4 → 8.25
+
+The counter pendants, subject boards, acoustic blades and framed corridor art distinguish study, reception and circulation. Teaching rooms still share a common layout.
+
+![Felix Haas Hall review](232.jpg)
