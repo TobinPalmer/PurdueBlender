@@ -230,10 +230,10 @@
     "sha256": "41c535032640fbe2f6c2c4722a72b9e2a8095fc54e2f6fb8b355a4589c173529"
   },
   "massing_von_s_d207e41": {
-    "evidence": "audit/grade8/README.md#rank-124",
-    "exterior_score": 8.2,
-    "interior_score": 8.25,
-    "sha256": "0a4033493b2ed0c2f9a4950b2550e7ac68a56093acaf0de0bc6c0bb6855122cf"
+    "evidence": "audit/grade9/124.md",
+    "exterior_score": 9.19,
+    "interior_score": 9.08,
+    "sha256": "0c27e7fbc2d23458053aa0a8be539400180063ab58d09baf98892599257e863a"
   },
   "massing_windsor_halls_80aeb51": {
     "evidence": "audit/grade8/README.md#rank-102",
