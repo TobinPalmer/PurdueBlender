@@ -140,10 +140,10 @@
     "sha256": "84e76ae2352f7b4b918ac22f76556d796f7cb19d4965c771d622cacb2611794b"
   },
   "massing_mri_modular_facility_mri1_a93e22b": {
-    "evidence": "audit/grade8/README.md#rank-116",
-    "exterior_score": 8.1,
-    "interior_score": 8.25,
-    "sha256": "a2396e5b3b835a6643504a023f3dfc76ea3be52425bdec8470b5a4aff71cb451"
+    "evidence": "audit/grade9/116.md",
+    "exterior_score": 9.37,
+    "interior_score": 9.07,
+    "sha256": "10050d9bcdd0e9c2019dc04dc1981b72c5e0d967d112d2fdcf93e0a9546b44ae"
   },
   "massing_purdue_graduate_student_center_af9c5c7": {
     "evidence": "audit/grade8/README.md#rank-42",
