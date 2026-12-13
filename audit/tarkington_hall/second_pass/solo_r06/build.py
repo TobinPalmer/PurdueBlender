@@ -507,26 +507,48 @@ block('Plant pad',7.16,15.65,-18.23,-13.89,0,.19,stone)
 for x in [9.23,13.4]:hvac(x,-16,.19)
 for k in range(55):B('Plant screen',7.24+.154*k,-18.18,1.24,.067,.15,2.14,steel,.35)
 level='Roof'
-for x in [-11.9,-7.1,-2.3,2.5,7.3]:
- hvac(x,28.34,5.6)
- B('Duct',x,25.4,6.05,.88,4.67,.72,steel)
- for k in range(5):B('Cleat',x,23.25+k,.93+5.14,.95,.064,.75,silver)
-for x in [-13.9,8.2]:
- hvac(x,-7.42,6.02)
- B('Chiller base',x,-7.42,5.798,3.72,2.88,.455,steel)
- B('Supply duct',x,-3.644,5.947,.882,4.89,.693,silver)
- for k in range(7):B('Coupling',x,-5.9+k*.718,5.962,.939,.081,.719,steel)
-for y in [25,31.8]:
- for k in range(13):B('Screen post',-13.9+23.8*k/12,y,6.21,.1,.105,1.35,frame)
- for k in range(12):B('Louver',-2,y,5.65+k*.106,23.8,.157,.075,stone)
-for x in [-14.5,10.5]:
- for k in range(12):B('End grille',x,28.4,5.65+k*.106,.157,5.6,.075,stone)
-for x in [-18.37,12.65]:
- for y in [-7.5,1.5,10.5,19.5]:
-  B('Flashing',x,y,5.61,1.78,1.9,.12,frame)
-  B('Skylight cap',x,y,5.78,1.62,1.76,.27,silver)
- for t in [-1,1]:
-  for k in range(12):B('Screen chamfer',x+(.3 if x<0 else -.3),28.4+3.1*t,5.65+.106*k,.85,.16,.075,stone,t*pi/4*(1 if x<0 else -1))
+# 2013, 2018 and 2023 Indiana orthophotos. The long side runs turn
+# into the two condenser cabinets near the south links.
+def duct(x1,y1,x2,y2,z=6.15,w=.65,h=.63):
+ dx,dy=x2-x1,y2-y1
+ distance=math.hypot(dx,dy);ang=math.atan2(dy,dx)
+ B('Insulated duct',(x1+x2)/2,(y1+y2)/2,z,distance+.025,w,h,silver,ang)
+ count=max(1,int(distance/1.12))
+ for k in range(count):
+  t=(k+.5)/count
+  B('Duct bands',x1+t*dx,y1+t*dy,z,.047,w+.046,h+.043,steel,ang)
+  if k%3==0:B('Sleepers',x1+t*dx,y1+t*dy,5.706,.214,w+.31,.267,frame,ang)
+for sign in [-1,1]:
+ x=mid+sign*12.13
+ duct(x,-11.34,x,21.12)
+ for y in [-11.34,-4.28,6.27,13.58,21.12]:
+  duct(x,y,x+2.05*sign,y)
+  B('Roof boot',x+2.05*sign,y,5.935,.763,.754,.731,steel)
+ xx=mid+sign*15.744
+ hvac(xx,-3.88,6.02)
+ B('Chiller base',xx,-3.88,5.798,3.72,2.88,.455,steel)
+ duct(x,-3.88,xx,-3.88)
+ for y in [-6.71,-1.07]:duct(xx,y,x,y,6.03,.42,.38)
+for x,y,r in [(-3.52,5.84,.59),(-8.32,3.32,.38),(-2.62,-1.36,.5),(3.54,-6.8,.33),(-6.47,-9.65,.27)]:
+ disk('Exhaust collar',x,y,5.737,r,.298,steel)
+ disk('Exhaust grille',x,y,5.94,.84*r,.177,frame)
+ disk('Weather hood',x,y,6.073,r,.104,silver)
+for x1,y1,x2,y2 in [(-18.8,30.21,13.11,30.21),(-18.8,30.21,-18.8,33.04),(-18.8,33.04,-14.65,31.78),(-14.65,31.78,8.93,31.78),(8.93,31.78,13.11,33.04),(13.11,33.04,13.11,30.21)]:
+ dist=math.hypot(x2-x1,y2-y1);ang=math.atan2(y2-y1,x2-x1)
+ for k in range(10):B('Screen louvers',(x1+x2)/2,(y1+y2)/2,5.72+.118*k,dist,.147,.1,stone,ang)
+ for k in range(1+math.ceil(dist/2.1)):
+  t=k/math.ceil(dist/2.1)
+  B('Screen posts',x1+(x2-x1)*t,y1+(y2-y1)*t,6.21,.087,.14,1.274,steel,ang)
+duct(-17.88,31.03,12.02,31.03,6.21,.921,.77)
+duct(-11.7,29.07,-.39,29.07)
+duct(-.39,29.07,1.11,27.51)
+duct(1.11,27.51,1.11,25.91)
+duct(-11.71,29.07,-11.71,22.26)
+duct(-11.71,22.26,-14.97,22.26)
+duct(-.79,25.26,4.162,25.26)
+duct(4.16,25.26,4.16,20.43)
+hvac(1.86,22.94,5.806)
+hvac(-9.57,27.127,5.806)
 storey('Student commons',1.65,3.82)
 # Define the central spine and separate the kitchen, games and reception areas.
 for x in [-18.91,-4.86,-1.91,12.16]:

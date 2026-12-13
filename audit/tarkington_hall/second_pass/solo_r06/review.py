@@ -29,8 +29,15 @@ def obj(data):
 for o in s.objects:
  if o.type=='LIGHT':o.hide_render=True
 cam=obj(bpy.data.cameras.new('Grade'));s.camera=cam
-s.render.engine='CYCLES';s.render.use_persistent_data=True;s.cycles.samples=5;s.cycles.max_bounces=4;s.cycles.use_denoising=True;s.cycles.device='CPU'
-s.render.resolution_x=810;s.render.resolution_y=540;s.render.resolution_percentage=100;s.render.image_settings.file_format='PNG';s.render.use_border=False;s.render.use_compositing=False;s.render.film_transparent=False
+s.render.engine='CYCLES';s.render.use_persistent_data=True;s.cycles.samples=12;s.cycles.max_bounces=4;s.cycles.use_denoising=True;s.cycles.device='CPU'
+if '--optix' in sys.argv:
+ prefs=bpy.context.preferences.addons['cycles'].preferences
+ prefs.compute_device_type='OPTIX';prefs.refresh_devices()
+ for device in prefs.devices:device.use=device.type=='OPTIX'
+ assert any(device.use for device in prefs.devices)
+ s.cycles.device='GPU'
+ s.cycles.denoiser='OPTIX'
+s.render.resolution_x=960;s.render.resolution_y=640;s.render.resolution_percentage=100;s.render.image_settings.file_format='PNG';s.render.use_border=False;s.render.use_compositing=False;s.render.film_transparent=False
 s.world=bpy.data.worlds.new('Sky');s.world.use_nodes=True;bg=s.world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(.78,.87,1,1);bg.inputs[1].default_value=.59
 sun=obj(bpy.data.lights.new('Sun','SUN'));sun.data.energy=3.49;sun.data.angle=.14;sun.rotation_euler=Vector((.84,-.59,-.83)).to_track_quat('-Z','Y').to_euler()
 fill=obj(bpy.data.lights.new('Fill','POINT'));fill.data.shadow_soft_size=1.1;fill.data.color=(1,.87,.72)
