@@ -1,0 +1,865 @@
+{
+  "sha256": "d8df51171395de8ac2c990b6800430fb6bb5788981d47502c52a1ee60411ad7e",
+  "paths": [
+    {
+      "name": "West corridor",
+      "start": [
+        -39.73,
+        -40
+      ],
+      "end": [
+        -39.73,
+        46
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "West transition",
+      "start": [
+        -39.73,
+        46
+      ],
+      "end": [
+        -40.565,
+        49
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "West north corridor",
+      "start": [
+        -40.565,
+        49
+      ],
+      "end": [
+        -40.565,
+        62.8
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "West landing aisle",
+      "start": [
+        -39.73,
+        -32.595
+      ],
+      "end": [
+        -46.8,
+        -32.595
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "West turning space",
+      "start": [
+        -46.8,
+        -32.595
+      ],
+      "end": [
+        -46.8,
+        -33.775
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "West vestibule",
+      "start": [
+        -46.8,
+        -33.775
+      ],
+      "end": [
+        -47.5,
+        -33.775
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "West landing aisle",
+      "start": [
+        -39.73,
+        11.75
+      ],
+      "end": [
+        -45.81,
+        11.75
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "West turning space",
+      "start": [
+        -45.81,
+        11.75
+      ],
+      "end": [
+        -45.81,
+        10.57
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "West vestibule",
+      "start": [
+        -45.81,
+        10.57
+      ],
+      "end": [
+        -46.510000000000005,
+        10.57
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "West landing aisle",
+      "start": [
+        -40.565,
+        56.1
+      ],
+      "end": [
+        -46.64,
+        56.1
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "West turning space",
+      "start": [
+        -46.64,
+        56.1
+      ],
+      "end": [
+        -46.64,
+        54.92
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "West vestibule",
+      "start": [
+        -46.64,
+        54.92
+      ],
+      "end": [
+        -47.34,
+        54.92
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "West corridor",
+      "start": [
+        -39.73,
+        -40
+      ],
+      "end": [
+        -39.73,
+        46
+      ],
+      "floor": 4.45,
+      "hits": []
+    },
+    {
+      "name": "West transition",
+      "start": [
+        -39.73,
+        46
+      ],
+      "end": [
+        -40.565,
+        49
+      ],
+      "floor": 4.45,
+      "hits": []
+    },
+    {
+      "name": "West north corridor",
+      "start": [
+        -40.565,
+        49
+      ],
+      "end": [
+        -40.565,
+        62.8
+      ],
+      "floor": 4.45,
+      "hits": []
+    },
+    {
+      "name": "West landing aisle",
+      "start": [
+        -39.73,
+        -32.595
+      ],
+      "end": [
+        -46.8,
+        -32.595
+      ],
+      "floor": 4.45,
+      "hits": []
+    },
+    {
+      "name": "West turning space",
+      "start": [
+        -46.8,
+        -32.595
+      ],
+      "end": [
+        -46.8,
+        -33.775
+      ],
+      "floor": 4.45,
+      "hits": []
+    },
+    {
+      "name": "West landing aisle",
+      "start": [
+        -39.73,
+        11.75
+      ],
+      "end": [
+        -45.81,
+        11.75
+      ],
+      "floor": 4.45,
+      "hits": []
+    },
+    {
+      "name": "West turning space",
+      "start": [
+        -45.81,
+        11.75
+      ],
+      "end": [
+        -45.81,
+        10.57
+      ],
+      "floor": 4.45,
+      "hits": []
+    },
+    {
+      "name": "West landing aisle",
+      "start": [
+        -40.565,
+        56.1
+      ],
+      "end": [
+        -46.64,
+        56.1
+      ],
+      "floor": 4.45,
+      "hits": []
+    },
+    {
+      "name": "West turning space",
+      "start": [
+        -46.64,
+        56.1
+      ],
+      "end": [
+        -46.64,
+        54.92
+      ],
+      "floor": 4.45,
+      "hits": []
+    },
+    {
+      "name": "West corridor",
+      "start": [
+        -39.73,
+        -40
+      ],
+      "end": [
+        -39.73,
+        46
+      ],
+      "floor": 7.25,
+      "hits": []
+    },
+    {
+      "name": "West transition",
+      "start": [
+        -39.73,
+        46
+      ],
+      "end": [
+        -40.565,
+        49
+      ],
+      "floor": 7.25,
+      "hits": []
+    },
+    {
+      "name": "West north corridor",
+      "start": [
+        -40.565,
+        49
+      ],
+      "end": [
+        -40.565,
+        62.8
+      ],
+      "floor": 7.25,
+      "hits": []
+    },
+    {
+      "name": "West landing aisle",
+      "start": [
+        -39.73,
+        -32.595
+      ],
+      "end": [
+        -46.8,
+        -32.595
+      ],
+      "floor": 7.25,
+      "hits": []
+    },
+    {
+      "name": "West turning space",
+      "start": [
+        -46.8,
+        -32.595
+      ],
+      "end": [
+        -46.8,
+        -33.775
+      ],
+      "floor": 7.25,
+      "hits": []
+    },
+    {
+      "name": "West landing aisle",
+      "start": [
+        -39.73,
+        11.75
+      ],
+      "end": [
+        -45.81,
+        11.75
+      ],
+      "floor": 7.25,
+      "hits": []
+    },
+    {
+      "name": "West turning space",
+      "start": [
+        -45.81,
+        11.75
+      ],
+      "end": [
+        -45.81,
+        10.57
+      ],
+      "floor": 7.25,
+      "hits": []
+    },
+    {
+      "name": "West landing aisle",
+      "start": [
+        -40.565,
+        56.1
+      ],
+      "end": [
+        -46.64,
+        56.1
+      ],
+      "floor": 7.25,
+      "hits": []
+    },
+    {
+      "name": "West turning space",
+      "start": [
+        -46.64,
+        56.1
+      ],
+      "end": [
+        -46.64,
+        54.92
+      ],
+      "floor": 7.25,
+      "hits": []
+    },
+    {
+      "name": "West commons link",
+      "start": [
+        -39.73,
+        -4.7
+      ],
+      "end": [
+        -19.89,
+        -4.7
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "West commons link",
+      "start": [
+        -39.73,
+        25.575
+      ],
+      "end": [
+        -19.89,
+        25.575
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "East corridor",
+      "start": [
+        34,
+        -40
+      ],
+      "end": [
+        34,
+        46
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "East transition",
+      "start": [
+        34,
+        46
+      ],
+      "end": [
+        35.005,
+        49
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "East north corridor",
+      "start": [
+        35.005,
+        49
+      ],
+      "end": [
+        35.005,
+        62.8
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "East landing aisle",
+      "start": [
+        34,
+        -32.76
+      ],
+      "end": [
+        40.910000000000004,
+        -32.76
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "East turning space",
+      "start": [
+        40.910000000000004,
+        -32.76
+      ],
+      "end": [
+        40.910000000000004,
+        -33.94
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "East vestibule",
+      "start": [
+        40.910000000000004,
+        -33.94
+      ],
+      "end": [
+        41.61000000000001,
+        -33.94
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "East landing aisle",
+      "start": [
+        34,
+        11.59
+      ],
+      "end": [
+        40.08,
+        11.59
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "East turning space",
+      "start": [
+        40.08,
+        11.59
+      ],
+      "end": [
+        40.08,
+        10.41
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "East vestibule",
+      "start": [
+        40.08,
+        10.41
+      ],
+      "end": [
+        40.78,
+        10.41
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "East landing aisle",
+      "start": [
+        35.005,
+        55.94
+      ],
+      "end": [
+        41.07,
+        55.94
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "East turning space",
+      "start": [
+        41.07,
+        55.94
+      ],
+      "end": [
+        41.07,
+        54.76
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "East vestibule",
+      "start": [
+        41.07,
+        54.76
+      ],
+      "end": [
+        41.77,
+        54.76
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "East corridor",
+      "start": [
+        34,
+        -40
+      ],
+      "end": [
+        34,
+        46
+      ],
+      "floor": 4.45,
+      "hits": []
+    },
+    {
+      "name": "East transition",
+      "start": [
+        34,
+        46
+      ],
+      "end": [
+        35.005,
+        49
+      ],
+      "floor": 4.45,
+      "hits": []
+    },
+    {
+      "name": "East north corridor",
+      "start": [
+        35.005,
+        49
+      ],
+      "end": [
+        35.005,
+        62.8
+      ],
+      "floor": 4.45,
+      "hits": []
+    },
+    {
+      "name": "East landing aisle",
+      "start": [
+        34,
+        -32.76
+      ],
+      "end": [
+        40.910000000000004,
+        -32.76
+      ],
+      "floor": 4.45,
+      "hits": []
+    },
+    {
+      "name": "East turning space",
+      "start": [
+        40.910000000000004,
+        -32.76
+      ],
+      "end": [
+        40.910000000000004,
+        -33.94
+      ],
+      "floor": 4.45,
+      "hits": []
+    },
+    {
+      "name": "East landing aisle",
+      "start": [
+        34,
+        11.59
+      ],
+      "end": [
+        40.08,
+        11.59
+      ],
+      "floor": 4.45,
+      "hits": []
+    },
+    {
+      "name": "East turning space",
+      "start": [
+        40.08,
+        11.59
+      ],
+      "end": [
+        40.08,
+        10.41
+      ],
+      "floor": 4.45,
+      "hits": []
+    },
+    {
+      "name": "East landing aisle",
+      "start": [
+        35.005,
+        55.94
+      ],
+      "end": [
+        41.07,
+        55.94
+      ],
+      "floor": 4.45,
+      "hits": []
+    },
+    {
+      "name": "East turning space",
+      "start": [
+        41.07,
+        55.94
+      ],
+      "end": [
+        41.07,
+        54.76
+      ],
+      "floor": 4.45,
+      "hits": []
+    },
+    {
+      "name": "East corridor",
+      "start": [
+        34,
+        -40
+      ],
+      "end": [
+        34,
+        46
+      ],
+      "floor": 7.25,
+      "hits": []
+    },
+    {
+      "name": "East transition",
+      "start": [
+        34,
+        46
+      ],
+      "end": [
+        35.005,
+        49
+      ],
+      "floor": 7.25,
+      "hits": []
+    },
+    {
+      "name": "East north corridor",
+      "start": [
+        35.005,
+        49
+      ],
+      "end": [
+        35.005,
+        62.8
+      ],
+      "floor": 7.25,
+      "hits": []
+    },
+    {
+      "name": "East landing aisle",
+      "start": [
+        34,
+        -32.76
+      ],
+      "end": [
+        40.910000000000004,
+        -32.76
+      ],
+      "floor": 7.25,
+      "hits": []
+    },
+    {
+      "name": "East turning space",
+      "start": [
+        40.910000000000004,
+        -32.76
+      ],
+      "end": [
+        40.910000000000004,
+        -33.94
+      ],
+      "floor": 7.25,
+      "hits": []
+    },
+    {
+      "name": "East landing aisle",
+      "start": [
+        34,
+        11.59
+      ],
+      "end": [
+        40.08,
+        11.59
+      ],
+      "floor": 7.25,
+      "hits": []
+    },
+    {
+      "name": "East turning space",
+      "start": [
+        40.08,
+        11.59
+      ],
+      "end": [
+        40.08,
+        10.41
+      ],
+      "floor": 7.25,
+      "hits": []
+    },
+    {
+      "name": "East landing aisle",
+      "start": [
+        35.005,
+        55.94
+      ],
+      "end": [
+        41.07,
+        55.94
+      ],
+      "floor": 7.25,
+      "hits": []
+    },
+    {
+      "name": "East turning space",
+      "start": [
+        41.07,
+        55.94
+      ],
+      "end": [
+        41.07,
+        54.76
+      ],
+      "floor": 7.25,
+      "hits": []
+    },
+    {
+      "name": "East commons link",
+      "start": [
+        34,
+        -4.7
+      ],
+      "end": [
+        14.31,
+        -4.7
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "East commons link",
+      "start": [
+        34,
+        25.575
+      ],
+      "end": [
+        14.31,
+        25.575
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "Wiley link",
+      "start": [
+        -39.73,
+        -40
+      ],
+      "end": [
+        -39.73,
+        -53.82
+      ],
+      "floor": 1.65,
+      "hits": []
+    },
+    {
+      "name": "Commons spine",
+      "start": [
+        -3.31,
+        -4.78
+      ],
+      "end": [
+        -3.31,
+        16.78
+      ],
+      "floor": 1.65,
+      "hits": []
+    }
+  ],
+  "checks": 594,
+  "blocked": 0
+}

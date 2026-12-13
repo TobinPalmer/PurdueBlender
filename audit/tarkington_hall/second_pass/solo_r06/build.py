@@ -309,17 +309,22 @@ for side,outer,end,c,inside in [(-1,west,64.38,-39.73,[-34.63,-33.64,-32.62,-34.
  for floor,f in enumerate([1.65,4.45,7.25],1):
   storey(name+str(floor),f,2.8)
   seq=floor*100+(49 if side>0 else 0)
-  block('Hall runner',c-.65,c+.65,south+.36,end-.36,F,F+.018,navy)
-  for t in [-1,1]:block('Inlay',c+t*.56-.02,c+t*.56+.02,south+.36,end-.36,F+.018,F+.022,ochre)
-  for k in range(26):panel(c,south+2+k*4.1,1.29)
+  north=(outer[-1][0]+n)/2
+  for axis,y0,y1 in [(c,south+.36,46),(north,49,end-.36)]:
+   block('Hall runner',axis-.65,axis+.65,y0,y1,F,F+.018,navy)
+   for t in [-1,1]:block('Inlay',axis+t*.56-.02,axis+t*.56+.02,y0,y1,F+.018,F+.022,ochre)
+  block('Hall turn',min(c,north)-.65,max(c,north)+.65,46,49,F,F+.018,navy)
+  for k in range(26):
+   y=south+2+k*4.1
+   panel(c if y<47.5 else north,y,1.29)
   for sg,rows in [(side,outer),(-side,inner)]:
    for j,(x,l,count) in enumerate(rows):
     r=rows[j+1][1] if j+1<len(rows) else end
     if count==0:continue
     cx=c+sg*1.075
-    if r==end:
-     target=(outer[-1][0]+n)/2+sg*1.045
-     wall('x',l,*sorted([cx,target]))
+    if l>45:
+     target=north+sg*1.045
+     if l<50:wall('x',l,*sorted([cx,target]))
      cx=target
     for k in range(max(count,1)):
      start=l+k*(r-l)/max(count,1);stop=l+(k+1)*(r-l)/max(count,1)
@@ -689,6 +694,8 @@ view((24.44,41.82,26.4),(-1.8,23,5.8),31)
 view((46.65,-67.56,4.7),(33.9,-43.4,5.29),38)
 view((-74.8,-13.01,7.5),(-45.86,4.12,4.67),24)
 view((-23.49,38.67,3.04),(-27.15,27.5,3.08),25)
+view((34,43.13,3.12),(35.01,51.57,3.09),22)
+view((-40.55,60.74,6.13),(-40.55,64.22,5.8),21)
 # Parent modular geometry with identity transforms and keep the working origin at grade.
 root=bpy.data.objects.new('AssetRoot',None);asset.objects.link(root)
 root['building_id']='tarkington_hall'
