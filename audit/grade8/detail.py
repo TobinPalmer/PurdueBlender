@@ -126,3 +126,37 @@ def garden(x,y,z,w):
  for k in range(int(w/.16)):
   leafball(x-w/2+.12+k*.16,y+.09*sin(k),z+.55+.08*cos(k),.23,[pine,moss,pine,jade][k%4])
   if k%3==1:leafball(x-w/2+.12+k*.16,y-.14,z+.72,.11,ochre if k%2 else linen)
+def dorm(x,y,n,pitch,f,idx):
+ for k in range(n):
+  cy=y+(k+.5)*pitch
+  for side in [-1,1]:
+   cx=x+side*3.84
+   label(str(idx*100+2*k+int(side>0)+1),x+side*1.053,cy-.423,f+1.55,.108,linen,-side*pi/2)
+   if k==n//2:continue
+   B('Flatweave',cx,cy-1.13,f+.019,3.89,1.91,.032,[wine,blue,teal][(idx+k)%3])
+   for j in range(6):B('Stripe',cx,cy-1.92+.06*j,f+.038,3.86,.023,.008,linen)
+   for dx in [-1.31,1.31]:
+    B('Back cushion',cx+dx,cy+1.38,f+.97,1.09,.124,.42,[blue,wine,teal][(idx+k)%3])
+    for j in [-1,0,1]:B('Stitch',cx+dx+j*.24,cy+1.31,f+.97,.026,.014,.35,linen)
+   for dx in [-.94,.94]:B('Study board',cx+dx,cy+pitch*.5-.115,f+1.95,.45,.071,.63,wood)
+  for k1 in [-1,1]:B('Walkway edge',x+k1*.97,cy,f+.011,.057,pitch,.022,gold)
+def canopy(x,y,z,width):
+ for j in range(5):
+  B('Rafter',x+width*(j-2)*.24,y-.96,z,.086,2.08,.13,frame)
+ B('Glass canopy',x,y-1,z+.086,width,2,.059,glass)
+ B('Fascia',x,y-2,z,width,.099,.18,frame)
+ for sgn in [-1,1]:
+  u=x+sgn*width*.45
+  rod('Stay',(u,y,z+1.44),(u,y-1.84,z+.14),.024,steel)
+def local_frame(x,y,degrees):
+ origin(x,y,degrees)
+ for vs,fs in batch.values():
+  vs[:]=[((u-x)*U[0]+(v-y)*U[1],(u-x)*V[0]+(v-y)*V[1],z)for u,v,z in vs]
+def rack(x,y,z,w=2.4):
+ for j in range(4):
+  B('Display shelf',x,y,z+.42*j,w,.49,.054,wood)
+  for k in range(int(w/.29)):
+   u=x-w/2+.17+.29*k
+   B('Cover',u,y-.13,z+.192+.42*j,.246,.081,.31,[wine,navy,teal,linen,ochre][(k+2*j)%5])
+   for m in range(3):B('Title',u,y-.175,z+.287+.42*j-.037*m,.164-.025*m,.01,.018,linen if (k+2*j)%5!=3 else frame)
+ for u in [x-w/2,x+w/2]:B('Bookend',u,y,z+.69,.075,.54,1.82,frame)

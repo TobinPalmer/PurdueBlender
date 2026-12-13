@@ -69,3 +69,99 @@ Enriched the arched threshold with paired lanterns, planting and urns. Art, a fe
 Matched shutters to the source glazing and detailed the portico, borders and cornice. Added dining settings, wainscoting, textiles and ceiling panels. The upper rooms still use repeated layouts.
 
 ![Delta Gamma review](76.jpg)
+
+## Rank 122
+
+**Cary Quadrangle West (CQW)** · Exterior 7.1 → 8.15 · Interior 7.2 → 8.2
+
+Shifted the banners clear of the Gothic lights. Tower stonework and planters frame the entry. Added numbered rooms, corridor inlay, textiles and study boards. Dormitory bays are regular and repeat.
+
+![Cary Quadrangle West (CQW) review](122.jpg)
+
+## Rank 126
+
+**Kappa Alpha Theta** · Exterior 7.2 → 8.1 · Interior 7.1 → 8.15
+
+Portico detailing and garden borders reinforce the central axis. Dining prints, patterned runners and lounge furnishings separate shared and private areas. Wing circulation remains tight.
+
+![Kappa Alpha Theta review](126.jpg)
+
+## Rank 128
+
+**Krach Leadership Center** · Exterior 7.1 → 8.1 · Interior 7.2 → 8.2
+
+Added projecting identification banners and planted beds. The commons now has linear wood baffles, lighting and wall battens. Seminar rooms share a layout.
+
+![Krach Leadership Center review](128.jpg)
+
+## Rank 130
+
+**Tarkington Hall** · Exterior 7.1 → 8.1 · Interior 7.2 → 8.15
+
+Corner piers, coping, roof units and planted strips articulate the long blocks. Numbered suites, study surfaces and coordinated textiles improve the wings. Some connecting spaces remain sparse.
+
+![Tarkington Hall review](130.jpg)
+
+## Rank 210
+
+**Alpha Epsilon Pi** · Exterior 7.2 → 8.1 · Interior 7.1 → 8.1
+
+Braced entrance canopy, lighting, roof plant and planted setbacks complement the mansard. Added room rugs, panel trim, lamps and reading materials. Some interior walls retain exposed brick.
+
+![Alpha Epsilon Pi review](210.jpg)
+
+## Rank 124
+
+**Von’s Shops** · Exterior 7.1 → 8.2 · Interior 7.3 → 8.25
+
+Storefront displays and lighting carry the retail identity around the bays. Category signs on wires, front-facing books and upper lounge detail distinguish the departments. The storefront glass remains dark.
+
+![Von’s Shops review](124.jpg)
+
+## Rank 230
+
+**Village Bottle Shoppe** · Exterior 7.3 → 8.15 · Interior 7.1 → 8.2
+
+Enriched the cornice, side piers and entry. Added a counter display, pendant lighting, entry mat and slatted millwork while keeping the checkout lettering visible. Side walls remain simple.
+
+![Village Bottle Shoppe review](230.jpg)
+
+## Rank 62
+
+**Kappa Delta** · Exterior 7.4 → 8.2 · Interior 7.1 → 8.15
+
+Added approach lanterns, a planted apron, ceiling insets and kitchen tray, hood and task light details. Upper spaces retain their existing window patterns. Service rooms are inferred.
+
+![Kappa Delta review](62.jpg)
+
+## Rank 116
+
+**MRI Modular Facility (MRI1 / PMRI)** · Exterior 7.1 → 8.1 · Interior 7.6 → 8.25
+
+Planted entry bays and drainage details complement the clinical canopy. A luminous ceiling, scanner controls, acoustic panels and display details clarify the imaging suite. The room arrangement is illustrative.
+
+![MRI Modular Facility (MRI1 / PMRI) review](116.jpg)
+
+## Rank 60
+
+**Twin Pines Cooperative** · Exterior 7.15 → 8.1 · Interior 7.2 → 8.1
+
+Porch planters, lighting and a low border help define the approach. Crossbeams, lounge art and dining settings support the shared-house layout. Some stair and dining walls remain plain.
+
+![Twin Pines Cooperative review](60.jpg)
+
+## Rank 68
+
+**University Book Store** · Exterior 7.15 → 8.15 · Interior 7.45 → 8.2
+
+Added street displays and a bookstore sign, shelf labels, front-facing books and checkout stock. The main retail floor is legible. The rear service elevation remains largely undecorated.
+
+![University Book Store review](68.jpg)
+
+## Rank 24
+
+**Psychological Sciences Building** · Exterior 8.88 → 8.88 · Interior 7.15 → 8.1
+
+Retained the prior exterior score. Added upper-floor research rooms, office equipment, lighting tracks and corridor identification. The north rooms are furnished but the original core and cross-corridor connectivity remain approximate.
+
+![Psychological Sciences Building review](24.jpg)

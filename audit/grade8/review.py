@@ -33,7 +33,7 @@ for j,(p,t,lens) in enumerate(views):
  p,t=Vector(p),Vector(t)
  cam.location=p;cam.rotation_euler=(t-p).to_track_quat('-Z','Y').to_euler();cam.data.type='PERSP' if lens else 'ORTHO';cam.data.lens=lens or 35;cam.data.clip_end=1500;cam.data.clip_start=.035
  cam.data.ortho_scale=max(math.hypot(span.x,span.y)*1.08,span.z*2.2)
- fill.location=p.lerp(t,.32)+Vector((0,0,.55));fill.data.energy=360 if lens and j>=2 else 0
+ fill.location=p.lerp(t,.32)+Vector((0,0,.55));fill.data.energy=(86 if path.stem=='v24' else 360) if lens and j>=2 else 0
  s.view_settings.exposure=.32 if lens else .18
  s.render.filepath=str(D/f'{j}.png');bpy.ops.render.render(write_still=True)
 assert h==sha()
