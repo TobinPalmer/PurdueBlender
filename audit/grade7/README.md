@@ -69,3 +69,43 @@ Entrance banners and mechanical units complement the curved brick shell. Added r
 Corrected invalid shell and foundation mesh data, realigned window frames, seated dormers on a new hip roof and detailed the porch. The common room, dining space, kitchen and bedroom wing read distinctly. Roof intersections and landscaping are simplified.
 
 ![Delta Chi review](118.jpg)
+
+## Rank 128
+
+**Krach Leadership Center** · Exterior 7.1/10 · Interior 7.2/10
+
+New rear window bays, projecting fins, entry fascia and a supported landing improve the street and return elevations. Student services, lounges, group tables and computer rooms occupy four floors. Some wall stretches are plain and several rooms share a layout.
+
+![Krach Leadership Center review](128.jpg)
+
+## Rank 180
+
+**Flex Lab** · Exterior 7.0/10 · Interior 7.4/10
+
+Retained the articulated curtain walls and recessed entry. Three floors of instrument benches, cabinets, computing and presentation rooms give the lab a research identity. Some perimeter alcoves are sparse and the lab equipment is illustrative.
+
+![Flex Lab review](180.jpg)
+
+## Rank 130
+
+**Tarkington Hall** · Exterior 7.1/10 · Interior 7.2/10
+
+Retained the existing exterior and ground-floor public spaces. Added furnished residential wings, common kitchens, study lounges and upper study rooms. Removed internal caps crossing ground-floor rooms. The bedroom layouts repeat and the connecting volumes have less detail.
+
+![Tarkington Hall review](130.jpg)
+
+## Rank 120
+
+**Life Science Ranges Greenhouse & Service Building (LSR)** · Exterior 7.2/10 · Interior 7.2/10
+
+Fan housings, numbered entrances and service-wing glazing break up the repetitive glass ranges. Added seedling foliage, controls, supply pipes and potting stations. The glass is pale and the plant forms remain stylized.
+
+![Life Science Ranges Greenhouse & Service Building (LSR) review](120.jpg)
+
+## Rank 230
+
+**Village Bottle Shoppe** · Exterior 7.3/10 · Interior 7.1/10
+
+The marquee, framed bottle displays, lighting and rear service doors add depth to the brick elevations. The existing checkout, shelving and coolers still read clearly. Retained the interior grade. The store floor has broad open areas and stock is simplified.
+
+![Village Bottle Shoppe review](230.jpg)

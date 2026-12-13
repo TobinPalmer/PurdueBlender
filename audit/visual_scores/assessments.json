@@ -27,10 +27,10 @@
     "sha256": "956de90867cef95aa6f9e63da298cff295293b2f698adbde73d2f34c348e8bf3"
   },
   "flex_lab": {
-    "evidence": "audit/visual_scores/README.md#rank-180",
+    "evidence": "audit/grade7/README.md#rank-180",
     "exterior_score": 7.0,
-    "interior_score": 4.2,
-    "sha256": "523426ab0f460b4bb7eca72aaf1f85a822300930388cba9e52ba6fa8620b82e9"
+    "interior_score": 7.4,
+    "sha256": "85296f2d8dc51a0cb6215c621d9e12e08c620709f740f839566e7ad3595e03df"
   },
   "kappa_delta": {
     "evidence": "audit/kappa_delta/second_pass/revision_r02/notes.md",
@@ -40,10 +40,10 @@
     "sha256": "64924a4ffb19d97df474a872eff6513e7568dfa31326afe805ff3b0dc42b753d"
   },
   "krach_leadership_center": {
-    "evidence": "audit/visual_scores/README.md#rank-128",
-    "exterior_score": 5.8,
-    "interior_score": 3.3,
-    "sha256": "f6d4be3728688a27968b4e833f283cc3f652433109eab01cd69c9a266e90d8db"
+    "evidence": "audit/grade7/README.md#rank-128",
+    "exterior_score": 7.1,
+    "interior_score": 7.2,
+    "sha256": "13436b5a6e5959cd3acfb85c390a24e1e8b7f944c1cd5c47772b8e1f48ee83b6"
   },
   "massing_alpha_kappa_lambda_88dda6c": {
     "evidence": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/revision_r04/notes.md",
@@ -112,10 +112,10 @@
     "sha256": "5a34294f81b16dad588767945b70ca20a8cf635be5f5f9f55f7d29d8f7a6214e"
   },
   "massing_life_science_ranges_greenhouse_and_service_building_c96231f": {
-    "evidence": "audit/visual_scores/README.md#rank-120",
-    "exterior_score": 6.9,
-    "interior_score": 6.2,
-    "sha256": "b90ada781e76e8c7c3a08b59d95a28cd97cfa763c59d09278ddda99781f0707e"
+    "evidence": "audit/grade7/README.md#rank-120",
+    "exterior_score": 7.2,
+    "interior_score": 7.2,
+    "sha256": "5a391a6ab2362286262688b808f1e306cd3a2f4ced2c83f491f32d93aa55fd67"
   },
   "massing_mann_hall_2b4ebda": {
     "evidence": "audit/massing_mann_hall_2b4ebda/second_pass/revision_r05/notes.md",
@@ -166,10 +166,10 @@
     "sha256": "4373efb78b9a7b2114f3fb305a08d0dd9829b6d864a932cf660f25ee996183e4"
   },
   "massing_village_bottle_shoppe_6a17e23": {
-    "evidence": "audit/visual_scores/README.md#rank-230",
-    "exterior_score": 6.5,
+    "evidence": "audit/grade7/README.md#rank-230",
+    "exterior_score": 7.3,
     "interior_score": 7.1,
-    "sha256": "4192cd7361d2322057235a39128bc2f5b3f824b5577e4d660c09c43624b3eb24"
+    "sha256": "e53e4bea50b8da076556fd475f02634df806ea63cd5d67a391c19807dc0e0363"
   },
   "massing_von_s_d207e41": {
     "evidence": "audit/grade7/README.md#rank-124",
@@ -178,10 +178,10 @@
     "sha256": "a2d8b3482cd6b80e87e7e26a8e1437a6aa8e33eb54d4ebc18a08b862a45f01d9"
   },
   "tarkington_hall": {
-    "evidence": "audit/visual_scores/README.md#rank-130",
+    "evidence": "audit/grade7/README.md#rank-130",
     "exterior_score": 7.1,
-    "interior_score": 4.6,
-    "sha256": "b844a77e35ad44bf722ea0432ed40dc47a6b01fff24c095cbabf68e760f87065"
+    "interior_score": 7.2,
+    "sha256": "fd95d7124d896ac8b96bc34044f0cf11f7bf2f53a4cfbe9a046be4b694a5f15d"
   },
   "zeta_tau_alpha": {
     "evidence": "audit/massing_zeta_tau_alpha_af8a443/second_pass/revision_r02/notes.md",
