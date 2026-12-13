@@ -1,0 +1,32 @@
+{
+  "130": {
+    "path": "modular/buildings/tarkington_hall.blend",
+    "old": "d63cdb7002b5cb4397ad2f82616921a81184c11c2432a752a64a1ed953212029",
+    "prior": "[8.1/10 ext \u00b7 8.15/10 int (solo)](audit/grade8/README.md#rank-130)",
+    "name": "Tarkington Hall"
+  },
+  "68": {
+    "path": "modular/buildings/massing_university_book_store_717bf2c.blend",
+    "old": "8f7a0434ab3a1ebd162de533a486becd6dc87c8b9718febce536a633e4c930a1",
+    "prior": "[8.15/10 ext \u00b7 8.2/10 int (solo)](audit/grade8/README.md#rank-68) \u00b7 [Earlier review](audit/massing_university_book_store_717bf2c/second_pass/review_r02/result.json)",
+    "name": "University Book Store"
+  },
+  "122": {
+    "path": "modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend",
+    "old": "53db6ab5062e39118cab23fa987480e1793733dc87d82a06144a649f2865fa4d",
+    "prior": "[8.15/10 ext \u00b7 8.2/10 int (solo)](audit/grade8/README.md#rank-122)",
+    "name": "Cary Quadrangle West (CQW)"
+  },
+  "10": {
+    "path": "modular/buildings/lambertus_hall.blend",
+    "old": "53681725816db6581e2e5e2d7f5d5ab424c8aad76efed8c867716cc4a65964b1",
+    "prior": "[8.6/10 ext \u00b7 8.2/10 int (solo interior)](audit/grade8/README.md#rank-10) \u00b7 [Exterior review](audit/lambertus_hall/second_pass/review_r08/result.json)",
+    "name": "Lambertus Hall"
+  },
+  "18": {
+    "path": "modular/buildings/neil_armstrong_hall.blend",
+    "old": "3d2723e40aaed84d6f4eacb1f8476d798be6694f1cf8a02dbda340904e41a974",
+    "prior": "[8.97/10 ext \u00b7 8.42/10 int (r12)](audit/neil_armstrong_hall/second_pass/review_r12/result.json)",
+    "name": "Neil Armstrong Hall"
+  }
+}
