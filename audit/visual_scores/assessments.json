@@ -40,10 +40,10 @@
     "sha256": "f2d878afa151dfa135509bff88574fda49ad47b5e13adc7e57b1f01debe428dd"
   },
   "krach_leadership_center": {
-    "evidence": "audit/grade8/README.md#rank-128",
-    "exterior_score": 8.1,
-    "interior_score": 8.2,
-    "sha256": "81c91e83b44384c6ba7d962f5185e5683dbfad05f993cf1c9511aac819f87b65"
+    "evidence": "audit/grade9/128.md",
+    "exterior_score": 9.26,
+    "interior_score": 9.09,
+    "sha256": "17b1cb39be2ec7cb4bf6ab2048fa655d4d1a37a957c08c5d268e27efbc62821b"
   },
   "lambertus_hall": {
     "evidence": "audit/five/10.md",
