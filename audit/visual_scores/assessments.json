@@ -27,10 +27,10 @@
     "sha256": "956de90867cef95aa6f9e63da298cff295293b2f698adbde73d2f34c348e8bf3"
   },
   "flex_lab": {
-    "evidence": "audit/grade7/README.md#rank-180",
-    "exterior_score": 7.0,
-    "interior_score": 7.4,
-    "sha256": "85296f2d8dc51a0cb6215c621d9e12e08c620709f740f839566e7ad3595e03df"
+    "evidence": "audit/grade8/README.md#rank-180",
+    "exterior_score": 8.1,
+    "interior_score": 8.3,
+    "sha256": "796a1c52584cb79b8a9fe523f389454b49ca7459a776bc437216ad28e1059f70"
   },
   "kappa_delta": {
     "evidence": "audit/kappa_delta/second_pass/revision_r02/notes.md",
@@ -46,11 +46,11 @@
     "sha256": "13436b5a6e5959cd3acfb85c390a24e1e8b7f944c1cd5c47772b8e1f48ee83b6"
   },
   "massing_alpha_kappa_lambda_88dda6c": {
-    "evidence": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/revision_r04/notes.md",
-    "exterior_score": 7.1,
-    "interior_score": 7.05,
+    "evidence": "audit/grade8/README.md#rank-74",
+    "exterior_score": 8.15,
+    "interior_score": 8.1,
     "previous_review": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/review_r03/result.json",
-    "sha256": "8c61446ebebe360fa3a73a448f520cef879b5725833ea8aadb6c6b1ef6993a1e"
+    "sha256": "25159fe2a44e7c5b0b47b1eb9452f32e23cbf50d1e44fb49b729fe10163a8032"
   },
   "massing_cary_quadrangle_west_cqw_3d47a7d": {
     "evidence": "audit/grade7/README.md#rank-122",
@@ -72,17 +72,17 @@
     "sha256": "8124f7ea52c90592e85b133eb5194929d2cbc4b2fc82c41d0acc0cdae3759c2d"
   },
   "massing_house_301840872_582df9d": {
-    "evidence": "audit/grade7/README.md#rank-76",
-    "exterior_score": 7.1,
-    "interior_score": 7.2,
-    "sha256": "8f5a373482fea76404aa55560e1de13c242227758aad7dfd5a53640174f9804e"
+    "evidence": "audit/grade8/README.md#rank-76",
+    "exterior_score": 8.1,
+    "interior_score": 8.15,
+    "sha256": "83d0de358c8f9f62dc32373c0b1147bbe93e7bc1e8d8341b017fd0645d459000"
   },
   "massing_house_301841249_f827941": {
-    "evidence": "audit/massing_house_301841249_f827941/second_pass/revision_r03/notes.md",
-    "exterior_score": 7.05,
-    "interior_score": 7.15,
+    "evidence": "audit/grade8/README.md#rank-64",
+    "exterior_score": 8.2,
+    "interior_score": 8.1,
     "previous_review": "audit/massing_house_301841249_f827941/second_pass/review_r02/result.json",
-    "sha256": "378eb78844f3a4b3018980c1a35d8c1a8cdfaad08f6ff851424c58afc25daa03"
+    "sha256": "3bb3f0c52b61bd1c85e70ef998a03dccb905cc89d7589b97184d9931a28df024"
   },
   "massing_house_301841250_d63b09a": {
     "evidence": "audit/visual_scores/README.md#rank-112",
@@ -105,11 +105,11 @@
     "sha256": "f135a009b86886cf424b51fe7428ddb398d0f861837eb1494ee72ca61bc39154"
   },
   "massing_kappa_sigma_c1b36ec": {
-    "evidence": "audit/massing_kappa_sigma_c1b36ec/second_pass/revision_r04/notes.md",
-    "exterior_score": 7.2,
-    "interior_score": 7.1,
+    "evidence": "audit/grade8/README.md#rank-72",
+    "exterior_score": 8.2,
+    "interior_score": 8.15,
     "previous_review": "audit/massing_kappa_sigma_c1b36ec/second_pass/review_r02/result.json",
-    "sha256": "5a34294f81b16dad588767945b70ca20a8cf635be5f5f9f55f7d29d8f7a6214e"
+    "sha256": "9fbecca926d2260595c623a8d3095a945b19fbeedd565fdb40b226f6dd2baef1"
   },
   "massing_life_science_ranges_greenhouse_and_service_building_c96231f": {
     "evidence": "audit/grade7/README.md#rank-120",
@@ -131,11 +131,11 @@
     "sha256": "24d6a21060ec33d67dec5a5faa8fac4a9957fc1c74e0e42ec0b1792751945581"
   },
   "massing_smith_hall_4c2018f": {
-    "evidence": "audit/massing_smith_hall_4c2018f/second_pass/revision_r05/notes.md",
-    "exterior_score": 7.15,
-    "interior_score": 7.05,
+    "evidence": "audit/grade8/README.md#rank-70",
+    "exterior_score": 8.1,
+    "interior_score": 8.25,
     "previous_review": "audit/massing_smith_hall_4c2018f/second_pass/review_r03/result.json",
-    "sha256": "f175b90df802a994c4c54ee6b701ac16e102e1c5afb0caf9b15b263892beb4e9"
+    "sha256": "74d22cd7e30c63e6fe0b5b63df1ab6b99e9e4480b024bbc8709c89800aa13aeb"
   },
   "massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451": {
     "evidence": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/revision_r02/notes.md",
@@ -145,11 +145,11 @@
     "sha256": "63f7b4e112f583ae879c75f85c250a97146cc593cbf66ba7d1b95b6ad10945aa"
   },
   "massing_the_moosehead_lounge_f81529e": {
-    "evidence": "audit/massing_the_moosehead_lounge_f81529e/second_pass/revision_r04/notes.md",
-    "exterior_score": 7.05,
-    "interior_score": 7.05,
+    "evidence": "audit/grade8/README.md#rank-66",
+    "exterior_score": 8.1,
+    "interior_score": 8.15,
     "previous_review": "audit/massing_the_moosehead_lounge_f81529e/second_pass/review_r02/result.json",
-    "sha256": "bc9e761bee616ade70693ba8fe6bd72227aefba28d103f1bd08591c45660d2f9"
+    "sha256": "0ab6d04b94670275ad52fffd376408854643db6feed9b74328e0ec4cda2e98ad"
   },
   "massing_twin_pines_cooperative_8f606f9": {
     "evidence": "audit/massing_twin_pines_cooperative_8f606f9/second_pass/revision_r02/notes.md",
@@ -184,10 +184,10 @@
     "sha256": "fd95d7124d896ac8b96bc34044f0cf11f7bf2f53a4cfbe9a046be4b694a5f15d"
   },
   "zeta_tau_alpha": {
-    "evidence": "audit/massing_zeta_tau_alpha_af8a443/second_pass/revision_r02/notes.md",
-    "exterior_score": 7.35,
-    "interior_score": 7.0,
+    "evidence": "audit/grade8/README.md#rank-54",
+    "exterior_score": 8.2,
+    "interior_score": 8.15,
     "previous_review": "audit/massing_zeta_tau_alpha_af8a443/second_pass/review_r01/result.json",
-    "sha256": "deca5627e223f77b2dbaab9812bd6dedbd82a886365448a658d1ecdb1c5fbbc4"
+    "sha256": "67fbbd6a72c29182fc17b31f30478609ac16a4cdad841ece855fcd4abbc3c025"
   }
 }

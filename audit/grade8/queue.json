@@ -1,0 +1,314 @@
+{
+  "54": {
+    "path": "modular/buildings/zeta_tau_alpha.blend",
+    "name": "Zeta Tau Alpha",
+    "a": 7.35,
+    "b": 7.0,
+    "old": "deca5627e223f77b2dbaab9812bd6dedbd82a886365448a658d1ecdb1c5fbbc4",
+    "review": "audit/massing_zeta_tau_alpha_af8a443/second_pass/review_r01/result.json"
+  },
+  "180": {
+    "path": "modular/buildings/flex_lab.blend",
+    "name": "Flex Lab",
+    "a": 7.0,
+    "b": 7.4,
+    "old": "85296f2d8dc51a0cb6215c621d9e12e08c620709f740f839566e7ad3595e03df",
+    "review": null
+  },
+  "66": {
+    "path": "modular/buildings/massing_the_moosehead_lounge_f81529e.blend",
+    "name": "The Moosehead Lounge",
+    "a": 7.05,
+    "b": 7.05,
+    "old": "bc9e761bee616ade70693ba8fe6bd72227aefba28d103f1bd08591c45660d2f9",
+    "review": "audit/massing_the_moosehead_lounge_f81529e/second_pass/review_r02/result.json"
+  },
+  "74": {
+    "path": "modular/buildings/massing_alpha_kappa_lambda_88dda6c.blend",
+    "name": "Alpha Kappa Lambda",
+    "a": 7.1,
+    "b": 7.05,
+    "old": "8c61446ebebe360fa3a73a448f520cef879b5725833ea8aadb6c6b1ef6993a1e",
+    "review": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/review_r03/result.json"
+  },
+  "64": {
+    "path": "modular/buildings/massing_house_301841249_f827941.blend",
+    "name": "Glenwood Cooperative",
+    "a": 7.05,
+    "b": 7.15,
+    "old": "378eb78844f3a4b3018980c1a35d8c1a8cdfaad08f6ff851424c58afc25daa03",
+    "review": "audit/massing_house_301841249_f827941/second_pass/review_r02/result.json"
+  },
+  "70": {
+    "path": "modular/buildings/massing_smith_hall_4c2018f.blend",
+    "name": "Smith Hall",
+    "a": 7.15,
+    "b": 7.05,
+    "old": "f175b90df802a994c4c54ee6b701ac16e102e1c5afb0caf9b15b263892beb4e9",
+    "review": "audit/massing_smith_hall_4c2018f/second_pass/review_r03/result.json"
+  },
+  "72": {
+    "path": "modular/buildings/massing_kappa_sigma_c1b36ec.blend",
+    "name": "Kappa Sigma",
+    "a": 7.2,
+    "b": 7.1,
+    "old": "5a34294f81b16dad588767945b70ca20a8cf635be5f5f9f55f7d29d8f7a6214e",
+    "review": "audit/massing_kappa_sigma_c1b36ec/second_pass/review_r02/result.json"
+  },
+  "76": {
+    "path": "modular/buildings/massing_house_301840872_582df9d.blend",
+    "name": "Delta Gamma",
+    "a": 7.1,
+    "b": 7.2,
+    "old": "8f5a373482fea76404aa55560e1de13c242227758aad7dfd5a53640174f9804e",
+    "review": null
+  },
+  "122": {
+    "path": "modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend",
+    "name": "Cary Quadrangle West (CQW)",
+    "a": 7.1,
+    "b": 7.2,
+    "old": "c06c01d302e81b6c971650f471ba39fa58c368a7c4e0520d8e8ff590a40d84d1",
+    "review": null
+  },
+  "126": {
+    "path": "modular/buildings/massing_house_301840865_cbf7de2.blend",
+    "name": "Kappa Alpha Theta",
+    "a": 7.2,
+    "b": 7.1,
+    "old": "8124f7ea52c90592e85b133eb5194929d2cbc4b2fc82c41d0acc0cdae3759c2d",
+    "review": null
+  },
+  "128": {
+    "path": "modular/buildings/krach_leadership_center.blend",
+    "name": "Krach Leadership Center",
+    "a": 7.1,
+    "b": 7.2,
+    "old": "13436b5a6e5959cd3acfb85c390a24e1e8b7f944c1cd5c47772b8e1f48ee83b6",
+    "review": null
+  },
+  "130": {
+    "path": "modular/buildings/tarkington_hall.blend",
+    "name": "Tarkington Hall",
+    "a": 7.1,
+    "b": 7.2,
+    "old": "fd95d7124d896ac8b96bc34044f0cf11f7bf2f53a4cfbe9a046be4b694a5f15d",
+    "review": null
+  },
+  "210": {
+    "path": "modular/buildings/alpha_epsilon_pi.blend",
+    "name": "Alpha Epsilon Pi",
+    "a": 7.2,
+    "b": 7.1,
+    "old": "05e7963a93484310eeedccc146cdd6a805452cbd953fa631978f0c0493791b5c",
+    "review": "audit/alpha_epsilon_pi/second_pass/review_r01/result.json"
+  },
+  "124": {
+    "path": "modular/buildings/massing_von_s_d207e41.blend",
+    "name": "Von\u2019s Shops",
+    "a": 7.1,
+    "b": 7.3,
+    "old": "a2d8b3482cd6b80e87e7e26a8e1437a6aa8e33eb54d4ebc18a08b862a45f01d9",
+    "review": null
+  },
+  "230": {
+    "path": "modular/buildings/massing_village_bottle_shoppe_6a17e23.blend",
+    "name": "Village Bottle Shoppe",
+    "a": 7.3,
+    "b": 7.1,
+    "old": "e53e4bea50b8da076556fd475f02634df806ea63cd5d67a391c19807dc0e0363",
+    "review": null
+  },
+  "62": {
+    "path": "modular/buildings/kappa_delta.blend",
+    "name": "Kappa Delta",
+    "a": 7.4,
+    "b": 7.1,
+    "old": "64924a4ffb19d97df474a872eff6513e7568dfa31326afe805ff3b0dc42b753d",
+    "review": "audit/kappa_delta/second_pass/review_r01/result.json"
+  },
+  "116": {
+    "path": "modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend",
+    "name": "MRI Modular Facility (MRI1 / PMRI)",
+    "a": 7.1,
+    "b": 7.6,
+    "old": "24d6a21060ec33d67dec5a5faa8fac4a9957fc1c74e0e42ec0b1792751945581",
+    "review": null
+  },
+  "60": {
+    "path": "modular/buildings/massing_twin_pines_cooperative_8f606f9.blend",
+    "name": "Twin Pines Cooperative",
+    "a": 7.15,
+    "b": 7.2,
+    "old": "23236d43e27d3c53dc17f9612d77f598621dae3586b1f8d4e0af6c11951849ca",
+    "review": "audit/massing_twin_pines_cooperative_8f606f9/second_pass/review_r01/result.json"
+  },
+  "68": {
+    "path": "modular/buildings/massing_university_book_store_717bf2c.blend",
+    "name": "University Book Store",
+    "a": 7.15,
+    "b": 7.45,
+    "old": "4373efb78b9a7b2114f3fb305a08d0dd9829b6d864a932cf660f25ee996183e4",
+    "review": "audit/massing_university_book_store_717bf2c/second_pass/review_r02/result.json"
+  },
+  "24": {
+    "path": "modular/buildings/psychological_sciences.blend",
+    "name": "Psychological Sciences Building",
+    "a": 8.88,
+    "b": 7.15,
+    "old": "23ed03716dbf23ffcd236b83c64579ab5221ad16015bb99672017d5468ed1e43",
+    "review": "audit/psychological_sciences/second_pass/review_r04/result.json"
+  },
+  "120": {
+    "path": "modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend",
+    "name": "Life Science Ranges Greenhouse & Service Building (LSR)",
+    "a": 7.2,
+    "b": 7.2,
+    "old": "5a391a6ab2362286262688b808f1e306cd3a2f4ced2c83f491f32d93aa55fd67",
+    "review": null
+  },
+  "114": {
+    "path": "modular/buildings/dauch_alumni_center.blend",
+    "name": "Dauch Alumni Center",
+    "a": 7.2,
+    "b": 7.3,
+    "old": "ba17b59504ecc51c2ea043017585f88c68e8df6dbf7951542306b80c2b2675ff",
+    "review": null
+  },
+  "118": {
+    "path": "modular/buildings/delta_chi.blend",
+    "name": "Delta Chi",
+    "a": 7.2,
+    "b": 7.3,
+    "old": "cfeaeb737a2a5ccda50f8df197bef4fdd31b1ddc739cf50e1f3d761f15c26b72",
+    "review": null
+  },
+  "156": {
+    "path": "modular/buildings/massing_mann_hall_2b4ebda.blend",
+    "name": "Mann Hall",
+    "a": 7.45,
+    "b": 7.25,
+    "old": "c4178ffd766091bd1e14414629187da947652f348be6bd118cd73668b9e13d7b",
+    "review": "audit/massing_mann_hall_2b4ebda/second_pass/review_r04/result.json"
+  },
+  "220": {
+    "path": "modular/buildings/massing_house_301841328_39f169f.blend",
+    "name": "Theta Chi",
+    "a": 7.8,
+    "b": 7.25,
+    "old": "11e5ffbff22b34edf1a297bff4d298a02ccc46198e6ff5a36d001c44bb3e86c4",
+    "review": "audit/massing_house_301841328_39f169f/second_pass/review_r01/result.json"
+  },
+  "50": {
+    "path": "modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend",
+    "name": "Johnson Hall of Nursing (JNSN)",
+    "a": 7.8,
+    "b": 7.3,
+    "old": "f135a009b86886cf424b51fe7428ddb398d0f861837eb1494ee72ca61bc39154",
+    "review": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/review_r04/result.json"
+  },
+  "112": {
+    "path": "modular/buildings/massing_house_301841250_d63b09a.blend",
+    "name": "Sigma Phi Epsilon",
+    "a": 7.8,
+    "b": 7.3,
+    "old": "73da01e694e2dc0825024ff91497da7f754610bf78d728b5005bbd2a4117bd17",
+    "review": null
+  },
+  "110": {
+    "path": "modular/buildings/winifred_parker_hall.blend",
+    "name": "Winifred Parker Hall",
+    "a": 7.3,
+    "b": 8.6,
+    "old": "13e64f3a099b699941b8369e914089c037dae2377659ae57b282101e991cd9c4",
+    "review": "audit/winifred_parker_hall/second_pass/review_r02/result.json"
+  },
+  "58": {
+    "path": "modular/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451.blend",
+    "name": "The Church of Jesus Christ of Latter-day Saints Institute of Religion",
+    "a": 7.35,
+    "b": 7.4,
+    "old": "63f7b4e112f583ae879c75f85c250a97146cc593cbf66ba7d1b95b6ad10945aa",
+    "review": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/review_r01/result.json"
+  },
+  "232": {
+    "path": "modular/buildings/felix_haas_hall.blend",
+    "name": "Felix Haas Hall",
+    "a": 8.35,
+    "b": 7.4,
+    "old": "956de90867cef95aa6f9e63da298cff295293b2f698adbde73d2f34c348e8bf3",
+    "review": "audit/felix_haas_hall/second_pass/review_r05/result.json"
+  },
+  "42": {
+    "path": "modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend",
+    "name": "Purdue Graduate Student Center",
+    "a": 8.72,
+    "b": 7.52,
+    "old": "ed33ed05766b88f0f192a96cb974318e14d3eb9ccb037f1af09796220fcc59f2",
+    "review": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/review_r05/result.json"
+  },
+  "102": {
+    "path": "modular/buildings/massing_windsor_halls_80aeb51.blend",
+    "name": "Windsor Halls",
+    "a": 8.67,
+    "b": 7.54,
+    "old": "19916292c2d07189e650b8d2d730f376dad66b07ba075849db773ca13915c67b",
+    "review": "audit/massing_windsor_halls_80aeb51/second_pass/review_r06/result.json"
+  },
+  "228": {
+    "path": "modular/buildings/massing_family_express_a07e1fb.blend",
+    "name": "Family Express",
+    "a": 7.75,
+    "b": 7.55,
+    "old": "ca2ad2d3b260432f5320918b429c8310c54b8a312e92729a4471fa658d6f8d08",
+    "review": "audit/massing_family_express_a07e1fb/second_pass/review_r01/result.json"
+  },
+  "2": {
+    "path": "modular/buildings/mechanical_engineering.blend",
+    "name": "Mechanical Engineering",
+    "a": 8.4,
+    "b": 7.6,
+    "old": "650ff16f338098ab9a29984e77e8e859e85c0b08a813932068d3657580f26f7a",
+    "review": "audit/mechanical_engineering/second_pass/review_r09/result.json"
+  },
+  "56": {
+    "path": "modular/buildings/massing_purdue_lutheran_ministry_5425b3c.blend",
+    "name": "Purdue Lutheran Ministry",
+    "a": 8.81,
+    "b": 7.74,
+    "old": "78442a805f97c755233a5d162b41b2c3384f116b518e67e05edcfc8240b78d96",
+    "review": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/review_r04/result.json"
+  },
+  "10": {
+    "path": "modular/buildings/lambertus_hall.blend",
+    "name": "Lambertus Hall",
+    "a": 8.6,
+    "b": 7.85,
+    "old": "b7421164bd8cb62b0309ddc696d52ac24796260f6c980b534cabcc2466583cea",
+    "review": "audit/lambertus_hall/second_pass/review_r08/result.json"
+  },
+  "104": {
+    "path": "modular/buildings/massing_house_301840870_c45a5f4.blend",
+    "name": "Alpha Tau Omega",
+    "a": 8.7,
+    "b": 7.85,
+    "old": "e5218f8b84f452c4e2423d5e6ec121298fdd0fc79124c100d04fe49fd4c7db20",
+    "review": "audit/massing_house_301840870_c45a5f4/second_pass/review_r06/result.json"
+  },
+  "48": {
+    "path": "modular/buildings/native_american_educational_and_cultural_center_nacc.blend",
+    "name": "Native American Educational and Cultural Center",
+    "a": 8.91,
+    "b": 7.95,
+    "old": "9dbd269c104a044022b2f11a0243b93829e7c48a0483e736906a7d2258121049",
+    "review": "audit/native_american_educational_and_cultural_center_nacc/second_pass/review_r05/result.json"
+  },
+  "52": {
+    "path": "modular/buildings/massing_university_church_84b2a1b.blend",
+    "name": "University Church",
+    "a": 9.26,
+    "b": 7.99,
+    "old": "63dd0cb91811c089fac5549087f9daa2f2c56b518c7ed0a944eb7eb0cdc3a81b",
+    "review": "audit/massing_university_church_84b2a1b/second_pass/review_r04/result.json"
+  }
+}
