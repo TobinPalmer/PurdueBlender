@@ -29,7 +29,10 @@ if '--optix' in sys.argv:
  for dev in prefs.devices:dev.use=dev.type=='OPTIX'
  assert any(dev.use for dev in prefs.devices)
  s.cycles.device='GPU';s.cycles.denoiser='OPTIX'
-bpy.ops.mesh.primitive_plane_add(size=1200,location=(center.x,center.y,lo.z-.025))
+# The Graduate Student Center origin is street level, with the study hall below grade.
+street=0 if "purdue_graduate_student_center" in asset.name.lower() else lo.z
+check["review_ground_z"]=street-.025
+bpy.ops.mesh.primitive_plane_add(size=1200,location=(center.x,center.y,street-.025))
 ground=bpy.data.materials.new('Temporary lawn');ground.use_nodes=True;ground.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.176,.209,.123,1)
 bpy.context.object.data.materials.append(ground)
 s.render.resolution_x=840;s.render.resolution_y=560;s.render.resolution_percentage=100;s.render.image_settings.file_format='PNG';s.render.use_border=False;s.render.use_compositing=False;s.render.film_transparent=False

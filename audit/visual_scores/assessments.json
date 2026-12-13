@@ -146,12 +146,11 @@
     "sha256": "10050d9bcdd0e9c2019dc04dc1981b72c5e0d967d112d2fdcf93e0a9546b44ae"
   },
   "massing_purdue_graduate_student_center_af9c5c7": {
-    "evidence": "audit/grade8/README.md#rank-42",
-    "exterior_from_previous_review": true,
-    "exterior_score": 8.72,
-    "interior_score": 8.15,
+    "evidence": "audit/grade9/42.md",
+    "exterior_score": 9.09,
+    "interior_score": 9.13,
     "previous_review": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/review_r05/result.json",
-    "sha256": "b50da7a96b11d236e5b1f69f6c96127fbf4fb24180329b12e3ff914150a926ef"
+    "sha256": "7d75f4c6a71062352ccdf433ef2e935560936f2e6399fe245dd000406a66e8c6"
   },
   "massing_purdue_lutheran_ministry_5425b3c": {
     "evidence": "audit/grade8/README.md#rank-56",
