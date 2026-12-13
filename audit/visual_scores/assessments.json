@@ -93,11 +93,11 @@
     "sha256": "331ca90cfc0fc109512e54c0485bde72b366c1334fde828c0c49b1cfe80c8005"
   },
   "massing_house_301841249_f827941": {
-    "evidence": "audit/grade8/README.md#rank-64",
-    "exterior_score": 8.2,
-    "interior_score": 8.1,
+    "evidence": "audit/grade9/64.md",
+    "exterior_score": 9.08,
+    "interior_score": 9.03,
     "previous_review": "audit/massing_house_301841249_f827941/second_pass/review_r02/result.json",
-    "sha256": "3bb3f0c52b61bd1c85e70ef998a03dccb905cc89d7589b97184d9931a28df024"
+    "sha256": "93d339b3f719ede004a5a1fafbe2fb0777ee4560f84ea5cc9611f2cb91ca5e56"
   },
   "massing_house_301841250_d63b09a": {
     "evidence": "audit/grade9/112.md",
