@@ -169,11 +169,11 @@
     "sha256": "74d22cd7e30c63e6fe0b5b63df1ab6b99e9e4480b024bbc8709c89800aa13aeb"
   },
   "massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451": {
-    "evidence": "audit/grade8/README.md#rank-58",
-    "exterior_score": 8.1,
-    "interior_score": 8.2,
+    "evidence": "audit/grade9/58.md",
+    "exterior_score": 9.15,
+    "interior_score": 9.17,
     "previous_review": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/review_r01/result.json",
-    "sha256": "6be77b94b46ddaa45e03d385429e72a7f7b6fd6f0ca12ba70e46c7c8fff9271a"
+    "sha256": "1f3e5cea6c1dace56652a2cd5c3dde8c1e0a63f19a96f8bc6da1c0e623432236"
   },
   "massing_the_moosehead_lounge_f81529e": {
     "evidence": "audit/grade9/66.md",
