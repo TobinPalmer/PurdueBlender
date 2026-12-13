@@ -234,12 +234,11 @@
     "sha256": "0c27e7fbc2d23458053aa0a8be539400180063ab58d09baf98892599257e863a"
   },
   "massing_windsor_halls_80aeb51": {
-    "evidence": "audit/grade8/README.md#rank-102",
-    "exterior_from_previous_review": true,
-    "exterior_score": 8.67,
-    "interior_score": 8.25,
+    "evidence": "audit/grade9/102.md",
+    "exterior_score": 9.04,
+    "interior_score": 9.11,
     "previous_review": "audit/massing_windsor_halls_80aeb51/second_pass/review_r06/result.json",
-    "sha256": "294ffed12ad19ca97dc908d5cf3d74e5891a9864005dc39d9da28c304b98a3c8"
+    "sha256": "156f578bdb31fae9452478fcf26acf20cd6e877d33392e2f1a0670754fbc1e70"
   },
   "math_sciences": {
     "evidence": "audit/grade9/30.md",
