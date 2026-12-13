@@ -19,12 +19,12 @@
     "sha256": "9b3df6a36a3de940b08f1319e6bbffd475b7c5083615e90e240160025f20e696"
   },
   "felix_haas_hall": {
-    "evidence": "audit/visual_scores/README.md#rank-232",
+    "evidence": "audit/grade7/README.md#rank-232",
     "exterior_from_previous_review": true,
     "exterior_score": 8.35,
-    "interior_score": 0.8,
+    "interior_score": 7.4,
     "previous_review": "audit/felix_haas_hall/second_pass/review_r05/result.json",
-    "sha256": "0acacaa642066f5c426dff246ceec1d3c1f69902d77048ce769946dfca7bd8de"
+    "sha256": "956de90867cef95aa6f9e63da298cff295293b2f698adbde73d2f34c348e8bf3"
   },
   "flex_lab": {
     "evidence": "audit/visual_scores/README.md#rank-180",
@@ -53,10 +53,10 @@
     "sha256": "8c61446ebebe360fa3a73a448f520cef879b5725833ea8aadb6c6b1ef6993a1e"
   },
   "massing_cary_quadrangle_west_cqw_3d47a7d": {
-    "evidence": "audit/visual_scores/README.md#rank-122",
-    "exterior_score": 6.6,
-    "interior_score": 1.3,
-    "sha256": "64479c5c7cb8d1dc58773668fd3a62b2c93797da97e9968cb6127bbf373295c0"
+    "evidence": "audit/grade7/README.md#rank-122",
+    "exterior_score": 7.1,
+    "interior_score": 7.2,
+    "sha256": "c06c01d302e81b6c971650f471ba39fa58c368a7c4e0520d8e8ff590a40d84d1"
   },
   "massing_family_express_a07e1fb": {
     "evidence": "audit/massing_family_express_a07e1fb/second_pass/revision_r02/notes.md",
@@ -125,10 +125,10 @@
     "sha256": "c4178ffd766091bd1e14414629187da947652f348be6bd118cd73668b9e13d7b"
   },
   "massing_mri_modular_facility_mri1_a93e22b": {
-    "evidence": "audit/visual_scores/README.md#rank-116",
-    "exterior_score": 5.1,
-    "interior_score": 1.2,
-    "sha256": "24306ff378dbaaa7b4927b042b07fadf90ac2978d1cb948a2928e9d0fa5aeaa1"
+    "evidence": "audit/grade7/README.md#rank-116",
+    "exterior_score": 7.1,
+    "interior_score": 7.6,
+    "sha256": "24d6a21060ec33d67dec5a5faa8fac4a9957fc1c74e0e42ec0b1792751945581"
   },
   "massing_smith_hall_4c2018f": {
     "evidence": "audit/massing_smith_hall_4c2018f/second_pass/revision_r05/notes.md",
@@ -172,10 +172,10 @@
     "sha256": "4192cd7361d2322057235a39128bc2f5b3f824b5577e4d660c09c43624b3eb24"
   },
   "massing_von_s_d207e41": {
-    "evidence": "audit/visual_scores/README.md#rank-124",
-    "exterior_score": 4.6,
-    "interior_score": 1.1,
-    "sha256": "4c2715c05d93ec977e878a231355fe465268d7ab32be798ff12262cfb92a0f76"
+    "evidence": "audit/grade7/README.md#rank-124",
+    "exterior_score": 7.1,
+    "interior_score": 7.3,
+    "sha256": "a2d8b3482cd6b80e87e7e26a8e1437a6aa8e33eb54d4ebc18a08b862a45f01d9"
   },
   "tarkington_hall": {
     "evidence": "audit/visual_scores/README.md#rank-130",

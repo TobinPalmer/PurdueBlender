@@ -1,0 +1,67 @@
+{
+  "232": {
+    "name": "Felix Haas Hall",
+    "id": "felix_haas_hall",
+    "source": "0acacaa642066f5c426dff246ceec1d3c1f69902d77048ce769946dfca7bd8de"
+  },
+  "124": {
+    "name": "Von\u2019s Shops",
+    "id": "massing_von_s_d207e41",
+    "source": "4c2715c05d93ec977e878a231355fe465268d7ab32be798ff12262cfb92a0f76"
+  },
+  "116": {
+    "name": "MRI Modular Facility (MRI1 / PMRI)",
+    "id": "massing_mri_modular_facility_mri1_a93e22b",
+    "source": "24306ff378dbaaa7b4927b042b07fadf90ac2978d1cb948a2928e9d0fa5aeaa1"
+  },
+  "122": {
+    "name": "Cary Quadrangle West (CQW)",
+    "id": "massing_cary_quadrangle_west_cqw_3d47a7d",
+    "source": "64479c5c7cb8d1dc58773668fd3a62b2c93797da97e9968cb6127bbf373295c0"
+  },
+  "76": {
+    "name": "Delta Gamma",
+    "id": "massing_house_301840872_582df9d",
+    "source": "3db02b872bef6649f6cb1488782222f6fcd260bf0b7c0c65dd1e01e3ea40c37d"
+  },
+  "126": {
+    "name": "Kappa Alpha Theta",
+    "id": "massing_house_301840865_cbf7de2",
+    "source": "20dc22e31a3fa189e258b1d22084cbbc646dbdfdc4b643c30a9510f61652bdcd"
+  },
+  "114": {
+    "name": "Dauch Alumni Center",
+    "id": "dauch_alumni_center",
+    "source": "de1e3735f6b9f206f53cc1affb13c208ae62e96f1322eea6aeed378af9d37d14"
+  },
+  "118": {
+    "name": "Delta Chi",
+    "id": "delta_chi",
+    "source": "9b3df6a36a3de940b08f1319e6bbffd475b7c5083615e90e240160025f20e696"
+  },
+  "128": {
+    "name": "Krach Leadership Center",
+    "id": "krach_leadership_center",
+    "source": "f6d4be3728688a27968b4e833f283cc3f652433109eab01cd69c9a266e90d8db"
+  },
+  "180": {
+    "name": "Flex Lab",
+    "id": "flex_lab",
+    "source": "523426ab0f460b4bb7eca72aaf1f85a822300930388cba9e52ba6fa8620b82e9"
+  },
+  "130": {
+    "name": "Tarkington Hall",
+    "id": "tarkington_hall",
+    "source": "b844a77e35ad44bf722ea0432ed40dc47a6b01fff24c095cbabf68e760f87065"
+  },
+  "120": {
+    "name": "Life Science Ranges Greenhouse & Service Building (LSR)",
+    "id": "massing_life_science_ranges_greenhouse_and_service_building_c96231f",
+    "source": "b90ada781e76e8c7c3a08b59d95a28cd97cfa763c59d09278ddda99781f0707e"
+  },
+  "230": {
+    "name": "Village Bottle Shoppe",
+    "id": "massing_village_bottle_shoppe_6a17e23",
+    "source": "4192cd7361d2322057235a39128bc2f5b3f824b5577e4d660c09c43624b3eb24"
+  }
+}

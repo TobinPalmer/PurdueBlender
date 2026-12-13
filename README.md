@@ -37,7 +37,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | **All campus buildings** | **232** | **176** | **56** | **75.9%** |
 <!-- 10-of-10-progress:end -->
 
-Each row shows **exterior** and **interior** scores out of 10. Bold scores link to 10/10 reviews. Scores marked **solo** are provisional visual assessments. See the [new grading notes and renders](audit/visual_scores/README.md) and [earlier solo assessments](audit/solo_pass7/README.md). Reviews apply to the revisions shown. [Ross-Ade’s west approach changed after its review](audit/alignment_10_of_10/placement_repairs_20261213/README.md).
+Each row shows **exterior** and **interior** scores out of 10. Bold scores link to 10/10 reviews. Scores marked **solo** are provisional visual assessments. See the [building upgrades](audit/grade7/README.md), [grading notes and renders](audit/visual_scores/README.md) and [earlier solo assessments](audit/solo_pass7/README.md). Reviews apply to the revisions shown. [Ross-Ade’s west approach changed after its review](audit/alignment_10_of_10/placement_repairs_20261213/README.md).
 
 <!-- building-upgrades-table:start -->
 | Rank | Building / asset | Owner | Exterior and interior scores |
@@ -157,15 +157,15 @@ Each row shows **exterior** and **interior** scores out of 10. Bold scores link 
 | 113 | [Ernest C. Young Hall (YONG)](modular/buildings/young_hall_yong_cae1b95.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r02)](audit/young_hall_yong_cae1b95/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/young_hall_yong_cae1b95/) |
 | 114 | [Dauch Alumni Center](modular/buildings/dauch_alumni_center.blend) | Tobin | [6.7/10 ext · 2.9/10 int (solo)](audit/visual_scores/README.md#rank-114) |
 | 115 | [Philip E. Nelson Hall of Food Science (NLSN)](modular/buildings/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r02)](audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/) |
-| 116 | [MRI Modular Facility (MRI1 / PMRI)](modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend) | Tobin | [5.1/10 ext · 1.2/10 int (solo)](audit/visual_scores/README.md#rank-116) |
+| 116 | [MRI Modular Facility (MRI1 / PMRI)](modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend) | Tobin | [7.1/10 ext · 7.6/10 int (solo)](audit/grade7/README.md#rank-116) |
 | 117 | [Sigma Kappa](modular/buildings/house_301840869_1b80ace.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r03)](audit/house_301840869_1b80ace/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/house_301840869_1b80ace/) |
 | 118 | [Delta Chi](modular/buildings/delta_chi.blend) | Tobin | [6.2/10 ext · 3.1/10 int (solo)](audit/visual_scores/README.md#rank-118) |
 | 119 | [Wiley Dining Court (WDCT)](modular/buildings/wiley_dining_court_wdct_8a6c669.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r02)](audit/wiley_dining_court_wdct_8a6c669/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/wiley_dining_court_wdct_8a6c669/) |
 | 120 | [Life Science Ranges Greenhouse & Service Building (LSR)](modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend) | Tobin | [6.9/10 ext · 6.2/10 int (solo)](audit/visual_scores/README.md#rank-120) |
 | 121 | [FUSE](modular/buildings/fuse_39cf4b5.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r02)](audit/fuse_39cf4b5/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/fuse_39cf4b5/) |
-| 122 | [Cary Quadrangle West (CQW)](modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend) | Tobin | [6.6/10 ext · 1.3/10 int (solo)](audit/visual_scores/README.md#rank-122) |
+| 122 | [Cary Quadrangle West (CQW)](modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend) | Tobin | [7.1/10 ext · 7.2/10 int (solo)](audit/grade7/README.md#rank-122) |
 | 123 | [Wiley Hall](modular/buildings/wiley_hall.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r02)](audit/wiley_hall/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/wiley_hall/) |
-| 124 | [Von’s Shops](modular/buildings/massing_von_s_d207e41.blend) | Tobin | [4.6/10 ext · 1.1/10 int (solo)](audit/visual_scores/README.md#rank-124) |
+| 124 | [Von’s Shops](modular/buildings/massing_von_s_d207e41.blend) | Tobin | [7.1/10 ext · 7.3/10 int (solo)](audit/grade7/README.md#rank-124) |
 | 125 | [Hi Vine](modular/buildings/hi_vine_dbdf0c5.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r02)](audit/hi_vine_dbdf0c5/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/hi_vine_dbdf0c5/) |
 | 126 | [Kappa Alpha Theta](modular/buildings/massing_house_301840865_cbf7de2.blend) | Tobin | [5.9/10 ext · 2.0/10 int (solo)](audit/visual_scores/README.md#rank-126) |
 | 127 | [Phi Gamma Delta](modular/buildings/house_301837281_58ead22.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r02)](audit/house_301837281_58ead22/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301837281_58ead22/) |
@@ -273,7 +273,7 @@ Each row shows **exterior** and **interior** scores out of 10. Bold scores link 
 | 229 | [West Lafayette Intermediate School](modular/buildings/massing_west_lafayette_intermediate_school_d72f0fa.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r02)](audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_west_lafayette_intermediate_school_d72f0fa/) |
 | 230 | [Village Bottle Shoppe](modular/buildings/massing_village_bottle_shoppe_6a17e23.blend) | Tobin Mac | [6.5/10 ext · 7.1/10 int (solo)](audit/visual_scores/README.md#rank-230) |
 | 231 | [Horizon Bank](modular/buildings/massing_horizon_bank_debc8f2.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r02)](audit/massing_horizon_bank_debc8f2/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_horizon_bank_debc8f2/) |
-| 232 | [Felix Haas Hall](modular/buildings/felix_haas_hall.blend) | Rossen | [8.35/10 ext · 0.8/10 int (solo interior)](audit/visual_scores/README.md#rank-232) · [Exterior review](audit/felix_haas_hall/second_pass/review_r05/result.json) |
+| 232 | [Felix Haas Hall](modular/buildings/felix_haas_hall.blend) | Rossen | [8.35/10 ext · 7.4/10 int (solo interior)](audit/grade7/README.md#rank-232) · [Exterior review](audit/felix_haas_hall/second_pass/review_r05/result.json) |
 <!-- building-upgrades-table:end -->
 
 ---
