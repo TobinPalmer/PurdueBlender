@@ -73,10 +73,10 @@
     "sha256": "bfd8069ad130d60f4fa771c99125d91110db5c206a9766366b4644dd7df3cf55"
   },
   "massing_house_301840865_cbf7de2": {
-    "evidence": "audit/grade8/README.md#rank-126",
-    "exterior_score": 8.1,
-    "interior_score": 8.15,
-    "sha256": "290a9e2754c561850915cd6b8e5833b478a355c1227c7ffe71abcb8f79eaa901"
+    "evidence": "audit/grade9/126.md",
+    "exterior_score": 9.25,
+    "interior_score": 9.06,
+    "sha256": "f5213b048e3000957fe684a30fb0de827e2b9574406b7287263be604e0407376"
   },
   "massing_house_301840870_c45a5f4": {
     "evidence": "audit/grade8/README.md#rank-104",

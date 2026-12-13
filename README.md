@@ -167,7 +167,7 @@ Each row shows **exterior** and **interior** scores out of 10. Bold scores link 
 | 123 | [Wiley Hall](modular/buildings/wiley_hall.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r02)](audit/wiley_hall/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/wiley_hall/) |
 | 124 | [Von’s Shops](modular/buildings/massing_von_s_d207e41.blend) | Tobin | [8.2/10 ext · 8.25/10 int (solo)](audit/grade8/README.md#rank-124) |
 | 125 | [Hi Vine](modular/buildings/hi_vine_dbdf0c5.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r02)](audit/hi_vine_dbdf0c5/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/hi_vine_dbdf0c5/) |
-| 126 | [Kappa Alpha Theta](modular/buildings/massing_house_301840865_cbf7de2.blend) | Tobin | [8.1/10 ext · 8.15/10 int (solo)](audit/grade8/README.md#rank-126) |
+| 126 | [Kappa Alpha Theta](modular/buildings/massing_house_301840865_cbf7de2.blend) | Tobin | [9.25/10 ext · 9.06/10 int (solo)](audit/grade9/126.md) |
 | 127 | [Phi Gamma Delta](modular/buildings/house_301837281_58ead22.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r02)](audit/house_301837281_58ead22/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301837281_58ead22/) |
 | 128 | [Krach Leadership Center](modular/buildings/krach_leadership_center.blend) | Tobin | [8.1/10 ext · 8.2/10 int (solo)](audit/grade8/README.md#rank-128) |
 | 129 | [Frances M. Shealy Residence Hall](modular/buildings/shealy_frances_m_residence_hall_a210e50.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r03)](audit/shealy_frances_m_residence_hall_a210e50/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/shealy_frances_m_residence_hall_a210e50/) |
