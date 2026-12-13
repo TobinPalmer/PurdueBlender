@@ -1,0 +1,27 @@
+{
+  "sha256": "deca5627e223f77b2dbaab9812bd6dedbd82a886365448a658d1ecdb1c5fbbc4",
+  "version": "5.3.1",
+  "objects": 870,
+  "interior_objects": 531,
+  "libraries": [],
+  "external": [],
+  "invalid": [],
+  "min_z": 0.0,
+  "sashes": [
+    {
+      "x": -4.63,
+      "glass_y": 14.816776275634766,
+      "clear": true
+    },
+    {
+      "x": -0.7391,
+      "glass_y": 15.234224319458008,
+      "clear": true
+    },
+    {
+      "x": 2.2409,
+      "glass_y": 15.217744827270508,
+      "clear": true
+    }
+  ]
+}
