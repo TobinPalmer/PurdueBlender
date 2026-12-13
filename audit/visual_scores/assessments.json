@@ -236,6 +236,13 @@
     "previous_review": "audit/massing_windsor_halls_80aeb51/second_pass/review_r06/result.json",
     "sha256": "294ffed12ad19ca97dc908d5cf3d74e5891a9864005dc39d9da28c304b98a3c8"
   },
+  "math_sciences": {
+    "evidence": "audit/grade9/30.md",
+    "exterior_score": 9.12,
+    "interior_score": 9.09,
+    "previous_review": "audit/math_sciences/second_pass/review_r03/result.json",
+    "sha256": "8e162052be4e88b155f4cf32d7f042b3f8b70c635be08fcfeaddc91643951ac5"
+  },
   "mechanical_engineering": {
     "evidence": "audit/grade9/2.md",
     "exterior_score": 9.08,
