@@ -162,11 +162,11 @@
     "sha256": "553fa366e7f72b4f9a49fa993a1ae059b7c01de43a03993259e7621d8995323b"
   },
   "massing_smith_hall_4c2018f": {
-    "evidence": "audit/grade8/README.md#rank-70",
-    "exterior_score": 8.1,
-    "interior_score": 8.25,
+    "evidence": "audit/grade9/70.md",
+    "exterior_score": 9.12,
+    "interior_score": 9.07,
     "previous_review": "audit/massing_smith_hall_4c2018f/second_pass/review_r03/result.json",
-    "sha256": "74d22cd7e30c63e6fe0b5b63df1ab6b99e9e4480b024bbc8709c89800aa13aeb"
+    "sha256": "2b27290e83364512a3ed0ed5d84cba7be3d98fafd9e31c34274aac6a89906661"
   },
   "massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451": {
     "evidence": "audit/grade9/58.md",
