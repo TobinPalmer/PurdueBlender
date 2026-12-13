@@ -153,12 +153,11 @@
     "sha256": "7d75f4c6a71062352ccdf433ef2e935560936f2e6399fe245dd000406a66e8c6"
   },
   "massing_purdue_lutheran_ministry_5425b3c": {
-    "evidence": "audit/grade8/README.md#rank-56",
-    "exterior_from_previous_review": true,
-    "exterior_score": 8.81,
-    "interior_score": 8.15,
+    "evidence": "audit/grade9/56.md",
+    "exterior_score": 9.22,
+    "interior_score": 9.06,
     "previous_review": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/review_r04/result.json",
-    "sha256": "553fa366e7f72b4f9a49fa993a1ae059b7c01de43a03993259e7621d8995323b"
+    "sha256": "c9fbf8e6a5657672248ea263c290e63f5d22566b7bfb322f098132785071f667"
   },
   "massing_smith_hall_4c2018f": {
     "evidence": "audit/grade9/70.md",
