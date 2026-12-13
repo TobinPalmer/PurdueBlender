@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import hashlib
 import json
 import re
 import subprocess
@@ -262,6 +263,28 @@ def format_latest_review_cell(info: dict) -> str:
     return f"[{_fmt_score(ext_val)}/10 ({rev})]({path})"
 
 
+def matching_assessment(stem: str, record: dict, review: dict | None) -> str | None:
+    """Use the saved-file assessment until a new independent review supersedes it."""
+    previous = record.get("previous_review")
+    if review and review["review_path"] != previous:
+        return None
+    asset = ROOT / "modular" / "buildings" / f"{stem}.blend"
+    if asset.is_file():
+        raw = asset.read_bytes()
+        pointer = re.search(rb"^oid sha256:([0-9a-f]{64})$", raw[:200], re.M)
+        digest = pointer[1].decode() if pointer else hashlib.sha256(raw).hexdigest()
+        if digest != record["sha256"]:
+            return None
+    ext = _fmt_score(record["exterior_score"])
+    interior = _fmt_score(record["interior_score"])
+    label = "solo interior" if record.get("exterior_from_previous_review") else "solo"
+    cell = f"[{ext}/10 ext · {interior}/10 int ({label})]({record['evidence']})"
+    if previous:
+        link = "Exterior review" if label == "solo interior" else "Earlier review"
+        cell += f" · [{link}]({previous})"
+    return cell
+
+
 def detect_in_progress(bid: str) -> bool:
     sp = ROOT / "audit" / bid / "second_pass"
     if (ROOT / "modular" / "buildings" / f"build_{bid}_second_pass.py").is_file():
@@ -319,7 +342,9 @@ def update_upgrades_section(
         raise RuntimeError("Could not find <!-- building-upgrades-table:start/end --> in README.md")
 
     table_lines = m.group(1).splitlines()
-    header = table_lines[0]
+    header = "| Rank | Building / asset | Owner | Exterior and interior scores |"
+    index = ROOT / "audit" / "visual_scores" / "assessments.json"
+    assessments = json.loads(index.read_text(encoding="utf-8")) if index.exists() else {}
     sep = table_lines[1]
     data_lines = table_lines[2:]
 
@@ -348,16 +373,22 @@ def update_upgrades_section(
 
         totals[owner] += 1
 
+        assessment = None
+        if stem in assessments:
+            assessment = matching_assessment(stem, assessments[stem], latest_reviews.get(bid))
         if bid and bid in verified:
             info = verified[bid]
             dones[owner] += 1
-            status_cell = f"**[10.0/10 ({info['revision']})]({info['review_path']})**"
+            status_cell = f"**[10.0/10 ext · 10.0/10 int ({info['revision']})]({info['review_path']})**"
             if info.get("gallery_dir"):
                 status_cell += f" · [Gallery]({info['gallery_dir']})"
         elif prev_status.startswith("**[10.0/10"):
             # Preserve an already-verified 10/10 row from origin/master if not materialized locally
             dones[owner] += 1
-            status_cell = prev_status
+            status_cell = prev_status.replace("**[10.0/10 (", "**[10.0/10 ext · 10.0/10 int (")
+        elif assessment:
+            graded_in_progress[owner] += 1
+            status_cell = assessment
         elif bid == "walc":
             status_cell = "User-handled (remaining)"
         elif bid and bid in latest_reviews:
@@ -369,6 +400,11 @@ def update_upgrades_section(
                 (review.get(key) or 0) >= 7.0 for key in ("exterior_score", "interior_score")
             ):
                 status_cell += f" · [Gallery]({gallery}/)"
+        elif stem in assessments and "(solo" in prev_status:
+            status_cell = "Updated asset awaiting review"
+        elif "/10 ext" in prev_status and "/10 int" in prev_status:
+            graded_in_progress[owner] += 1
+            status_cell = prev_status
         elif bid and detect_in_progress(bid):
             status_cell = "In progress"
         elif prev_status == "In progress" or (prev_status.startswith("[") and "](" in prev_status):

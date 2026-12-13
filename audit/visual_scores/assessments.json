@@ -1,0 +1,193 @@
+{
+  "alpha_epsilon_pi": {
+    "evidence": "audit/alpha_epsilon_pi/second_pass/revision_r02/notes.md",
+    "exterior_score": 7.2,
+    "interior_score": 7.1,
+    "previous_review": "audit/alpha_epsilon_pi/second_pass/review_r01/result.json",
+    "sha256": "05e7963a93484310eeedccc146cdd6a805452cbd953fa631978f0c0493791b5c"
+  },
+  "dauch_alumni_center": {
+    "evidence": "audit/visual_scores/README.md#rank-114",
+    "exterior_score": 6.7,
+    "interior_score": 2.9,
+    "sha256": "de1e3735f6b9f206f53cc1affb13c208ae62e96f1322eea6aeed378af9d37d14"
+  },
+  "delta_chi": {
+    "evidence": "audit/visual_scores/README.md#rank-118",
+    "exterior_score": 6.2,
+    "interior_score": 3.1,
+    "sha256": "9b3df6a36a3de940b08f1319e6bbffd475b7c5083615e90e240160025f20e696"
+  },
+  "felix_haas_hall": {
+    "evidence": "audit/visual_scores/README.md#rank-232",
+    "exterior_from_previous_review": true,
+    "exterior_score": 8.35,
+    "interior_score": 0.8,
+    "previous_review": "audit/felix_haas_hall/second_pass/review_r05/result.json",
+    "sha256": "0acacaa642066f5c426dff246ceec1d3c1f69902d77048ce769946dfca7bd8de"
+  },
+  "flex_lab": {
+    "evidence": "audit/visual_scores/README.md#rank-180",
+    "exterior_score": 7.0,
+    "interior_score": 4.2,
+    "sha256": "523426ab0f460b4bb7eca72aaf1f85a822300930388cba9e52ba6fa8620b82e9"
+  },
+  "kappa_delta": {
+    "evidence": "audit/kappa_delta/second_pass/revision_r02/notes.md",
+    "exterior_score": 7.4,
+    "interior_score": 7.1,
+    "previous_review": "audit/kappa_delta/second_pass/review_r01/result.json",
+    "sha256": "64924a4ffb19d97df474a872eff6513e7568dfa31326afe805ff3b0dc42b753d"
+  },
+  "krach_leadership_center": {
+    "evidence": "audit/visual_scores/README.md#rank-128",
+    "exterior_score": 5.8,
+    "interior_score": 3.3,
+    "sha256": "f6d4be3728688a27968b4e833f283cc3f652433109eab01cd69c9a266e90d8db"
+  },
+  "massing_alpha_kappa_lambda_88dda6c": {
+    "evidence": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/revision_r04/notes.md",
+    "exterior_score": 7.1,
+    "interior_score": 7.05,
+    "previous_review": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/review_r03/result.json",
+    "sha256": "8c61446ebebe360fa3a73a448f520cef879b5725833ea8aadb6c6b1ef6993a1e"
+  },
+  "massing_cary_quadrangle_west_cqw_3d47a7d": {
+    "evidence": "audit/visual_scores/README.md#rank-122",
+    "exterior_score": 6.6,
+    "interior_score": 1.3,
+    "sha256": "64479c5c7cb8d1dc58773668fd3a62b2c93797da97e9968cb6127bbf373295c0"
+  },
+  "massing_family_express_a07e1fb": {
+    "evidence": "audit/massing_family_express_a07e1fb/second_pass/revision_r02/notes.md",
+    "exterior_score": 7.75,
+    "interior_score": 7.55,
+    "previous_review": "audit/massing_family_express_a07e1fb/second_pass/review_r01/result.json",
+    "sha256": "ca2ad2d3b260432f5320918b429c8310c54b8a312e92729a4471fa658d6f8d08"
+  },
+  "massing_house_301840865_cbf7de2": {
+    "evidence": "audit/visual_scores/README.md#rank-126",
+    "exterior_score": 5.9,
+    "interior_score": 2.0,
+    "sha256": "20dc22e31a3fa189e258b1d22084cbbc646dbdfdc4b643c30a9510f61652bdcd"
+  },
+  "massing_house_301840872_582df9d": {
+    "evidence": "audit/visual_scores/README.md#rank-76",
+    "exterior_score": 4.4,
+    "interior_score": 1.8,
+    "sha256": "3db02b872bef6649f6cb1488782222f6fcd260bf0b7c0c65dd1e01e3ea40c37d"
+  },
+  "massing_house_301841249_f827941": {
+    "evidence": "audit/massing_house_301841249_f827941/second_pass/revision_r03/notes.md",
+    "exterior_score": 7.05,
+    "interior_score": 7.15,
+    "previous_review": "audit/massing_house_301841249_f827941/second_pass/review_r02/result.json",
+    "sha256": "378eb78844f3a4b3018980c1a35d8c1a8cdfaad08f6ff851424c58afc25daa03"
+  },
+  "massing_house_301841250_d63b09a": {
+    "evidence": "audit/visual_scores/README.md#rank-112",
+    "exterior_score": 7.8,
+    "interior_score": 7.3,
+    "sha256": "73da01e694e2dc0825024ff91497da7f754610bf78d728b5005bbd2a4117bd17"
+  },
+  "massing_house_301841328_39f169f": {
+    "evidence": "audit/massing_house_301841328_39f169f/second_pass/revision_r03/notes.md",
+    "exterior_score": 7.8,
+    "interior_score": 7.25,
+    "previous_review": "audit/massing_house_301841328_39f169f/second_pass/review_r01/result.json",
+    "sha256": "11e5ffbff22b34edf1a297bff4d298a02ccc46198e6ff5a36d001c44bb3e86c4"
+  },
+  "massing_johnson_hall_of_nursing_jnsn_823fca7": {
+    "evidence": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/revision_r05/notes.md",
+    "exterior_score": 7.8,
+    "interior_score": 7.3,
+    "previous_review": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/review_r04/result.json",
+    "sha256": "f135a009b86886cf424b51fe7428ddb398d0f861837eb1494ee72ca61bc39154"
+  },
+  "massing_kappa_sigma_c1b36ec": {
+    "evidence": "audit/massing_kappa_sigma_c1b36ec/second_pass/revision_r04/notes.md",
+    "exterior_score": 7.2,
+    "interior_score": 7.1,
+    "previous_review": "audit/massing_kappa_sigma_c1b36ec/second_pass/review_r02/result.json",
+    "sha256": "5a34294f81b16dad588767945b70ca20a8cf635be5f5f9f55f7d29d8f7a6214e"
+  },
+  "massing_life_science_ranges_greenhouse_and_service_building_c96231f": {
+    "evidence": "audit/visual_scores/README.md#rank-120",
+    "exterior_score": 6.9,
+    "interior_score": 6.2,
+    "sha256": "b90ada781e76e8c7c3a08b59d95a28cd97cfa763c59d09278ddda99781f0707e"
+  },
+  "massing_mann_hall_2b4ebda": {
+    "evidence": "audit/massing_mann_hall_2b4ebda/second_pass/revision_r05/notes.md",
+    "exterior_score": 7.45,
+    "interior_score": 7.25,
+    "previous_review": "audit/massing_mann_hall_2b4ebda/second_pass/review_r04/result.json",
+    "sha256": "c4178ffd766091bd1e14414629187da947652f348be6bd118cd73668b9e13d7b"
+  },
+  "massing_mri_modular_facility_mri1_a93e22b": {
+    "evidence": "audit/visual_scores/README.md#rank-116",
+    "exterior_score": 5.1,
+    "interior_score": 1.2,
+    "sha256": "24306ff378dbaaa7b4927b042b07fadf90ac2978d1cb948a2928e9d0fa5aeaa1"
+  },
+  "massing_smith_hall_4c2018f": {
+    "evidence": "audit/massing_smith_hall_4c2018f/second_pass/revision_r05/notes.md",
+    "exterior_score": 7.15,
+    "interior_score": 7.05,
+    "previous_review": "audit/massing_smith_hall_4c2018f/second_pass/review_r03/result.json",
+    "sha256": "f175b90df802a994c4c54ee6b701ac16e102e1c5afb0caf9b15b263892beb4e9"
+  },
+  "massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451": {
+    "evidence": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/revision_r02/notes.md",
+    "exterior_score": 7.35,
+    "interior_score": 7.4,
+    "previous_review": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/review_r01/result.json",
+    "sha256": "63f7b4e112f583ae879c75f85c250a97146cc593cbf66ba7d1b95b6ad10945aa"
+  },
+  "massing_the_moosehead_lounge_f81529e": {
+    "evidence": "audit/massing_the_moosehead_lounge_f81529e/second_pass/revision_r04/notes.md",
+    "exterior_score": 7.05,
+    "interior_score": 7.05,
+    "previous_review": "audit/massing_the_moosehead_lounge_f81529e/second_pass/review_r02/result.json",
+    "sha256": "bc9e761bee616ade70693ba8fe6bd72227aefba28d103f1bd08591c45660d2f9"
+  },
+  "massing_twin_pines_cooperative_8f606f9": {
+    "evidence": "audit/massing_twin_pines_cooperative_8f606f9/second_pass/revision_r02/notes.md",
+    "exterior_score": 7.15,
+    "interior_score": 7.2,
+    "previous_review": "audit/massing_twin_pines_cooperative_8f606f9/second_pass/review_r01/result.json",
+    "sha256": "23236d43e27d3c53dc17f9612d77f598621dae3586b1f8d4e0af6c11951849ca"
+  },
+  "massing_university_book_store_717bf2c": {
+    "evidence": "audit/massing_university_book_store_717bf2c/second_pass/revision_r04/notes.md",
+    "exterior_score": 7.15,
+    "interior_score": 7.45,
+    "previous_review": "audit/massing_university_book_store_717bf2c/second_pass/review_r02/result.json",
+    "sha256": "4373efb78b9a7b2114f3fb305a08d0dd9829b6d864a932cf660f25ee996183e4"
+  },
+  "massing_village_bottle_shoppe_6a17e23": {
+    "evidence": "audit/visual_scores/README.md#rank-230",
+    "exterior_score": 6.5,
+    "interior_score": 7.1,
+    "sha256": "4192cd7361d2322057235a39128bc2f5b3f824b5577e4d660c09c43624b3eb24"
+  },
+  "massing_von_s_d207e41": {
+    "evidence": "audit/visual_scores/README.md#rank-124",
+    "exterior_score": 4.6,
+    "interior_score": 1.1,
+    "sha256": "4c2715c05d93ec977e878a231355fe465268d7ab32be798ff12262cfb92a0f76"
+  },
+  "tarkington_hall": {
+    "evidence": "audit/visual_scores/README.md#rank-130",
+    "exterior_score": 7.1,
+    "interior_score": 4.6,
+    "sha256": "b844a77e35ad44bf722ea0432ed40dc47a6b01fff24c095cbabf68e760f87065"
+  },
+  "zeta_tau_alpha": {
+    "evidence": "audit/massing_zeta_tau_alpha_af8a443/second_pass/revision_r02/notes.md",
+    "exterior_score": 7.35,
+    "interior_score": 7.0,
+    "previous_review": "audit/massing_zeta_tau_alpha_af8a443/second_pass/review_r01/result.json",
+    "sha256": "deca5627e223f77b2dbaab9812bd6dedbd82a886365448a658d1ecdb1c5fbbc4"
+  }
+}
