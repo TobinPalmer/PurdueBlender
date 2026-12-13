@@ -61,10 +61,10 @@
     "sha256": "25159fe2a44e7c5b0b47b1eb9452f32e23cbf50d1e44fb49b729fe10163a8032"
   },
   "massing_cary_quadrangle_west_cqw_3d47a7d": {
-    "evidence": "audit/grade8/README.md#rank-122",
-    "exterior_score": 8.15,
-    "interior_score": 8.2,
-    "sha256": "53db6ab5062e39118cab23fa987480e1793733dc87d82a06144a649f2865fa4d"
+    "evidence": "audit/five/122.md",
+    "exterior_score": 9.35,
+    "interior_score": 8.8,
+    "sha256": "cfe612f6ed5c1d23cbab03bb2d51ca97d037e5a69bdaa88e959bc4dc0b3591ec"
   },
   "massing_family_express_a07e1fb": {
     "evidence": "audit/grade8/README.md#rank-228",
