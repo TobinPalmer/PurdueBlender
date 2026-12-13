@@ -1,10 +1,10 @@
 {
   "alpha_epsilon_pi": {
-    "evidence": "audit/grade8/README.md#rank-210",
-    "exterior_score": 8.1,
-    "interior_score": 8.1,
+    "evidence": "audit/grade9/210.md",
+    "exterior_score": 9.11,
+    "interior_score": 9.02,
     "previous_review": "audit/alpha_epsilon_pi/second_pass/review_r01/result.json",
-    "sha256": "6acf1186d91a8d98b6ab49eef13b6c8e922ab4d1b6625ef31bb52c6dfff14b1b"
+    "sha256": "c49977e9147a66a02b7f6a5921253d1fa71990fc3c82eb26b8f5a8853c1663c2"
   },
   "dauch_alumni_center": {
     "evidence": "audit/grade8/README.md#rank-114",
