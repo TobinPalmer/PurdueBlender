@@ -74,6 +74,8 @@ def trim(x,y,w,h,z=0):
  for dx in (-w/2,0,w/2):B('Mullion',x+dx,y,z+h/2,.052,.13,h,frame)
  B('Transom',x,y,z+h*.69,w,.12,.055,frame)
 def finish_asset():
+ for existing in asset.all_objects:
+  if existing.type=="MESH":existing.data.validate(verbose=True)
  for (lev,name,m),(vs,fs) in batch.items():
   ob=mesh(f'Fitout {lev} {name} {m.name}',vs,fs,m,i)
   if name in ('Tabletop','Desk','Chairs','Upholstery','Duvet','Pillow','Cocktail table','Headboard','Vanity','Throw','Armrests','Return counter'):

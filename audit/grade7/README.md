@@ -37,3 +37,35 @@ The covered entry and roof plant clarify the small clinical building. The scanne
 Retained the Gothic entrance and regular masonry bays. Roof plant and capped flues break up the roof. Four levels now include study bedrooms, common rooms, a reception desk and a stair. Repeated furnishings and flat brick color limit realism.
 
 ![Cary Quadrangle West (CQW) review](122.jpg)
+
+## Rank 76
+
+**Delta Gamma** · Exterior 7.1/10 · Interior 7.2/10
+
+Replaced the displaced roof with a fitted hip and rebuilt the side and rear sash rhythm. Paired porch columns, shared lounges, a dining hall and upper bedrooms give the house a coherent use. Some window backs are opaque.
+
+![Delta Gamma review](76.jpg)
+
+## Rank 126
+
+**Kappa Alpha Theta** · Exterior 7.2/10 · Interior 7.1/10
+
+Court windows and roof trim complete the return wings. Dining, common rooms and study bedrooms now occupy the main block and wings. The long dining room is repetitive and circulation through the wings is tight.
+
+![Kappa Alpha Theta review](126.jpg)
+
+## Rank 114
+
+**Dauch Alumni Center** · Exterior 7.2/10 · Interior 7.3/10
+
+Entrance banners and mechanical units complement the curved brick shell. Added reception, banquet seating, alumni lounges and presentation rooms. Upper rooms repeat and small recesses at the irregular perimeter remain simplified.
+
+![Dauch Alumni Center review](114.jpg)
+
+## Rank 118
+
+**Delta Chi** · Exterior 7.2/10 · Interior 7.3/10
+
+Corrected invalid shell and foundation mesh data, realigned window frames, seated dormers on a new hip roof and detailed the porch. The common room, dining space, kitchen and bedroom wing read distinctly. Roof intersections and landscaping are simplified.
+
+![Delta Chi review](118.jpg)

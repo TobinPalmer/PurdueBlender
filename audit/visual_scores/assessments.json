@@ -7,16 +7,16 @@
     "sha256": "05e7963a93484310eeedccc146cdd6a805452cbd953fa631978f0c0493791b5c"
   },
   "dauch_alumni_center": {
-    "evidence": "audit/visual_scores/README.md#rank-114",
-    "exterior_score": 6.7,
-    "interior_score": 2.9,
-    "sha256": "de1e3735f6b9f206f53cc1affb13c208ae62e96f1322eea6aeed378af9d37d14"
+    "evidence": "audit/grade7/README.md#rank-114",
+    "exterior_score": 7.2,
+    "interior_score": 7.3,
+    "sha256": "ba17b59504ecc51c2ea043017585f88c68e8df6dbf7951542306b80c2b2675ff"
   },
   "delta_chi": {
-    "evidence": "audit/visual_scores/README.md#rank-118",
-    "exterior_score": 6.2,
-    "interior_score": 3.1,
-    "sha256": "9b3df6a36a3de940b08f1319e6bbffd475b7c5083615e90e240160025f20e696"
+    "evidence": "audit/grade7/README.md#rank-118",
+    "exterior_score": 7.2,
+    "interior_score": 7.3,
+    "sha256": "cfeaeb737a2a5ccda50f8df197bef4fdd31b1ddc739cf50e1f3d761f15c26b72"
   },
   "felix_haas_hall": {
     "evidence": "audit/grade7/README.md#rank-232",
@@ -66,16 +66,16 @@
     "sha256": "ca2ad2d3b260432f5320918b429c8310c54b8a312e92729a4471fa658d6f8d08"
   },
   "massing_house_301840865_cbf7de2": {
-    "evidence": "audit/visual_scores/README.md#rank-126",
-    "exterior_score": 5.9,
-    "interior_score": 2.0,
-    "sha256": "20dc22e31a3fa189e258b1d22084cbbc646dbdfdc4b643c30a9510f61652bdcd"
+    "evidence": "audit/grade7/README.md#rank-126",
+    "exterior_score": 7.2,
+    "interior_score": 7.1,
+    "sha256": "8124f7ea52c90592e85b133eb5194929d2cbc4b2fc82c41d0acc0cdae3759c2d"
   },
   "massing_house_301840872_582df9d": {
-    "evidence": "audit/visual_scores/README.md#rank-76",
-    "exterior_score": 4.4,
-    "interior_score": 1.8,
-    "sha256": "3db02b872bef6649f6cb1488782222f6fcd260bf0b7c0c65dd1e01e3ea40c37d"
+    "evidence": "audit/grade7/README.md#rank-76",
+    "exterior_score": 7.1,
+    "interior_score": 7.2,
+    "sha256": "8f5a373482fea76404aa55560e1de13c242227758aad7dfd5a53640174f9804e"
   },
   "massing_house_301841249_f827941": {
     "evidence": "audit/massing_house_301841249_f827941/second_pass/revision_r03/notes.md",
