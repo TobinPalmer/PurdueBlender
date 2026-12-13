@@ -133,11 +133,11 @@
     "sha256": "1630ce8dec155720c6f07082ab2569ba55bfeaba735c4441c6cd525387e7a398"
   },
   "massing_mann_hall_2b4ebda": {
-    "evidence": "audit/grade8/README.md#rank-156",
-    "exterior_score": 8.1,
-    "interior_score": 8.2,
+    "evidence": "audit/grade9/156.md",
+    "exterior_score": 9.27,
+    "interior_score": 9.16,
     "previous_review": "audit/massing_mann_hall_2b4ebda/second_pass/review_r04/result.json",
-    "sha256": "d78a613f162ab528b1032f1e98aa1deaf80aeede383fa01adc2d0fbcfcc30d73"
+    "sha256": "84e76ae2352f7b4b918ac22f76556d796f7cb19d4965c771d622cacb2611794b"
   },
   "massing_mri_modular_facility_mri1_a93e22b": {
     "evidence": "audit/grade8/README.md#rank-116",
