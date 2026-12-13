@@ -120,11 +120,11 @@
     "sha256": "4eede3c43b9338a2e430ac3249949b2bdbfbe4de60e475aad8e9e54faaeed04e"
   },
   "massing_kappa_sigma_c1b36ec": {
-    "evidence": "audit/grade8/README.md#rank-72",
-    "exterior_score": 8.2,
-    "interior_score": 8.15,
+    "evidence": "audit/grade9/72.md",
+    "exterior_score": 9.06,
+    "interior_score": 9.01,
     "previous_review": "audit/massing_kappa_sigma_c1b36ec/second_pass/review_r02/result.json",
-    "sha256": "9fbecca926d2260595c623a8d3095a945b19fbeedd565fdb40b226f6dd2baef1"
+    "sha256": "174f7fc084fa23cd438ad8e728e45be43f270f54efab9b0ffa950ce8b23e0570"
   },
   "massing_life_science_ranges_greenhouse_and_service_building_c96231f": {
     "evidence": "audit/grade8/README.md#rank-120",
