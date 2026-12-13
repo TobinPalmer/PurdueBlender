@@ -191,11 +191,11 @@
     "sha256": "042c75c1c42d8bf06405aa51f21c20bdf7f9cf602e638cc44f0348124193117a"
   },
   "massing_university_book_store_717bf2c": {
-    "evidence": "audit/grade8/README.md#rank-68",
-    "exterior_score": 8.15,
-    "interior_score": 8.2,
+    "evidence": "audit/five/68.md",
+    "exterior_score": 9.05,
+    "interior_score": 8.85,
     "previous_review": "audit/massing_university_book_store_717bf2c/second_pass/review_r02/result.json",
-    "sha256": "8f7a0434ab3a1ebd162de533a486becd6dc87c8b9718febce536a633e4c930a1"
+    "sha256": "43e51680b1d292268ce3ab2ca98f8eb442164478834e28679219cd6632af4471"
   },
   "massing_university_church_84b2a1b": {
     "evidence": "audit/grade8/README.md#rank-52",
