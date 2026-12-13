@@ -13,10 +13,10 @@
     "sha256": "85664d627d3b347dde637a1feef864d61318c5009d4692bf65199c8b6280b42a"
   },
   "delta_chi": {
-    "evidence": "audit/grade8/README.md#rank-118",
-    "exterior_score": 8.1,
-    "interior_score": 8.15,
-    "sha256": "ad0ed66dcc6b23cf68c07741ff68d7604c4dc87dd7ec1fff1cf8880b0b106699"
+    "evidence": "audit/grade9/118.md",
+    "exterior_score": 9.18,
+    "interior_score": 9.05,
+    "sha256": "aeecbc1b97044d00fb1fffa1b033e318470da3512b3f6ab3dc7d09dcdd04163c"
   },
   "felix_haas_hall": {
     "evidence": "audit/grade8/README.md#rank-232",
