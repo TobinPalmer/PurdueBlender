@@ -232,12 +232,11 @@
     "sha256": "294ffed12ad19ca97dc908d5cf3d74e5891a9864005dc39d9da28c304b98a3c8"
   },
   "mechanical_engineering": {
-    "evidence": "audit/grade8/README.md#rank-2",
-    "exterior_from_previous_review": true,
-    "exterior_score": 8.4,
-    "interior_score": 8.1,
+    "evidence": "audit/grade9/2.md",
+    "exterior_score": 9.08,
+    "interior_score": 9.15,
     "previous_review": "audit/mechanical_engineering/second_pass/review_r09/result.json",
-    "sha256": "352eeb81c0114b4841db1ed3e69990ac02918ab05e3c289cf7c189331430dbc2"
+    "sha256": "da42f62d0f9f3ff747def635bb8f229768ffa6302a06defe216c2b30ae5ef099"
   },
   "native_american_educational_and_cultural_center_nacc": {
     "evidence": "audit/grade8/README.md#rank-48",

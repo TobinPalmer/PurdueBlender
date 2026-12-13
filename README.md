@@ -43,7 +43,7 @@ Each row shows **exterior** and **interior** scores out of 10. Bold scores link 
 | Rank | Building / asset | Owner | Exterior and interior scores |
 | ---: | --- | --- | --- |
 | 1 | [Walc](modular/buildings/walc.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r03)](audit/walc/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/walc/) |
-| 2 | [Mechanical Engineering](modular/buildings/mechanical_engineering.blend) | Rossen | [8.4/10 ext · 8.1/10 int (solo interior)](audit/grade8/README.md#rank-2) · [Exterior review](audit/mechanical_engineering/second_pass/review_r09/result.json) |
+| 2 | [Mechanical Engineering](modular/buildings/mechanical_engineering.blend) | Rossen | [9.08/10 ext · 9.15/10 int (solo)](audit/grade9/2.md) · [Earlier review](audit/mechanical_engineering/second_pass/review_r09/result.json) |
 | 3 | [Bell Tower](modular/buildings/bell_tower.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r05)](audit/bell_tower/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/bell_tower/) |
 | 4 | [R. B. Wetherill Laboratory of Chemistry](modular/buildings/wetherill_laboratory_of_chemistry.blend) | Rossen | **[10.0/10 ext · 10.0/10 int (r04)](audit/wetherill_laboratory_of_chemistry/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/wetherill_laboratory_of_chemistry/) |
 | 5 | [University Hall](modular/buildings/university_hall.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r06)](audit/university_hall/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/university_hall/) |
