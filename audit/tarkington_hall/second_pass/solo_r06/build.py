@@ -165,7 +165,8 @@ def steps(P,u,w,h):
   for k in range(10):
    P('Cheek',u+t*(w/2+.111),.22,0,h*(10-k)/10+.24,ash,1.478 if not k else .339+(extra if k==6 else 0),.74 if not k else 1.31+.34*k+(extra if k>6 else extra/2 if k==6 else 0))
    if k%3==0:P('Post',u+t*(w/2-.17),.05,h*(10-k)/10,h*(10-k)/10+.89,steel,.05,1.31+.34*k+(extra if k>6 else 0))
-def double(cx,sg,l,r,x,number):
+def residence_room(cx,sg,l,r,x,number,occupants):
+
  # Coordinates from the corridor jamb towards the exterior wall
  u=(r+l)/2;w=r-l;depth=abs(x-cx)-.32
  def item(n,d,v,z,b,t,h,m,ang=0):B(n,cx+sg*d,u+v,F+z,b,t,h,m,ang*sg)
@@ -195,6 +196,23 @@ def double(cx,sg,l,r,x,number):
   item('Hand towel',.429,cv-t*(cw/2+.095),1.327,.377,.042,.512,linen if t==1 else tone)
   d=1.948 if number%3 else 1.997
   lift=.17 if (number+t)%4==0 else 0
+  if occupants==1 and t==1:
+   item('Reading seat',d,v,.304,1.78,.813,.608,teal)
+   item('Upholstery',d,v+.313,.849,1.81,.19,.622,teal)
+   item('Side table',d,v-.721,.289,1.17,.504,.578,wood)
+   for k in range(4):item('Periodicals',d+.21,v-.72,.612+.045*k,.348,.232,.046,[linen,wine,blue,navy][k],k*.12)
+   continue
+  if occupants==3 and t==1:
+   for dx in [-1.01,1.01]:
+    for dy in [-.461,.461]:item('Bunk posts',d+dx,v+dy,1.027,.075,.074,2.054,wood)
+   item('Bed frame',d,v,1.566,2.081,.975,.125,wood)
+   item('Duvet',d,v,1.727,2.013,.937,.195,white)
+   item('Pillow',d-.692,v,1.906,.465,.661,.164,linen)
+   item('Throw',d+.614,v,1.85,.647,.97,.07,wine)
+   for z in [1.918,2.061]:item('Safety rail',d-.277,v-.49,z,1.484,.05,.072,wood)
+   for u0 in [.535,.994]:item('Ladder side',d+u0,v-.538,.919,.055,.061,1.838,wood)
+   for k in range(6):item('Ladder rung',d+.769,v-.54,.212+.257*k,.47,.059,.045,silver)
+   lift=0
   item('Bed frame',d,v,.268+lift/2,2.09,.945,.53+lift,wood)
   for k in [-.67,0,.67]:
    item('Bed storage',d+k,v-t*.48,.265+lift/2,.643,.044,.41+lift,dark)
@@ -337,7 +355,31 @@ for side,outer,end,c,inside in [(-1,west,64.38,-39.73,[-34.63,-33.64,-32.62,-34.
       panel(cx+sg*2.1,(start+stop)/2)
       continue
      if count==-2:toilets(cx,sg,start,stop,x)
-     else:double(cx,sg,start,stop,x,seq)
+     else:
+      ordinal=seq%100-(49 if side>0 else 0)
+      occupancy=1 if ordinal in (3,13,22) else (3 if floor==2 and ordinal==11 else 2)
+      residence_room(cx,sg,start,stop,x,seq,occupancy)
+ # The lower level continues below the mandated local grade. Keep the exposed
+ # portion only. Real-size doors, transoms and storage are sectioned at z=0.
+ level=name+' lower'
+ for sg,rows in [(side,outer),(-side,inner)]:
+  for j,(x,l,count) in enumerate(rows):
+   r=rows[j+1][1] if j+1<len(rows) else end
+   if count<=0:continue
+   cx=(north if l>45 else c)+sg*1.07
+   for k in range(count):
+    pitch=(r-l)/count;u=l+pitch*(k+.5)
+    for q in [-1,1]:
+     y=u+q*(pitch+.96)/4
+     B('Lower partition',cx,y,.774,.14,(pitch-.96)/2,1.404,cream)
+     B('Divider',(cx+x)/2,u+q*(pitch/2-.036),.776,abs(x-cx)-.384,.068,1.4,cream)
+     B('Closet crown',cx+sg*.421,u+q*(pitch/2-.651),.615,.608,1.076,1.092,wood)
+     B('Desk lamp',x-sg*.926,u+q*1.15,.17,.146,.148,.218,blue)
+     B('Lamp post',x-sg*.926,u+q*1.15,.104,.034,.039,.196,steel)
+     for idx in range(5):B('Curtain',x-sg*(.314+.035*(idx%2)),u+q*(.797+.048*idx),.803,.057,.058,1.26,linen)
+    B('Lower door',cx,u,.688,.052,.955,1.212,wood)
+    B('Door head',cx,u,1.378,.142,.967,.191,cream)
+    B('Ceiling panel',(cx+x)/2,u,1.434,1.36,.32,.061,light)
  level=name+' roof'
  x=-37.65 if side<0 else 32.35
  B('Penthouse',x,9,11.12,5.7,5,2.23,brick);B('Penthouse coping',x,9,12.29,5.92,5.22,.12,stone)
@@ -521,7 +563,28 @@ for xx in [-9.72,-5.98]:
  B('Desk light',xx,-6.54,3.585,1.046,.247,.143,light)
  for t in [-1,1]:disk('Wire',xx+t*.43,-6.54,4.46,.012,1.67,steel)
 for xx in [-13.32,-2.07,8.31]:plant(xx,-6)
-for xx in [-17.42,11.86]:lounge(xx,-10,blue)
+# Central support rooms described in Purdue's October 2026 building summary.
+wall('x',-7.59,-21.22,-13.41,[(-15.31,1.51)])
+wall('y',-13.41,-13.69,-7.59)
+wall('x',-7.58,8.75,15.52,[(10.16,1.56)])
+wall('y',8.75,-13.67,-7.58)
+level='Kitchenette'
+kitchen(9.38,-10.676,6)
+for (lev,part,material),(pts,polys) in batch.items():
+ if lev=='Kitchenette':pts[:]=[(22.66-x,-21.352-y,z) for x,y,z in pts]
+level='Student commons'
+wall('x',-10.77,8.75,15.5,[(14.51,1.15)])
+table(12.56,-8.96,2.06,.811,stone)
+chair(12.14,-8.34,0,teal);chair(12.94,-8.34,0,teal)
+for x in [9.36,10.6,11.84,13.08]:
+ B('Linen lockers',x,-13.01,2.804,1.16,.632,2.308,wood)
+ for k in range(6):
+  B('Linen shelf',x,-12.65,1.825+.363*k,1.164,.425,.046,stone)
+  for j in range(3):B('Linen',x,-12.59,1.896+.363*k+.092*j,1.027,.351,.085,linen)
+for x,txt in [(-15.31,'LAUNDRY'),(10.16,'KITCHEN')]:
+ B('Wayfinding',x,-7.458,4.544,1.846,.1,.389,navy)
+ label(txt,x,-7.381,4.544,.169,linen,pi)
+
 for xx in [-17.12,-14.12,-11.12,-7.21,-4.22,0,3.28,6.56,9.84,13.12]:
  pendant(xx,-3.52,.73,.293)
 # Pizzeria
@@ -632,7 +695,9 @@ for x in [-12.4,-3.26,5.67]:
 for x in [-14,-9.5,-5,-.5,4,8.5]:
  pendant(x,31.9,.92,.369)
 # Shared laundry, technology and kitchen in the Wiley link
-storey('Laundry and study',1.65,3.68)
+storey('Laundry',1.65,3.82)
+origin(18.13,35.4)
+
 for k in range(5):
  x=-38.17+.89*k
  B('Washer',x,-43.12,2.18,.86,.88,1.06,white)
@@ -642,7 +707,7 @@ for k in range(5):
   rod('Drum',(x,-43-dep,2.087),(x,-43-dep-.039,2.087),rad,m,i,28)
  B('Dryer',x,-43.12,3.269,.86,.88,1.072,cream)
  rod('Dryer door',(x,-43.58,3.25),(x,-43.63,3.25),.282,frame,i,24)
-block('Wiley infill',-47.76,-33.74,-42.72,-42.54,4.428,5.47,ash)
+
 block('Laundry sign',-38.59,-34.22,-43.616,-43.48,3.8,4.31,navy)
 label('LAUNDRY',-36.45,-43.67,4.08,.26,linen)
 for x in [-38.17+.89*k for k in range(5)]:
@@ -650,8 +715,16 @@ for x in [-38.17+.89*k for k in range(5)]:
  for dx in [-.27,.27]:rod('Dryer dial',(x+dx,-43.62,3.64),(x+dx,-43.679,3.64),.045,frame)
  B('Pull',x+.301,-43.675,3.236,.043,.067,.254,steel)
 
+for (lev,part,material),(pts,polys) in batch.items():
+ if lev=='Laundry':pts[:]=[(x+18.13,y+35.4,z) for x,y,z in pts]
+origin(0,0)
+table(-18.36,-11.116,2.81,1.21,stone)
+for k in range(4):B('Folded linen',-18.77,-11.09,2.512+k*.084,.756,.582,.081,[linen,teal][k%2])
+storey('Study',1.65,3.68)
+block('Wiley infill',-47.76,-33.74,-42.72,-42.54,4.428,5.47,ash)
 wall('x',-46.64,-39.2,-33.94,[],cream)
-kitchen(-38.56,-46.75,6)
+library(-36.91,-46.898,3.68)
+for x in [-37.93,-35.35]:table(x,-44.2,1.72,.821);chair(x,-44.886,pi,blue);study(x,-44.2,2.467)
 wall('x',-49.512,-47.52,-41.51,[],cream)
 seminar(-44.495,-52.04,2,2,True)
 view((19,86,4.8),(16,55,5.36),30)
@@ -668,7 +741,7 @@ view((35.76,11.67,3.19),(40.7,10.77,3.33),18)
 view((39.44,1.61,3.32),(35.38,2.47,2.72),18)
 view((39.89,11.74,6.04),(36.9,9.11,5.9),17)
 view((32.59,9.62,3.24),(28.92,10.71,2.82),18)
-view((-39.4,-46.03,3.24),(-36,-43.15,2.96),21)
+view((-20.79,-11.61,3.26),(-18.02,-7.83,2.97),21)
 view((-13.3,.21,3.03),(-11.84,5.56,3.69),18)
 view((-.64,1.55,3.21),(5.86,8.16,2.75),20)
 view((-14.1,22.24,3.15),(-1.95,31.21,2.95),23)
@@ -680,7 +753,7 @@ view((22,23.47,3.14),(20.7,28.26,3.05),19)
 view((27.55,73.5,2.14),(32.33,64.2,4.44),32)
 view((-53.5,59,2.03),(-47.56,54.85,4.69),18)
 view((-29.24,24.14,3.22),(-19,27.11,3.37),19)
-view((-39.06,-49.57,3.32),(-36.03,-46.76,2.88),19)
+view((9.12,-7.96,3.36),(11.24,-10.57,2.97),19)
 view((38.72,2.99,3.07),(39.72,3.44,2.8),23)
 view((-8.2,6.81,3.31),(-13.36,11.61,2.96),21)
 view((17.8,9.3,5.22),(26.97,13,4.62),17)
@@ -696,6 +769,10 @@ view((-74.8,-13.01,7.5),(-45.86,4.12,4.67),24)
 view((-23.49,38.67,3.04),(-27.15,27.5,3.08),25)
 view((34,43.13,3.12),(35.01,51.57,3.09),22)
 view((-40.55,60.74,6.13),(-40.55,64.22,5.8),21)
+view((35.33,2.18,5.96),(38.4,2.08,5.78),18)
+view((35.37,14.53,3.18),(38.1,15.03,2.84),18)
+view((14.86,-11.28,3.14),(10.2,-12.82,2.94),19)
+view((-34.62,-45.55,3.13),(-38,-44.25,2.78),20)
 # Parent modular geometry with identity transforms and keep the working origin at grade.
 root=bpy.data.objects.new('AssetRoot',None);asset.objects.link(root)
 root['building_id']='tarkington_hall'
