@@ -33,11 +33,11 @@
     "sha256": "2c690c3cb35caa8e05e2d1e2f3b732763054398b010f9b45bd16400adb88c772"
   },
   "kappa_delta": {
-    "evidence": "audit/grade8/README.md#rank-62",
-    "exterior_score": 8.2,
-    "interior_score": 8.15,
+    "evidence": "audit/grade9/62.md",
+    "exterior_score": 9.08,
+    "interior_score": 9.04,
     "previous_review": "audit/kappa_delta/second_pass/review_r01/result.json",
-    "sha256": "f2d878afa151dfa135509bff88574fda49ad47b5e13adc7e57b1f01debe428dd"
+    "sha256": "e09f784b2a47519da55935c58de3a86b14bf55b8cec6de6abe15057d2f6d644c"
   },
   "krach_leadership_center": {
     "evidence": "audit/grade9/128.md",
