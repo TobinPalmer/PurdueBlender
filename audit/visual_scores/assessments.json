@@ -256,10 +256,10 @@
     "sha256": "dc71b8a5c95c10cd980754e52d26ed72f031e3f7db35d862b3ff924b3771fa6c"
   },
   "tarkington_hall": {
-    "evidence": "audit/five/130.md",
-    "exterior_score": 8.8,
-    "interior_score": 8.65,
-    "sha256": "45711cc614e98cdf61b9984d68838609938f7e9d85b7e7a2a5cc9b57f0270e04"
+    "evidence": "audit/tarkington_hall/second_pass/solo_r06/README.md",
+    "exterior_score": 9.72,
+    "interior_score": 9.58,
+    "sha256": "22276da6d9926a374c547af5476e4dce1de110495991a556a92534c7e2b1a69a"
   },
   "winifred_parker_hall": {
     "evidence": "audit/grade8/README.md#rank-110",
