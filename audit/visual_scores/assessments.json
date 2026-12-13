@@ -66,11 +66,11 @@
     "sha256": "cfe612f6ed5c1d23cbab03bb2d51ca97d037e5a69bdaa88e959bc4dc0b3591ec"
   },
   "massing_family_express_a07e1fb": {
-    "evidence": "audit/grade8/README.md#rank-228",
-    "exterior_score": 8.15,
-    "interior_score": 8.35,
+    "evidence": "audit/grade9/228.md",
+    "exterior_score": 9.17,
+    "interior_score": 9.12,
     "previous_review": "audit/massing_family_express_a07e1fb/second_pass/review_r01/result.json",
-    "sha256": "bfd8069ad130d60f4fa771c99125d91110db5c206a9766366b4644dd7df3cf55"
+    "sha256": "d994188d6075ded2ddd3b4cb3380138b9edbfd8ac3d9d997d257b67336227606"
   },
   "massing_house_301840865_cbf7de2": {
     "evidence": "audit/grade9/126.md",
