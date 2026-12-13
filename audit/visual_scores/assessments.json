@@ -182,6 +182,13 @@
     "previous_review": "audit/massing_the_moosehead_lounge_f81529e/second_pass/review_r02/result.json",
     "sha256": "0ab6d04b94670275ad52fffd376408854643db6feed9b74328e0ec4cda2e98ad"
   },
+  "massing_triangle_fraternity_8477ad9": {
+    "evidence": "audit/grade9/46.md",
+    "exterior_score": 9.28,
+    "interior_score": 9.05,
+    "previous_review": "audit/massing_triangle_fraternity_8477ad9/second_pass/review_r02/result.json",
+    "sha256": "f836ddfb32b56cdd44b1374e6c8da8a8fc4899a6cc71680121ff029a4d7d2742"
+  },
   "massing_twin_pines_cooperative_8f606f9": {
     "evidence": "audit/grade8/README.md#rank-60",
     "exterior_score": 8.1,
