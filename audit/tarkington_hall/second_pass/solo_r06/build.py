@@ -342,7 +342,7 @@ for side,outer,end,c,inside in [(-1,west,64.38,-39.73,[-34.63,-33.64,-32.62,-34.
     cx=c+sg*1.075
     if l>45:
      target=north+sg*1.045
-     if l<50:wall('x',l,*sorted([cx,target]))
+     if l<50 and sg==side:wall('x',l,*sorted([cx,target]))
      cx=target
     for k in range(max(count,1)):
      start=l+k*(r-l)/max(count,1);stop=l+(k+1)*(r-l)/max(count,1)
