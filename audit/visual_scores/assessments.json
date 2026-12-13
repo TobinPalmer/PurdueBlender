@@ -1,4 +1,11 @@
 {
+  "agricultural_administration_building": {
+    "evidence": "audit/grade9/38.md",
+    "exterior_score": 9.04,
+    "interior_score": 9.06,
+    "previous_review": "audit/agricultural_administration_building/second_pass/review_r04/result.json",
+    "sha256": "82e8667bc7a8b5556eba7c4225dfafc57dca5e460a233f55ececbead8069a345"
+  },
   "alpha_epsilon_pi": {
     "evidence": "audit/grade9/210.md",
     "exterior_score": 9.11,
