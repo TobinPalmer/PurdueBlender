@@ -11,7 +11,7 @@
   "source_object_count": 15745,
   "detailed_asset_count": 113,
   "placement_model": "Detailed assets are local-coordinate linked collections. Placement_<id> empties in the master supply XY campus coordinates. Massing assets retain their original campus coordinates and are linked directly.",
-  "last_master_build": "2026-12-11",
+  "last_master_build": "2026-12-13",
   "excluded_assets": [
     {
       "id": "massing_granite_student_living_3732ce0",
@@ -64144,7 +64144,8 @@
           0.0,
           10.0
         ]
-      ]
+      ],
+      "master_visibility": "superseded by detailed ross_ade"
     },
     {
       "id": "massing_house_1095763308_1207499",
@@ -64199,7 +64200,8 @@
           0.0,
           10.0
         ]
-      ]
+      ],
+      "master_visibility": "superseded by detailed ross_ade"
     },
     {
       "id": "massing_house_1095763309_5a378e2",
@@ -64254,7 +64256,8 @@
           0.0,
           10.0
         ]
-      ]
+      ],
+      "master_visibility": "superseded by detailed ross_ade"
     },
     {
       "id": "massing_house_1095763310_0819a80",
@@ -64268,12 +64271,12 @@
       "object_count": 1,
       "bounds_world_m": [
         [
-          -402.3330383300781,
-          -360.82672119140625
+          -402.62433,
+          -362.27809
         ],
         [
-          891.3624877929688,
-          952.9785766601562
+          917.21361,
+          951.87062
         ],
         [
           0.0,
@@ -64282,19 +64285,19 @@
       ],
       "exterior_bounds_world_m": [
         [
-          -402.3330383300781,
-          -360.82672119140625
+          -402.62433,
+          -362.27809
         ],
         [
-          891.3624877929688,
-          952.9785766601562
+          917.21361,
+          951.87062
         ],
         [
           0.0,
           10.0
         ]
       ],
-      "accuracy_status": "unverified; see ../audit/master_building_audit.json",
+      "accuracy_status": "Purdue GIS footprint fitted to Ross-Ade concourse. Approximate massing and height.",
       "placement_transform": "identity; object coordinates retained in campus world space",
       "source_bounds_world_m": [
         [
@@ -64364,7 +64367,8 @@
           0.0,
           10.0
         ]
-      ]
+      ],
+      "master_visibility": "superseded by detailed ross_ade"
     },
     {
       "id": "massing_house_1095763312_0b46f63",
@@ -64419,7 +64423,8 @@
           0.0,
           10.0
         ]
-      ]
+      ],
+      "master_visibility": "superseded by detailed ross_ade"
     },
     {
       "id": "massing_house_1095763313_928099c",
@@ -64474,7 +64479,8 @@
           0.0,
           10.0
         ]
-      ]
+      ],
+      "master_visibility": "superseded by detailed ross_ade"
     },
     {
       "id": "massing_house_1095763314_3ae3005",
@@ -64529,7 +64535,8 @@
           0.0,
           10.0
         ]
-      ]
+      ],
+      "master_visibility": "superseded by detailed ross_ade"
     },
     {
       "id": "massing_house_1095763315_77ff7a6",
@@ -64584,7 +64591,8 @@
           0.0,
           10.0
         ]
-      ]
+      ],
+      "master_visibility": "superseded by detailed ross_ade"
     },
     {
       "id": "massing_house_1095783106_b3c63f4",
@@ -82245,7 +82253,8 @@
           0.0,
           10.0
         ]
-      ]
+      ],
+      "master_visibility": "superseded by detailed ross_ade"
     },
     {
       "id": "massing_house_1149668149_0f39a3a",
@@ -83128,7 +83137,8 @@
           0.0,
           10.0
         ]
-      ]
+      ],
+      "master_visibility": "superseded by detailed slayter_center_for_performing_arts_f45259b"
     },
     {
       "id": "massing_house_1193765873_b32830c",
@@ -83183,7 +83193,8 @@
           0.0,
           10.0
         ]
-      ]
+      ],
+      "master_visibility": "superseded by detailed ross_ade"
     },
     {
       "id": "massing_house_1196645144_a743419",
@@ -87484,12 +87495,12 @@
       "object_count": 1,
       "bounds_world_m": [
         [
-          -457.0358581542969,
-          -431.32977294921875
+          -457.37308,
+          -432.26714
         ],
         [
-          660.5103149414062,
-          681.3525390625
+          661.37536,
+          681.45685
         ],
         [
           0.0,
@@ -87498,19 +87509,19 @@
       ],
       "exterior_bounds_world_m": [
         [
-          -457.0358581542969,
-          -431.32977294921875
+          -457.37308,
+          -432.26714
         ],
         [
-          660.5103149414062,
-          681.3525390625
+          661.37536,
+          681.45685
         ],
         [
           0.0,
           10.0
         ]
       ],
-      "accuracy_status": "unverified; see ../audit/master_building_audit.json",
+      "accuracy_status": "Purdue GIS footprint fitted to Ross-Ade concourse. Approximate massing and height.",
       "placement_transform": "identity; object coordinates retained in campus world space",
       "source_bounds_world_m": [
         [
@@ -91422,7 +91433,8 @@
           0.0,
           16.0
         ]
-      ]
+      ],
+      "master_visibility": "superseded by detailed massing_house_301841332_9b3bd1f"
     },
     {
       "id": "massing_house_301841600_c1351aa",
@@ -132108,7 +132120,6 @@
         -393.0964813232422,
         1320.2908325195312
       ],
-      "master_visibility": "superseded by detailed schowe_house",
       "local_bounds_m": [
         [
           -13.626251220703125,
@@ -132282,7 +132293,6 @@
         -873.2543640136719,
         35.95798206329346
       ],
-      "master_visibility": "superseded by detailed purdue_fire_department",
       "local_bounds_m": [
         [
           -16.01898193359375,
@@ -146337,7 +146347,7 @@
       "object_count": 76,
       "bounds_world_m": [
         [
-          -534.8792,
+          -516.53278,
           -275.0178
         ],
         [
@@ -146351,7 +146361,7 @@
       ],
       "exterior_bounds_world_m": [
         [
-          -534.879181,
+          -516.53278,
           -275.017822
         ],
         [
@@ -146363,7 +146373,7 @@
           46.540001
         ]
       ],
-      "accuracy_status": "independently certified 10.0/10.0 exterior + 10.0/10.0 interior (second-pass revision_r03, Tobin Mac); local-coordinate contract preserved at placement_origin_xy_m",
+      "accuracy_status": "The independent 10/10 exterior and interior grades cover revision_r03. West concourse adjusted for road clearance after grading. Visual recheck pending.",
       "placement_transform": "master collection-instance marker translates local geometry to placement_origin_xy_m",
       "source_bounds_world_m": [
         [
@@ -146381,7 +146391,7 @@
       ],
       "local_bounds_m": [
         [
-          -131.6792,
+          -113.33276,
           128.1822
         ],
         [
