@@ -80,6 +80,9 @@ def finish_asset():
   ob=mesh(f'Refinement {lev} {name} {m.name}',vs,fs,m,i)
   if name in ('Tabletop','Desk','Chairs','Upholstery','Duvet','Pillow','Cocktail table','Headboard','Vanity','Throw','Armrests','Return counter'):
    mod=ob.modifiers.new('Soft edges','BEVEL');mod.width=.018;mod.segments=2
+ if rank==120:
+  for child in asset.all_objects:
+   if child!=root and not child.parent:child.parent=root
  bpy.context.preferences.filepaths.save_version=0
  bpy.context.view_layer.update()
  bpy.ops.wm.save_as_mainfile(filepath=str(Path(dst).resolve()),compress=True,relative_remap=False)

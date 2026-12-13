@@ -127,10 +127,10 @@
     "sha256": "174f7fc084fa23cd438ad8e728e45be43f270f54efab9b0ffa950ce8b23e0570"
   },
   "massing_life_science_ranges_greenhouse_and_service_building_c96231f": {
-    "evidence": "audit/grade8/README.md#rank-120",
-    "exterior_score": 8.15,
-    "interior_score": 8.2,
-    "sha256": "1630ce8dec155720c6f07082ab2569ba55bfeaba735c4441c6cd525387e7a398"
+    "evidence": "audit/grade9/120.md",
+    "exterior_score": 9.29,
+    "interior_score": 9.14,
+    "sha256": "437a354c1a08e16e8073b2101d5657dcdd1f4fa600024a4d3423a5e721543d59"
   },
   "massing_mann_hall_2b4ebda": {
     "evidence": "audit/grade9/156.md",
