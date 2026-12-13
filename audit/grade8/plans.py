@@ -689,8 +689,241 @@ if rank==42:
  for j in range(6):
   x=12.44+j*.29
   B('Back pad',x,-10.58,1.01,.28,.19,.91,navy if j%2 else teal)
- for y in [-6,-7.5,-9]:B('Seat runner',13.31,y,.554,2.06,.43,.02,ochre)
+ for y in [-6,-7.5,-9]:B("Seat runner",14.13,y,.554,.51,.43,.02,ochre)
  view((-26,-25,4),(0,0,2),28)
- view((-1.6,-12.38,1.65),(3,-4,1.37),19)
- view((8.54,-5.96,1.56),(12.9,-9,1.23))
- view((-4.6,-8,1.61),(-8.83,-5,1.42))
+ view((1.78,-11.98,1.65),(3,-4,1.37),19)
+ view((10.38,-4.03,1.56),(12.9,-9,1.23))
+ view((-6.81,-7.53,1.61),(-8.83,-5,1.42))
+if rank==42:
+ for x in [.1,3.65,10.43,12.91]:
+  for y in [-10.4,-8.2,-6,-4.2]:
+   B('Troffer',x,y,2.688,1.32,.48,.056,frame)
+   B('Lens',x,y,2.651,1.26,.42,.02,light)
+ for x,y in [(7.93,-4),(9.65,-10.27),(-1.75,-4.09)]:urn(x,y,.04,.39)
+if rank==102:
+ for ob in list(asset.all_objects):
+  if ob.name not in ['Windsor_Interior_Furniture','R05_Dining_Photo_Informed']:continue
+  for (x,y,z),w,d,a1 in faces(ob):
+   if abs(w-1.24)<.005 and abs(d-.76)<.005:
+    for k in [-1,1]:
+     B('Place mat',x,y+k*.192,z+.005,.58,.33,.01,teal)
+     disk('Plate',x,y+k*.192,z+.02,.13,.02,linen)
+     disk('Tumbler',x+.231*k,y+k*.14,z+.08,.044,.14,steel)
+    bouquet(x-.44,y,z,.32)
+   if abs(w-1.88)<.005 and abs(d-.96)<.005:
+    for j in range(5):
+     t=.48+.058*j
+     B('Bed runner',x+t*cos(a1),y+t*sin(a1),z+.028,.058,d+.014,.016,[wine,gold,navy,gold,wine][j],a1)
+   if abs(w-1.32)<.005 and abs(d-.56)<.005:
+    notebook(x,y,z,a1);books(x+.39*cos(a1),y+.39*sin(a1),z,a1)
+ for y in [27.3,28.73,30.2]:bouquet(15.3,y,1.36)
+ view((10.47,28.5,2.05),(-4,29.8,2.2),20)
+ view((-4.2,26.5,2.13),(-10.85,23.9,1.72),20)
+ view((12.6,23.8,2.1),(17.5,29.5,1.7),20)
+ view((-46.42,-13.15,6.04),(-48.1,-11.82,5.5),17)
+if rank==42:
+ for x in [1.07,3.24,5.4]:
+  B('Slide',x,-3.41,1.92,2.07,.026,1.1,navy)
+  for k in range(9):B('Timeline',x-.81+.2*k,-3.43,1.58+.026*k,.11,.012,.069+.052*k,ochre)
+  label('GRADUATE   /   RESEARCH',x,-3.45,2.27,.121,linen)
+ B('Display',-9.03,-4.78,1.64,1.63,.047,.92,navy,.689)
+ label('PURDUE',-8.99,-4.83,1.64,.21,linen,.689)
+if rank==102:
+ for x in [-12.8,-8,-3.2]:
+  for j in range(6):
+   disk('Stack',x-1.22+j*.48,24.28,1.38,.165,.18,white)
+  sign(x,23.88,2.73,2.83,{-12.8:'BAKERY',-8:'MARKET',-3.2:'GRILL'}[x],pi)
+  for u in [-.91,.91]:rod('Drop',(x+u,23.88,3.05),(x+u,23.88,3.51),.026,frame)
+ for x in range(-11,11,4):
+  for y in [26,29,32.5]:
+   rod('Stem',(x,y,2.73),(x,y,3.52),.02,frame)
+   disk('Drum',x,y,2.67,.41,.21,gold)
+   disk('Lens',x,y,2.55,.4,.046,light)
+ for x in [-13,-7,1,8]:urn(x,34.75,.36,.45)
+if rank==228:
+ local_frame(-565.898756,1992.701632,30.621)
+ for j,y in enumerate([-3.7,3.1,9.9,16.7,23.5,30.3]):
+  for k in [-1,1]:
+   disk('Guard',-26.24,y+1.33*k,.57,.102,1.14,ochre)
+   for z in [.72,.94]:disk('Reflector',-26.24,y+1.33*k,z,.107,.083,white)
+   sign(-26.24+k*.28,y,2.85,1.12,str(j*2+(3+k)//2),k*pi/2)
+  B('Pump header',-26.24,y,2.56,.53,1.08,.99,frame)
+ for y in [8.55,10.05,11.55]:
+  rod('Drop',(2.1,y,2.55),(2.1,y,3.6),.018,steel)
+  disk('Shade',2.1,y,2.52,.29,.21,wine)
+  disk('Lamp',2.1,y,2.4,.264,.047,light)
+ for k in range(26):B('Price ticket',3.55,8.46+.146*k,.99,.014,.109,.039,linen)
+def rig(x,y,z,a):
+ def part(u,v,h,w,d,t,m):B('Instrumentation',x+u*cos(a)-v*sin(a),y+u*sin(a)+v*cos(a),z+h,w,d,t,m,a)
+ part(0,0,.039,.74,.41,.078,frame)
+ for u in [-.28,.28]:part(u,.13,.33,.04,.046,.57,steel)
+ part(0,.13,.62,.68,.077,.082,ochre)
+ part(0,.13,.45,.071,.085,.29,steel)
+ part(0,.02,.224,.38,.23,.29,teal)
+ part(0,-.1,.24,.31,.027,.19,navy)
+ for j in range(6):part(-.11+j*.042,-.118,.19+j*.014,.021,.01,.038+j*.014,light)
+if rank==2:
+ for ob in list(asset.all_objects):
+  if ob.type!='MESH' or not ob.name.endswith(('_desk','_lab_top')):continue
+  for (x,y,z),w,d,a1 in faces(ob):
+   if 'lab_top' in ob.name and w>2 and d>.47:
+    rig(x,y,z,a1)
+    notebook(x+.77*cos(a1),y+.77*sin(a1),z,a1)
+   elif 1.4<w<1.7 and .6<d<.8:
+    notebook(x,y,z,a1)
+    if d>.6:books(x-.47*cos(a1),y-.47*sin(a1),z,a1)
+ view((66,96,18),(0,8,6),32)
+ view((7.69,17.84,2.95),(4.75,16.73,2.3),19)
+ view((5.85,41.83,1.81),(4.26,43.06,1.12),18)
+ view((-28,10.3,5.13),(-30,13.73,4.4),19)
+if rank==56:
+ for x in [-2.88,-2.62,-2.41]:
+  disk('Mug',x,3.011,2.104,.067,.144,linen)
+  disk('Coffee',x,3.011,2.177,.057,.005,dark)
+ for x,y in [(-2.77,-4.3),(2.6,-.12)]:notebook(x,y,4.7,pi)
+ notebook(1.87,-.35,1.86)
+ art(-2.77,-1.735,5.18,1.89,1.04)
+ for x,y in [(-2.13,1.88),(1.9,.47)]:
+  rod('Stem',(x,y,3.03),(x,y,3.69),.016,frame)
+  disk('Shade',x,y,3.03,.31,.17,gold)
+  disk('Lens',x,y,2.935,.3,.032,light)
+ B('Runner',-.37,.62,3.939,1.31,3.89,.016,navy)
+ for j in range(19):B('Tick',-.37,-1.12+j*.19,3.952,1.21,.021,.008,ochre)
+ view((-10.4,-22,2.3),(0,-1.3,4.55),36)
+ view((-3.33,.1,2.63),(-1.89,2.77,2.30),17)
+ view((1.02,3.10,2.61),(2.22,-.16,2.24),16)
+ view((-.51,-1.93,5.48),(-2.75,-4.27,4.83),17)
+if rank==10:
+ for ob in list(asset.all_objects):
+  if ob.type!='MESH' or not ob.name.startswith(('Interior | L','Build@Scale | workbench')):continue
+  for (x,y,z),w,d,a1 in faces(ob):
+   if abs(w-2.4)<.005 and abs(d-.9)<.005 and 'workbench' in ob.name:rig(x,y+.63,z,a1)
+   if 'lab' in ob.name.lower() and abs(w-3.6)<.01 and abs(d-1.5)<.01:rig(x,y,z,a1)
+   if 'lounge' in ob.name.lower() and abs(w-1.2)<.01 and abs(d-.6)<.01:bouquet(x,y,z)
+   if 'office' in ob.name.lower() and abs(w-1.6)<.01 and abs(d-.75)<.01:notebook(x,y,z,a1)
+   if 'alcove' in ob.name.lower() and abs(w-1.4)<.01 and abs(d-.62)<.01:books(x,y,z,a1)
+ view((-21,100,24),(7.3,20,10),49)
+ view((9.8,12,1.75),(0,1,4.6),17)
+ view((17.3,11.2,1.58),(17.72,13.15,.9),16)
+ view((.32,28.25,1.52),(-2.28,29.48,.86),20)
+if rank==2:
+ for ob in list(asset.all_objects):
+  if ob.type!='MESH' or not ob.name.endswith('_lab_top'):continue
+  for (x,y,z),w,d,a1 in faces(ob):
+   if w<2.42 or d<.9:continue
+   def detail(u,v,h,l,b,t,m):B('Test station',x+u*cos(a1)-v*sin(a1),y+u*sin(a1)+v*cos(a1),z+h,l,b,t,m,a1)
+   detail(0,.39,.41,w-.13,.08,.82,teal)
+   for k in range(8):detail(0,.34,.14+k*.079,w-.25,.028,.015,steel)
+   detail(0,.33,.87,w-.09,.28,.12,frame)
+   detail(0,.27,.799,w-.17,.11,.026,light)
+   for j in range(4):
+    detail(-.78,0,.052+j*.104,.61,.48,.1,steel)
+    detail(-.78,-.25,.052+j*.104,.26,.036,.04,frame)
+   for j in range(3):
+    detail(0,-.456,-.21-j*.22,w-.22,.035,.205,blue)
+    detail(0,-.488,-.21-j*.22,.53,.051,.044,steel)
+if rank==56:
+ for j in range(3):
+  y=-.86+1.37*j
+  label(['DISCUSSION','OUTREACH','STUDY'][j],.218,y,2.79,.098,teal,pi/2)
+  for k in range(4):B('Board notes',.219,y,2.61-.09*k,.009,.58-.052*k,.018,teal)
+ for x in [-3.34,-.37]:urn(x,.45,1.08,.27)
+ for x,y in [(-2.34,-4.3),(3.05,-.12)]:lamp(x,y,4.7,.135)
+ for x in [-2.52,-1.69]:
+  disk('Place setting',x,1.59,1.876,.118,.026,blue)
+  disk('Cup',x+.14,1.73,1.93,.053,.14,teal)
+if rank==10:
+ for j in range(5):
+  y=[-24,-14,-2,10,20][j]
+  for u in [-.62,.62]:
+   B('Floor marking',7+u,y,.012,.06,3.12,.012,ochre)
+  for v in [-1.56,1.56]:B('Floor marking',7,y+v,.012,1.3,.06,.012,ochre)
+ for y in [-24,-14,-2,10,20]:
+  B('Drawer cabinet',7,y-.6,.528,.73,.96,.66,steel)
+  for k in range(4):
+   B('Drawer',7.38,y-.6,.29+.153*k,.063,.88,.14,teal)
+   B('Pull',7.42,y-.6,.31+.153*k,.042,.36,.03,steel)
+if rank==104:
+ for ob in list(asset.all_objects):
+  if ob.name not in ['ATO_Floor2_Main','ATO_Floor3_Main','ATO_Revive_Units']:continue
+  for (x,y,z),w,d,a1 in faces(ob):
+   if 1.29<w<1.34 and .58<d<.63:notebook(x,y,z,a1)
+   if abs(w-1.91)<.01 and abs(d-1.02)<.01:
+    for j in [-1,0,1]:B('Bed stripe',x+j*.083*cos(a1),y+j*.083*sin(a1),z+.019,.067,d,.036,gold if not j else navy,a1)
+ bouquet(-424.31,80.16,1.63);books(-425,80.13,1.63)
+ local_frame(-425.2839,65.0183,1.4017)
+ for x in [-.16,1.16,2.48]:
+  rod('Suspension',(x,-.75,3.3),(x,-.75,4.08),.021,gold)
+  disk('Glass pendant',x,-.75,3.25,.24,.25,light)
+ view((-40,0,5.6),(-6,0,5.8),28)
+ view((-9,2.7,2.72),(-2.6,-1.8,2.25),21)
+ view((-3.8,9.6,2.75),(1,17.5,2.55),22)
+ view((3.6,3,2.75),(1.1,-.74,2.01),21)
+if rank==48:
+ for x,y in [(.01,2.98),(3.02,-3.18),(-7.03,-.27)]:notebook(x,y,4.376 if x>-5 else 1.55)
+ B('Archive mat',6.26,-.11,1.564,1.41,1.03,.025,teal)
+ B('Atlas',6.22,-.07,1.582,1.17,.87,.011,linen)
+ for j in range(17):
+  B('Grid',5.69+j*.066,-.07,1.589,.004,.81,.002,stone)
+  B('Grid',6.22,-.45+j*.047,1.59,1.12,.004,.002,stone)
+  rod('River',(5.72+j*.057,-.31+.17*sin(j*.52),1.595),(5.72+(j+1)*.057,-.31+.17*sin((j+1)*.52),1.595),.012,blue)
+ books(6.84,.41,1.59)
+ for y in [-.72,-.62]:rod('Scroll',(5.72,y,1.599),(6.48,y,1.599),.049,linen)
+ bouquet(2.83,1.5,1.543);lamp(1.92,1.52,1.543,.147)
+ label('WELCOME',.15,1.054,2.69,.18,linen,pi)
+ view((9.29,-19.16,8.27),(.1,-3.31,2.48),33)
+ view((.44,4.01,2.36),(.46,.95,1.96),16)
+ view((5.48,-1.75,2.27),(6.82,.60,2.20),20)
+ view((-3.86,3.17,5.08),(-1.59,3.2,4.82),19)
+if rank==52:
+ for ob in list(asset.all_objects):
+  if not ob.name.startswith('East Wing') or 'tablet' not in ob.name:continue
+  for (x,y,z),w,d,a1 in faces(ob):
+   if w>1.35 and d>.61:
+    notebook(x+.24,y,z,a1);books(x-.38,y,z,a1)
+ books(-.85,11.63,1.24);bouquet(-.06,11.59,1.24)
+ for x in [-2.87,1.91]:urn(x,13.84,.45,.44)
+ for x in [-2.76,1.82]:B('Carpet braid',x,11.68,.47,.069,3.68,.016,ochre)
+ for y in [9.87,13.49]:B('Carpet braid',-.47,y,.47,4.61,.069,.016,ochre)
+ for x in [-13.55,-13.25]:
+  B('Cover',x,13.19,2.48,.3,.42,.04,navy)
+  B('Paper',x,13.19,2.528,.28,.396,.056,linen)
+ for x in [-23.62,-14.39]:
+  B('Screen edge',x,14.9,5.05,.13,.105,5.25,wood)
+  B('Brass inlay',x,14.84,5.05,.04,.029,5.25,gold)
+ view((-34,-39,6),(-19,-18,7.9),29)
+ view((-19,-10.36,4.45),(-18.99,14.6,5.8),26)
+ view((-3.6,8.78,2.04),(-.51,13.74,1.72),20)
+ view((13.71,-7.85,3.43),(12.95,4.59,2.84),23)
+if rank==104:
+ def ball(x,y,m):
+  vs,fs=batch[(level,'Billiards',m)]
+  k=len(vs)
+  for j in range(9):
+   phi=(j-4)*.39
+   for n in range(12):
+    a=n*pi/6
+    vs.append((x+.031*cos(phi)*cos(a),y+.031*cos(phi)*sin(a),2.006+.031*sin(phi)))
+    if j:
+     h=k+12*j+n;l=k+12*j+(n+1)%12
+     fs.append((h-12,l-12,l,h))
+  fs.append(tuple(range(k+11,k-1,-1)));fs.append(tuple(range(k+96,k+108)))
+ for j in range(5):
+  for k in range(j+1):ball(1.49+j*.056,-.75+(k-j*.5)*.065,[ochre,blue,wine,frame,teal][(k+2*j)%5])
+ ball(.59,-.69,white)
+ for y in [-1.39,-.11]:
+  for j in range(9):disk('Rail marker',.19+j*.24,y,1.942,.014,.015,linen)
+if rank==48:
+ books(.57,2.72,1.543)
+ bouquet(1.22,2.63,1.543)
+if rank==52:
+ for y in [-5.94,-2.44,1.04]:
+  sideart(15.31,y,3.31,1.69,1.16)
+  for x in [11.26,13.88]:
+   rod('Stem',(x,y,4.46),(x,y,5.29),.022,frame)
+   disk('Pendant',x,y,4.39,.27,.16,gold)
+   disk('Glass',x,y,4.29,.24,.044,light)
+ B('Slide',-18.99,14.897,5.11,8.9,.016,4.92,navy)
+ label('PURDUE',-19,14.863,5.64,1.06,linen)
+ label('UNIVERSITY CHURCH   /   114',-19,14.861,4.47,.37,gold)
+ B('Rule',-19,14.865,5,5.1,.018,.042,gold)

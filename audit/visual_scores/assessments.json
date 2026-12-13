@@ -45,6 +45,14 @@
     "interior_score": 8.2,
     "sha256": "81c91e83b44384c6ba7d962f5185e5683dbfad05f993cf1c9511aac819f87b65"
   },
+  "lambertus_hall": {
+    "evidence": "audit/grade8/README.md#rank-10",
+    "exterior_from_previous_review": true,
+    "exterior_score": 8.6,
+    "interior_score": 8.2,
+    "previous_review": "audit/lambertus_hall/second_pass/review_r08/result.json",
+    "sha256": "53681725816db6581e2e5e2d7f5d5ab424c8aad76efed8c867716cc4a65964b1"
+  },
   "massing_alpha_kappa_lambda_88dda6c": {
     "evidence": "audit/grade8/README.md#rank-74",
     "exterior_score": 8.15,
@@ -59,17 +67,25 @@
     "sha256": "53db6ab5062e39118cab23fa987480e1793733dc87d82a06144a649f2865fa4d"
   },
   "massing_family_express_a07e1fb": {
-    "evidence": "audit/massing_family_express_a07e1fb/second_pass/revision_r02/notes.md",
-    "exterior_score": 7.75,
-    "interior_score": 7.55,
+    "evidence": "audit/grade8/README.md#rank-228",
+    "exterior_score": 8.15,
+    "interior_score": 8.35,
     "previous_review": "audit/massing_family_express_a07e1fb/second_pass/review_r01/result.json",
-    "sha256": "ca2ad2d3b260432f5320918b429c8310c54b8a312e92729a4471fa658d6f8d08"
+    "sha256": "bfd8069ad130d60f4fa771c99125d91110db5c206a9766366b4644dd7df3cf55"
   },
   "massing_house_301840865_cbf7de2": {
     "evidence": "audit/grade8/README.md#rank-126",
     "exterior_score": 8.1,
     "interior_score": 8.15,
     "sha256": "290a9e2754c561850915cd6b8e5833b478a355c1227c7ffe71abcb8f79eaa901"
+  },
+  "massing_house_301840870_c45a5f4": {
+    "evidence": "audit/grade8/README.md#rank-104",
+    "exterior_from_previous_review": true,
+    "exterior_score": 8.7,
+    "interior_score": 8.2,
+    "previous_review": "audit/massing_house_301840870_c45a5f4/second_pass/review_r06/result.json",
+    "sha256": "8e2847075ffecd55ca4afea87438b709914642478467e85840bdb0e63e8fb865"
   },
   "massing_house_301840872_582df9d": {
     "evidence": "audit/grade8/README.md#rank-76",
@@ -130,6 +146,22 @@
     "interior_score": 8.25,
     "sha256": "a2396e5b3b835a6643504a023f3dfc76ea3be52425bdec8470b5a4aff71cb451"
   },
+  "massing_purdue_graduate_student_center_af9c5c7": {
+    "evidence": "audit/grade8/README.md#rank-42",
+    "exterior_from_previous_review": true,
+    "exterior_score": 8.72,
+    "interior_score": 8.15,
+    "previous_review": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/review_r05/result.json",
+    "sha256": "b50da7a96b11d236e5b1f69f6c96127fbf4fb24180329b12e3ff914150a926ef"
+  },
+  "massing_purdue_lutheran_ministry_5425b3c": {
+    "evidence": "audit/grade8/README.md#rank-56",
+    "exterior_from_previous_review": true,
+    "exterior_score": 8.81,
+    "interior_score": 8.15,
+    "previous_review": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/review_r04/result.json",
+    "sha256": "553fa366e7f72b4f9a49fa993a1ae059b7c01de43a03993259e7621d8995323b"
+  },
   "massing_smith_hall_4c2018f": {
     "evidence": "audit/grade8/README.md#rank-70",
     "exterior_score": 8.1,
@@ -165,6 +197,14 @@
     "previous_review": "audit/massing_university_book_store_717bf2c/second_pass/review_r02/result.json",
     "sha256": "8f7a0434ab3a1ebd162de533a486becd6dc87c8b9718febce536a633e4c930a1"
   },
+  "massing_university_church_84b2a1b": {
+    "evidence": "audit/grade8/README.md#rank-52",
+    "exterior_from_previous_review": true,
+    "exterior_score": 9.26,
+    "interior_score": 8.25,
+    "previous_review": "audit/massing_university_church_84b2a1b/second_pass/review_r04/result.json",
+    "sha256": "f17f25a74af0efeb5a05ef56b7b60f0ee2bae17e3b7591021945fc7ddadb77cf"
+  },
   "massing_village_bottle_shoppe_6a17e23": {
     "evidence": "audit/grade8/README.md#rank-230",
     "exterior_score": 8.15,
@@ -176,6 +216,30 @@
     "exterior_score": 8.2,
     "interior_score": 8.25,
     "sha256": "0a4033493b2ed0c2f9a4950b2550e7ac68a56093acaf0de0bc6c0bb6855122cf"
+  },
+  "massing_windsor_halls_80aeb51": {
+    "evidence": "audit/grade8/README.md#rank-102",
+    "exterior_from_previous_review": true,
+    "exterior_score": 8.67,
+    "interior_score": 8.25,
+    "previous_review": "audit/massing_windsor_halls_80aeb51/second_pass/review_r06/result.json",
+    "sha256": "294ffed12ad19ca97dc908d5cf3d74e5891a9864005dc39d9da28c304b98a3c8"
+  },
+  "mechanical_engineering": {
+    "evidence": "audit/grade8/README.md#rank-2",
+    "exterior_from_previous_review": true,
+    "exterior_score": 8.4,
+    "interior_score": 8.1,
+    "previous_review": "audit/mechanical_engineering/second_pass/review_r09/result.json",
+    "sha256": "352eeb81c0114b4841db1ed3e69990ac02918ab05e3c289cf7c189331430dbc2"
+  },
+  "native_american_educational_and_cultural_center_nacc": {
+    "evidence": "audit/grade8/README.md#rank-48",
+    "exterior_from_previous_review": true,
+    "exterior_score": 8.91,
+    "interior_score": 8.2,
+    "previous_review": "audit/native_american_educational_and_cultural_center_nacc/second_pass/review_r05/result.json",
+    "sha256": "0011faa4051ffcb9f753107b66b9d33c5c5d2454314b430a06a04acefb133eea"
   },
   "psychological_sciences": {
     "evidence": "audit/grade8/README.md#rank-24",

@@ -245,3 +245,75 @@ Ramp entrance piers and lanterns establish the approach. Matched sconces, a boun
 The counter pendants, subject boards, acoustic blades and framed corridor art distinguish study, reception and circulation. Teaching rooms still share a common layout.
 
 ![Felix Haas Hall review](232.jpg)
+
+## Rank 42
+
+**Purdue Graduate Student Center** · Exterior 8.72 → 8.72 · Interior 7.52 → 8.15
+
+Working screens, task lighting, study materials and upholstery distinguish 105, 108 and the lounge. The basement was not rephotographed. The exterior relies on its prior assessment of the attached building.
+
+![Purdue Graduate Student Center review](42.jpg)
+
+## Rank 102
+
+**Windsor Halls** · Exterior 8.67 → 8.67 · Interior 7.54 → 8.25
+
+Pendants, counter signs and place settings clarify the dining court. The room sample shows a furnished desk and striped bedding. Repeated units remain illustrative.
+
+![Windsor Halls review](102.jpg)
+
+## Rank 228
+
+**Family Express** · Exterior 7.75 → 8.15 · Interior 7.55 → 8.35
+
+Pump numbers and striped bollards improve the forecourt. Checkout lighting and price strips build on detailed packaged goods. The kitchen is more sparsely dressed.
+
+![Family Express review](228.jpg)
+
+## Rank 2
+
+**Mechanical Engineering** · Exterior 8.4 → 8.4 · Interior 7.6 → 8.1
+
+Instrument stands, slotted backs, storage and computers give the teaching labs a distinct purpose. The individually furnished offices and computer rooms still have plain walls.
+
+![Mechanical Engineering review](2.jpg)
+
+## Rank 56
+
+**Purdue Lutheran Ministry** · Exterior 8.81 → 8.81 · Interior 7.74 → 8.15
+
+Hanging lights, place settings, study board markings and a reading lamp differentiate small rooms. The upper floor remains an approximate reconstruction.
+
+![Purdue Lutheran Ministry review](56.jpg)
+
+## Rank 10
+
+**Lambertus Hall** · Exterior 8.6 → 8.6 · Interior 7.85 → 8.2
+
+Bench equipment and drawers read clearly against the high bay crane and services. Books, study equipment and flowers distinguish the alcove and lounge. Workstations repeat.
+
+![Lambertus Hall review](10.jpg)
+
+## Rank 104
+
+**Alpha Tau Omega** · Exterior 8.7 → 8.7 · Interior 7.85 → 8.2
+
+Racked balls, pendant lights and markers complete the billiards table. Books and flowers complement the fireplace grouping. The stair foyer remains spare.
+
+![Alpha Tau Omega review](104.jpg)
+
+## Rank 48
+
+**Native American Educational and Cultural Center** · Exterior 8.91 → 8.91 · Interior 7.95 → 8.2
+
+A working atlas, rolled sheets and a furnished welcome area give the rooms distinct uses. The upper library aisle is tight. The map is illustrative.
+
+![Native American Educational and Cultural Center review](48.jpg)
+
+## Rank 52
+
+**University Church** · Exterior 9.26 → 9.26 · Interior 7.99 → 8.25
+
+The auditorium presentation, trimmed screen, furnished fireplace lounge and pendant-lit teaching wing read as separate spaces. The screen content and teaching equipment are illustrative.
+
+![University Church review](52.jpg)

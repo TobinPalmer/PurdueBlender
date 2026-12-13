@@ -27,6 +27,7 @@ s.render.resolution_x=432;s.render.resolution_y=288;s.render.resolution_percenta
 s.world=bpy.data.worlds.new('Sky');s.world.use_nodes=True;bg=s.world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(.78,.87,1,1);bg.inputs[1].default_value=.85
 sun=obj(bpy.data.lights.new('Sun','SUN'));sun.data.energy=2.2;sun.data.angle=.14;sun.rotation_euler=Vector((.6,.4,-1)).to_track_quat('-Z','Y').to_euler()
 fill=obj(bpy.data.lights.new('Fill','POINT'));fill.data.shadow_soft_size=1.1;fill.data.color=(1,.87,.72)
+if path.stem=="v10":fill.visible_glossy=False
 views=json.loads(path.with_suffix('.views.json').read_text())
 views=[(center+Vector(p)*155,center,0)for p in [(1,-1.5,.76),(-1,1.3,.57)]]+views
 for j,(p,t,lens) in enumerate(views):
@@ -35,6 +36,10 @@ for j,(p,t,lens) in enumerate(views):
  cam.data.ortho_scale=max(math.hypot(span.x,span.y)*1.08,span.z*2.2)
  fill.location=p.lerp(t,.32)+Vector((0,0,.55));fill.data.energy=(86 if path.stem=='v24' else 360) if lens and j>=2 else 0
  s.view_settings.exposure=.32 if lens else .18
+ if path.stem=="v52":
+  if j==3:fill.location=(-19,5,7);fill.data.energy=2700;fill.data.shadow_soft_size=3
+  elif j==5:fill.location=(12.6,-2,4.1);fill.data.energy=240
+  elif j<3:s.view_settings.exposure=-1.1
  s.render.filepath=str(D/f'{j}.png');bpy.ops.render.render(write_still=True)
 assert h==sha()
 check['views']=[[list(p),list(t),l]for p,t,l in views]
