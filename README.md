@@ -59,7 +59,7 @@ Each row shows **exterior** and **interior** scores out of 10. Bold scores link 
 | 15 | [Dudley Hall](modular/buildings/dudley_hall.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r03)](audit/dudley_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/dudley_hall/) |
 | 16 | [Stewart Center](modular/buildings/stewart_center.blend) | Rossen | [9.18/10 ext · 8.91/10 int (r06)](audit/stewart_center/second_pass/review_r06/result.json) |
 | 17 | [Armory](modular/buildings/armory.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r06)](audit/armory/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/armory/) |
-| 18 | [Neil Armstrong Hall](modular/buildings/neil_armstrong_hall.blend) | Rossen | [8.97/10 ext · 8.42/10 int (r12)](audit/neil_armstrong_hall/second_pass/review_r12/result.json) |
+| 18 | [Neil Armstrong Hall](modular/buildings/neil_armstrong_hall.blend) | Rossen | [9.23/10 ext · 9.12/10 int (solo)](audit/five/18.md) · [Earlier review](audit/neil_armstrong_hall/second_pass/review_r12/result.json) |
 | 19 | [Stone Hall (STON)](modular/buildings/stone_hall_ston_d3f479a.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r06)](audit/stone_hall_ston_d3f479a/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/stone_hall_ston_d3f479a/) |
 | 20 | [Knoy Hall](modular/buildings/knoy_hall.blend) | Rossen | [9.08/10 ext · 9.32/10 int (r05)](audit/knoy_hall/second_pass/review_r05/result.json) |
 | 21 | [Hall of Data Science and AI](modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r03)](audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/hall_of_data_science_and_ai_dsai_c8a41cc/) |

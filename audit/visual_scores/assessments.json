@@ -240,6 +240,13 @@
     "previous_review": "audit/native_american_educational_and_cultural_center_nacc/second_pass/review_r05/result.json",
     "sha256": "0011faa4051ffcb9f753107b66b9d33c5c5d2454314b430a06a04acefb133eea"
   },
+  "neil_armstrong_hall": {
+    "evidence": "audit/five/18.md",
+    "exterior_score": 9.23,
+    "interior_score": 9.12,
+    "previous_review": "audit/neil_armstrong_hall/second_pass/review_r12/result.json",
+    "sha256": "032a29410d859efb70ffee07b9ff0636c2a9935fcef49162c939ab3c00f44569"
+  },
   "psychological_sciences": {
     "evidence": "audit/grade8/README.md#rank-24",
     "exterior_from_previous_review": true,
