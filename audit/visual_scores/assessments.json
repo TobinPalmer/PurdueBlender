@@ -254,12 +254,11 @@
     "sha256": "032a29410d859efb70ffee07b9ff0636c2a9935fcef49162c939ab3c00f44569"
   },
   "psychological_sciences": {
-    "evidence": "audit/grade8/README.md#rank-24",
-    "exterior_from_previous_review": true,
-    "exterior_score": 8.88,
-    "interior_score": 8.1,
+    "evidence": "audit/grade9/24.md",
+    "exterior_score": 9.27,
+    "interior_score": 9.02,
     "previous_review": "audit/psychological_sciences/second_pass/review_r04/result.json",
-    "sha256": "dc71b8a5c95c10cd980754e52d26ed72f031e3f7db35d862b3ff924b3771fa6c"
+    "sha256": "b86cf1132e3648b249077fafb7ec797107fb9a59903444defae3e734c4bae5ed"
   },
   "tarkington_hall": {
     "evidence": "audit/tarkington_hall/second_pass/solo_r06/README.md",
