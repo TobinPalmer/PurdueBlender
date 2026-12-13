@@ -14,10 +14,10 @@
     "sha256": "c49977e9147a66a02b7f6a5921253d1fa71990fc3c82eb26b8f5a8853c1663c2"
   },
   "dauch_alumni_center": {
-    "evidence": "audit/grade8/README.md#rank-114",
-    "exterior_score": 8.2,
-    "interior_score": 8.25,
-    "sha256": "85664d627d3b347dde637a1feef864d61318c5009d4692bf65199c8b6280b42a"
+    "evidence": "audit/grade9/114.md",
+    "exterior_score": 9.23,
+    "interior_score": 9.03,
+    "sha256": "ffe76922059dc561c7ffb1f0128ffef7b5409086b71b1e1f2c5208616604d3d1"
   },
   "delta_chi": {
     "evidence": "audit/grade9/118.md",
