@@ -27,10 +27,10 @@
     "sha256": "80cefdec169a789b49d21957ec0d2aab3e27b1c5035c0800d7b8b0ae021779a9"
   },
   "flex_lab": {
-    "evidence": "audit/grade8/README.md#rank-180",
-    "exterior_score": 8.1,
-    "interior_score": 8.3,
-    "sha256": "796a1c52584cb79b8a9fe523f389454b49ca7459a776bc437216ad28e1059f70"
+    "evidence": "audit/grade9/180.md",
+    "exterior_score": 9.14,
+    "interior_score": 9.08,
+    "sha256": "2c690c3cb35caa8e05e2d1e2f3b732763054398b010f9b45bd16400adb88c772"
   },
   "kappa_delta": {
     "evidence": "audit/grade8/README.md#rank-62",
