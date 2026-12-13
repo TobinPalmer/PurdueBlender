@@ -274,10 +274,10 @@
     "sha256": "c54b125966a7febfbc45410969b94819ed9998091bf5c1cb715305df2bcfbffa"
   },
   "zeta_tau_alpha": {
-    "evidence": "audit/grade8/README.md#rank-54",
-    "exterior_score": 8.2,
-    "interior_score": 8.15,
+    "evidence": "audit/grade9/54.md",
+    "exterior_score": 9.12,
+    "interior_score": 9.05,
     "previous_review": "audit/massing_zeta_tau_alpha_af8a443/second_pass/review_r01/result.json",
-    "sha256": "67fbbd6a72c29182fc17b31f30478609ac16a4cdad841ece855fcd4abbc3c025"
+    "sha256": "c7688a860adfd461254ef022f807e51f0f559f5e33a07a1ba8112d96cdf328a9"
   }
 }
