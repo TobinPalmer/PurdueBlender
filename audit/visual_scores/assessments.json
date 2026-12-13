@@ -53,11 +53,11 @@
     "sha256": "8c3b8f7881eca128f21276283f41798addf49d4089a83924a2cb325ab62e7e61"
   },
   "massing_alpha_kappa_lambda_88dda6c": {
-    "evidence": "audit/grade8/README.md#rank-74",
-    "exterior_score": 8.15,
-    "interior_score": 8.1,
+    "evidence": "audit/grade9/74.md",
+    "exterior_score": 9.14,
+    "interior_score": 9.04,
     "previous_review": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/review_r03/result.json",
-    "sha256": "25159fe2a44e7c5b0b47b1eb9452f32e23cbf50d1e44fb49b729fe10163a8032"
+    "sha256": "19adc8921e3863bf3cf893b3c14903bf3b1e5cb4576eb5e2cdc885d92a9542a0"
   },
   "massing_cary_quadrangle_west_cqw_3d47a7d": {
     "evidence": "audit/five/122.md",
