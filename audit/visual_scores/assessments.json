@@ -46,12 +46,11 @@
     "sha256": "81c91e83b44384c6ba7d962f5185e5683dbfad05f993cf1c9511aac819f87b65"
   },
   "lambertus_hall": {
-    "evidence": "audit/grade8/README.md#rank-10",
-    "exterior_from_previous_review": true,
-    "exterior_score": 8.6,
-    "interior_score": 8.2,
+    "evidence": "audit/five/10.md",
+    "exterior_score": 9.17,
+    "interior_score": 9.05,
     "previous_review": "audit/lambertus_hall/second_pass/review_r08/result.json",
-    "sha256": "53681725816db6581e2e5e2d7f5d5ab424c8aad76efed8c867716cc4a65964b1"
+    "sha256": "8c3b8f7881eca128f21276283f41798addf49d4089a83924a2cb325ab62e7e61"
   },
   "massing_alpha_kappa_lambda_88dda6c": {
     "evidence": "audit/grade8/README.md#rank-74",
