@@ -139,6 +139,13 @@
     "previous_review": "audit/massing_mann_hall_2b4ebda/second_pass/review_r04/result.json",
     "sha256": "84e76ae2352f7b4b918ac22f76556d796f7cb19d4965c771d622cacb2611794b"
   },
+  "massing_matthews_hall_mthw_9326885": {
+    "evidence": "audit/grade9/36.md",
+    "exterior_score": 9.28,
+    "interior_score": 9.03,
+    "previous_review": "audit/massing_matthews_hall_mthw_9326885/second_pass/review_r02/result.json",
+    "sha256": "67fd2b9b661d4c50b9b185e89337727e3334aefc9daf772345b4f379e12b33c2"
+  },
   "massing_mri_modular_facility_mri1_a93e22b": {
     "evidence": "audit/grade9/116.md",
     "exterior_score": 9.37,
