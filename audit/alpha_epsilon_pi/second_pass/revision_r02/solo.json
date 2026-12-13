@@ -1,0 +1,9 @@
+{
+  "building_id": "alpha_epsilon_pi",
+  "asset_path": "modular/buildings/alpha_epsilon_pi.blend",
+  "sha256": "05e7963a93484310eeedccc146cdd6a805452cbd953fa631978f0c0493791b5c",
+  "assessment": "solo visual quality",
+  "exterior": 7.2,
+  "interior": 7.1,
+  "independent": false
+}
