@@ -29,7 +29,7 @@ def obj(data):
 for o in s.objects:
  if o.type=='LIGHT':o.hide_render=True
 cam=obj(bpy.data.cameras.new('Grade'));s.camera=cam
-s.render.engine='CYCLES';s.cycles.samples=10;s.cycles.max_bounces=4;s.cycles.use_denoising=True;s.cycles.device='CPU'
+s.render.engine='CYCLES';s.cycles.samples=8;s.cycles.max_bounces=4;s.cycles.use_denoising=True;s.cycles.device='CPU'
 s.render.resolution_x=960;s.render.resolution_y=640;s.render.resolution_percentage=100;s.render.image_settings.file_format='PNG';s.render.use_border=False;s.render.use_compositing=False;s.render.film_transparent=False
 s.world=bpy.data.worlds.new('Sky');s.world.use_nodes=True;bg=s.world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(.78,.87,1,1);bg.inputs[1].default_value=.59
 sun=obj(bpy.data.lights.new('Sun','SUN'));sun.data.energy=3.49;sun.data.angle=.14;sun.rotation_euler=Vector((.84,-.59,-.83)).to_track_quat('-Z','Y').to_euler()
@@ -42,7 +42,7 @@ bpy.ops.mesh.primitive_plane_add(size=700,location=(0,0,-.012))
 ground=bpy.data.materials.new('Review ground');ground.use_nodes=True;ground.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=(.183,.226,.113,1)
 bpy.context.object.data.materials.append(ground)
 s.cycles.transparent_max_bounces=16
-draft=Path('tark.draft').exists()
+draft='--draft' in sys.argv
 if draft:s.cycles.samples=3;s.render.resolution_percentage=50
 for x in range(-18,16,6):
  for y in range(-10,34,6):
@@ -53,10 +53,10 @@ for x in [-39.73,34]:
    lum=obj(bpy.data.lights.new('Corridor','POINT'));lum.location=(x,y,z);lum.data.energy=68;lum.data.shadow_soft_size=.45
 for j,(p,t,lens) in enumerate(views):
  p,t=Vector(p),Vector(t)
- if draft and j not in json.loads(Path('tark.draft').read_text()):continue
+ if draft and j not in json.loads(sys.argv[sys.argv.index('--draft')+1]):continue
  cam.location=p;cam.rotation_euler=(t-p).to_track_quat('-Z','Y').to_euler();cam.data.type='PERSP' if lens else 'ORTHO';cam.data.lens=lens or 35;cam.data.clip_end=1500;cam.data.clip_start=.035
  cam.data.ortho_scale=max(math.hypot(span.x,span.y)*1.08,span.z*2.2)
- fill.location=p.lerp(t,.32)+Vector((0,0,.55));fill.data.energy=(69 if j<17 else 88) if j>=10 and j not in [25,26,31,33,36] else 0
+ fill.location=p.lerp(t,.32)+Vector((0,0,.55));fill.data.energy=(69 if j<17 else 88) if j>=10 and j not in [25,26,31,33,36,38,39,40,41] else 0
  if j==17:fill.location=(-11.86,1.17,4);fill.data.energy=38
  s.view_settings.exposure= .17 if j>=10 else .25
  s.render.filepath=str(D/f'{j}.png');bpy.ops.render.render(write_still=True)

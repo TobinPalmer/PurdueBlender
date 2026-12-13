@@ -163,7 +163,7 @@ def steps(P,u,w,h):
   for d1,z1,d2,z2 in [(1.31,1,3.35,.4),(3.35,.4,3.35+extra,.4),(3.35+extra,.4,4.37+extra,.1)]:
    if d2>d1:rod('Approach rail',P.point(v,d1,h*z1+.89),P.point(v,d2,h*z2+.89),.036,steel)
   for k in range(10):
-   P('Cheek',u+t*w/2,.22,0,h*(10-k)/10+.24,ash,1.478 if not k else .339+(extra if k==6 else 0),.74 if not k else 1.31+.34*k+(extra if k>6 else extra/2 if k==6 else 0))
+   P('Cheek',u+t*(w/2+.111),.22,0,h*(10-k)/10+.24,ash,1.478 if not k else .339+(extra if k==6 else 0),.74 if not k else 1.31+.34*k+(extra if k>6 else extra/2 if k==6 else 0))
    if k%3==0:P('Post',u+t*(w/2-.17),.05,h*(10-k)/10,h*(10-k)/10+.89,steel,.05,1.31+.34*k+(extra if k>6 else 0))
 def double(cx,sg,l,r,x,number):
  # Coordinates from the corridor jamb towards the exterior wall
@@ -388,7 +388,9 @@ for k in range(8):
  P('Cove light',u,4.06,4.88,4.948,light,.17,-.43)
 P('Shadow box sill',mid,31.78,1.48,1.68,stone,1.21,.33)
 P('Shadow box crown',mid,31.78,4.95,5.22,ash,1.21,.33)
-P('Parapet',mid,31.5,5.2,5.69,ash)
+P('Parapet',mid,31.5,5.2,5.54,ash)
+P('North fascia',mid,37.54,5.54,5.69,stone,.247,.126)
+P('Fascia joint',mid,37.49,5.517,5.545,steel,.164,.082)
 for x,sg,end,u in [(-21.45,-1,-33.64,-26.8),(15.72,1,27.91,21.1)]:
  P=face('y',x,sg)
  for l,r,count in [(-13.9,-6.6,1),(-2.8,22.85,5),(28.3,34.22,1)]:
@@ -462,15 +464,22 @@ for x in [-11.9,-7.1,-2.3,2.5,7.3]:
  hvac(x,28.34,5.6)
  B('Duct',x,25.4,6.05,.88,4.67,.72,steel)
  for k in range(5):B('Cleat',x,23.25+k,.93+5.14,.95,.064,.75,silver)
+for x in [-13.9,8.2]:
+ hvac(x,-7.42,6.02)
+ B('Chiller base',x,-7.42,5.798,3.72,2.88,.455,steel)
+ B('Supply duct',x,-3.644,5.947,.882,4.89,.693,silver)
+ for k in range(7):B('Coupling',x,-5.9+k*.718,5.962,.939,.081,.719,steel)
 for y in [25,31.8]:
- for k in range(13):B('Screen post',-14.5+25*k/12,y,6.21,.1,.105,1.35,frame)
- for k in range(12):B('Louver',-2,y,5.65+k*.106,25,.157,.075,steel)
+ for k in range(13):B('Screen post',-13.9+23.8*k/12,y,6.21,.1,.105,1.35,frame)
+ for k in range(12):B('Louver',-2,y,5.65+k*.106,23.8,.157,.075,stone)
 for x in [-14.5,10.5]:
- for k in range(12):B('End grille',x,28.4,5.65+k*.106,.157,6.8,.075,steel)
+ for k in range(12):B('End grille',x,28.4,5.65+k*.106,.157,5.6,.075,stone)
 for x in [-18.37,12.65]:
  for y in [-7.5,1.5,10.5,19.5]:
   B('Flashing',x,y,5.61,1.78,1.9,.12,frame)
   B('Skylight cap',x,y,5.78,1.62,1.76,.27,silver)
+ for t in [-1,1]:
+  for k in range(12):B('Screen chamfer',x+(.3 if x<0 else -.3),28.4+3.1*t,5.65+.106*k,.85,.16,.075,stone,t*pi/4*(1 if x<0 else -1))
 storey('Student commons',1.65,3.82)
 # Define the central spine and separate the kitchen, games and reception areas.
 for x in [-18.91,-4.86,-1.91,12.16]:
@@ -676,6 +685,10 @@ view((26.07,27.54,3.19),(25.01,23.13,2.97),23)
 view((39.79,9.19,3.34),(36.87,9.57,4.13),20)
 view((-7.43,42.6,2.38),(-3,34.14,3.55),23)
 view((38.61,2.03,3.03),(36.05,2.09,2.75),21)
+view((24.44,41.82,26.4),(-1.8,23,5.8),31)
+view((46.65,-67.56,4.7),(33.9,-43.4,5.29),38)
+view((-74.8,-13.01,7.5),(-45.86,4.12,4.67),24)
+view((-23.49,38.67,3.04),(-27.15,27.5,3.08),25)
 # Parent modular geometry with identity transforms and keep the working origin at grade.
 root=bpy.data.objects.new('AssetRoot',None);asset.objects.link(root)
 root['building_id']='tarkington_hall'
