@@ -257,12 +257,11 @@
     "sha256": "da42f62d0f9f3ff747def635bb8f229768ffa6302a06defe216c2b30ae5ef099"
   },
   "native_american_educational_and_cultural_center_nacc": {
-    "evidence": "audit/grade8/README.md#rank-48",
-    "exterior_from_previous_review": true,
-    "exterior_score": 8.91,
-    "interior_score": 8.2,
+    "evidence": "audit/grade9/48.md",
+    "exterior_score": 9.12,
+    "interior_score": 9.1,
     "previous_review": "audit/native_american_educational_and_cultural_center_nacc/second_pass/review_r05/result.json",
-    "sha256": "0011faa4051ffcb9f753107b66b9d33c5c5d2454314b430a06a04acefb133eea"
+    "sha256": "d810117478cad658029c0e23385624707a36e3a72313e9332ebf2ba941f1b15b"
   },
   "neil_armstrong_hall": {
     "evidence": "audit/five/18.md",

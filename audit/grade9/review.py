@@ -30,7 +30,7 @@ if '--optix' in sys.argv:
  assert any(dev.use for dev in prefs.devices)
  s.cycles.device='GPU';s.cycles.denoiser='OPTIX'
 # The Graduate Student Center origin is street level, with the study hall below grade.
-street=0 if "purdue_graduate_student_center" in asset.name.lower() else lo.z
+street=0 if any(name in asset.name.lower() for name in ("purdue_graduate_student_center","native_american_educational_and_cultural_center_nacc")) else lo.z
 check["review_ground_z"]=street-.025
 bpy.ops.mesh.primitive_plane_add(size=1200,location=(center.x,center.y,street-.025))
 ground=bpy.data.materials.new('Temporary lawn');ground.use_nodes=True;ground.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.176,.209,.123,1)
