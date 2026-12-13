@@ -1,0 +1,33 @@
+# Building upgrades with solo visual assessments
+
+The latest numbered second-pass reports contain 15 buildings with at least one recorded grade below 7. This pass covers those 15, including the earlier Kappa Delta and Zeta Tau Alpha revisions. Each revised file reached the builder’s 7/10 visual target in both categories.
+
+The historical columns describe the earlier files. Independent acceptance is pending for the revised files. Inferred layouts and finishes limit how closely the models can be compared with the real buildings. Missing scores are excluded.
+
+Each building links to its notes. Each hash links to the Blender 5.3.1 reopen record. Both scores are out of 10.
+
+| Building | Earlier exterior | Earlier interior | Solo exterior | Solo interior | Reopened SHA-256 prefix | Views |
+|---|---:|---:|---:|---:|---|---:|
+| [Kappa Delta](../../audit/kappa_delta/second_pass/revision_r02/notes.md) | [5.6](../../audit/kappa_delta/second_pass/review_r01/result.json) | 1.9 | 7.4 | 7.1 | [`64924a4ffb19`](../../audit/kappa_delta/second_pass/revision_r02/probe.json) | 18 |
+| [Zeta Tau Alpha](../../audit/massing_zeta_tau_alpha_af8a443/second_pass/revision_r02/notes.md) | [5.05](../../audit/massing_zeta_tau_alpha_af8a443/second_pass/review_r01/result.json) | 1.9 | 7.35 | 7 | [`deca5627e223`](../../audit/massing_zeta_tau_alpha_af8a443/second_pass/revision_r02/probe.json) | 18 |
+| [Alpha Epsilon Pi](../../audit/alpha_epsilon_pi/second_pass/revision_r02/notes.md) | [3.8](../../audit/alpha_epsilon_pi/second_pass/review_r01/result.json) | 2 | 7.2 | 7.1 | [`05e7963a9348`](../../audit/alpha_epsilon_pi/second_pass/revision_r02/probe.json) | 9 |
+| [The Church of Jesus Christ of Latter-day Saints Institute of Religion](../../audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/revision_r02/notes.md) | [6.7](../../audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/review_r01/result.json) | 2 | 7.35 | 7.4 | [`63f7b4e112f5`](../../audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/revision_r02/probe.json) | 8 |
+| [Twin Pines Cooperative](../../audit/massing_twin_pines_cooperative_8f606f9/second_pass/revision_r02/notes.md) | [5.2](../../audit/massing_twin_pines_cooperative_8f606f9/second_pass/review_r01/result.json) | 2.7 | 7.15 | 7.2 | [`23236d43e27d`](../../audit/massing_twin_pines_cooperative_8f606f9/second_pass/revision_r02/probe.json) | 9 |
+| [Glenwood Cooperative](../../audit/massing_house_301841249_f827941/second_pass/revision_r03/notes.md) | [5.15](../../audit/massing_house_301841249_f827941/second_pass/review_r02/result.json) | 3.3 | 7.05 | 7.15 | [`378eb78844f3`](../../audit/massing_house_301841249_f827941/second_pass/revision_r03/probe.json) | 8 |
+| [Kappa Sigma](../../audit/massing_kappa_sigma_c1b36ec/second_pass/revision_r04/notes.md) | [6](../../audit/massing_kappa_sigma_c1b36ec/second_pass/review_r02/result.json) | 3.9 | 7.2 | 7.1 | [`5a34294f81b1`](../../audit/massing_kappa_sigma_c1b36ec/second_pass/revision_r04/probe.json) | 9 |
+| [The Moosehead Lounge](../../audit/massing_the_moosehead_lounge_f81529e/second_pass/revision_r04/notes.md) | [6.1](../../audit/massing_the_moosehead_lounge_f81529e/second_pass/review_r02/result.json) | 4.1 | 7.05 | 7.05 | [`bc9e761bee61`](../../audit/massing_the_moosehead_lounge_f81529e/second_pass/revision_r04/probe.json) | 8 |
+| [Smith Hall](../../audit/massing_smith_hall_4c2018f/second_pass/revision_r05/notes.md) | [6.1](../../audit/massing_smith_hall_4c2018f/second_pass/review_r03/result.json) | 4.8 | 7.15 | 7.05 | [`f175b90df802`](../../audit/massing_smith_hall_4c2018f/second_pass/revision_r05/probe.json) | 8 |
+| [Alpha Kappa Lambda](../../audit/massing_alpha_kappa_lambda_88dda6c/second_pass/revision_r04/notes.md) | [6.6](../../audit/massing_alpha_kappa_lambda_88dda6c/second_pass/review_r03/result.json) | 5 | 7.1 | 7.05 | [`8c61446ebebe`](../../audit/massing_alpha_kappa_lambda_88dda6c/second_pass/revision_r04/probe.json) | 8 |
+| [University Book Store](../../audit/massing_university_book_store_717bf2c/second_pass/revision_r04/notes.md) | [5.3](../../audit/massing_university_book_store_717bf2c/second_pass/review_r02/result.json) | 5.1 | 7.15 | 7.45 | [`4373efb78b9a`](../../audit/massing_university_book_store_717bf2c/second_pass/revision_r04/probe.json) | 9 |
+| [Theta Chi](../../audit/massing_house_301841328_39f169f/second_pass/revision_r03/notes.md) | [7.6](../../audit/massing_house_301841328_39f169f/second_pass/review_r01/result.json) | 5.4 | 7.8 | 7.25 | [`11e5ffbff22b`](../../audit/massing_house_301841328_39f169f/second_pass/revision_r03/probe.json) | 12 |
+| [Mann Hall](../../audit/massing_mann_hall_2b4ebda/second_pass/revision_r05/notes.md) | [7.2](../../audit/massing_mann_hall_2b4ebda/second_pass/review_r04/result.json) | 6.1 | 7.45 | 7.25 | [`c4178ffd7660`](../../audit/massing_mann_hall_2b4ebda/second_pass/revision_r05/probe.json) | 8 |
+| [Johnson Hall of Nursing (JNSN)](../../audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/revision_r05/notes.md) | [7.83](../../audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/review_r04/result.json) | 6.26 | 7.8 | 7.3 | [`f135a009b868`](../../audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/revision_r05/probe.json) | 9 |
+| [Family Express](../../audit/massing_family_express_a07e1fb/second_pass/revision_r02/notes.md) | [7.5](../../audit/massing_family_express_a07e1fb/second_pass/review_r01/result.json) | 6.7 | 7.75 | 7.55 | [`ca2ad2d3b260`](../../audit/massing_family_express_a07e1fb/second_pass/revision_r02/probe.json) | 10 |
+
+## Scope and reproduction
+
+The scan used the highest numbered `audit/<building>/second_pass/review_rNN/result.json` for each of 219 IDs, counting numeric strings and nested interior scores. The main queue has 232 buildings. Felix Haas Hall has an exterior-only result. A missing assessment does not establish a passing grade.
+
+For the 13 newest revisions, run the building’s `build.py` with its parent asset in Blender, then run its `render.py` on the saved candidate in a new factory-startup process. The shared geometry and review helpers are [components.py](components.py) and [reopen.py](reopen.py). Kappa Delta and Zeta Tau Alpha have their own instructions in their notes. The inspection renders use temporary lighting. Geometry checks cover mesh validity, dependencies and the ground bound. Detailed collision tests and campus placement are outside these checks.
+
+Run `python3 audit/solo_pass7/check.py` from the repository root to compare this index with the latest independent reports, committed evidence and Git LFS pointers at `HEAD`. This checks the records and does not regrade the models.

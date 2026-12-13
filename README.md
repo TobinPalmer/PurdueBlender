@@ -37,6 +37,8 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | **All campus buildings** | **232** | **176** | **56** | **75.9%** |
 <!-- 10-of-10-progress:end -->
 
+The [solo 7/10 assessment index](audit/solo_pass7/README.md) links the revised models to their saved-file checks and visual assessments. Independent review of these revisions is pending.
+
 <!-- building-upgrades-table:start -->
 | Rank | Building / asset | Owner | 10/10 status |
 | ---: | --- | --- | --- |
