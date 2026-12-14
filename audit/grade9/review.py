@@ -20,7 +20,7 @@ assert not bad and not check['libraries'] and not check['unpacked']
 def obj(data):
  o=bpy.data.objects.new(data.name,data);s.collection.objects.link(o);return o
 for o in s.objects:
- if o.type=="LIGHT" and path.stem!="v46" and not o.name.startswith("Pendant diffuser"):o.hide_render=True
+ if o.type=="LIGHT" and path.stem not in ("v46","v106") and not o.name.startswith("Pendant diffuser"):o.hide_render=True
 cam=obj(bpy.data.cameras.new('Grade'));s.camera=cam
 s.render.engine='CYCLES';s.cycles.samples=10;s.render.use_persistent_data=True;s.cycles.max_bounces=5;s.cycles.use_denoising=True;s.cycles.device='CPU'
 if '--optix' in sys.argv:
@@ -30,7 +30,7 @@ if '--optix' in sys.argv:
  assert any(dev.use for dev in prefs.devices)
  s.cycles.device='GPU';s.cycles.denoiser='OPTIX'
 # The Graduate Student Center origin is street level, with the study hall below grade.
-street=0 if any(name in asset.name.lower() for name in ("cary_quadrangle_west","hicks_library","purdue_graduate_student_center","native_american_educational_and_cultural_center_nacc")) else lo.z
+street=0 if any(name in asset.name.lower() for name in ("life_science_plant_and_soils_laboratory","cary_quadrangle_west","hicks_library","purdue_graduate_student_center","native_american_educational_and_cultural_center_nacc")) else lo.z
 check["review_ground_z"]=street-.025
 bpy.ops.mesh.primitive_plane_add(size=1200,location=(center.x,center.y,street-.025))
 ground=bpy.data.materials.new('Temporary lawn');ground.use_nodes=True;ground.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.176,.209,.123,1)

@@ -72,6 +72,13 @@
     "previous_review": "audit/lawson_hall/second_pass/review_r05/result.json",
     "sha256": "7202f6c5b4a1d8e91fde7797773364af5fce575d18c6f5493439c261e48cc480"
   },
+  "life_science_plant_and_soils_laboratory": {
+    "evidence": "audit/grade9/106.md",
+    "exterior_score": 9.65,
+    "interior_score": 9.15,
+    "previous_review": "audit/life_science_plant_and_soils_laboratory/second_pass/review_r01/result.json",
+    "sha256": "6ace6b3ec030619d9a576b17ee5f8cdebfee50aed97153935a2fee8ec9d563bf"
+  },
   "massing_alpha_kappa_lambda_88dda6c": {
     "evidence": "audit/grade9/74.md",
     "exterior_score": 9.14,
