@@ -2328,21 +2328,32 @@
   "modular/buildings/house_301838781_891384f.blend": {
     "rank": 99,
     "name": "Pi Beta Phi",
-    "asset_sha256": "2e6261730105e50f9610dd830fe07c4a44dfe896ae70d182630df9a992b2e02e",
-    "exterior": 9.0,
-    "interior": 8.0,
+    "asset_sha256": "deb52e2d5522946084ba6fe46d4b809db6b234fbfc9ac50effc155a61a30cd03",
+    "exterior": 9.3,
+    "interior": 8.7,
     "status": "official",
-    "finding": "Light upper story and columned frontage match. Long bare stretches surround simple furniture groups.",
+    "finding": "The Pennington photograph confirms the round portico, white columns, shutters, lantern and paired step planters. The revised entry has the chapter letters and house number. The pediment profile and window divisions still differ. Street views support the long side wing. The library has reading materials around the green lamps, and the parlor has a side lamp and books. The stair, piano, dining room and sleeping rooms are distinct. The furnishings remain interpretations without matching interior photos. Exterior references are much stronger than the room evidence. The setback and courtyard were checked against the aerial and the section.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/house_301838781_891384f/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301838781_891384f/)",
     "views": [
-      "audit/campus_photo_review/views/99.jpg"
+      "audit/campus_photo_review/revisions/99/deb52e2d5522/views_1.jpg",
+      "audit/campus_photo_review/revisions/99/deb52e2d5522/views_2.jpg",
+      "audit/campus_photo_review/revisions/99/deb52e2d5522/views_3.jpg",
+      "audit/campus_photo_review/revisions/99/deb52e2d5522/views_4.jpg",
+      "audit/campus_photo_review/revisions/99/deb52e2d5522/views_5.jpg",
+      "audit/campus_photo_review/revisions/99/deb52e2d5522/section.jpg"
     ],
     "references": [
       "audit/house_301838781_891384f/second_pass/sources/sv_01_south_front_state_st.jpg",
       "audit/house_301838781_891384f/second_pass/sources/sv_02_south_portico_closeup.jpg",
       "audit/house_301838781_891384f/second_pass/sources/sv_04_se_oblique_state_st.jpg",
-      "audit/house_301838781_891384f/second_pass/sources/sv_07_west_nw_russell_clear.jpg"
-    ]
+      "audit/house_301838781_891384f/second_pass/sources/sv_07_west_nw_russell_clear.jpg",
+      "audit/house_301838781_891384f/second_pass/sources/esri_z20_aerial_clean.png",
+      "audit/house_301838781_891384f/second_pass/sources/sv_03b_sw_portico_leafoff_zoom.jpg",
+      "audit/house_301838781_891384f/second_pass/sources/sv_08_nw_oblique_russell.jpg",
+      "audit/house_301838781_891384f/second_pass/sources/sv_09_south_portico_east_angle.jpg",
+      "https://www.penningtonco.com/hubfs/Pi%20Beta%20Phi%20Purdue-slider.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/99/deb52e2d5522/README.md"
   },
   "modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend": {
     "rank": 100,
@@ -3570,18 +3581,23 @@
   "modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend": {
     "rank": 155,
     "name": "Veterinary Animal Isolation Building 2 (VA2)",
-    "asset_sha256": "125553182bf0fef2f65c6e3a0ffadf254f97f78f2b9d9cb9fb58ef0250ad52b1",
-    "exterior": 7.8,
-    "interior": 7.8,
+    "asset_sha256": "4749d3d0ab08977a81c6c9f236727881604d6bec78ca2f99f907ef8282ae17d6",
+    "exterior": 8.4,
+    "interior": 8.3,
     "status": "official",
-    "finding": "Long low footprint is plausible from above. Corridor and service bays are modeled, with only aerial support for the building.",
+    "finding": "The overhead reference supports a long rectangular footprint. The revised obliques show the full exterior and planting at the four previously empty stone beds. Window placement, materials and landscaping lack street-level confirmation. The vestibule now shows slatted bench seating and individual locker markers. Lighting, trim and floors read consistently across views. The room finishes and furniture layout have no matching photographs. Aerial evidence alone cannot establish the elevations or room finishes. The added details are design estimates.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_veterinary_animal_isolation_building_2_ebb4142/)",
     "views": [
-      "finished_buildings/massing_veterinary_animal_isolation_building_2_ebb4142/"
+      "audit/campus_photo_review/revisions/155/4749d3d0ab08/views_1.jpg",
+      "audit/campus_photo_review/revisions/155/4749d3d0ab08/views_2.jpg",
+      "audit/campus_photo_review/revisions/155/4749d3d0ab08/views_3.jpg",
+      "audit/campus_photo_review/revisions/155/4749d3d0ab08/views_4.jpg",
+      "audit/campus_photo_review/revisions/155/4749d3d0ab08/section.jpg"
     ],
     "references": [
       "audit/veterinary_animal_isolation_building_2/sources/esri_world_imagery_va2_2026-10-26.jpg"
-    ]
+    ],
+    "report": "audit/campus_photo_review/revisions/155/4749d3d0ab08/README.md"
   },
   "modular/buildings/massing_mann_hall_2b4ebda.blend": {
     "rank": 156,

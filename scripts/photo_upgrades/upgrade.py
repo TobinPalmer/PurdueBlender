@@ -3264,6 +3264,73 @@ elif rank == "216":
             box(28.14,2.09+side*(1.695+j*1.19),.036,1.42,1.18,.072,"paving",radius=.01)
         for j in range(3):
             box(27.83-.63*j,2.09+side*(9.56+.88*j),.036,1.43,1.106,.072,"paving",side*35)
+elif rank == "99":
+    frame(-2.045,-18.373,.86)
+    # State Street portico in the Pennington campaign photograph.
+    box(0,-1.18,5.98,.026,.026,2.5,"coal")
+    box(0,-1.18,4.51,.23,.23,.423,"cream",radius=.019)
+    for z in (4.28,4.74):
+        box(0,-1.18,z,.296,.296,.044,"coal",radius=.012)
+    for side in (-1,1):
+        for k in (-1,1):
+            box(side*.116,-1.18+k*.116,4.51,.022,.022,.46,"coal")
+    for title,z,y,size in (("ΠΒΦ",3.155,-.107,.227),("1012",1.404,-.10,.146)):
+        key="State Street entry "+title
+        if key in collection.objects:
+            bpy.data.objects.remove(collection.objects[key],do_unlink=True)
+        data=bpy.data.curves.new(key,"FONT")
+        data.body,data.size,data.align_x,data.extrude=title,size,"CENTER",.006
+        data.materials.append(mesh.materials[finish_slot("walnut")])
+        ob=bpy.data.objects.new(key,data)
+        collection.objects.link(ob)
+        ob.matrix_world=pose @ Matrix.Translation((0,y,z)) @ Matrix.Rotation(math.pi/2,4,'X')
+    palette.update(rose="ce5079",leaf="48682f")
+    for x in (-1.21,1.21):
+        for z,w,h,mat in ((.25,.347,.2,"oak"),(.41,.42,.135,"oak"),(.498,.455,.053,"walnut")):
+            box(x,-3.058,z,w,w,h,mat,radius=.047)
+        for j in range(15):
+            t=j*2.4
+            u=x+.195*math.cos(t)
+            v=-3.058+.195*math.sin(t)
+            box(u,v,.533,.275,.127,.153,"leaf",math.degrees(t),.052)
+            box(u,v,.63+.06*math.sin(3*t),.084,.088,.089,"rose" if j%3 else "cream",radius=.04)
+    frame()
+    journal(-6.846,-14.294,.92,"rust",6)
+    journal(-6.846,-14.294,.952,"navy",-5)
+    lamp(-4.04,-12.9,1.25)
+    for x,y in ((2.50,-14.2),(3.86,-14.83),(3.15,-14.93)):
+        journal(x,y,1.22,"rust",7)
+        journal(x,y,1.252,"teal",-8)
+elif rank == "155":
+    # The four stone beds along the short elevations.
+    palette.update(sedge="8b984d",stem="53632f",reed="c6a656")
+    beds=bpy.data.objects["VA2_Site_Planters"]
+    for f in beds.data.polygons:
+        if f.normal.z < .99 or f.area < 1 or beds.data.materials[f.material_index].name!="VA2_Mulch_Dark":
+            continue
+        p=beds.matrix_world @ f.center
+        for i in range(9):
+            frame(p.x+.263*(i-4),p.y+.149*(-1)**i,-1.265)
+            for j in range(14):
+                angle=137.51*j
+                h=.26+.165*(1+math.sin(i+2*j))
+                lean=12+23*math.cos(j)**2
+                r=.5*h*math.sin(math.radians(lean))
+                box(r*math.cos(math.radians(angle)),r*math.sin(math.radians(angle)),
+                    p.z+.49*h*math.cos(math.radians(lean)),.018,.044,h,
+                    ("stem","sedge","sedge","reed")[j%4],angle,tilt=lean)
+    frame(0,0,-1.265)
+    # Slatted seat above the existing metal frame, with visible end fixings.
+    for i in range(5):
+        x=-3.725+.088*(i-2)
+        box(x,-15.3,.531,.08,2.98,.042,"oak",radius=.007)
+        for y in (-16.67,-15.3,-13.93):
+            box(x,y,.553,.015,.016,.003,"steel")
+    for i in range(5):
+        x=-5.32+.62*i
+        box(x,-17.437,1.79,.20,.021,.085,"navy",radius=.006)
+        for k in range(i+1):
+            box(x+(k-i/2)*.031,-17.424,1.79,.014,.008,.048,"cream")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

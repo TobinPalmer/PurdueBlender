@@ -1,0 +1,227 @@
+{
+  "asset": "modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend",
+  "sha256": "4749d3d0ab08977a81c6c9f236727881604d6bec78ca2f99f907ef8282ae17d6",
+  "version": "5.3.1",
+  "collection": "Asset_massing_veterinary_animal_isolation_building_2_ebb4142",
+  "meshes": 18,
+  "faces": 34076,
+  "bounds": [
+    [
+      -8.5147,
+      -21.4395,
+      -0.22
+    ],
+    [
+      9.3145,
+      21.4219,
+      6.902
+    ]
+  ],
+  "unpacked": [],
+  "libraries": [],
+  "invalid": [],
+  "views": [
+    [
+      "southeast",
+      [
+        34,
+        -46,
+        11
+      ],
+      [
+        0,
+        -2,
+        2.6
+      ],
+      32
+    ],
+    [
+      "southwest",
+      [
+        -34,
+        -46,
+        11
+      ],
+      [
+        0,
+        -2,
+        2.6
+      ],
+      32
+    ],
+    [
+      "northwest",
+      [
+        -34,
+        46,
+        11
+      ],
+      [
+        0,
+        2,
+        2.8
+      ],
+      32
+    ],
+    [
+      "ext_09_east_entry_plaque_close",
+      [
+        13.4,
+        -14.4,
+        2.1
+      ],
+      [
+        6.45,
+        -14.2,
+        1.85
+      ],
+      34.0
+    ],
+    [
+      "roof",
+      [
+        0,
+        0,
+        82
+      ],
+      [
+        0,
+        0,
+        5.2
+      ],
+      34
+    ],
+    [
+      "in int_01_corridor_biosecurity",
+      [
+        0.0,
+        -11.4,
+        1.55
+      ],
+      [
+        0.0,
+        6.0,
+        1.45
+      ],
+      22.0
+    ],
+    [
+      "in int_02_south_vestibule_gowning",
+      [
+        -1.8,
+        -13.15,
+        1.55
+      ],
+      [
+        -4.55,
+        -17.35,
+        1.05
+      ],
+      18.0
+    ],
+    [
+      "in int_03_shelter_restroom",
+      [
+        5.55,
+        -16.25,
+        1.48
+      ],
+      [
+        2.4,
+        -17.7,
+        0.95
+      ],
+      18.0
+    ],
+    [
+      "in int_04_iso101_poultry",
+      [
+        -1.75,
+        -11.8,
+        1.6
+      ],
+      [
+        -5.1,
+        -8.8,
+        1.2
+      ],
+      20.0
+    ],
+    [
+      "in int_05_iso102_rodent_ivc_bsc",
+      [
+        -1.75,
+        -0.65,
+        1.6
+      ],
+      [
+        -4.6,
+        -4.7,
+        1.15
+      ],
+      20.0
+    ],
+    [
+      "in int_06_iso103_swine_pens",
+      [
+        -1.75,
+        0.95,
+        1.6
+      ],
+      [
+        -5.1,
+        4.4,
+        0.95
+      ],
+      20.0
+    ],
+    [
+      "in int_07_iso104_vet_lab",
+      [
+        1.8,
+        -7.0,
+        1.6
+      ],
+      [
+        4.4,
+        -11.2,
+        1.15
+      ],
+      20.0
+    ],
+    [
+      "in int_08_iso105_ruminant_pens",
+      [
+        1.8,
+        -5.5,
+        1.6
+      ],
+      [
+        5.0,
+        -1.8,
+        1.0
+      ],
+      20.0
+    ],
+    [
+      "in int_09_iso106_autoclave_wash",
+      [
+        1.82,
+        4.3,
+        1.55
+      ],
+      [
+        4.85,
+        2.2,
+        1.22
+      ],
+      20.0
+    ]
+  ],
+  "lighting": {
+    "interior_exposure": 0.8,
+    "fill_w": 100,
+    "sun_inside": 1.8,
+    "sun_outside": 2.6
+  }
+}
