@@ -1,0 +1,4410 @@
+{
+  "modular/buildings/walc.blend": {
+    "sha256": "cabc5f020fc67303f4cc9d4228c5d70677c6cc452acc169974847028b9fba665",
+    "version": "5.3.1",
+    "objects": 68,
+    "bounds": [
+      [
+        -18.84,
+        -44.44,
+        -5.05
+      ],
+      [
+        43.72,
+        45.84,
+        22.536
+      ]
+    ],
+    "unpacked": [],
+    "lights": 0
+  },
+  "modular/buildings/mechanical_engineering.blend": {
+    "sha256": "da42f62d0f9f3ff747def635bb8f229768ffa6302a06defe216c2b30ae5ef099",
+    "version": "5.3.1",
+    "objects": 993,
+    "bounds": [
+      [
+        -55.176,
+        -33.895,
+        -1.9
+      ],
+      [
+        62.785,
+        58.6,
+        23.3
+      ]
+    ],
+    "unpacked": [],
+    "lights": 18
+  },
+  "modular/buildings/bell_tower.blend": {
+    "sha256": "c663fd9c3c80b19122e55aadd3439b945166cc79b82b4f1b754e7b53627691c1",
+    "version": "5.3.1",
+    "objects": 1188,
+    "bounds": [
+      [
+        -4.255,
+        -4.255,
+        0.0
+      ],
+      [
+        4.255,
+        4.255,
+        48.768
+      ]
+    ],
+    "unpacked": [],
+    "lights": 0
+  },
+  "modular/buildings/wetherill_laboratory_of_chemistry.blend": {
+    "sha256": "744115ff56a901079f793d5ec81a0b15341d2207830398cc70a428584a363ed8",
+    "version": "5.3.1",
+    "objects": 217,
+    "bounds": [
+      [
+        -39.325,
+        -38.047,
+        -0.62
+      ],
+      [
+        39.453,
+        31.785,
+        22.3
+      ]
+    ],
+    "unpacked": [],
+    "lights": 4
+  },
+  "modular/buildings/university_hall.blend": {
+    "sha256": "bafb27ff805809caf4eb288acdb509c15c9a5326dc47b13bcc4d9ba37761e02e",
+    "version": "5.3.1",
+    "objects": 95,
+    "bounds": [
+      [
+        -19.525,
+        -22.227,
+        -0.004
+      ],
+      [
+        9.904,
+        23.007,
+        30.45
+      ]
+    ],
+    "unpacked": [],
+    "lights": 40
+  },
+  "modular/buildings/hovde_hall.blend": {
+    "sha256": "5fbf50017b24d220a9e152ed12666b12f149890eec4b50562e31298433f4f26c",
+    "version": "5.3.1",
+    "objects": 416,
+    "bounds": [
+      [
+        -43.544,
+        -19.521,
+        0.0
+      ],
+      [
+        18.202,
+        49.124,
+        20.525
+      ]
+    ],
+    "unpacked": [],
+    "lights": 13
+  },
+  "modular/buildings/electrical_engineering.blend": {
+    "sha256": "aa51e3aa841b9be068c12322dcb428af154daa4a41a488cafb6f346e64d9dd1f",
+    "version": "5.3.1",
+    "objects": 435,
+    "bounds": [
+      [
+        -44.306,
+        -51.989,
+        -0.18
+      ],
+      [
+        52.519,
+        56.868,
+        19.15
+      ]
+    ],
+    "unpacked": [],
+    "lights": 0
+  },
+  "modular/buildings/potter_engineering.blend": {
+    "sha256": "25497dfc6de2b674fdf25adffb8809514e4a397fd01dc9fdf2dfaaab30d0b608",
+    "version": "5.3.1",
+    "objects": 176,
+    "bounds": [
+      [
+        0.36,
+        -8.185,
+        0.0
+      ],
+      [
+        58.8,
+        59.372,
+        18.98
+      ]
+    ],
+    "unpacked": [],
+    "lights": 0
+  },
+  "modular/buildings/stanley_coulter_hall.blend": {
+    "sha256": "51ec7594be8fcfa46a3ff57845229fc659d56be0de6736c97828170f71ae2678",
+    "version": "5.3.1",
+    "objects": 69,
+    "bounds": [
+      [
+        -29.178,
+        -25.896,
+        -0.2
+      ],
+      [
+        29.291,
+        31.535,
+        16.25
+      ]
+    ],
+    "unpacked": [],
+    "lights": 53
+  },
+  "modular/buildings/lambertus_hall.blend": {
+    "sha256": "8c3b8f7881eca128f21276283f41798addf49d4089a83924a2cb325ab62e7e61",
+    "version": "5.3.1",
+    "objects": 925,
+    "bounds": [
+      [
+        -4.371,
+        -34.197,
+        -0.001
+      ],
+      [
+        24.65,
+        35.817,
+        22.8
+      ]
+    ],
+    "unpacked": [],
+    "lights": 244
+  },
+  "modular/buildings/beering_hall.blend": {
+    "sha256": "0320b21b1b4414b230c528113e65bdc76fdb9a03691927e1bdc1d2c5f4461a8b",
+    "version": "5.3.1",
+    "objects": 19,
+    "bounds": [
+      [
+        -37.464,
+        -35.021,
+        -0.25
+      ],
+      [
+        38.805,
+        42.558,
+        36.15
+      ]
+    ],
+    "unpacked": [],
+    "lights": 0
+  },
+  "modular/buildings/materials_science_and_electrical_engineering_msee.blend": {
+    "sha256": "d37ef6b8003d8376454c68131eb2bf3266daf988bae9e5cd0113fe1c7459b2e0",
+    "version": "5.3.1",
+    "objects": 691,
+    "bounds": [
+      [
+        -38.27,
+        -41.247,
+        -0.02
+      ],
+      [
+        38.271,
+        41.248,
+        19.68
+      ]
+    ],
+    "unpacked": [],
+    "lights": 0
+  },
+  "modular/buildings/purdue_memorial_union.blend": {
+    "sha256": "f70e762d74659e10b90cb9e8cd413b1abb50e18377ddd315211859da9cd70861",
+    "version": "5.3.1",
+    "objects": 179,
+    "bounds": [
+      [
+        -41.75,
+        -48.6,
+        -0.2
+      ],
+      [
+        60.45,
+        62.82,
+        20.88
+      ]
+    ],
+    "unpacked": [],
+    "lights": 53
+  },
+  "modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend": {
+    "sha256": "458ef0bacae968cbc57fd5a2ecd6e42e985df93ba8152f621b9974aa4bf133ce",
+    "version": "5.3.1",
+    "objects": 579,
+    "bounds": [
+      [
+        -70.733,
+        191.868,
+        0.0
+      ],
+      [
+        18.535,
+        279.112,
+        27.505
+      ]
+    ],
+    "unpacked": [],
+    "lights": 0
+  },
+  "modular/buildings/dudley_hall.blend": {
+    "sha256": "055770dc84c600ef16271f233c5fecb25ec327aa054796b18994efece559aea0",
+    "version": "5.3.1",
+    "objects": 41,
+    "bounds": [
+      [
+        159.055,
+        -42.976,
+        0.0
+      ],
+      [
+        256.555,
+        -10.78,
+        26.25
+      ]
+    ],
+    "unpacked": [],
+    "lights": 18
+  },
+  "modular/buildings/stewart_center.blend": {
+    "sha256": "8716e6e330bbdaafeb54a50dee5ca57336a6b901634bb29131df1e7c8ec098b5",
+    "version": "5.3.1",
+    "objects": 1759,
+    "bounds": [
+      [
+        -74.3,
+        -58.025,
+        -0.0
+      ],
+      [
+        64.25,
+        42.16,
+        24.0
+      ]
+    ],
+    "unpacked": [],
+    "lights": 64
+  },
+  "modular/buildings/armory.blend": {
+    "sha256": "eab5f5e2bb66b349f2036042a278af8e4f63213aff472d96a21cd59f5f820e9e",
+    "version": "5.3.1",
+    "objects": 30,
+    "bounds": [
+      [
+        -36.685,
+        -44.887,
+        0.0
+      ],
+      [
+        15.999,
+        44.76,
+        18.74
+      ]
+    ],
+    "unpacked": [],
+    "lights": 25
+  },
+  "modular/buildings/neil_armstrong_hall.blend": {
+    "sha256": "032a29410d859efb70ffee07b9ff0636c2a9935fcef49162c939ab3c00f44569",
+    "version": "5.3.1",
+    "objects": 2399,
+    "bounds": [
+      [
+        -93.808,
+        -42.32,
+        -0.1
+      ],
+      [
+        89.695,
+        21.632,
+        22.911
+      ]
+    ],
+    "unpacked": [],
+    "lights": 30
+  },
+  "modular/buildings/stone_hall_ston_d3f479a.blend": {
+    "sha256": "a63d170856db545d9730dd190254fa32edac30827051c7a399ea80b20206e0bf",
+    "version": "5.3.1",
+    "objects": 13,
+    "bounds": [
+      [
+        -171.845,
+        -338.69,
+        0.0
+      ],
+      [
+        -113.267,
+        -273.716,
+        14.51
+      ]
+    ],
+    "unpacked": [],
+    "lights": 0
+  },
+  "modular/buildings/knoy_hall.blend": {
+    "sha256": "aabd52525c5fa9fc619c0b339d6036d9f297a9d254d90383f479388743bde7de",
+    "version": "5.3.1",
+    "objects": 236,
+    "bounds": [
+      [
+        -28.462,
+        -52.581,
+        -0.05
+      ],
+      [
+        28.463,
+        52.581,
+        28.56
+      ]
+    ],
+    "unpacked": [],
+    "lights": 19
+  },
+  "modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend": {
+    "sha256": "f71fc45b73468765fd02814de1d77ae0597317a03cf1e674a2eec5643065b6b3",
+    "version": "5.3.1",
+    "objects": 119,
+    "bounds": [
+      [
+        -131.152,
+        138.366,
+        0.0
+      ],
+      [
+        -64.604,
+        212.232,
+        17.64
+      ]
+    ],
+    "unpacked": [],
+    "lights": 17
+  },
+  "modular/buildings/american_railway_building.blend": {
+    "sha256": "251a77eeff4cdc24998bf82407be5add852a080e6f7bdf20cc519907b9c65ab6",
+    "version": "5.3.1",
+    "objects": 340,
+    "bounds": [
+      [
+        -9.949,
+        -9.565,
+        -2.417
+      ],
+      [
+        11.455,
+        9.912,
+        9.66
+      ]
+    ],
+    "unpacked": [],
+    "lights": 13
+  },
+  "modular/buildings/brown_laboratory_of_chemistry.blend": {
+    "sha256": "52313c58a0f869627760253585945fe07732b7f78a0d7ed25ae5a32d64c96b0c",
+    "version": "5.3.1",
+    "objects": 175,
+    "bounds": [
+      [
+        -56.15,
+        -19.755,
+        0.0
+      ],
+      [
+        58.266,
+        19.707,
+        24.08
+      ]
+    ],
+    "unpacked": [],
+    "lights": 170
+  },
+  "modular/buildings/psychological_sciences.blend": {
+    "sha256": "b86cf1132e3648b249077fafb7ec797107fb9a59903444defae3e734c4bae5ed",
+    "version": "5.3.1",
+    "objects": 541,
+    "bounds": [
+      [
+        -38.918,
+        -24.397,
+        0.0
+      ],
+      [
+        38.908,
+        24.841,
+        20.31
+      ]
+    ],
+    "unpacked": [],
+    "lights": 102
+  },
+  "modular/buildings/class_of_1950.blend": {
+    "sha256": "403cb8a75e7c9eee3f6d71eadc683fc25f0f3bcd570fc136d8a1440ebb2ed75b",
+    "version": "5.3.1",
+    "objects": 73,
+    "bounds": [
+      [
+        -30.523,
+        -18.37,
+        0.0
+      ],
+      [
+        13.203,
+        19.03,
+        10.96
+      ]
+    ],
+    "unpacked": [],
+    "lights": 0
+  },
+  "modular/buildings/lawson_hall.blend": {
+    "sha256": "7202f6c5b4a1d8e91fde7797773364af5fce575d18c6f5493439c261e48cc480",
+    "version": "5.3.1",
+    "objects": 787,
+    "bounds": [
+      [
+        -281.0,
+        -55.0,
+        0.0
+      ],
+      [
+        22.0,
+        52.0,
+        19.25
+      ]
+    ],
+    "unpacked": [],
+    "lights": 51
+  },
+  "modular/buildings/grissom_hall_01fd0e0.blend": {
+    "sha256": "5ba294bc4c7ef6be91e742a5961deaeb8194f434f8b2548ff668a20bdff9957f",
+    "version": "5.3.1",
+    "objects": 129,
+    "bounds": [
+      [
+        212.784,
+        -140.341,
+        -0.07
+      ],
+      [
+        258.326,
+        -74.43,
+        20.6
+      ]
+    ],
+    "unpacked": [],
+    "lights": 65
+  },
+  "modular/buildings/hicks_library.blend": {
+    "sha256": "60d20cb331f355a8c65ce6c07aaaa4946a0444ae73828cf7a4b7b27009b129fc",
+    "version": "5.3.1",
+    "objects": 1025,
+    "bounds": [
+      [
+        -74.163,
+        -33.521,
+        -9.95
+      ],
+      [
+        55.018,
+        16.612,
+        4.8
+      ]
+    ],
+    "unpacked": [],
+    "lights": 81
+  },
+  "modular/buildings/schleman_hall_schm_ad4b05b.blend": {
+    "sha256": "1a666a1884120486c35b575595d4ed8592fb83a3de3186d2f651d1309db799ad",
+    "version": "5.3.1",
+    "objects": 91,
+    "bounds": [
+      [
+        -141.871,
+        -204.849,
+        -0.15
+      ],
+      [
+        -113.71,
+        -148.681,
+        16.73
+      ]
+    ],
+    "unpacked": [],
+    "lights": 72
+  },
+  "modular/buildings/math_sciences.blend": {
+    "sha256": "8e162052be4e88b155f4cf32d7f042b3f8b70c635be08fcfeaddc91643951ac5",
+    "version": "5.3.1",
+    "objects": 1381,
+    "bounds": [
+      [
+        -18.815,
+        -33.961,
+        -1.55
+      ],
+      [
+        18.58,
+        33.95,
+        40.5
+      ]
+    ],
+    "unpacked": [],
+    "lights": 312
+  },
+  "modular/buildings/physics_building_phys_3bf42f3.blend": {
+    "sha256": "20b5755eb30fac1c866ecc0b192d17f6fc902803234580f0e812f11c6d03c701",
+    "version": "5.3.1",
+    "objects": 466,
+    "bounds": [
+      [
+        -54.212,
+        -61.142,
+        -0.18
+      ],
+      [
+        54.174,
+        61.212,
+        19.91
+      ]
+    ],
+    "unpacked": [],
+    "lights": 0
+  },
+  "modular/buildings/massing_union_club_hotel_0d22460.blend": {
+    "sha256": "4fb320bd98bc73aa777a86b9251004762d596a0d1a5b5b13c2ebda2a99eb6ec9",
+    "version": "5.3.1",
+    "objects": 931,
+    "bounds": [
+      [
+        235.451,
+        -284.94,
+        -0.25
+      ],
+      [
+        277.905,
+        -165.055,
+        21.55
+      ]
+    ],
+    "unpacked": [],
+    "lights": 60
+  },
+  "modular/buildings/hampton_hall_of_civil_engineering_hamp_9715f0e.blend": {
+    "sha256": "07ea8631a29eaa01bc39927ddc83944c37617d4c71d1d1abe0479cc75b346801",
+    "version": "5.3.1",
+    "objects": 103,
+    "bounds": [
+      [
+        -142.335,
+        259.925,
+        0.0
+      ],
+      [
+        -38.421,
+        370.571,
+        20.65
+      ]
+    ],
+    "unpacked": [],
+    "lights": 30
+  },
+  "modular/buildings/peirce_hall.blend": {
+    "sha256": "4b42296ca725d76a20ca92e1eea9b8575009903acd1f5cd4eff51ee867005d52",
+    "version": "5.3.1",
+    "objects": 376,
+    "bounds": [
+      [
+        -19.755,
+        -12.75,
+        0.0
+      ],
+      [
+        20.017,
+        12.77,
+        12.84
+      ]
+    ],
+    "unpacked": [],
+    "lights": 116
+  },
+  "modular/buildings/wang_hall_wang_0dac5ab.blend": {
+    "sha256": "2c8c3429b82112d6e63c1ea0000050d28e1a9db5a2014f23610dfef63c70151d",
+    "version": "5.3.1",
+    "objects": 133,
+    "bounds": [
+      [
+        -46.683,
+        -49.962,
+        0.0
+      ],
+      [
+        46.571,
+        50.029,
+        25.23
+      ]
+    ],
+    "unpacked": [],
+    "lights": 23
+  },
+  "modular/buildings/massing_matthews_hall_mthw_9326885.blend": {
+    "sha256": "67fd2b9b661d4c50b9b185e89337727e3334aefc9daf772345b4f379e12b33c2",
+    "version": "5.3.1",
+    "objects": 380,
+    "bounds": [
+      [
+        -241.34,
+        -333.802,
+        0.0
+      ],
+      [
+        -214.007,
+        -255.916,
+        19.348
+      ]
+    ],
+    "unpacked": [],
+    "lights": 133
+  },
+  "modular/buildings/heine_pharmacy.blend": {
+    "sha256": "463070cb24efdfb6413862273356e4ae5cbe758129b8508151dea910c20bc0f6",
+    "version": "5.3.1",
+    "objects": 13,
+    "bounds": [
+      [
+        -36.45,
+        -34.146,
+        -0.25
+      ],
+      [
+        36.296,
+        34.118,
+        23.35
+      ]
+    ],
+    "unpacked": [],
+    "lights": 0
+  },
+  "modular/buildings/agricultural_administration_building.blend": {
+    "sha256": "82e8667bc7a8b5556eba7c4225dfafc57dca5e460a233f55ececbead8069a345",
+    "version": "5.3.1",
+    "objects": 589,
+    "bounds": [
+      [
+        -150.0,
+        -150.0,
+        -0.48
+      ],
+      [
+        150.0,
+        150.0,
+        21.87
+      ]
+    ],
+    "unpacked": [],
+    "lights": 126
+  },
+  "modular/buildings/university_lutheran_church_20903f1.blend": {
+    "sha256": "3bb635d20ef255634fea764df6af1721b8ee96bb560d516be1ca03b870e3106d",
+    "version": "5.3.1",
+    "objects": 39,
+    "bounds": [
+      [
+        -15.194,
+        -15.143,
+        -2.84
+      ],
+      [
+        14.871,
+        15.466,
+        13.94
+      ]
+    ],
+    "unpacked": [],
+    "lights": 19
+  },
+  "modular/buildings/massing_yue_kong_pao_hall_a3cb766.blend": {
+    "sha256": "f0eb3f2c571be7f0f473738339fb4a75eeeb794501aef29af84ee506b8ca17ee",
+    "version": "5.3.1",
+    "objects": 647,
+    "bounds": [
+      [
+        13.982,
+        -569.75,
+        0.0
+      ],
+      [
+        108.884,
+        -506.305,
+        24.5
+      ]
+    ],
+    "unpacked": [],
+    "lights": 214
+  },
+  "modular/buildings/marriot_hall_7cd3eb5.blend": {
+    "sha256": "a05be043b0a1b4973919ae7970c5a5c3a0e15fad0d0f6bfb73abf13b1ddd8f7d",
+    "version": "5.3.1",
+    "objects": 62,
+    "bounds": [
+      [
+        -300.032,
+        -344.052,
+        -0.02
+      ],
+      [
+        -260.576,
+        -277.162,
+        12.16
+      ]
+    ],
+    "unpacked": [],
+    "lights": 52
+  },
+  "modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend": {
+    "sha256": "7d75f4c6a71062352ccdf433ef2e935560936f2e6399fe245dd000406a66e8c6",
+    "version": "5.3.1",
+    "objects": 253,
+    "bounds": [
+      [
+        -17.044,
+        -13.963,
+        -3.59
+      ],
+      [
+        15.634,
+        13.577,
+        4.059
+      ]
+    ],
+    "unpacked": [],
+    "lights": 43
+  },
+  "modular/buildings/student_health_center_push_1200c3b.blend": {
+    "sha256": "4312c98534222d06e25a9d27bfe19c184802e674c88355f477bd86cb76a5c3ad",
+    "version": "5.3.1",
+    "objects": 67,
+    "bounds": [
+      [
+        -229.504,
+        294.02,
+        0.0
+      ],
+      [
+        -172.615,
+        365.219,
+        17.44
+      ]
+    ],
+    "unpacked": [],
+    "lights": 63
+  },
+  "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend": {
+    "sha256": "d0b680d34bd1cafe2567611241ba6b9094933fdfacd45ca1b40188297a4a87f5",
+    "version": "5.3.1",
+    "objects": 718,
+    "bounds": [
+      [
+        -16.121,
+        -21.3,
+        0.0
+      ],
+      [
+        14.89,
+        19.245,
+        10.64
+      ]
+    ],
+    "unpacked": [],
+    "lights": 83
+  },
+  "modular/buildings/krannert_building.blend": {
+    "sha256": "cc60d21db8cae5ee882412a2eeed33a37f343952862a2c82494437a8f96d2473",
+    "version": "5.3.1",
+    "objects": 523,
+    "bounds": [
+      [
+        -38.53,
+        -25.4,
+        -0.2
+      ],
+      [
+        40.94,
+        24.4,
+        37.0
+      ]
+    ],
+    "unpacked": [],
+    "lights": 0
+  },
+  "modular/buildings/massing_triangle_fraternity_8477ad9.blend": {
+    "sha256": "f836ddfb32b56cdd44b1374e6c8da8a8fc4899a6cc71680121ff029a4d7d2742",
+    "version": "5.3.1",
+    "objects": 609,
+    "bounds": [
+      [
+        -301.557,
+        -236.136,
+        0.0
+      ],
+      [
+        -264.114,
+        -203.487,
+        11.45
+      ]
+    ],
+    "unpacked": [],
+    "lights": 74
+  },
+  "modular/buildings/st_thomas_aquinas_5535390.blend": {
+    "sha256": "bec763bb83cad7ca7cc8896d91bea9c31d6ae8946159b775c590feff781783d1",
+    "version": "5.3.1",
+    "objects": 63,
+    "bounds": [
+      [
+        -19.84,
+        -34.825,
+        0.0
+      ],
+      [
+        22.9,
+        31.583,
+        20.1
+      ]
+    ],
+    "unpacked": [],
+    "lights": 0
+  },
+  "modular/buildings/native_american_educational_and_cultural_center_nacc.blend": {
+    "sha256": "d810117478cad658029c0e23385624707a36e3a72313e9332ebf2ba941f1b15b",
+    "version": "5.3.1",
+    "objects": 474,
+    "bounds": [
+      [
+        -16.38,
+        -6.948,
+        -2.35
+      ],
+      [
+        8.18,
+        8.038,
+        9.45
+      ]
+    ],
+    "unpacked": [],
+    "lights": 17
+  },
+  "modular/buildings/pi_kappa_phi_50e4645.blend": {
+    "sha256": "f265c16953c90ca8d519aac89cb31f5f776375a09480422d11e299ec09360247",
+    "version": "5.3.1",
+    "objects": 100,
+    "bounds": [
+      [
+        300.003,
+        -89.399,
+        0.0
+      ],
+      [
+        318.54,
+        -65.554,
+        10.55
+      ]
+    ],
+    "unpacked": [],
+    "lights": 35
+  },
+  "modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend": {
+    "sha256": "4eede3c43b9338a2e430ac3249949b2bdbfbe4de60e475aad8e9e54faaeed04e",
+    "version": "5.3.1",
+    "objects": 1614,
+    "bounds": [
+      [
+        -179.631,
+        201.397,
+        0.0
+      ],
+      [
+        -133.656,
+        244.165,
+        9.1
+      ]
+    ],
+    "unpacked": [],
+    "lights": 37
+  },
+  "modular/buildings/delta_tau_delta_e06b0b5.blend": {
+    "sha256": "3ba3ae3c7763b8db340bc873bc39a3038d34a43bd679840cfd29994f432ae5dc",
+    "version": "5.3.1",
+    "objects": 91,
+    "bounds": [
+      [
+        312.665,
+        61.06,
+        0.0
+      ],
+      [
+        336.2,
+        104.22,
+        17.39
+      ]
+    ],
+    "unpacked": [],
+    "lights": 48
+  },
+  "modular/buildings/massing_university_church_84b2a1b.blend": {
+    "sha256": "5f3e581710655c24377d687a6fc815c519ced2896abd44ed746354544d64865a",
+    "version": "5.3.1",
+    "objects": 260,
+    "bounds": [
+      [
+        -28.42,
+        -23.61,
+        0.0
+      ],
+      [
+        23.562,
+        21.669,
+        33.62
+      ]
+    ],
+    "unpacked": [],
+    "lights": 16
+  },
+  "modular/buildings/shoemaker_cooperative_2159ea4.blend": {
+    "sha256": "8de3a961fb9b6cbe34cebb9e715b2bc4bd5e0cb5b18ec1d468db82eb0f8e8a73",
+    "version": "5.3.1",
+    "objects": 47,
+    "bounds": [
+      [
+        333.777,
+        -60.648,
+        -2.34
+      ],
+      [
+        358.486,
+        -32.521,
+        11.42
+      ]
+    ],
+    "unpacked": [],
+    "lights": 33
+  },
+  "modular/buildings/zeta_tau_alpha.blend": {
+    "sha256": "c7688a860adfd461254ef022f807e51f0f559f5e33a07a1ba8112d96cdf328a9",
+    "version": "5.3.1",
+    "objects": 1131,
+    "bounds": [
+      [
+        -15.936,
+        -22.532,
+        0.0
+      ],
+      [
+        13.726,
+        23.92,
+        12.59
+      ]
+    ],
+    "unpacked": [],
+    "lights": 4
+  },
+  "modular/buildings/phi_delta_theta_258cddd.blend": {
+    "sha256": "e4798fc67dc3c0f901fe8d32ede947883323895a5ee7178bf7632023d60a6bb6",
+    "version": "5.3.1",
+    "objects": 43,
+    "bounds": [
+      [
+        67.311,
+        -418.065,
+        0.0
+      ],
+      [
+        110.896,
+        -391.445,
+        15.41
+      ]
+    ],
+    "unpacked": [],
+    "lights": 38
+  },
+  "modular/buildings/massing_purdue_lutheran_ministry_5425b3c.blend": {
+    "sha256": "c9fbf8e6a5657672248ea263c290e63f5d22566b7bfb322f098132785071f667",
+    "version": "5.3.1",
+    "objects": 367,
+    "bounds": [
+      [
+        -4.609,
+        -8.95,
+        0.0
+      ],
+      [
+        4.609,
+        7.316,
+        10.005
+      ]
+    ],
+    "unpacked": [],
+    "lights": 18
+  },
+  "modular/buildings/house_860826641_2c90f97.blend": {
+    "sha256": "5943e35a65db71882c3176d9f4a04936fe1d9c308800bf5cd42407187558e332",
+    "version": "5.3.1",
+    "objects": 50,
+    "bounds": [
+      [
+        -20.078,
+        -16.39,
+        0.0
+      ],
+      [
+        20.518,
+        16.265,
+        12.18
+      ]
+    ],
+    "unpacked": [],
+    "lights": 40
+  },
+  "modular/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451.blend": {
+    "sha256": "1f3e5cea6c1dace56652a2cd5c3dde8c1e0a63f19a96f8bc6da1c0e623432236",
+    "version": "5.3.1",
+    "objects": 315,
+    "bounds": [
+      [
+        -342.249,
+        -307.96,
+        -0.001
+      ],
+      [
+        -316.91,
+        -272.577,
+        4.53
+      ]
+    ],
+    "unpacked": [],
+    "lights": 2
+  },
+  "modular/buildings/lilly_hall_e7fc13e.blend": {
+    "sha256": "1ffffb4e59c1d852c03315e7c5ea1d7aa7e32cbe6c77629cb242a64961668ae3",
+    "version": "5.3.1",
+    "objects": 216,
+    "bounds": [
+      [
+        -458.919,
+        -518.082,
+        -0.25
+      ],
+      [
+        -319.067,
+        -402.624,
+        20.35
+      ]
+    ],
+    "unpacked": [],
+    "lights": 204
+  },
+  "modular/buildings/massing_twin_pines_cooperative_8f606f9.blend": {
+    "sha256": "719b61d3b7a0555cca387f9b379277a7c4804eea404c120487b29668701e082f",
+    "version": "5.3.1",
+    "objects": 1573,
+    "bounds": [
+      [
+        -343.275,
+        66.435,
+        0.0
+      ],
+      [
+        -316.753,
+        79.49,
+        10.63
+      ]
+    ],
+    "unpacked": [],
+    "lights": 0
+  },
+  "modular/buildings/hillel_36d2ba1.blend": {
+    "sha256": "bea62bffefd15779e9dee10dac1d95c2d9f2e604c73894c61e0f58cbb9817c97",
+    "version": "5.3.1",
+    "objects": 84,
+    "bounds": [
+      [
+        -338.037,
+        -342.591,
+        -3.12
+      ],
+      [
+        -305.16,
+        -315.488,
+        5.42
+      ]
+    ],
+    "unpacked": [],
+    "lights": 58
+  },
+  "modular/buildings/kappa_delta.blend": {
+    "sha256": "e09f784b2a47519da55935c58de3a86b14bf55b8cec6de6abe15057d2f6d644c",
+    "version": "5.3.1",
+    "objects": 4071,
+    "bounds": [
+      [
+        -21.696,
+        -21.261,
+        0.0
+      ],
+      [
+        20.318,
+        22.344,
+        16.18
+      ]
+    ],
+    "unpacked": [],
+    "lights": 9
+  },
+  "modular/buildings/telecommunications_building_tel_8dfaccf.blend": {
+    "sha256": "afaddef551b5397b3c94e109c7163f91e42b962a77acbc48c448685d36d43d12",
+    "version": "5.3.1",
+    "objects": 45,
+    "bounds": [
+      [
+        -297.452,
+        -163.49,
+        0.0
+      ],
+      [
+        -263.687,
+        -143.274,
+        10.74
+      ]
+    ],
+    "unpacked": [],
+    "lights": 37
+  },
+  "modular/buildings/massing_house_301841249_f827941.blend": {
+    "sha256": "93d339b3f719ede004a5a1fafbe2fb0777ee4560f84ea5cc9611f2cb91ca5e56",
+    "version": "5.3.1",
+    "objects": 1331,
+    "bounds": [
+      [
+        -302.017,
+        217.874,
+        -0.126
+      ],
+      [
+        -270.4,
+        231.992,
+        11.06
+      ]
+    ],
+    "unpacked": [],
+    "lights": 5
+  },
+  "modular/buildings/hansen_life_sciences.blend": {
+    "sha256": "9ecf27859a148883f99d179d4cddd645514f2bcda608a1416dd5214a790864f7",
+    "version": "5.3.1",
+    "objects": 70,
+    "bounds": [
+      [
+        -24.763,
+        -20.863,
+        -4.262
+      ],
+      [
+        37.67,
+        25.257,
+        23.308
+      ]
+    ],
+    "unpacked": [],
+    "lights": 61
+  },
+  "modular/buildings/massing_the_moosehead_lounge_f81529e.blend": {
+    "sha256": "9b4ce1b1f0bbb574a40b26fc2a7f78ea0301260cedd1ca739cb0f1808e2af27d",
+    "version": "5.3.1",
+    "objects": 935,
+    "bounds": [
+      [
+        291.325,
+        145.61,
+        0.0
+      ],
+      [
+        322.181,
+        158.79,
+        8.71
+      ]
+    ],
+    "unpacked": [],
+    "lights": 0
+  },
+  "modular/buildings/hawkins_hall_282335f.blend": {
+    "sha256": "cc14564a0b533d2def3ca7e897cf7924e2857915d964d163636980123b45e771",
+    "version": "5.3.1",
+    "objects": 82,
+    "bounds": [
+      [
+        150.185,
+        -557.422,
+        0.0
+      ],
+      [
+        200.982,
+        -461.202,
+        42.72
+      ]
+    ],
+    "unpacked": [],
+    "lights": 25
+  },
+  "modular/buildings/massing_university_book_store_717bf2c.blend": {
+    "sha256": "6b4a49ab4ad40d48aa9a58c7249e54ff284d7d019f6c50c5a8184fa4d8db4586",
+    "version": "5.3.1",
+    "objects": 3683,
+    "bounds": [
+      [
+        -15.566,
+        -18.615,
+        0.0
+      ],
+      [
+        20.025,
+        23.06,
+        13.055
+      ]
+    ],
+    "unpacked": [],
+    "lights": 33
+  },
+  "modular/buildings/house_301841248_fe939c7.blend": {
+    "sha256": "02289d502c3e0cf021af060b1a5f779470eaa69936ca01fc6a9cb89708d4f091",
+    "version": "5.3.1",
+    "objects": 77,
+    "bounds": [
+      [
+        -297.872,
+        241.555,
+        0.0
+      ],
+      [
+        -271.119,
+        270.919,
+        13.518
+      ]
+    ],
+    "unpacked": [],
+    "lights": 40
+  },
+  "modular/buildings/massing_smith_hall_4c2018f.blend": {
+    "sha256": "2b27290e83364512a3ed0ed5d84cba7be3d98fafd9e31c34274aac6a89906661",
+    "version": "5.3.1",
+    "objects": 353,
+    "bounds": [
+      [
+        -307.505,
+        -483.91,
+        0.0
+      ],
+      [
+        -229.35,
+        -403.065,
+        14.958
+      ]
+    ],
+    "unpacked": [],
+    "lights": 3
+  },
+  "modular/buildings/asian_american_resource_and_cultural_center.blend": {
+    "sha256": "f961fb8948b7cfbc21bad02a01004fa6193a1b0e59a98da459dacd2c55b5a50d",
+    "version": "5.3.1",
+    "objects": 19,
+    "bounds": [
+      [
+        -6.324,
+        -6.093,
+        0.0
+      ],
+      [
+        6.333,
+        6.164,
+        10.06
+      ]
+    ],
+    "unpacked": [],
+    "lights": 15
+  },
+  "modular/buildings/massing_kappa_sigma_c1b36ec.blend": {
+    "sha256": "174f7fc084fa23cd438ad8e728e45be43f270f54efab9b0ffa950ce8b23e0570",
+    "version": "5.3.1",
+    "objects": 2758,
+    "bounds": [
+      [
+        353.681,
+        -155.229,
+        0.0
+      ],
+      [
+        396.285,
+        -131.152,
+        15.73
+      ]
+    ],
+    "unpacked": [],
+    "lights": 5
+  },
+  "modular/buildings/cary_quadrangle_east_cqe_230c813.blend": {
+    "sha256": "a0ccf14c962dab4fe5aca569d7d70dddc7b446d06f7c7a86fdbe79333132f975",
+    "version": "5.3.1",
+    "objects": 108,
+    "bounds": [
+      [
+        -288.213,
+        508.659,
+        -1.83
+      ],
+      [
+        -267.54,
+        596.558,
+        18.45
+      ]
+    ],
+    "unpacked": [],
+    "lights": 98
+  },
+  "modular/buildings/massing_alpha_kappa_lambda_88dda6c.blend": {
+    "sha256": "19adc8921e3863bf3cf893b3c14903bf3b1e5cb4576eb5e2cdc885d92a9542a0",
+    "version": "5.3.1",
+    "objects": 2078,
+    "bounds": [
+      [
+        -403.856,
+        130.439,
+        0.0
+      ],
+      [
+        -377.4,
+        170.54,
+        12.9
+      ]
+    ],
+    "unpacked": [],
+    "lights": 4
+  },
+  "modular/buildings/chi_omega_a9eb08d.blend": {
+    "sha256": "5229e2d553143ea6efaf66b13680836232e3e3b376f90b6e860c02a908f42f37",
+    "version": "5.3.1",
+    "objects": 54,
+    "bounds": [
+      [
+        -337.137,
+        113.555,
+        -0.25
+      ],
+      [
+        -310.734,
+        144.486,
+        15.02
+      ]
+    ],
+    "unpacked": [],
+    "lights": 47
+  },
+  "modular/buildings/massing_house_301840872_582df9d.blend": {
+    "sha256": "331ca90cfc0fc109512e54c0485bde72b366c1334fde828c0c49b1cfe80c8005",
+    "version": "5.3.1",
+    "objects": 687,
+    "bounds": [
+      [
+        -403.033,
+        -1.57,
+        -0.012
+      ],
+      [
+        -369.099,
+        30.026,
+        12.413
+      ]
+    ],
+    "unpacked": [],
+    "lights": 20
+  },
+  "modular/buildings/mackey_arena.blend": {
+    "sha256": "42ac0153bd93f3a9b3eab155a360ecfa976320bf9099731adbc1afc4a5c184bc",
+    "version": "5.3.1",
+    "objects": 111,
+    "bounds": [
+      [
+        -64.241,
+        -73.929,
+        0.0
+      ],
+      [
+        66.033,
+        139.533,
+        28.527
+      ]
+    ],
+    "unpacked": [],
+    "lights": 26
+  },
+  "modular/buildings/massing_whistler_hall_6f6bf8d.blend": {
+    "sha256": "2f495deec21b6d5dfdf8e9fc21d820e90ea6bd87c9c5ccaa65816a214d9a13b2",
+    "version": "5.3.1",
+    "objects": 32,
+    "bounds": [
+      [
+        -21.2,
+        -47.2,
+        0.0
+      ],
+      [
+        23.22,
+        43.39,
+        13.62
+      ]
+    ],
+    "unpacked": [],
+    "lights": 18
+  },
+  "modular/buildings/university_street_parking_garage_pgu_be81bec.blend": {
+    "sha256": "b53e992dfddfde9f0279b5130235cc4067a139d7d311b2ce7804dd1ce60deee1",
+    "version": "5.3.1",
+    "objects": 110,
+    "bounds": [
+      [
+        -42.527,
+        -49.915,
+        0.0
+      ],
+      [
+        41.422,
+        48.001,
+        20.87
+      ]
+    ],
+    "unpacked": [],
+    "lights": 104
+  },
+  "modular/buildings/agricultural_and_biological_engineering_abe.blend": {
+    "sha256": "717223b08fa5a676e04f64148987d83c7943558febfcec530b5a4d0b3edc5af0",
+    "version": "5.3.1",
+    "objects": 39,
+    "bounds": [
+      [
+        -44.768,
+        -33.818,
+        -0.02
+      ],
+      [
+        43.001,
+        34.662,
+        20.322
+      ]
+    ],
+    "unpacked": [],
+    "lights": 26
+  },
+  "modular/buildings/marc_and_sharon_hagle_hall_hagl_071ffd6.blend": {
+    "sha256": "bb223c2462fc90cdbb4bd5abb8dd00d98e1c5ae21b3fa39b3818ad51c9897bac",
+    "version": "5.3.1",
+    "objects": 54,
+    "bounds": [
+      [
+        -451.07,
+        -50.706,
+        -0.38
+      ],
+      [
+        -416.206,
+        -19.821,
+        19.34
+      ]
+    ],
+    "unpacked": [],
+    "lights": 44
+  },
+  "modular/buildings/biochemistry_building.blend": {
+    "sha256": "aba0dbf8dccab56f8bceceeaaaa6e0b3a4aff4d6ac1aa18b3568f5b1f2d5dc9d",
+    "version": "5.3.1",
+    "objects": 30,
+    "bounds": [
+      [
+        -40.964,
+        -32.656,
+        -0.05
+      ],
+      [
+        31.339,
+        43.136,
+        24.1
+      ]
+    ],
+    "unpacked": [],
+    "lights": 25
+  },
+  "modular/buildings/house_301841253_f0b3be3.blend": {
+    "sha256": "8ade6a96978ed8af84641081ffd35797751f22f8560decdf78a56290195b81d3",
+    "version": "5.3.1",
+    "objects": 51,
+    "bounds": [
+      [
+        -297.352,
+        326.135,
+        -3.05
+      ],
+      [
+        -267.672,
+        366.001,
+        13.35
+      ]
+    ],
+    "unpacked": [],
+    "lights": 42
+  },
+  "modular/buildings/bechtel_innovation_design_center_bidc.blend": {
+    "sha256": "3bb9579890347a4e2f3c3f5763842d38de9131ef752e4f78c888cd87c377ef45",
+    "version": "5.3.1",
+    "objects": 27,
+    "bounds": [
+      [
+        -23.5,
+        -22.368,
+        -0.05
+      ],
+      [
+        22.0,
+        21.8,
+        12.35
+      ]
+    ],
+    "unpacked": [],
+    "lights": 22
+  },
+  "modular/buildings/house_301836574_fff1661.blend": {
+    "sha256": "31c027a615e5b0fc0528e53455289fb4d89593e2d2a638409df9b73283867228",
+    "version": "5.3.1",
+    "objects": 67,
+    "bounds": [
+      [
+        -403.134,
+        -116.772,
+        0.0
+      ],
+      [
+        -374.407,
+        -74.641,
+        12.06
+      ]
+    ],
+    "unpacked": [],
+    "lights": 53
+  },
+  "modular/buildings/massing_house_301836568_0fbca0e.blend": {
+    "sha256": "2354ef130bc63a68ce20bada4ddb346e0cf346a76518ca901465044ee026e5c0",
+    "version": "5.3.1",
+    "objects": 32,
+    "bounds": [
+      [
+        -448.752,
+        -190.979,
+        -0.1
+      ],
+      [
+        -410.945,
+        -133.545,
+        13.4
+      ]
+    ],
+    "unpacked": [],
+    "lights": 20
+  },
+  "modular/buildings/islamic_societyof_greater_lafayette_0130012.blend": {
+    "sha256": "0bbe3baeb67ada5c0b81cd0325a064978546fa589953295ee5cf43567099d626",
+    "version": "5.3.1",
+    "objects": 82,
+    "bounds": [
+      [
+        -444.994,
+        -227.322,
+        0.0
+      ],
+      [
+        -418.669,
+        -202.609,
+        9.65
+      ]
+    ],
+    "unpacked": [],
+    "lights": 22
+  },
+  "modular/buildings/rawls_hall.blend": {
+    "sha256": "d49f335c3f0d049b2524866e74283ff6c8fc13f98044fbe15766764cc3192dbf",
+    "version": "5.3.1",
+    "objects": 4055,
+    "bounds": [
+      [
+        -48.154,
+        -27.353,
+        -0.04
+      ],
+      [
+        51.791,
+        25.555,
+        28.0
+      ]
+    ],
+    "unpacked": [],
+    "lights": 16
+  },
+  "modular/buildings/grant_street_parking_garage_pgg_f46c894.blend": {
+    "sha256": "85086e0bbd77cc49ab92f978a014b63ad1b9cdb2c96bcf2cfbb85ef0000c9a7a",
+    "version": "5.3.1",
+    "objects": 143,
+    "bounds": [
+      [
+        295.194,
+        -293.754,
+        -0.28
+      ],
+      [
+        372.452,
+        -189.539,
+        20.31
+      ]
+    ],
+    "unpacked": [],
+    "lights": 99
+  },
+  "modular/buildings/massing_house_301841254_29ab02d.blend": {
+    "sha256": "355448b0e481d7e0ca3fb4788027194930f6f3b1ee1d864539f696316c6d74bb",
+    "version": "5.3.1",
+    "objects": 27,
+    "bounds": [
+      [
+        -299.419,
+        275.334,
+        0.0
+      ],
+      [
+        -269.417,
+        306.517,
+        11.09
+      ]
+    ],
+    "unpacked": [],
+    "lights": 16
+  },
+  "modular/buildings/black_cultural_center.blend": {
+    "sha256": "4551848346f067ab7eb3ead29593b1bc470125020690f38eea9d2009539e93f6",
+    "version": "5.3.1",
+    "objects": 31,
+    "bounds": [
+      [
+        -17.842,
+        -15.669,
+        0.0
+      ],
+      [
+        17.783,
+        14.806,
+        12.15
+      ]
+    ],
+    "unpacked": [],
+    "lights": 27
+  },
+  "modular/buildings/massing_house_301840871_5d1bc06.blend": {
+    "sha256": "ca9c713ad2a8eb857635302b95ed5877eacb7722a481f2ccf2eb803ae6da3d14",
+    "version": "5.3.1",
+    "objects": 32,
+    "bounds": [
+      [
+        -404.02,
+        43.48,
+        -0.022
+      ],
+      [
+        -379.42,
+        83.12,
+        12.64
+      ]
+    ],
+    "unpacked": [],
+    "lights": 22
+  },
+  "modular/buildings/lambert_fieldhouse.blend": {
+    "sha256": "bf9d8bb7281e115a3d56e8e2987e5cb120d7171a316cf11e49d343add7bc5e74",
+    "version": "5.3.1",
+    "objects": 99,
+    "bounds": [
+      [
+        -51.579,
+        -48.988,
+        0.0
+      ],
+      [
+        51.572,
+        47.188,
+        21.608
+      ]
+    ],
+    "unpacked": [],
+    "lights": 93
+  },
+  "modular/buildings/massing_honors_college_and_residences_south_c663781.blend": {
+    "sha256": "5d8bf4238f2fa762de2070eb62884ea0b461fab6d698581766f53813d05be720",
+    "version": "5.3.1",
+    "objects": 31,
+    "bounds": [
+      [
+        -507.413,
+        -231.799,
+        -0.06
+      ],
+      [
+        -470.233,
+        -126.589,
+        28.42
+      ]
+    ],
+    "unpacked": [],
+    "lights": 24
+  },
+  "modular/buildings/baptist_student_foundation_c3d8114.blend": {
+    "sha256": "0fb322a3b73d85d8a0f3bb82fa16145641cb2011e6764697904e1402b99a5d01",
+    "version": "5.3.1",
+    "objects": 48,
+    "bounds": [
+      [
+        -446.429,
+        -113.493,
+        -1.85
+      ],
+      [
+        -420.247,
+        -88.297,
+        6.82
+      ]
+    ],
+    "unpacked": [],
+    "lights": 19
+  },
+  "modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend": {
+    "sha256": "be93161e79e40f066615f1c3009fd8849c2abc5e647350314262006f90f7c270",
+    "version": "5.3.1",
+    "objects": 47,
+    "bounds": [
+      [
+        -552.597,
+        -120.061,
+        -0.04
+      ],
+      [
+        -473.322,
+        -20.592,
+        28.756
+      ]
+    ],
+    "unpacked": [],
+    "lights": 34
+  },
+  "modular/buildings/cary_quadrangle_south_cqs_7ee2283.blend": {
+    "sha256": "862abeddd94f8537e1705f2da3ce4492463cf18311ffbe4a1f85b829ae43073d",
+    "version": "5.3.1",
+    "objects": 165,
+    "bounds": [
+      [
+        -447.578,
+        477.235,
+        0.0
+      ],
+      [
+        -277.602,
+        525.793,
+        22.1
+      ]
+    ],
+    "unpacked": [],
+    "lights": 149
+  },
+  "modular/buildings/massing_house_301841251_8a9a05b.blend": {
+    "sha256": "ce96d7d6f0446eeb280be5bd43a7ab900b825b83d841f4cd4d624104d1492498",
+    "version": "5.3.1",
+    "objects": 23,
+    "bounds": [
+      [
+        -16.741,
+        -28.16,
+        -0.04
+      ],
+      [
+        14.208,
+        8.764,
+        13.66
+      ]
+    ],
+    "unpacked": [],
+    "lights": 18
+  },
+  "modular/buildings/house_301838781_891384f.blend": {
+    "sha256": "2e6261730105e50f9610dd830fe07c4a44dfe896ae70d182630df9a992b2e02e",
+    "version": "5.3.1",
+    "objects": 59,
+    "bounds": [
+      [
+        -13.028,
+        -24.988,
+        -2.77
+      ],
+      [
+        16.374,
+        16.78,
+        13.18
+      ]
+    ],
+    "unpacked": [],
+    "lights": 51
+  },
+  "modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend": {
+    "sha256": "6ab88f34f96e7b1b28aeb84d24fb266724ddc75b79b38f7e69b69cac47e49b76",
+    "version": "5.3.1",
+    "objects": 23,
+    "bounds": [
+      [
+        420.889,
+        28.302,
+        -0.06
+      ],
+      [
+        459.63,
+        67.922,
+        21.55
+      ]
+    ],
+    "unpacked": [],
+    "lights": 16
+  },
+  "modular/buildings/mcdonald_s_ab77b70.blend": {
+    "sha256": "3981c0d169fc27699b7f369274a2eb76724c2c6bb99777928bb306a9f0b92a94",
+    "version": "5.3.1",
+    "objects": 34,
+    "bounds": [
+      [
+        29.215,
+        390.187,
+        0.0
+      ],
+      [
+        61.948,
+        419.161,
+        6.89
+      ]
+    ],
+    "unpacked": [],
+    "lights": 27
+  },
+  "modular/buildings/massing_windsor_halls_80aeb51.blend": {
+    "sha256": "156f578bdb31fae9452478fcf26acf20cd6e877d33392e2f1a0670754fbc1e70",
+    "version": "5.3.1",
+    "objects": 316,
+    "bounds": [
+      [
+        -91.657,
+        -71.869,
+        0.0
+      ],
+      [
+        55.65,
+        80.337,
+        20.6
+      ]
+    ],
+    "unpacked": [],
+    "lights": 59
+  },
+  "modular/buildings/frieda_parker_hall.blend": {
+    "sha256": "36c99a418d78fe99f1d7905d7a347f4af456734ae7f09c21032e13880de9828b",
+    "version": "5.3.1",
+    "objects": 666,
+    "bounds": [
+      [
+        -35.46,
+        -49.692,
+        -0.24
+      ],
+      [
+        27.4,
+        49.702,
+        25.28
+      ]
+    ],
+    "unpacked": [],
+    "lights": 123
+  },
+  "modular/buildings/massing_house_301840870_c45a5f4.blend": {
+    "sha256": "1735ded72655197cc60e262fea64e5e4402bed97afd16ba84475995929c67d1c",
+    "version": "5.3.1",
+    "objects": 467,
+    "bounds": [
+      [
+        -449.925,
+        41.438,
+        -1.79
+      ],
+      [
+        -407.926,
+        91.921,
+        15.26
+      ]
+    ],
+    "unpacked": [],
+    "lights": 68
+  },
+  "modular/buildings/horticulture_building.blend": {
+    "sha256": "7cfd3e49825d510f55807abc6bb0d77e89fa91e214f994a8b1163dd16d9e714b",
+    "version": "5.3.1",
+    "objects": 133,
+    "bounds": [
+      [
+        -33.231,
+        -22.413,
+        0.0
+      ],
+      [
+        33.277,
+        21.746,
+        17.5
+      ]
+    ],
+    "unpacked": [],
+    "lights": 62
+  },
+  "modular/buildings/life_science_plant_and_soils_laboratory.blend": {
+    "sha256": "6ace6b3ec030619d9a576b17ee5f8cdebfee50aed97153935a2fee8ec9d563bf",
+    "version": "5.3.1",
+    "objects": 79,
+    "bounds": [
+      [
+        -34.785,
+        -17.919,
+        -3.63
+      ],
+      [
+        33.445,
+        17.947,
+        10.44
+      ]
+    ],
+    "unpacked": [],
+    "lights": 16
+  },
+  "modular/buildings/alpha_chi_rho_0cb591a.blend": {
+    "sha256": "e8a6f92baaf2979d113aa1e05983b33db4d0f7a28e7b0a9630dee536ab185d59",
+    "version": "5.3.1",
+    "objects": 51,
+    "bounds": [
+      [
+        -504.725,
+        -277.226,
+        -2.75
+      ],
+      [
+        -473.88,
+        -246.013,
+        12.46
+      ]
+    ],
+    "unpacked": [],
+    "lights": 41
+  },
+  "modular/buildings/massing_house_301841252_e4f8f05.blend": {
+    "sha256": "69f27acbfa78842d881cb581560368f21b6fa5e79e15426542911fdd9e5e8bbc",
+    "version": "5.3.1",
+    "objects": 35,
+    "bounds": [
+      [
+        -286.286,
+        381.96,
+        -0.18
+      ],
+      [
+        -269.334,
+        425.32,
+        13.33
+      ]
+    ],
+    "unpacked": [],
+    "lights": 25
+  },
+  "modular/buildings/farmhouse_fraternity_purdue_chapter_0b8908b.blend": {
+    "sha256": "626d9c2f10d9fe2e0bb5d13c2a0af8d989b84b05a55b18b886b396ad8d3f8c0e",
+    "version": "5.3.1",
+    "objects": 83,
+    "bounds": [
+      [
+        -508.388,
+        -339.048,
+        -3.25
+      ],
+      [
+        -476.84,
+        -299.744,
+        16.36
+      ]
+    ],
+    "unpacked": [],
+    "lights": 78
+  },
+  "modular/buildings/winifred_parker_hall.blend": {
+    "sha256": "83f78520c3d34748324a5817ab9691201d2a766b755131fcaba58a485a0971fc",
+    "version": "5.3.1",
+    "objects": 145,
+    "bounds": [
+      [
+        -53.2,
+        -39.932,
+        -0.04
+      ],
+      [
+        8.25,
+        52.752,
+        21.26
+      ]
+    ],
+    "unpacked": [],
+    "lights": 33
+  },
+  "modular/buildings/lyles_porter_hall.blend": {
+    "sha256": "3202fe2495cc3e1348a73f13493d2e7bff26e9d9ece1319c01acb9a3556d74fe",
+    "version": "5.3.1",
+    "objects": 57,
+    "bounds": [
+      [
+        -45.701,
+        -35.355,
+        0.0
+      ],
+      [
+        46.266,
+        34.827,
+        16.45
+      ]
+    ],
+    "unpacked": [],
+    "lights": 51
+  },
+  "modular/buildings/massing_house_301841250_d63b09a.blend": {
+    "sha256": "34f2413bac1608cb8daf9c7735bc09ec0d1813090eac89522789961d477fb0c1",
+    "version": "5.3.1",
+    "objects": 3111,
+    "bounds": [
+      [
+        -343.089,
+        375.6,
+        -0.05
+      ],
+      [
+        -311.2,
+        422.79,
+        14.88
+      ]
+    ],
+    "unpacked": [],
+    "lights": 18
+  },
+  "modular/buildings/young_hall_yong_cae1b95.blend": {
+    "sha256": "388793cf831b30b2dc2f8b98800540e770f8a29c0036c3412d5b29c430d0fb87",
+    "version": "5.3.1",
+    "objects": 113,
+    "bounds": [
+      [
+        241.626,
+        -564.597,
+        0.0
+      ],
+      [
+        274.346,
+        -442.437,
+        34.7
+      ]
+    ],
+    "unpacked": [],
+    "lights": 95
+  },
+  "modular/buildings/dauch_alumni_center.blend": {
+    "sha256": "ffe76922059dc561c7ffb1f0128ffef7b5409086b71b1e1f2c5208616604d3d1",
+    "version": "5.3.1",
+    "objects": 868,
+    "bounds": [
+      [
+        -30.651,
+        -19.972,
+        0.0
+      ],
+      [
+        30.004,
+        18.552,
+        15.799
+      ]
+    ],
+    "unpacked": [],
+    "lights": 27
+  },
+  "modular/buildings/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend": {
+    "sha256": "93d506da98a3e49504d3f82510742ae77a83fa4d2cac2bb34482ad1059a64e0d",
+    "version": "5.3.1",
+    "objects": 70,
+    "bounds": [
+      [
+        -181.904,
+        -681.878,
+        0.0
+      ],
+      [
+        -121.722,
+        -611.272,
+        20.92
+      ]
+    ],
+    "unpacked": [],
+    "lights": 55
+  },
+  "modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend": {
+    "sha256": "10050d9bcdd0e9c2019dc04dc1981b72c5e0d967d112d2fdcf93e0a9546b44ae",
+    "version": "5.3.1",
+    "objects": 235,
+    "bounds": [
+      [
+        -157.851,
+        -699.744,
+        0.0
+      ],
+      [
+        -136.674,
+        -682.07,
+        4.964
+      ]
+    ],
+    "unpacked": [],
+    "lights": 8
+  },
+  "modular/buildings/house_301840869_1b80ace.blend": {
+    "sha256": "30892a7ce3ac24e8e6da384adc018bb40269042a5ddec8442603366a751915e5",
+    "version": "5.3.1",
+    "objects": 60,
+    "bounds": [
+      [
+        -510.44,
+        162.059,
+        -2.35
+      ],
+      [
+        -479.919,
+        202.439,
+        12.82
+      ]
+    ],
+    "unpacked": [],
+    "lights": 53
+  },
+  "modular/buildings/delta_chi.blend": {
+    "sha256": "aeecbc1b97044d00fb1fffa1b033e318470da3512b3f6ab3dc7d09dcdd04163c",
+    "version": "5.3.1",
+    "objects": 737,
+    "bounds": [
+      [
+        -13.783,
+        -18.874,
+        -0.03
+      ],
+      [
+        14.723,
+        23.34,
+        12.835
+      ]
+    ],
+    "unpacked": [],
+    "lights": 23
+  },
+  "modular/buildings/wiley_dining_court_wdct_8a6c669.blend": {
+    "sha256": "dc6512807a3b3353fe6b7864363c07cb322b093f93c4c77212702f6570b21a09",
+    "version": "5.3.1",
+    "objects": 61,
+    "bounds": [
+      [
+        -40.67,
+        -22.25,
+        0.0
+      ],
+      [
+        41.14,
+        24.45,
+        10.81
+      ]
+    ],
+    "unpacked": [],
+    "lights": 32
+  },
+  "modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend": {
+    "sha256": "437a354c1a08e16e8073b2101d5657dcdd1f4fa600024a4d3423a5e721543d59",
+    "version": "5.3.1",
+    "objects": 1188,
+    "bounds": [
+      [
+        -47.215,
+        -61.861,
+        0.0
+      ],
+      [
+        47.547,
+        61.09,
+        7.538
+      ]
+    ],
+    "unpacked": [],
+    "lights": 20
+  },
+  "modular/buildings/fuse_39cf4b5.blend": {
+    "sha256": "41858a125d90e1993ed3bad1fedbfa6f4334dcf4c30141549450f1c34ba3b41e",
+    "version": "5.3.1",
+    "objects": 141,
+    "bounds": [
+      [
+        -109.295,
+        558.933,
+        -6.52
+      ],
+      [
+        -22.138,
+        644.279,
+        24.65
+      ]
+    ],
+    "unpacked": [],
+    "lights": 135
+  },
+  "modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend": {
+    "sha256": "11a3825b78c439bc76bb6aefe5c1cbcc4075efc3e8f56e7f826a59f9ef2737ef",
+    "version": "5.3.1",
+    "objects": 3035,
+    "bounds": [
+      [
+        -456.482,
+        514.188,
+        -1.88
+      ],
+      [
+        -438.377,
+        601.45,
+        18.623
+      ]
+    ],
+    "unpacked": [],
+    "lights": 28
+  },
+  "modular/buildings/wiley_hall.blend": {
+    "sha256": "46cbb0f3ba43567126b66cc2b12e2c10c1a82b1d1096facafa468baedec98d49",
+    "version": "5.3.1",
+    "objects": 266,
+    "bounds": [
+      [
+        -195.142,
+        -59.696,
+        -1.15
+      ],
+      [
+        -100.612,
+        59.773,
+        11.06
+      ]
+    ],
+    "unpacked": [],
+    "lights": 150
+  },
+  "modular/buildings/massing_von_s_d207e41.blend": {
+    "sha256": "0c27e7fbc2d23458053aa0a8be539400180063ab58d09baf98892599257e863a",
+    "version": "5.3.1",
+    "objects": 873,
+    "bounds": [
+      [
+        388.52,
+        -417.018,
+        0.0
+      ],
+      [
+        435.188,
+        -387.769,
+        13.52
+      ]
+    ],
+    "unpacked": [],
+    "lights": 14
+  },
+  "modular/buildings/hi_vine_dbdf0c5.blend": {
+    "sha256": "3e0a3c86d83a39499b892a9ea41a79213e115916628616fa8355255e2acdbecd",
+    "version": "5.3.1",
+    "objects": 245,
+    "bounds": [
+      [
+        481.493,
+        -172.14,
+        0.0
+      ],
+      [
+        525.165,
+        -89.68,
+        19.7
+      ]
+    ],
+    "unpacked": [],
+    "lights": 229
+  },
+  "modular/buildings/massing_house_301840865_cbf7de2.blend": {
+    "sha256": "f5213b048e3000957fe684a30fb0de827e2b9574406b7287263be604e0407376",
+    "version": "5.3.1",
+    "objects": 995,
+    "bounds": [
+      [
+        -16.506,
+        -20.078,
+        0.0
+      ],
+      [
+        18.33,
+        18.581,
+        12.087
+      ]
+    ],
+    "unpacked": [],
+    "lights": 53
+  },
+  "modular/buildings/house_301837281_58ead22.blend": {
+    "sha256": "f8301a72c23794babc165a621bf7dfd593375578d921818959ddade15f922a78",
+    "version": "5.3.1",
+    "objects": 840,
+    "bounds": [
+      [
+        -447.989,
+        380.786,
+        -3.27
+      ],
+      [
+        -415.733,
+        425.722,
+        12.42
+      ]
+    ],
+    "unpacked": [],
+    "lights": 77
+  },
+  "modular/buildings/krach_leadership_center.blend": {
+    "sha256": "17b1cb39be2ec7cb4bf6ab2048fa655d4d1a37a957c08c5d268e27efbc62821b",
+    "version": "5.3.1",
+    "objects": 990,
+    "bounds": [
+      [
+        -42.237,
+        -42.237,
+        -1.425
+      ],
+      [
+        42.237,
+        42.237,
+        25.11
+      ]
+    ],
+    "unpacked": [],
+    "lights": 32
+  },
+  "modular/buildings/shealy_frances_m_residence_hall_a210e50.blend": {
+    "sha256": "154939095e44b23332aaf3fbfe83a03a44f2563abc02257adedd89118c671b57",
+    "version": "5.3.1",
+    "objects": 151,
+    "bounds": [
+      [
+        -629.054,
+        -171.202,
+        -2.62
+      ],
+      [
+        -561.505,
+        -128.176,
+        19.66
+      ]
+    ],
+    "unpacked": [],
+    "lights": 141
+  },
+  "modular/buildings/tarkington_hall.blend": {
+    "sha256": "22276da6d9926a374c547af5476e4dce1de110495991a556a92534c7e2b1a69a",
+    "version": "5.3.1",
+    "objects": 1635,
+    "bounds": [
+      [
+        -52.299,
+        -54.626,
+        0.0
+      ],
+      [
+        46.54,
+        64.49,
+        12.35
+      ]
+    ],
+    "unpacked": [],
+    "lights": 0
+  },
+  "modular/buildings/latino_cultural_center_lcc_9cc71b3.blend": {
+    "sha256": "1bad0da3204ee5ed2b1e2b82cf4d6d695a45c090c574918fcba59e97a0abde50",
+    "version": "5.3.1",
+    "objects": 21,
+    "bounds": [
+      [
+        -345.453,
+        172.752,
+        0.0
+      ],
+      [
+        -324.295,
+        185.72,
+        8.06
+      ]
+    ],
+    "unpacked": [],
+    "lights": 10
+  },
+  "modular/buildings/purdue_drug_discovery_facility_fc72a4a.blend": {
+    "sha256": "b6649adad9f6e325f10de587239dcb4b4769caf7c4c2d06503bccb3c0af8d4f9",
+    "version": "5.3.1",
+    "objects": 87,
+    "bounds": [
+      [
+        -22.57,
+        -26.23,
+        0.0
+      ],
+      [
+        20.612,
+        25.316,
+        20.28
+      ]
+    ],
+    "unpacked": [],
+    "lights": 77
+  },
+  "modular/buildings/duhme_ophelia_residence_hall_1bb4e9c.blend": {
+    "sha256": "e7068518fdb30e3ae500045ae52ff02edb22695364780d33195010fa7f71e4a9",
+    "version": "5.3.1",
+    "objects": 170,
+    "bounds": [
+      [
+        -629.161,
+        -223.189,
+        -1.49
+      ],
+      [
+        -561.082,
+        -183.77,
+        18.72
+      ]
+    ],
+    "unpacked": [],
+    "lights": 165
+  },
+  "modular/buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend": {
+    "sha256": "e782763fa17583c5b4d9c9cd6da3b577ea52946828e8bcc6ec58b30561b596f0",
+    "version": "5.3.1",
+    "objects": 54,
+    "bounds": [
+      [
+        -657.415,
+        -610.407,
+        -0.198
+      ],
+      [
+        -569.995,
+        -549.968,
+        19.95
+      ]
+    ],
+    "unpacked": [],
+    "lights": 41
+  },
+  "modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend": {
+    "sha256": "32c0fbf07b8094e91298aed88a6e5acf395fd2b14db3edd7399f67417591a017",
+    "version": "5.3.1",
+    "objects": 70,
+    "bounds": [
+      [
+        -793.394,
+        16.344,
+        -0.012
+      ],
+      [
+        -691.484,
+        209.63,
+        17.76
+      ]
+    ],
+    "unpacked": [],
+    "lights": 41
+  },
+  "modular/buildings/henni_s_hair_shop_57f732b.blend": {
+    "sha256": "fc3a3e79c8a57d4c93f1c5ab422238366940e35a42488c04f5ee65a3dc5f3059",
+    "version": "5.3.1",
+    "objects": 23,
+    "bounds": [
+      [
+        462.097,
+        -309.902,
+        0.0
+      ],
+      [
+        475.715,
+        -302.483,
+        9.638
+      ]
+    ],
+    "unpacked": [],
+    "lights": 13
+  },
+  "modular/buildings/maclure_cooperative.blend": {
+    "sha256": "2c1a3ff561099cd09b151c8d85f5ea7d991a6a86bfdbf9435a9ea06e05bcb917",
+    "version": "5.3.1",
+    "objects": 38,
+    "bounds": [
+      [
+        -7.5,
+        -14.2,
+        -2.172
+      ],
+      [
+        7.2,
+        10.5,
+        13.145
+      ]
+    ],
+    "unpacked": [],
+    "lights": 26
+  },
+  "modular/buildings/ray_w_herrick_laboratories.blend": {
+    "sha256": "ad06bd364f751862130df3a398a1d810d1068c0360400e8dc3eba4504af3b871",
+    "version": "5.3.1",
+    "objects": 56,
+    "bounds": [
+      [
+        -23.16,
+        -39.03,
+        0.0
+      ],
+      [
+        23.16,
+        39.03,
+        16.67
+      ]
+    ],
+    "unpacked": [],
+    "lights": 29
+  },
+  "modular/buildings/house_1089875810_8c9b95d.blend": {
+    "sha256": "03d94a440679d5c379fe9d3c1f46408e12ffa28659874bd8513793f64942d21e",
+    "version": "5.3.1",
+    "objects": 177,
+    "bounds": [
+      [
+        -109.627,
+        672.243,
+        -2.38
+      ],
+      [
+        -90.727,
+        702.207,
+        13.45
+      ]
+    ],
+    "unpacked": [],
+    "lights": 42
+  },
+  "modular/buildings/ross_ade.blend": {
+    "sha256": "da8334abb05bd88e731cb8a6e05d702a7ef4dff6e6f035ad290d5908bbfe725d",
+    "version": "5.3.1",
+    "objects": 76,
+    "bounds": [
+      [
+        -113.333,
+        -152.843,
+        0.0
+      ],
+      [
+        128.182,
+        132.826,
+        46.54
+      ]
+    ],
+    "unpacked": [],
+    "lights": 63
+  },
+  "modular/buildings/jimmy_john_s_12edba1.blend": {
+    "sha256": "b8579085f9689a74221a6676dc2dc3aa6d0bdb35ec39bd4a400ece2f60084eaf",
+    "version": "5.3.1",
+    "objects": 24,
+    "bounds": [
+      [
+        441.121,
+        -411.675,
+        0.0
+      ],
+      [
+        457.98,
+        -389.526,
+        5.619
+      ]
+    ],
+    "unpacked": [],
+    "lights": 14
+  },
+  "modular/buildings/veterinary_pathology_building_48b5a5b.blend": {
+    "sha256": "5364796e032ed8ef565384ddd2045f7844db4d88f60afab3d0a9355686786e67",
+    "version": "5.3.1",
+    "objects": 85,
+    "bounds": [
+      [
+        -19.92,
+        -24.427,
+        0.0
+      ],
+      [
+        35.241,
+        20.613,
+        15.37
+      ]
+    ],
+    "unpacked": [],
+    "lights": 76
+  },
+  "modular/buildings/creighton_hall_of_animal_sciences_crtn_a88d450.blend": {
+    "sha256": "f3b9237f311b4423b131944480a6da17e97f656cb8ca64c4f4fb1b9ec55489e0",
+    "version": "5.3.1",
+    "objects": 131,
+    "bounds": [
+      [
+        -486.927,
+        -690.789,
+        0.0
+      ],
+      [
+        -386.887,
+        -650.886,
+        20.3
+      ]
+    ],
+    "unpacked": [],
+    "lights": 126
+  },
+  "modular/buildings/wood_street_garage_pgw_2fa056e.blend": {
+    "sha256": "1bee0b6f720acf369beae759f5e900edf71851edac51ea4bfd74424c0d561c88",
+    "version": "5.3.1",
+    "objects": 131,
+    "bounds": [
+      [
+        -19.393,
+        -60.447,
+        0.0
+      ],
+      [
+        19.419,
+        60.457,
+        27.95
+      ]
+    ],
+    "unpacked": [],
+    "lights": 121
+  },
+  "modular/buildings/campus_edge_343e3d8.blend": {
+    "sha256": "9cd877986e70295aadee6648d032a3182c37eba9a9146340dc53cce42559bd25",
+    "version": "5.3.1",
+    "objects": 410,
+    "bounds": [
+      [
+        387.845,
+        -583.045,
+        -0.22
+      ],
+      [
+        434.711,
+        -485.537,
+        38.8
+      ]
+    ],
+    "unpacked": [],
+    "lights": 349
+  },
+  "modular/buildings/herrick_laboratories_2138103.blend": {
+    "sha256": "a9f8f4a014bd5ce8df9ff4cb926d22694a6b1bb41849faed18fc3baaad055819",
+    "version": "5.3.1",
+    "objects": 37,
+    "bounds": [
+      [
+        -651.825,
+        -536.265,
+        0.0
+      ],
+      [
+        -573.23,
+        -452.47,
+        14.55
+      ]
+    ],
+    "unpacked": [],
+    "lights": 28
+  },
+  "modular/buildings/harrison_street_parking_garage_823c7d2.blend": {
+    "sha256": "2570c5ad5575fb0e494eb830c78c74b0b0ab05df5b50b578c6b314f7567385db",
+    "version": "5.3.1",
+    "objects": 159,
+    "bounds": [
+      [
+        -362.698,
+        -749.285,
+        -3.54
+      ],
+      [
+        -303.154,
+        -662.654,
+        19.87
+      ]
+    ],
+    "unpacked": [],
+    "lights": 88
+  },
+  "modular/buildings/national_soil_erosion_laboratory.blend": {
+    "sha256": "ac46ea3c5781ef34386670dee5acb50ff78cfe69d8d68544eb3670db3e1950dc",
+    "version": "5.3.1",
+    "objects": 33,
+    "bounds": [
+      [
+        -32.46,
+        -25.587,
+        0.0
+      ],
+      [
+        32.464,
+        25.587,
+        13.1
+      ]
+    ],
+    "unpacked": [],
+    "lights": 25
+  },
+  "modular/buildings/owen_hall.blend": {
+    "sha256": "100313f1d1ef1aa3e57631ccccdbf7465557b0c9ecee824bab7c001f9dbaa944",
+    "version": "5.3.1",
+    "objects": 524,
+    "bounds": [
+      [
+        -51.279,
+        -53.527,
+        -1.25
+      ],
+      [
+        43.666,
+        55.714,
+        11.0
+      ]
+    ],
+    "unpacked": [],
+    "lights": 511
+  },
+  "modular/buildings/chauncey_cooperative_fid805.blend": {
+    "sha256": "53212086b4e5468ee9d069cbfb9381026fc45402eeb6a65d474f1c0f46274de3",
+    "version": "5.3.1",
+    "objects": 36,
+    "bounds": [
+      [
+        -12.15,
+        -7.92,
+        0.0
+      ],
+      [
+        12.4,
+        4.25,
+        12.46
+      ]
+    ],
+    "unpacked": [],
+    "lights": 20
+  },
+  "modular/buildings/slayter_center_for_performing_arts_f45259b.blend": {
+    "sha256": "bac38612536fb3b7c1afe4b6f09d13fddce53a472a3304920ef444f279612ca0",
+    "version": "5.3.1",
+    "objects": 36,
+    "bounds": [
+      [
+        -782.576,
+        474.121,
+        0.0
+      ],
+      [
+        -729.154,
+        525.505,
+        25.4
+      ]
+    ],
+    "unpacked": [],
+    "lights": 21
+  },
+  "modular/buildings/hanley_hall_c8a4551.blend": {
+    "sha256": "ea81f4c7aca49a11c5bf1b49d2ca01d7f3f1aea1cb2b19b9259f09e1b896c5c6",
+    "version": "5.3.1",
+    "objects": 88,
+    "bounds": [
+      [
+        -805.793,
+        -318.567,
+        0.0
+      ],
+      [
+        -752.84,
+        -278.571,
+        15.763
+      ]
+    ],
+    "unpacked": [],
+    "lights": 78
+  },
+  "modular/buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab.blend": {
+    "sha256": "4eb5164dd0a37b6a22691df86d7796e46b1ff51825a06026369a8fc590413bd1",
+    "version": "5.3.1",
+    "objects": 82,
+    "bounds": [
+      [
+        -662.614,
+        -721.414,
+        -0.18
+      ],
+      [
+        -607.858,
+        -651.874,
+        20.75
+      ]
+    ],
+    "unpacked": [],
+    "lights": 70
+  },
+  "modular/buildings/brees_student_athletic_academic_center.blend": {
+    "sha256": "6b327329a8a1fb301a1ce8f4242200cf8bd4a3d68497099b89d62a561faeb16d",
+    "version": "5.3.1",
+    "objects": 58,
+    "bounds": [
+      [
+        -38.286,
+        -38.746,
+        0.0
+      ],
+      [
+        40.141,
+        41.0,
+        16.8
+      ]
+    ],
+    "unpacked": [],
+    "lights": 46
+  },
+  "modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend": {
+    "sha256": "125553182bf0fef2f65c6e3a0ffadf254f97f78f2b9d9cb9fb58ef0250ad52b1",
+    "version": "5.3.1",
+    "objects": 60,
+    "bounds": [
+      [
+        -8.515,
+        -21.44,
+        -0.22
+      ],
+      [
+        9.314,
+        21.422,
+        6.902
+      ]
+    ],
+    "unpacked": [],
+    "lights": 42
+  },
+  "modular/buildings/massing_mann_hall_2b4ebda.blend": {
+    "sha256": "84e76ae2352f7b4b918ac22f76556d796f7cb19d4965c771d622cacb2611794b",
+    "version": "5.3.1",
+    "objects": 216,
+    "bounds": [
+      [
+        -780.81,
+        -519.228,
+        0.0
+      ],
+      [
+        -746.158,
+        -455.625,
+        15.456
+      ]
+    ],
+    "unpacked": [],
+    "lights": 32
+  },
+  "modular/buildings/burton_morgan_center.blend": {
+    "sha256": "94973ec004b636ca367b1a72d197f0997f82b9d7317db52069c43fd5e95e261c",
+    "version": "5.3.1",
+    "objects": 146,
+    "bounds": [
+      [
+        -23.2,
+        -33.0,
+        -0.045
+      ],
+      [
+        17.5,
+        32.0,
+        11.66
+      ]
+    ],
+    "unpacked": [],
+    "lights": 56
+  },
+  "modular/buildings/unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend": {
+    "sha256": "8f2e4b5aaf5045089e830fe77fc6567acc2d6c47ce454c1310345dd4aadd1446",
+    "version": "5.3.1",
+    "objects": 63,
+    "bounds": [
+      [
+        358.165,
+        708.812,
+        0.0
+      ],
+      [
+        418.905,
+        756.956,
+        10.385
+      ]
+    ],
+    "unpacked": [],
+    "lights": 52
+  },
+  "modular/buildings/massing_purdue_police_department_19f467e.blend": {
+    "sha256": "3de1861fb6b3862b11f883c7ce37a6f0b490ca80c9e5ba5299a518fea5e80ba1",
+    "version": "5.3.1",
+    "objects": 51,
+    "bounds": [
+      [
+        -745.23,
+        -603.844,
+        -3.18
+      ],
+      [
+        -700.46,
+        -536.417,
+        5.495
+      ]
+    ],
+    "unpacked": [],
+    "lights": 40
+  },
+  "modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend": {
+    "sha256": "132a6905de49bff4df2a17c51d3aec45be8e50cc5cb5d47c904f68f875b00ab5",
+    "version": "5.3.1",
+    "objects": 1136,
+    "bounds": [
+      [
+        -92.5,
+        -105.0,
+        -5.002
+      ],
+      [
+        92.5,
+        105.0,
+        12.39
+      ]
+    ],
+    "unpacked": [],
+    "lights": 31
+  },
+  "modular/buildings/massing_animal_holding_facility_4733f46.blend": {
+    "sha256": "5f3da81dd4cc39565226ee52fa2a82e2a876458bbf6736923157e3719426bc1d",
+    "version": "5.3.1",
+    "objects": 79,
+    "bounds": [
+      [
+        -68.097,
+        -1032.297,
+        -0.24
+      ],
+      [
+        -21.876,
+        -953.838,
+        7.495
+      ]
+    ],
+    "unpacked": [],
+    "lights": 54
+  },
+  "modular/buildings/smalley_center_1902608.blend": {
+    "sha256": "b0214ac6b6a92ebb97cca7627249a8f8ea7f73c16d5e0e2b768aa22ac419da12",
+    "version": "5.3.1",
+    "objects": 75,
+    "bounds": [
+      [
+        -831.765,
+        -56.484,
+        0.0
+      ],
+      [
+        -786.098,
+        -23.822,
+        8.29
+      ]
+    ],
+    "unpacked": [],
+    "lights": 68
+  },
+  "modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend": {
+    "sha256": "dd42a96a6c74b4eded0c73045617574f5f3059262b9366c98b3baddccb9cf45e",
+    "version": "5.3.1",
+    "objects": 215,
+    "bounds": [
+      [
+        -875.237,
+        -317.029,
+        -0.1
+      ],
+      [
+        -837.754,
+        -242.495,
+        23.996
+      ]
+    ],
+    "unpacked": [],
+    "lights": 203
+  },
+  "modular/buildings/meredith_hall_4bb4188.blend": {
+    "sha256": "fd7fdbe79dbe2ea626c4f0e79fb7637196bee78eecb4a044c18d1a65a2815177",
+    "version": "5.3.1",
+    "objects": 457,
+    "bounds": [
+      [
+        -866.8,
+        -171.468,
+        -0.2
+      ],
+      [
+        -766.199,
+        -70.508,
+        17.38
+      ]
+    ],
+    "unpacked": [],
+    "lights": 434
+  },
+  "modular/buildings/massing_earhart_hall_0f14209.blend": {
+    "sha256": "9e11c7296230218556ce242da19bedc0b7293cad396e6315c8622b362034c05b",
+    "version": "5.3.1",
+    "objects": 97,
+    "bounds": [
+      [
+        -1001.072,
+        -213.958,
+        -0.14
+      ],
+      [
+        -907.932,
+        -135.791,
+        26.63
+      ]
+    ],
+    "unpacked": [],
+    "lights": 90
+  },
+  "modular/buildings/birck_nanotechnology_center.blend": {
+    "sha256": "40544c277087fa8d43474c65aab81bfe348263ee02a15f7345337b350fd64987",
+    "version": "5.3.1",
+    "objects": 115,
+    "bounds": [
+      [
+        -120.0,
+        -120.0,
+        -0.625
+      ],
+      [
+        120.0,
+        120.0,
+        16.0
+      ]
+    ],
+    "unpacked": [],
+    "lights": 3
+  },
+  "modular/buildings/massing_turf_recreation_exercise_center_9622f45.blend": {
+    "sha256": "bbc979bfc245c6ae6ad45921f92890084e7e32604ca252bff563255e7213a9c3",
+    "version": "5.3.1",
+    "objects": 49,
+    "bounds": [
+      [
+        -924.233,
+        83.808,
+        0.0
+      ],
+      [
+        -871.768,
+        163.184,
+        14.48
+      ]
+    ],
+    "unpacked": [],
+    "lights": 27
+  },
+  "modular/buildings/animal_disease_diagnostic_laboratory.blend": {
+    "sha256": "38deaf1bf061ed5477a1a33df7d1a4f7d371311c573ae034fbae3d761f025262",
+    "version": "5.3.1",
+    "objects": 10,
+    "bounds": [
+      [
+        -19.95,
+        -37.539,
+        0.0
+      ],
+      [
+        19.548,
+        40.965,
+        17.674
+      ]
+    ],
+    "unpacked": [],
+    "lights": 1
+  },
+  "modular/buildings/massing_shreve_hall_06d270a.blend": {
+    "sha256": "2132cf2179f99348a4671bfb4ef22b72f0cabf2b37fb3889d0dbd9c800d88db8",
+    "version": "5.3.1",
+    "objects": 159,
+    "bounds": [
+      [
+        -1000.961,
+        -107.565,
+        -0.06
+      ],
+      [
+        -909.507,
+        -25.061,
+        26.2
+      ]
+    ],
+    "unpacked": [],
+    "lights": 148
+  },
+  "modular/buildings/veterinary_medicine_isolation_facility_66d1305.blend": {
+    "sha256": "64b848299e3bbce5771f463d1fbc599fd81b744117b6902dc6b74836ac38e33a",
+    "version": "5.3.1",
+    "objects": 151,
+    "bounds": [
+      [
+        -138.358,
+        -1054.037,
+        -1.0
+      ],
+      [
+        1.0,
+        1.0,
+        4.52
+      ]
+    ],
+    "unpacked": [],
+    "lights": 3
+  },
+  "modular/buildings/massing_gemini_cooperative_fid825.blend": {
+    "sha256": "12aa4660c85ee8c9c719dd58701a2d72f3fb70eec28b89c0d80f27f813719b52",
+    "version": "5.3.1",
+    "objects": 111,
+    "bounds": [
+      [
+        -21.854,
+        -25.595,
+        -0.08
+      ],
+      [
+        21.479,
+        25.735,
+        13.61
+      ]
+    ],
+    "unpacked": [],
+    "lights": 28
+  },
+  "modular/buildings/bindley_bioscience_center.blend": {
+    "sha256": "1738fa10e0903544548fa6796cb83b0146def1833ab9f2797a1b52fd86773aef",
+    "version": "5.3.1",
+    "objects": 104,
+    "bounds": [
+      [
+        -16.82,
+        -51.42,
+        0.0
+      ],
+      [
+        20.08,
+        47.55,
+        14.42
+      ]
+    ],
+    "unpacked": [],
+    "lights": 97
+  },
+  "modular/buildings/massing_purdue_fire_department_520430b.blend": {
+    "sha256": "8414c8f443cdc7cac0f996379d13e5fb3c9b9b1676d62e2a828a684863c7635c",
+    "version": "5.3.1",
+    "objects": 38,
+    "bounds": [
+      [
+        -19.896,
+        -19.596,
+        -0.042
+      ],
+      [
+        19.596,
+        19.603,
+        9.02
+      ]
+    ],
+    "unpacked": [],
+    "lights": 22
+  },
+  "modular/buildings/first_street_towers_central_fstc_929924d.blend": {
+    "sha256": "1f56dc5e4b7c1a012cf131e1b5961c673c4597ea99b0c73e422f7cd7f65abc6f",
+    "version": "5.3.1",
+    "objects": 322,
+    "bounds": [
+      [
+        -958.547,
+        -289.864,
+        0.0
+      ],
+      [
+        -884.104,
+        -252.172,
+        24.68
+      ]
+    ],
+    "unpacked": [],
+    "lights": 309
+  },
+  "modular/buildings/david_and_bonnie_brunner_farm_animal_hospital.blend": {
+    "sha256": "eb20b07e1c6df0129bafbcf7f1ae8c92c29c39f3e228fce026f31f75882efb92",
+    "version": "5.3.1",
+    "objects": 86,
+    "bounds": [
+      [
+        -32.734,
+        -27.759,
+        -0.24
+      ],
+      [
+        32.413,
+        29.471,
+        8.711
+      ]
+    ],
+    "unpacked": [],
+    "lights": 61
+  },
+  "modular/buildings/sigma_chi_fid828.blend": {
+    "sha256": "bf77787825b36c6196f65d3ecb0a3ca84cc6fe93882307777b80ea75fb9f1c71",
+    "version": "5.3.1",
+    "objects": 54,
+    "bounds": [
+      [
+        860.879,
+        -284.545,
+        0.0
+      ],
+      [
+        900.427,
+        -250.93,
+        16.96
+      ]
+    ],
+    "unpacked": [],
+    "lights": 47
+  },
+  "modular/buildings/massing_marwood_cooperative_fid827.blend": {
+    "sha256": "18a8b66470ec81a11faa7b3477c6ff2e4529dca102ba2a366a223db553927a27",
+    "version": "5.3.1",
+    "objects": 17,
+    "bounds": [
+      [
+        777.574,
+        -466.391,
+        -0.05
+      ],
+      [
+        812.647,
+        -424.419,
+        9.32
+      ]
+    ],
+    "unpacked": [],
+    "lights": 14
+  },
+  "modular/buildings/beta_theta_pi_fid826.blend": {
+    "sha256": "d69c4a27a62e6e1a95b2817221bdbeeba80f64eb2ed2c9c4c0f25bbed7223551",
+    "version": "5.3.1",
+    "objects": 74,
+    "bounds": [
+      [
+        805.954,
+        -417.745,
+        -0.12
+      ],
+      [
+        827.34,
+        -375.297,
+        15.0
+      ]
+    ],
+    "unpacked": [],
+    "lights": 67
+  },
+  "modular/buildings/massing_purdue_football_performance_complex_f106c29.blend": {
+    "sha256": "edfcbe3bf60fe8709b4d8f1c4dcc1633a3daac32d8e1357f1f00ddf20df69f84",
+    "version": "5.3.1",
+    "objects": 82,
+    "bounds": [
+      [
+        -88.816,
+        -30.85,
+        -0.25
+      ],
+      [
+        89.41,
+        28.187,
+        14.55
+      ]
+    ],
+    "unpacked": [],
+    "lights": 61
+  },
+  "modular/buildings/flex_lab.blend": {
+    "sha256": "2c690c3cb35caa8e05e2d1e2f3b732763054398b010f9b45bd16400adb88c772",
+    "version": "5.3.1",
+    "objects": 1084,
+    "bounds": [
+      [
+        -59.085,
+        -59.085,
+        -1.425
+      ],
+      [
+        59.085,
+        59.085,
+        17.6
+      ]
+    ],
+    "unpacked": [],
+    "lights": 26
+  },
+  "modular/buildings/massing_hull_all_american_marching_band_complex_665bcb7.blend": {
+    "sha256": "3e6f7523acd4366811c0203ce30cee2ca7532945017da4854ffd4ea0b7422d80",
+    "version": "5.3.1",
+    "objects": 23,
+    "bounds": [
+      [
+        -7.115,
+        -10.249,
+        0.0
+      ],
+      [
+        6.983,
+        10.744,
+        7.631
+      ]
+    ],
+    "unpacked": [],
+    "lights": 16
+  },
+  "modular/buildings/phi_kappa_sigma_fid829.blend": {
+    "sha256": "57bd05da72ffb51914f442aa02dfb443725bdc29300fa9c857d73d751619fcfa",
+    "version": "5.3.1",
+    "objects": 69,
+    "bounds": [
+      [
+        875.564,
+        -218.827,
+        0.0
+      ],
+      [
+        912.591,
+        -178.519,
+        10.72
+      ]
+    ],
+    "unpacked": [],
+    "lights": 62
+  },
+  "modular/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend": {
+    "sha256": "1e89a79b1268a9690339ef9354edc099ac7d8839c24555e2266eb0b3bed588c4",
+    "version": "5.3.1",
+    "objects": 84,
+    "bounds": [
+      [
+        83.047,
+        892.713,
+        0.0
+      ],
+      [
+        236.5,
+        1034.0,
+        11.44
+      ]
+    ],
+    "unpacked": [],
+    "lights": 74
+  },
+  "modular/buildings/utility_plant_office_facility_e219ef5.blend": {
+    "sha256": "7d6b85d212d5c04a87ea0e239129d95c3277d6fa8d3017e4e00596787db9b3f6",
+    "version": "5.3.1",
+    "objects": 60,
+    "bounds": [
+      [
+        95.573,
+        -1064.211,
+        0.0
+      ],
+      [
+        116.758,
+        -1040.131,
+        10.662
+      ]
+    ],
+    "unpacked": [],
+    "lights": 41
+  },
+  "modular/buildings/massing_hillenbrand_hall_a71e418.blend": {
+    "sha256": "64c976ffb9cf2928b423b815eaa32e348bb85e9a96c835501a7a166b60615f20",
+    "version": "5.3.1",
+    "objects": 33,
+    "bounds": [
+      [
+        -1162.78,
+        -143.4,
+        -0.014
+      ],
+      [
+        -1040.0,
+        -16.5,
+        30.25
+      ]
+    ],
+    "unpacked": [],
+    "lights": 28
+  },
+  "modular/buildings/sigma_alpha_epsilon_fid849.blend": {
+    "sha256": "81b700d12cee048bd7ef5f034abfb68eacdf34054c607ca126fb9135004ff559",
+    "version": "5.3.1",
+    "objects": 79,
+    "bounds": [
+      [
+        983.325,
+        48.392,
+        0.0
+      ],
+      [
+        1017.061,
+        100.438,
+        12.6
+      ]
+    ],
+    "unpacked": [],
+    "lights": 72
+  },
+  "modular/buildings/massing_house_1089876362_14ecd2c.blend": {
+    "sha256": "172bc7431fbd6016a8682f9e26d7ca9df5bd390a0f80a620f858892b9c601fb7",
+    "version": "5.3.1",
+    "objects": 30,
+    "bounds": [
+      [
+        -101.954,
+        1004.726,
+        -0.02
+      ],
+      [
+        -84.232,
+        1034.516,
+        11.52
+      ]
+    ],
+    "unpacked": [],
+    "lights": 21
+  },
+  "modular/buildings/first_street_towers_west_fstw_b6c3bbe.blend": {
+    "sha256": "2abcd077ef781d17bf82e5c441f53f844764f1dc2aa0690e83fe7ed67b43d267",
+    "version": "5.3.1",
+    "objects": 298,
+    "bounds": [
+      [
+        -1005.017,
+        -316.805,
+        -0.1
+      ],
+      [
+        -967.535,
+        -242.271,
+        23.996
+      ]
+    ],
+    "unpacked": [],
+    "lights": 285
+  },
+  "modular/buildings/massing_purdue_village_administration_building_3faae6c.blend": {
+    "sha256": "82c91ed4abfddbde759b14e9bc8b65eeb7cf3de5bd4865ec85dea40545744bee",
+    "version": "5.3.1",
+    "objects": 36,
+    "bounds": [
+      [
+        -904.861,
+        -832.848,
+        -0.048
+      ],
+      [
+        -831.451,
+        -759.14,
+        7.014
+      ]
+    ],
+    "unpacked": [],
+    "lights": 30
+  },
+  "modular/buildings/mccutcheon_hall.blend": {
+    "sha256": "68fc1d252cc9a91f39cee4860e772620f93afdb94c22ea8c31a5926bb59b2eca",
+    "version": "5.3.1",
+    "objects": 97,
+    "bounds": [
+      [
+        -37.744,
+        -43.91,
+        -0.03
+      ],
+      [
+        33.692,
+        42.608,
+        25.95
+      ]
+    ],
+    "unpacked": [],
+    "lights": 82
+  },
+  "modular/buildings/south_hall.blend": {
+    "sha256": "9232f01d62263ab5843bffa841080b3810fd3f663df2da63b8277adc8c6b4bf9",
+    "version": "5.3.1",
+    "objects": 96,
+    "bounds": [
+      [
+        -73.546,
+        -58.537,
+        -0.06
+      ],
+      [
+        54.311,
+        23.63,
+        27.723
+      ]
+    ],
+    "unpacked": [],
+    "lights": 83
+  },
+  "modular/buildings/samara_f6b8e61.blend": {
+    "sha256": "3cc2b7c69b5cc5b1e8c275cd7be55f8452815219009518f1ef542d71dae23a82",
+    "version": "5.3.1",
+    "objects": 24,
+    "bounds": [
+      [
+        -261.923,
+        1227.95,
+        0.0
+      ],
+      [
+        -233.464,
+        1254.812,
+        5.195
+      ]
+    ],
+    "unpacked": [],
+    "lights": 13
+  },
+  "modular/buildings/benjamin_harrison_hall.blend": {
+    "sha256": "9a72c01aa50f90ec3c1a12c295e89810a909f801f82237f4509c68067449c83e",
+    "version": "5.3.1",
+    "objects": 31,
+    "bounds": [
+      [
+        -38.5,
+        -49.541,
+        -0.06
+      ],
+      [
+        44.64,
+        49.181,
+        26.08
+      ]
+    ],
+    "unpacked": [],
+    "lights": 28
+  },
+  "modular/buildings/house_301841333_affe21e.blend": {
+    "sha256": "7416e2b2cccd42054b9907e2eaf6c817877da953bf61a9eae2865ab8ab106e67",
+    "version": "5.3.1",
+    "objects": 57,
+    "bounds": [
+      [
+        -29.728,
+        -18.23,
+        0.0
+      ],
+      [
+        30.001,
+        16.403,
+        11.53
+      ]
+    ],
+    "unpacked": [],
+    "lights": 49
+  },
+  "modular/buildings/massing_house_301841601_7ae6159.blend": {
+    "sha256": "8a154183fc810ae5f470c731bc17c7ae89ae2866318565c8f3ce8c29610ad52f",
+    "version": "5.3.1",
+    "objects": 36,
+    "bounds": [
+      [
+        -882.567,
+        702.873,
+        -0.042
+      ],
+      [
+        -790.374,
+        780.531,
+        13.55
+      ]
+    ],
+    "unpacked": [],
+    "lights": 20
+  },
+  "modular/buildings/faith_west_community_center_84aa829.blend": {
+    "sha256": "75bb9adb74ccf42c1ae317e65c5cb7e7320911a966283fa6642db84b9dc50cd1",
+    "version": "5.3.1",
+    "objects": 135,
+    "bounds": [
+      [
+        -701.714,
+        2139.63,
+        0.0
+      ],
+      [
+        -634.425,
+        2225.858,
+        15.88
+      ]
+    ],
+    "unpacked": [],
+    "lights": 108
+  },
+  "modular/buildings/niswonger_aviation_tech.blend": {
+    "sha256": "0a92afcb151c8c47a9d5cf95927f776a8246ace4b34f037740c6173688686a1b",
+    "version": "5.3.1",
+    "objects": 70,
+    "bounds": [
+      [
+        -49.597,
+        -30.726,
+        -0.02
+      ],
+      [
+        20.5,
+        45.8,
+        10.18
+      ]
+    ],
+    "unpacked": [],
+    "lights": 60
+  },
+  "modular/buildings/redeemer_lutheran_church_2e5ce2f.blend": {
+    "sha256": "1e6d602efffcf818c9ae87fa31acad48f14c7a40db8dfa0f26b3b275d2641c97",
+    "version": "5.3.1",
+    "objects": 26,
+    "bounds": [
+      [
+        -25.971,
+        2065.108,
+        -0.025
+      ],
+      [
+        7.295,
+        2112.908,
+        8.176
+      ]
+    ],
+    "unpacked": [],
+    "lights": 19
+  },
+  "modular/buildings/massing_house_301841330_f58ae87.blend": {
+    "sha256": "5aec86edb84eff43be92b35fdba133a56c8c459c32be0eb2ed189fc90de934dd",
+    "version": "5.3.1",
+    "objects": 30,
+    "bounds": [
+      [
+        -1011.504,
+        602.255,
+        -0.01
+      ],
+      [
+        -973.977,
+        638.284,
+        14.96
+      ]
+    ],
+    "unpacked": [],
+    "lights": 22
+  },
+  "modular/buildings/house_301841331_735e92f.blend": {
+    "sha256": "47e2123cf52ec30ca68f29af1cc758bb83647bfcee8dccdf8f01c534d8085c56",
+    "version": "5.3.1",
+    "objects": 96,
+    "bounds": [
+      [
+        -1138.12,
+        750.414,
+        -0.1
+      ],
+      [
+        -1094.398,
+        781.85,
+        14.84
+      ]
+    ],
+    "unpacked": [],
+    "lights": 79
+  },
+  "modular/buildings/massing_3rd_and_west_ffa3d05.blend": {
+    "sha256": "63cd44a088391a869c416c2cd03d6d3c388709ec1de6616ce867d34ea2afd8e3",
+    "version": "5.3.1",
+    "objects": 29,
+    "bounds": [
+      [
+        -1427.5,
+        -113.5,
+        -0.18
+      ],
+      [
+        -1297.5,
+        -3.5,
+        20.95
+      ]
+    ],
+    "unpacked": [],
+    "lights": 22
+  },
+  "modular/buildings/alpha_chi_omega_fid765.blend": {
+    "sha256": "409a6c9da2448c77ea2bb5dfbaf0f8b898a8e6233bbe082c901c22e386d98c23",
+    "version": "5.3.1",
+    "objects": 71,
+    "bounds": [
+      [
+        -17.235,
+        -20.041,
+        0.0
+      ],
+      [
+        19.883,
+        17.105,
+        12.14
+      ]
+    ],
+    "unpacked": [],
+    "lights": 59
+  },
+  "modular/buildings/massing_house_301841608_d56a4c4.blend": {
+    "sha256": "c3fe5f829abdfa79749b76e567ffa227f7a9e562accb0fa7aad1066e0b97da3d",
+    "version": "5.3.1",
+    "objects": 36,
+    "bounds": [
+      [
+        -920.546,
+        847.332,
+        -0.07
+      ],
+      [
+        -835.813,
+        931.523,
+        10.76
+      ]
+    ],
+    "unpacked": [],
+    "lights": 27
+  },
+  "modular/buildings/chi_psi.blend": {
+    "sha256": "6d79fe5039b01d45b8ec5302fca46b99ff0b9a49c47c2d130641d956df29ba4a",
+    "version": "5.3.1",
+    "objects": 37,
+    "bounds": [
+      [
+        -14.431,
+        -16.486,
+        0.0
+      ],
+      [
+        17.855,
+        15.765,
+        10.874
+      ]
+    ],
+    "unpacked": [],
+    "lights": 27
+  },
+  "modular/buildings/massing_crosswalk_commons_7c01ecd.blend": {
+    "sha256": "57320b0d715ed1138fa0404ac907e92bd1c968b2673c091ea3caf02f4b74e53c",
+    "version": "5.3.1",
+    "objects": 38,
+    "bounds": [
+      [
+        -869.767,
+        776.434,
+        -0.02
+      ],
+      [
+        -790.093,
+        836.362,
+        14.35
+      ]
+    ],
+    "unpacked": [],
+    "lights": 27
+  },
+  "modular/buildings/fairway_cooperative_2101b77.blend": {
+    "sha256": "2621ec1b20a182c3e4fb20045491a297598ebf6d742305c4de91704ae7198dfc",
+    "version": "5.3.1",
+    "objects": 81,
+    "bounds": [
+      [
+        -1151.555,
+        488.032,
+        0.0
+      ],
+      [
+        -1116.71,
+        533.538,
+        13.79
+      ]
+    ],
+    "unpacked": [],
+    "lights": 65
+  },
+  "modular/buildings/northwest_chiller_plant.blend": {
+    "sha256": "8233742395e05a08963b2a1ab6c1d57b11b29e55aa0efb28e4f87d66569b13dd",
+    "version": "5.3.1",
+    "objects": 31,
+    "bounds": [
+      [
+        -23.115,
+        -24.179,
+        -0.06
+      ],
+      [
+        25.0,
+        24.0,
+        10.86
+      ]
+    ],
+    "unpacked": [],
+    "lights": 26
+  },
+  "modular/buildings/convergence_center.blend": {
+    "sha256": "5fd681c7b63f6aa06d25603db4a827fd7b276d12f89fec9c9f1a3b988533eb25",
+    "version": "5.3.1",
+    "objects": 89,
+    "bounds": [
+      [
+        -20.4,
+        -51.5,
+        0.0
+      ],
+      [
+        23.65,
+        44.4,
+        23.45
+      ]
+    ],
+    "unpacked": [],
+    "lights": 81
+  },
+  "modular/buildings/massing_house_301841603_654031c.blend": {
+    "sha256": "1aae3f06df5b5172ecc5fe03d3feb18d1337bf3caea1a06f69e63a86259c7718",
+    "version": "5.3.1",
+    "objects": 32,
+    "bounds": [
+      [
+        -30.076,
+        -31.029,
+        -0.028
+      ],
+      [
+        23.42,
+        24.757,
+        12.25
+      ]
+    ],
+    "unpacked": [],
+    "lights": 16
+  },
+  "modular/buildings/alpha_epsilon_pi.blend": {
+    "sha256": "c49977e9147a66a02b7f6a5921253d1fa71990fc3c82eb26b8f5a8853c1663c2",
+    "version": "5.3.1",
+    "objects": 633,
+    "bounds": [
+      [
+        -50.0,
+        -50.0,
+        -0.305
+      ],
+      [
+        50.0,
+        50.0,
+        11.344
+      ]
+    ],
+    "unpacked": [],
+    "lights": 48
+  },
+  "modular/buildings/massing_house_301841609_c6c9ac4.blend": {
+    "sha256": "29a6ae49bef45676288a84f8627c66e7c180fee859b89f2cfde33400831a2795",
+    "version": "5.3.1",
+    "objects": 31,
+    "bounds": [
+      [
+        -955.141,
+        780.615,
+        -0.08
+      ],
+      [
+        -842.677,
+        888.701,
+        10.331
+      ]
+    ],
+    "unpacked": [],
+    "lights": 23
+  },
+  "modular/buildings/gamma_phi_beta.blend": {
+    "sha256": "b9e3accb8cf3daf3a82139863117dfee8b8a202f549ad2c6af15b3ae45a7df94",
+    "version": "5.3.1",
+    "objects": 69,
+    "bounds": [
+      [
+        -17.251,
+        -21.053,
+        -0.32
+      ],
+      [
+        17.255,
+        21.785,
+        12.58
+      ]
+    ],
+    "unpacked": [],
+    "lights": 53
+  },
+  "modular/buildings/massing_phi_kappa_tau_139b9d7.blend": {
+    "sha256": "498aca3b5a57e339946a665c61072eee1bd7ff9c7f1d83150a0f62808874c4f5",
+    "version": "5.3.1",
+    "objects": 32,
+    "bounds": [
+      [
+        579.2,
+        74.2,
+        -0.06
+      ],
+      [
+        610.8,
+        112.795,
+        12.75
+      ]
+    ],
+    "unpacked": [],
+    "lights": 22
+  },
+  "modular/buildings/house_970455277_a3fb72a.blend": {
+    "sha256": "e6d82aeb612050ed4614a1f8788e96304a44f4a61426ddd2c8e7ea6c9fe0e551",
+    "version": "5.3.1",
+    "objects": 70,
+    "bounds": [
+      [
+        -13.23,
+        -19.3,
+        -0.03
+      ],
+      [
+        17.2,
+        17.468,
+        15.57
+      ]
+    ],
+    "unpacked": [],
+    "lights": 56
+  },
+  "modular/buildings/massing_house_301841256_1cc7641.blend": {
+    "sha256": "843fba87bb0f64fe1e0800b512f586e22610e7fdb9899262cb22cb86132ff10c",
+    "version": "5.3.1",
+    "objects": 45,
+    "bounds": [
+      [
+        -28.0,
+        -16.4,
+        -0.004
+      ],
+      [
+        28.319,
+        16.6,
+        14.73
+      ]
+    ],
+    "unpacked": [],
+    "lights": 36
+  },
+  "modular/buildings/house_301841610_b6ad6ed.blend": {
+    "sha256": "5bfb0872f2428d38ed3e0ea617f779f143a5508cd70d7b6e029c5d189694e07d",
+    "version": "5.3.1",
+    "objects": 53,
+    "bounds": [
+      [
+        -27.784,
+        -20.057,
+        0.0
+      ],
+      [
+        28.296,
+        21.188,
+        11.78
+      ]
+    ],
+    "unpacked": [],
+    "lights": 45
+  },
+  "modular/buildings/massing_the_pete_dye_clubhouse_a3a9641.blend": {
+    "sha256": "a233b6ed389450d1f3dad059c63209b9f33938dcb6309b6f48ac855c00690bbe",
+    "version": "5.3.1",
+    "objects": 22,
+    "bounds": [
+      [
+        -1099.083,
+        1204.486,
+        -0.22
+      ],
+      [
+        -987.61,
+        1309.784,
+        15.79
+      ]
+    ],
+    "unpacked": [],
+    "lights": 16
+  },
+  "modular/buildings/phi_kappa_psi_fid856.blend": {
+    "sha256": "f824c689f13e247888a9d596ae8f20df20e3d0b544ee9fad9449194a6af91cde",
+    "version": "5.3.1",
+    "objects": 34,
+    "bounds": [
+      [
+        -19.372,
+        -15.38,
+        0.0
+      ],
+      [
+        18.544,
+        15.902,
+        17.69
+      ]
+    ],
+    "unpacked": [],
+    "lights": 26
+  },
+  "modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend": {
+    "sha256": "85e52df38152969aefceb5f59803c85f8f8052ab969c66a23166baf14dace944",
+    "version": "5.3.1",
+    "objects": 26,
+    "bounds": [
+      [
+        -17.83,
+        -17.881,
+        -0.12
+      ],
+      [
+        22.261,
+        18.254,
+        10.969
+      ]
+    ],
+    "unpacked": [],
+    "lights": 18
+  },
+  "modular/buildings/massing_house_301841328_39f169f.blend": {
+    "sha256": "308e9193be8768dc67c227b241c514aa5fe0e542ee5f2ea054e13057ae103825",
+    "version": "5.3.1",
+    "objects": 398,
+    "bounds": [
+      [
+        -1100.107,
+        662.246,
+        0.0
+      ],
+      [
+        -1058.799,
+        699.203,
+        14.34
+      ]
+    ],
+    "unpacked": [],
+    "lights": 12
+  },
+  "modular/buildings/massing_house_301841332_9b3bd1f.blend": {
+    "sha256": "14bdcd88465fe9c5156072d7034dd24dc7b5fbb8f3a82f1b08572dbe151de313",
+    "version": "5.3.1",
+    "objects": 56,
+    "bounds": [
+      [
+        -1002.067,
+        715.788,
+        0.0
+      ],
+      [
+        -945.89,
+        785.227,
+        10.2
+      ]
+    ],
+    "unpacked": [],
+    "lights": 44
+  },
+  "modular/buildings/purdue_university_daniel_turf_center_e69b7da.blend": {
+    "sha256": "d2e9a15236ea2b16f02ec8ac64ee8433ad4964fc88f84e3dc7eb2405acb5e9a0",
+    "version": "5.3.1",
+    "objects": 39,
+    "bounds": [
+      [
+        -1409.2,
+        1609.349,
+        0.0
+      ],
+      [
+        -1363.776,
+        1627.98,
+        6.49
+      ]
+    ],
+    "unpacked": [],
+    "lights": 33
+  },
+  "modular/buildings/massing_joyful_journeys_abaf5c3.blend": {
+    "sha256": "f8bc33d3890cdcf638dc256cdd08c826934edcd38064d7f5524cb2993c5c6af9",
+    "version": "5.3.1",
+    "objects": 22,
+    "bounds": [
+      [
+        -105.551,
+        2045.627,
+        -0.06
+      ],
+      [
+        -59.28,
+        2080.575,
+        7.95
+      ]
+    ],
+    "unpacked": [],
+    "lights": 17
+  },
+  "modular/buildings/zundo_family_dentistry.blend": {
+    "sha256": "2594d6307de6e3c4eec4a0ee76ff3372bea9bc371962a14ec3ba3f903956c5b5",
+    "version": "5.3.1",
+    "objects": 34,
+    "bounds": [
+      [
+        -7.64,
+        -14.75,
+        -0.043
+      ],
+      [
+        10.83,
+        12.65,
+        5.755
+      ]
+    ],
+    "unpacked": [],
+    "lights": 27
+  },
+  "modular/buildings/massing_riverside_covenannt_church_3a60684.blend": {
+    "sha256": "24b484a22ba2d5df3f6b72e6c57ff9d578abe6ba5cd3bb8eeb25a0f91d5a61d0",
+    "version": "5.3.1",
+    "objects": 2319,
+    "bounds": [
+      [
+        -163.039,
+        1993.699,
+        -0.04
+      ],
+      [
+        -121.127,
+        2023.583,
+        7.475
+      ]
+    ],
+    "unpacked": [],
+    "lights": 17
+  },
+  "modular/buildings/the_caretaker_s_cottage_6b24af9.blend": {
+    "sha256": "f8a93617fd99f916712644931b0f7dcc82d430ab7cddccb2575261c5f8bd84ae",
+    "version": "5.3.1",
+    "objects": 18,
+    "bounds": [
+      [
+        382.653,
+        1462.876,
+        0.0
+      ],
+      [
+        405.476,
+        1483.002,
+        6.62
+      ]
+    ],
+    "unpacked": [],
+    "lights": 9
+  },
+  "modular/buildings/massing_provenance_apartments_005_960f6b0.blend": {
+    "sha256": "a580a1638ca87a81960db9f261de6ed8ef6a4fa01f61c33adb104caafb291f90",
+    "version": "5.3.1",
+    "objects": 38,
+    "bounds": [
+      [
+        -1575.606,
+        -474.258,
+        -0.02
+      ],
+      [
+        -1520.641,
+        -430.405,
+        11.468
+      ]
+    ],
+    "unpacked": [],
+    "lights": 26
+  },
+  "modular/buildings/massing_family_express_a07e1fb.blend": {
+    "sha256": "d994188d6075ded2ddd3b4cb3380138b9edbfd8ac3d9d997d257b67336227606",
+    "version": "5.3.1",
+    "objects": 430,
+    "bounds": [
+      [
+        -611.854,
+        1966.187,
+        0.0
+      ],
+      [
+        -551.762,
+        2020.662,
+        7.24
+      ]
+    ],
+    "unpacked": [],
+    "lights": 22
+  },
+  "modular/buildings/massing_west_lafayette_intermediate_school_d72f0fa.blend": {
+    "sha256": "bbc5175973bda864bbb294971cccd7a6408cfd2b84677732e5a42285e6604cb7",
+    "version": "5.3.1",
+    "objects": 18,
+    "bounds": [
+      [
+        26.177,
+        1867.509,
+        -0.035
+      ],
+      [
+        196.25,
+        2020.823,
+        12.19
+      ]
+    ],
+    "unpacked": [],
+    "lights": 11
+  },
+  "modular/buildings/massing_village_bottle_shoppe_6a17e23.blend": {
+    "sha256": "41c535032640fbe2f6c2c4722a72b9e2a8095fc54e2f6fb8b355a4589c173529",
+    "version": "5.3.1",
+    "objects": 267,
+    "bounds": [
+      [
+        -628.562,
+        2010.686,
+        0.0
+      ],
+      [
+        -593.905,
+        2042.578,
+        7.97
+      ]
+    ],
+    "unpacked": [],
+    "lights": 25
+  },
+  "modular/buildings/massing_horizon_bank_debc8f2.blend": {
+    "sha256": "cd31f0c8f9ca8c466abcefbcdca3d6d31d377412675c2008731e4131e46e491c",
+    "version": "5.3.1",
+    "objects": 22,
+    "bounds": [
+      [
+        -764.815,
+        2231.459,
+        -0.14
+      ],
+      [
+        -709.041,
+        2283.894,
+        9.36
+      ]
+    ],
+    "unpacked": [],
+    "lights": 14
+  },
+  "modular/buildings/felix_haas_hall.blend": {
+    "sha256": "d97035ef11f5e7ac7a24f2caab11a54a1de52bf8c5c0bc09f221159f80904cb2",
+    "version": "5.3.1",
+    "objects": 2559,
+    "bounds": [
+      [
+        -31.231,
+        -26.716,
+        -1.62
+      ],
+      [
+        18.725,
+        27.496,
+        14.3
+      ]
+    ],
+    "unpacked": [],
+    "lights": 21
+  }
+}
