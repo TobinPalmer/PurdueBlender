@@ -3818,6 +3818,73 @@ elif rank == "230":
     for k in range(6):
         box(25.44,18.54,.66+.166*k,.45,.034,.117,("rust","sky","gold")[k%3])
     box(25.54,18.54,1.746,.64,.03,.103,"paper")
+elif rank=="24":
+    frame()
+    # Flush lighting for the ground-floor waiting area and workstation bays.
+    palette["opalPSYC"]="fffbef"
+    finish_slot("opalPSYC")
+    light=mesh.materials[slots["opalPSYC"]].node_tree.nodes.get("Principled BSDF")
+    light.inputs["Emission Color"].default_value=(1,.96,.91,1)
+    light.inputs["Emission Strength"].default_value=19.0
+    for x in (-32,-29,-21,-19,0,9,11,20,27.9,30,32.1):
+        box(x,6.6,2.795,1.23,.64,.075,"steel")
+        box(x,6.6,2.749,1.17,.58,.022,"opalPSYC")
+    for z,row in ((.97,(0,20,27.9,30,32.1)),(4.98,(0,17.9,20,22.1)),(9.15,(0,17.9,20,22.1))):
+        for j,x in enumerate(row):
+            journal(x-.56,7.39,z,("teal","rust","navy")[j%3],6)
+            box(x,7.28,z+.016,.425,.148,.032,"coal",radius=.007)
+            for k in range(4):
+                box(x,7.236+.03*k,z+.034,.375,.018,.004,"steel")
+            box(x+.31,7.29,z+.019,.064,.103,.038,"coal",radius=.017)
+    lamp(-21.04,6.4,.96)
+    journal(-19.28,6.46,.96,"teal",4)
+    journal(-19.28,6.46,.992,"gold",-6)
+    # Restore the missing chair frames and monitor supports on all three floors.
+    for level,floor in enumerate((.15,4.16,8.33)):
+        chairs=collection.all_objects[("PSYC_Waiting_Seat_S0" if not level else f"PSYC_Research_Chair_S{level}")]
+        for f in chairs.data.polygons:
+            if f.normal.z < .99 or f.area<.22:
+                continue
+            x,y,z=chairs.matrix_world@f.center
+            for dx in (-.23,.23):
+                for dy in (-.23,.23):
+                    box(x+dx,y+dy,(floor+z-.14)/2,.042,.042,z-.14-floor,"steel")
+            if x < -11 and level:
+                box(x-.27,y,z+.216,.09,.6,.55,"teal",radius=.035)
+            else:
+                back=.27 if x<-15 else -.27
+                box(x,y+back,z+.216,.6,.09,.55,"teal",radius=.035)
+        row = (0,20,27.9,30,32.1) if level == 0 else (0,17.9,20,22.1)
+        for x in row:
+            y=7.59
+            top=floor+.82
+            z=top+.41
+            box(x,y+.101,top+.016,.32,.204,.032,"coal")
+            box(x,y+.101,top+.09,.052,.041,.164,"steel")
+            box(x,y-.009,z,.68,.016,.49,"coal")
+            box(x,y-.02,z,.63,.007,.44,"navy")
+            for k in range(5):
+                box(x-.04,y-.026,z+.135-.037*k,.416-.03*k,.004,.013,"sky")
+elif rank=="27":
+    frame(218.3422,-138.2622,.612)
+    # Shared tables around the circular student center and the team rooms.
+    for x,y in ((27.55,27.75),(30.05,27.75)):
+        journal(x,y,.71,"teal",7)
+        journal(x,y,.742,"navy",-5)
+    for x,y,z in ((25.2,38.6,.91),(30.2,38.6,.91),(14.5,19,6.31),
+                  (29.35,5.6,6.33),(31.2,5.6,6.33),(33.05,5.6,6.33)):
+        for side in (-1,1):
+            if z<1 and side<0:
+                continue
+            u=x+side*.39
+            v=y-side*(.46 if z>1 else .08)
+            box(u,v,z+.012,.355,.235,.024,"steel",radius=.008)
+            box(u,v+side*.11,z+.13,.353,.017,.226,"coal")
+            box(u,v+side*.10,z+.131,.33,.004,.202,"navy")
+            for k in range(5):
+                box(u,v+side*(.064-.032*k),z+.026,.301,.019,.004,"coal")
+                box(u,v+side*.097,z+.19-k*.023,.21-.021*k,.002,.007,"sky")
+            journal(x-side*.117,v,z,"teal" if side>0 else "rust",7*side)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

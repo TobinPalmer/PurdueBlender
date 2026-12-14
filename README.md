@@ -67,10 +67,10 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 21 | [Hall of Data Science and AI](modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend) | Tobin | [8.9/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-21) · official |
 | 22 | [American Railway Building](modular/buildings/american_railway_building.blend) | Rossen | [9.0/10 ext · 8.8/10 int](audit/campus_photo_review/README.md#rank-22) · official |
 | 23 | [Brown Laboratory of Chemistry](modular/buildings/brown_laboratory_of_chemistry.blend) | Tobin | [9.1/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-23) · official |
-| 24 | [Psychological Sciences Building](modular/buildings/psychological_sciences.blend) | Rossen | [8.7/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-24) · official |
+| 24 | [Psychological Sciences Building](modular/buildings/psychological_sciences.blend) | Rossen | [8.8/10 ext · 8.3/10 int](audit/campus_photo_review/revisions/24/66906f1bb1a2/README.md) · official |
 | 25 | [Class Of 1950](modular/buildings/class_of_1950.blend) | Tobin | [9.3/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/25/524b68982416/README.md) · official |
 | 26 | [Lawson Hall](modular/buildings/lawson_hall.blend) | Rossen | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/26/6eab77face32/README.md) · official |
-| 27 | [Grissom Hall](modular/buildings/grissom_hall_01fd0e0.blend) | Tobin | [8.8/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-27) · official |
+| 27 | [Grissom Hall](modular/buildings/grissom_hall_01fd0e0.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/27/c5bcf2172ec6/README.md) · official |
 | 28 | [Hicks Library](modular/buildings/hicks_library.blend) | Rossen | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/28/6e392804038c/README.md) · official |
 | 29 | [Helen B. Schleman Hall](modular/buildings/schleman_hall_schm_ad4b05b.blend) | Tobin | [8.7/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-29) · official |
 | 30 | [Math Sciences](modular/buildings/math_sciences.blend) | Rossen | [9.3/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-30) · official |

@@ -588,21 +588,29 @@
   "modular/buildings/psychological_sciences.blend": {
     "rank": 24,
     "name": "Psychological Sciences Building",
-    "asset_sha256": "b86cf1132e3648b249077fafb7ec797107fb9a59903444defae3e734c4bae5ed",
-    "exterior": 8.7,
-    "interior": 8.1,
+    "asset_sha256": "66906f1bb1a2591bed32c8455559bbfca0db1a0d20f9e099a7dc3ee4dabfb24c",
+    "exterior": 8.8,
+    "interior": 8.3,
     "status": "official",
-    "finding": "Stepped wings and entry are legible. Hall graphics help identification but the small workspaces are sparse.",
+    "finding": "The inset glass entrance, projecting upper panels and brick piers agree with the north approach and west vestibule photographs. The broad side wings have less relief than the references. The new chair frames support the formerly floating seat pads, and the workstation views now show screens, stands and keyboards. Lighting makes the reception desk and seating legible. Several ground floor bays still lack finished partitions and the section shows substantial unused space. Available photographs cover the entrances more thoroughly than the office layouts.",
     "previous": "[9.27/10 ext · 9.02/10 int (solo)](audit/grade9/24.md) · [Earlier review](audit/psychological_sciences/second_pass/review_r04/result.json)",
     "views": [
-      "audit/grade9/24.jpg"
+      "audit/campus_photo_review/revisions/24/66906f1bb1a2/views_1.jpg",
+      "audit/campus_photo_review/revisions/24/66906f1bb1a2/views_2.jpg",
+      "audit/campus_photo_review/revisions/24/66906f1bb1a2/views_3.jpg",
+      "audit/campus_photo_review/revisions/24/66906f1bb1a2/views_4.jpg",
+      "audit/campus_photo_review/revisions/24/66906f1bb1a2/section.jpg"
     ],
     "references": [
       "audit/psychological_sciences/second_pass/sources/CAPS-FRONT-2013_north_entrance_through_glass.jpg",
       "audit/psychological_sciences/second_pass/sources/CAPS-BANNER-2024_stem_west_vestibule_passthrough.jpg",
       "audit/psychological_sciences/second_pass/sources/k7_005_psychnet_cartoon_1997_x3.jpg",
-      "audit/psychological_sciences/second_pass/sources/k7_006_clinical_buildfr_2003.jpg"
-    ]
+      "audit/psychological_sciences/second_pass/sources/k7_006_clinical_buildfr_2003.jpg",
+      "audit/psychological_sciences/second_pass/research/lidar_dsm_heightmap.jpg",
+      "audit/psychological_sciences/second_pass/sources/PEIRCE-P1_left_PSYC_stem_west_crop_x3.jpg",
+      "audit/psychological_sciences/second_pass/sources/PEIRCE-P1_purdue_events_2022_478px.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/24/66906f1bb1a2/README.md"
   },
   "modular/buildings/class_of_1950.blend": {
     "rank": 25,
@@ -658,21 +666,31 @@
   "modular/buildings/grissom_hall_01fd0e0.blend": {
     "rank": 27,
     "name": "Grissom Hall",
-    "asset_sha256": "5ba294bc4c7ef6be91e742a5961deaeb8194f434f8b2548ff668a20bdff9957f",
-    "exterior": 8.8,
-    "interior": 8.1,
+    "asset_sha256": "c5bcf2172ec6bb6bf35a141b2d6eefade941f7a903bd94c72ebb8e91c40f9cf4",
+    "exterior": 9.1,
+    "interior": 8.9,
     "status": "official",
-    "finding": "Brick piers and green teaching rooms are convincing. Exposed masonry and small collaboration bays need checking.",
+    "finding": "The tall east piers frame the door group as in the campus photograph. The south elevation and courtyard show continuous masonry bands. The brick looks pale relative to the shaded reference. The shared study tables and conference room now have individual laptop stations. The glazed study bays and exposed brick are visible. The Purdue photos show a portrait wall and Tompkins lettering that the abstract color band does not capture. The photo wall location and the distribution of study booths still need confirmation against a wider corridor view.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r05)](audit/grissom_hall_01fd0e0/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/grissom_hall_01fd0e0/)",
     "views": [
-      "audit/campus_photo_review/views/27.jpg"
+      "audit/campus_photo_review/revisions/27/c5bcf2172ec6/views_1.jpg",
+      "audit/campus_photo_review/revisions/27/c5bcf2172ec6/views_2.jpg",
+      "audit/campus_photo_review/revisions/27/c5bcf2172ec6/views_3.jpg",
+      "audit/campus_photo_review/revisions/27/c5bcf2172ec6/views_4.jpg",
+      "audit/campus_photo_review/revisions/27/c5bcf2172ec6/section.jpg"
     ],
     "references": [
       "audit/grissom_hall_01fd0e0/sources/purdue_exterior_g1.jpg",
       "audit/grissom_hall_01fd0e0/second_pass/sources/IMPACT_CoE_Winter_2013_p39_img1_Im0.png",
       "audit/grissom_hall_01fd0e0/second_pass/sources/reenv_imgs/reenv_imgs_23.jpg",
-      "audit/grissom_hall_01fd0e0/second_pass/sources/reenv_imgs/reenv_imgs_22.jpg"
-    ]
+      "audit/grissom_hall_01fd0e0/second_pass/sources/reenv_imgs/reenv_imgs_22.jpg",
+      "audit/grissom_hall_01fd0e0/second_pass/sources/earchives/pbuildings_1115.jpg",
+      "audit/grissom_hall_01fd0e0/second_pass/sources/earchives/pbuildings_274.jpg",
+      "https://engineering.purdue.edu/IE/aboutus/facilities/",
+      "https://engineering.purdue.edu/IE/aboutus/facilities/images/tompkins-j-s",
+      "https://engineering.purdue.edu/IE/images/news-images/2017-news-images/grissom-photo-wall2"
+    ],
+    "report": "audit/campus_photo_review/revisions/27/c5bcf2172ec6/README.md"
   },
   "modular/buildings/hicks_library.blend": {
     "rank": 28,
