@@ -1335,16 +1335,35 @@
   "modular/buildings/lilly_hall_e7fc13e.blend": {
     "rank": 59,
     "name": "Lilly Hall of Life Sciences",
-    "asset_sha256": "1ffffb4e59c1d852c03315e7c5ea1d7aa7e32cbe6c77629cb242a64961668ae3",
+    "asset_sha256": "dd9e5ab460cfe21138e99e0f35026f28647d1595f755bfb866384bdf901fd815",
     "exterior": 9.1,
-    "interior": 7.6,
+    "interior": 9.2,
     "status": "official",
-    "finding": "See the linked same-file review for the photographic comparison and limitations.",
+    "finding": "The stone entry grid, long horizontal bands, end windows and projecting brick mass agree with the approach and historic elevation views. Service wall detail remains simplified. OfficeWorks views 1 to 3 show paired study seats, polished green columns and a two-color tile edge. The axial and mural views now show the seating, inset route and columns together. The mural is more schematic and the finish less glossy. Auditorium, teaching benches and stair are distinct. The vendor images establish the lobby arrangement. Teaching equipment and upper laboratory assignments are interpretations. Confirm the mural finish against a dated renovation view.",
     "previous": "[9.1/10 ext · 7.6/10 int (solo)](audit/visual_scores/photo_review_2026_12_13/10.md) · [Earlier review](audit/lilly_hall_e7fc13e/second_pass/review_r02/result.json)",
     "views": [
-      "audit/visual_scores/photo_review_2026_12_13/10.md"
+      "audit/campus_photo_review/revisions/59/dd9e5ab460cf/views_1.jpg",
+      "audit/campus_photo_review/revisions/59/dd9e5ab460cf/views_2.jpg",
+      "audit/campus_photo_review/revisions/59/dd9e5ab460cf/views_3.jpg",
+      "audit/campus_photo_review/revisions/59/dd9e5ab460cf/views_4.jpg",
+      "audit/campus_photo_review/revisions/59/dd9e5ab460cf/views_5.jpg",
+      "audit/campus_photo_review/revisions/59/dd9e5ab460cf/section.jpg"
     ],
-    "references": []
+    "references": [
+      "audit/lilly_hall_e7fc13e/second_pass/sources/esri_world_imagery.jpg",
+      "audit/lilly_hall_e7fc13e/second_pass/sources/purdue_archives_pbuildings_793.jpg",
+      "audit/lilly_hall_e7fc13e/second_pass/sources/sv_east_mid.jpg",
+      "audit/lilly_hall_e7fc13e/second_pass/sources/sv_north_main_entrance.jpg",
+      "audit/lilly_hall_e7fc13e/second_pass/sources/sv_north_main_oblique_w.jpg",
+      "audit/lilly_hall_e7fc13e/second_pass/sources/sv_ped_nw_walk.jpg",
+      "audit/lilly_hall_e7fc13e/second_pass/sources/sv_south_service_mid.jpg",
+      "audit/lilly_hall_e7fc13e/sources/lilly_hall_archival_exterior.jpg",
+      "https://hmdp-officeworks.nyc3.cdn.digitaloceanspaces.com/production/primaryImages/_640x427_crop_center-center_82_line/PULilly-1.jpg",
+      "https://hmdp-officeworks.nyc3.cdn.digitaloceanspaces.com/production/primaryImages/_640x427_crop_center-center_82_line/PULilly-2.jpg",
+      "https://hmdp-officeworks.nyc3.cdn.digitaloceanspaces.com/production/primaryImages/_640x427_crop_center-center_82_line/PULilly-3.jpg",
+      "https://officeworks.net/projects/purdue-lilly-hall"
+    ],
+    "report": "audit/campus_photo_review/revisions/59/dd9e5ab460cf/README.md"
   },
   "modular/buildings/massing_twin_pines_cooperative_8f606f9.blend": {
     "rank": 60,
@@ -1536,21 +1555,32 @@
   "modular/buildings/house_301841248_fe939c7.blend": {
     "rank": 69,
     "name": "Alpha Xi Delta",
-    "asset_sha256": "02289d502c3e0cf021af060b1a5f779470eaa69936ca01fc6a9cb89708d4f091",
-    "exterior": 9.1,
-    "interior": 7.6,
+    "asset_sha256": "488767b05c63539d4efd411572ef26aa9e118e0782530569a2f715bff65c0f95",
+    "exterior": 9.2,
+    "interior": 8.6,
     "status": "official",
-    "finding": "Tudor trim and roof forms are distinctive. Large open counters and a mostly empty room weaken interior specificity.",
+    "finding": "April street views support the timber pattern, front gables, arched entry and change to plain brick at the rear. Some mortar and eave relief remains shallow. The passage from stair to hearth, study room, dining room and kitchen reads clearly. The island, cookware and mixer distinguish the service room but several upper rooms have generic furniture and wall finishes. Street views support the shell. The chapter page establishes identity only. Kitchen fittings and upstairs room assignments still need confirmation from an interior tour.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/house_301841248_fe939c7/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301841248_fe939c7/)",
     "views": [
-      "audit/campus_photo_review/views/69.jpg"
+      "audit/campus_photo_review/revisions/69/488767b05c63/views_1.jpg",
+      "audit/campus_photo_review/revisions/69/488767b05c63/views_2.jpg",
+      "audit/campus_photo_review/revisions/69/488767b05c63/views_3.jpg",
+      "audit/campus_photo_review/revisions/69/488767b05c63/views_4.jpg",
+      "audit/campus_photo_review/revisions/69/488767b05c63/views_5.jpg",
+      "audit/campus_photo_review/revisions/69/488767b05c63/section.jpg"
     ],
     "references": [
       "audit/house_301841248_fe939c7/second_pass/sources/facade_reference_2008.png",
       "audit/house_301841248_fe939c7/second_pass/sources/sv_2026-04_ne_north_clear.jpg",
       "audit/house_301841248_fe939c7/second_pass/sources/sv_2026-04_east_front.jpg",
-      "audit/house_301841248_fe939c7/second_pass/sources/sv_2026-04_se_south_clear.jpg"
-    ]
+      "audit/house_301841248_fe939c7/second_pass/sources/sv_2026-04_se_south_clear.jpg",
+      "audit/house_301841248_fe939c7/second_pass/sources/esri_z20_aerial_clean.png",
+      "audit/house_301841248_fe939c7/second_pass/sources/sv_2026-04_ne_oblique.jpg",
+      "audit/house_301841248_fe939c7/second_pass/sources/sv_2026-04_sw_west_rear.jpg",
+      "audit/house_301841248_fe939c7/second_pass/sources/sv_2026-04_west_rear_zoom.jpg",
+      "https://purdue.alphaxidelta.org/about"
+    ],
+    "report": "audit/campus_photo_review/revisions/69/488767b05c63/README.md"
   },
   "modular/buildings/massing_smith_hall_4c2018f.blend": {
     "rank": 70,
@@ -3536,16 +3566,33 @@
   "modular/buildings/massing_shreve_hall_06d270a.blend": {
     "rank": 169,
     "name": "Shreve Hall",
-    "asset_sha256": "2132cf2179f99348a4671bfb4ef22b72f0cabf2b37fb3889d0dbd9c800d88db8",
+    "asset_sha256": "1cd5fb807a9f2c457c73c194dea6f3f3d2b37202abf079a7aa27854095e03ba9",
     "exterior": 9.1,
-    "interior": 7.6,
+    "interior": 9.1,
     "status": "official",
-    "finding": "See the linked same-file review for the photographic comparison and limitations.",
+    "finding": "The entry lettering, long brick towers and recessed low connector line up with the entrance and lawn photographs. Parapets and mechanical silhouettes are simplified. Opposed bedroom probes show twin frames, storage and working desk clearances in the low bed configuration. The study area, desk, piano space and laundry have distinct finishes. The housing diagrams also show a loft option absent here. The furniture diagrams describe possible arrangements. Individual resident choices and the distribution of lofted rooms remain unknown. Check upper floor variations against a room tour.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_shreve_hall_06d270a/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_shreve_hall_06d270a/) · Photo regrade [9.1/10 ext · 7.6/10 int (solo)](audit/visual_scores/photo_review_2026_12_13/5.md)",
     "views": [
-      "audit/visual_scores/photo_review_2026_12_13/5.md"
+      "audit/campus_photo_review/revisions/169/1cd5fb807a9f/views_1.jpg",
+      "audit/campus_photo_review/revisions/169/1cd5fb807a9f/views_2.jpg",
+      "audit/campus_photo_review/revisions/169/1cd5fb807a9f/views_3.jpg",
+      "audit/campus_photo_review/revisions/169/1cd5fb807a9f/views_4.jpg",
+      "audit/campus_photo_review/revisions/169/1cd5fb807a9f/views_5.jpg",
+      "audit/campus_photo_review/revisions/169/1cd5fb807a9f/section.jpg"
     ],
-    "references": []
+    "references": [
+      "audit/massing_shreve_hall_06d270a/second_pass/sources/ndhm_shreve_height_map.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/sources/purdue_shreve_bed.jpg",
+      "audit/massing_shreve_hall_06d270a/second_pass/sources/purdue_shreve_loft.jpg",
+      "audit/massing_shreve_hall_06d270a/second_pass/sources/purdue_shreve_room_dto.jpg",
+      "audit/massing_shreve_hall_06d270a/second_pass/sources/purdue_shreve_ursc_interior_2021.jpg",
+      "audit/massing_shreve_hall_06d270a/second_pass/sources/shreve_entrance_photo_ref.jpg",
+      "audit/massing_shreve_hall_06d270a/second_pass/sources/sv_03_ne_entry_tower.jpg",
+      "audit/massing_shreve_hall_06d270a/second_pass/sources/sv_04_nw_corner_3rd_macarthur.jpg",
+      "audit/massing_shreve_hall_06d270a/second_pass/sources/sv_10_sw_corner_macarthur.jpg",
+      "https://housing.purdue.edu/my-housing/options/residence-halls/shreve.html"
+    ],
+    "report": "audit/campus_photo_review/revisions/169/1cd5fb807a9f/README.md"
   },
   "modular/buildings/veterinary_medicine_isolation_facility_66d1305.blend": {
     "rank": 170,

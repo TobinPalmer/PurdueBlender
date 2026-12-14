@@ -36,7 +36,7 @@ def frame(x=0, y=0, angle=0):
     pose = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(math.radians(angle), 4, 'Z')
 
 
-def box(x, y, z, w, d, h, color, angle=0, radius=0, tilt=0):
+def finish_slot(color):
     if color not in slots:
         key = "Campus finish " + color
         m = bpy.data.materials.get(key) or bpy.data.materials.new(key)
@@ -49,9 +49,21 @@ def box(x, y, z, w, d, h, color, angle=0, radius=0, tilt=0):
         shader.inputs["Metallic"].default_value = .72 if color == "steel" else 0
         slots[color] = len(mesh.materials)
         mesh.materials.append(m)
+    return slots[color]
+
+
+def box(x, y, z, w, d, h, color, angle=0, radius=0, tilt=0):
+    finish_slot(color)
     matrix = pose @ Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(angle), 4, 'Z')
     if tilt:
         matrix @= Matrix.Rotation(math.radians(tilt), 4, "Y")
+    if not radius:
+        # Avoid scanning the whole accumulated bmesh for every rectangular part.
+        corners = [bm.verts.new(matrix @ Vector((a*w/2,b*d/2,c*h/2)))
+                   for c in (-1,1) for a,b in ((-1,-1),(1,-1),(1,1),(-1,1))]
+        for order in ((3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)):
+            bm.faces.new([corners[k] for k in order]).material_index = slots[color]
+        return
     verts = bmesh.ops.create_cube(bm, size=1, matrix=matrix @ Matrix.Diagonal((w, d, h, 1)))["verts"]
     for v in verts:
         for f in v.link_faces:
@@ -1690,6 +1702,119 @@ elif rank == "174":
                 if y<-289.18 and z>1:
                     frame(x,y,-.10332)
                     box(0,-.088,z+.009,1.76,.086,.026,"steel")
+elif rank == "59":
+    # OfficeWorks lobby photographs show two-sided study seating and green tile borders.
+    frame(-357.204, -414.19, -.596584)
+    palette.update(verde="30594e", linen="b4aea0", graphite="36383a")
+    for side in (-1, 1):
+        for j in range(50):
+            for k in range(2):
+                box((j-24.5)*.48, side*(2.4+.48*k), 1.203, .473, .473, .006,
+                    "verde" if (j+k)%2 else "cream")
+        top = 4.34 if side < 0 else 4.58
+        box(0, side*3.18, (top+4.103)/2, 24, .23, top-4.103, "cream")
+        box(0, side*3.32, 4.1, 24, .055, .17, "paper")
+    slots["marble"] = len(mesh.materials)
+    mesh.materials.append(bpy.data.materials["LILY_VerdeMarble"])
+    for x in (-9.6,-3.2,3.2,9.6):
+        box(x, 0, 2.77, .69, .69, 3.14, "marble")
+        box(x, 0, 1.26, .72, .72, .12, "coal")
+        for side in (-1,1):
+            for y in (-.84,.84):
+                cx=x+side*1.52
+                box(cx,y,1.938,2.1,.74,.054,"cream",radius=.018)
+                for dx in (-.86,.86):
+                    box(cx+dx,y,1.556,.06,.45,.71,"steel")
+                for dx in (-.69,0,.69):
+                    sy=y*1.98
+                    box(cx+dx,sy,1.629,.65,.58,.112,"graphite",radius=.038)
+                    box(cx+dx,sy+y*.31,1.887,.65,.065,.41,"linen",radius=.022)
+                    for sx in (-.26,.26):
+                        for dy in (-.21,.21):
+                            box(cx+dx+sx,sy+dy,1.39,.028,.028,.38,"steel")
+                if y*side>0:
+                    journal(cx+.39,y,1.965,"navy",7)
+                    box(cx-.4,y,1.978,.39,.26,.026,"steel")
+                    box(cx-.4,y-.13*(1 if y>0 else -1),2.105,.39,.018,.25,"coal")
+    labs=bpy.data.objects["LILY_Int_Furniture_Labs"]
+    for face in labs.data.polygons:
+        if face.normal.z < .99 or face.area < 8 or labs.data.materials[face.material_index].name != "LILY_EpoxyBlack":
+            continue
+        x,y,z=labs.matrix_world @ face.center
+        frame(x,y,-.596584)
+        for s in (-1,1):
+            # Optical teaching stations and closed reading material.
+            for dx in (-1.62,.64):
+                box(dx,s*.44,z+.024,.21,.28,.048,"cream")
+                box(dx,s*.35,z+.18,.062,.069,.31,"cream")
+                box(dx,s*.45,z+.14,.192,.17,.03,"coal")
+                box(dx,s*.42,z+.33,.083,.2,.082,"cream")
+                for k in (-1,1):
+                    box(dx+k*.026,s*.48,z+.4,.036,.043,.072,"coal")
+                box(dx,s*.47,z+.262,.04,.04,.076,"steel")
+                journal(dx+.41,s*.44,z,"rust" if s>0 else "teal",5*s)
+elif rank == "69":
+    def roundware(x, y, z, diameter, height, finish):
+        mat = finish_slot(finish)
+        verts = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=24,
+                                      radius1=diameter*.46, radius2=diameter*.5, depth=height,
+                                      matrix=Matrix.Translation((x,y,z+height/2)))["verts"]
+        for v in verts:
+            for f in v.link_faces:
+                f.material_index=mat
+
+    # Reading tables, chapter lounge and four dining tables
+    journal(-278.4,266.25,1.35,"navy",-8)
+    journal(-278.2,266.86,1.35,"teal",4)
+    journal(-279.7,260.56,1.02,"navy",-17)
+    for x,y in ((-284.45,244.83),(-284.42,248.83),(-280.25,244.8),(-280.22,248.8)):
+        box(x,y,1.395,.21,.12,.11,"oak",radius=.01)
+        box(x,y,1.451,.156,.062,.062,"paper")
+        for dx in (-.17,.17):
+            roundware(x+dx,y,1.34,.055,.09,"steel")
+    # Service shelves, mixer, saucepan and preparation boards
+    for x in (-291.51,-291.12,-290.73,-290.34,-289.95,-289.56,-289.17):
+        for h in range(7):
+            roundware(x,253.48,2.145+h*.024,.27,.023,"paper")
+        roundware(x,253.48,2.565,.22,.148,"cream")
+    for x,y,z in ((-288,250.66,1.485),(-291.88,247.19,1.47),(-287.68,252.46,2.185)):
+        roundware(x,y,z,.37,.214,"steel")
+        roundware(x,y,z+.214,.346,.009,"coal")
+        box(x-.28,y,z+.177,.24,.054,.043,"coal")
+    for x in (-292.74,-290.87):
+        for j in range(4):
+            box(x,246.84,.847+.035*j,.66,.47,.034,"steel",radius=.012)
+    x,y=-291.28,253.27
+    box(x,y,1.477,.355,.43,.054,"coal",radius=.022)
+    box(x,y+.13,1.697,.143,.105,.43,"navy",radius=.036)
+    box(x,y,1.924,.18,.414,.14,"navy",radius=.05)
+    roundware(x,y-.078,1.504,.288,.21,"steel")
+    roundware(x,y-.078,1.714,.266,.008,"coal")
+    roundware(x,y-.078,1.722,.026,.14,"steel")
+elif rank == "169":
+    tower = bpy.data.objects["SHRV_Int_Towers_Furniture"]
+    desks = []
+    for face in tower.data.polygons:
+        if face.normal.z < .99 or not .69 < face.area < .70:
+            continue
+        if tower.data.materials[face.material_index].name == "SHRV_Maple_Wood":
+            desks.append(tower.matrix_world @ face.center)
+    assert len(desks) == 400
+    for j, p in enumerate(desks):
+        partner = desks[j ^ 1]
+        assert abs(p.x-partner.x) < .02 and 2 < abs(p.y-partner.y) < 2.6
+        frame(p.x,p.y,.32 if p.y<partner.y else 180.32)
+        z = p.z
+        for x in (-.536,.536):
+            box(x,-.192,z+.362,.026,.211,.724,"oak")
+        for h in (.48,.724):
+            box(0,-.192,z+h,1.099,.21,.024,"oak")
+        box(0,-.286,z+.354,1.047,.016,.708,"walnut")
+        for n,color in enumerate(("navy","gold","teal","rust")):
+            h = .165+.018*((n+j)%3)
+            box(.16+.048*n,-.187,z+.492+h/2,.046,.15,h,color)
+        if j%3:
+            journal(.26,.108,z,"navy" if j%2 else "teal",4)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
