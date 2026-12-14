@@ -3018,22 +3018,32 @@
   "modular/buildings/dauch_alumni_center.blend": {
     "rank": 114,
     "name": "Dauch Alumni Center",
-    "asset_sha256": "ffe76922059dc561c7ffb1f0128ffef7b5409086b71b1e1f2c5208616604d3d1",
+    "asset_sha256": "8cecb4734283cf5ba94615ba63afa570e926e94804816448b1b35c7892e982e0",
     "exterior": 9.1,
-    "interior": 8.3,
+    "interior": 9.0,
     "status": "official",
-    "finding": "Projecting curve and glass wall read well. Reception has limited decorative and display detail.",
+    "finding": "The two Wood Street photographs show the arched entry beside the curved bay and tall glazed return. The roof projection, flag group and wall sign are recognizable from the matching oblique. The window spacing on the curve and the planting strip are approximate. Spurgeon Hall photo 355732 shows a double-height space with a line of arches, hanging white lights, a gold star and a brick Hail Purdue pier beside the entrance glazing. The model now opens the slab over the hall and recreates these features. Views from the upper guard and floor confirm the opening. The reception desk now carries visitor literature. The upper windows are dark inset panels. The exhibits represent the arrangement and colors with simplified objects and graphics. The overlook and adjacent meeting rooms have no dimensioned plan in this review.",
     "previous": "[9.23/10 ext · 9.03/10 int (solo)](audit/grade9/114.md)",
     "views": [
-      "audit/campus_photo_review/views/114alt.jpg",
-      "audit/grade9/114.jpg"
+      "audit/campus_photo_review/revisions/114/8cecb4734283/views_1.jpg",
+      "audit/campus_photo_review/revisions/114/8cecb4734283/views_2.jpg",
+      "audit/campus_photo_review/revisions/114/8cecb4734283/views_3.jpg",
+      "audit/campus_photo_review/revisions/114/8cecb4734283/views_4.jpg",
+      "audit/campus_photo_review/revisions/114/8cecb4734283/views_5.jpg",
+      "audit/campus_photo_review/revisions/114/8cecb4734283/section.jpg"
     ],
     "references": [
       "audit/dauch_alumni_center/second_pass/sources/s04_pfl_237311_north_wood_st_oblique.jpg",
       "audit/dauch_alumni_center/second_pass/sources/s03_pfl_355459_north_arch_and_atrium.jpg",
       "audit/dauch_alumni_center/second_pass/sources/dach_ndhm_heatmap.png",
-      "audit/dauch_alumni_center/second_pass/sources/sv_02_north_wood_east.jpg"
-    ]
+      "audit/dauch_alumni_center/second_pass/sources/sv_02_north_wood_east.jpg",
+      "audit/dauch_alumni_center/second_pass/sources/s09_igio_multi_epoch_2005_2013_2018_2023.jpg",
+      "audit/dauch_alumni_center/second_pass/sources/s11_pfl_355732_spurgeon_hall_interior.jpg",
+      "audit/dauch_alumni_center/second_pass/sources/sv_04_nw_wood_marsteller.jpg",
+      "audit/dauch_alumni_center/second_pass/sources/sv_06_se_grant_oblique.jpg",
+      "https://archives.lib.purdue.edu/repositories/2/resources/1484"
+    ],
+    "report": "audit/campus_photo_review/revisions/114/8cecb4734283/README.md"
   },
   "modular/buildings/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend": {
     "rank": 115,

@@ -5761,6 +5761,183 @@ elif rank=="112":
             box(x+side*.322,y,1.076,.144,.774,.549,"honey",radius=.054)
             for a in (-1,1):
                 box(x,y+a*.362,.917,.698,.095,.326,"honey",radius=.042)
+elif rank=="114":
+    frame()
+    palette.update(cherry="613422",ivory="efe7d2",brick="884c36",opal="fff9e9",hedge114="476137",bronze="403528")
+    if not already_revised:
+        # Remove the classroom furniture and north partition within the hall.
+        for ob in list(collection.all_objects):
+            if ob.type!="MESH" or not ob.name.startswith(("Fitout 0 ","Fitout 1 ","Refinement Recognition Study")):continue
+            if "Finished floor" in ob.name:continue
+            edit=bmesh.new()
+            edit.from_mesh(ob.data)
+            gone=[]
+            pool=set(edit.verts)
+            while pool:
+                v=pool.pop()
+                part=[v]
+                for u in part:
+                    for edge in u.link_edges:
+                        a=edge.other_vert(u)
+                        if a in pool:
+                            pool.remove(a)
+                            part.append(a)
+                center=ob.matrix_world@(sum((a.co for a in part),Vector())/len(part))
+                if 5.52<center.x<14.96 and 2.04<center.y<13.9:
+                    gone.extend(part)
+            if gone:
+                bmesh.ops.delete(edit,geom=gone,context="VERTS")
+                if len(edit.verts):edit.to_mesh(ob.data)
+                else:bpy.data.objects.remove(ob,do_unlink=True)
+            edit.free()
+        bpy.ops.mesh.primitive_cube_add(location=(11.516,7.89,4.64))
+        cutter=bpy.context.object
+        cutter.dimensions=(6.89,11.98,1.3)
+        bpy.context.view_layer.update()
+        for key in ("Dauch slab.001","Fitout 1 Finished floor Porcelain","Fitout 1 Finished floor Oak"):
+            ob=bpy.data.objects[key]
+            edit=bmesh.new()
+            edit.from_mesh(ob.data)
+            bmesh.ops.recalc_face_normals(edit,faces=list(edit.faces))
+            edit.to_mesh(ob.data)
+            edit.free()
+            mod=ob.modifiers.new("Spurgeon Hall opening","BOOLEAN")
+            mod.operation="DIFFERENCE"
+            mod.solver="EXACT" if key.startswith("Dauch") else "FLOAT"
+            mod.object=cutter
+            bpy.context.view_layer.objects.active=ob
+            bpy.ops.object.modifier_apply(modifier=mod.name)
+            assert len(ob.data.polygons)>6,(key,len(ob.data.polygons))
+        bpy.data.objects.remove(cutter,do_unlink=True)
+    # Overlook guard and lower cornice.
+    for z in (4.493,4.777,5.854):
+        box(8.034,7.89,z,.117,12.088,.102,"cherry")
+        for y in (1.948,13.823):
+            box(11.507,y,z,6.967,.105,.102,"cherry")
+    for j in range(81):
+        box(8.028,1.93+j*.149,5.313,.029,.038,1.07,"bronze")
+    for j in range(47):
+        for y in (1.948,13.823):
+            box(8.067+.149*j,y,5.313,.029,.038,1.07,"bronze")
+    # Recessed exhibit bays along the east wall. Each arch is a continuous
+    # radial section with a dark wood spring line and a framed upper window.
+    for i in range(3):
+        y=3.307+i*2.823
+        box(14.837,y,4.633,.23,2.829,8.159,"ivory")
+        box(14.662,y,1.934,.183,2.784,2.739,"cherry")
+        box(14.548,y,2.006,.056,2.118,2.237,"bronze")
+        box(14.506,y,2.033,.053,1.953,2.071,"navy")
+        for side in (-1,1):
+            box(14.381,y+side*1.164,1.772,.32,.208,2.439,"cherry")
+            box(14.598,y+side*.489,6.249,.119,.087,1.781,"bronze")
+        box(14.631,y,6.249,.136,.96,1.681,"coal")
+        for z in (5.38,6.729,7.116):
+            box(14.55,y,z,.122,1.096,.078,"bronze")
+        for j in range(28):
+            a=(j+.5)*math.pi/28
+            matrix=Matrix.Translation((14.374,y+1.164*math.cos(a),2.98+1.164*math.sin(a)))@Matrix.Rotation(a,4,"X")
+            block=bmesh.ops.create_cube(bm,size=1,matrix=matrix@Matrix.Diagonal((.323,.217,.15,1)))
+            for v in block['verts']:
+                for f in v.link_faces:f.material_index=finish_slot("cherry")
+        for j in range(6):
+            box(14.458,y,2.551-j*.104,.027,1.374-j*.112,.024,"cream" if j else "gold")
+        box(14.041,y,1.209,.88,1.864,1.32,"walnut")
+        box(14.005,y,1.883,.988,1.952,.077,"gold")
+        for j in range(i+1):
+            box(14.006,y-.37*i+j*.74,2.128,.294,.224,.394,"oak",radius=.041)
+    box(14.529,6.149,4.49,.269,8.557,.143,"cherry")
+    box(14.546,6.149,4.726,.135,8.557,.05,"gold")
+    box(14.103,11.618,4.625,1.734,2.769,8.152,"brick")
+    for j in range(69):
+        box(13.224,11.618,.612+.117*j,.021,2.757,.009,"walnut")
+    for line,z in (("HAIL",7.321),("PURDUE!",6.738)):
+        font=bpy.data.curves.new("Spurgeon lettering","FONT")
+        font.body=line
+        font.align_x=font.align_y="CENTER"
+        font.size=.502
+        font.extrude=.009
+        label=bpy.data.objects.new("Spurgeon lettering",font)
+        collection.objects.link(label)
+        bpy.context.view_layer.update()
+        temp=bpy.data.meshes.new_from_object(label.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+        transform=Matrix.Translation((13.194,11.618,z))@Matrix.Rotation(-math.pi/2,4,"Z")@Matrix.Rotation(math.pi/2,4,"X")
+        glyphs=[bm.verts.new(transform@v.co) for v in temp.vertices]
+        for poly in temp.polygons:
+            bm.faces.new([glyphs[k] for k in poly.vertices]).material_index=finish_slot("gold")
+        bpy.data.meshes.remove(temp)
+        bpy.data.objects.remove(label,do_unlink=True)
+        bpy.data.curves.remove(font)
+    for j in range(12):
+        box(13.19,11.62,6.011-j*.244,.042,1.992-(j%4)*.174,.043,"cream")
+    for j,y in enumerate((3.29,6.296,9.324,12.216)):
+        z=6.87-.723*j
+        box(9.02,y,(8.723+z)/2,.023,.023,8.723-z,"bronze")
+        globe=bmesh.ops.create_uvsphere(bm,u_segments=24,v_segments=16,radius=1)["verts"]
+        for v in globe:
+            u=v.co.z
+            v.co.x*=.276*(1-.36*u)
+            v.co.y*=.276*(1-.36*u)
+            v.co.z*=.399
+            v.co+=Vector((9.02,y,z))
+            for face in v.link_faces:
+                face.material_index=finish_slot("opal")
+                face.smooth=True
+    glow=mesh.materials[slots["opal"]].node_tree.nodes.get("Principled BSDF")
+    glow.inputs["Emission Color"].default_value=(1,.964,.879,1)
+    glow.inputs["Emission Strength"].default_value=3.5
+    # Inner mullions and door hardware face the hall.
+    for k in range(5):
+        x=8.19+k*1.244
+        box(x,13.845,6.039,.069,.103,5.298,"steel")
+    for z in (3.54,4.762,5.984,7.206,8.428):
+        box(10.688,13.845,z,5.034,.101,.076,"steel")
+    for k in range(5):
+        box(6.736+k*1.24,15.552,1.981,.088,.127,2.821,"steel")
+    for z in (.642,2.862,3.309):
+        box(9.181,15.544,z,5.101,.119,.089,"steel")
+    for x in (8.951,9.404):
+        box(x,15.423,1.721,.05,.096,.731,"gold")
+    for j in range(7):
+        box(9.486,13.698+.286*j,.507,4.038,.29,.086,"ivory")
+    # Gold star and circular bands visible above the exhibit floor.
+    for j in range(48):
+        a=2*math.pi*j/48
+        box(11.33+.953*math.cos(a),4.229+.953*math.sin(a),5.41,.137,.068,.09,"gold",90+math.degrees(a))
+    box(11.33,4.229,6.659,.038,.038,4.13,"gold")
+    for j in range(5):
+        a=2*math.pi*j/5
+        box(11.33+.164*math.sin(a),4.229,5.923+.164*math.cos(a),.18,.116,.434,"gold",tilt=math.degrees(a))
+    for k in range(3):
+        a=2*math.pi*k/3
+        for j in range(21):
+            r=.948*(1-j/22)
+            box(11.33+r*math.cos(a),4.229+r*math.sin(a),5.409+j*.016,.084,.084,.052,"gold")
+    for x,y in ((3.85,17.8),(14.69,16.394),(17.054,15.738)):
+        box(x,y,1.461,.126,.126,2.887,"walnut")
+        for j in range(12):
+            a=j*2.4
+            r=1.024-.053*j
+            box(x+r*math.cos(a),y+r*math.sin(a),2.291+.171*j,1.32,1.206,1.566,
+                "moss" if j%3 else "hedge114",j*24,radius=.492)
+    # Reception casework, register and visitor literature.
+    for x in (16.15,18.626,21.1):
+        for j in range(3):
+            journal(x,-12.892,1.59+j*.031,("navy","gold","coal")[j],j*4)
+    # Multi-panel history display against the south wall.
+    for i in range(4):
+        x=8.239+i*1.767
+        y=1.928-(x-8.239)*.03046
+        box(x,y,1.983,1.603,.113,2.497,"walnut",-1.745)
+        box(x,y+.067,1.983,1.504,.041,2.393,"ivory",-1.745)
+        box(x,y+.103,2.479,1.388,.027,.976,"navy",-1.745)
+        for j in range(8):
+            u=x-.55+j*.154
+            h=.174+.067*((i*5+j*7)%9)
+            box(u,y+.126-(u-x)*.03046,2.088+h*.5,.132,.022,h,"gold" if j%3 else "oak",-1.745)
+        for j in range(7):
+            box(x,y+.113,1.742-.108*j,1.248-.116*(j%3),.021,.032,"coal",-1.745)
+        box(x,y+.198,3.336,1.067,.442,.06,"bronze",-1.745)
+        box(x,y+.236,3.289,.849,.149,.031,"opal",-1.745)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
