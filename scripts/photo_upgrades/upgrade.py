@@ -644,6 +644,38 @@ elif rank == "1":
         box(x,-41.33,1.81,4.3,.09,.055,"coal")
     for k in range(69):
         box(-11.03+k*.151,-41.6,2.83,.072,.09,3.93,"oak",radius=.008)
+elif rank == "6":
+    # Waiting group on each side of the portrait hall. Local X runs southeast.
+    frame(0,0,-50.70)
+    for u,side in ((14.16,1),(24.8,-1)):
+        for v in (4.46,7.44):
+            for du in (-.29,.29):
+                for dv in (-.28,.28):
+                    box(-u+du,v+dv,4.12,.055,.055,.26,"walnut")
+            box(-u,v,4.34,.79,.76,.22,"cream",radius=.065)
+            box(-u+side*.34,v,4.58,.15,.8,.74,"cream",radius=.07)
+            for dv in (-.39,.39):
+                box(-u,v+dv,4.44,.76,.105,.37,"oak",radius=.035)
+                box(-u,v+dv,4.65,.77,.12,.09,"cream",radius=.03)
+        box(-u,5.95,4.27,.42,.52,.55,"walnut")
+        box(-u,5.95,4.57,.55,.68,.055,"oak",radius=.018)
+        for j in range(3):
+            box(-u,5.95,4.606+j*.014,.22,.31,.012,"paper",j*7)
+elif rank == "16":
+    # West lobby poster vitrines and the vertical ribs surrounding Loeb's doors.
+    frame()
+    for y in (19.94,22.5,25.06):
+        box(-68.08,y,2.64,.15,1.27,1.96,"coal",radius=.022)
+        box(-68.17,y,2.64,.04,1.13,1.82,"gold")
+        box(-68.20,y,2.64,.024,1.065,1.75,"rust" if y==22.5 else "navy")
+        for j in range(9):
+            box(-68.23,y+.095*(j-4),2.55,.018,.079,.48+.31*math.cos(j*.84),"coal")
+        for z,w in ((3.34,.82),(3.23,.64),(1.99,.46),(1.91,.72)):
+            box(-68.23,y,z,.02,w,.044,"paper")
+    for y in (16.2,28.4):
+        for j in range(7):
+            box(-74.16,y+.14*(j-3),4.58,.21,.065,2.34,"cream")
+        box(-74.19,y,3.44,.24,1.08,.115,"steel")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

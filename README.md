@@ -49,7 +49,7 @@ Each row links to the current assessment, evidence and earlier grades. **Provisi
 | 3 | [Bell Tower](modular/buildings/bell_tower.blend) | Tobin | [9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/3/b0969519282d/README.md) · provisional |
 | 4 | [R. B. Wetherill Laboratory of Chemistry](modular/buildings/wetherill_laboratory_of_chemistry.blend) | Rossen | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-4) · provisional |
 | 5 | [University Hall](modular/buildings/university_hall.blend) | Tobin | [9.3/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/5/043e0574fa28/README.md) · provisional |
-| 6 | [Hovde Hall](modular/buildings/hovde_hall.blend) | Rossen | [9.1/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-6) · provisional |
+| 6 | [Hovde Hall](modular/buildings/hovde_hall.blend) | Rossen | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/6/8b47c5bdae5f/README.md) · provisional |
 | 7 | [Electrical Engineering](modular/buildings/electrical_engineering.blend) | Tobin | [9.4/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-7) · provisional |
 | 8 | [Potter Engineering](modular/buildings/potter_engineering.blend) | Rossen | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/8/402523711586/README.md) · provisional |
 | 9 | [Stanley Coulter Hall](modular/buildings/stanley_coulter_hall.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/9/ad6c53efe074/README.md) · provisional |
@@ -59,7 +59,7 @@ Each row links to the current assessment, evidence and earlier grades. **Provisi
 | 13 | [Purdue Memorial Union](modular/buildings/purdue_memorial_union.blend) | Tobin | [9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/13/af83a897873c/README.md) · provisional |
 | 14 | [Forney Hall of Chemical Engineering](modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend) | Rossen | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/14/155f34b32cd2/README.md) · provisional |
 | 15 | [Dudley Hall](modular/buildings/dudley_hall.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-15) · provisional |
-| 16 | [Stewart Center](modular/buildings/stewart_center.blend) | Rossen | [8.6/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-16) · provisional |
+| 16 | [Stewart Center](modular/buildings/stewart_center.blend) | Rossen | [9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/16/67fc8054a1fc/README.md) · provisional |
 | 17 | [Armory](modular/buildings/armory.blend) | Tobin | [9.1/10 ext · 8.8/10 int](audit/campus_photo_review/README.md#rank-17) · provisional |
 | 18 | [Neil Armstrong Hall](modular/buildings/neil_armstrong_hall.blend) | Rossen | [9.0/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/18/bf6a94d78b4a/README.md) · provisional |
 | 19 | [Stone Hall (STON)](modular/buildings/stone_hall_ston_d3f479a.blend) | Tobin | [8.6/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-19) · provisional |

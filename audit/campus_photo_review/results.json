@@ -117,21 +117,27 @@
   "modular/buildings/hovde_hall.blend": {
     "rank": 6,
     "name": "Hovde Hall",
-    "asset_sha256": "5fbf50017b24d220a9e152ed12666b12f149890eec4b50562e31298433f4f26c",
+    "asset_sha256": "8b47c5bdae5f99ab2f7ad0d05ef91f175b41a87483947421d07dba29c2708430",
     "exterior": 9.1,
-    "interior": 8.4,
+    "interior": 9.0,
     "status": "provisional",
-    "finding": "The raised central portico reads correctly. Stair geometry is legible but lobby finishes have little corroboration.",
+    "finding": "The frontal comparison checks the broad stair, portico depth, pediment, column rhythm and cornice. Opposite views show the end wings and connecting range. Paired cream waiting chairs and timber side tables pick up the upholstery and wood contrast in the interior reference. The lobby angle now includes the portrait spacing, checkerboard floor, chandeliers and stair connection. The upper office and paneled meeting room are visible in separate views. The waiting groups are an interpretation of the public seating photograph. Their exact locations and the upper office furniture arrangement are unconfirmed.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/hovde_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/hovde_hall/)",
     "views": [
-      "finished_buildings/hovde_hall/"
+      "audit/campus_photo_review/revisions/6/8b47c5bdae5f/views_1.jpg",
+      "audit/campus_photo_review/revisions/6/8b47c5bdae5f/views_2.jpg"
     ],
     "references": [
       "research/second_pass/buildings/hovde_hall/sources/purdue_2015_front.jpg",
       "audit/hovde_hall/second_pass/sources/commons_77510_hall_of_music_and_admin_pd.jpg",
       "audit/hovde_hall/second_pass/sources/fountain_2016_01.jpg",
-      "audit/hovde_hall/second_pass/sources/panoramio_2013_zhao.jpg"
-    ]
+      "audit/hovde_hall/second_pass/sources/panoramio_2013_zhao.jpg",
+      "audit/hovde_hall/second_pass/sources/oep_aed_hovd_200_2026.jpg",
+      "research/second_pass/buildings/hovde_hall/sources/maps_front_stairs_tyler_2013.png",
+      "research/second_pass/buildings/hovde_hall/sources/streetview_northwest_rear_oblique_2009.png",
+      "research/second_pass/buildings/hovde_hall/sources/streetview_rear_northwest_context_2009.png"
+    ],
+    "report": "audit/campus_photo_review/revisions/6/8b47c5bdae5f/README.md"
   },
   "modular/buildings/electrical_engineering.blend": {
     "rank": 7,
@@ -338,21 +344,28 @@
   "modular/buildings/stewart_center.blend": {
     "rank": 16,
     "name": "Stewart Center",
-    "asset_sha256": "8716e6e330bbdaafeb54a50dee5ca57336a6b901634bb29131df1e7c8ec098b5",
-    "exterior": 8.6,
-    "interior": 8.9,
+    "asset_sha256": "67fc8054a1fc8109d97295c4ffac98f52594d6d6fc658a126e07ea25a2086b22",
+    "exterior": 9.0,
+    "interior": 9.0,
     "status": "provisional",
-    "finding": "Convincing auditorium rake and red seating. Public study areas and external entrances are less well sampled.",
+    "finding": "The west entrance now has paired vertical rib groups and a sill course. The closer views distinguish the low Loeb entrance from the tall south window bays. The aerial and historic references support the roof hierarchy and auditorium volumes. Fitted framed performance displays on the lobby woodwork using the theater photograph. Checked them at eye level along with Loeb and Fowler seating, the mural, library and welcome center. The segmented auditorium ceiling, aisle colors and patterned public flooring remain clear. Poster art is representative. The historic photos predate some renovations. The welcome center furniture and rear service elevations have less evidence than the performance spaces.",
     "previous": "[9.18/10 ext · 9.11/10 int (solo)](audit/grade9/16.md) · [Earlier review](audit/stewart_center/second_pass/review_r06/result.json)",
     "views": [
-      "audit/grade9/16.jpg"
+      "audit/campus_photo_review/revisions/16/67fc8054a1fc/views_1.jpg",
+      "audit/campus_photo_review/revisions/16/67fc8054a1fc/views_2.jpg",
+      "audit/campus_photo_review/revisions/16/67fc8054a1fc/views_3.jpg"
     ],
     "references": [
       "audit/stewart_center/second_pass/sources/conv_loeb_front_seats_2015.jpg",
       "audit/stewart_center/second_pass/sources/wa_admissions_lounge.jpg",
       "audit/stewart_center/second_pass/sources/bot_stew326_trustees_2024.jpg",
-      "audit/stewart_center/second_pass/sources/wa_stair_studorgs.jpg"
-    ]
+      "audit/stewart_center/second_pass/sources/wa_stair_studorgs.jpg",
+      "audit/stewart_center/second_pass/sources/ea_1328_facade_1958.jpg",
+      "audit/stewart_center/second_pass/sources/ea_1359.jpg",
+      "audit/stewart_center/second_pass/sources/ea_1360.jpg",
+      "audit/stewart_center/second_pass/sources/wm_hawkins_se_oblique.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/16/67fc8054a1fc/README.md"
   },
   "modular/buildings/armory.blend": {
     "rank": 17,
