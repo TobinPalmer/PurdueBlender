@@ -6901,6 +6901,88 @@ elif rank=="90":
     box(1.536,-3.592,4.784,.113,1.521,.929,"coal")
     box(1.603,-3.592,4.784,.024,1.443,.846,"navy")
     box(1.43,-3.592,4.784,.104,.693,.425,"steel")
+elif rank=="105":
+    frame(0,0,-1.29708)
+    palette.update(indigo="505870",sienna="974a2e",bed="684935",sage="748940",spruce="37543f",lime="a4b74f",mulch="594635",path="bbbaa9")
+    # North walk and planted border in the Purdue Events entrance view.
+    box(.15,24.116,.018,3.657,8.46,.035,"path")
+    for j in range(5):
+        box(.15,20.89+j*1.645,.038,3.647,.017,.006,"steel")
+    for side in (-1,1):
+        box(.15+side*6.31,19.957,.066,8.64,2.12,.13,"bed")
+        for j in range(19):
+            x=.15+side*(2.289+.445*j)
+            box(x,19.587,.386,.589,.986,.472+.092*(j%4),"spruce" if j%3 else "sage",j*9,radius=.198)
+            for n in range(6):
+                a=math.radians(n*60+j*31)
+                box(x+.117*math.cos(a),20.636+.123*math.sin(a),.276,.074,.119,.397,
+                    "lime" if n%3 else "sage",math.degrees(a),tilt=37)
+    # Centennial photos show dark nosings on the terrazzo and framed botanical prints.
+    # Preserve both stairwell footprints. Raise the first turn clear of the exterior
+    # doors and split the 3.85 m rise over 22 steps instead of 20.
+    for obj in list(collection.all_objects):
+        if obj.name.startswith("HORT_IntStair_"):
+            bpy.data.objects.remove(obj,do_unlink=True)
+    palette.update(aggregate="c7bca6",edge="52483d")
+    for side,y0,length in ((-1,2.8,3.88),(1,5.2,3.96)):
+        start=25.75
+        for z0,z1,n1 in ((.2,4.05,14),(4.05,7.85,11)):
+            rise=(z1-z0)/22
+            turn=z0+n1*rise
+            box(side*(start+length+.804),y0,turn-.079,1.608,4.491,.158,"aggregate")
+            for leg,n,base,dx in ((-1,n1,z0,side),(1,22-n1,z1,-side)):
+                run=length/n
+                slope=math.atan2(rise,run)
+                # Walk from the corridor toward the turn on the lower flight.
+                for j in range(n):
+                    x=side*(start+(j+.5)*run)
+                    y=y0+leg*1.122
+                    z=base+rise*(j+1) if leg<0 else base-rise*j
+                    box(x,y,z-rise/2-.039,run,2.231,rise+.078,"aggregate")
+                    for d in (.026,.059):
+                        box(x+dx*(d-run/2),y,z+.002,.012,2.18,.005,"edge")
+                    for k in range(2):
+                        xx=x+side*(k-.5)*run/2
+                        h=.92+(.25+.5*k)*rise-rise if leg<0 else .92-(.25+.5*k)*rise
+                        box(xx,y0+leg*.082,z+h/2,.031,.035,h,"walnut")
+                zmid=(base+turn)/2
+                box(side*(start+length/2),y0+leg*.082,zmid+.92,
+                    math.hypot(length,n*rise)+.04,.092,.078,"oak",tilt=-dx*math.degrees(slope))
+                box(side*(start+length/2),y0+leg*1.122,zmid-.145,
+                    math.hypot(length,n*rise),2.236,.113,"cream",tilt=-dx*math.degrees(slope))
+                for u,z in ((start,base),(start+length,turn)):
+                    box(side*u,y0+leg*.082,z+.49,.109,.107,.98,"walnut")
+                    box(side*u,y0+leg*.082,z+1.01,.142,.144,.061,"oak")
+            box(side*(start+length),y0,turn+.93,.104,.248,.076,"oak")
+    for side in (-1,1):
+        u=.15+side*2.225
+        box(u,18.145,1.775,1.94,.055,3.127,"indigo")
+        for j in range(3):
+            x=u+(j-1)*.571
+            box(x,18.087,1.918,.447,.077,.636,"coal")
+            box(x,18.038,1.918,.399,.026,.586,"paper")
+            box(x,18.019,1.914,.011,.013,.428,"spruce")
+            for n in range(5):
+                for h in (-1,1):
+                    box(x+.062*h,18.006,1.794+.058*n,.107,.009,.032,
+                        ("sage","spruce","lime")[(j+n)%3],tilt=-24*h)
+            box(x,18.011,1.674,.229,.016,.012,"coal")
+    # Freestanding archive display with albums and a plan facsimile.
+    for x in (-3.188,3.488):
+        box(x,16.735,.988,2.004,.817,.077,"coal")
+        for dx in (-.875,.875):
+            for dy in (-.298,.298):
+                box(x+dx,16.735+dy,.577,.046,.046,.75,"coal")
+        box(x,17.115,.675,1.962,.029,.593,"coal")
+        for j in range(3):
+            u=x-.677+j*.35
+            box(u,16.73,1.068,.321,.481,.081,"walnut" if j%2 else "navy")
+            box(u,16.73,1.111,.152,.076,.007,"gold")
+        box(x+.478,16.746,1.031,.85,.57,.008,"cream")
+        for n in range(4):
+            box(x+.474,16.53+.137*n,1.037,.719,.007,.005,"navy")
+        for n in range(9):
+            box(x+.118+.089*n,16.736,1.037,.005,.414,.005,"navy")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
