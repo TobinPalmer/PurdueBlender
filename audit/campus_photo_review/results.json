@@ -1788,21 +1788,30 @@
   "modular/buildings/house_301841253_f0b3be3.blend": {
     "rank": 83,
     "name": "Alpha Gamma Rho",
-    "asset_sha256": "8ade6a96978ed8af84641081ffd35797751f22f8560decdf78a56290195b81d3",
-    "exterior": 8.8,
-    "interior": 7.5,
+    "asset_sha256": "0573dbf55286f4b75a7ed03a2574521704efbbfbe921786848f4b973976ccb63",
+    "exterior": 9.2,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Dormers and entrance canopy read clearly. Sparse lounge and kitchen leave substantial floor areas bare.",
+    "finding": "The front view shows the lettered pediment, four white columns, blue shutters and dormers in the chapter photos. The caps and base trim distinguish the portico from the brick bays. The freestanding view exposes foundation walls normally screened by grade. The foyer connects the parlor to a dining hall with green runners, table settings and napkin holders. The kitchen now shows preparation trays, plates and shelf contents. The study lounge, bedroom, shared bath, dormitory and basement recreation views establish separate floor uses. Parlor walls remain relatively bare. The strongest photos cover the porch and street elevations. Room contents and kitchen inventory represent their use. The backdrop does not include neighboring terrain.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/house_301841253_f0b3be3/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301841253_f0b3be3/)",
     "views": [
-      "audit/campus_photo_review/views/83.jpg"
+      "audit/campus_photo_review/revisions/83/0573dbf55286/views_1.jpg",
+      "audit/campus_photo_review/revisions/83/0573dbf55286/views_2.jpg",
+      "audit/campus_photo_review/revisions/83/0573dbf55286/views_3.jpg",
+      "audit/campus_photo_review/revisions/83/0573dbf55286/views_4.jpg",
+      "audit/campus_photo_review/revisions/83/0573dbf55286/section.jpg"
     ],
     "references": [
       "audit/house_301841253_f0b3be3/second_pass/sources/sv_01_east_front.jpg",
       "audit/house_301841253_f0b3be3/second_pass/sources/sv_02_east_portico_close.jpg",
       "audit/house_301841253_f0b3be3/second_pass/sources/sv_04_se_corner_oblique.jpg",
-      "audit/house_301841253_f0b3be3/second_pass/sources/sv_08_west_alley_north.jpg"
-    ]
+      "audit/house_301841253_f0b3be3/second_pass/sources/sv_08_west_alley_north.jpg",
+      "audit/house_301841253_f0b3be3/second_pass/sources/esri_z19_agr_aerial.jpg",
+      "audit/house_301841253_f0b3be3/second_pass/sources/purdue_ag_article_house_2026.jpg",
+      "audit/house_301841253_f0b3be3/second_pass/sources/sv_06_sw_corner_oblique.jpg",
+      "audit/house_301841253_f0b3be3/second_pass/sources/sv_07_west_alley_south.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/83/0573dbf55286/README.md"
   },
   "modular/buildings/bechtel_innovation_design_center_bidc.blend": {
     "rank": 84,
@@ -2450,22 +2459,29 @@
   "modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend": {
     "rank": 116,
     "name": "MRI Modular Facility (MRI1 / PMRI)",
-    "asset_sha256": "10050d9bcdd0e9c2019dc04dc1981b72c5e0d967d112d2fdcf93e0a9546b44ae",
-    "exterior": 9.0,
-    "interior": 7.5,
+    "asset_sha256": "a58f2185dda82ccd6cb5e6e9417e57cf2090abd788f13dc6c0b1a2090dde0ec7",
+    "exterior": 9.3,
+    "interior": 9.3,
     "status": "official",
-    "finding": "Horizontal stripe pattern aligns closely. Reception view does not verify the documented scanner suite.",
+    "finding": "The close entrance view aligns the paired limestone bands, narrow blinds, door surround and reader with the reference frontage. The two end views preserve the low roof profile. The rooftop equipment has simpler grilles. The new scanner-room views show the blue ceiling light, padded table, head supports and illuminated bore. A direct control-room view confirms the sightline through the observation pane between two displays. The reception and waiting spaces remain brighter than the scan room. The display images are schematic. The lighting reflects the blue operating scene in the photographs. The second suite and waiting room have less direct coverage. Device geometry is for visual comparison.",
     "previous": "[9.37/10 ext · 9.07/10 int (solo)](audit/grade9/116.md)",
     "views": [
-      "audit/campus_photo_review/views/116alt.jpg",
-      "audit/grade9/116.jpg"
+      "audit/campus_photo_review/revisions/116/a58f2185dda8/views_1.jpg",
+      "audit/campus_photo_review/revisions/116/a58f2185dda8/views_2.jpg",
+      "audit/campus_photo_review/revisions/116/a58f2185dda8/views_3.jpg",
+      "audit/campus_photo_review/revisions/116/a58f2185dda8/section.jpg"
     ],
     "references": [
       "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s03_meyer_najem_2016_sw_oblique.jpg",
       "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s11_interior_ge3t_magnet_room_mn.jpg",
       "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s04_purdue_hhs_sw_corner_mri_sign.jpg",
-      "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s05_gsv_2026_03_se_east_and_south.jpg"
-    ]
+      "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s05_gsv_2026_03_se_east_and_south.jpg",
+      "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s07_gsv_2026_03_sw_university_st.jpg",
+      "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s09_purdue_hhs_location_map.jpg",
+      "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s10_rectified_elevations_60px_per_m.jpg",
+      "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s12_interior_siemens_control_room_mn.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/116/a58f2185dda8/README.md"
   },
   "modular/buildings/house_301840869_1b80ace.blend": {
     "rank": 117,

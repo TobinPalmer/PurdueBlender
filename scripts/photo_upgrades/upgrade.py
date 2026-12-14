@@ -1473,6 +1473,76 @@ elif rank == "89":
             box(301.634,y,z+.089,.21,1.76,.135,"steel")
             for dy in (-.62,.62):
                 box(301.634,y+dy,z+.161,.204,.208,.011,"gold")
+elif rank == "83":
+    # Square porch piers, chapter dining tables and the stainless prep island.
+    for y in (342.581,344.841,347.161,349.421):
+        for z,w in ((.665,.49),(3.39,.477),(3.452,.528)):
+            box(-271.122,y,z,w,w,.047,"cream",radius=.006)
+    for x,y in ((-282.172,354.201),(-278.172,354.201),
+                (-282.172,359.801),(-279.372,359.801)):
+        box(x,y,1.342,.187,.274,.103,"walnut",radius=.014)
+        for k in range(6):
+            box(x-.056+.022*k,y,1.434,.014,.193,.101,"paper",4*k-10)
+        for side in (-1,1):
+            for j in (-1,0,1):
+                box(x+side*.404,y+j*.875+.242,1.285,.186,.084,.01,"moss")
+                for k in (-1,1):
+                    box(x+side*.404,y+j*.875+.242+k*.023,1.297,.148,.014,.014,"steel")
+    for k in range(4):
+        y=359.198+k*.436
+        box(-288.79,y,.824,.872,.35,.124,"steel",radius=.024)
+        box(-288.79,y,.89,.816,.294,.015,"coal")
+        for side in (-1,1):
+            box(-288.79+side*.421,y,.918,.036,.138,.056,"steel")
+    for k in range(5):
+        box(-288.824,360.59,1.438+k*.039,.686,.412,.035,"cream",radius=.014)
+    for k in range(6):
+        box(-285.428,355.864+k*.318,2.37,.155,.136,.22,
+            ("rust","cream","teal")[k%3],radius=.014)
+        box(-285.428,355.864+k*.318,2.487,.163,.143,.021,"coal")
+    journal(-284.722,332.069,.96,"moss",11)
+    journal(-284.724,332.069,.99,"gold",-4)
+    journal(-277.75,345.895,4.29,"rust",9)
+    journal(-278.163,346.194,4.29,"navy",-8)
+    y=334.1
+    for x in (-286.077,-282.777):
+        lamp(x,y,1.11)
+elif rank == "116":
+    # Colored perimeter lighting below the existing scanner-room ceiling trays.
+    palette.update(blue_led="559afe", pad="417db1")
+    for x,y in ((-152.065,-686.319),(-142.248,-686.548)):
+        frame(x,y,-1.339)
+        for side in (-1,1):
+            box(side*1.82,0,2.874,.116,5.35,.046,"steel")
+            box(side*1.82,0,2.846,.083,5.33,.019,"blue_led")
+            box(0,side*2.634,2.874,3.54,.111,.046,"steel")
+            box(0,side*2.634,2.846,3.56,.081,.019,"blue_led")
+        box(0,-1.705,1.094,.565,1.535,.058,"pad",radius=.026)
+        for side in (-1,1):
+            box(side*.235,-.528,1.197,.104,.53,.244,"pad",radius=.038)
+        for u in (-.97,.97):
+            box(u,-4.566,.91,.079,.128,.048,"coal",radius=.016)
+    led=mesh.materials[slots["blue_led"]].node_tree.nodes.get("Principled BSDF")
+    led.inputs["Emission Color"].default_value=(.018,.234,1,1)
+    led.inputs["Emission Strength"].default_value=16
+    for obj in collection.all_objects:
+        if obj.name.startswith("Refinement Imaging Ceiling inset"):
+            light=obj.data.materials[0].copy()
+            obj.data.materials[0]=light
+            shader=light.node_tree.nodes.get("Principled BSDF")
+            if shader:
+                shader.inputs["Emission Color"].default_value=(.025,.165,1,1)
+                shader.inputs["Emission Strength"].default_value=1.4
+                shader.inputs["Base Color"].default_value=(.07,.243,.68,1)
+    frame()
+    for x,y in ((-155.48,-695.89),(-141.594,-696.214)):
+        journal(x-.24,y,.886,"teal",-8)
+        journal(x-.218,y,.916,"navy",4)
+        journal(x+.293,y+.053,.886,"rust",19)
+    frame(-148.454,-699.47,-1.339)
+    for x in (-.92,.92):
+        box(x,0,1.187,.046,.152,2.374,"steel")
+    box(0,0,2.387,2.042,.204,.05,"steel")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
