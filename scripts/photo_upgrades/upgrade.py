@@ -3175,6 +3175,76 @@ elif rank == "84":
         for j in range(4):
             box(-.64,.03,1.058+j*.032,.22,.68,.032,"oak" if j%2 else "cream",j*3)
         journal(.69,-.15,1.042,"rust")
+elif rank == "61":
+    frame(-322,-330,-1.140452486)
+    # Recessed entry seen from the gathering space. Hardwood veneer and plaque wall.
+    for i in range(6):
+        for j in range(3):
+            box(-1.813,-7.055+.81*i,.73+j*1.02,.035,.803,1.014,"oak")
+    for i in range(4):
+        y=-6.32+i*.39
+        box(-1.783,y,1.687,.035,.34,.535,"coal",radius=.009)
+        for j in range(9):
+            box(-1.764,y,1.89-j*.049,.006,.232 if j else .29,.008 if j else .02,"gold")
+    box(-1.78,-7.05,1.68,.048,.855,.803,"walnut")
+    for j in range(6):
+        box(-1.75,-7.316+j%3*.266,1.52+j//3*.32,.014,.234,.281,("cream","sky","paper")[j%3])
+    box(-.1,-6.66,.228,2.24,1.49,.014,"walnut")
+    # Replace the pair of long vertical vision panels with four square lights per leaf.
+    for label in ("Exterior_Cedar_Pergola_And_Doors","Exterior_Glazing"):
+        ob=bpy.data.objects["Hillel_"+label]
+        edit=bmesh.new()
+        edit.from_mesh(ob.data)
+        local=pose.inverted() @ ob.matrix_world
+        remove=set()
+        for f in edit.faces:
+            c=local @ f.calc_center_median()
+            if abs(c.x+.10)<.955 and abs(c.y+7.64)<.034 and .24<c.z<2.35:
+                remove.update(f.verts)
+        stack=list(remove)
+        while stack:
+            v=stack.pop()
+            for e in v.link_edges:
+                u=e.other_vert(v)
+                if u not in remove:
+                    remove.add(u)
+                    stack.append(u)
+        assert all(abs((local @ v.co).x+.1)<1.02 and (local @ v.co).z<2.42 for v in remove)
+        bmesh.ops.delete(edit,geom=list(remove),context='VERTS')
+        edit.to_mesh(ob.data)
+        edit.free()
+    slots["window"]=len(mesh.materials)
+    mesh.materials.append(bpy.data.materials["Hillel_Glass_Clear"])
+    for side in (-1,1):
+        x=-.1+side*.4975
+        for sx in (-1,1):
+            box(x+sx*.3175,-7.64,1.3025,.34,.056,2.145,"oak")
+        bottom=.23
+        for j in range(4):
+            z=.6+j*.484
+            box(x,-7.64,(bottom+z-.1475)/2,.295,.056,z-.1475-bottom,"oak")
+            box(x,-7.64,z,.295,.008,.295,"window")
+            for sign in (-1,1):
+                box(x+sign*.144,-7.64,z,.014,.073,.295,"steel")
+                box(x,-7.64,z+sign*.144,.295,.073,.014,"steel")
+            bottom=z+.1475
+        box(x,-7.64,(bottom+2.375)/2,.295,.056,2.375-bottom,"oak")
+        box(x-side*.39,-7.57,1.27,.047,.088,.41,"walnut",radius=.02)
+        box(x,-7.575,2.31,.334,.093,.085,"steel")
+    # Curved planting edge between the lawn sign and the stone window sills.
+    palette.update(leaf="657733",shade="334827",hedge="85904a",bark="5c4938")
+    for j in range(24):
+        x=-13.68+j*.493
+        depth=.67+.15*math.sin(j*.65)+.053*max(0,j-14)
+        box(x,-10.32-depth/2,.044,.508,depth,.088,"bark",radius=.034)
+        for k in range(3):
+            height=.18+.12*math.sin(2*j+k)**2+.19*(j in (4,12,22))
+            pos=pose @ Matrix.Translation((x+.145*(k-1),-10.36-depth*(.28+.19*k),height+.035))
+            result=bmesh.ops.create_icosphere(bm,subdivisions=2,radius=1,matrix=pos @ Matrix.Diagonal((.235,.265,height,1)))
+            slot=finish_slot(("leaf","shade","hedge","shade")[(j+k)%4])
+            for v in result["verts"]:
+                for f in v.link_faces:
+                    f.material_index=slot
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

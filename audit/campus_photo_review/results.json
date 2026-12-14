@@ -1387,21 +1387,37 @@
   "modular/buildings/hillel_36d2ba1.blend": {
     "rank": 61,
     "name": "Hillel",
-    "asset_sha256": "bea62bffefd15779e9dee10dac1d95c2d9f2e604c73894c61e0f58cbb9817c97",
-    "exterior": 8.1,
-    "interior": 8.0,
+    "asset_sha256": "201209fed9cc1b9fe4414ce2c27871b0763c2cdc522452a89921b8d895e72d02",
+    "exterior": 9.1,
+    "interior": 9.0,
     "status": "official",
-    "finding": "Low roof and meeting space are readable. Repeated long tables dominate and the source set is mostly event material.",
+    "finding": "The evening photograph shows the lawn sign, low planting bed, paired window banks and recessed entry. The revised garden follows the sill under the timber shade structure. Shrubs remain more uniform than photographed and the rear has weaker photographic coverage. The student photos show an oak lobby with black plaques, a notice board, paired doors with four square lights per leaf and a glazed transom. Both sides of the revised doors now share clear panes. The long tables and pale cloths match the gathering view. The oak reads a little orange and individual plaque lettering is simplified. Direct photos cover the front, gathering space and vestibule. The lower level layout, storage and office furnishings have less support than the entry.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/hillel_36d2ba1/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/hillel_36d2ba1/)",
     "views": [
-      "audit/campus_photo_review/views/61.jpg"
+      "audit/campus_photo_review/revisions/61/201209fed9cc/views_1.jpg",
+      "audit/campus_photo_review/revisions/61/201209fed9cc/views_2.jpg",
+      "audit/campus_photo_review/revisions/61/201209fed9cc/views_3.jpg",
+      "audit/campus_photo_review/revisions/61/201209fed9cc/views_4.jpg",
+      "audit/campus_photo_review/revisions/61/201209fed9cc/views_5.jpg",
+      "audit/campus_photo_review/revisions/61/201209fed9cc/views_6.jpg",
+      "audit/campus_photo_review/revisions/61/201209fed9cc/section.jpg"
     ],
     "references": [
       "audit/hillel_36d2ba1/second_pass/sources/purduehillel_org_hero.jpg",
       "audit/hillel_36d2ba1/second_pass/sources/nl2023_imgs/p01_01.png",
       "research/second_pass/buildings/hillel_36d2ba1/sources/streetview_Ov50qeYVM1LLfbXMiXOb8w_yaw0.jpg",
-      "research/second_pass/buildings/hillel_36d2ba1/sources/purdue_hillel_exterior_photo_newsletter_spring_2022.png"
-    ]
+      "research/second_pass/buildings/hillel_36d2ba1/sources/purdue_hillel_exterior_photo_newsletter_spring_2022.png",
+      "audit/hillel_36d2ba1/second_pass/sources/nl2023_imgs/p02_01.jpg",
+      "audit/hillel_36d2ba1/second_pass/sources/nl2023_imgs/p03_00.jpg",
+      "research/second_pass/buildings/hillel_36d2ba1/sources/streetview_iyVJi-tEDx_csjeK3GVwsA_yaw0.jpg",
+      "research/second_pass/buildings/hillel_36d2ba1/sources/streetview_iyVJi-tEDx_csjeK3GVwsA_yaw180.jpg",
+      "https://img1.wsimg.com/isteam/ip/86127332-a2c8-4761-84a4-c6d143a5229d/242663687_5133551180005190_9029514778256524057.jpg",
+      "https://img1.wsimg.com/isteam/ip/86127332-a2c8-4761-84a4-c6d143a5229d/thumbnail_IMG_4415.jpg",
+      "https://img1.wsimg.com/isteam/ip/86127332-a2c8-4761-84a4-c6d143a5229d/thumbnail_IMG_4483.jpg",
+      "https://img1.wsimg.com/isteam/ip/86127332-a2c8-4761-84a4-c6d143a5229d/thumbnail_IMG_4543.jpg",
+      "https://img1.wsimg.com/isteam/ip/86127332-a2c8-4761-84a4-c6d143a5229d/278700639_359058286260993_4033729735751221337_.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/61/201209fed9cc/README.md"
   },
   "modular/buildings/kappa_delta.blend": {
     "rank": 62,
