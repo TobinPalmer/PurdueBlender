@@ -7129,6 +7129,89 @@ elif rank == "175":
         box(x,y,.019,w,h,.005,"paper",a)
     box(-15.2,26.31,.018,.196,.196,.007,"paper",math.pi/4)
     box(-10.65,26.194,.052,6.99,.105,.098,"cream",radius=.016)
+elif rank == "144":
+    frame(1.262766,-.074881,.4838)
+    base = pose.copy()
+    palette.update(tire="1c1c22",rubber="323840",paint="963934",silver="b1b5bc",
+                   glass="304256",slate="424e62",blue="274475",silverblue="6d8b9f",
+                   lampred="dc3531",hedge="406333",lime="829552",leaf="57743b")
+    # S08. Place each parked car in the inclined coordinate system of its
+    # own slab. Only the straight part of the lower western incline is used.
+    def loft(rings, color):
+        rows=[[bm.verts.new(pose @ Vector(p)) for p in ring] for ring in rings]
+        n=len(rows[0])
+        def face(v):
+            bm.faces.new(v).material_index=finish_slot(color)
+        face(rows[0][::-1])
+        for a,b in zip(rows,rows[1:]):
+            for j in range(n):face([a[j-1],a[j],b[j],b[j-1]])
+        face(rows[-1])
+    def car_ring(x0,x1,y,z):
+        return [(x0+.15,-y,z),(x1-.19,-y,z),(x1,-y+.19,z),(x1,y-.19,z),
+                (x1-.19,y,z),(x0+.15,y,z),(x0,y-.16,z),(x0,-y+.16,z)]
+    def car(x,y,k,c,heading,tall):
+        global pose
+        slope=1.524/(45-3.6576)
+        h=.912+3.048*k+(y+45)*slope
+        pose=(base @ Matrix.Translation((x,y,h)) @ Matrix.Rotation(math.atan(slope),4,'X')
+              @ Matrix.Rotation(math.radians(heading),4,'Z'))
+        loft([car_ring(-2.04,2.04,.802,.226),car_ring(-2.12,2.14,.883,.46),
+              car_ring(-2.1,2.12,.873,.747),car_ring(-1.93,1.91,.81,.886)],c)
+        top=1.52 if tall else 1.377
+        rear=-1.77 if tall else -1.18
+        loft([car_ring(-1.91 if tall else -1.68,1.18,.796,.884),
+              car_ring(rear,.54,.676,top)],'glass')
+        loft([car_ring(rear-.013,.55,.689,top-.01),car_ring(rear+.1,.45,.614,top+.065)],c)
+        for s in (-1,1):
+            for xw in (-1.338,1.329):
+                for offset,r,depth,mat in [(.804,.303,.228,'tire'),(.923,.197,.02,'silver'),(.938,.098,.022,'steel')]:
+                    rings=[[(xw+r*math.sin(j*math.pi/10),s*offset+v,.303+r*math.cos(j*math.pi/10))
+                            for j in range(20)] for v in (-depth/2,depth/2)]
+                    loft(rings,mat)
+                box(xw*.58,s*.879,.749,.166,.021,.027,'silver')
+            # Side pillars follow the taper of the cabin.
+            bp=pose.copy()
+            pose=bp @ Matrix.Translation((-.31,s*.735,(top+.884)/2)) @ Matrix.Rotation(s*math.atan(.12/(top-.884)),4,'X')
+            box(0,0,0,.104,.028,math.hypot(.12,top-.884),'rubber')
+            pose=bp
+            box(.77,s*.86,.931,.224,.207,.103,c)
+            box(2.12,s*.534,.667,.039,.418,.115,'paper')
+            box(-2.111,s*.555,.67,.047,.403,.126,'lampred')
+            box(-.336,s*.81,.827,2.27,.024,.035,'steel')
+        box(2.137,0,.52,.025,.902,.202,'rubber')
+        for j in range(4):box(2.155,0,.455+j*.046,.018,.854,.014,'steel')
+        for end in (-2.13,2.17):box(end,0,.487,.022,.353,.145,'cream')
+    for j,(row,bay) in enumerate([(0,-13),(1,-12),(0,-10),(0,-9),(1,-9),(1,-8),
+                                  (0,-7),(1,-6),(0,-6),(0,-5)]):
+        car(-14.48 if not row else -2.82,3.05*(bay+.5),1,
+            ('slate','paint','silver','blue','cream','silverblue','paint','silver','slate','blue')[j],
+            (25 if not row else -25)+(180 if j%3 else 0),j%3==0)
+    pose=base
+    # The archived garage photographs show a warm cast under the concrete beams.
+    for ob in collection.all_objects:
+        if ob.type=='LIGHT' and ob.name.startswith('PGW_Lt_D'):
+            ob.data.color=(1,.64,.34)
+    # S01, S04. Sidewalk bays, planting strips and curb along Grant Street.
+    box(-23.15,0,.003,4.56,120,.006,'steel')
+    for j in range(40):
+        y=-58.5+j*3
+        box(-22.36,y,.054,2.79,2.978,.102,'cream')
+        drive=j in (16,17,18,36,37,38)
+        box(-25.31,y,.056 if drive else .078,.203,2.986,.103 if drive else .145,'silver')
+        end=-20.72 if j in (19,20,21) else -17.88
+        box((-20.965+end)/2,y,.053,end+20.965,2.986,.103,'silver' if drive else 'cream')
+        box(-24.48,y,.055 if drive else .065,1.401,2.978,.098 if drive else .118,'cream' if drive or j in (0,1,19,20,36,37,38,39) else 'hedge')
+    for j,y in enumerate((-49,-34,-19,17,32,44)):
+        x=-24.51
+        box(x,y,1.2,.186,.189,2.29,'walnut')
+        for m in range(7):
+            a=m*2.4+j
+            mat=('leaf','hedge','lime')[m%3]
+            v=bmesh.ops.create_icosphere(bm,subdivisions=2,radius=1,
+              matrix=pose @ Matrix.Translation((x+.45*math.cos(a),y+.5*math.sin(a),2.56+.32*m))
+                     @ Matrix.Diagonal((.853,.927,1.19,1)))['verts']
+            for vert in v:
+                for f in vert.link_faces:f.material_index=finish_slot(mat)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

@@ -3927,21 +3927,38 @@
   "modular/buildings/wood_street_garage_pgw_2fa056e.blend": {
     "rank": 144,
     "name": "Wood Street Parking Garage",
-    "asset_sha256": "1bee0b6f720acf369beae759f5e900edf71851edac51ea4bfd74424c0d561c88",
-    "exterior": 8.8,
-    "interior": 8.4,
+    "asset_sha256": "95e60f78c2f0e63936202422c182dffb7e3cc84d8e2dd4165bd4dd2160c9e605",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Clear deck rhythm and elevator lobby. Bridge connection and parking signage need closer verification.",
+    "finding": "S01 and S04 show the planted Grant Street approach below the precast frame. The new sidewalk, curb and trees frame the street elevation and leave both west vehicle crossings clear. The end cores remain darker than daylight glazing in S02 and the planting is schematic. The reverse incline, two stall close-ups and longitudinal aisle show the angled parking and warm pools of light under the double tees in S08. The roof view shows the paired bollards in S06. The reopened stair, elevator and accessible bay views retain the separate circulation routes. The car shapes are simplified and the lights less orange than in the photograph. The parked vehicles are illustrative. Their placement follows the sloped stall grid on one deck only. The survey establishes the ramp heights more firmly than the current surface finishes and sign details.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/wood_street_garage_pgw_2fa056e/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/wood_street_garage_pgw_2fa056e/)",
     "views": [
-      "finished_buildings/wood_street_garage_pgw_2fa056e/"
+      "audit/campus_photo_review/revisions/144/95e60f78c2f0/views_1.jpg",
+      "audit/campus_photo_review/revisions/144/95e60f78c2f0/views_2.jpg",
+      "audit/campus_photo_review/revisions/144/95e60f78c2f0/views_3.jpg",
+      "audit/campus_photo_review/revisions/144/95e60f78c2f0/views_4.jpg",
+      "audit/campus_photo_review/revisions/144/95e60f78c2f0/views_5.jpg",
+      "audit/campus_photo_review/revisions/144/95e60f78c2f0/views_6.jpg",
+      "audit/campus_photo_review/revisions/144/95e60f78c2f0/views_7.jpg",
+      "audit/campus_photo_review/revisions/144/95e60f78c2f0/section.jpg"
     ],
     "references": [
       "audit/wood_street_garage_pgw_2fa056e/second_pass/sources/s05_slideshare_s10_west_mid_oblique.jpg",
       "audit/wood_street_garage_pgw_2fa056e/second_pass/sources/s08_slideshare_s04_interior_decks_backdrop.jpg",
       "audit/wood_street_garage_pgw_2fa056e/second_pass/sources/s02_purdue_events_nw_daylight.jpg",
-      "audit/wood_street_garage_pgw_2fa056e/second_pass/sources/s07_slideshare_s13_roof_parapet_bollards.jpg"
-    ]
+      "audit/wood_street_garage_pgw_2fa056e/second_pass/sources/s07_slideshare_s13_roof_parapet_bollards.jpg",
+      "audit/wood_street_garage_pgw_2fa056e/second_pass/sources/s06_slideshare_s05_roof_deck_north.jpg",
+      "audit/wood_street_garage_pgw_2fa056e/second_pass/sources/s01_purdue_campus_map_sw_hero.jpg",
+      "audit/wood_street_garage_pgw_2fa056e/second_pass/sources/s03_goodyclancy_frp_nw_dusk.jpg",
+      "audit/wood_street_garage_pgw_2fa056e/second_pass/sources/s04_slideshare_s03_west_grant_views.jpg",
+      "audit/wood_street_garage_pgw_2fa056e/second_pass/sources/s09_earchives_debris1995_portal_gate.jpg",
+      "audit/wood_street_garage_pgw_2fa056e/second_pass/sources/s10_esri_2023_z20_ortho_clean.jpg",
+      "audit/wood_street_garage_pgw_2fa056e/second_pass/sources/s11_igio_multi_epoch_2005_2013_2018_2023.jpg",
+      "audit/wood_street_garage_pgw_2fa056e/second_pass/sources/s12_calibrated_13bay_column_verification.jpg",
+      "audit/wood_street_garage_pgw_2fa056e/second_pass/sources/s13_lidar_2018_3dep_dsm_and_sections.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/144/95e60f78c2f0/README.md"
   },
   "modular/buildings/campus_edge_343e3d8.blend": {
     "rank": 145,

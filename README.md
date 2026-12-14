@@ -48,15 +48,15 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 The totals include [Kyle’s standalone libraries](#kyles-new-building-libraries). The **232** linked campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**89 of 240** currently score above 9 on both sides. **238 of 240** have current official grades.
+**90 of 240** currently score above 9 on both sides. **238 of 240** have current official grades.
 
 | Owner | Buildings | Graded | Both > 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
 | Tobin | 143 | 143 | 58 | 85 |
 | Rossen | 41 | 41 | 12 | 29 |
-| Tobin Mac | 48 | 48 | 15 | 33 |
+| Tobin Mac | 48 | 48 | 16 | 32 |
 | Kyle | 8 | 6 | 4 | 4 |
-| All buildings | 240 | 238 | 89 | 151 |
+| All buildings | 240 | 238 | 90 | 150 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -207,7 +207,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 141 | [Jimmy John's](modular/buildings/jimmy_john_s_12edba1.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/141/e6fd8ccb12cb/README.md) · official |
 | 142 | [Veterinary Pathology Building](modular/buildings/veterinary_pathology_building_48b5a5b.blend) | Tobin Mac | [9.1/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/142/bb266f37baf1/README.md) · official |
 | 143 | [Creighton Hall of Animal Sciences](modular/buildings/creighton_hall_of_animal_sciences_crtn_a88d450.blend) | Tobin | [9.0/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-143) · official |
-| 144 | [Wood Street Parking Garage](modular/buildings/wood_street_garage_pgw_2fa056e.blend) | Tobin Mac | [8.8/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-144) · official |
+| 144 | [Wood Street Parking Garage](modular/buildings/wood_street_garage_pgw_2fa056e.blend) | Tobin Mac | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/144/95e60f78c2f0/README.md) · official |
 | 145 | [Campus Edge](modular/buildings/campus_edge_343e3d8.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/145/3385cd921963/README.md) · official |
 | 146 | [Herrick Laboratories (HERL)](modular/buildings/herrick_laboratories_2138103.blend) | Tobin Mac | [8.9/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-146) · official |
 | 147 | [Harrison Street Parking Garage](modular/buildings/harrison_street_parking_garage_823c7d2.blend) | Tobin | [8.9/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-147) · official |
