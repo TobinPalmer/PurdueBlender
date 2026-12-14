@@ -38,6 +38,13 @@
     "interior_score": 9.08,
     "sha256": "2c690c3cb35caa8e05e2d1e2f3b732763054398b010f9b45bd16400adb88c772"
   },
+  "hicks_library": {
+    "evidence": "audit/grade9/28.md",
+    "exterior_score": 9.59,
+    "interior_score": 9.03,
+    "previous_review": "audit/hicks_library/second_pass/review_r07/result.json",
+    "sha256": "60d20cb331f355a8c65ce6c07aaaa4946a0444ae73828cf7a4b7b27009b129fc"
+  },
   "kappa_delta": {
     "evidence": "audit/grade9/62.md",
     "exterior_score": 9.08,
