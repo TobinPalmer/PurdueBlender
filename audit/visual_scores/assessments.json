@@ -221,12 +221,11 @@
     "sha256": "43e51680b1d292268ce3ab2ca98f8eb442164478834e28679219cd6632af4471"
   },
   "massing_university_church_84b2a1b": {
-    "evidence": "audit/grade8/README.md#rank-52",
-    "exterior_from_previous_review": true,
+    "evidence": "audit/grade9/52.md",
     "exterior_score": 9.26,
-    "interior_score": 8.25,
+    "interior_score": 9.12,
     "previous_review": "audit/massing_university_church_84b2a1b/second_pass/review_r04/result.json",
-    "sha256": "f17f25a74af0efeb5a05ef56b7b60f0ee2bae17e3b7591021945fc7ddadb77cf"
+    "sha256": "5f3e581710655c24377d687a6fc815c519ced2896abd44ed746354544d64865a"
   },
   "massing_village_bottle_shoppe_6a17e23": {
     "evidence": "audit/grade9/230.md",
