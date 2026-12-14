@@ -29,14 +29,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**56 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
+**57 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
 
 | Owner | Buildings | Graded | Both > 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
-| Tobin | 143 | 143 | 36 | 107 |
+| Tobin | 143 | 143 | 37 | 106 |
 | Rossen | 41 | 41 | 10 | 31 |
 | Tobin Mac | 48 | 48 | 10 | 38 |
-| All buildings | 232 | 232 | 56 | 176 |
+| All buildings | 232 | 232 | 57 | 175 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -172,7 +172,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 126 | [Kappa Alpha Theta](modular/buildings/massing_house_301840865_cbf7de2.blend) | Tobin | [8.9/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-126) · official |
 | 127 | [Phi Gamma Delta](modular/buildings/house_301837281_58ead22.blend) | Tobin | [8.7/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-127) · official |
 | 128 | [Krach Leadership Center](modular/buildings/krach_leadership_center.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-128) · official |
-| 129 | [Frances M. Shealy Residence Hall](modular/buildings/shealy_frances_m_residence_hall_a210e50.blend) | Tobin | [9.0/10 ext · 7.9/10 int](audit/campus_photo_review/README.md#rank-129) · official |
+| 129 | [Frances M. Shealy Residence Hall](modular/buildings/shealy_frances_m_residence_hall_a210e50.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/129/f4d537db68a0/README.md) · official |
 | 130 | [Tarkington Hall](modular/buildings/tarkington_hall.blend) | Tobin | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/130/54f4691bedd3/README.md) · official |
 | 131 | [Latino Cultural Center (current, FID 925)](modular/buildings/latino_cultural_center_lcc_9cc71b3.blend) | Tobin | [9.2/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/131/71017859af68/README.md) · official |
 | 132 | [Purdue Drug Discovery Facility](modular/buildings/purdue_drug_discovery_facility_fc72a4a.blend) | Tobin Mac | [8.6/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-132) · official |

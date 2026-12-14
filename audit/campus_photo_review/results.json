@@ -2909,21 +2909,38 @@
   "modular/buildings/shealy_frances_m_residence_hall_a210e50.blend": {
     "rank": 129,
     "name": "Frances M. Shealy Residence Hall",
-    "asset_sha256": "154939095e44b23332aaf3fbfe83a03a44f2563abc02257adedd89118c671b57",
-    "exterior": 9.0,
-    "interior": 7.9,
+    "asset_sha256": "f4d537db68a0c5f9ba9b3daed7510183bbaaa5a5dd642bd6ef11b0b94d515f8b",
+    "exterior": 9.2,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Gables and masonry trim match the court. Common tables and corridors do not establish the Windsor bedroom fittings.",
+    "finding": "North portal and street references support the limestone oriel, lion relief, grouped windows and gable rhythm. The roof view resolves the chevron wings against the aerial and the hedge now varies along both sides of the stair. Rear trim and individual dormer depths are less certain. The double-room views show the divided study units and drawers from the Windsor furniture photos. Moving desks to side walls in the two reviewed rooms clears the route from the hall. Single, bath, stair, attic, laundry, reading bays and beamed fireplace lounge are distinguishable across levels. Deduct for lighter oak, simplified corridor finishes and uncertain room variants. The linked Windsor gallery photos show Wood Hall. They support a furniture comparison across Windsor alongside the Purdue dimension photographs. They do not prove a particular Shealy room arrangement or wall finish.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/shealy_frances_m_residence_hall_a210e50/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/shealy_frances_m_residence_hall_a210e50/)",
     "views": [
-      "audit/campus_photo_review/views/129.jpg"
+      "audit/campus_photo_review/revisions/129/f4d537db68a0/views_1.jpg",
+      "audit/campus_photo_review/revisions/129/f4d537db68a0/views_2.jpg",
+      "audit/campus_photo_review/revisions/129/f4d537db68a0/views_3.jpg",
+      "audit/campus_photo_review/revisions/129/f4d537db68a0/views_4.jpg",
+      "audit/campus_photo_review/revisions/129/f4d537db68a0/views_5.jpg",
+      "audit/campus_photo_review/revisions/129/f4d537db68a0/views_6.jpg",
+      "audit/campus_photo_review/revisions/129/f4d537db68a0/views_7.jpg",
+      "audit/campus_photo_review/revisions/129/f4d537db68a0/section.jpg"
     ],
     "references": [
       "https://www.housing.purdue.edu/images/_gallery/windsor-halls-room-gallery/ur-reshallrooms-wood-summer2021-ks-7-640x360.jpg",
       "https://www.housing.purdue.edu/images/_gallery/windsor-halls-room-gallery/ur-reshallrooms-wood-summer2021-ks-6-640x360.jpg",
       "audit/shealy_frances_m_residence_hall_a210e50/second_pass/sources/purdue_housing_windsor_exterior.jpg",
-      "audit/shealy_frances_m_residence_hall_a210e50/second_pass/sources/sv_02_nw_wing_3rd_st.jpg"
-    ]
+      "audit/shealy_frances_m_residence_hall_a210e50/second_pass/sources/sv_02_nw_wing_3rd_st.jpg",
+      "audit/shealy_frances_m_residence_hall_a210e50/second_pass/sources/esri_z19_windsor_context.jpg",
+      "audit/shealy_frances_m_residence_hall_a210e50/second_pass/sources/esri_z20_shealy_aerial.jpg",
+      "audit/shealy_frances_m_residence_hall_a210e50/second_pass/sources/sv_01_north_center_3rd_st.jpg",
+      "audit/shealy_frances_m_residence_hall_a210e50/second_pass/sources/sv_05_south_courtyard_2023.jpg",
+      "audit/shealy_frances_m_residence_hall_a210e50/second_pass/sources/sv_06_sw_wing_2023.jpg",
+      "https://www.housing.purdue.edu/images/measurements/windsor_desk_dimensions.jpg",
+      "https://www.housing.purdue.edu/images/measurements/windsor_short_loft_dimensions.jpg",
+      "https://www.housing.purdue.edu/images/measurements/windsor_tall_loft_dimensions.jpg",
+      "https://www.housing.purdue.edu/images/measurements/windsor_dresser_dimensions.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/129/f4d537db68a0/README.md"
   },
   "modular/buildings/tarkington_hall.blend": {
     "rank": 130,

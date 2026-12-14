@@ -2740,6 +2740,87 @@ elif rank == "72":
         box(40.671,y,2.408,.015,.32,.206,"rust")
         for j in range(3):
             box(40.66,y-.115+.115*j,2.42,.01,.057,.106,"cream")
+elif rank == "129":
+    # Windsor's 48-inch study desks have a divided, open-backed bookcase.
+    angle = math.degrees(.0050904)
+    frame(-595.416,-134.392,angle)
+    journal(-.36,-6.625,1.7,"navy",8)
+    journal(-.37,-6.615,1.731,"gold",-6)
+    journal(.387,-6.47,1.7,"rust",-13)
+    for x in (-.72,.72):
+        journal(x,-4.5,5.63,"teal",7)
+    # Low plantings flanking the oriel. Keep the central stair clear.
+    palette.update(fern="5a7336",privet="364e27",lime="8b9c52")
+    for side in (-1,1):
+        for k in range(30):
+            x=side*(2.42+.127*k)
+            p = Vector((x,1.83+.18*math.cos(3*k),.34+.082*math.sin(k)))
+            idx = finish_slot(("fern","lime","privet")[k%3])
+            verts=bmesh.ops.create_icosphere(bm,subdivisions=1,radius=.257,
+                                             matrix=pose @ Matrix.Translation(p))["verts"]
+            for v in verts:
+                for f in v.link_faces:
+                    f.material_index=idx
+    foyer = pose.copy()
+    for side in (-1,1):
+        o = foyer @ Vector((side*5.4025,-6.661,0))
+        frame(o.x,o.y,angle-side*45)
+        # Move each complete desk and chair assembly away from the entry.
+        furniture = bpy.data.objects["Shealy_Interior_Furniture"]
+        local = pose.inverted() @ furniture.matrix_world
+        room = pose.copy()
+        for s,destination,direction,start,end in ((5.7,4.91,-1,4.98,6.38),(8.3,9.09,1,7.59,9.04)):
+            move = (Matrix.Translation((side*destination,2.84,0)) @
+                    Matrix.Rotation(side*direction*math.pi/2,4,'Z') @
+                    Matrix.Translation((-side*s,-1.65,0)))
+            part = bmesh.new()
+            part.from_mesh(furniture.data)
+            visited = set()
+            for v in part.verts:
+                if v in visited:
+                    continue
+                x,y,z = local @ v.co
+                if not (start<side*x<end and 1.24<y<2.43 and 4.83<z<6.4):
+                    continue
+                todo,group=[v],set()
+                while todo:
+                    u=todo.pop()
+                    if u not in group:
+                        group.add(u)
+                        todo.extend(e.other_vert(u) for e in u.link_edges)
+                visited.update(group)
+                if all(start<side*x<end and 1.24<y<2.43 and 4.83<z<6.4
+                       for x,y,z in (local @ u.co for u in group)):
+                    transform = local.inverted() @ move @ local
+                    for u in group:
+                        u.co = transform @ u.co
+            part.to_mesh(furniture.data)
+            part.free()
+            pose = room @ move
+            x = side*s
+            for dx in (-.583,.583):
+                box(x+dx,1.49,5.977,.029,.307,.814,"oak")
+            for z in (6.034,6.364):
+                box(x,1.49,z,1.166,.304,.025,"oak")
+            box(x,1.49,6.2,.024,.30,.307,"oak")
+            box(x,1.354,6.205,1.15,.021,.31,"walnut")
+            for i,c in enumerate(("navy","gold","rust","teal","cream","moss")):
+                u=x-.516+i*.062
+                h=.212+.021*(i%4)
+                box(u,1.491,6.047+h/2,.058,.194,h,c)
+                box(u,1.59,6.104,.05,.004,.016,"paper")
+        pose = room
+        # Rehang the small framed prints over the beds, clear of the bookcases.
+        for v in furniture.data.vertices:
+            p = local @ v.co
+            if 6.1 < p.z < 7.03 and 2.62 < p.y < 3.58 and (
+                9.43 < side*p.x < 9.56 or 4.44 < side*p.x < 4.57
+            ):
+                p.y += 1.29
+                v.co = local.inverted() @ p
+        for s,c in ((5.98,"gold"),(8.55,"cream")):
+            for k in (-1,0,1):
+                box(side*(s+.212+.063*k),4.35,5.584,.042,.879,.007,c)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
