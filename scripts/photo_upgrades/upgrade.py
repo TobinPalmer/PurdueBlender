@@ -3539,6 +3539,53 @@ elif rank == "133":
         box(x+.17,-6.2,2.182,.272,.19,.024,"steel",radius=.009)
         box(x+.17,-6.11,2.296,.272,.019,.21,"coal",radius=.009)
         box(x+.17,-6.122,2.296,.246,.003,.185,"sky")
+elif rank == "126":
+    # Furnish the long serving counter, leaving the inset sink clear.
+    for x in (-8.43,-7.65):
+        box(x,16.135,1.734,.389,.376,.062,"coal",radius=.02)
+        box(x,16.247,1.966,.375,.132,.421,"steel",radius=.023)
+        box(x,16.122,2.136,.389,.369,.124,"coal",radius=.023)
+        box(x,15.93,2.142,.235,.016,.064,"teal")
+        box(x,16.03,2.036,.072,.068,.086,"gold")
+        box(x,16.014,1.837,.111,.111,.143,"cream",radius=.028)
+    for j in range(3):
+        for k in range(5):
+            box(-6.9+.31*j,16.13,1.714+.024*k,.26,.26,.023,"cream",radius=.011)
+    for x,y in ((-1.853,9.713),(-1.894,14.294),(2.884,9.755),(2.842,14.338),
+                (-12.308,-2.307),(-7.472,-2.263),(-12.355,2.869),(-7.52,2.913)):
+        for i in (-1,1):
+            box(x+.52*i,y,1.594,.264,.165,.032,"moss",radius=.015)
+            for k in (-1,1):
+                box(x+.52*i+.04*k,y,1.668,.056,.056,.116,"paper",radius=.008)
+                box(x+.52*i+.04*k,y,1.731,.057,.057,.018,"steel",radius=.008)
+    for x,y in ((9.595,-3.494),(9.774,5.705),(-11.451,-11.403)):
+        journal(x-.44,y-.12,1.264,"walnut",4)
+        journal(x-.44,y-.12,1.296,"gold",-7)
+    # Clear the two window openings along the serving wall. Remove complete
+    # upper cabinet parts including their doors and hardware, keeping base units.
+    for label in ("Cabinet Oak.002","Shaker door Interior walls.001","Pull Brushed brass.002"):
+        obj=bpy.data.objects["Refinement 0 "+label]
+        work=bmesh.new()
+        work.from_mesh(obj.data)
+        unseen=set(work.verts)
+        remove=[]
+        while unseen:
+            group={unseen.pop()}
+            stack=list(group)
+            while stack:
+                v=stack.pop()
+                for e in v.link_edges:
+                    w=e.other_vert(v)
+                    if w in unseen:
+                        unseen.remove(w)
+                        group.add(w)
+                        stack.append(w)
+            center=sum((obj.matrix_world @ v.co for v in group),Vector())/len(group)
+            if center.z > 2 and (-8.82<center.x<-6.49 or center.x>-3.36):
+                remove.extend(group)
+        bmesh.ops.delete(work,geom=remove,context='VERTS')
+        work.to_mesh(obj.data)
+        work.free()
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

@@ -2946,22 +2946,29 @@
   "modular/buildings/massing_house_301840865_cbf7de2.blend": {
     "rank": 126,
     "name": "Kappa Alpha Theta",
-    "asset_sha256": "f5213b048e3000957fe684a30fb0de827e2b9574406b7287263be604e0407376",
-    "exterior": 8.9,
-    "interior": 8.0,
+    "asset_sha256": "d04388618959f4962b5d4d10da067b3b039542d1eaa90c301415c8aa527aee2f",
+    "exterior": 9.0,
+    "interior": 8.7,
     "status": "official",
-    "finding": "Courtyard and window rhythm agree. Plain dining and service areas lack finer decoration.",
+    "finding": "The loggia photographs and aerials support the colonnade, central courtyard opening, regular window bays and lower projecting wing. The roof forms read correctly from above. The rear masonry and courtyard planting are less detailed than the east approach. I inspected the dining rooms and lounge groups, added a coffee station and tabletop service, and cleared the wall units from across the serving window. The revised reverse views show that the cabinetry now terminates on either side of the opening. Upper doubles still repeat the same furniture. The east terrace and building perimeter have better coverage than the dining rooms, service counter and private rooms. The coffee station is an interpretation.",
     "previous": "[9.25/10 ext · 9.06/10 int (solo)](audit/grade9/126.md)",
     "views": [
-      "audit/campus_photo_review/views/126alt.jpg",
-      "audit/grade9/126.jpg"
+      "audit/campus_photo_review/revisions/126/d04388618959/views_1.jpg",
+      "audit/campus_photo_review/revisions/126/d04388618959/views_2.jpg",
+      "audit/campus_photo_review/revisions/126/d04388618959/views_3.jpg",
+      "audit/campus_photo_review/revisions/126/d04388618959/views_4.jpg",
+      "audit/campus_photo_review/revisions/126/d04388618959/section.jpg"
     ],
     "references": [
       "audit/massing_house_301840865_cbf7de2/second_pass/sources/s06_east_loggia_frontal_bid_day.jpg",
       "audit/massing_house_301840865_cbf7de2/second_pass/sources/s02_igio_4year_2005_2023_fid786.jpg",
       "audit/massing_house_301840865_cbf7de2/second_pass/sources/s07_east_oblique_north_bays.jpg",
-      "audit/massing_house_301840865_cbf7de2/second_pass/sources/s09_loggia_doors_terrace_and_plinth.jpg"
-    ]
+      "audit/massing_house_301840865_cbf7de2/second_pass/sources/s09_loggia_doors_terrace_and_plinth.jpg",
+      "audit/massing_house_301840865_cbf7de2/second_pass/sources/s01_igio_2013_2023_ortho_uv_rulers.jpg",
+      "audit/massing_house_301840865_cbf7de2/second_pass/sources/s10_loggia_left_span_and_north_lot_views.jpg",
+      "audit/massing_house_301840865_cbf7de2/second_pass/sources/s11_ortho_offnadir_wall_zooms.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/126/d04388618959/README.md"
   },
   "modular/buildings/house_301837281_58ead22.blend": {
     "rank": 127,

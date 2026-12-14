@@ -169,7 +169,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 123 | [Wiley Hall](modular/buildings/wiley_hall.blend) | Tobin | [9.7/10 ext · 9.2/10 int](audit/campus_photo_review/README.md#rank-123) · official |
 | 124 | [Von’s Shops](modular/buildings/massing_von_s_d207e41.blend) | Tobin | [9.0/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-124) · official |
 | 125 | [Hi Vine](modular/buildings/hi_vine_dbdf0c5.blend) | Tobin | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/125/95ff8203b76a/README.md) · official |
-| 126 | [Kappa Alpha Theta](modular/buildings/massing_house_301840865_cbf7de2.blend) | Tobin | [8.9/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-126) · official |
+| 126 | [Kappa Alpha Theta](modular/buildings/massing_house_301840865_cbf7de2.blend) | Tobin | [9.0/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/126/d04388618959/README.md) · official |
 | 127 | [Phi Gamma Delta](modular/buildings/house_301837281_58ead22.blend) | Tobin | [8.7/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-127) · official |
 | 128 | [Krach Leadership Center](modular/buildings/krach_leadership_center.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-128) · official |
 | 129 | [Frances M. Shealy Residence Hall](modular/buildings/shealy_frances_m_residence_hall_a210e50.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/129/f4d537db68a0/README.md) · official |
