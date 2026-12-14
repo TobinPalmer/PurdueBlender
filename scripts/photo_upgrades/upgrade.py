@@ -618,6 +618,32 @@ elif rank == "18":
         x,y=-70.925-.64*j,5.978+.768*j
         box(x,y,3.795,.11,.11,.18,"steel")
         box(x,y,3.69,.15,.15,.04,"cream")
+elif rank == "5":
+    # The commons photograph shows a lit landscape display in a dark oak grid.
+    frame(-7.53,.39,1.12)
+    box(1.93,5.206,5.08,2.39,.085,1.34,"walnut",radius=.016)
+    box(1.93,5.158,5.08,2.26,.026,1.22,"sky")
+    for j in range(42):
+        h=.32+.09*math.sin(j*.21)+.08*math.cos(j*.31)
+        box(.83+j*.0535,5.134,4.48+h/2,.054,.025,h,"moss")
+    for j in range(7):
+        box(1.4+.18*j,5.107,4.89,.18,.03,.21,"rust")
+        box(1.4+.18*j,5.088,4.91,.07,.018,.115,"cream")
+    box(1.94,5.097,5.03,1.3,.032,.075,"coal")
+    box(1.94,5.097,5.21,.115,.032,.36,"cream")
+    for z in (3.7,6,7.2,8.25,9.3):
+        for j in (0,1,2,3):
+            box(-.24+j*1.34,5.255,z,.97,.042,.024,"gold")
+elif rank == "1":
+    frame()
+    # Hiler's paired projection surfaces and the vertical acoustic battens.
+    for x in (-8.08,-3.55):
+        box(x,-41.48,3.08,4.34,.15,2.61,"coal",radius=.032)
+        box(x,-41.39,3.08,4.13,.04,2.4,"paper")
+        box(x,-41.35,4.45,4.45,.16,.13,"steel")
+        box(x,-41.33,1.81,4.3,.09,.055,"coal")
+    for k in range(69):
+        box(-11.03+k*.151,-41.6,2.83,.072,.09,3.93,"oak",radius=.008)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

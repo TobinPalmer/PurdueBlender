@@ -44,11 +44,11 @@ Each row links to the current assessment, evidence and earlier grades. **Provisi
 <!-- building-upgrades-table:start -->
 | Rank | Building / asset | Owner | Exterior and interior scores |
 | ---: | --- | --- | --- |
-| 1 | [Walc](modular/buildings/walc.blend) | Tobin | [9.1/10 ext · 8.8/10 int](audit/campus_photo_review/README.md#rank-1) · provisional |
+| 1 | [Walc](modular/buildings/walc.blend) | Tobin | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/1/ab6d6ecfda2b/README.md) · provisional |
 | 2 | [Mechanical Engineering](modular/buildings/mechanical_engineering.blend) | Rossen | [8.7/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-2) · provisional |
 | 3 | [Bell Tower](modular/buildings/bell_tower.blend) | Tobin | [9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/3/b0969519282d/README.md) · provisional |
 | 4 | [R. B. Wetherill Laboratory of Chemistry](modular/buildings/wetherill_laboratory_of_chemistry.blend) | Rossen | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-4) · provisional |
-| 5 | [University Hall](modular/buildings/university_hall.blend) | Tobin | [9.3/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-5) · provisional |
+| 5 | [University Hall](modular/buildings/university_hall.blend) | Tobin | [9.3/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/5/043e0574fa28/README.md) · provisional |
 | 6 | [Hovde Hall](modular/buildings/hovde_hall.blend) | Rossen | [9.1/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-6) · provisional |
 | 7 | [Electrical Engineering](modular/buildings/electrical_engineering.blend) | Tobin | [9.4/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-7) · provisional |
 | 8 | [Potter Engineering](modular/buildings/potter_engineering.blend) | Rossen | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/8/402523711586/README.md) · provisional |
