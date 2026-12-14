@@ -3643,18 +3643,25 @@
   "modular/buildings/smalley_center_1902608.blend": {
     "rank": 162,
     "name": "Smalley Center",
-    "asset_sha256": "b0214ac6b6a92ebb97cca7627249a8f8ea7f73c16d5e0e2b768aa22ac419da12",
-    "exterior": 8.1,
-    "interior": 7.9,
+    "asset_sha256": "f78d3440ce44349d7f838341fc09db148f9ea87c5c0e2dac0fceb01e981a7d29",
+    "exterior": 8.7,
+    "interior": 8.4,
     "status": "official",
-    "finding": "Low brick block and conference table are legible. The sign photo confirms context only and the open lobby looks sparse.",
+    "finding": "WRTV shows a two-post sign with gold bands identifying University Residences and Dining & Culinary beside a walk and planting. The new west approach matches the panel hierarchy, though the face lettering and shape of the mulch bed differ. Repeated window banks and roof enclosures read consistently but lack matching elevation photographs. The desk now carries housing information and workstations. The stair connects the reception route to furnished huddle and training spaces. Shared work tables, kitchen and larger conference lights are distinct. The repeated office fit-out and blank corridor runs still read generic. Only the sign and its immediate context have strong photographic support. Placement along the west approach is inferred. Seek matching elevations and an interior walkthrough before acceptance.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/smalley_center_1902608/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/smalley_center_1902608/)",
     "views": [
-      "audit/campus_photo_review/views/162.jpg"
+      "audit/campus_photo_review/revisions/162/f78d3440ce44/views_1.jpg",
+      "audit/campus_photo_review/revisions/162/f78d3440ce44/views_2.jpg",
+      "audit/campus_photo_review/revisions/162/f78d3440ce44/views_3.jpg",
+      "audit/campus_photo_review/revisions/162/f78d3440ce44/views_4.jpg",
+      "audit/campus_photo_review/revisions/162/f78d3440ce44/views_5.jpg",
+      "audit/campus_photo_review/revisions/162/f78d3440ce44/section.jpg"
     ],
     "references": [
-      "https://www.wrtv.com/news/local-news/purdue-students-frustrated-over-last-minute-housing-changes"
-    ]
+      "https://www.wrtv.com/news/local-news/purdue-students-frustrated-over-last-minute-housing-changes",
+      "https://ewscripps.brightspotcdn.com/dims4/default/153a408/2147483647/strip/true/crop/1444x812%2B0%2B40/resize/1280x720%21/quality/90/?url=http%3A%2F%2Fewscripps-brightspot.s3.amazonaws.com%2Feb%2F19%2Fabcb9dd3473e89a04a8544288885%2Fpurdue-housing2.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/162/f78d3440ce44/README.md"
   },
   "modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend": {
     "rank": 163,

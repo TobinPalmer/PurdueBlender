@@ -2821,6 +2821,68 @@ elif rank == "129":
         for s,c in ((5.98,"gold"),(8.55,"cream")):
             for k in (-1,0,1):
                 box(side*(s+.212+.063*k),4.35,5.584,.042,.879,.007,c)
+elif rank == "162":
+    # WRTV photograph: black two-post wayfinding panel with gold cap and base.
+    frame(-830.4545,-51.4028,-1.572394)
+    for x in (-1.8,-3.5,-5.2):
+        box(x-.71,13.8,.015,1.688,2.25,.03,"cream")
+    for j,y in enumerate((10.93,12.13)):
+        box(-4.81,y,.415,.094,.094,.83,"coal")
+    box(-4.81,11.53,1.17,.128,1.64,1.188,"coal")
+    for z,h in ((.585,.076),(1.738,.165)):
+        box(-4.81,11.53,z,.143,1.655,h,"gold")
+    for z in (.891,1.14):
+        box(-4.879,11.53,z,.013,1.516,.013,"paper")
+    for i,(msg,h,z) in enumerate((("PURDUE UNIVERSITY",.091,1.71),("SMALLEY",.164,1.473),
+                                  ("CENTER",.164,1.238),("University Residences",.116,.975),
+                                  ("Dining & Culinary",.114,.724))):
+        key = "Smalley approach "+str(i)
+        if key in collection.objects:
+            bpy.data.objects.remove(collection.objects[key],do_unlink=True)
+        data=bpy.data.curves.new(key,"FONT")
+        data.body,data.align_x,data.size,data.extrude=msg,"CENTER",h,.003
+        data.materials.append(mesh.materials[finish_slot("coal" if i==0 else "paper")])
+        ob=bpy.data.objects.new(key,data)
+        collection.objects.link(ob)
+        ob.matrix_world=(pose @ Matrix.Translation((-4.887,11.53,z)) @
+                         Matrix.Rotation(-math.pi/2,4,'Z') @ Matrix.Rotation(math.pi/2,4,'X'))
+    # Reception, housing information counter and conference room.
+    for y in (15.99,18.10):
+        box(7.57,y,1.31,.19,.35,.06,"walnut")
+        for j in range(3):
+            box(7.57,y+.093*(j-1),1.456,.027,.087,.234,("gold","cream","navy")[j])
+            box(7.554,y+.093*(j-1),1.5,.005,.062,.015,"teal")
+    for y in (16.75,18.05):
+        box(8.28,y,.914,.22,.34,.028,"coal")
+        box(8.23,y,1.052,.05,.056,.28,"steel")
+        box(8.18,y,1.257,.04,.54,.31,"coal")
+        box(8.205,y,1.257,.014,.507,.274,"sky")
+    for j in range(5):
+        x=3.46+.973*j
+        for side in (-1,1):
+            journal(x,4.3+side*.596,.94,("teal","gold","navy")[(j+side)%3],side*4)
+            box(x+.14,4.3+side*.596,.946,.012,.139,.012,"coal",angle=4*side)
+    # Desk at the window overlooking the north approach.
+    journal(1.84,23.59,.90,"teal",-8)
+    palette.update(turf="627944",hedge="405929",leaf="6d8a40")
+    box(-3.42,10.63,.009,6.69,4.046,.018,"turf")
+    box(-4.81,11.53,.027,.825,2.07,.021,"walnut")
+    for i in range(5):
+        for j in range(7):
+            p=Vector((-.68+.165*math.sin(j*2.2),8.96+i*.72+.14*math.cos(j),.39+.127*math.sin(j)))
+            mat=finish_slot("hedge" if j%2 else "leaf")
+            for v in bmesh.ops.create_icosphere(bm,subdivisions=2,radius=.256,
+                                                 matrix=pose @ Matrix.Translation(p))["verts"]:
+                for f in v.link_faces:
+                    f.material_index=mat
+    for y in (3.28,4.31,5.33):
+        journal(12.79,y,4.60,"navy",6)
+        journal(13.51,y,4.60,"teal",-5)
+    box(13.15,4.3,4.635,.36,.289,.07,"coal")
+    box(13.15,4.3,4.675,.269,.206,.015,"steel")
+    for x in (3.49,4.58,5.67,6.76):
+        for y in (3.65,4.95):
+            journal(x,y,4.62,"navy",3)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

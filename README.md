@@ -205,7 +205,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 159 | [Purdue Police Department (TERY)](modular/buildings/massing_purdue_police_department_19f467e.blend) | Tobin | [9.0/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-159) · official |
 | 160 | [Morgan J. Burke Boilermaker Aquatic Center](modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend) | Tobin Mac | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/160/d520d881bd41/README.md) · official |
 | 161 | [Animal Holding Facility](modular/buildings/massing_animal_holding_facility_4733f46.blend) | Tobin | [8.0/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-161) · official |
-| 162 | [Smalley Center](modular/buildings/smalley_center_1902608.blend) | Tobin Mac | [8.1/10 ext · 7.9/10 int](audit/campus_photo_review/README.md#rank-162) · official |
+| 162 | [Smalley Center](modular/buildings/smalley_center_1902608.blend) | Tobin Mac | [8.7/10 ext · 8.4/10 int](audit/campus_photo_review/revisions/162/f78d3440ce44/README.md) · official |
 | 163 | [First Street Towers, East (FSTE)](modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend) | Tobin | [9.0/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-163) · official |
 | 164 | [Virginia C. Meredith Residence Hall](modular/buildings/meredith_hall_4bb4188.blend) | Tobin Mac | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/164/e63f847f3f45/README.md) · official |
 | 165 | [Earhart Hall](modular/buildings/massing_earhart_hall_0f14209.blend) | Tobin | [9.3/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/165/98d0fe6e52a0/README.md) · official |
