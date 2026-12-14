@@ -1,0 +1,101 @@
+{
+  "method": "photo-v1",
+  "date": "2026-12-14",
+  "asset_sha256": "bd3cec49c32f7e57b241ed595a6127b5caac828371dd12e1d051a9721602ac51",
+  "revision_hashes": [
+    "9ee89103a7f7f29bd73e00896ae67bd6e1b8c4bc66af24ac2dcaa00cf297aadd",
+    "bd3cec49c32f7e57b241ed595a6127b5caac828371dd12e1d051a9721602ac51"
+  ],
+  "criteria": {
+    "Exterior": {
+      "Openings": {
+        "points": 2.1,
+        "possible": 3,
+        "finding": "The aerial and front view establish the projection but cannot verify the window spacing. The dock view shows repeated generic bays."
+      },
+      "Entrances": {
+        "points": 2.2,
+        "possible": 2.5,
+        "finding": "The entry follows the GIS recess. The sign view matches Purdue ABE lettering and bands. Sign placement and canopy detail are inferred."
+      },
+      "Proportions and roof": {
+        "points": 1.9,
+        "possible": 2,
+        "finding": "The footprint, ridge and lower front roof follow the GIS and aerial. Roof rise is estimated."
+      },
+      "Materials": {
+        "points": 1.1,
+        "possible": 1.5,
+        "finding": "The roof and approach retain the aerial colors. Brick, end panels and glazing lack close reference coverage."
+      },
+      "Elevation consistency": {
+        "points": 0.8,
+        "possible": 1,
+        "finding": "The four elevations and reverse view show continuous roof edges. The blank ends remain uncertain."
+      }
+    },
+    "Interior": {
+      "Layout": {
+        "points": 2.4,
+        "possible": 3,
+        "finding": "Entry and teaching views show a continuous front passage and shop openings. The room order lacks a measured plan."
+      },
+      "Distinctive rooms": {
+        "points": 2.3,
+        "possible": 2.5,
+        "finding": "WBAA and the dedication film support the writing walls, Reynolds room and machine hall. The hall is less densely equipped."
+      },
+      "Furniture": {
+        "points": 1.7,
+        "possible": 2,
+        "finding": "The conference and mill views reproduce the green inserts and green machine enamel. Repeated stations simplify the range of tools."
+      },
+      "Finishes and lighting": {
+        "points": 1.3,
+        "possible": 1.5,
+        "finding": "The lecture and shop views show bright suspended lights, steel roof framing and a pale ceiling. Classroom finishes are less warm than the film."
+      },
+      "Walkthrough": {
+        "points": 0.8,
+        "possible": 1,
+        "finding": "The return, aisle and receiving views make the route legible. Door placement and transitions are still inferred."
+      }
+    }
+  },
+  "sources": [
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675935.004153356,4926549.811670238,-9675783.004153356,4926701.811670238&bboxSR=3857&imageSR=3857&size=500,500&format=jpg&f=image",
+    "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D808&outFields=*&outSR=4326&f=json",
+    "https://engineering.purdue.edu/ABE/research/facilities",
+    "https://www.wbaa.org/education/2012-01-18/purdue-dedicates-new-adm-agricultural-innovation-center",
+    "https://engineering.purdue.edu/ABE/photos/Archive/ADMAIC/pic%20027.jpg",
+    "https://engineering.purdue.edu/ABE/photos/2012ADM_Dedication"
+  ],
+  "changes": "Purdue’s dedication film shows the display wall at 0m58s, Reynolds seating at 1m25s and high bay at 1m40s. WBAA’s January 2012 photographs independently show those rooms. The revised model replaces the generic tables with classroom seating, paired displays, a framed writing surface, green conference chairs, exposed trusses and machining stations. The freestanding sign follows the Purdue ABE photograph.",
+  "limitations": "The sign image does not establish the rest of the facade. The long walls, loading doors, colors and exact room divisions need ground-level photographs or elevations. The dedication documents 2012 fittings and does not establish the current machine inventory. Recheck the openings and shop layout before accepting the building.",
+  "status": "official",
+  "reviewer": "Codex, solo",
+  "previous_sha256": "9ee89103a7f7f29bd73e00896ae67bd6e1b8c4bc66af24ac2dcaa00cf297aadd",
+  "exterior": 8.1,
+  "interior": 8.5,
+  "accepted": false,
+  "views": [
+    "current/views_1.jpg",
+    "current/views_2.jpg",
+    "current/views_3.jpg",
+    "current/views_4.jpg",
+    "current/views_5.jpg",
+    "current/views_6.jpg",
+    "current/north.jpg",
+    "current/south.jpg",
+    "current/east.jpg",
+    "current/west.jpg",
+    "current/section.jpg"
+  ],
+  "photos": [
+    "https://npr.brightspotcdn.com/dims4/default/2963fc7/2147483647/strip/true/crop/608x374+0+53/resize/880x542!/quality/90/?url=https%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Flegacy%2Fsites%2Fwbaa%2Ffiles%2F201201%2FADM_bldg_teaching_lab.JPG",
+    "https://npr.brightspotcdn.com/dims4/default/a59c83a/2147483647/strip/true/crop/640x394+0+43/resize/880x542!/quality/90/?url=https%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Flegacy%2Fsites%2Fwbaa%2Ffiles%2F201201%2FADM_bldg_conf_rm.JPG",
+    "https://npr.brightspotcdn.com/dims4/default/c2e4f32/2147483647/strip/true/crop/640x394+0+43/resize/880x542!/quality/90/?url=https%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Flegacy%2Fsites%2Fwbaa%2Ffiles%2F201201%2FADM_bldg_machine_shop.JPG",
+    "https://engineering.purdue.edu/ABE/photos/Archive/ADMAIC/pic%20027.jpg",
+    "https://engineering.purdue.edu/ABE/photos/2012ADM_Dedication"
+  ]
+}

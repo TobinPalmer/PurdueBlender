@@ -163,9 +163,9 @@ facade(63.7,-7.31,13.53,4.02,-1,4)
 facade(60.65,-6.4,3.05,4.02,-1,1,doors=(0,))
 for x in [36.24,77.13]:end(x,-7.31,7.31,4.02)
 for x in [60.65,63.7]:box(x,-6.855,2,.15,.91,4,0)
-for x in [48,59,65]:
+for x in [59,65]:
     box(x,-5.25,1.98,.17,4.1,3.96,1)
-label('ADM   AGRICULTURAL INNOVATION CENTER',53.5,-7.61,3.6,11.3)
+
 group='Roof | main span'
 roof(0,0,91.44,23.84,5.65,2.75)
 box(56.685,-3.69,4.69,41.5,7.95,.18,8,.14)
@@ -179,30 +179,149 @@ for x in [10.4,12.6,16.1,18.4,20.8,25.5,37,39,43.5,68,72,75.3,78.8,82.4,86.5]:
 for x in [23,30,41,54.6,66,72,81]:
     box(x,18,7.23,1.21,1.56,.9,9)
     box(x,18,7.73,1.42,1.68,.11,2)
-group='Teaching | desks and conference table'
-for x in [38,40.6,43.2,45.8,49.8,52.4,55,57.6]:
-    for y in [-5.98,-3.62]:
-        bench(x,y)
-        for a in (-.58,.58):
-            box(x+a,y+.77,.53,.51,.5,.74,10)
-            box(x+a,y+1,1,.51,.09,.57,2)
-box(71,-4,.95,7,1.86,.14,5)
-for x in range(68,75):
-    box(x,-4,.54,.17,.64,.8,2)
-    for y in [-5.46,-2.54]:box(x,y,.58,.68,.65,.84,10)
-for x in range(38,77,3):fixture(x,-4,3.83)
-group='Workshop | workstations and overhead lighting'
+# Teaching suite, Reynolds room and high bay from the January 2012 dedication.
+for name,h in [('Chair inserts','39863e'),('Carpet','484039'),('Machine enamel','455949'),('Straw','e8c47c')]:
+    m=materials[7].copy()
+    m.name=ID+' | '+name
+    rgb=tuple((v/255)**2.2 for v in bytes.fromhex(h))+(1,)
+    m.diffuse_color=rgb
+    next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED').inputs['Base Color'].default_value=rgb
+    materials.append(m)
+group='Approach | freestanding identification and concrete walk'
+box(62.17,-10.1,.069,3.49,7.42,.135,9)
+for x in (56.02,58.18):
+    box(x,-11.56,1.15,.15,.17,2.3,2)
+box(57.1,-11.56,1.44,2.42,.18,1.95,2)
+for z in (.55,2.26):box(57.1,-11.56,z,2.43,.2,.17,4)
+box(57.1,-11.56,2.42,2.59,.25,.071,2)
+box(57.1,-11.67,1.011,2.2,.024,.019,7)
+for text,z,size,c in [('PURDUE UNIVERSITY',2.26,.124,2),('ADM',2.02,.232,7),
+                      ('AGRICULTURAL',1.75,.18,7),('INNOVATION',1.48,.18,7),
+                      ('CENTER',1.21,.19,7),('Research Machining Services',.82,.133,7)]:
+    sign(text,57.1,-11.672,z,size)
+    bpy.context.object.data.materials[0]=materials[c]
+group='Front range | suspended ceiling and lighting'
+box(56.68,-3.67,3.827,40.68,6.96,.071,7)
+for j in range(66):box(36.57+j*.615,-3.78,3.784,.016,6.94,.019,9)
+for j in range(9):box(56.68,-6.26+j*.62,3.784,40.6,.016,.019,9)
+for x in range(38,77,3):
+    for y in (-5.64,-2.53):fixture(x,y,3.732)
+group='Reynolds | framed whiteboard and display'
+box(71,-3.62,.17,11.67,6.8,.02,13)
+box(68.19,-.16,2.1,5.78,.091,1.89,5)
+box(68.19,-.217,2.1,5.57,.034,1.69,7)
+for x in (65.14,76.98):
+    box(x,-4,2.12,.12,2.13,1.25,2)
+    box(x,-4,2.12,.14,1.98,1.11,3)
+    for k in range(4):box(x,-4.42,2.41-k*.18,.149,.8,.032,7)
+box(71,-4,.976,7.54,1.91,.126,5)
+for x in (68.49,71,73.51):
+    box(x,-4,.56,.19,1.12,.78,2)
+    box(x,-4,1.046,.43,.26,.018,2)
+for j in range(6):
+    x=67.9+1.24*j
+    for s in (-1,1):
+        y=-4+s*1.47
+        cylinder(x,y,.27,.053,.381,2)
+        for a in (-1,1):
+            box(x,y,.276,.73 if a<0 else .083,.73 if a>0 else .083,.075,2)
+            for b in (-1,1):
+                cylinder(x+.31*a,y+.31*b,.18,.058,.08,2)
+            box(x+a*.345,y,.814,.052,.42,.064,2)
+            box(x+a*.345,y,.705,.046,.058,.22,2)
+        box(x,y,.646,.69,.62,.126,2)
+        box(x,y+s*.31,1.073,.714,.145,.94,2)
+        for a in (-1,1):box(x+a*.267,y+s*.231,1.032,.143,.087,.53,12)
+        box(x,y+s*.229,1.41,.35,.086,.24,12)
+        box(x,y+s*.18,1.42,.095,.014,.086,4)
+group='Lab | wall displays, writing surfaces and stackable chairs'
+for x in (46.51,51.51):
+    box(x,-.188,2.03,4.94,.094,1.72,7)
+    box(x,-.238,1.12,4.94,.119,.13,5)
+    box(x,-.313,2.08,1.84,.143,1.067,2)
+    box(x,-.391,2.08,1.72,.024,.946,10)
+    for side in (-1,1):
+        for j in range(4):
+            box(x+side*1.97,-.242,2.53-j*.19,.65+.15*j,.016,.018,10)
+for j in range(4):
+    for k in range(18):
+        x=38.24+.99*k+(1.04 if k>8 else 0)
+        y=-2.44-j*1.22
+        box(x,y,.622,.496,.49,.064,10)
+        box(x,y-.226,.861,.477,.049,.409,2,-.12)
+        for a in (-1,1):
+            for b in (-1,1):cylinder(x+a*.205,y+b*.19,.161,.019,.442,2,8)
+group='Shop | frames, drop cords and task lighting'
+for j in range(12):
+    x=3.81+7.62*j
+    box(x,11.92,5.61,.18,23.38,.168,7)
+    for s in (-1,1):
+        box(x,11.92+s*5.84,6.914,.163,12,.18,7,-s*.226)
+        for k in range(1,6):
+            h=2.55-k*.435
+            box(x,11.92+s*k*1.95,5.61+h/2,.112,.112,h,7)
+    for y in (4,10,16,21):
+        fixture(x,y,5)
+        cylinder(x,y,5.04,.02,.58,9)
+group='Research machining | enclosed stations, carts and shop benches'
 for x in (32,61):
-    for y in (5,18.84): box(x,y,2.79,.2,10,5.58,1)
-for x in range(3,91,5):
-    for y in (4,10,16,21):fixture(x,y,5.3)
-    for y in (6,17):
-        bench(x,y)
-        box(x,y+1.6,.92,2.78,1.45,1.52,8)
-        box(x,y+1.6,2.06,2.52,1.27,.76,1)
-        box(x,y+.94,2.06,1.78,.09,.57,3)
-        box(x+1.09,y+.9,2.12,.28,.12,.49,2)
-        box(x,y+1.6,2.48,2.78,1.47,.13,4)
+    for y in (5,18.84):box(x,y,2.79,.2,10,5.58,7)
+for j in range(16):
+    x=3.3+5.51*j
+    if min(abs(x-32),abs(x-61))<2:continue
+    for y in (5,17):
+        if j%3==0:
+            bench(x,y)
+            for k in range(5):box(x,y,.29+k*.129,1.63,.66,.113,14)
+            box(x,y-.14,1.24,.7,.32,.34,9)
+        else:
+            box(x,y,.53,2.82,1.24,.74,14)
+            box(x,y+.46,1.55,2.78,.33,1.56,14)
+            box(x,y-.19,1.01,2.68,.93,.192,9)
+            for s in (-1,1):
+                box(x+s*1.22,y,1.62,.3,.95,1.04,14)
+                box(x+s*1.22,y-.505,1.73,.182,.088,.19,4)
+            box(x,y,2.22,2.88,.86,.16,14)
+            cylinder(x,y-.11,1.57,.123,.64,9)
+            box(x+.88,y-.566,1.62,.33,.174,.53,2)
+            box(x+.88,y-.66,1.72,.25,.028,.19,3)
+        cylinder(x,y,2.46,.021,3.15,2)
+        box(x,y,2.48,.087,.083,.23,4)
+group='High bay | white steel liner panels, ducting and freestanding tools'
+for side in (-1,1):
+    box(45.71,11.92+side*5.89,6.87,91.12,12.04,.046,7,-side*.226)
+for x in (.235,91.2):
+    box(x,11.92,2.87,.049,23.48,5.42,7)
+for j in range(12):
+    for s in (-1,1):
+        w=1.48 if j in (0,3,6,10) else 3.74
+        box(3.81+j*7.62+s*(3.81-w/2),23.688,2.87,w,.074,5.43,7)
+for y in (3.1,20.7):
+    box(45.6,y,5.1,90.58,.53,.49,9)
+    for j in range(18):
+        box(2.6+j*5.06,y,5.33,.132,.57,.61,7)
+        for k in range(6):
+            box(3.2+j*5.06,y+(1 if y<10 else -1)*.27,4.989+k*.036,.71,.04,.018,2)
+for x in (9,25,42,64,81):
+    y=14.6
+    box(x,y,.28,1.29,1.05,.24,2)
+    box(x,y+.24,1.23,.72,.52,1.72,14)
+    box(x,y-.166,1.18,1.87,.68,.18,9)
+    cylinder(x,y+.24,2.02,.24,.56,14)
+    box(x,y-.19,2.39,.72,1.37,.41,14)
+    cylinder(x,y-.58,1.69,.11,.52,9)
+    for k in range(4):box(x,y-.38+k*.125,1.28,1.79,.022,.024,2)
+    for xx in (x-.68,x+.68):
+        cylinder(xx,y-.48,1.06,.121,.23,2)
+    box(x+.4,y-.43,2.33,.17,.21,.27,4)
+    box(x+.4,y-.43,2.61,.026,.026,.33,2)
+for x in (12,45,69):
+    for j in range(7):box(x-.65+j*.214,14,.31,.172,1.35,.067,5)
+    for s in (-1,1):
+        box(x+s*.58,14,.222,.124,1.33,.121,5)
+        for t in (-1,1):box(x+s*.58,14+t*.54,.782,.064,.064,.921,14)
+        box(x+s*.58,14,1.25,.073,1.16,.073,14)
+        box(x,14+s*.54,1.25,1.22,.073,.073,14)
 
 
 for name,(verts,faces,indices) in parts.items():
