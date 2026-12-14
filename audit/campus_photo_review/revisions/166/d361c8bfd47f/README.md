@@ -20,3 +20,9 @@ Evidence · [1](https://birck.research.purdue.edu/app/uploads/2024/01/Screenshot
 Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 36 meshes and 104,816 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
 
 SHA-256 `d361c8bfd47fb98bc8044ac4dc477907cbbfc6e2dceb239d55b65976e0c08dc0`
+
+## Orthographic inspection
+
+[Four elevations and horizontal section](section.jpg) · [Camera poses and clipping plane](sections.json)
+
+The dark outlines trace the section cut. Workbench colors distinguish materials. Use the perspective views to judge finishes.

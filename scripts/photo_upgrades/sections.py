@@ -18,7 +18,10 @@ folder.mkdir(parents=True, exist_ok=True)
 digest = hashlib.sha256(library.read_bytes()).hexdigest()
 bpy.ops.wm.open_mainfile(filepath=str(library), load_ui=False, use_scripts=False)
 scene = bpy.context.scene
-corners = [o.matrix_world @ v.co for o in scene.objects if o.type == 'MESH'
+for obj in scene.objects:
+    if obj.name == 'AEPi_Preview_Ground':
+        obj.hide_render = True
+corners = [o.matrix_world @ v.co for o in scene.objects if o.type == 'MESH' and not o.hide_render
            for v in o.data.vertices]
 # Many libraries leave the viewport material grey. Use shader swatches for
 # inspection only. Where a texture drives the color, distinguish its material.
@@ -74,15 +77,42 @@ for label, offset, span in [
     if label == 'section' and d>w:
         cam.rotation_euler.z = 1.57079632679
         span = max(d,w*1.6)
-    if label == 'section':
-        shading.color_type = 'RANDOM'
     cam.data.ortho_scale = span*1.07
     cam.data.clip_start = cam.location.z-height if label == 'section' else .1
     scene.render.filepath = str((folder/(label+'.jpg')).resolve())
     bpy.ops.render.render(write_still=True)
     views.append(dict(label=label,eye=list(cam.location),rotation=list(cam.rotation_euler),
                       scale=cam.data.ortho_scale,clip_start=cam.data.clip_start))
+# Outline all polygon intersections at the clipping plane. The original meshes
+# and library remain unchanged. Narrow walls disappear in a straight top view
+# without these strokes.
+import bmesh
+from bpy_extras.object_utils import world_to_camera_view
+
+strokes = []
+for obj in list(scene.objects):
+    if obj.type != 'MESH' or obj.hide_render:
+        continue
+    zs = [(obj.matrix_world @ Vector(b)).z for b in obj.bound_box]
+    if min(zs) >= height or max(zs) <= height:
+        continue
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bm.transform(obj.matrix_world)
+    cut = bmesh.ops.bisect_plane(bm, geom=bm.verts[:]+bm.edges[:]+bm.faces[:],
+                                 plane_co=(0,0,height),plane_no=(0,0,1),dist=.00001)
+    for edge in cut["geom_cut"]:
+        if not isinstance(edge,bmesh.types.BMEdge) or edge.calc_length() < .035:
+            continue
+        segment = []
+        for vert in edge.verts:
+            v = world_to_camera_view(scene,cam,vert.co)
+            segment.extend([round(v.x*960,2),round((1-v.y)*600,2)])
+        strokes.append(segment)
+    bm.free()
+(folder/'cuts.json').write_text(json.dumps(strokes))
+
 assert hashlib.sha256(library.read_bytes()).hexdigest() == digest
 report = dict(rank=int(rank),sha256=digest,version=bpy.app.version_string,
-              engine=scene.render.engine,section_colors="by object",elevations="shader swatches with contrast fallback",section_z_m=height,views=views)
-(folder/'sections.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
+              engine=scene.render.engine,section_colors="material swatches with section outlines",elevations="shader swatches with contrast fallback",section_z_m=height,views=views)
+(folder/'sections.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8', newline='\n')

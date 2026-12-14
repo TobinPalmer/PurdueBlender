@@ -139,7 +139,8 @@
     "views": [
       "audit/campus_photo_review/revisions/8/402523711586/views_1.jpg",
       "audit/campus_photo_review/revisions/8/402523711586/views_2.jpg",
-      "audit/campus_photo_review/revisions/8/402523711586/views_3.jpg"
+      "audit/campus_photo_review/revisions/8/402523711586/views_3.jpg",
+      "audit/campus_photo_review/revisions/8/402523711586/section.jpg"
     ],
     "references": [
       "research/second_pass/buildings/potter_engineering/sources/streetview_north_entry_2017.png",
@@ -168,7 +169,8 @@
     "views": [
       "audit/campus_photo_review/revisions/9/ad6c53efe074/views_1.jpg",
       "audit/campus_photo_review/revisions/9/ad6c53efe074/views_2.jpg",
-      "audit/campus_photo_review/revisions/9/ad6c53efe074/views_3.jpg"
+      "audit/campus_photo_review/revisions/9/ad6c53efe074/views_3.jpg",
+      "audit/campus_photo_review/revisions/9/ad6c53efe074/section.jpg"
     ],
     "references": [
       "audit/stanley_coulter_hall/second_pass/sources/purdue_english_front.jpg",
@@ -270,7 +272,8 @@
     "views": [
       "audit/campus_photo_review/revisions/14/155f34b32cd2/views_1.jpg",
       "audit/campus_photo_review/revisions/14/155f34b32cd2/views_2.jpg",
-      "audit/campus_photo_review/revisions/14/155f34b32cd2/views_3.jpg"
+      "audit/campus_photo_review/revisions/14/155f34b32cd2/views_3.jpg",
+      "audit/campus_photo_review/revisions/14/155f34b32cd2/section.jpg"
     ],
     "references": [
       "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/D09_F02_D06_SE_entrance_and_plaza_piers.jpg",
@@ -602,7 +605,8 @@
     "views": [
       "audit/campus_photo_review/revisions/31/80f7301ec7c8/views_1.jpg",
       "audit/campus_photo_review/revisions/31/80f7301ec7c8/views_2.jpg",
-      "audit/campus_photo_review/revisions/31/80f7301ec7c8/views_3.jpg"
+      "audit/campus_photo_review/revisions/31/80f7301ec7c8/views_3.jpg",
+      "audit/campus_photo_review/revisions/31/80f7301ec7c8/section.jpg"
     ],
     "references": [
       "audit/physics_building/second_pass/sources/gallery_entry_low_frank_2017.png",
@@ -652,7 +656,8 @@
     "views": [
       "audit/campus_photo_review/revisions/33/7905e7a54f39/views_1.jpg",
       "audit/campus_photo_review/revisions/33/7905e7a54f39/views_2.jpg",
-      "audit/campus_photo_review/revisions/33/7905e7a54f39/views_3.jpg"
+      "audit/campus_photo_review/revisions/33/7905e7a54f39/views_3.jpg",
+      "audit/campus_photo_review/revisions/33/7905e7a54f39/section.jpg"
     ],
     "references": [
       "audit/hampton_hall_of_civil_engineering_hamp_9715f0e/second_pass/sources/ce_history_front.jpg",
@@ -979,7 +984,8 @@
     "views": [
       "audit/campus_photo_review/revisions/50/9b2278d4687e/views_1.jpg",
       "audit/campus_photo_review/revisions/50/9b2278d4687e/views_2.jpg",
-      "audit/campus_photo_review/revisions/50/9b2278d4687e/views_3.jpg"
+      "audit/campus_photo_review/revisions/50/9b2278d4687e/views_3.jpg",
+      "audit/campus_photo_review/revisions/50/9b2278d4687e/section.jpg"
     ],
     "references": [
       "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/hhs_2022_cnes_sim_room_mirror_door.jpg",
@@ -1307,7 +1313,8 @@
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/hawkins_hall_282335f/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/hawkins_hall_282335f/)",
     "views": [
       "audit/campus_photo_review/revisions/67/c871299abbc4/views_1.jpg",
-      "audit/campus_photo_review/revisions/67/c871299abbc4/views_2.jpg"
+      "audit/campus_photo_review/revisions/67/c871299abbc4/views_2.jpg",
+      "audit/campus_photo_review/revisions/67/c871299abbc4/section.jpg"
     ],
     "references": [
       "https://www.housing.purdue.edu/images/_gallery/hawkins-room-gallery/ur-reshallrooms-hawkins-summer2021-ks-25-640x360.jpg",
@@ -1822,7 +1829,8 @@
     "views": [
       "audit/campus_photo_review/revisions/94/efd7bf531b94/views_1.jpg",
       "audit/campus_photo_review/revisions/94/efd7bf531b94/views_2.jpg",
-      "audit/campus_photo_review/revisions/94/efd7bf531b94/views_3.jpg"
+      "audit/campus_photo_review/revisions/94/efd7bf531b94/views_3.jpg",
+      "audit/campus_photo_review/revisions/94/efd7bf531b94/section.jpg"
     ],
     "references": [
       "https://www.honors.purdue.edu/admissions/walking-tour.php",
@@ -2184,7 +2192,8 @@
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/young_hall_yong_cae1b95/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/young_hall_yong_cae1b95/)",
     "views": [
       "audit/campus_photo_review/revisions/113/04b7fadc53b2/views_1.jpg",
-      "audit/campus_photo_review/revisions/113/04b7fadc53b2/views_2.jpg"
+      "audit/campus_photo_review/revisions/113/04b7fadc53b2/views_2.jpg",
+      "audit/campus_photo_review/revisions/113/04b7fadc53b2/section.jpg"
     ],
     "references": [
       "audit/young_hall_yong_cae1b95/second_pass/sources/purdue_young_hall_facade_reference.jpg",
@@ -2341,7 +2350,8 @@
     "views": [
       "audit/campus_photo_review/revisions/121/8fef16334f6e/views_1.jpg",
       "audit/campus_photo_review/revisions/121/8fef16334f6e/views_2.jpg",
-      "audit/campus_photo_review/revisions/121/8fef16334f6e/views_3.jpg"
+      "audit/campus_photo_review/revisions/121/8fef16334f6e/views_3.jpg",
+      "audit/campus_photo_review/revisions/121/8fef16334f6e/section.jpg"
     ],
     "references": [
       "audit/fuse_39cf4b5/second_pass/sources/official_01_archilovers_ext.jpg",
@@ -2699,7 +2709,8 @@
     "views": [
       "audit/campus_photo_review/revisions/140/4704559d5ac5/views_1.jpg",
       "audit/campus_photo_review/revisions/140/4704559d5ac5/views_2.jpg",
-      "audit/campus_photo_review/revisions/140/4704559d5ac5/views_3.jpg"
+      "audit/campus_photo_review/revisions/140/4704559d5ac5/views_3.jpg",
+      "audit/campus_photo_review/revisions/140/4704559d5ac5/section.jpg"
     ],
     "references": [
       "https://www.purdueforlife.org/app/uploads/Screen-Shot-2021-08-04-at-2.47.31-PM.png",
@@ -3186,7 +3197,8 @@
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/birck_nanotechnology_center/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/birck_nanotechnology_center/)",
     "views": [
       "audit/campus_photo_review/revisions/166/d361c8bfd47f/views_1.jpg",
-      "audit/campus_photo_review/revisions/166/d361c8bfd47f/views_2.jpg"
+      "audit/campus_photo_review/revisions/166/d361c8bfd47f/views_2.jpg",
+      "audit/campus_photo_review/revisions/166/d361c8bfd47f/section.jpg"
     ],
     "references": [
       "https://birck.research.purdue.edu/app/uploads/2024/01/Screenshot-2024-01-10-at-11.51.04%E2%80%AFAM.png",
@@ -3227,7 +3239,8 @@
     "views": [
       "audit/campus_photo_review/revisions/168/8c020c04d1ee/views_1.jpg",
       "audit/campus_photo_review/revisions/168/8c020c04d1ee/views_2.jpg",
-      "audit/campus_photo_review/revisions/168/8c020c04d1ee/views_3.jpg"
+      "audit/campus_photo_review/revisions/168/8c020c04d1ee/views_3.jpg",
+      "audit/campus_photo_review/revisions/168/8c020c04d1ee/section.jpg"
     ],
     "references": [
       "https://www.addl.purdue.edu/Newsletters/2016/Winter/Winter2016.pdf",
@@ -3262,7 +3275,8 @@
     "views": [
       "audit/campus_photo_review/revisions/170/4e19a4c79166/views_1.jpg",
       "audit/campus_photo_review/revisions/170/4e19a4c79166/views_2.jpg",
-      "audit/campus_photo_review/revisions/170/4e19a4c79166/views_3.jpg"
+      "audit/campus_photo_review/revisions/170/4e19a4c79166/views_3.jpg",
+      "audit/campus_photo_review/revisions/170/4e19a4c79166/section.jpg"
     ],
     "references": [
       "audit/veterinary_medicine_isolation_facility_66d1305/second_pass/sources/vet_isolation_2005_interior.jpg",
@@ -4008,7 +4022,8 @@
     "views": [
       "audit/campus_photo_review/revisions/210/af0c0c7cd980/views_1.jpg",
       "audit/campus_photo_review/revisions/210/af0c0c7cd980/views_2.jpg",
-      "audit/campus_photo_review/revisions/210/af0c0c7cd980/views_3.jpg"
+      "audit/campus_photo_review/revisions/210/af0c0c7cd980/views_3.jpg",
+      "audit/campus_photo_review/revisions/210/af0c0c7cd980/section.jpg"
     ],
     "references": [
       "research/second_pass/buildings/alpha_epsilon_pi/purdue_aepi_2009.jpg",

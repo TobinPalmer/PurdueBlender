@@ -20,3 +20,9 @@ Evidence · [1](https://www.housing.purdue.edu/images/_gallery/hawkins-room-gall
 Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 58 meshes and 183,170 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
 
 SHA-256 `c871299abbc46394aa27c210b3387f5cd121bc01efea871c7846f661f1fd3936`
+
+## Orthographic inspection
+
+[Four elevations and horizontal section](section.jpg) · [Camera poses and clipping plane](sections.json)
+
+The dark outlines trace the section cut. Workbench colors distinguish materials. Use the perspective views to judge finishes.

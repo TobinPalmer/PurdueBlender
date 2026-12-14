@@ -20,3 +20,9 @@ Evidence · [1](https://www.honors.purdue.edu/admissions/walking-tour.php) · [2
 Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 7 meshes and 117,675 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
 
 SHA-256 `efd7bf531b945b0391a8ea2bbd6aabdf88bd3f1fb65330a0679d5e41f665aab5`
+
+## Orthographic inspection
+
+[Four elevations and horizontal section](section.jpg) · [Camera poses and clipping plane](sections.json)
+
+The dark outlines trace the section cut. Workbench colors distinguish materials. Use the perspective views to judge finishes.

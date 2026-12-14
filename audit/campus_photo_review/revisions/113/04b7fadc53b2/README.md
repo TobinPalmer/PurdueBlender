@@ -20,3 +20,9 @@ Evidence · [1](../../../../../audit/young_hall_yong_cae1b95/second_pass/sources
 Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 18 meshes and 285,585 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
 
 SHA-256 `04b7fadc53b207bf2555100e377c4b075f500c9633959e42a5cae8830ea6c12e`
+
+## Orthographic inspection
+
+[Four elevations and horizontal section](section.jpg) · [Camera poses and clipping plane](sections.json)
+
+The dark outlines trace the section cut. Workbench colors distinguish materials. Use the perspective views to judge finishes.

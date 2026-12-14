@@ -20,3 +20,9 @@ Evidence · [1](../../../../../research/second_pass/buildings/alpha_epsilon_pi/p
 Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 577 meshes and 70,512 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
 
 SHA-256 `af0c0c7cd980b1c03f07cb15fec16ce0ef6a78a88b76d48e7011e0c2fd63c424`
+
+## Orthographic inspection
+
+[Four elevations and horizontal section](section.jpg) · [Camera poses and clipping plane](sections.json)
+
+The dark outlines trace the section cut. Workbench colors distinguish materials. Use the perspective views to judge finishes.

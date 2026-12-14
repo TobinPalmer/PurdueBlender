@@ -20,3 +20,9 @@ Evidence · [1](../../../../../audit/forney_hall_of_chemical_engineering_frny_d9
 Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 573 meshes and 148,412 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
 
 SHA-256 `155f34b32cd2380176ae682bd7dd805f67fad04ad25d136f42ca2468fab288d0`
+
+## Orthographic inspection
+
+[Four elevations and horizontal section](section.jpg) · [Camera poses and clipping plane](sections.json)
+
+The dark outlines trace the section cut. Workbench colors distinguish materials. Use the perspective views to judge finishes.

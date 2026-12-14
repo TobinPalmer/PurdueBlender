@@ -20,3 +20,9 @@ Evidence · [1](../../../../../audit/veterinary_medicine_isolation_facility_66d1
 Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 9 meshes and 22,513 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
 
 SHA-256 `4e19a4c79166333e1317c316cbbfcdaec1643458c5eac64e9c296b88bc2b2b35`
+
+## Orthographic inspection
+
+[Four elevations and horizontal section](section.jpg) · [Camera poses and clipping plane](sections.json)
+
+The dark outlines trace the section cut. Workbench colors distinguish materials. Use the perspective views to judge finishes.

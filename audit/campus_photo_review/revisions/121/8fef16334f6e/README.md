@@ -20,3 +20,9 @@ Evidence · [1](../../../../../audit/fuse_39cf4b5/second_pass/sources/official_0
 Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 7 meshes and 239,025 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
 
 SHA-256 `8fef16334f6eb949bb4458f335a44336ef0517c87b2c4cac2ddb8f0d8652e0f1`
+
+## Orthographic inspection
+
+[Four elevations and horizontal section](section.jpg) · [Camera poses and clipping plane](sections.json)
+
+The dark outlines trace the section cut. Workbench colors distinguish materials. Use the perspective views to judge finishes.
