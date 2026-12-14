@@ -4407,6 +4407,88 @@ elif rank=="42":
     for suffix in ("basement teal seating","basement black powder coat"):
         obj=collection.all_objects["PGSC "+suffix]
         obj.data.materials[0]=mesh.materials[slots["vendBlack"]]
+elif rank=="196":
+    frame(-704.9732,2143.6076,-2.98)
+    # West fitness room. The operator's photo shows a long two-tier rack against
+    # the mirror and adjustable benches facing the glazed treadmill curve.
+    palette.update(rubberFW="27272b",orangeFW="b24a25",chocolateFW="532f24",canvasFW="aa3720")
+    def disc(x,y,z,r,length,material,axis='X'):
+        slot=finish_slot(material)
+        tr=pose @ Matrix.Translation((x,y,z)) @ Matrix.Rotation(math.pi/2,4,axis)
+        vs=bmesh.ops.create_cone(bm,cap_ends=True,segments=16,radius1=r,radius2=r,depth=length,matrix=tr)["verts"]
+        for v in vs:
+            for f in v.link_faces:
+                f.material_index=slot
+    for x in (21.88,24.26,26.64):
+        box(x,42.76,1.986,2.375,.052,3.45,"orangeFW")
+        box(x,42.716,1.709,2.302,.057,2.155,"steel")
+        box(x,42.716,2.82,2.338,.068,.048,"coal")
+    for x in (21.58,24.26,26.94):
+        box(x,41.91,.755,.078,.115,1.11,"steel")
+        box(x,41.91,.237,.104,1.06,.074,"coal")
+    for level in (0,1):
+        z=.654+.466*level
+        y=41.728+.26*level
+        for sign in (-1,1):
+            box(24.26,y+.153*sign,z,5.54,.109,.061,"steel")
+        for j in range(16):
+            x=21.785+j*.33
+            r=.126-.012*(j//4)-level*.022
+            disc(x,y,z+r+.031,.022,.32,"steel")
+            for sign in (-1,1):
+                disc(x,y+sign*.151,z+r+.031,r,.109,"rubberFW")
+                disc(x,y+sign*.21,z+r+.031,.034,.012,"gold")
+    for y in (34.16,36.42,38.68):
+        for x in (22.74,23.95):
+            box(x,y,.246,.117,.672,.092,"steel")
+            box(x,y,.423,.085,.107,.355,"steel")
+        box(23.345,y,.55,1.39,.095,.108,"steel")
+        box(23.903,y,.656,.476,.352,.119,"rubberFW",radius=.031)
+        box(23.051,y,.865,1.184,.351,.132,"rubberFW",tilt=22,radius=.036)
+        box(22.722,y,.731,.078,.085,.407,"steel")
+    # Reading area and furnished apartment.
+    journal(32.1,67.86,.63,"teal",8)
+    journal(32.1,67.86,.662,"rust",-6)
+    lamp(38.416,1.7,4.948)
+    journal(39.07,1.66,4.948,"navy",9)
+    box(36.66,3.2,4.738,.396,1.255,.046,"navy",radius=.02)
+    for i in range(3):
+        box(36.54+.05*i,3.2,4.766,.021,1.247,.012,"cream")
+    journal(39.82,12.4,4.638,"gold",5)
+    patio=collection.all_objects["FW_Patio_And_Playground"]
+    slot=patio.data.materials.find("Ext_Umbrella_White")
+    assert slot>=0
+    patio.data.materials[slot]=mesh.materials[finish_slot("canvasFW")]
+    interior=collection.all_objects["FW_Furniture_L1"]
+    black=interior.data.materials.find("Int_Leather_Black")
+    brown=len(interior.data.materials)
+    interior.data.materials.append(mesh.materials[finish_slot("chocolateFW")])
+    local=pose.inverted() @ interior.matrix_world
+    for f in interior.data.polygons:
+        if f.material_index==black and (local @ f.center).y>65:
+            f.material_index=brown
+    # Mirrors, overhead trim and bike row in the fitness tour.
+    palette.update(mirrorFW="eff5fa")
+    chrome=mesh.materials[finish_slot("mirrorFW")]
+    shader=chrome.node_tree.nodes.get("Principled BSDF")
+    shader.inputs["Metallic"].default_value=1
+    shader.inputs["Roughness"].default_value=.054
+    for x in (21.88,24.26,26.64):
+        box(x,42.681,1.709,2.298,.016,2.151,"mirrorFW")
+    for y in (32.33,33.58,34.83,36.08,37.33):
+        for x in (24.97,25.96):
+            box(x,y,.259,.102,.594,.118,"coal",radius=.027)
+        box(25.47,y,.331,1.12,.105,.072,"steel")
+        disc(25.199,y,.602,.284,.141,"steel")
+        disc(25.199,y,.602,.204,.16,"rubberFW")
+        box(25.79,y,.761,.087,.089,.884,"steel",tilt=11)
+        box(25.87,y,1.225,.337,.246,.09,"rubberFW",radius=.043)
+        box(25.036,y,.934,.079,.088,1.219,"steel",tilt=-12)
+        box(24.92,y,1.516,.096,.529,.061,"rubberFW",radius=.024)
+        box(24.892,y,1.613,.055,.241,.202,"coal",tilt=-17)
+        for sign in (-1,1):
+            box(25.442,y+sign*.152,.609,.087,.29,.059,"steel")
+            box(25.442,y+sign*.287,.612,.146,.117,.075,"rubberFW",radius=.016)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

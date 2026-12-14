@@ -4770,21 +4770,47 @@
   "modular/buildings/faith_west_community_center_84aa829.blend": {
     "rank": 196,
     "name": "Faith West Community Center",
-    "asset_sha256": "75bb9adb74ccf42c1ae317e65c5cb7e7320911a966283fa6642db84b9dc50cd1",
-    "exterior": 8.7,
-    "interior": 8.1,
+    "asset_sha256": "30b62d9e1053668f50f5a68226eda3dd1eb43f828c35a9499706daaf8c16cdf9",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Curved entry and long upper range are clear. Lounge and bedroom look less furnished than the apartment examples.",
+    "finding": "The street view supports the long upper residential range, projecting gables, tan siding and red brick base with curved fitness glazing. The patio now has red umbrellas beside the stacked cafe letters as in the operator tour. The roadside monument and planting are absent and the playground is simplified. The official tour shows the curved cardio row, orange wall above the gym mirrors, free weights and adjustable benches. The revised room shows the two-level rack in front of the mirror and five stationary bikes. The lounge has opposing leather sofas and the gym has a dark painted key. Equipment count, upholstery and ceiling fixtures still differ. The operator tour covers the public areas well. The laundry image and apartment plan provide less detail on the bedrooms, upper corridors and individual apartment finishes.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/faith_west_community_center_84aa829/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/faith_west_community_center_84aa829/)",
     "views": [
-      "finished_buildings/faith_west_community_center_84aa829/"
+      "audit/campus_photo_review/revisions/196/30b62d9e1053/views_1.jpg",
+      "audit/campus_photo_review/revisions/196/30b62d9e1053/views_2.jpg",
+      "audit/campus_photo_review/revisions/196/30b62d9e1053/views_3.jpg",
+      "audit/campus_photo_review/revisions/196/30b62d9e1053/views_4.jpg",
+      "audit/campus_photo_review/revisions/196/30b62d9e1053/views_5.jpg",
+      "audit/campus_photo_review/revisions/196/30b62d9e1053/views_6.jpg",
+      "audit/campus_photo_review/revisions/196/30b62d9e1053/views_7.jpg",
+      "audit/campus_photo_review/revisions/196/30b62d9e1053/views_8.jpg",
+      "audit/campus_photo_review/revisions/196/30b62d9e1053/views_9.jpg",
+      "audit/campus_photo_review/revisions/196/30b62d9e1053/section.jpg"
     ],
     "references": [
       "audit/faith_west_community_center_84aa829/second_pass/sources/faith_west_entrance.jpg",
       "audit/faith_west_community_center_84aa829/second_pass/sources/faith_west_apt_bedroom.jpg",
       "audit/faith_west_community_center_84aa829/second_pass/sources/faith_west_4br_layout.jpg",
-      "audit/faith_west_community_center_84aa829/second_pass/sources/literato_interior_01.jpg"
-    ]
+      "audit/faith_west_community_center_84aa829/second_pass/sources/literato_interior_01.jpg",
+      "audit/faith_west_community_center_84aa829/second_pass/sources/kjg_exterior_01.jpg",
+      "https://www.faithlafayette.org/community-centers/west/virtual-tour",
+      "https://s3.amazonaws.com/faith-web-assets/general/_800x450_crop_center-center_none/Faith-West-Common-Area-2.jpg?mtime=20170522173225&focal=none&tmtime=20261207175124",
+      "https://s3.amazonaws.com/faith-web-assets/general/_800x450_crop_center-center_none/Faith-West-Common-Area-1.jpg?mtime=20170522173146&focal=none&tmtime=20261207175124",
+      "https://s3.amazonaws.com/faith-web-assets/general/_800x450_crop_center-center_none/Faith-West-Fitness-Lobby.jpg?mtime=20170523122728&focal=none&tmtime=20261207175124",
+      "https://s3.amazonaws.com/faith-web-assets/general/_800x450_crop_center-center_none/gym-west-4.jpg?mtime=20170508160618&focal=none&tmtime=20261207160338",
+      "https://s3.amazonaws.com/faith-web-assets/general/_800x450_crop_center-center_none/gym-west-1.jpg?mtime=20170508160615&focal=none&tmtime=20261207160338",
+      "https://s3.amazonaws.com/faith-web-assets/general/_800x450_crop_center-center_none/Gym-West-Equipment-Room.jpg?mtime=20170522171125&focal=none&tmtime=20261207175124",
+      "https://s3.amazonaws.com/faith-web-assets/general/_800x450_crop_center-center_none/gym-west-3.jpg?mtime=20170508160618&focal=none&tmtime=20261207160338",
+      "https://s3.amazonaws.com/faith-web-assets/general/_800x450_crop_center-center_none/West-Multi-Purpose-Room.png?mtime=20170505131011&focal=none&tmtime=20261207175124",
+      "https://s3.amazonaws.com/faith-web-assets/general/_800x450_crop_center-center_none/West-Small-Multi-Purpose-Room.png?mtime=20170505131035&focal=none&tmtime=20261207175124",
+      "https://s3.amazonaws.com/faith-web-assets/general/_800x450_crop_center-center_none/West-Study-Room.png?mtime=20170505131100&focal=none&tmtime=20261207175124",
+      "https://s3.amazonaws.com/faith-web-assets/general/_800x450_crop_center-center_none/Faith-West-Outdoor-Seating.jpg?mtime=20170522171607&focal=none&tmtime=20261207175124",
+      "https://s3.amazonaws.com/faith-web-assets/general/_800x450_crop_center-center_none/Faith-West-Community-Playground.jpg?mtime=20170522171541&focal=none&tmtime=20261207175125",
+      "https://s3.amazonaws.com/faith-web-assets/general/_800x450_crop_center-center_none/Faith-West-Community-Walking-Trail.PNG?mtime=20170522172731&focal=none&tmtime=20261207175125",
+      "https://s3.amazonaws.com/faith-web-assets/general/_800x450_crop_center-center_none/faith-west-student-houseing-amenities-3.jpg?mtime=20170328120307&focal=none&tmtime=20261207175125"
+    ],
+    "report": "audit/campus_photo_review/revisions/196/30b62d9e1053/README.md"
   },
   "modular/buildings/niswonger_aviation_tech.blend": {
     "rank": 197,
