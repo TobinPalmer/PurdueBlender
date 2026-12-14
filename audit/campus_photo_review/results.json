@@ -5512,21 +5512,32 @@
   "modular/buildings/massing_house_301841609_c6c9ac4.blend": {
     "rank": 211,
     "name": "Circle Pines",
-    "asset_sha256": "29a6ae49bef45676288a84f8627c66e7c180fee859b89f2cfde33400831a2795",
-    "exterior": 8.8,
-    "interior": 8.3,
+    "asset_sha256": "f329d1b9a9c53fb4fc475f0a99e59755f8c183e19040523641fded9d1730a29a",
+    "exterior": 9.1,
+    "interior": 8.8,
     "status": "official",
-    "finding": "Recessed center and projecting wings align. Fireplace and communal spaces read well but furnishings are uniform.",
+    "finding": "The Exponent entrance photograph and street views agree on the blue CP monogram, stepped parapets, light canopy and paired window levels. Added the dry grass clusters, low planting, sash rails and joints on the approach. The entry glazing is too light and the mature tree cover sparse. The stair connects to a furnished lounge, dining and study sequence. The new buffet has covered pans and stacked dishes. The revised study view shows the noticeboards clear of the windows. Bright washrooms still lose surface detail and the servery end wall is bare. The rear elevations have weaker photo coverage. The cooperative interior arrangement and finishes remain inferred. The 2024 and 2026 Serenades footage shows a stage and provides no evidence of the house layout.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_house_301841609_c6c9ac4/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841609_c6c9ac4/)",
     "views": [
-      "finished_buildings/massing_house_301841609_c6c9ac4/"
+      "audit/campus_photo_review/revisions/211/f329d1b9a9c5/views_1.jpg",
+      "audit/campus_photo_review/revisions/211/f329d1b9a9c5/views_2.jpg",
+      "audit/campus_photo_review/revisions/211/f329d1b9a9c5/views_3.jpg",
+      "audit/campus_photo_review/revisions/211/f329d1b9a9c5/views_4.jpg",
+      "audit/campus_photo_review/revisions/211/f329d1b9a9c5/views_5.jpg",
+      "audit/campus_photo_review/revisions/211/f329d1b9a9c5/views_6.jpg",
+      "audit/campus_photo_review/revisions/211/f329d1b9a9c5/section.jpg"
     ],
     "references": [
       "audit/massing_house_301841609_c6c9ac4/second_pass/sources/gsv_09_2026-04_hero_wide.jpg",
       "audit/massing_house_301841609_c6c9ac4/second_pass/sources/ndhm_cp_heatmap.png",
       "audit/massing_house_301841609_c6c9ac4/second_pass/sources/gsv_01_wnw_road_2019-08_wide.jpg",
-      "audit/massing_house_301841609_c6c9ac4/second_pass/sources/gsv_05_wsw_road_2019-08_wide.jpg"
-    ]
+      "audit/massing_house_301841609_c6c9ac4/second_pass/sources/gsv_05_wsw_road_2019-08_wide.jpg",
+      "audit/massing_house_301841609_c6c9ac4/second_pass/sources/esri_z19_cp_context.jpg",
+      "audit/massing_house_301841609_c6c9ac4/second_pass/sources/gsv_05_wsw_road_2019-08_zoom.jpg",
+      "audit/massing_house_301841609_c6c9ac4/second_pass/sources/gsv_06_far_sw_2019-08_wide.jpg",
+      "https://bloximages.newyork1.vip.townnews.com/purdueexponent.org/content/tncms/assets/v3/editorial/1/ca/1ca83dac-388b-11e6-a08d-dbc675b32d4e/58ef6dd643604.pdf.pdf#page=12"
+    ],
+    "report": "audit/campus_photo_review/revisions/211/f329d1b9a9c5/README.md"
   },
   "modular/buildings/gamma_phi_beta.blend": {
     "rank": 212,

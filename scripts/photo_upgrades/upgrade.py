@@ -6398,6 +6398,58 @@ elif rank=="209":
     for x in (3.68,8.863):
         for y in (-6.95,-3.085,.177):
             journal(x-.541,y,.791,"navy",4)
+elif rank=="211":
+    frame(-904.1904,833.3462,-31.5926)
+    palette.update(fescue="a38b54",reed="b9aa73",cypress="43583c",slate="454952",linen="ecdebd")
+    # Main entry and west wing in the Exponent's 2017 photograph.
+    for y in (-14.974,-13.892,-12.821):
+        for j in range(29):
+            a=j*137.5
+            r=.113+.012*(j%8)
+            h=.54+.067*(j%9)
+            box(-19.78+r*math.cos(math.radians(a)),y+r*math.sin(math.radians(a)),
+                h*.469,.039,.031,h,"reed" if j%3 else "fescue",a,tilt=23)
+    for y in (-8.65,-9.626):
+        box(-18.765,y,1.048,.078,.884,.036,"steel")
+        box(-18.765,y,4.46,.078,.884,.036,"steel")
+    for y in (-7.22,-6.665,-.688,.094,.872,1.543):
+        box(-17.324,y,.314,.867,.716,.625,"cypress",y*22,radius=.221)
+    for y in (-4.514,-1.785):
+        box(-16.78,y,2.692,.629,.257,.049,"steel")
+        box(-16.78,y,2.657,.563,.219,.032,"paper")
+    for x in (-22.804,-21.163,-19.52,-17.881,-16.237):
+        box(x,-3.15,.019,.017,3.581,.005,"slate")
+    # Family-style buffet on the kitchen wall, leaving the serving aisle clear.
+    for x in (-6.6,-5.2,-3.8,-2.6):
+        box(x,14.62,1.043,.52,.412,.127,"steel",radius=.023)
+        box(x,14.62,1.123,.538,.429,.036,"steel",radius=.017)
+        box(x,14.62,1.174,.144,.034,.064,"coal",radius=.012)
+        box(x,14.941,.987,.226,.047,.072,"navy")
+        box(x,14.968,.991,.163,.01,.022,"paper")
+    for x in (-7.228,-5.94,-4.481,-3.215,-2.019):
+        for n in range(6):
+            verts=bmesh.ops.create_cone(bm,cap_ends=True,cap_tris=False,segments=24,
+                radius1=.108,radius2=.141,depth=.025,
+                matrix=pose@Matrix.Translation((x,14.62,.964+.025*n)))["verts"]
+            for v in verts:
+                for f in v.link_faces:f.material_index=finish_slot("cream")
+    for x in (-15.127,-12.38):
+        box(x,13.884,1.698,.179,.074,.44,"walnut")
+        box(x,13.769,1.727,.151,.168,.31,"linen",radius=.041)
+        for z in (1.564,1.89):
+            box(x,13.757,z,.189,.185,.031,"gold")
+    for x in (-5.4,-.8,2.8):
+        journal(x,-13.053,.763,"navy",-6)
+        journal(x,-12.54,.763,"teal",9)
+    for j in range(2):
+        x=.061+j*3.208
+        box(x,-8.571,1.642,1.25,.089,1.138,"walnut")
+        box(x,-8.626,1.642,1.165,.033,1.047,"teal" if j%2 else "navy")
+        for k in range(3):
+            for n in range(2):
+                box(x-.343+.342*k,-8.659,1.43+.422*n,.265,.019,.337,"paper",tilt=4*k-5)
+                for l in range(4):
+                    box(x-.343+.342*k,-8.673,1.492+.422*n-l*.043,.196-l*.012,.01,.014,"rust" if l==0 else "steel")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

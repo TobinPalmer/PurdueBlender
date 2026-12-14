@@ -271,7 +271,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 208 | [Convergence Center for Innovation and Collaboration](modular/buildings/convergence_center.blend) | Tobin Mac | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-208) · official |
 | 209 | [Alpha Sigma Phi](modular/buildings/massing_house_301841603_654031c.blend) | Tobin | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/209/2b1501419016/README.md) · official |
 | 210 | [Alpha Epsilon Pi](modular/buildings/alpha_epsilon_pi.blend) | Rossen | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/210/af0c0c7cd980/README.md) · official |
-| 211 | [Circle Pines](modular/buildings/massing_house_301841609_c6c9ac4.blend) | Tobin | [8.8/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-211) · official |
+| 211 | [Circle Pines](modular/buildings/massing_house_301841609_c6c9ac4.blend) | Tobin | [9.1/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/211/f329d1b9a9c5/README.md) · official |
 | 212 | [Gamma Phi Beta](modular/buildings/gamma_phi_beta.blend) | Tobin Mac | [9.1/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/212/9419df82fbc0/README.md) · official |
 | 213 | [Phi Kappa Tau](modular/buildings/massing_phi_kappa_tau_139b9d7.blend) | Tobin | [9.2/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-213) · official |
 | 214 | [Alpha Omicron Pi](modular/buildings/house_970455277_a3fb72a.blend) | Tobin Mac | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/214/4a56342281c7/README.md) · official |
