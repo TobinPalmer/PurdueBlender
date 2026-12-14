@@ -130,14 +130,15 @@
   "modular/buildings/potter_engineering.blend": {
     "rank": 8,
     "name": "Potter Engineering",
-    "asset_sha256": "25497dfc6de2b674fdf25adffb8809514e4a397fd01dc9fdf2dfaaab30d0b608",
-    "exterior": 8.6,
-    "interior": 7.1,
+    "asset_sha256": "1fcc60ccb9ab8d1e0613ea20273e8e01186767902286e11c7c35aaed2062c561",
+    "exterior": 8.8,
+    "interior": 8.9,
     "status": "provisional",
-    "finding": "The brick end towers frame the lighter bands. The open floor lacks the visual density of the activity spaces.",
+    "finding": "Brick stair towers, projecting cream fins, sheltered entrance and service steps read correctly. The tower finish is flat compared with the photographed masonry. The targeted walkthrough establishes the classroom, Malott seating, project tables, enclosure and pool. Added recessed desk outlet plates and course materials to the five teaching rows. Wall details in the classroom and commons are sparse. Several perimeter spaces are only visible at a distance.",
     "previous": "[9.51/10 ext · 9.5/10 int (r09)](audit/potter_engineering/second_pass/review_r09/result.json)",
     "views": [
-      "audit/campus_photo_review/views/8.jpg"
+      "audit/campus_photo_review/revisions/8/1fcc60ccb9ab/views_1.jpg",
+      "audit/campus_photo_review/revisions/8/1fcc60ccb9ab/views_2.jpg"
     ],
     "references": [
       "research/second_pass/buildings/potter_engineering/sources/streetview_north_entry_2017.png",
@@ -146,26 +147,30 @@
       "research/second_pass/buildings/potter_engineering/sources/streetview_northwest_loading_2017.png",
       "audit/potter_engineering/second_pass/sources/purdue_exterior_full_potr_dscf1157.jpg",
       "audit/potter_engineering/second_pass/sources/smartlab_potr141_interior_sheet.jpg"
-    ]
+    ],
+    "report": "audit/campus_photo_review/revisions/8/1fcc60ccb9ab/README.md"
   },
   "modular/buildings/stanley_coulter_hall.blend": {
     "rank": 9,
     "name": "Stanley Coulter Hall",
-    "asset_sha256": "51ec7594be8fcfa46a3ff57845229fc659d56be0de6736c97828170f71ae2678",
-    "exterior": 8.6,
-    "interior": 6.9,
+    "asset_sha256": "d7296192081a6bb3e651ff180b4eba21babe98e9f22bde19835f03f3ebfa5cde",
+    "exterior": 9.1,
+    "interior": 8.9,
     "status": "provisional",
-    "finding": "Courtyard and brick ranges are clear. Broad empty rooms and a bare corridor give few cues to academic use.",
+    "finding": "The centered limestone entrance, stepped surrounds, basement openings, paired windows and recessed court agree closely with the entrance and side views. Looking inside both doors shows a tiered lecture room, separate computer lab and shelving by the lounge. Added lecture materials and a reading lamp. The previous corridor view obscured both teaching rooms. Desk layouts and the lounge finishes remain approximate. The entrance surround reads lighter than the reference.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r05)](audit/stanley_coulter_hall/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/stanley_coulter_hall/)",
     "views": [
-      "audit/campus_photo_review/views/9.jpg"
+      "audit/campus_photo_review/revisions/9/d7296192081a/views_1.jpg",
+      "audit/campus_photo_review/revisions/9/d7296192081a/views_2.jpg"
     ],
     "references": [
       "audit/stanley_coulter_hall/second_pass/sources/purdue_english_front.jpg",
       "audit/stanley_coulter_hall/second_pass/sources/garden_northward_2004.jpg",
       "audit/stanley_coulter_hall/second_pass/sources/streetview_north_close_2017.png",
-      "research/second_pass/buildings/stanley_coulter_hall/sources/purdue_english_front.jpg"
-    ]
+      "research/second_pass/buildings/stanley_coulter_hall/sources/purdue_english_front.jpg",
+      "https://www.cla.purdue.edu/academic/slc/images/about-us/about-us-2.jpeg"
+    ],
+    "report": "audit/campus_photo_review/revisions/9/d7296192081a/README.md"
   },
   "modular/buildings/lambertus_hall.blend": {
     "rank": 10,
@@ -569,21 +574,26 @@
   "modular/buildings/physics_building_phys_3bf42f3.blend": {
     "rank": 31,
     "name": "Physics Building",
-    "asset_sha256": "20b5755eb30fac1c866ecc0b192d17f6fc902803234580f0e812f11c6d03c701",
-    "exterior": 8.5,
-    "interior": 7.0,
+    "asset_sha256": "ab93fc055862596023697ce06de37260b1c03b9582dd9541c5bf0ef5a43e4cdb",
+    "exterior": 8.7,
+    "interior": 8.8,
     "status": "provisional",
-    "finding": "The wing arrangement is clear. Low open rooms with scattered blocks give little sense of the photographed display area.",
+    "finding": "The connected wings, contrasting lintels and pedestrian bridge read from opposing angles. Brick looks pale and the entrance is less distinct than in the photos. The stair, lecture seating, display cases and help center survive inspection. Added concentric gold and silver segments to the third-floor CMS mural and study materials to the worktables. The mural remains more diagrammatic than the photographed detector. The display cases lack individual exhibits at close range.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/physics_building/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/physics_building/)",
     "views": [
-      "audit/campus_photo_review/views/31.jpg"
+      "audit/campus_photo_review/revisions/31/ab93fc055862/views_1.jpg",
+      "audit/campus_photo_review/revisions/31/ab93fc055862/views_2.jpg",
+      "audit/campus_photo_review/revisions/31/ab93fc055862/views_3.jpg"
     ],
     "references": [
       "audit/physics_building/second_pass/sources/gallery_entry_low_frank_2017.png",
       "audit/physics_building/second_pass/sources/photos/primelab_interior_2.jpg",
       "audit/physics_building/second_pass/sources/gallery_corner_rishabh_2016.png",
-      "audit/physics_building/second_pass/sources/photos/primelab_interior_w2.jpg"
-    ]
+      "audit/physics_building/second_pass/sources/photos/primelab_interior_w2.jpg",
+      "https://www.physics.purdue.edu/news/2024/images/csmmural_950x439.jpg",
+      "https://www.physics.purdue.edu/academic-programs/images/registrar.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/31/ab93fc055862/README.md"
   },
   "modular/buildings/massing_union_club_hotel_0d22460.blend": {
     "rank": 32,
@@ -930,22 +940,26 @@
   "modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend": {
     "rank": 50,
     "name": "Johnson Hall of Nursing (JNSN)",
-    "asset_sha256": "4eede3c43b9338a2e430ac3249949b2bdbfbe4de60e475aad8e9e54faaeed04e",
-    "exterior": 8.3,
-    "interior": 6.6,
+    "asset_sha256": "647599c4b89c89d92c4c8dcbbb39d144dc26b7732ec284c92dfde36e3545628d",
+    "exterior": 8.6,
+    "interior": 8.8,
     "status": "provisional",
-    "finding": "Brick and pale upper bands read clearly. The open floors shown give little evidence of the documented simulation stations and clinical equipment.",
+    "finding": "The pale projecting upper band, narrow dark openings and brick end bay match the approach photo. The end wall is unusually plain. Five simulation beds now have raised split rails, shaped pillows and foot panels. The new views confirm headwalls, monitoring, privacy curtains, control stations and a furnished debrief space. The photographed round table and patterned upholstery are missing. Exposed brick and a long unbroken cream fascia need a closer check.",
     "previous": "[9.18/10 ext · 9.07/10 int (solo)](audit/grade9/50.md) · [Earlier review](audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/review_r04/result.json)",
     "views": [
-      "audit/campus_photo_review/views/50.jpg",
-      "audit/grade9/50.jpg"
+      "audit/campus_photo_review/revisions/50/647599c4b89c/views_1.jpg",
+      "audit/campus_photo_review/revisions/50/647599c4b89c/views_2.jpg",
+      "audit/campus_photo_review/revisions/50/647599c4b89c/views_3.jpg"
     ],
     "references": [
       "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/hhs_2022_cnes_sim_room_mirror_door.jpg",
       "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2001_cnerp_room134_core_column_ceiling.jpg",
       "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2001_jnsn1_ese_entry.jpg",
-      "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2017_debriefing_room_av_accent_wall.jpg"
-    ]
+      "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2017_debriefing_room_av_accent_wall.jpg",
+      "https://www.purdue.edu/hhs/nur/nurse-online/images/2017spring/larger/Main-616x399.jpg",
+      "https://www.purdue.edu/hhs/nur/nurse-online/images/2017spring/fillinggap/Main.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/50/647599c4b89c/README.md"
   },
   "modular/buildings/delta_tau_delta_e06b0b5.blend": {
     "rank": 51,
@@ -2112,21 +2126,23 @@
   "modular/buildings/young_hall_yong_cae1b95.blend": {
     "rank": 113,
     "name": "Ernest C. Young Hall (YONG)",
-    "asset_sha256": "388793cf831b30b2dc2f8b98800540e770f8a29c0036c3412d5b29c430d0fb87",
-    "exterior": 8.9,
-    "interior": 7.1,
+    "asset_sha256": "04b7fadc53b207bf2555100e377c4b075f500c9633959e42a5cae8830ea6c12e",
+    "exterior": 9.2,
+    "interior": 9.1,
     "status": "provisional",
-    "finding": "Tower proportions and pale grid match. Partitioned offices have little beyond isolated desks.",
+    "finding": "The frontal view confirms the narrow opening grid, light panels, red base and folded entry canopy. Both obliques retain the long slab proportions. The arrival desk, advising floor and two meeting rooms show consistent partitions, screens, seating and finishes. Added reception materials and table controls in both meeting rooms. The canopy edge is more angular than the photo. The table fittings are inferred and upper offices repeat. Scores cover the sampled areas only.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/young_hall_yong_cae1b95/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/young_hall_yong_cae1b95/)",
     "views": [
-      "audit/campus_photo_review/views/113.jpg"
+      "audit/campus_photo_review/revisions/113/04b7fadc53b2/views_1.jpg",
+      "audit/campus_photo_review/revisions/113/04b7fadc53b2/views_2.jpg"
     ],
     "references": [
       "audit/young_hall_yong_cae1b95/second_pass/sources/purdue_young_hall_facade_reference.jpg",
       "audit/young_hall_yong_cae1b95/second_pass/sources/sv_01_east_canopy_closeup.jpg",
       "audit/young_hall_yong_cae1b95/second_pass/sources/sv_06_sw_oblique_wood_lot.jpg",
       "audit/young_hall_yong_cae1b95/second_pass/sources/sv_09_east_south_canopy_obq.jpg"
-    ]
+    ],
+    "report": "audit/campus_photo_review/revisions/113/04b7fadc53b2/README.md"
   },
   "modular/buildings/dauch_alumni_center.blend": {
     "rank": 114,
@@ -2266,21 +2282,23 @@
   "modular/buildings/fuse_39cf4b5.blend": {
     "rank": 121,
     "name": "FUSE",
-    "asset_sha256": "41858a125d90e1993ed3bad1fedbfa6f4334dcf4c30141549450f1c34ba3b41e",
-    "exterior": 8.7,
-    "interior": 6.9,
+    "asset_sha256": "1e724e4ee7c93834b00d49975e8c2827c8b02186e3c5fd2b0f5ead6fc09b823c",
+    "exterior": 9.2,
+    "interior": 8.6,
     "status": "provisional",
-    "finding": "Corner tower and courtyard cuts are clear. Bare tables and a few shelves give little evidence of apartment use.",
+    "finding": "The eye-level southwest view establishes the projecting silver corner, two crown signs, white attic band, brick bays and glazed commercial base. The storefront fit-out is generalized. The bedroom, furnished kitchen, leasing desk and billiards room are distinct. Added kitchen counter accessories and bedroom study lighting. The bedroom view now clears the divider. Clubhouse walls and furniture grouping are sparse. Suite variations and retail interiors lack close coverage.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/fuse_39cf4b5/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/fuse_39cf4b5/)",
     "views": [
-      "audit/campus_photo_review/views/121.jpg"
+      "audit/campus_photo_review/revisions/121/1e724e4ee7c9/views_1.jpg",
+      "audit/campus_photo_review/revisions/121/1e724e4ee7c9/views_2.jpg"
     ],
     "references": [
       "audit/fuse_39cf4b5/second_pass/sources/official_01_archilovers_ext.jpg",
       "audit/fuse_39cf4b5/second_pass/sources/sv_01_sw_corner_northwestern.jpg",
       "audit/fuse_39cf4b5/second_pass/sources/sv_08_ne_corner_dodge_vine.jpg",
       "audit/fuse_39cf4b5/second_pass/sources/sv_09_east_vine_north.jpg"
-    ]
+    ],
+    "report": "audit/campus_photo_review/revisions/121/1e724e4ee7c9/README.md"
   },
   "modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend": {
     "rank": 122,
