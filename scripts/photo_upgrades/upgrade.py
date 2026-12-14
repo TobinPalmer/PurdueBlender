@@ -5197,6 +5197,60 @@ elif rank=="145":
         for j in range(13):
             h=.198+.21*math.cos(j*.86)**2
             box(x+.098*(j-6),64.045,12.812-h/2,.092,.067,h,"moss",tilt=j%4*4-6)
+elif rank=="186":
+    frame(984.009338,51.890934,-17.683779335)
+    palette.update(port="782a36",ebony="292027",transom="222c36",violet="492856")
+    # The chapter film shows white divided leaves, sidelights and a radial fanlight.
+    box(2.718,30.018,1.578,.088,2.494,2.286,"cream")
+    for side in (-1,1):
+        for offset,width in ((.424,.616),(1.062,.231)):
+            y=30.018+side*offset
+            box(2.668,y,1.603,.033,width,1.774,"transom")
+            for j in range(-2,3):
+                box(2.643,y,1.603+j*.298,.025,width,.031 if j else .134,"cream")
+            if width>.5:
+                for dy in (-.105,.105):
+                    box(2.642,y+dy,1.603,.026,.024,1.775,"cream")
+        box(2.606,30.018+side*.078,1.559,.085,.033,.252,"gold")
+    for j in range(-24,25):
+        y=j*.049
+        h=.813*math.sqrt(1-(y/1.221)**2)
+        box(2.627,30.018+y,2.71+h/2,.045,.05,h,"transom")
+    for j in range(1,6):
+        a=j*math.pi/6
+        length=1/math.hypot(math.cos(a)/1.22,math.sin(a)/.81)
+        box(2.593,30.018+math.cos(a)*length/2,2.71+math.sin(a)*length/2,
+            length,.021,.023,"cream",angle=90,tilt=-j*30)
+    box(2.61,30.018,2.695,.08,2.467,.067,"cream")
+    # Dark seating, burgundy feature wall and chapter banners seen in the hall.
+    seats=bpy.data.objects["Int_Furnishings"]
+    index=seats.data.materials.find("Int_Leather_Cognac")
+    if index>=0:
+        seats.data.materials[index]=mesh.materials[finish_slot("ebony")]
+    for y,w in ((27.746,5.292),(33.958,3.884)):
+        box(8.484,y,1.957,.026,w,3.064,"port")
+    for y in (26.12,27.33,34.49):
+        box(8.51,y,2.315,.027,.805,1.32,"violet")
+        for z in (1.74,2.856):
+            box(8.529,y,z,.018,.799,.035,"gold")
+        for j,w in enumerate((.53,.469,.568,.348)):
+            box(8.53,y,2.376-.135*j,.025,w,.029,"paper")
+        box(8.529,y,2.62,.029,.192,.192,"gold",angle=90,tilt=45)
+    # Film shows the timber billiard table in a separate recreation room.
+    for x in (10.43,11.49):
+        for y in (37.94,40.08):
+            box(x,y,.762,.137,.144,.684,"walnut")
+            box(x,y,.473,.155,.159,.095,"coal")
+    box(10.96,39.01,1.051,1.479,2.635,.214,"walnut")
+    box(10.96,39.01,1.172,1.301,2.45,.034,"moss")
+    for side in (-1,1):
+        box(10.96+side*.695,39.01,1.212,.096,2.635,.124,"oak")
+        box(10.96,39.01+side*1.27,1.212,1.32,.094,.128,"oak")
+        for y in (37.793,39.01,40.227):
+            box(10.96+side*.644,y,1.28,.101,.103,.022,"coal",radius=.009)
+    for j in range(6):
+        box(10.93+.048*math.sin(j*2.1),39.6+.052*math.cos(j*2.1),1.214,
+            .049,.049,.049,("paper","gold","navy","rust","coal","teal")[j],radius=.022)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

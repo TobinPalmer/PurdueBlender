@@ -246,7 +246,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 183 | [West Lafayette Junior-Senior High School](modular/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-183) · official |
 | 184 | [Utility Plant Office Facility](modular/buildings/utility_plant_office_facility_e219ef5.blend) | Tobin Mac | [8.3/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/184/c00568366e5d/README.md) · official |
 | 185 | [Hillenbrand Hall](modular/buildings/massing_hillenbrand_hall_a71e418.blend) | Tobin | [9.4/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/185/08858f91fb51/README.md) · official |
-| 186 | [Sigma Alpha Epsilon](modular/buildings/sigma_alpha_epsilon_fid849.blend) | Tobin Mac | [8.6/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-186) · official |
+| 186 | [Sigma Alpha Epsilon](modular/buildings/sigma_alpha_epsilon_fid849.blend) | Tobin Mac | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/186/aab2c1f7d8cf/README.md) · official |
 | 187 | [Kappa Delta Rho](modular/buildings/massing_house_1089876362_14ecd2c.blend) | Tobin | [9.2/10 ext · 8.7/10 int](audit/campus_photo_review/README.md#rank-187) · official |
 | 188 | [First Street Towers, West (FSTW)](modular/buildings/first_street_towers_west_fstw_b6c3bbe.blend) | Tobin Mac | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/188/d2b1f0b11277/README.md) · official |
 | 189 | [Purdue Village Administration Building](modular/buildings/massing_purdue_village_administration_building_3faae6c.blend) | Tobin | [8.4/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/189/484ce5e4f33f/README.md) · official |

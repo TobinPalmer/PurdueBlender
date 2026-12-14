@@ -4668,21 +4668,31 @@
   "modular/buildings/sigma_alpha_epsilon_fid849.blend": {
     "rank": 186,
     "name": "Sigma Alpha Epsilon",
-    "asset_sha256": "81b700d12cee048bd7ef5f034abfb68eacdf34054c607ca126fb9135004ff559",
-    "exterior": 8.6,
-    "interior": 8.2,
+    "asset_sha256": "aab2c1f7d8cf995994fba7a4994b036d0ee4d4d991fb26fbcf7369c380e654de",
+    "exterior": 9.1,
+    "interior": 8.9,
     "status": "official",
-    "finding": "Pediment and letters are distinctive. Foyer and stair have little direct evidence beyond the tree-screened frontage.",
+    "finding": "The chapter video linked by the recruitment brochure shows white divided doors, paired sidelights and a dark fanlight with radial muntins. The portal detail now matches that arrangement. The aerial and lawn views support the stepped wings and eastern arcade. The raised planting beds and lion sculptures have less definition than the close approach footage. The hall now has dark seating, burgundy wall sections and framed chapter banners. The video also shows a piano area, library tables and a separate recreation room with a billiard table. The second-floor plan supports repeated study rooms and the long corridor. The table and lounge locations are interpreted and the open recreation floor is incomplete. The brochure illustration differs from the filmed porch. The video was preferred for visible details. Its second-floor plan does not resolve the present arrangement of social spaces on the other levels.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/sigma_alpha_epsilon_fid849/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/sigma_alpha_epsilon_fid849/)",
     "views": [
-      "finished_buildings/sigma_alpha_epsilon_fid849/"
+      "audit/campus_photo_review/revisions/186/aab2c1f7d8cf/views_1.jpg",
+      "audit/campus_photo_review/revisions/186/aab2c1f7d8cf/views_2.jpg",
+      "audit/campus_photo_review/revisions/186/aab2c1f7d8cf/views_3.jpg",
+      "audit/campus_photo_review/revisions/186/aab2c1f7d8cf/views_4.jpg",
+      "audit/campus_photo_review/revisions/186/aab2c1f7d8cf/views_5.jpg",
+      "audit/campus_photo_review/revisions/186/aab2c1f7d8cf/views_6.jpg",
+      "audit/campus_photo_review/revisions/186/aab2c1f7d8cf/section.jpg"
     ],
     "references": [
       "audit/sigma_alpha_epsilon_fid849/second_pass/sources/osm_context_z17.png",
       "audit/sigma_alpha_epsilon_fid849/second_pass/sources/sae_painting.jpg",
       "audit/sigma_alpha_epsilon_fid849/second_pass/sources/sae_purdue_house.jpg",
-      "audit/sigma_alpha_epsilon_fid849/second_pass/sources/esri_world_imagery_raw.png"
-    ]
+      "audit/sigma_alpha_epsilon_fid849/second_pass/sources/esri_world_imagery_raw.png",
+      "https://saepurdue.com/",
+      "https://saepurdue.com/wp-content/uploads/2026/06/RushBrochure_Fall2026_600.pdf",
+      "https://c.streamhoster.com/embed/media/WVsBvr/iWHMYVEIsmB/iqQNXKs02bq_1?preview=1"
+    ],
+    "report": "audit/campus_photo_review/revisions/186/aab2c1f7d8cf/README.md"
   },
   "modular/buildings/massing_house_1089876362_14ecd2c.blend": {
     "rank": 187,
