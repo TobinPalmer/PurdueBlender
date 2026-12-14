@@ -2238,6 +2238,157 @@ elif rank == "149":
         for k,c in enumerate(("navy","rust","moss","gold")):
             box(.057+.046*k,-.163,p.z+.537,.044,.145,.169,c)
     assert count==720, count
+elif rank == "185":
+    # Hillenbrand's 49-inch hutch, 40-inch dresser and twin XL loft option.
+    frame(-1126.4, -44.93)
+    box(0,0,5.415,.028,.26,.326,"oak")
+    for i, c in enumerate(("navy","gold","moss","rust","cream","coal","teal")):
+        box(-.49+.058*i,0,5.252+.12+.01*(i%3),.053,.205,.24+.02*(i%3),c)
+        box(-.49+.058*i,-.104,5.31,.043,.005,.016,"paper")
+    journal(.33,-.31,4.696,"rust",-7)
+    # Replace the low bed in this double with a loft over storage.
+    tower = bpy.data.objects["HILL_Interior_Towers"]
+    base = bmesh.new()
+    base.from_mesh(tower.data)
+    inside = set()
+    for v in base.verts:
+        x,y,z = tower.matrix_world @ v.co
+        if -1129.48 < x < -1127.32 and -49.43 < y < -48.37 and 3.88 < z < 4.96:
+            inside.add(v)
+    # Delete only complete components to preserve floor and wall surfaces.
+    boundary = [v for v in inside if any(e.other_vert(v) not in inside for e in v.link_edges)]
+    while boundary:
+        v = boundary.pop()
+        if v in inside:
+            inside.remove(v)
+            boundary.extend(e.other_vert(v) for e in v.link_edges)
+    print("Replaced bed vertices",len(inside))
+    bmesh.ops.delete(base,geom=list(inside),context="VERTS")
+    base.to_mesh(tower.data)
+    base.free()
+    # Open the west tower's solid placeholder core, preserving the slab finishes.
+    # Use the existing landing elevations. Stair arrangement is inferred.
+    base = bmesh.new()
+    base.from_mesh(tower.data)
+    world = tower.matrix_world
+    inverse = world.inverted()
+    removed, slabs = set(), []
+    for f in base.faces:
+        if f.normal.z < .99 or f.calc_area() < 10:
+            continue
+        p = [world @ v.co for v in f.verts]
+        x,y,z = min(v.x for v in p),min(v.y for v in p),p[0].z
+        slab = abs(x+1129.68)<.005 and abs(y+64.85)<.005 and 3.7<z<23
+        core = (abs(x+1125.59)<.005 and abs(y+60.045)<.005 or
+                abs(x+1126.8)<.005 and abs(y+60.8)<.005)
+        if not (core or slab):
+            continue
+        todo = list(f.verts)
+        component = set()
+        while todo:
+            v = todo.pop()
+            if v not in component:
+                component.add(v)
+                todo.extend(e.other_vert(v) for e in v.link_edges)
+        assert len(component)==8
+        removed.update(component)
+        if slab:
+            slabs.append(component)
+    print("West stair slabs and core vertices",len(slabs),len(removed))
+    assert (len(slabs),len(removed)) in ((14,176),(0,0))
+    for comp in slabs:
+        for x0,x1,y0,y1 in ((-1129.68,-1125.54,-64.85,-50.84),
+                            (-1121.1,-1115.9,-64.85,-50.84),
+                            (-1125.54,-1121.1,-64.85,-59.94),
+                            (-1125.54,-1121.1,-56.75,-50.84)):
+            geom = set(comp)
+            for v in comp:
+                geom.update(v.link_edges)
+                geom.update(v.link_faces)
+            copy = bmesh.ops.duplicate(base,geom=list(geom))
+            for v in copy["geom"]:
+                if isinstance(v,bmesh.types.BMVert):
+                    p = world @ v.co
+                    v.co = inverse @ Vector((x0 if p.x < -1123 else x1,
+                                             y0 if p.y < -58 else y1,p.z))
+    # Re-seat both ground-level door pairs on the north face of the new core.
+    for v in base.verts:
+        p = world @ v.co
+        if -1125.7 < p.x < -1121.3 and -58.61 < p.y < -58.42 and .04 < p.z < 2.30:
+            p.y += 1.96
+            p.x += .27
+            v.co = inverse @ p
+    bmesh.ops.delete(base,geom=list(removed),context="VERTS")
+    base.to_mesh(tower.data)
+    base.free()
+    frame(-1121.1,-58.345)
+    levels = [.044]+[3.89+3.1*k for k in range(7)]
+    for side in (-1,1):
+        box(-2.22,1.64*side,12.67,4.64,.09,25.26,"cream")
+    box(-4.49,0,12.67,.10,3.19,25.26,"cream")
+    for floor,(z0,z1) in enumerate(zip(levels,levels[1:])):
+        mid = (z0+z1)/2
+        box(-3.72,0,mid-.075,1.44,3.19,.15,"steel")
+        box(-4.428,0,mid+1.45,.024,1.48,.48,"teal")
+        box(-4.41,0,mid+1.45,.025,.95,.14,"paper")
+        n = 11 if floor==0 else 9
+        rise = (mid-z0)/n
+        for side in (-1,1):
+            for k in range(n):
+                x = -3*(k+.5)/n
+                z = z0+(k+1)*rise if side<0 else z1-k*rise
+                box(x,side*.84,z-rise/2,3/n,1.50,rise,"cream")
+                box(x,side*.84,z-.018,3/n,1.5,.036,"walnut")
+                if k%2==0:
+                    box(x,side*.11,z+.45,.031,.035,.90,"steel")
+            box(-1.5,side*.11,(mid+(z0 if side<0 else z1))/2+.9+rise/2,
+                math.hypot(3,mid-z0),.055,.052,"coal",
+                tilt=-side*math.degrees(math.atan2(mid-z0,3)))
+    frame(-1128.66,-48.9)
+    box(0,0,4.30,1.016,.59,.768,"oak")
+    for k in range(3):
+        z=4.062+.244*k
+        box(0,.298,z,1,.028,.233,"oak",radius=.009)
+        box(0,.316,z+.039,.154,.018,.032,"walnut",radius=.008)
+    journal(-.26,.04,4.684,"navy",12)
+    journal(.19,.04,4.684,"teal",-4)
+    frame(-1128.4,-48.9)
+    for x in (-1.04,1.04):
+        for y in (-.44,.44):
+            box(x,y,4.828,.07,.07,1.83,"oak")
+        for k in range(6):
+            box(x,0,4.11+.295*k,.045,.83,.085,"oak")
+    for y in (-.42,.42):
+        box(0,y,5.425,2.02,.043,.104,"coal")
+    for k in range(19):
+        box(-.97+.107*k,0,5.46,.065,.805,.032,"steel")
+    box(0,0,5.556,2,.89,.16,"cream",radius=.046)
+    box(.23,0,5.666,1.52,.92,.06,"teal",radius=.025)
+    box(-.754,0,5.704,.43,.69,.14,"paper",radius=.067)
+    for x in (-.93,.39):
+        box(x,.468,5.68,.028,.032,.43,"steel")
+    for z in (5.77,5.89):
+        box(-.27,.468,z,1.35,.035,.032,"steel")
+    for x,c in ((.46,"navy"),(.52,"gold"),(.58,"navy")):
+        box(x,0,5.7,.054,.91,.009,c)
+    # Serving spoons, clipped labels and texture across the inset food pans.
+    for x,y,step,rotation in ((-1091.16,-58.836,-1.092,0), (-1080.44,-62.036,1.008,180),
+                              (-1086.664,-68.76,1.092,90)):
+        for i,c in enumerate(("gold","rust","moss","rust")):
+            if rotation == 90:
+                frame(x+i*step,y,rotation)
+            else:
+                frame(x,y+i*step,rotation)
+            for k in range(20):
+                box(-.146+.072*(k%5),-.202+.13*(k//5),1.018,.065,.112,
+                    .019+.008*(k%4),c,angle=13*(k%3))
+            box(.07,0,1.058,.114,.075,.025,"steel",radius=.012)
+            box(.214,0,1.108,.23,.029,.024,"coal",tilt=-23)
+            box(.28,.25,1.17,.015,.016,.407,"steel")
+            box(.28,.25,1.386,.016,.215,.129,"coal")
+            box(.29,.25,1.386,.005,.197,.108,"paper")
+            for dz in (0,.028):
+                box(.294,.25,1.385+dz,.004,.135,.008,"walnut")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

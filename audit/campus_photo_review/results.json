@@ -4073,16 +4073,38 @@
   "modular/buildings/massing_hillenbrand_hall_a71e418.blend": {
     "rank": 185,
     "name": "Hillenbrand Hall",
-    "asset_sha256": "64c976ffb9cf2928b423b815eaa32e348bb85e9a96c835501a7a166b60615f20",
+    "asset_sha256": "08858f91fb51560044f8e85db9f58a8d0032e58bd06e36bef02983671def2fcd",
     "exterior": 9.4,
-    "interior": 7.8,
+    "interior": 9.1,
     "status": "official",
-    "finding": "See the linked same-file review for the photographic comparison and limitations.",
+    "finding": "Aerial and Purdue entrance photos support the paired L-shaped brick towers, window spacing, low copper-green dining roofs and curved planted approach. The signed portal reads clearly from both plaza angles. Recess depth, roof equipment and remote service trim are less certain. Purdue furniture measurements support the loft over storage, divided desk hutch and three-drawer case in the double. The dining photograph supports inset pans, serving utensils and clipped labels, though food and glazing remain simplified. The rotunda, fireplace lounge and recreation room read distinctly. The reopened west stair now connects all eight levels to the suite corridor. Deduct for inferred stair layout, limited east-wing coverage and bright bathroom finishes. The stair geometry follows model floor heights. No measured stair plan or full photographic survey of the east tower was available. Bedroom arrangement is one possible configuration.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_hillenbrand_hall_a71e418/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_hillenbrand_hall_a71e418/) · Photo regrade [9.4/10 ext · 7.8/10 int (solo)](audit/visual_scores/photo_review_2026_12_13/8.md)",
     "views": [
-      "audit/visual_scores/photo_review_2026_12_13/8.md"
+      "audit/campus_photo_review/revisions/185/08858f91fb51/views_1.jpg",
+      "audit/campus_photo_review/revisions/185/08858f91fb51/views_2.jpg",
+      "audit/campus_photo_review/revisions/185/08858f91fb51/views_3.jpg",
+      "audit/campus_photo_review/revisions/185/08858f91fb51/views_4.jpg",
+      "audit/campus_photo_review/revisions/185/08858f91fb51/views_5.jpg",
+      "audit/campus_photo_review/revisions/185/08858f91fb51/section.jpg"
     ],
-    "references": []
+    "references": [
+      "audit/massing_hillenbrand_hall_a71e418/second_pass/sources/esri_z19_hill_aerial.jpg",
+      "audit/massing_hillenbrand_hall_a71e418/second_pass/sources/official_dining_01.jpg",
+      "audit/massing_hillenbrand_hall_a71e418/second_pass/sources/purdue_hill_01_hillenbrand_exterior.jpg",
+      "audit/massing_hillenbrand_hall_a71e418/second_pass/sources/purdue_hill_02_hillenbrand_exterior_640x360.jpg",
+      "audit/massing_hillenbrand_hall_a71e418/second_pass/sources/purdue_hill_04_new_bed.jpg",
+      "audit/massing_hillenbrand_hall_a71e418/second_pass/sources/purdue_hill_05_new_loft.jpg",
+      "audit/massing_hillenbrand_hall_a71e418/sources/hillenbrand_entrance_official.jpg",
+      "audit/massing_hillenbrand_hall_a71e418/sources/treasurer_hillenbrand_page-2.png",
+      "audit/massing_hillenbrand_hall_a71e418/sources/treasurer_hillenbrand_page-3.png",
+      "https://www.housing.purdue.edu/images/measurements/layouts/hillenbrand_desk_dimensions.jpg",
+      "https://www.housing.purdue.edu/images/measurements/New-Bed.jpg",
+      "https://www.housing.purdue.edu/images/measurements/NEW-Loft.jpg",
+      "https://www.housing.purdue.edu/images/measurements/Hillenbrand-dresser_resized.jpg",
+      "https://www.housing.purdue.edu/images/measurements/Hillenbrand-nightstand_computer-stand_resized.jpg",
+      "https://business.purdue.edu/undergraduate/student-experience/blog/posts/images/hilly-1.webp"
+    ],
+    "report": "audit/campus_photo_review/revisions/185/08858f91fb51/README.md"
   },
   "modular/buildings/sigma_alpha_epsilon_fid849.blend": {
     "rank": 186,

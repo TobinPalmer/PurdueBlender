@@ -29,14 +29,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**53 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
+**54 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
 
 | Owner | Buildings | Graded | Both > 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
-| Tobin | 143 | 143 | 34 | 109 |
+| Tobin | 143 | 143 | 35 | 108 |
 | Rossen | 41 | 41 | 9 | 32 |
 | Tobin Mac | 48 | 48 | 10 | 38 |
-| All buildings | 232 | 232 | 53 | 179 |
+| All buildings | 232 | 232 | 54 | 178 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -228,7 +228,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 182 | [Phi Kappa Sigma](modular/buildings/phi_kappa_sigma_fid829.blend) | Tobin Mac | [8.7/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-182) · official |
 | 183 | [West Lafayette Junior-Senior High School](modular/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-183) · official |
 | 184 | [Utility Plant Office Facility](modular/buildings/utility_plant_office_facility_e219ef5.blend) | Tobin Mac | [8.1/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-184) · official |
-| 185 | [Hillenbrand Hall](modular/buildings/massing_hillenbrand_hall_a71e418.blend) | Tobin | [9.4/10 ext · 7.8/10 int](audit/campus_photo_review/README.md#rank-185) · official |
+| 185 | [Hillenbrand Hall](modular/buildings/massing_hillenbrand_hall_a71e418.blend) | Tobin | [9.4/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/185/08858f91fb51/README.md) · official |
 | 186 | [Sigma Alpha Epsilon](modular/buildings/sigma_alpha_epsilon_fid849.blend) | Tobin Mac | [8.6/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-186) · official |
 | 187 | [Kappa Delta Rho](modular/buildings/massing_house_1089876362_14ecd2c.blend) | Tobin | [9.2/10 ext · 8.7/10 int](audit/campus_photo_review/README.md#rank-187) · official |
 | 188 | [First Street Towers, West (FSTW)](modular/buildings/first_street_towers_west_fstw_b6c3bbe.blend) | Tobin Mac | [9.0/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-188) · official |
