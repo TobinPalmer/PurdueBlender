@@ -2461,6 +2461,149 @@ elif rank == "212":
                         box(x,y+k*offset,z+.003,3.76,width,.006,c)
                 for i in range(-4,5):
                     box(x+i*.38,y,z+.003,.126,.126,.006,"gold",angle=45)
+elif rank == "110":
+    # Brill 40-inch desktop organizer and 36-inch three-drawer unit.
+    for z in (5.43,8.69):
+        for left,right in ((-39.92,-35.23),(-33.17,-28.43),(-19.57,-13.88)):
+            for x,side in ((left,1),(right,-1)):
+                frame(x,-28.65)
+                for offset in (-.494,.494):
+                    box(offset,-.178,z+.306,.028,.305,.612,"oak")
+                for h in (.347,.604):
+                    box(0,-.178,z+h,.97,.305,.022,"oak")
+                box(0,-.323,z+.306,.98,.018,.612,"walnut")
+                for j,c in enumerate(("gold","teal","navy","cream","rust","sky")):
+                    u=side*(.42-.051*j)
+                    box(u,-.16,z+.466,.046,.19,.217,c)
+                    box(u,-.063,z+.403,.039,.006,.013,"paper")
+                box(0,.19,z-.074,.52,.38,.026,"walnut")
+                box(0,.383,z-.056,.52,.026,.058,"oak")
+                if z==5.43 and x in (-35.23,-33.17):
+                    continue
+                frame(x+side*.59,-26.89)
+                box(0,0,z-.39,.914,.61,.762,"oak")
+                for k in range(3):
+                    box(0,.311,z-.16-.22*k,.866,.022,.208,"oak")
+                    box(0,.327,z-.108-.22*k,.23,.018,.019,"walnut")
+                journal(.17,0,z-.009,"rust" if side==1 else "teal",9*side)
+    # Fill out the existing Third Street tree crowns and planting strip.
+    frame()
+    palette.update(spring="80954d",leaf="59763b",olive="768444")
+    for x in (-31.5,-11):
+        for i in range(31):
+            a = 2.4*i
+            r = 1.72*math.sqrt(i/31)
+            p = Vector((x+r*math.cos(a),-36.8+r*math.sin(a),7.62-r*.68+.34*math.sin(a*4)))
+            mat = finish_slot(("leaf","spring","olive")[i%3])
+            verts = bmesh.ops.create_icosphere(bm,subdivisions=2,radius=.76+.09*(i%4),
+                                                matrix=Matrix.Translation(p))["verts"]
+            for v in verts:
+                for f in v.link_faces:
+                    f.material_index=mat
+    for x,n in ((-35.97,18),(-15,16)):
+        for k in range(n):
+            for j in range(6):
+                box(x+.52*k+.09*math.cos(j),-35+.12*math.sin(j),.346,.065,.055,
+                    .39+.065*(j%3),"spring" if j%2 else "leaf",j*60,tilt=27)
+    palette["diffuser"] = "fff3df"
+    lighting = mesh.materials[finish_slot("diffuser")].node_tree.nodes["Principled BSDF"]
+    lighting.inputs["Emission Color"].default_value = (1,.92,.82,1)
+    lighting.inputs["Emission Strength"].default_value = 4
+    for z in (7.55,10.81):
+        for x in (-39,-35.8,-32.6,-29.4,-26.2,-23,-19.8):
+            box(x,-22.17,z,.98,.29,.08,"steel")
+            box(x,-22.17,z-.045,.91,.23,.015,"diffuser")
+    # A paired semi-suite on level 2. Free the inner bed footprints for
+    # the shared bath, retaining four sleeping places on bunk frames.
+    for ob in collection.all_objects:
+        if not (ob.name=="PKRW_Interior_L2_Space" or ob.name.startswith("Refinement Parker suites")):
+            continue
+        part = bmesh.new()
+        part.from_mesh(ob.data)
+        world = ob.matrix_world
+        inv = world.inverted()
+        removed = set()
+        visited = set()
+        for v in part.verts:
+            if v in visited:
+                continue
+            p = world @ v.co
+            if not (-36<p.x<-32 and -29.5<p.y<-23.46 and 4.61<p.z<7.75):
+                continue
+            group = set()
+            todo = [v]
+            while todo:
+                u = todo.pop()
+                if u not in group:
+                    group.add(u)
+                    todo.extend(e.other_vert(u) for e in u.link_edges)
+            visited.update(group)
+            points = [world @ v.co for v in group]
+            lo,hi = [Vector(tuple(fn(p[k] for p in points) for k in range(3))) for fn in (min,max)]
+            c = (lo+hi)/2
+            if abs(c.x+34.2)<.01 and hi.y-lo.y>5 and hi.z-lo.z>2:
+                for u in group:
+                    p = world @ u.co
+                    if p.y>-27:
+                        p.y = -26.98
+                        u.co = inv @ p
+            elif -35.8<c.x<-32.6 and -26.52<c.y<-23.6 and 4.64<c.z<7.5 and hi.x-lo.x<1.4:
+                removed.update(group)
+        bmesh.ops.delete(part,geom=list(removed),context="VERTS")
+        part.to_mesh(ob.data)
+        part.free()
+    for x,side in ((-40.02,1),(-28.33,-1)):
+        frame(x,-25.1)
+        for y in (-1.03,1.03):
+            for u in (-.46,.46):
+                box(u,y,5.72,.062,.065,2.12,"oak")
+            for step in range(7):
+                box(0,y,4.88+.29*step,.89,.052,.075,"oak")
+        box(0,0,6.16,.942,2,.094,"coal")
+        box(0,0,6.3,.91,1.984,.184,"paper",radius=.052)
+        box(0,-.26,6.424,.924,1.477,.07,"teal",radius=.023)
+        box(0,.721,6.46,.69,.373,.14,"cream",radius=.06)
+        for y in (-.38,.92):
+            box(side*.47,y,6.45,.044,.033,.55,"steel")
+        for z in (6.58,6.72):
+            box(side*.47,.27,z,.035,1.36,.036,"steel")
+    frame(-34.2,-23.48)
+    box(0,-1.76,4.68,2.76,3.52,.04,"cream")
+    box(0,-3.5,6.15,2.82,.10,3,"cream")
+    for side in (-1,1):
+        box(side*1.37,-.475,6.15,.10,.95,3,"cream")
+        box(side*1.37,-2.73,6.15,.10,1.54,3,"cream")
+        box(side*1.37,-1.455,7.215,.10,1.01,.87,"cream")
+        for y in (-.95,-1.96):
+            box(side*1.37,y,5.74,.16,.055,2.12,"oak")
+        x=side*.57
+        box(x,-.315,5.093,1.12,.59,.786,"oak")
+        box(x,-.316,5.512,1.135,.621,.059,"paper")
+        box(x,-.36,5.546,.57,.335,.024,"steel")
+        box(x,-.36,5.56,.517,.298,.01,"cream")
+        box(x,-.36,5.569,.046,.046,.008,"steel")
+        box(x,-.11,5.64,.036,.033,.2,"steel")
+        box(x,-.183,5.728,.036,.174,.032,"steel")
+        box(x,-.046,6.2,.98,.05,.98,"walnut")
+        box(x,-.079,6.2,.92,.023,.92,"steel")
+        box(x,-.112,6.77,.895,.072,.07,"diffuser")
+        for offset in (-.26,.26):
+            box(x+offset,-.62,5.1,.507,.032,.70,"oak")
+            box(x+offset,-.647,5.28,.15,.023,.022,"steel")
+    box(.68,-2.86,4.75,1.22,1.12,.10,"paper")
+    box(.04,-2.8,5.95,.08,1.3,2.5,"cream")
+    box(.68,-3.36,6.58,.16,.18,.085,"steel")
+    box(.68,-2.21,6.74,1.29,.034,.034,"steel")
+    for k in range(10):
+        box(.16+.043*k,-2.21+.025*(-1)**k,5.79,.05,.068,1.89,"teal")
+    box(-.64,-3.265,5.14,.521,.22,.87,"paper",radius=.045)
+    box(-.64,-2.9,4.93,.441,.61,.46,"paper",radius=.085)
+    box(-.64,-2.9,5.176,.474,.633,.047,"cream",radius=.022)
+    for side in (-1,1):
+        # Open sliding panels and tracks on the bedroom sides of the bath.
+        box(side*1.466,-1.98,6.832,.075,2.17,.065,"steel")
+        box(side*1.466,-2.496,5.74,.048,1.04,2.09,"oak")
+        box(side*1.511,-2.09,5.67,.041,.042,.235,"steel")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

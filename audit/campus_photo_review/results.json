@@ -2484,21 +2484,41 @@
   "modular/buildings/winifred_parker_hall.blend": {
     "rank": 110,
     "name": "Winifred Parker Hall",
-    "asset_sha256": "83f78520c3d34748324a5817ab9691201d2a766b755131fcaba58a485a0971fc",
-    "exterior": 9.0,
-    "interior": 7.9,
+    "asset_sha256": "def68494bbc08c3e60fd2bb2c8376d34e2120ddbc30377a0a023798bc5e8ff68",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Corner glazing and brick elevations read well. Commons views do not resolve the triple room bunks and built-ins.",
+    "finding": "Third Street and corner photos support the repeated brick piers, projecting light sills, retail canopy and glazed corner. The paired trees now frame the retail frontage. Glazing is too uniformly blue and courtyard trim and rear service openings are less certain. The second-floor section and opposing bedroom views now resolve the paired bedrooms, shared double vanity, shower and wardrobe storage shown in the Purdue semi-suite diagram. The bunk ladders, desk organizers and dressers follow Brill references. The furnished living room, shop counters, market, study space, stairs and upper hall provide distinct destinations. Deduct for repeated layouts, sparse upper lounge and uneven lighting. The paired bath is modeled in one representative semi-suite. The plans support the arrangement, not the exact floor assignment or every occupancy variant. No specific triple-room arrangement was verified.",
     "previous": "[9.05/10 ext · 9.07/10 int (solo)](audit/grade9/110.md) · [Earlier review](audit/winifred_parker_hall/second_pass/review_r02/result.json)",
     "views": [
-      "audit/grade9/110.jpg"
+      "audit/campus_photo_review/revisions/110/def68494bbc0/views_1.jpg",
+      "audit/campus_photo_review/revisions/110/def68494bbc0/views_2.jpg",
+      "audit/campus_photo_review/revisions/110/def68494bbc0/views_3.jpg",
+      "audit/campus_photo_review/revisions/110/def68494bbc0/views_4.jpg",
+      "audit/campus_photo_review/revisions/110/def68494bbc0/views_5.jpg",
+      "audit/campus_photo_review/revisions/110/def68494bbc0/views_6.jpg",
+      "audit/campus_photo_review/revisions/110/def68494bbc0/views_7.jpg",
+      "audit/campus_photo_review/revisions/110/def68494bbc0/section.jpg"
     ],
     "references": [
       "https://www.housing.purdue.edu/images/_gallery/griffin-hall-south-room-photos/pkrw-triple-fall-2024-jw-2-640x360.jpg",
       "https://www.housing.purdue.edu/images/_gallery/griffin-hall-south-room-photos/pkrw-triple-fall-2024-jw-4-640x360.jpg",
       "audit/winifred_parker_hall/second_pass/sources/official_gallery/purdue_vpsl_2021_hero.jpg",
-      "audit/winifred_parker_hall/second_pass/sources/ndhm_pkrw_heatmap.png"
-    ]
+      "audit/winifred_parker_hall/second_pass/sources/ndhm_pkrw_heatmap.png",
+      "audit/winifred_parker_hall/second_pass/sources/esri_z19_pkrw.jpg",
+      "audit/winifred_parker_hall/second_pass/sources/sv_01_south_third_mid_wide.jpg",
+      "audit/winifred_parker_hall/second_pass/sources/sv_03_se_third_quad_zoom.jpg",
+      "audit/winifred_parker_hall/second_pass/sources/sv_04_west_krach_plaza_wide.jpg",
+      "audit/winifred_parker_hall/second_pass/sources/sv_05_north_wiley_alley_wide.jpg",
+      "https://www.housing.purdue.edu/images/measurements/layouts/third_street_rmlayout_2.jpg",
+      "https://www.housing.purdue.edu/images/measurements/Brill-Desk-w-DTO.jpg",
+      "https://www.housing.purdue.edu/images/measurements/Brill-Bed.jpg",
+      "https://www.housing.purdue.edu/images/measurements/Brill-Lofted-Bed.jpg",
+      "https://www.housing.purdue.edu/images/measurements/Brill-2DR-Dresser.jpg",
+      "https://www.housing.purdue.edu/images/measurements/Brill-3DR-Dresser.jpg",
+      "https://www.housing.purdue.edu/images/measurements/layouts/third_street_rmlayout_1a.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/110/def68494bbc0/README.md"
   },
   "modular/buildings/lyles_porter_hall.blend": {
     "rank": 111,
