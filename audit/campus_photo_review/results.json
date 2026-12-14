@@ -2577,21 +2577,31 @@
   "modular/buildings/farmhouse_fraternity_purdue_chapter_0b8908b.blend": {
     "rank": 109,
     "name": "FarmHouse Fraternity, Purdue Chapter",
-    "asset_sha256": "626d9c2f10d9fe2e0bb5d13c2a0af8d989b84b05a55b18b886b396ad8d3f8c0e",
+    "asset_sha256": "668e8fb8ef784c6755084aeec1ed0f9156094d6077a5beb7bda5472d1d33d699",
     "exterior": 9.1,
-    "interior": 8.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Gabled brick wings and court are convincing. Dining tables lack the darker trim and dense arrangement shown.",
+    "finding": "The corner porch has the paired white posts, brick bases and triangular pediment seen in the KJG closeup. Gable rhythm and courtyard returns agree with the street and court photographs. The entrance joinery is simplified. The KJG dining view shows closely spaced dark chairs, three table groups across, perimeter trim, repeated pendant bowls and a framed serving opening. Moving the sets closer and separating chair and table finishes brings the rendering closer to that view. The paired trophy cases and ring lights match the parlor, though the console and wood floor are simpler. Sleeping rooms and kitchen fixtures have less photographic coverage than the two public rooms.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/farmhouse_fraternity_purdue_chapter_0b8908b/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/farmhouse_fraternity_purdue_chapter_0b8908b/)",
     "views": [
-      "audit/campus_photo_review/views/109.jpg"
+      "audit/campus_photo_review/revisions/109/668e8fb8ef78/views_1.jpg",
+      "audit/campus_photo_review/revisions/109/668e8fb8ef78/views_2.jpg",
+      "audit/campus_photo_review/revisions/109/668e8fb8ef78/views_3.jpg",
+      "audit/campus_photo_review/revisions/109/668e8fb8ef78/views_4.jpg",
+      "audit/campus_photo_review/revisions/109/668e8fb8ef78/views_5.jpg",
+      "audit/campus_photo_review/revisions/109/668e8fb8ef78/section.jpg"
     ],
     "references": [
       "audit/farmhouse_fraternity_purdue_chapter_0b8908b/second_pass/sources/ext_se_entry_portico_kjg.jpg",
       "audit/farmhouse_fraternity_purdue_chapter_0b8908b/second_pass/sources/int_f1_dining_hall_kjg.jpg",
       "audit/farmhouse_fraternity_purdue_chapter_0b8908b/second_pass/sources/ext_nw_courtyard_arcade_kjg.jpg",
-      "audit/farmhouse_fraternity_purdue_chapter_0b8908b/second_pass/sources/sv_2019-08_east_mid.jpg"
-    ]
+      "audit/farmhouse_fraternity_purdue_chapter_0b8908b/second_pass/sources/sv_2019-08_east_mid.jpg",
+      "audit/farmhouse_fraternity_purdue_chapter_0b8908b/second_pass/sources/ext_sw_crest_gable_drone.jpg",
+      "audit/farmhouse_fraternity_purdue_chapter_0b8908b/second_pass/sources/int_f1_parlor_lounge_kjg.jpg",
+      "audit/farmhouse_fraternity_purdue_chapter_0b8908b/second_pass/sources/sv_2026-03_se_corner.jpg",
+      "audit/farmhouse_fraternity_purdue_chapter_0b8908b/second_pass/sources/sv_2026-05_south_front.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/109/668e8fb8ef78/README.md"
   },
   "modular/buildings/winifred_parker_hall.blend": {
     "rank": 110,

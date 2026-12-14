@@ -3885,6 +3885,44 @@ elif rank=="27":
                 box(u,v+side*(.064-.032*k),z+.026,.301,.019,.004,"coal")
                 box(u,v+side*.097,z+.19-k*.023,.21-.021*k,.002,.007,"sky")
             journal(x-side*.117,v,z,"teal" if side>0 else "rust",7*side)
+elif rank=="109":
+    frame(-492.66,-319.39,.55)
+    palette.update(espressoFH="372321", chestnutFH="754737")
+    room=collection.all_objects["FH_Interior_Walkable"]
+    if not room.get("dining_layout"):
+        local=pose.inverted() @ room.matrix_world
+        world=local.inverted()
+        finishes=[]
+        for color in ("espressoFH","chestnutFH"):
+            finish_slot(color)
+            finishes.append(len(room.data.materials))
+            room.data.materials.append(mesh.materials[slots[color]])
+        moves={}
+        # Translate each dining set as a unit, preserving the original joinery.
+        for poly in room.data.polygons:
+            if room.data.materials[poly.material_index].name!="FH_Wood_Walnut":
+                continue
+            x,y,z=local@poly.center
+            cx=min((1.7,5.2,8.7),key=lambda u:abs(u-x))
+            cy=min((-1.2,2.6,6.2),key=lambda u:abs(u-y))
+            if abs(cx-x)<1.12 and abs(cy-y)<1.03 and .17<z<1.1:
+                poly.material_index=finishes[int(abs(cy-y)<.49 and z<.96)]
+                for index in poly.vertices:
+                    moves[index]=((5.2-cx)*.155,(2.6-cy)*.18)
+        assert len(moves)>500
+        for index,(dx,dy) in moves.items():
+            vertex=room.data.vertices[index]
+            vertex.co=world @ (local@vertex.co + Vector((dx,dy,0)))
+        room.data.update()
+        assert not room.data.validate()
+        room["dining_layout"]=True
+    # Narrow dark crown under the perimeter of the coffered ceiling.
+    for x in (-.73,11.046):
+        box(x,2.39,3.231,.088,13.49,.104,"espressoFH")
+    box(5.14,9.021,3.231,11.69,.09,.104,"espressoFH")
+    box(5.14,-4.295,3.231,11.69,.09,.104,"espressoFH")
+    for j in range(3):
+        box(-3.325,-15.11+.204*j,1.08,.13,.145,.184,"gold",radius=.021)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
