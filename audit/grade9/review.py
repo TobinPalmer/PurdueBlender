@@ -30,11 +30,12 @@ if '--optix' in sys.argv:
  assert any(dev.use for dev in prefs.devices)
  s.cycles.device='GPU';s.cycles.denoiser='OPTIX'
 # The Graduate Student Center origin is street level, with the study hall below grade.
-street=0 if any(name in asset.name.lower() for name in ("hicks_library","purdue_graduate_student_center","native_american_educational_and_cultural_center_nacc")) else lo.z
+street=0 if any(name in asset.name.lower() for name in ("cary_quadrangle_west","hicks_library","purdue_graduate_student_center","native_american_educational_and_cultural_center_nacc")) else lo.z
 check["review_ground_z"]=street-.025
 bpy.ops.mesh.primitive_plane_add(size=1200,location=(center.x,center.y,street-.025))
 ground=bpy.data.materials.new('Temporary lawn');ground.use_nodes=True;ground.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.176,.209,.123,1)
 bpy.context.object.data.materials.append(ground)
+lawn=bpy.context.object
 s.render.resolution_x=840;s.render.resolution_y=560;s.render.resolution_percentage=100;s.render.image_settings.file_format='PNG';s.render.use_border=False;s.render.use_compositing=False;s.render.film_transparent=False
 s.world=bpy.data.worlds.new('Sky');s.world.use_nodes=True;bg=s.world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(.78,.87,1,1);bg.inputs[1].default_value=.85
 sun=obj(bpy.data.lights.new('Sun','SUN'));sun.data.energy=2.2;sun.data.angle=.14;sun.rotation_euler=Vector((.6,.4,-1)).to_track_quat('-Z','Y').to_euler()
@@ -44,6 +45,7 @@ views=json.loads(path.with_suffix('.views.json').read_text())
 views=[(center+Vector(p)*155,center,0)for p in [(1,-1.5,.76),(-1,1.3,.57)]]+views
 for j,(p,t,lens) in enumerate(views):
  p,t=Vector(p),Vector(t)
+ if "cary_quadrangle_west" in asset.name:lawn.hide_render=bool(lens and min(p.z,t.z)<1.26)
  cam.location=p;cam.rotation_euler=(t-p).to_track_quat('-Z','Y').to_euler();cam.data.type='PERSP' if lens else 'ORTHO';cam.data.lens=lens or 35;cam.data.clip_end=1500;cam.data.clip_start=.035
  cam.data.ortho_scale=max(math.hypot(span.x,span.y)*1.08,span.z*2.2)
  fill.location=p.lerp(t,.26)+Vector((0,0,.48));fill.data.energy=125 if lens and (t-p).length<11 else 0
