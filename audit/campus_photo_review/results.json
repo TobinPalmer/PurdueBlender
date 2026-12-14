@@ -2567,21 +2567,51 @@
   "modular/buildings/frieda_parker_hall.blend": {
     "rank": 103,
     "name": "Frieda Parker Hall",
-    "asset_sha256": "36c99a418d78fe99f1d7905d7a347f4af456734ae7f09c21032e13880de9828b",
-    "exterior": 9.1,
-    "interior": 8.2,
+    "asset_sha256": "716c45fe345b1d9179c5e34f8bb2e6d1715a22c4f2df8682eab700c7298b1dbe",
+    "exterior": 9.2,
+    "interior": 9.0,
     "status": "official",
-    "finding": "Glass connector and brick wings match. Public dining and corridor views leave suite arrangements uncertain.",
+    "finding": "The Purdue gallery shows a glazed connector and stair tower between red brick residential blocks. The opening rhythm, corner strips and ground-floor glazing are consistent from the court and street views. Reflections and the landscaping are less developed. The gallery supports the teal and orange lobby, navy chairs, round table and dark timber bedroom furniture. The new bed end frames, darker vanity and textured lobby rug improve the match. The bathroom view has one basin, while the photographed suite has a longer double vanity. The laundry equipment is modeled in more detail but its spacing is unconfirmed. Suite types vary. The available images do not establish the room-by-room distribution or the exact dimensions of the shared bathroom, storage and study spaces.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/frieda_parker_hall/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/frieda_parker_hall/)",
     "views": [
-      "finished_buildings/frieda_parker_hall/"
+      "audit/campus_photo_review/revisions/103/716c45fe345b/views_1.jpg",
+      "audit/campus_photo_review/revisions/103/716c45fe345b/views_2.jpg",
+      "audit/campus_photo_review/revisions/103/716c45fe345b/views_3.jpg",
+      "audit/campus_photo_review/revisions/103/716c45fe345b/views_4.jpg",
+      "audit/campus_photo_review/revisions/103/716c45fe345b/views_5.jpg",
+      "audit/campus_photo_review/revisions/103/716c45fe345b/views_6.jpg",
+      "audit/campus_photo_review/revisions/103/716c45fe345b/section.jpg"
     ],
     "references": [
       "https://www.housing.purdue.edu/images/_gallery/griffin-north-room-photos/ur-website-griffinnorth-resize-4-640x360.jpg",
       "https://www.housing.purdue.edu/images/_gallery/griffin-north-room-photos/ur-website-griffinnorth-resize-2-640x360.jpg",
       "audit/frieda_parker_hall/second_pass/sources/purdue_housing_exterior.jpg",
-      "audit/frieda_parker_hall/second_pass/sources/purdue_furn_bed.jpg"
-    ]
+      "audit/frieda_parker_hall/second_pass/sources/purdue_furn_bed.jpg",
+      "audit/frieda_parker_hall/second_pass/sources/esri_z19_aerial_clean.png",
+      "audit/frieda_parker_hall/second_pass/sources/sv_01_east_north.jpg",
+      "audit/frieda_parker_hall/second_pass/sources/sv_05_ne_corner.jpg",
+      "audit/frieda_parker_hall/second_pass/sources/sv_08_jischke_west.jpg",
+      "audit/frieda_parker_hall/sources/18220_00_N59_jpg2000rgb-1920x1080.jpg",
+      "audit/frieda_parker_hall/sources/G2-1920x1080.jpg",
+      "https://housing.purdue.edu/images/_gallery/griffin-north-room-photos/ur-website-griffinnorth-resize-4-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/griffin-north-room-photos/ur-website-griffinnorth-resize-3-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/griffin-north-room-photos/ur-website-griffinnorth-resize-2-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/griffin-north-gallery/griffin-north-texture-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/griffin-north-gallery/ur-website-griffinnorth-resize-15-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/griffin-north-gallery/ur-website-griffinnorth-resize-14-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/griffin-north-gallery/ur-website-griffinnorth-resize-13-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/griffin-north-gallery/ur-website-griffinnorth-resize-12-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/griffin-north-gallery/ur-website-griffinnorth-resize-11-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/griffin-north-gallery/ur-website-griffinnorth-resize-10-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/griffin-north-gallery/ur-website-griffinnorth-resize-9-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/griffin-north-gallery/ur-website-griffinnorth-resize-8-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/griffin-north-gallery/ur-website-griffinnorth-resize-7-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/griffin-north-gallery/ur-website-griffinnorth-resize-6-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/griffin-north-gallery/ur-website-griffinnorth-resize-5-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/griffin-north-gallery/ur-website-griffinnorth-resize-1-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/griffin-north-gallery/ur-website-meredith-south-resize-12-640x360.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/103/716c45fe345b/README.md"
   },
   "modular/buildings/massing_house_301840870_c45a5f4.blend": {
     "rank": 104,

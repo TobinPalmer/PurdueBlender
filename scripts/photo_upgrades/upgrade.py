@@ -4756,6 +4756,53 @@ elif rank=="102":
         for y in (-3.565,-2.175):
             box(x+side*.421,y,5.239,.027,.027,.268,"coal")
         box(x+side*.421,-2.87,5.376,.028,1.424,.028,"coal")
+elif rank=="103":
+    frame()
+    palette.update(walnutFP="53362e",counterFP="635951",navyFP="1b375f",orangeFP="d6451c",rugFP="213447")
+    for n,color in (("FPH_Res_F4_wood_oak","walnutFP"),("FPH_Res_F4_wood_walnut","walnutFP"),
+                    ("FPH_Res_F4_stone_counter","counterFP"),("FPH_Res_F4_bed_gold","navyFP"),
+                    ("FPH_F1_Lobby_carpet_dark","rugFP")):
+        obj=collection.all_objects[n]
+        obj.data.materials[0]=mesh.materials[finish_slot(color)]
+    for j in range(1,7):
+        fabric="orange" if j in (4,5) else "navy"
+        obj=collection.all_objects[f"FPH_F1_LobCh{j}_{fabric}_fabric"]
+        obj.data.materials[0]=mesh.materials[finish_slot(fabric+"FP")]
+    # Replace the uniform color of the lobby rug with a mottled blue weave.
+    mat=mesh.materials[slots["rugFP"]]
+    nodes,links=mat.node_tree.nodes,mat.node_tree.links
+    coords=nodes.new("ShaderNodeTexCoord")
+    noise=nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value=32
+    ramp=nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color=(.013,.024,.047,1)
+    ramp.color_ramp.elements[1].color=(.111,.194,.279,1)
+    links.new(coords.outputs["Object"],noise.inputs["Vector"])
+    links.new(noise.outputs["Fac"],ramp.inputs[0])
+    links.new(ramp.outputs[0],nodes.get("Principled BSDF").inputs["Base Color"])
+    # Dark timber end frames in the housing gallery.
+    for y in (14.91,18.51):
+        for x in (17.78,19.759):
+            for sign in (-1,1):
+                box(x,y+.482*sign,11.927,.063,.061,1.05,"walnutFP",radius=.007)
+            box(x,y,12.336,.056,.934,.102,"walnutFP",radius=.008)
+    journal(18.305,17.33,12.16,"teal",5)
+    journal(18.305,17.33,12.192,"rust",-9)
+    for y in (40.4,41.4,42.4,43.4,45.4,46.4,47.4):
+        box(4.487,y,.53,.044,.621,.598,"cream",radius=.014)
+        for x,rad,mat in ((4.518,.285,"coal"),(4.543,.269,"steel"),(4.567,.216,"navy"),(4.584,.188,"coal")):
+            slot=finish_slot(mat)
+            tr=Matrix.Translation((x,y,.531)) @ Matrix.Rotation(math.pi/2,4,"Y")
+            for v in bmesh.ops.create_cone(bm,cap_ends=True,segments=40,radius1=rad,
+                        radius2=rad,depth=.026,matrix=tr)["verts"]:
+                for f in v.link_faces:
+                    f.material_index=slot
+        box(4.477,y,.945,.063,.75,.162,"steel",radius=.015)
+        box(4.514,y-.196,.949,.023,.227,.092,"coal")
+        box(4.531,y-.196,.949,.014,.127,.041,"sky")
+        for j in range(4):
+            box(4.525,y+.085+j*.06,.96,.032,.031,.028,"coal")
+        box(4.551,y+.243,.536,.067,.055,.172,"cream",radius=.018)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
