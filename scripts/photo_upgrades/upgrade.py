@@ -1543,6 +1543,64 @@ elif rank == "116":
     for x in (-.92,.92):
         box(x,0,1.187,.046,.152,2.374,"steel")
     box(0,0,2.387,2.042,.204,.05,"steel")
+elif rank == "39":
+    frame(0,0,-70.6)
+    # The raised chancel has an open book and paired tall altar candles.
+    for side in (-1,1):
+        box(8.65,.4+side*.852,8.727,.151,.151,.088,"gold")
+        box(8.65,.4+side*.852,8.92,.055,.055,.317,"paper")
+        box(8.65,.4+side*.852,9.093,.012,.012,.035,"coal")
+        box(8.63,.4+side*.136,8.792,.36,.267,.041,"cream")
+        for j in range(13):
+            box(8.766-j*.021,.4+side*.136,8.814,.004,.188,.002,"walnut")
+    journal(8.15,2.55,8.91,"rust",90)
+    for y in (2.19,3.51):
+        box(-13.54,y,3.218,.348,.226,.054,"coal")
+        box(-13.54,y,3.181,.294,.183,.027,"paper")
+    for j in range(3):
+        x=-14.83-j*.831
+        for u in (-.275,.275):
+            box(x+u,4.77,.466,.046,.053,.925,"steel")
+        box(x,4.77,.927,.595,.056,.056,"steel")
+        box(x,4.77,.022,.769,.178,.042,"coal")
+    box(-15.4,4.77,-.048,3.88,1.933,.104,"steel")
+    frame()
+    for x,y in ((-5.365,6.804),(.195,-7.778),(4.30,-7.391)):
+        journal(x-.123,y,.768,"navy",-12)
+        box(x+.182,y,.842,.104,.104,.148,"paper",radius=.027)
+        box(x+.182,y,.919,.089,.089,.007,"walnut",radius=.003)
+elif rank == "214":
+    # Podium parking and protected lift approach.
+    for x in (-6.8,-1.2,4.4):
+        for y in (-14,-8.5,7.2,13):
+            for z in (.26,.556):
+                box(x,y,z,.492,.492,.11,"gold")
+    for y in (-13.5,-10.5,-7.5,7,10,13):
+        box(8.87,y,.146,.236,1.776,.17,"steel")
+        for dy in (-.54,.54):
+            box(8.87,y+dy,.236,.232,.221,.015,"gold")
+    for k in range(10):
+        box(1.401+3.1*(k%2),-12.8+5.9*(k//2),2.765,1.47,.178,.122,"steel")
+        box(1.401+3.1*(k%2),-12.8+5.9*(k//2),2.696,1.414,.143,.026,"paper")
+    for x in (-9.43,-7.4):
+        for j in range(4):
+            box(x+.5*j,-3.87,.337,.486,.482,.522,"walnut")
+            box(x+.5*j,-3.61,.34,.413,.056,.359,"cream")
+            box(x+.5*j,-3.576,.403,.115,.04,.028,"gold")
+        box(x+.75,-3.856,.657,2,.564,.121,"teal",radius=.038)
+    for x in (1.14,4.83):
+        for y in (2.92,7.24,11.55):
+            box(x,y,3.879,.151,.149,.139,"steel",radius=.023)
+            for j in range(5):
+                a=j*math.tau/5
+                box(x+.078*math.cos(a),y+.078*math.sin(a),4.016,.094,.101,.144,
+                    ("rust","cream")[j%2],radius=.037)
+            for j in range(4):
+                a=j*math.pi/2
+                box(x+.436*math.cos(a),y+.436*math.sin(a),3.824,.184,.243,.026,
+                    "cream",90*j,radius=.012)
+    journal(-5.65,15.41,3.44,"teal",-9)
+    journal(-5.62,15.42,3.47,"cream",11)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

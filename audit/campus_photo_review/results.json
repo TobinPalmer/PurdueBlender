@@ -933,21 +933,30 @@
   "modular/buildings/university_lutheran_church_20903f1.blend": {
     "rank": 39,
     "name": "University Lutheran Church",
-    "asset_sha256": "3bb635d20ef255634fea764df6af1721b8ee96bb560d516be1ca03b870e3106d",
-    "exterior": 8.7,
-    "interior": 7.6,
+    "asset_sha256": "1d20bba4e6b9932a30b6e62ca26cb4296e27e3c23fa8c72b9bcf3a758191f19b",
+    "exterior": 9.2,
+    "interior": 9.4,
     "status": "official",
-    "finding": "Broad brick frontage reads well. Lounge groups are developed but the worship seating and ceiling need a direct match.",
+    "finding": "The north door view matches the recessed entry, paired plaques and white cornice. New soffit lamps and a bicycle rack mark the approach. The front oblique preserves two upper bands of windows above the staggered storefronts. Rear openings have less photographic coverage. The upper sanctuary views show the curved timber ceiling, rows of individual chairs, hanging linear lights and font seen in the worship photograph. The chancel now includes an open book and candle pair. The ground-floor café, student floor and fellowship room establish distinct uses. The sanctuary surfaces appear brighter than in the source. The rack position and small furnishings are approximate. A temporary ground plane hides the basement in exterior perspectives only.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/university_lutheran_church_20903f1/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/university_lutheran_church_20903f1/)",
     "views": [
-      "audit/campus_photo_review/views/39.jpg"
+      "audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_1.jpg",
+      "audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_2.jpg",
+      "audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_3.jpg",
+      "audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_4.jpg",
+      "audit/campus_photo_review/revisions/39/1d20bba4e6b9/section.jpg"
     ],
     "references": [
       "audit/university_lutheran_church_20903f1/second_pass/sources/fuelwest_entrance.jpg",
       "audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_1.jpg",
       "research/second_pass/buildings/university_lutheran_church_20903f1/sources/fuelwest_entrance.jpg",
-      "audit/university_lutheran_church_20903f1/second_pass/sources/ulu_full_building.jpg"
-    ]
+      "audit/university_lutheran_church_20903f1/second_pass/sources/ulu_full_building.jpg",
+      "audit/university_lutheran_church_20903f1/second_pass/sources/aerial_esri_z19_clean.jpg",
+      "audit/university_lutheran_church_20903f1/second_pass/sources/aerial_wayback_2021_clean.jpg",
+      "audit/university_lutheran_church_20903f1/second_pass/sources/ulu_communion.jpg",
+      "research/second_pass/buildings/university_lutheran_church_20903f1/sources/ulu_full_building.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/39/1d20bba4e6b9/README.md"
   },
   "modular/buildings/massing_yue_kong_pao_hall_a3cb766.blend": {
     "rank": 40,
@@ -4359,21 +4368,26 @@
   "modular/buildings/house_970455277_a3fb72a.blend": {
     "rank": 214,
     "name": "Alpha Omicron Pi",
-    "asset_sha256": "e6d82aeb612050ed4614a1f8788e96304a44f4a61426ddd2c8e7ea6c9fe0e551",
-    "exterior": 8.7,
-    "interior": 7.6,
+    "asset_sha256": "4a56342281c7de5fcfee0eb1e83d4a2cd94fac2baa63ec5f2e0626680800efea",
+    "exterior": 9.2,
+    "interior": 9.2,
     "status": "official",
-    "finding": "Raised plinth and brick wings agree with the side approach. Dining groups are modeled but the open lower level needs scrutiny.",
+    "finding": "The rear approach resolves the pale lower podium and the terrace edge above parking. The closer terrace view matches the loungers and rear brick wall in the reference. The porch columns and split stairs remain distinct at the front. Rear window trim repeats. The ground level contains both a small lift lobby and parking. New bench cubbies, columns with painted bands, light housings and wheel stops identify those areas. The coffered dining room, teal pocket-door lounge and bunk suite remain distinct. The upper wardrobe fittings are simpler than the public spaces. The photographs support the terrace arrangement and raised foundation. Lower storage, stall hardware and individual table settings are reconstructed.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/house_970455277_a3fb72a/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/house_970455277_a3fb72a/)",
     "views": [
-      "audit/campus_photo_review/views/214.jpg",
-      "finished_buildings/house_970455277_a3fb72a/"
+      "audit/campus_photo_review/revisions/214/4a56342281c7/views_1.jpg",
+      "audit/campus_photo_review/revisions/214/4a56342281c7/views_2.jpg",
+      "audit/campus_photo_review/revisions/214/4a56342281c7/views_3.jpg",
+      "audit/campus_photo_review/revisions/214/4a56342281c7/views_4.jpg",
+      "audit/campus_photo_review/revisions/214/4a56342281c7/views_5.jpg",
+      "audit/campus_photo_review/revisions/214/4a56342281c7/section.jpg"
     ],
     "references": [
       "audit/house_970455277_a3fb72a/second_pass/sources/aoii_official_01.jpg",
       "audit/house_970455277_a3fb72a/second_pass/sources/krittenbrink_aoii_02_4-GRN7999-HDR.jpg",
       "audit/house_970455277_a3fb72a/second_pass/sources/krittenbrink_aoii_03_5-DSC-5988.jpg"
-    ]
+    ],
+    "report": "audit/campus_photo_review/revisions/214/4a56342281c7/README.md"
   },
   "modular/buildings/massing_house_301841256_1cc7641.blend": {
     "rank": 215,

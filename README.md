@@ -29,14 +29,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**35 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
+**37 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
 
 | Owner | Buildings | Graded | Both > 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
-| Tobin | 143 | 143 | 19 | 124 |
+| Tobin | 143 | 143 | 20 | 123 |
 | Rossen | 41 | 41 | 9 | 32 |
-| Tobin Mac | 48 | 48 | 7 | 41 |
-| All buildings | 232 | 232 | 35 | 197 |
+| Tobin Mac | 48 | 48 | 8 | 40 |
+| All buildings | 232 | 232 | 37 | 195 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -82,7 +82,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 36 | [Matthews Hall (MTHW)](modular/buildings/massing_matthews_hall_mthw_9326885.blend) | Rossen | [9.2/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-36) · official |
 | 37 | [Heine Pharmacy](modular/buildings/heine_pharmacy.blend) | Tobin | [9.2/10 ext · 8.7/10 int](audit/campus_photo_review/README.md#rank-37) · official |
 | 38 | [Agricultural Administration Building](modular/buildings/agricultural_administration_building.blend) | Rossen | [9.3/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-38) · official |
-| 39 | [University Lutheran Church](modular/buildings/university_lutheran_church_20903f1.blend) | Tobin | [8.7/10 ext · 7.6/10 int](audit/campus_photo_review/README.md#rank-39) · official |
+| 39 | [University Lutheran Church](modular/buildings/university_lutheran_church_20903f1.blend) | Tobin | [9.2/10 ext · 9.4/10 int](audit/campus_photo_review/revisions/39/1d20bba4e6b9/README.md) · official |
 | 40 | [Yue-Kong Pao Hall](modular/buildings/massing_yue_kong_pao_hall_a3cb766.blend) | Rossen | [8.9/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-40) · official |
 | 41 | [Marriott Hall](modular/buildings/marriot_hall_7cd3eb5.blend) | Tobin | [8.8/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-41) · official |
 | 42 | [Purdue Graduate Student Center](modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend) | Rossen | [8.2/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-42) · official |
@@ -257,7 +257,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 211 | [Circle Pines](modular/buildings/massing_house_301841609_c6c9ac4.blend) | Tobin | [8.8/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-211) · official |
 | 212 | [Gamma Phi Beta](modular/buildings/gamma_phi_beta.blend) | Tobin Mac | [8.6/10 ext · 7.8/10 int](audit/campus_photo_review/README.md#rank-212) · official |
 | 213 | [Phi Kappa Tau](modular/buildings/massing_phi_kappa_tau_139b9d7.blend) | Tobin | [9.2/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-213) · official |
-| 214 | [Alpha Omicron Pi](modular/buildings/house_970455277_a3fb72a.blend) | Tobin Mac | [8.7/10 ext · 7.6/10 int](audit/campus_photo_review/README.md#rank-214) · official |
+| 214 | [Alpha Omicron Pi](modular/buildings/house_970455277_a3fb72a.blend) | Tobin Mac | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/214/4a56342281c7/README.md) · official |
 | 215 | [Delta Upsilon](modular/buildings/massing_house_301841256_1cc7641.blend) | Tobin | [9.0/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-215) · official |
 | 216 | [Evans Scholars House](modular/buildings/house_301841610_b6ad6ed.blend) | Tobin Mac | [8.3/10 ext · 7.9/10 int](audit/campus_photo_review/README.md#rank-216) · official |
 | 217 | [Pete Dye Clubhouse](modular/buildings/massing_the_pete_dye_clubhouse_a3a9641.blend) | Tobin | [9.2/10 ext · 8.8/10 int](audit/campus_photo_review/README.md#rank-217) · official |
