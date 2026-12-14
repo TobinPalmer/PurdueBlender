@@ -204,7 +204,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 158 | [Unitarian Universalist Church of Tippecanoe County](modular/buildings/unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend) | Tobin Mac | [8.3/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-158) · official |
 | 159 | [Purdue Police Department (TERY)](modular/buildings/massing_purdue_police_department_19f467e.blend) | Tobin | [9.0/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-159) · official |
 | 160 | [Morgan J. Burke Boilermaker Aquatic Center](modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend) | Tobin Mac | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/160/d520d881bd41/README.md) · official |
-| 161 | [Animal Holding Facility](modular/buildings/massing_animal_holding_facility_4733f46.blend) | Tobin | [8.0/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-161) · official |
+| 161 | [Animal Holding Facility](modular/buildings/massing_animal_holding_facility_4733f46.blend) | Tobin | [8.3/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/161/d18fdaea451e/README.md) · official |
 | 162 | [Smalley Center](modular/buildings/smalley_center_1902608.blend) | Tobin Mac | [8.7/10 ext · 8.4/10 int](audit/campus_photo_review/revisions/162/f78d3440ce44/README.md) · official |
 | 163 | [First Street Towers, East (FSTE)](modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/163/bb1e07f76502/README.md) · official |
 | 164 | [Virginia C. Meredith Residence Hall](modular/buildings/meredith_hall_4bb4188.blend) | Tobin Mac | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/164/e63f847f3f45/README.md) · official |
@@ -225,7 +225,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 179 | [Purdue Football Performance Complex (Kozuch Football Performance Center)](modular/buildings/massing_purdue_football_performance_complex_f106c29.blend) | Tobin | [9.2/10 ext · 8.7/10 int](audit/campus_photo_review/README.md#rank-179) · official |
 | 180 | [Flex Lab](modular/buildings/flex_lab.blend) | Rossen | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-180) · official |
 | 181 | [Bob & Trudy Hull “All-American” Marching Band Complex](modular/buildings/massing_hull_all_american_marching_band_complex_665bcb7.blend) | Tobin | [8.6/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-181) · official |
-| 182 | [Phi Kappa Sigma](modular/buildings/phi_kappa_sigma_fid829.blend) | Tobin Mac | [8.7/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-182) · official |
+| 182 | [Phi Kappa Sigma](modular/buildings/phi_kappa_sigma_fid829.blend) | Tobin Mac | [8.9/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/182/acf745d9fe59/README.md) · official |
 | 183 | [West Lafayette Junior-Senior High School](modular/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-183) · official |
 | 184 | [Utility Plant Office Facility](modular/buildings/utility_plant_office_facility_e219ef5.blend) | Tobin Mac | [8.1/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-184) · official |
 | 185 | [Hillenbrand Hall](modular/buildings/massing_hillenbrand_hall_a71e418.blend) | Tobin | [9.4/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/185/08858f91fb51/README.md) · official |
@@ -266,8 +266,8 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 220 | [Theta Chi](modular/buildings/massing_house_301841328_39f169f.blend) | Tobin Mac | [8.9/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-220) · official |
 | 221 | [Zeta Beta Tau](modular/buildings/massing_house_301841332_9b3bd1f.blend) | Tobin | [8.4/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-221) · official |
 | 222 | [Purdue University Daniel Turf Center](modular/buildings/purdue_university_daniel_turf_center_e69b7da.blend) | Tobin Mac | [9.0/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-222) · official |
-| 223 | [Joyful Journeys](modular/buildings/massing_joyful_journeys_abaf5c3.blend) | Tobin | [8.6/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-223) · official |
-| 224 | [Zundo Family Dentistry](modular/buildings/zundo_family_dentistry.blend) | Tobin Mac | [8.3/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-224) · official |
+| 223 | [Joyful Journeys](modular/buildings/massing_joyful_journeys_abaf5c3.blend) | Tobin | [8.8/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/223/0fabc2a7f26f/README.md) · official |
+| 224 | [Zundo Family Dentistry](modular/buildings/zundo_family_dentistry.blend) | Tobin Mac | [8.5/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/224/5ea2e2b3db7e/README.md) · official |
 | 225 | [Riverside Covenant Church](modular/buildings/massing_riverside_covenannt_church_3a60684.blend) | Tobin | [8.9/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-225) · official |
 | 226 | [The Caretaker’s Cottage](modular/buildings/the_caretaker_s_cottage_6b24af9.blend) | Tobin Mac | [8.5/10 ext · 8.8/10 int](audit/campus_photo_review/README.md#rank-226) · official |
 | 227 | [Provenance Apartments 005](modular/buildings/massing_provenance_apartments_005_960f6b0.blend) | Tobin | [8.5/10 ext · 8.7/10 int](audit/campus_photo_review/README.md#rank-227) · official |

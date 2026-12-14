@@ -3681,6 +3681,88 @@ elif rank in {"132","163","190","194"}:
             for k in range(2):
                 box(x,39.997+.54*k,5.578,.707,.476,.255,"sky",radius=.03)
                 box(x,39.997+.54*k,5.714,.726,.494,.03,"cream",radius=.011)
+elif rank in {"182", "223", "224"}:
+    def game(x, y, z, size, dark):
+        step = size / 8
+        box(x,y,z+.01,size+.024,size+.024,.02,"walnut",radius=.006)
+        for row in range(8):
+            for col in range(8):
+                u,v=x+step*(col-3.5),y+step*(row-3.5)
+                black=(row+col)%2
+                box(u,v,z+.022,step,step,.004,dark if black else "cream")
+                if black and row in (0,1,6,7):
+                    box(u,v,z+.032,step*.72,step*.72,.016,
+                        "rust" if row<2 else "gold",radius=.007)
+    if rank=="182":
+        frame(875.564,-209.969,-22.0016)
+        game(15.1,35.6,1.068,.51,"navy")
+        for x,y in ((20.2,23.2),(20.2,30.1),(20.3,17.7)):
+            journal(x-.29,y,.8,"rust",8)
+            journal(x-.29,y,.832,"navy",-5)
+            lamp(x+.36,y+.18,.8)
+    elif rank=="223":
+        frame(-85,2067,17.875)
+        # The music photo shows caramel seating and a drum pendant inside a tray.
+        palette.update(caramel="b17043", linen="eadbb7")
+        armchair = collection.all_objects["JJ_Interior_F1"]
+        old = armchair.data.materials.find("JJ_SofaSage")
+        if old >= 0:
+            finish_slot("caramel")
+            new = armchair.data.materials.find("Campus finish caramel")
+            if new < 0:
+                new = len(armchair.data.materials)
+                armchair.data.materials.append(mesh.materials[slots["caramel"]])
+            for poly in armchair.data.polygons:
+                if poly.material_index != old:
+                    continue
+                local = pose.inverted() @ armchair.matrix_world @ poly.center
+                if -3.1 < local.x < -1.75:
+                    poly.material_index = new
+        x,y = -4.35,-4.05
+        for side in (-1,1):
+            box(x+side*1.86,y,2.844,.23,3.97,.192,"linen")
+            box(x,y+side*1.87,2.844,3.49,.23,.192,"linen")
+        box(x,y,2.786,.032,.032,.31,"steel")
+        for k in range(24):
+            ang=math.pi*k/12
+            box(x+.262*math.cos(ang),y+.262*math.sin(ang),2.59,
+                .012,.07,.185,"linen",k*15)
+            if k%4==0:
+                box(x+.16*math.cos(ang),y+.16*math.sin(ang),2.49,
+                    .068,.068,.095,"paper",radius=.03)
+        # Music stand between the hearth and the lounge seating.
+        box(-5.96,-3.48,.135,.36,.32,.034,"coal",radius=.015)
+        box(-5.96,-3.48,.674,.031,.031,1.055,"coal")
+        box(-5.96,-3.48,1.27,.026,.51,.32,"coal",tilt=-14)
+        for side in (-1,1):
+            box(-5.935,-3.48+side*.118,1.277,.012,.224,.287,"paper",tilt=-14)
+        journal(-4.64,-4.27,.57,"teal",-9)
+        journal(-4.64,-4.27,.602,"gold",5)
+        game(5.4,-6.11,.85,.36,"moss")
+        game(7.9,-2.31,.85,.36,"teal")
+        for y in (-1.2,2.4):
+            for k,color in enumerate(("teal","gold","rust","navy","moss")):
+                x=-14.8+.113*k
+                box(x,y+.42,.887,.095,.122,.074,color,radius=.012)
+                box(x,y+.42,.933,.098,.125,.018,"paper",radius=.006)
+    else:
+        frame()
+        game(7.25,3.75,.68,.35,"sky")
+        journal(7,-1.02,.598,"teal",6)
+        journal(7,-1.02,.63,"gold",-13)
+        box(5.14,2.07,1.17,.314,.246,.02,"navy",radius=.006)
+        box(5.14,2.07,1.185,.292,.22,.01,"paper")
+        for j in range(6):
+            box(5.095+.022*j,2.07,1.191,.005,.168,.002,"sky")
+elif rank=="161":
+    frame()
+    for x,y,z in ((-56.28,-989.65,.78),(-48.82,-982.49,.81),(-60.60,-982.54,.805)):
+        journal(x,y,z,"navy",6)
+        journal(x,y,z+.032,"gold",-7)
+    lamp(-60.53,-980.86,.805)
+    for j in range(6):
+        box(-58.5+j*.062,-989.54,.921,.054,.222,.282,("teal","navy","rust")[j%3])
+        box(-58.5+j*.062,-989.428,.948,.04,.003,.07,"paper")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

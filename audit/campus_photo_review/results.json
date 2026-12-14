@@ -3768,19 +3768,24 @@
   "modular/buildings/massing_animal_holding_facility_4733f46.blend": {
     "rank": 161,
     "name": "Animal Holding Facility",
-    "asset_sha256": "5f3da81dd4cc39565226ee52fa2a82e2a876458bbf6736923157e3719426bc1d",
-    "exterior": 8.0,
-    "interior": 8.2,
+    "asset_sha256": "d18fdaea451e218c3048bf480000ea83d7d1f31885c0904c04f371f912a8f608",
+    "exterior": 8.3,
+    "interior": 8.5,
     "status": "official",
-    "finding": "Roof arrangement is plausible from above. Service runs and equipment are detailed but interior finishes lack specific photographs.",
+    "finding": "The wider roof view shows the offset yard and stepped roof outline visible from above. The brick base and high window strip remain inferred. Reception shelving, meeting table, locker benches and the contrasting floor margins separate the main rooms. New desk lighting and stationery bring scale to the offices. Aerials provide no direct check of interior finishes or window heights.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_animal_holding_facility_4733f46/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_animal_holding_facility_4733f46/)",
     "views": [
-      "finished_buildings/massing_animal_holding_facility_4733f46/"
+      "audit/campus_photo_review/revisions/161/d18fdaea451e/views_1.jpg",
+      "audit/campus_photo_review/revisions/161/d18fdaea451e/views_2.jpg",
+      "audit/campus_photo_review/revisions/161/d18fdaea451e/views_3.jpg",
+      "audit/campus_photo_review/revisions/161/d18fdaea451e/views_4.jpg",
+      "audit/campus_photo_review/revisions/161/d18fdaea451e/section.jpg"
     ],
     "references": [
       "audit/massing_animal_holding_facility_4733f46/second_pass/sources/esri_aerial_ahf_context.jpg",
       "audit/massing_animal_holding_facility_4733f46/second_pass/sources/esri_aerial_ahf_roof_zoom.jpg"
-    ]
+    ],
+    "report": "audit/campus_photo_review/revisions/161/d18fdaea451e/README.md"
   },
   "modular/buildings/smalley_center_1902608.blend": {
     "rank": 162,
@@ -4248,21 +4253,27 @@
   "modular/buildings/phi_kappa_sigma_fid829.blend": {
     "rank": 182,
     "name": "Phi Kappa Sigma",
-    "asset_sha256": "57bd05da72ffb51914f442aa02dfb443725bdc29300fa9c857d73d751619fcfa",
-    "exterior": 8.7,
-    "interior": 8.0,
+    "asset_sha256": "acf745d9fe59dce2e296eef91348e841661acc10c0cb17d740f2f43a9f9bfcbf",
+    "exterior": 8.9,
+    "interior": 8.7,
     "status": "official",
-    "finding": "Shuttered bays reflect the historic view. The modern mural and wall graphics need a closer comparison.",
+    "finding": "The shutter rhythm, white masonry, dark door and projecting entry agree with the historic street photograph. The new full roof view resolves the returning wing. The tiled foyer, sunporch game table, library and upper billiard room read as distinct spaces. The modern chapter photograph shows a large mural whose position remains unresolved. Current wall graphics and bedroom finishes need dated room photographs.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/phi_kappa_sigma_fid829/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/phi_kappa_sigma_fid829/)",
     "views": [
-      "finished_buildings/phi_kappa_sigma_fid829/"
+      "audit/campus_photo_review/revisions/182/acf745d9fe59/views_1.jpg",
+      "audit/campus_photo_review/revisions/182/acf745d9fe59/views_2.jpg",
+      "audit/campus_photo_review/revisions/182/acf745d9fe59/views_3.jpg",
+      "audit/campus_photo_review/revisions/182/acf745d9fe59/views_4.jpg",
+      "audit/campus_photo_review/revisions/182/acf745d9fe59/views_5.jpg",
+      "audit/campus_photo_review/revisions/182/acf745d9fe59/section.jpg"
     ],
     "references": [
       "audit/phi_kappa_sigma_fid829/second_pass/sources/A7400306.jpg",
       "audit/phi_kappa_sigma_fid829/second_pass/sources/A7405135.jpg",
       "audit/phi_kappa_sigma_fid829/second_pass/sources/A7405666.jpg",
       "audit/phi_kappa_sigma_fid829/second_pass/sources/ortho_esri_z19.png"
-    ]
+    ],
+    "report": "audit/campus_photo_review/revisions/182/acf745d9fe59/README.md"
   },
   "modular/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend": {
     "rank": 183,
@@ -5133,40 +5144,64 @@
   "modular/buildings/massing_joyful_journeys_abaf5c3.blend": {
     "rank": 223,
     "name": "Joyful Journeys",
-    "asset_sha256": "f8bc33d3890cdcf638dc256cdd08c826934edcd38064d7f5524cb2993c5c6af9",
-    "exterior": 8.6,
-    "interior": 8.0,
+    "asset_sha256": "0fabc2a7f26f94d84348ad86d40432bc7c36b639b5e3865a1beb80251f519747",
+    "exterior": 8.8,
+    "interior": 9.0,
     "status": "official",
-    "finding": "Gabled approach and multiwing form are plausible. Kitchen and lounge have little program-specific equipment.",
+    "finding": "The driveway approach and lower gabled frontage agree with Lindberg Road imagery. The porch contrast is weaker than the close view. The music photograph establishes the tray ceiling, drum light, stand and caramel armchair now seen in the lounge. The art photos support grouped supplies at shared tables. The model has paler wood frames and less varied artwork. The gallery supports individual activity spaces. Their precise adjacency and the upper rooms remain uncertain.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/massing_joyful_journeys_abaf5c3/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_joyful_journeys_abaf5c3/)",
     "views": [
-      "finished_buildings/massing_joyful_journeys_abaf5c3/"
+      "audit/campus_photo_review/revisions/223/0fabc2a7f26f/views_1.jpg",
+      "audit/campus_photo_review/revisions/223/0fabc2a7f26f/views_2.jpg",
+      "audit/campus_photo_review/revisions/223/0fabc2a7f26f/views_3.jpg",
+      "audit/campus_photo_review/revisions/223/0fabc2a7f26f/views_4.jpg",
+      "audit/campus_photo_review/revisions/223/0fabc2a7f26f/section.jpg"
     ],
     "references": [
       "audit/massing_joyful_journeys_abaf5c3/sources/joyful_journey_exterior_photo_page85.jpg",
       "audit/massing_joyful_journeys_abaf5c3/sources/community_guide_page_85.png",
       "audit/massing_joyful_journeys_abaf5c3/second_pass/sources/sv_01_south_lindberg_mid.jpg",
-      "audit/massing_joyful_journeys_abaf5c3/sources/guide_page_85_images/image_14_Im7.png"
-    ]
+      "audit/massing_joyful_journeys_abaf5c3/sources/guide_page_85_images/image_14_Im7.png",
+      "audit/massing_joyful_journeys_abaf5c3/second_pass/sources/esri_z19_clean.png",
+      "audit/massing_joyful_journeys_abaf5c3/second_pass/sources/sv_05_south_lindberg_se.jpg",
+      "audit/massing_joyful_journeys_abaf5c3/second_pass/sources/sv_06_west_road_mid.jpg",
+      "audit/massing_joyful_journeys_abaf5c3/sources/guide_page_85_images/image_07_Im15.jpg",
+      "audit/massing_joyful_journeys_abaf5c3/sources/operator_photo_day_service.webp",
+      "https://joyfuljourneywl.org/",
+      "https://joyfuljourneywl.org/wp-content/uploads/2025/03/Gallery-Image-1-300x269.webp",
+      "https://joyfuljourneywl.org/wp-content/uploads/2025/03/Gallery-Image-2-300x269.webp",
+      "https://joyfuljourneywl.org/wp-content/uploads/2025/03/Gallery-Image-3-300x269.webp",
+      "https://joyfuljourneywl.org/wp-content/uploads/2025/03/Gallery-Image-4-a-300x269.webp",
+      "https://joyfuljourneywl.org/wp-content/uploads/2025/03/Gallery-Image-6-300x269.webp",
+      "https://joyfuljourneywl.org/wp-content/uploads/2025/03/Gallery-Image-7-300x269.webp",
+      "https://joyfuljourneywl.org/wp-content/uploads/2025/03/Gallery-Image-8-300x269.webp"
+    ],
+    "report": "audit/campus_photo_review/revisions/223/0fabc2a7f26f/README.md"
   },
   "modular/buildings/zundo_family_dentistry.blend": {
     "rank": 224,
     "name": "Zundo Family Dentistry",
-    "asset_sha256": "2594d6307de6e3c4eec4a0ee76ff3372bea9bc371962a14ec3ba3f903956c5b5",
-    "exterior": 8.3,
-    "interior": 8.0,
+    "asset_sha256": "5ea2e2b3db7ebe2aec7ee76ac4bfbea39e8adb41baf26b37407b4346bb62ca03",
+    "exterior": 8.5,
+    "interior": 8.5,
     "status": "official",
-    "finding": "Angled roof is consistent with aerial context. Reception reads well but clinical rooms are unverified.",
+    "finding": "The top view confirms the projecting cross gable and offset rear roof seen in aerials. The sign and porch finishes are inferred. The reception counter, child table, upholstered seating and refreshment alcove form a coherent waiting area. The revised game and reading materials are visible from opposing views. The consultation rooms have repetitive finishes. No direct room photograph establishes the current seating arrangement or exact cabinet colors.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/zundo_family_dentistry/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/zundo_family_dentistry/)",
     "views": [
-      "audit/campus_photo_review/views/224.jpg",
-      "finished_buildings/zundo_family_dentistry/"
+      "audit/campus_photo_review/revisions/224/5ea2e2b3db7e/views_1.jpg",
+      "audit/campus_photo_review/revisions/224/5ea2e2b3db7e/views_2.jpg",
+      "audit/campus_photo_review/revisions/224/5ea2e2b3db7e/views_3.jpg",
+      "audit/campus_photo_review/revisions/224/5ea2e2b3db7e/views_4.jpg",
+      "audit/campus_photo_review/revisions/224/5ea2e2b3db7e/views_5.jpg",
+      "audit/campus_photo_review/revisions/224/5ea2e2b3db7e/section.jpg"
     ],
     "references": [
       "audit/zundo_family_dentistry/second_pass/sources/S03_wayback_16453.png",
       "audit/zundo_family_dentistry/second_pass/sources/S01_esri_aerial_z19.png",
-      "audit/zundo_family_dentistry/second_pass/sources/S05_bing_aerial_z20.png"
-    ]
+      "audit/zundo_family_dentistry/second_pass/sources/S05_bing_aerial_z20.png",
+      "audit/zundo_family_dentistry/second_pass/sources/S02_esri_aerial_z20_closeup.png"
+    ],
+    "report": "audit/campus_photo_review/revisions/224/5ea2e2b3db7e/README.md"
   },
   "modular/buildings/massing_riverside_covenannt_church_3a60684.blend": {
     "rank": 225,
