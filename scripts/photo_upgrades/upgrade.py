@@ -6217,6 +6217,66 @@ elif rank=="191":
     box(34.315,-45.713,.949,.128,1.158,.251,"quartz")
     for y in (-44.601,-42.85):
         box(35.584,y,1.079,.223,.302,.032,"steel")
+elif rank=="205":
+    frame(-831.5804,801.981,-12.2)
+    palette.update(ash="75685d",cherry="8f4f32",crimson="a42d43",glasswhite="fff6dd",siding="d0bfa1")
+    # Continue the ledgestone through the sign band seen in gallery view 09.
+    for y,length in ((-1.221,3.677),(4.917,4.475)):
+        x=31.654+(y+1.221)*.029
+        for j in range(24):
+            box(x+.044,y,9.589+.193*j,.039,length,.023,"siding",-1.648)
+    # Separate the raised letters from the face of the return.
+    if not already_revised:
+        ob=bpy.data.objects["CW_Exterior_Shell"]
+        m=pose.inverted()@ob.matrix_world
+        for poly in ob.data.polygons:
+            pt=m@poly.center
+            if (ob.data.materials[poly.material_index].name=="CW_Siding_Tan"
+                    and pt.x>31.5 and -3.1<pt.y<7.18 and 6.35<pt.z<9.68):
+                poly.material_index=ob.data.materials.find("CW_Ledgestone")
+            if ob.data.materials[poly.material_index].name=="CW_Sign_LogoAlpha":
+                for idx in poly.vertices:
+                    v=ob.data.vertices[idx]
+                    p=m@v.co
+                    p.x=31.886+(p.y-4.917)*.029
+                    v.co=m.inverted()@p
+        ob.data.update()
+    for x,y in ((34.747,-3.64),(34.747,6.41)):
+        box(x,y,.27,.409,.409,.408,"cream")
+        box(x,y,3.481,.128,.128,6.19,"coal")
+        box(x-.262,y,6.552,.662,.251,.121,"coal")
+        box(x-.433,y,6.461,.299,.167,.061,"glasswhite")
+    # Stainless inset and lower reveals on the bowed reception counter.
+    for j in range(7):
+        a=math.radians(-30+j*10)
+        x=20.647-2.731*math.cos(a)
+        y=5.2+2.731*math.sin(a)
+        for z,h,col in ((.783,.125,"steel"),(.471,.016,"walnut"),(1.082,.039,"walnut")):
+            box(x,y,z,.044,.479,h,col,-math.degrees(a))
+    for y in (4.423,5.873):
+        journal(18.415,y,1.2,"crimson" if y<5 else "navy",12)
+    # Dark hearth surround, tall painted chimney and two drum pendants.
+    box(26.55,1.524,4.565,2.793,.393,3.119,"teal")
+    for x in (25.187,27.918):
+        box(x,1.287,1.631,.14,.166,2.886,"cherry")
+    for z in (1.671,3.019,4.136):
+        box(26.55,1.261,z,2.849,.193,.112,"cherry")
+    for y in (-2.465,-5.823):
+        box(24.557,y,5.717,.031,.031,.962,"steel")
+        for z,r,h,col in ((5.176,.478,.222,"cream"),(5.036,.453,.062,"glasswhite"),(5.289,.484,.028,"ash")):
+            verts=bmesh.ops.create_cone(bm,cap_ends=True,cap_tris=False,segments=40,radius1=r,radius2=r,depth=h,matrix=pose@Matrix.Translation((24.557,y,z)))["verts"]
+            for v in verts:
+                for face in v.link_faces:face.material_index=finish_slot(col)
+    bulb=mesh.materials[slots["glasswhite"]].node_tree.nodes.get("Principled BSDF")
+    bulb.inputs["Emission Color"].default_value=(1,.884,.694,1)
+    bulb.inputs["Emission Strength"].default_value=3.1
+    for x,y in ((19.141,-5.361),(20.819,-5.969)):
+        verts=bmesh.ops.create_cone(bm,cap_ends=True,cap_tris=False,segments=28,radius1=.091,radius2=.091,depth=.014,matrix=pose@Matrix.Translation((x,y,.922)))["verts"]
+        for v in verts:
+            for face in v.link_faces:face.material_index=finish_slot("crimson")
+        box(x+.119,y,.921,.133,.036,.021,"oak")
+    for x in (7.719,8.537):
+        journal(x,-4.25,.61,"crimson",10)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
