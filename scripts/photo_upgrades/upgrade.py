@@ -3586,6 +3586,101 @@ elif rank == "126":
         bmesh.ops.delete(work,geom=remove,context='VERTS')
         work.to_mesh(obj.data)
         work.free()
+elif rank in {"132","163","190","194"}:
+    def notebook_pc(x,y,z,side=1):
+        box(x,y,z+.011,.335,.23,.022,"steel",radius=.008)
+        box(x,y+side*.106,z+.127,.335,.017,.228,"coal",radius=.008)
+        box(x,y+side*.095,z+.13,.309,.007,.195,"navy")
+        for k in range(4):
+            box(x,y+side*.085,z+.167-k*.018,.195-.016*k,.003,.007,"sky")
+            box(x,y+side*(.071-.025*k),z+.024,.266,.018,.003,"coal")
+    if rank=="132":
+        frame(0,0,-1.3916923483)
+        for y in (-15.85,-14.25,-12.65):
+            notebook_pc(-6.46,y,.94)
+            journal(-7.73,y,.94,"navy",8)
+            journal(-8.07,y+.05,.94,"teal",-6)
+        for y in (-15.2,-11.4,-7.6):
+            journal(-16.48,y,.684,"navy",11)
+            journal(-16.48,y,.716,"teal",6)
+        for j in range(4):
+            box(-13.04,-19.72,1.24+j*.014,.21,.295,.014,"paper",j*2)
+        box(-13.02,-20.74,1.334,.074,.443,.204,"coal",radius=.008)
+        box(-13.062,-20.74,1.334,.011,.42,.18,"sky")
+    elif rank=="163":
+        frame(-852.545,-279.775,-.1035)
+        for x in (7.6,11.6):
+            notebook_pc(x-.5,16.45,1.118)
+            notebook_pc(x+.5,16.45,1.118,-1)
+            journal(x,16.47,1.118,"navy",12)
+            journal(x,16.47,1.15,"rust",-4)
+        for y in (1.95,4.65):
+            box(1.2,y,1.246,.295,.221,.032,"teal")
+            box(1.2,y,1.271,.266,.198,.018,"paper")
+        journal(8.1,-20.65,.827,"gold",-8)
+        journal(8.1,-20.65,.859,"navy",4)
+        for j in range(3):
+            box(7.73+.12*j,-16.37,1.34,.095,.11,.22,"steel",radius=.025)
+            box(7.73+.12*j,-16.37,1.46,.098,.114,.02,"coal")
+    elif rank=="190":
+        frame(-5.939,-.651,.3264)
+        for x,y in ((-20,15),(-20,10.2),(-12,10.2),(-8.6,12.6)):
+            notebook_pc(x+.45,y,1.512,-1)
+            journal(x-.46,y+.07,1.512,"navy",-11)
+            journal(x-.46,y+.07,1.544,"gold",3)
+        for x in (-18.2,-12.8):
+            y=-2.75 if x==-18.2 else -24.9
+            journal(x,y,1.194 if x==-18.2 else 1.205,"rust",7)
+        for y in (9.2,13,16.4):
+            for j in (-1,1):
+                journal(-.2+1.72*j,y,1.502,"gold",3*j)
+    else:
+        frame(0,0,-4.98)
+        for x,y in ((-16.6,-.4),(-16.3,-8.6)):
+            journal(x+.34,y,.838,"navy",11)
+            journal(x+.34,y,.87,"sky",4)
+            box(x-.34,y,.932,.177,.177,.188,"cream",radius=.055)
+            for j in range(7):
+                a=j*math.tau/7
+                box(x-.34+.077*math.sin(a),y+.079*math.cos(a),1.061+.033*math.cos(3*a),.095,.093,.121,"gold" if j%2 else "cream",radius=.04)
+        for y in (-1.12,.16,1.45):
+            notebook_pc(-25.1,y,1.138)
+            journal(-24.7,y,1.138,"sky",-6)
+    if rank=="163":
+        # Checked throw and oak hutch visible in Purdue's single-room gallery.
+        palette.update(check="686e75")
+        for side in (-1,1):
+            for x in (-21.53,-17.415,-13.3,-9.185):
+                y=21.28*side
+                for j in range(10):
+                    for k in range(8):
+                        box(x+(k-3.5)*.114,y-side*(j-2)*.105,4.485,.114,.105,.014,
+                            ("paper","check","check","coal")[k%2+2*(j%2)])
+                desk=x+3.025
+                if x==-9.185:
+                    continue
+                box(desk+.258,21.052*side,4.962,.026,1.165,.72,"oak")
+                for sy in (-1,1):
+                    box(desk+.145,21.052*side+.574*sy,4.962,.258,.026,.72,"oak")
+                box(desk+.143,21.052*side,5.305,.259,1.166,.033,"oak")
+                for j in range(5):
+                    box(desk+.132,21.052*side+.065*j-.13,5.433,.183,.054,.223,
+                        ("navy","rust","teal","gold","cream")[j])
+    if rank=="190":
+        # Window curtains, floor rugs, storage bins and throws in the double room.
+        palette.update(linen="b6a391",carpet="478299")
+        center=-13.65
+        box(center,40.423,5.427,1.33,1.85,.027,"carpet",radius=.01)
+        for sign in (-1,1):
+            for k in range(9):
+                box(center+sign*(.56+.059*k),42.36-.044*(k%2),6.87,.069,.056,1.466,"linen",radius=.014)
+            x=center+sign*1.368
+            box(x,40.88,6.052,.835,.426,.055,"teal",radius=.021)
+            for k in range(3):
+                box(x,40.719+k*.049,6.082,.832,.022,.005,"paper")
+            for k in range(2):
+                box(x,39.997+.54*k,5.578,.707,.476,.255,"sky",radius=.03)
+                box(x,39.997+.54*k,5.714,.726,.494,.03,"cream",radius=.011)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

@@ -3108,21 +3108,30 @@
   "modular/buildings/purdue_drug_discovery_facility_fc72a4a.blend": {
     "rank": 132,
     "name": "Purdue Drug Discovery Facility",
-    "asset_sha256": "b6649adad9f6e325f10de587239dcb4b4769caf7c4c2d06503bccb3c0af8d4f9",
-    "exterior": 8.6,
-    "interior": 8.0,
+    "asset_sha256": "36db506e96d4df3b55378d3f676a9c8b806cf4de2c62201d2397278df54702e0",
+    "exterior": 9.1,
+    "interior": 8.8,
     "status": "official",
-    "finding": "Tall projecting bay reads less warmly than the photographed frame. Teaching space is more developed than laboratory equipment.",
+    "finding": "The dusk photograph and corner view agree on the folded canopy, full-height glazing and projecting piers. The model has a paler soffit and less pronounced mullion shadows. The furnished lecture rows, lectern and presentation display follow the room photograph. The new computers and journals show desk scale. The dark lectern finish and horizontal privacy stripes are weak in the matching view. The office and upper corridor have less direct photo coverage than the corner atrium.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/purdue_drug_discovery_facility_fc72a4a/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/purdue_drug_discovery_facility_fc72a4a/)",
     "views": [
-      "finished_buildings/purdue_drug_discovery_facility_fc72a4a/"
+      "audit/campus_photo_review/revisions/132/36db506e96d4/views_1.jpg",
+      "audit/campus_photo_review/revisions/132/36db506e96d4/views_2.jpg",
+      "audit/campus_photo_review/revisions/132/36db506e96d4/views_3.jpg",
+      "audit/campus_photo_review/revisions/132/36db506e96d4/views_4.jpg",
+      "audit/campus_photo_review/revisions/132/36db506e96d4/section.jpg"
     ],
     "references": [
       "audit/purdue_drug_discovery_facility_fc72a4a/second_pass/sources/D3_west_and_south_facade_calibration.jpg",
       "audit/purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P02_bsa_n35_sw_dusk_atrium_south_core.jpg",
       "audit/purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P03_bsa_n37_sw_golden_butterfly_closeup.jpg",
-      "audit/purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P13_d27_dsc4364_int_lab_window_wall.jpg"
-    ]
+      "audit/purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P13_d27_dsc4364_int_lab_window_wall.jpg",
+      "audit/purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P05_d27_jul30_west_entry_closeup.jpg",
+      "audit/purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P09_purdue_2020_abe_drone_ne_penthouse.jpg",
+      "audit/purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P10_purdue_creighton_ws_mall_distant.jpg",
+      "audit/purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P14_d27_jul30_int_conference_frosted_wall.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/132/36db506e96d4/README.md"
   },
   "modular/buildings/duhme_ophelia_residence_hall_1bb4e9c.blend": {
     "rank": 133,
@@ -3799,21 +3808,37 @@
   "modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend": {
     "rank": 163,
     "name": "First Street Towers, East (FSTE)",
-    "asset_sha256": "dd42a96a6c74b4eded0c73045617574f5f3059262b9366c98b3baddccb9cf45e",
-    "exterior": 9.0,
-    "interior": 8.0,
+    "asset_sha256": "bb1e07f76502bf5f80f202546421fff9b954978048ee8d74d9e0c1d7216e0294",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Courtyard and projecting glazed bay agree. Common lounge is developed, with limited evidence for room sinks and storage.",
+    "finding": "The courtyard returns, brick bays and tall central glazing line up with the approach views. The arch profile is clearer in the photograph. The Purdue single shows a checked cover, wooden desk hutch and bedside window. The two bedroom views now show all three and the bathroom door. The study tables and kitchen island have separate use areas. Lounge upholstery differs from the gallery. The gallery covers multiple spaces in the complex. Room handedness and lounge furniture can vary by wing.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_first_street_towers_east_fste_c9b22d3/)",
     "views": [
-      "finished_buildings/massing_first_street_towers_east_fste_c9b22d3/"
+      "audit/campus_photo_review/revisions/163/bb1e07f76502/views_1.jpg",
+      "audit/campus_photo_review/revisions/163/bb1e07f76502/views_2.jpg",
+      "audit/campus_photo_review/revisions/163/bb1e07f76502/views_3.jpg",
+      "audit/campus_photo_review/revisions/163/bb1e07f76502/views_4.jpg",
+      "audit/campus_photo_review/revisions/163/bb1e07f76502/views_5.jpg",
+      "audit/campus_photo_review/revisions/163/bb1e07f76502/section.jpg"
     ],
     "references": [
       "https://www.housing.purdue.edu/images/_gallery/first-street-rooms/first-street-bathroom2-640x360.jpg",
       "https://www.housing.purdue.edu/images/_gallery/first-street-rooms/ur-first-street-towers-showroom-spring2021-mi-resize-2-640x360.jpg",
       "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/sources/first_street_towers_exterior_official_640x360.jpg",
-      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/sources/purdue_first_street_towers_openhouse_2009.jpg"
-    ]
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/sources/purdue_first_street_towers_openhouse_2009.jpg",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/sources/esri_z19_fste_aerial.jpg",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/sources/purdue_first_street_towers_2009_exterior.jpg",
+      "https://housing.purdue.edu/images/_gallery/first-street-rooms/first-street-bathroom2-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/first-street-rooms/ur-first-street-towers-showroom-spring2021-mi-resize-2-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/first-street-rooms/ur-first-street-towers-showroom-spring2021-mi-resize-3-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/first-street-rooms/ur-first-street-towers-showroom-spring2021-mi-resize-4-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/first-street-towers-gallery/frst-common-areas2-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/first-street-towers-gallery/frst-common-areas-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/first-street-towers-gallery/frst-floor-common-lounge-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/first-street-towers-gallery/frst-rec-room-lobby-640x360.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/163/bb1e07f76502/README.md"
   },
   "modular/buildings/meredith_hall_4bb4188.blend": {
     "rank": 164,
@@ -4390,16 +4415,37 @@
   "modular/buildings/mccutcheon_hall.blend": {
     "rank": 190,
     "name": "Mccutcheon Hall",
-    "asset_sha256": "68fc1d252cc9a91f39cee4860e772620f93afdb94c22ea8c31a5926bb59b2eca",
+    "asset_sha256": "a42a30d71af21f6527db0615ec4add058b7867e4605e45a37c88346ac8326fd2",
     "exterior": 9.3,
-    "interior": 8.0,
+    "interior": 9.1,
     "status": "official",
-    "finding": "See the linked same-file review for the photographic comparison and limitations.",
+    "finding": "Long parallel brick wings, contrasting base, end glazing strips and low connector agree in both oblique comparisons. The service elevation has less photographic coverage. The gallery shows wooden hutches, curtains, blue bedding and storage under the beds. The revised double includes these features. The patterned lounge screen, recreation tables and laundry equipment distinguish the shared rooms. The sampled double uses two low beds. Lofted layouts and alternative desk positions also occur in Purdue photos.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/mccutcheon_hall/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/mccutcheon_hall/) · Photo regrade [9.3/10 ext · 8.0/10 int (solo)](audit/visual_scores/photo_review_2026_12_13/7.md)",
     "views": [
-      "audit/visual_scores/photo_review_2026_12_13/7.md"
+      "audit/campus_photo_review/revisions/190/a42a30d71af2/views_1.jpg",
+      "audit/campus_photo_review/revisions/190/a42a30d71af2/views_2.jpg",
+      "audit/campus_photo_review/revisions/190/a42a30d71af2/views_3.jpg",
+      "audit/campus_photo_review/revisions/190/a42a30d71af2/views_4.jpg",
+      "audit/campus_photo_review/revisions/190/a42a30d71af2/section.jpg"
     ],
-    "references": []
+    "references": [
+      "audit/mccutcheon_hall/second_pass/sources/purdue_mccutcheon_exterior_640x360.jpg",
+      "audit/mccutcheon_hall/second_pass/sources/sv_02_W_south.jpg",
+      "audit/mccutcheon_hall/second_pass/sources/sv_11_NE_oblique.jpg",
+      "audit/mccutcheon_hall/second_pass/sources/sv_12_N_center.jpg",
+      "audit/mccutcheon_hall/second_pass/sources/sv_14_W_far_north.jpg",
+      "https://housing.purdue.edu/images/_gallery/mccutcheon-hall-room-photos/ur-mccutcheon-showroom-spring2021-mi-resize-1-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/mccutcheon-hall-room-photos/ur-mccutcheon-showroom-spring2021-mi-resize-2-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/mccutcheon-hall-room-photos/ur-mccutcheon-showroom-spring2021-mi-resize-3-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/mccutcheon-hall-room-photos/ur-mccutcheon-showroom-spring2021-mi-resize-4-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/mccutcheon-hall-room-photos/ur-mccutcheon-showroom-spring2021-mi-resize-5-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/mccutcheon-hall-room-photos/ur-mccutcheon-showroom-spring2021-mi-resize-8-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/mccutcheon-gallery/mccutcheon-commonareas-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/mccutcheon-gallery/mccutcheon-exterior-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/mccutcheon-gallery/mccutcheon-students-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/mccutcheon-gallery/mccutcheon-students2-640x360.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/190/a42a30d71af2/README.md"
   },
   "modular/buildings/south_hall.blend": {
     "rank": 191,
@@ -4478,21 +4524,28 @@
   "modular/buildings/house_301841333_affe21e.blend": {
     "rank": 194,
     "name": "Delta Delta Delta",
-    "asset_sha256": "7416e2b2cccd42054b9907e2eaf6c817877da953bf61a9eae2865ab8ab106e67",
-    "exterior": 8.4,
-    "interior": 8.0,
+    "asset_sha256": "27f40c0f9480127a633cf6474b309898076216eb0c40930b2628f1c0db4dabf9",
+    "exterior": 8.5,
+    "interior": 8.4,
     "status": "official",
-    "finding": "Roof geometry and porch are legible from above. Pale foyer and lounge details lack direct room evidence.",
+    "finding": "The overhead views support the paired wings, recessed center and curved entry canopy. The pale facade finish and precise shutter spacing remain uncertain. The foyer opens to a stair and furnished lounges. Study tables now show paired workstations, and the rear lounge view separates the sofa group from circulation. Service rooms remain sparse. The aerials establish the roof outline but the available chapter photograph gives little information about furniture or interior finishes.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/house_301841333_affe21e/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301841333_affe21e/)",
     "views": [
-      "finished_buildings/house_301841333_affe21e/"
+      "audit/campus_photo_review/revisions/194/27f40c0f9480/views_1.jpg",
+      "audit/campus_photo_review/revisions/194/27f40c0f9480/views_2.jpg",
+      "audit/campus_photo_review/revisions/194/27f40c0f9480/views_3.jpg",
+      "audit/campus_photo_review/revisions/194/27f40c0f9480/views_4.jpg",
+      "audit/campus_photo_review/revisions/194/27f40c0f9480/views_5.jpg",
+      "audit/campus_photo_review/revisions/194/27f40c0f9480/section.jpg"
     ],
     "references": [
       "audit/house_301841333_affe21e/second_pass/sources/panhellenic_ddd_exterior_arched_windows.jpg",
       "audit/house_301841333_affe21e/second_pass/sources/bing_birdseye_east_looking_west.jpg",
       "audit/house_301841333_affe21e/second_pass/sources/bing_birdseye_z21_north_closeup.jpg",
-      "audit/house_301841333_affe21e/second_pass/sources/bing_birdseye_z21_east_closeup.jpg"
-    ]
+      "audit/house_301841333_affe21e/second_pass/sources/bing_birdseye_z21_east_closeup.jpg",
+      "audit/house_301841333_affe21e/second_pass/sources/esri_z19_aerial.png"
+    ],
+    "report": "audit/campus_photo_review/revisions/194/27f40c0f9480/README.md"
   },
   "modular/buildings/massing_house_301841601_7ae6159.blend": {
     "rank": 195,
