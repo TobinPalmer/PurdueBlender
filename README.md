@@ -115,7 +115,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 52 | [University Church](modular/buildings/massing_university_church_84b2a1b.blend) | Rossen | [9.3/10 ext · 8.8/10 int](audit/campus_photo_review/README.md#rank-52) · official |
 | 53 | [Shoemaker Cooperative](modular/buildings/shoemaker_cooperative_2159ea4.blend) | Tobin | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/53/cbae289d091c/README.md) · official |
 | 54 | [Zeta Tau Alpha](modular/buildings/zeta_tau_alpha.blend) | Rossen | [9.1/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-54) · official |
-| 55 | [Phi Delta Theta](modular/buildings/phi_delta_theta_258cddd.blend) | Tobin | [8.9/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-55) · official |
+| 55 | [Phi Delta Theta](modular/buildings/phi_delta_theta_258cddd.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/55/585abe6f4b1e/README.md) · official |
 | 56 | [Purdue Lutheran Ministry](modular/buildings/massing_purdue_lutheran_ministry_5425b3c.blend) | Rossen | [9.0/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-56) · official |
 | 57 | [Delta Sigma Phi](modular/buildings/house_860826641_2c90f97.blend) | Tobin | [8.8/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-57) · official |
 | 58 | [The Church of Jesus Christ of Latter-day Saints Institute of Religion](modular/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451.blend) | Rossen | [8.6/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/58/a5b34af5a56a/README.md) · official |

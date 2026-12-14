@@ -1412,21 +1412,35 @@
   "modular/buildings/phi_delta_theta_258cddd.blend": {
     "rank": 55,
     "name": "Phi Delta Theta",
-    "asset_sha256": "e4798fc67dc3c0f901fe8d32ede947883323895a5ee7178bf7632023d60a6bb6",
-    "exterior": 8.9,
-    "interior": 8.3,
+    "asset_sha256": "585abe6f4b1e1f94fb5de302445c658d26bbf24528b8b34e42212c2c9feb63d3",
+    "exterior": 9.1,
+    "interior": 8.9,
     "status": "official",
-    "finding": "The projecting portico and wing arrangement are convincing. Construction photography leaves current hall finishes uncertain.",
+    "finding": "State Street photographs show the classical portico, round attic window, balcony balustrades and a taller end tower. The added planters flank the stair. The aerial supports the staggered roof outline. The blue door color is less certain than the column positions. The chapter identifies a first-floor library facing State Street and describes donated historic newspapers. The reading table now has mounted newspaper facsimiles, and the foyer display has a framed case beneath the plaque. The archival floor plans help establish the hall sequence. Kitchen finishes and the sparse student suites remain approximate. The historic plans precede modern alterations. The newspaper designs are illustrative and the chapter accounts establish the collection without showing the exact display arrangement.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/phi_delta_theta_258cddd/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/phi_delta_theta_258cddd/)",
     "views": [
-      "audit/campus_photo_review/views/55.jpg"
+      "audit/campus_photo_review/revisions/55/585abe6f4b1e/views_1.jpg",
+      "audit/campus_photo_review/revisions/55/585abe6f4b1e/views_2.jpg",
+      "audit/campus_photo_review/revisions/55/585abe6f4b1e/views_3.jpg",
+      "audit/campus_photo_review/revisions/55/585abe6f4b1e/views_4.jpg",
+      "audit/campus_photo_review/revisions/55/585abe6f4b1e/views_5.jpg",
+      "audit/campus_photo_review/revisions/55/585abe6f4b1e/section.jpg"
     ],
     "references": [
       "audit/phi_delta_theta_258cddd/second_pass/sources/phi_delta_state_street_front_2017.jpg",
       "audit/phi_delta_theta_258cddd/second_pass/sources/scroll_1910_chapter_house_upright.jpg",
       "research/second_pass/buildings/phi_delta_theta_258cddd/sources/phi_delta_state_street_front_2017.jpg",
-      "audit/phi_delta_theta_258cddd/second_pass/sources/scroll_1910_pdf_p343.png"
-    ]
+      "audit/phi_delta_theta_258cddd/second_pass/sources/scroll_1910_pdf_p343.png",
+      "audit/phi_delta_theta_258cddd/second_pass/sources/esri_full_roof_z20.png",
+      "audit/phi_delta_theta_258cddd/second_pass/sources/scroll_1910_pdf_p342.png",
+      "audit/phi_delta_theta_258cddd/sources/esri_world_imagery_z20_271136_395352.jpg",
+      "audit/phi_delta_theta_258cddd/sources/phi_delta_state_street_front_2017.jpg",
+      "research/second_pass/buildings/phi_delta_theta_258cddd/sources/scroll_1910_pdf_p342.png",
+      "research/second_pass/buildings/phi_delta_theta_258cddd/sources/scroll_1910_pdf_p343.png",
+      "https://purdue-phi.net/homecoming-neil-a-armstrong-library-renovations-and-awards/",
+      "https://purdue-phi.net/chapter-grand-dean-a-armstrong-57/"
+    ],
+    "report": "audit/campus_photo_review/revisions/55/585abe6f4b1e/README.md"
   },
   "modular/buildings/massing_purdue_lutheran_ministry_5425b3c.blend": {
     "rank": 56,

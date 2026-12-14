@@ -5433,6 +5433,42 @@ elif rank=="38":
         for y in (5.43,7.09,8.73,10.39):
             box(x,y,3.762,.092,.346,.096,"gold")
             box(x,y,3.761,.096,.274,.024,"walnut")
+elif rank=="55":
+    frame(90.2,-403,.8)
+    # Chapter accounts identify a collection of historic newspapers.
+    palette.update(newsprint="eadcbc",ink="413834",archive="805c36")
+    for j,(x,y) in enumerate(((2.412,4.191),(4.194,3.606))):
+        box(x,y,1.358,.508,.609,.028,"archive")
+        box(x,y,1.377,.485,.584,.012,"newsprint")
+        for dy in (.221,.132,-.236):
+            box(x,y+dy,1.385,.44,.007,.003,"ink")
+        for k in range(9):
+            box(x-.184+.046*k,y+.176,1.386,.027,.053,.005,"ink")
+        for col in range(3):
+            for line in range(18):
+                if col==j and line<9:
+                    continue
+                box(x+(col-1)*.147,y+.109-.019*line,1.386,
+                    .122-.011*((line+2*col)%4),.004,.003,"ink")
+        box(x+(j-1)*.147,y+.033,1.386,.127,.161,.004,"steel")
+        box(x+(j-1)*.147,y+.033,1.39,.093,.096,.005,"coal",19)
+    for j,col in enumerate(("navy","rust","moss")):
+        journal(3.27,4.27,1.345+j*.032,col,4*j-3)
+    # Paneled sides and low brass rails around the foyer case.
+    for side in (-1,1):
+        box(13.29,4.025+side*.663,1.93,.049,.046,.909,"gold")
+        box(13.258,4.025+side*.363,1.041,.038,.583,.611,"walnut")
+    box(13.27,4.025,1.495,.055,1.385,.054,"gold")
+    box(13.211,4.025,1.263,.051,.537,.145,"gold")
+    box(13.182,4.025,1.263,.016,.477,.087,"navy")
+    for side in (-1,1):
+        x=10.3+side*2.065
+        box(x,10.903,.839,.385,.38,.238,"coal")
+        box(x,10.903,.973,.418,.405,.058,"cream")
+        for k in range(8):
+            a=math.pi*k/4
+            box(x+.104*math.cos(a),10.903+.104*math.sin(a),1.101+.03*(k%3),
+                .19,.206,.29,"moss",k*17,radius=.061)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
