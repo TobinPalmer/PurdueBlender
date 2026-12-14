@@ -209,11 +209,11 @@ Each row links to the current assessment, evidence and earlier grades. **Provisi
 | 163 | [First Street Towers, East (FSTE)](modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend) | Tobin | [9.0/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-163) · provisional |
 | 164 | [Virginia C. Meredith Residence Hall](modular/buildings/meredith_hall_4bb4188.blend) | Tobin Mac | [8.6/10 ext · 7.3/10 int](audit/campus_photo_review/README.md#rank-164) · provisional |
 | 165 | [Earhart Hall](modular/buildings/massing_earhart_hall_0f14209.blend) | Tobin | [9.4/10 ext · 7.7/10 int](audit/campus_photo_review/README.md#rank-165) · provisional |
-| 166 | [Birck Nanotechnology Center](modular/buildings/birck_nanotechnology_center.blend) | Tobin Mac | [7.6/10 ext · 4.5/10 int](audit/campus_photo_review/README.md#rank-166) · provisional |
+| 166 | [Birck Nanotechnology Center](modular/buildings/birck_nanotechnology_center.blend) | Tobin Mac | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/166/1f82f48d5dcd/README.md) · provisional |
 | 167 | [Turf Recreation Exercise Center (TREC)](modular/buildings/massing_turf_recreation_exercise_center_9622f45.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-167) · provisional |
-| 168 | [Animal Disease Diagnostic Laboratory](modular/buildings/animal_disease_diagnostic_laboratory.blend) | Tobin Mac | [6.2/10 ext · 0.0/10 int](audit/campus_photo_review/README.md#rank-168) · provisional |
+| 168 | [Animal Disease Diagnostic Laboratory](modular/buildings/animal_disease_diagnostic_laboratory.blend) | Tobin Mac | [8.8/10 ext · 8.2/10 int](audit/campus_photo_review/revisions/168/e9b80e72ca87/README.md) · provisional |
 | 169 | [Shreve Hall](modular/buildings/massing_shreve_hall_06d270a.blend) | Tobin | [9.1/10 ext · 7.6/10 int](audit/campus_photo_review/README.md#rank-169) · provisional |
-| 170 | [Veterinary Medicine Isolation Facility](modular/buildings/veterinary_medicine_isolation_facility_66d1305.blend) | Tobin Mac | [7.1/10 ext · 4.0/10 int](audit/campus_photo_review/README.md#rank-170) · provisional |
+| 170 | [Veterinary Medicine Isolation Facility](modular/buildings/veterinary_medicine_isolation_facility_66d1305.blend) | Tobin Mac | [8.5/10 ext · 8.4/10 int](audit/campus_photo_review/revisions/170/adb9c8c5216e/README.md) · provisional |
 | 171 | [Gemini Cooperative](modular/buildings/massing_gemini_cooperative_fid825.blend) | Tobin | [8.8/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-171) · provisional |
 | 172 | [Bindley Bioscience Center](modular/buildings/bindley_bioscience_center.blend) | Tobin Mac | [9.1/10 ext · 8.8/10 int](audit/campus_photo_review/README.md#rank-172) · provisional |
 | 173 | [Purdue Fire Department](modular/buildings/massing_purdue_fire_department_520430b.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-173) · provisional |

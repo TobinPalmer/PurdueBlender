@@ -2,8 +2,7 @@
 Willie M. Reed Animal Disease Diagnostic Laboratory (ADDL) — Second-Pass Builder
 Rank 168 | Asset ID: animal_disease_diagnostic_laboratory | Purdue ArcGIS FID 241
 Address: 406 S. University Street, West Lafayette, IN 47907
-Target: 10.0/10 Exterior + Interior, 100% Portable Procedural PBR, 0 SAT Coplanar Overlaps,
-        0 Blocked Exterior Glazing, 100% Native Invisible Cycles AREA Lights, Exact Local Coords.
+Photographic revision. Interior arrangements are architectural approximations.
 """
 from __future__ import annotations
 import bpy
@@ -159,6 +158,7 @@ def build_materials():
     _new_mat("ADDL_WalkPad",      (0.032, 0.034, 0.038), rough=0.92, spec=0.18)
 
     # Architectural Metals, Louvers & Signage
+    _new_mat("ADDL_Canopy", (0.089, 0.049, 0.032), rough=0.58, metal=0.20)
     _new_mat("ADDL_BronzeAnod",   (0.042, 0.034, 0.028), rough=0.34, metal=0.84)
     _new_mat("ADDL_PenthouseMet", (0.28, 0.30, 0.32), rough=0.44, metal=0.72)
     _new_mat("ADDL_LouverDark",   (0.065, 0.070, 0.078), rough=0.46, metal=0.78)
@@ -999,9 +999,9 @@ def build_exterior(g_shell: MeshGroup, g_trim: MeshGroup, g_roof: MeshGroup,
         g_door.add_cyl(U_WP_S + 0.03, hv, Z_1F + 0.88, Z_1F + 1.32, 0.014, "ADDL_BrushedAlum", 10)
         g_door.add_box(U_WP_S + 0.165, U_WP_S + 0.215, dv0 + 0.14, dv1 - 0.14, Z_1F + 0.96, Z_1F + 1.03, "ADDL_BrushedAlum")
 
-    # Limestone Entry Loggia Piers supporting 2F Overhang at U = U_WP_N (-19.84), stopping cleanly under soffit (Z=3.96)!
-    g_trim.add_box(U_WP_N, U_WP_N + 0.52, V_WP_M, V_WP_M + 0.56, Z_1F, 3.96, "ADDL_Limestone")
-    g_trim.add_box(U_WP_N, U_WP_N + 0.52, V_WP_N - 0.56, V_WP_N, Z_1F, 3.96, "ADDL_Limestone")
+    # Brick Entry Loggia Piers supporting 2F Overhang at U = U_WP_N (-19.84), stopping cleanly under soffit (Z=3.96)!
+    g_trim.add_box(U_WP_N, U_WP_N + 0.52, V_WP_M, V_WP_M + 0.56, Z_1F, 3.96, "ADDL_Brick")
+    g_trim.add_box(U_WP_N, U_WP_N + 0.52, V_WP_N - 0.56, V_WP_N, Z_1F, 3.96, "ADDL_Brick")
     # Loggia soffit & bronze-trimmed fascia band (strictly below 2F slab Z_1C=4.10 -> ZERO overlap w/ 2F floor!)
     g_trim.add_box(U_WP_N, U_WP_S, V_WP_M, V_WP_N, 3.96, Z_1C - 0.010, "ADDL_Limestone", {"D": "ADDL_CeilingTile"})
     # Exterior loggia recessed downlights (2 fixtures!)
@@ -1012,16 +1012,17 @@ def build_exterior(g_shell: MeshGroup, g_trim: MeshGroup, g_roof: MeshGroup,
     _ext_wall("V", U_WP_N, V_WP_M, V_WP_N, Z_2F, Z_WING_PAR, ops, "W")
     for sa, sb, za, zb in ops:
         add_window_unit(g_trim, g_glass, "V", U_WP_N, -1, sa, sb, za, zb, panes=2, transom_z=zb - 0.48)
-    # Limestone signage frieze band across West Entry Pavilion (Z = 4.52..5.76, projects 30 mm cleanly proud of brick!)
-    g_trim.add_box(U_WP_N - 0.032, U_WP_N, V_WP_M + 0.04, V_WP_N - 0.04, 4.52, 5.76, "ADDL_Limestone")
-    # Smooth 3D Dimensional Signage (converted from built-in font to mesh, font datablock purged!)
-    add_3d_text_to_group(g_sign, "PURDUE UNIVERSITY", U_WP_N - 0.048, v_ec, 5.56, "W", size=0.145, depth=0.020, mat="ADDL_PurdueGold")
-    add_3d_text_to_group(g_sign, "WILLIE M. REED  ADDL", U_WP_N - 0.056, v_ec, 5.20, "W", size=0.35, depth=0.030, mat="ADDL_BronzeAnod")
-    add_3d_text_to_group(g_sign, "ANIMAL DISEASE DIAGNOSTIC LABORATORY", U_WP_N - 0.052, v_ec, 4.78, "W", size=0.215, depth=0.024, mat="ADDL_BronzeAnod")
-    # Crisp dark-bronze architectural address plaque squarely centered on South entry pier (0.46 m wide inside 0.56 m pier!)
-    g_trim.add_box(U_WP_N - 0.022, U_WP_N - 0.004, V_WP_M + 0.05, V_WP_M + 0.51, 2.14, 2.58, "ADDL_BronzeAnod")
-    add_3d_text_to_group(g_sign, "406", U_WP_N - 0.034, V_WP_M + 0.28, 2.43, "W", size=0.14, depth=0.014, mat="ADDL_PurdueGold")
-    add_3d_text_to_group(g_sign, "S. UNIVERSITY ST.", U_WP_N - 0.032, V_WP_M + 0.28, 2.24, "W", size=0.036, depth=0.010, mat="ADDL_PurdueGold")
+    # Photo review. The west entry has a shallow dark cap, pale lintel and brick piers.
+    x, a, b = U_WP_N, V_WP_M, V_WP_N
+    g_trim.add_box(x - 0.32, x, a - 0.06, b + 0.06, 3.96, 4.38, "ADDL_Limestone")
+    g_trim.add_box(x - 0.40, x, a - 0.12, b + 0.12, 4.38, 4.47, "ADDL_BronzeAnod")
+    g_trim.add_box(x - 0.61, x, a - 0.22, b + 0.22, 4.47, 4.60, "ADDL_BronzeAnod")
+    g_trim.add_sloped_ramp_u(x - 0.61, x, a - 0.22, b + 0.22, 4.60, 4.63, 5.03, "ADDL_Canopy")
+    for k in range(1, 34):
+        v = a - 0.22 + (b - a + 0.44) * k / 34
+        g_trim.add_sloped_bar_u(x - 0.61, 4.63, x, 5.03, v - 0.009, v + 0.009, 0.025, "ADDL_BronzeAnod")
+    g_trim.add_box(x - 0.025, x, a + 0.045, a + 0.515, 1.32, 1.68, "ADDL_Limestone")
+    add_3d_text_to_group(g_sign, "406", x - 0.035, a + 0.28, 1.50, "W", size=0.12, depth=0.012, mat="ADDL_BronzeAnod")
 
     # West Pavilion North & Step Walls
     _ext_wall("U", V_WP_N - WALL_T, U_WP_S + WALL_T, U_W, Z_1F, Z_1C, [], "N")

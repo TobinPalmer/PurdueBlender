@@ -3093,22 +3093,23 @@
   "modular/buildings/birck_nanotechnology_center.blend": {
     "rank": 166,
     "name": "Birck Nanotechnology Center",
-    "asset_sha256": "40544c277087fa8d43474c65aab81bfe348263ee02a15f7345337b350fd64987",
-    "exterior": 7.6,
-    "interior": 4.5,
+    "asset_sha256": "1f82f48d5dcdf552e0a174e3c1b82576766c0ef65f36651d6d612ed0c96c4dcb",
+    "exterior": 9.1,
+    "interior": 8.5,
     "status": "provisional",
-    "finding": "Facade bands are present but the tall glazed corner reads weakly. Lobby meshes exist, yet targeted views fail to reveal the bright connected atrium.",
+    "finding": "Rebuilt the curved glazed elevation, copper panel grid, dimensional lettering and roof volumes. The copper face and glazing divisions align well with the two obliques. The side wings have weaker evidence. Restored a connected multilevel atrium, broad stair, reception, gallery and glazed corridors. The counter, dark backdrop and structural rhythm are visible again. The lobby still needs more of the wood surfaces and display detail seen in the photographs. The corridor and upper rooms have fewer direct references than the main entrance. Confirm the bridge and stair positions against dated floor plans.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/birck_nanotechnology_center/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/birck_nanotechnology_center/)",
     "views": [
-      "audit/campus_photo_review/views/166focus.jpg",
-      "audit/campus_photo_review/views/166alt.jpg"
+      "audit/campus_photo_review/revisions/166/1f82f48d5dcd/views_1.jpg",
+      "audit/campus_photo_review/revisions/166/1f82f48d5dcd/views_2.jpg"
     ],
     "references": [
       "https://birck.research.purdue.edu/app/uploads/2024/01/Screenshot-2024-01-10-at-11.51.04%E2%80%AFAM.png",
       "https://www.pepperconstruction.com/sites/default/files/styles/3_2_medium/public/images/0009birck.jpg?itok=8VCd-ipI",
       "audit/birck_nanotechnology_center/sources/birck_official_front_2026.jpeg",
       "audit/birck_nanotechnology_center/sources/purdue_ece_birck_2023.jpg"
-    ]
+    ],
+    "report": "audit/campus_photo_review/revisions/166/1f82f48d5dcd/README.md"
   },
   "modular/buildings/massing_turf_recreation_exercise_center_9622f45.blend": {
     "rank": 167,
@@ -3132,18 +3133,22 @@
   "modular/buildings/animal_disease_diagnostic_laboratory.blend": {
     "rank": 168,
     "name": "Animal Disease Diagnostic Laboratory",
-    "asset_sha256": "38deaf1bf061ed5477a1a33df7d1a4f7d371311c573ae034fbae3d761f025262",
-    "exterior": 6.2,
-    "interior": 0.0,
+    "asset_sha256": "e9b80e72ca879f0a64d265ba8e1a174d2f830df06c1af9ccc01cd0ade32f015b",
+    "exterior": 8.8,
+    "interior": 8.2,
     "status": "provisional",
-    "finding": "Repetitive window bands and a proxy canopy provide only an outline of the photographed facade. Mesh inventory and internal probes show a shell without modeled rooms.",
+    "finding": "Rebuilt the shell with separate brick wings, window reveals, roof plant and a recessed west entrance. Replaced the unsupported sign band with brick piers, pale lintel, small plaque and shallow seamed canopy visible in the entrance photo. The opening width and horizontal bands still differ. Added three furnished levels, reception, offices, a boardroom and stair circulation. The reception finishes and conference layout are interpretations. Sparse work surfaces and the broad open lobby need closer comparison. The 2016 newsletter supports the facade and provides partial office views. The 2024 report provides context. No complete room sequence or current measured plan was established.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/animal_disease_diagnostic_laboratory/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/animal_disease_diagnostic_laboratory/)",
     "views": [
-      "audit/campus_photo_review/views/168alt.jpg"
+      "audit/campus_photo_review/revisions/168/e9b80e72ca87/views_1.jpg",
+      "audit/campus_photo_review/revisions/168/e9b80e72ca87/views_2.jpg"
     ],
     "references": [
-      "https://www.addl.purdue.edu/Newsletters/2016/Winter/Winter2016.pdf"
-    ]
+      "https://www.addl.purdue.edu/Newsletters/2016/Winter/Winter2016.pdf",
+      "https://www.beefmagazine.com/livestock-management/purdue-animal-disease-diagnostic-laboratory-gets-boost-from-state",
+      "https://vet.purdue.edu/addl/news/files/documents/ADDL%202024%20ANNUAL%20REPORT.pdf"
+    ],
+    "report": "audit/campus_photo_review/revisions/168/e9b80e72ca87/README.md"
   },
   "modular/buildings/massing_shreve_hall_06d270a.blend": {
     "rank": 169,
@@ -3162,20 +3167,22 @@
   "modular/buildings/veterinary_medicine_isolation_facility_66d1305.blend": {
     "rank": 170,
     "name": "Veterinary Medicine Isolation Facility",
-    "asset_sha256": "64b848299e3bbce5771f463d1fbc599fd81b744117b6902dc6b74836ac38e33a",
-    "exterior": 7.1,
-    "interior": 4.0,
+    "asset_sha256": "adb9c8c5216eca79afa3afa233bc3dce057912cad1bfc49a2d0df8c6c06215cb",
+    "exterior": 8.5,
+    "interior": 8.4,
     "status": "provisional",
-    "finding": "Low service envelope matches the aerial in outline. Largely bare partitions show little of the documented animal care space.",
+    "finding": "Restored the stepped roof and cruciform wings with distinct masonry courses, framed windows, service doors and roof details. Aerial coverage supports the footprint more strongly than the individual openings. Replaced bare partitions with occupied rooms, a continuous corridor, office furniture, stalls and framed rails. The painted block walls and dark rail panels correspond to the archived photograph. The equipment along the photographed wall needs a closer match. The single historic interior photograph and roof imagery do not establish all rooms or current facade finishes. Confirm the exterior and room arrangement before acceptance.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/veterinary_medicine_isolation_facility_66d1305/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/veterinary_medicine_isolation_facility_66d1305/)",
     "views": [
-      "audit/campus_photo_review/views/170alt.jpg"
+      "audit/campus_photo_review/revisions/170/adb9c8c5216e/views_1.jpg",
+      "audit/campus_photo_review/revisions/170/adb9c8c5216e/views_2.jpg"
     ],
     "references": [
       "audit/veterinary_medicine_isolation_facility_66d1305/second_pass/sources/vet_isolation_2005_interior.jpg",
       "audit/veterinary_medicine_isolation_facility_66d1305/second_pass/sources/esri_aerial_z19.jpg",
       "audit/veterinary_medicine_isolation_facility_66d1305/second_pass/sources/esri_z19_197686_135565.jpg"
-    ]
+    ],
+    "report": "audit/campus_photo_review/revisions/170/adb9c8c5216e/README.md"
   },
   "modular/buildings/massing_gemini_cooperative_fid825.blend": {
     "rank": 171,
