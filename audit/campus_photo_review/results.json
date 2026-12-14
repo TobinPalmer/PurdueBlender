@@ -1406,21 +1406,31 @@
   "modular/buildings/kappa_delta.blend": {
     "rank": 62,
     "name": "Kappa Delta",
-    "asset_sha256": "e09f784b2a47519da55935c58de3a86b14bf55b8cec6de6abe15057d2f6d644c",
-    "exterior": 8.8,
-    "interior": 8.0,
+    "asset_sha256": "bd284c7e2f6b1dee45b0b7ad4518dd95d6e095ca166b42033650abca7934fb5b",
+    "exterior": 9.1,
+    "interior": 9.0,
     "status": "official",
-    "finding": "Entrance lettering and roof equipment are developed. The dark lounge and modest trim differ from the bright furnished photo.",
+    "finding": "Street imagery supports the paired gables, pale brick, contrasting dark window grids and recessed glazed entrance. The close view resolves the sign, paired lanterns and ramp. Plantings are angular and rear details less certain. The foyer now has white spindles against dark rails, a bright chandelier and central floral display. The parlor reads as a pale seating group with flanking lamps around the mantel. The gallery return is too square and the parlor has more green and fewer side tables than photographed. The architect views best cover the foyer, dining and sitting rooms. Bedroom and service finishes remain estimates.",
     "previous": "[9.08/10 ext · 9.04/10 int (solo)](audit/grade9/62.md) · [Earlier review](audit/kappa_delta/second_pass/review_r01/result.json)",
     "views": [
-      "audit/grade9/62.jpg"
+      "audit/campus_photo_review/revisions/62/bd284c7e2f6b/views_1.jpg",
+      "audit/campus_photo_review/revisions/62/bd284c7e2f6b/views_2.jpg",
+      "audit/campus_photo_review/revisions/62/bd284c7e2f6b/views_3.jpg",
+      "audit/campus_photo_review/revisions/62/bd284c7e2f6b/views_4.jpg",
+      "audit/campus_photo_review/revisions/62/bd284c7e2f6b/section.jpg"
     ],
     "references": [
       "audit/kappa_delta/second_pass/sources/lanz_central_roof_well_hvac.jpg",
       "audit/kappa_delta/second_pass/sources/int_ww_01_f1_foyer_grand_stair_elevator.jpg",
       "audit/kappa_delta/second_pass/sources/int_ww_02_f1_formal_living_parlor_fireplace.jpg",
-      "audit/kappa_delta/second_pass/sources/sv_2026_351nw_se_parking_raking.jpg"
-    ]
+      "audit/kappa_delta/second_pass/sources/sv_2026_351nw_se_parking_raking.jpg",
+      "audit/kappa_delta/second_pass/sources/int_ww_09_10_05_f1_director_suite_and_ada_bath.jpg",
+      "audit/kappa_delta/second_pass/sources/sv_2026_372nw_fowler_east.jpg",
+      "audit/kappa_delta/second_pass/sources/sv_2026_372nw_nw_pavilion_frontal.jpg",
+      "audit/kappa_delta/sources/architect_images/358_Northwestern_Avenue-6.jpg",
+      "research/second_pass/buildings/kappa_delta/sources/streetview/372_northwestern_p96xZR5Qx7JJ1MCKPoKlpQ_yaw0.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/62/bd284c7e2f6b/README.md"
   },
   "modular/buildings/telecommunications_building_tel_8dfaccf.blend": {
     "rank": 63,

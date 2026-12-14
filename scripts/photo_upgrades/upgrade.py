@@ -3092,6 +3092,50 @@ elif rank == "95":
         box(x,23.089,1.928,.106,.105,3.845,"walnut")
         for z in (.46,2.024,3.58):
             box(x,23.088,z,.143,.144,.046,"steel")
+elif rank == "62":
+    frame(0,0,-math.degrees(math.atan2(.77350129,.63379473)))
+    # White balusters against the existing dark rails in the foyer photograph.
+    for label in ("F1 Balusters","F2 Gallery spindles"):
+        obj=bpy.data.objects[label]
+        obj.data.materials[0]=mesh.materials[finish_slot("paper")]
+    for k in range(48):
+        box(-7.152+.137*k,-3.251,6.122,.027,.03,.985,"paper")
+    # Gold chandelier drops and flower cluster on the central pedestal.
+    for j in range(10):
+        a=j*math.tau/10
+        p=pose @ Matrix.Translation((-3.21+.14*math.cos(a),-7.75+.14*math.sin(a),2.421+.054*(j%3)))
+        idx=finish_slot("paper" if j%4 else "cream")
+        verts=bmesh.ops.create_icosphere(bm,subdivisions=2,radius=.108,matrix=p)["verts"]
+        for v in verts:
+            for f in v.link_faces:
+                f.material_index=idx
+    for k in range(12):
+        a=k*math.pi/6
+        x,y=-3.18+.52*math.cos(a),-7.3+.52*math.sin(a)
+        box(x,y,5.569,.034,.034,.424,"gold")
+        box(x,y,5.358,.069,.069,.125,"paper",radius=.032)
+    # Side lamps and white framed panels on either side of the parlor fireplace.
+    for x in (3.52,6.28):
+        box(x,-3.465,1.392,.086,.086,.724,"gold")
+        box(x,-3.465,1.059,.436,.422,.052,"walnut")
+        box(x,-3.465,1.794,.496,.49,.056,"cream",radius=.022)
+        box(x,-3.465,2.127,.043,.043,.61,"gold")
+        box(x,-3.465,2.474,.394,.389,.386,"paper",radius=.063)
+    for x in (4.13,5.67):
+        box(x,-2.86,3.18,.116,.073,.548,"gold")
+        box(x,-2.929,3.26,.15,.104,.293,"cream",radius=.039)
+    for j,(x,y,z,power,size) in enumerate(((-3.5,-7.31,7.87,740,4.2),
+              (-3.08,-4.76,5.23,385,3.3),(4.54,-7.15,4.96,535,4.4),
+              (4.6,-4.04,4.94,274,2.8),(-11.41,-7.2,11.97,300,3.0))):
+        key="KD ceiling illumination "+str(j)
+        if key in collection.objects:
+            bpy.data.objects.remove(collection.objects[key],do_unlink=True)
+        area=bpy.data.lights.new(key,"AREA")
+        area.energy,area.size=power,size
+        ob=bpy.data.objects.new(key,area)
+        collection.objects.link(ob)
+        ob.location=pose @ Vector((x,y,z))
+        ob.visible_camera=False
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
