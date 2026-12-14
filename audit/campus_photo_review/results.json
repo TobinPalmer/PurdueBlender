@@ -2450,21 +2450,31 @@
   "modular/buildings/massing_house_301841251_8a9a05b.blend": {
     "rank": 98,
     "name": "Acacia",
-    "asset_sha256": "ce96d7d6f0446eeb280be5bd43a7ab900b825b83d841f4cd4d624104d1492498",
-    "exterior": 8.2,
-    "interior": 8.4,
+    "asset_sha256": "d11f42a8ad2f49ff9a28b618f1b08c9b82e8962c1c131d0999855f7f5b8b0a63",
+    "exterior": 9.2,
+    "interior": 9.0,
     "status": "official",
-    "finding": "Gabled brick house is recognizable. The photographed entry arch and dark trim read weakly. Lounge and inset floor crest add identity.",
+    "finding": "Porch images show a shallow arch with gold letters between two brick piers. Both sconces now show their lenses. The renovation photograph supports the gable framing, brick tower and dormer spacing. The door sidelights and landscaping remain simplified. The chapter photograph shows a deep red timber stair against pale walls and tile. Paired balusters, capped posts and the sloped handrail now follow that profile. The floor crest, library fireplace, sunroom piano and study areas distinguish the rooms. The upper landing still has a lighter rail than the main stair. The atrium photograph establishes the stair finish and proportions. The study concept and historical images do not fix current furniture locations or the layout of every upper room.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_house_301841251_8a9a05b/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841251_8a9a05b/)",
     "views": [
-      "finished_buildings/massing_house_301841251_8a9a05b/"
+      "audit/campus_photo_review/revisions/98/d11f42a8ad2f/views_1.jpg",
+      "audit/campus_photo_review/revisions/98/d11f42a8ad2f/views_2.jpg",
+      "audit/campus_photo_review/revisions/98/d11f42a8ad2f/views_3.jpg",
+      "audit/campus_photo_review/revisions/98/d11f42a8ad2f/views_4.jpg",
+      "audit/campus_photo_review/revisions/98/d11f42a8ad2f/views_5.jpg",
+      "audit/campus_photo_review/revisions/98/d11f42a8ad2f/section.jpg"
     ],
     "references": [
       "audit/massing_house_301841251_8a9a05b/second_pass/sources/acacia_front_porch.jpg",
       "audit/massing_house_301841251_8a9a05b/second_pass/sources/ndhm_acacia_heatmap.png",
       "audit/massing_house_301841251_8a9a05b/second_pass/sources/sv_01_se_alley_wide.jpg",
-      "audit/massing_house_301841251_8a9a05b/second_pass/sources/sv_04_waldron_sw_wide.jpg"
-    ]
+      "audit/massing_house_301841251_8a9a05b/second_pass/sources/sv_04_waldron_sw_wide.jpg",
+      "audit/massing_house_301841251_8a9a05b/second_pass/sources/s03_rlturner_2024_daylight_nw_oblique.jpg",
+      "audit/massing_house_301841251_8a9a05b/second_pass/sources/s08_debris_1960_movein_and_2005_corner_sign.jpg",
+      "audit/massing_house_301841251_8a9a05b/second_pass/sources/s20_purdueacacia_2025_lobby_atrium_grand_staircase.jpg",
+      "audit/massing_house_301841251_8a9a05b/second_pass/sources/s24_purdueacacia_sun_room_quoins_and_study_room_concept.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/98/d11f42a8ad2f/README.md"
   },
   "modular/buildings/house_301838781_891384f.blend": {
     "rank": 99,

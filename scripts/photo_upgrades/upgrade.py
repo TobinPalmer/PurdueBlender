@@ -4867,6 +4867,33 @@ elif rank=="51":
     for j in range(-5,6):
         box(326.09,92.48+j*.078,1.195,.035,.032,.66,"oak")
     box(326.105,92.48,1.625,.047,.49,.094,"gold")
+elif rank=="98":
+    # Follow the slight rotation of the original foyer and stair.
+    frame(-1.443,-3.558,.88)
+    palette.update(cherry="512127", cherry_light="783d35", amber="ffda84")
+    box(1.90,0,3.407,5.1,.116,.108,"cherry",tilt=-40.37)
+    for j in range(14):
+        z=1.081+j*3/13
+        x=j*.2715
+        box(x+.14,-.036,z+.009,.297,.085,.036,"cherry_light")
+        for dx in (0,.136):
+            h=.69+.85*dx
+            box(x+dx,0,z+h/2,.049,.049,h,"cherry")
+            for u,w in ((.16,.076),(.27,.066),(.47,.081),(.77,.069)):
+                box(x+dx,0,z+u*h,w,w,.058,"cherry_light",angle=45)
+    for x,z in ((0,1.081),(3.8,4.08)):
+        box(x,0,z+.42,.155,.155,1.31,"cherry")
+        for dz,w,h in ((.07,.2,.13),(.94,.205,.082),(1.03,.173,.08),(1.103,.113,.076)):
+            box(x,0,z+dz,w,w,h,"cherry_light")
+    # Pier-mounted porch sconces, with an inset warm lens and dark cap.
+    frame(-6.464,-5.463,.88)
+    for side in (-1,1):
+        y=2.55*side
+        box(-.057,y,2.715,.135,.15,.245,"amber")
+        for z in (2.582,2.85):
+            box(-.057,y,z,.177,.195,.038,"coal")
+        for s in (-1,1):
+            box(-.124,y+.072*s,2.715,.021,.019,.258,"coal")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
