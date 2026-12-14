@@ -4803,6 +4803,30 @@ elif rank=="103":
         for j in range(4):
             box(4.525,y+.085+j*.06,.96,.032,.031,.028,"coal")
         box(4.551,y+.243,.536,.067,.055,.172,"cream",radius=.018)
+elif rank=="47":
+    frame()
+    palette.update(leatherST="672b23",oakST="885832",leafST="659142")
+    # Recessed north steps. Low flower tubs flank the rails in the WBAA view.
+    for x in (-3.12,1.94):
+        box(x,31.927,.216,.653,.626,.432,"coal",radius=.067)
+        box(x,31.927,.438,.709,.685,.09,"steel",radius=.033)
+        for k in range(12):
+            a=math.tau*k/12
+            u,v=x+.261*math.cos(a),31.927+.261*math.sin(a)
+            box(u,v,.575,.213,.091,.312,("moss","leafST")[k%2],30*k,radius=.042,tilt=32)
+            box(u,v,.736+.034*math.sin(3*a),.09,.091,.083,("gold","rust","cream")[k%3],30*k,radius=.04)
+    # Racks and hymnals fixed to the backs of the two banks of oak pews.
+    for x in [10.2-1.1*j for j in range(11)]+[-4.5-1.12*j for j in range(5)]:
+        for y in (7.95,14.75):
+            for side in (-1,1):
+                v=y+.938*side
+                box(x-.312,v,.756,.15,1.362,.038,"oakST")
+                box(x-.38,v,.816,.026,1.362,.097,"oakST")
+                for j in range(4):
+                    u=v-.496+j*.326
+                    box(x-.291,u,.892,.065,.185,.235,"leatherST",radius=.008)
+                    box(x-.291,u,1.011,.051,.17,.007,"paper")
+                    box(x-.326,u,.947,.005,.074,.013,"gold")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

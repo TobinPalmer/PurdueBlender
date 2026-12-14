@@ -1182,21 +1182,33 @@
   "modular/buildings/st_thomas_aquinas_5535390.blend": {
     "rank": 47,
     "name": "St. Thomas Aquinas Center",
-    "asset_sha256": "bec763bb83cad7ca7cc8896d91bea9c31d6ae8946159b775c590feff781783d1",
-    "exterior": 8.9,
-    "interior": 8.2,
+    "asset_sha256": "15736690fabde617bb7987b616cf01d97bc9b1ffcb1de4e69ed6de859a9c4779",
+    "exterior": 9.1,
+    "interior": 8.8,
     "status": "official",
-    "finding": "Church mass and tower are recognizable. Hall tables are developed, with limited chancel evidence.",
+    "finding": "Home of Purdue and WBAA show a recessed entry, adjacent tower, perforated stone screen and a long brick wall with parish lettering. The entrance planters now flank the steps. The banner visible in one image is absent and the hedges are simplified. The nave has a clear central aisle, rear organ and colored windows on both sides of the altar. The parish renewal description also identifies the western windows and upper glazing. The new book racks and hymnals give scale to the pews. Pane patterns and secondary-room finishes remain approximate. The architect publication covers an earlier phase. The parish project description documents later changes, but photographs do not fully establish the current altar arrangement or classroom furnishings.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/st_thomas_aquinas_5535390/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/st_thomas_aquinas_5535390/)",
     "views": [
-      "audit/campus_photo_review/views/47.jpg"
+      "audit/campus_photo_review/revisions/47/15736690fabd/views_1.jpg",
+      "audit/campus_photo_review/revisions/47/15736690fabd/views_2.jpg",
+      "audit/campus_photo_review/revisions/47/15736690fabd/views_3.jpg",
+      "audit/campus_photo_review/revisions/47/15736690fabd/views_4.jpg",
+      "audit/campus_photo_review/revisions/47/15736690fabd/views_5.jpg",
+      "audit/campus_photo_review/revisions/47/15736690fabd/section.jpg"
     ],
     "references": [
       "audit/st_thomas_aquinas_5535390/second_pass/sources/homeofpurdue_exterior_2020.jpg",
       "audit/st_thomas_aquinas_5535390/second_pass/sources/indiana_architect_p-13.png",
       "research/second_pass/buildings/st_thomas_aquinas_5535390/sources/homeofpurdue_exterior_2020.jpg",
-      "research/second_pass/buildings/st_thomas_aquinas_5535390/sources/indiana_architect_p-13.png"
-    ]
+      "research/second_pass/buildings/st_thomas_aquinas_5535390/sources/indiana_architect_p-13.png",
+      "audit/st_thomas_aquinas_5535390/second_pass/sources/pinola_photo_2025-01-03.jpg",
+      "audit/st_thomas_aquinas_5535390/second_pass/sources/wbaa_exterior_2017.jpg",
+      "research/second_pass/buildings/st_thomas_aquinas_5535390/sources/indiana_2023_ortho_st_thomas.jpg",
+      "research/second_pass/buildings/st_thomas_aquinas_5535390/sources/pinola_photo_2025-01-03.jpg",
+      "research/second_pass/buildings/st_thomas_aquinas_5535390/sources/wbaa_exterior_2017.jpg",
+      "https://boilercatholics.org/project-renewal"
+    ],
+    "report": "audit/campus_photo_review/revisions/47/15736690fabd/README.md"
   },
   "modular/buildings/native_american_educational_and_cultural_center_nacc.blend": {
     "rank": 48,

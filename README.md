@@ -107,7 +107,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 44 | [Ralph & Bettye Bailey Hall (BALY)](modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend) | Rossen | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/44/9931d8663f18/README.md) · official |
 | 45 | [Krannert Building](modular/buildings/krannert_building.blend) | Tobin | [9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/45/667f1c7a28fd/README.md) · official |
 | 46 | [Triangle](modular/buildings/massing_triangle_fraternity_8477ad9.blend) | Rossen | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-46) · official |
-| 47 | [St. Thomas Aquinas Center](modular/buildings/st_thomas_aquinas_5535390.blend) | Tobin | [8.9/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-47) · official |
+| 47 | [St. Thomas Aquinas Center](modular/buildings/st_thomas_aquinas_5535390.blend) | Tobin | [9.1/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/47/15736690fabd/README.md) · official |
 | 48 | [Native American Educational and Cultural Center](modular/buildings/native_american_educational_and_cultural_center_nacc.blend) | Rossen | [9.0/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-48) · official |
 | 49 | [Pi Kappa Phi (Omega)](modular/buildings/pi_kappa_phi_50e4645.blend) | Tobin | [9.0/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-49) · official |
 | 50 | [Johnson Hall of Nursing (JNSN)](modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend) | Rossen | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/50/9b2278d4687e/README.md) · official |
