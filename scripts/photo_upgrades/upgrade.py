@@ -5116,6 +5116,87 @@ elif rank=="142":
         for j in (0,3,6):
             box(x,10.594+.3*j,1.694-.193*j,.045,.045,.91,"coal")
         box(x,11.493,1.579,2.34,.054,.056,"coal",angle=90,tilt=32.76)
+elif rank=="145":
+    frame(392.0808,-579.3571,.5828)
+    palette.update(espresso="52342d",cedar="aa744b",poppy="d43931",midnight="18323c")
+    # The upgraded study lounge has a deep teal ceiling and walnut portals.
+    room=bpy.data.objects["CE_Int_L4_Clubhouse"]
+    for old,new in (("CE_Clubhouse_TealCeil","midnight"),("CE_Sofa_VelvetBrown","espresso"),
+                    ("CE_Chair_Cognac","walnut"),("CE_Wood_Walnut","walnut")):
+        idx=room.data.materials.find(old)
+        if idx>=0:
+            room.data.materials[idx]=mesh.materials[finish_slot(new)]
+    for y in (49.8,53.8,57.8,61.8):
+        for side in (-1,1):
+            box(32.08,y+side*1.302,11.277,.09,.065,2.414,"steel")
+            box(32.10,y+side*1.638,11.273,.04,.59,2.407,"walnut")
+        box(32.046,y,12.465,.115,2.679,.077,"steel")
+        box(32.019,y,12.779,.053,3.995,.513,"walnut")
+        for z in (12.81,12.928):
+            box(31.987,y,z,.021,3.998,.018,"gold")
+        for dx in (-.685,.685):
+            journal(36.3+dx,y,10.821,"navy",11)
+            box(36.3+dx,y-.28,10.841,.39,.24,.041,"steel")
+            box(36.3+dx,y-.155,10.976,.39,.025,.253,"coal")
+    # Slatted screens along the outdoor seating and the grill.
+    for j in range(20):
+        box(6.32,28.82,10.271+.095*j,5.33,.045,.044,"cedar")
+    for x in (3.69,6.32,8.95):
+        box(x,28.87,11.155,.062,.053,2.12,"coal")
+    for x in (4.11,9.43):
+        box(x,27.75,11.69,.067,.068,3.181,"coal")
+        for j in range(10):
+            a=(j+.5)*math.pi/10
+            box(x+.3-.3*math.cos(a),27.75,13.28+.3*math.sin(a),
+                .104,.041,.041,"coal",tilt=math.degrees(a)-90)
+        for j in range(4):
+            box(x+.6,27.75,13.27-j*.034,.079+.077*j,.079+.077*j,.037,"coal")
+        box(x+.6,27.75,13.134,.225,.225,.033,"gold")
+    # Corner apartment bedding and desk, based on the operator gallery.
+    box(8.347,2.998,14.202,1.506,1.338,.051,"poppy")
+    for x in (7.608,9.086):
+        box(x,2.998,14.024,.035,1.338,.35,"poppy")
+    for x in (7.874,8.347,8.82):
+        for y in (2.561,3.018,3.475):
+            box(x,y,14.232,.311,.103,.012,"paper")
+            box(x,y,14.234,.103,.309,.013,"paper")
+    for j in range(3):
+        box(8.01+j*.333,2.189,14.348,.314,.173,.339,
+            ("sky","rust","navy")[j],j*7-6,radius=.044)
+    journal(7.959,4.157,14.311,"rust",7)
+    lamp(8.763,4.214,14.312)
+    for j in range(3):
+        journal(3.36,3.81,13.981+j*.032,("rust","navy","teal")[j],j*8)
+    # Towel shelving and vanity accessories in the photographed unit type.
+    for z in (14.86,15.19,15.52):
+        box(10.19,4.789,z,.477,.343,.031,"oak")
+        for j in range(3):
+            box(10.20,4.79,z+.055+j*.067,.363,.249,.069,
+                ("cream","rust","paper")[j],radius=.021)
+    for x in (9.961,10.427):
+        box(x,4.794,15.195,.029,.338,.717,"walnut")
+    for x,col,h in ((8.797,"sky",.154),(8.95,"cream",.125),(9.699,"navy",.175)):
+        box(x,4.882,14.453+h/2,.077,.079,h,col,radius=.012)
+        box(x,4.882,14.468+h,.039,.038,.032,"steel")
+    for j in range(4):
+        box(9.437,5.893,13.592+j*.002,1.1-j*.104,.58-j*.104,.003,
+            "teal" if j%2==0 else "cream")
+    for x in (2.507,3.433):
+        box(x,5.412,14.481,.482,.335,.019,"walnut")
+        box(x,5.412,14.508,.267,.263,.036,"paper",radius=.017)
+        box(x+.184,5.401,14.494,.018,.215,.009,"steel")
+    box(4.379,6.94,14.608,.18,.176,.245,"coal",radius=.021)
+    for j in range(4):
+        box(4.326+.034*j,6.94,14.817,.018,.021,.266,"oak",tilt=j*9-13)
+    for x in (26.0,27.43):
+        journal(x,56.55,10.506,"navy",15)
+    for x in (29.28,31.19):
+        box(x,64.211,11.737,1.719,.084,2.789,"walnut")
+        box(x,64.143,11.74,1.475,.067,2.518,"steel")
+        box(x,64.074,12.88,1.403,.178,.137,"espresso")
+        for j in range(13):
+            h=.198+.21*math.cos(j*.86)**2
+            box(x+.098*(j-6),64.045,12.812-h/2,.092,.067,h,"moss",tilt=j%4*4-6)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

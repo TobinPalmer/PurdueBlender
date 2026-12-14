@@ -3705,21 +3705,42 @@
   "modular/buildings/campus_edge_343e3d8.blend": {
     "rank": 145,
     "name": "Campus Edge",
-    "asset_sha256": "9cd877986e70295aadee6648d032a3182c37eba9a9146340dc53cce42559bd25",
-    "exterior": 8.8,
-    "interior": 8.2,
+    "asset_sha256": "3385cd9219638c15b139bb074134d5bc7ef9b9a501e05c81bd5093103759edde",
+    "exterior": 9.2,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Courtyard cuts and color blocks align. Lounge groups read well but the terrace and details are less evident.",
+    "finding": "The operator street photo confirms the dark metal panels, brick verticals, gold soffit and projecting corner window stack. The Pierce elevation shows the raised pool opening and two separate courts. The modeled retail glazing and planting are less detailed than the street views. The upgraded study lounge now has framed study pods, dark ceiling trim, tall panels and greenery. The grill screen and curved lamps sit next to the ping-pong table. The gallery also supports the bright red patterned bed, vanity storage and study desk in the sample unit. The fitness room and outdoor seating remain less densely furnished. The operator shows several apartment types and renovation dates. The modeled bedroom, kitchen and bathroom combine photographed details without establishing that those rooms share one exact floor plan.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/campus_edge_343e3d8/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/campus_edge_343e3d8/)",
     "views": [
-      "audit/campus_photo_review/views/145.jpg"
+      "audit/campus_photo_review/revisions/145/3385cd921963/views_1.jpg",
+      "audit/campus_photo_review/revisions/145/3385cd921963/views_2.jpg",
+      "audit/campus_photo_review/revisions/145/3385cd921963/views_3.jpg",
+      "audit/campus_photo_review/revisions/145/3385cd921963/views_4.jpg",
+      "audit/campus_photo_review/revisions/145/3385cd921963/views_5.jpg",
+      "audit/campus_photo_review/revisions/145/3385cd921963/section.jpg"
     ],
     "references": [
       "audit/campus_edge_343e3d8/sources/official_gallery_01.jpg",
       "audit/campus_edge_343e3d8/second_pass/sources/sv_01_sw_corner_pierce_wood.jpg",
       "audit/campus_edge_343e3d8/sources/official_gallery_10.jpg",
-      "audit/campus_edge_343e3d8/second_pass/sources/sv_07_se_corner_wood_st.jpg"
-    ]
+      "audit/campus_edge_343e3d8/second_pass/sources/sv_07_se_corner_wood_st.jpg",
+      "audit/campus_edge_343e3d8/second_pass/sources/orthophoto_uv_grid.png",
+      "audit/campus_edge_343e3d8/second_pass/sources/sv_07_se_corner_wood_st_2019.jpg",
+      "audit/campus_edge_343e3d8/sources/american_campus_official_exterior_2026.jpg",
+      "audit/campus_edge_343e3d8/sources/american_campus_official_secondary_exterior.jpg",
+      "audit/campus_edge_343e3d8/sources/official_gallery_05.jpg",
+      "audit/campus_edge_343e3d8/sources/official_gallery_11.jpg",
+      "https://www.americancampus.com/student-apartments/in/west-lafayette/campus-edge-on-pierce/",
+      "https://www.americancampus.com/getmedia/b4fea909-9406-468b-b5ff-581bcc2f876e/402_00_Upgrades-Gallery-Image-730x547-5-7-26.jpg",
+      "https://www.americancampus.com/getmedia/3d54750d-c932-4820-95ce-591864a3f4a2/402_01_Gallery_730x547.jpg",
+      "https://www.americancampus.com/getmedia/447d99e8-0285-493d-b26e-5112288f3e84/402_04_Gallery_730x547.jpg",
+      "https://www.americancampus.com/getmedia/480f3323-f554-43e2-aa5a-3ffe1105eb08/402_05_Gallery_730x547.jpg",
+      "https://www.americancampus.com/getmedia/607fed93-b18a-4cde-96f7-bac56b1a69fe/402_09_Gallery_730x547.jpg",
+      "https://www.americancampus.com/getmedia/227261e8-82a2-4aaa-b978-c60b5ba34559/402_11_Gallery_730x547.jpg",
+      "https://www.americancampus.com/getmedia/033b3c4a-c132-48c2-ab89-a36658409611/402_12_Gallery_730x547.jpg",
+      "https://www.americancampus.com/getmedia/91e9284d-5303-42e6-9e5f-18e6fdd12dc1/402_14_Gallery_730x547.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/145/3385cd921963/README.md"
   },
   "modular/buildings/herrick_laboratories_2138103.blend": {
     "rank": 146,
