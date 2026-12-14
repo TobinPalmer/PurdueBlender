@@ -2,76 +2,80 @@
   "method": "photo-v1",
   "reviewer": "Codex",
   "date": "2026-12-14",
-  "asset_sha256": "25ca4d6b33eb025c5ec42c0ac112ee0284c19ac6d7fa6770667ddffda8d314d3",
+  "asset_sha256": "2d51fb514585022586019f383f8b2be832c44c891b0e00b7a97d6fd990bfc058",
   "revision_hashes": [
     "e5b82ac7b94a03cf474e837697c8c03f34bf7771c9c18bd029a84c2463b551cc",
     "24ae18f7969c7091f648de7b8357980807a9e8b523c5dec6206b80e559bdef90",
     "4f0ad3ce1d3d4c5da2034dabd107398be10d533f07b188152520f23a21c0dcb2",
     "57db6202e1158b6dc1c9e8ba5c60c5f4da5f13661bfd8e76cffb25740fa7eaab",
     "2671eb049e9634cf29bd05a21cd903dab730d16f77f8543a19d4aedac6f31f6b",
-    "25ca4d6b33eb025c5ec42c0ac112ee0284c19ac6d7fa6770667ddffda8d314d3"
+    "25ca4d6b33eb025c5ec42c0ac112ee0284c19ac6d7fa6770667ddffda8d314d3",
+    "918f1d73167316656b9961b1d4a2bafb515f9e44dcf380cdeb5fa5e40ec32f99",
+    "f74fb9c3dcb02e2e7172c614d799c73b5bfb4f35e7d13184360e4766677d6f7e",
+    "ae95117830f09bfab7f7a906667cdcf7293723f215fbb3024e370b3d8a9c8d0c",
+    "2d51fb514585022586019f383f8b2be832c44c891b0e00b7a97d6fd990bfc058"
   ],
   "previous_provisional_scores": [
-    7.3,
-    7.3
+    7.7,
+    7.7
   ],
-  "exterior": 7.7,
-  "interior": 7.7,
+  "exterior": 8.7,
+  "interior": 8.3,
   "status": "provisional",
   "accepted": false,
   "criteria": {
     "Exterior": {
       "Openings": {
-        "points": 2.35,
+        "points": 2.6,
         "possible": 3,
-        "finding": "The corral and gait photos show a large glazed opening mixed with small windows. The revised opening restores that contrast. The remaining bays have an overly regular pitch."
+        "finding": "The corner frame turns continuously from the lobby door to the side. The service windows remain too uniform."
       },
       "Entrances": {
-        "points": 1.7,
+        "points": 2.2,
         "possible": 2.5,
-        "finding": "The arrival canopy and raised roof monitors are legible. The emergency pen gates and loading frontage are simplified."
+        "finding": "Entrance E, bench, bollards and roof monitor align with the reception image. The loading and pen frontage lacks equivalent detail."
       },
       "Proportions and roof": {
         "points": 1.8,
         "possible": 2,
-        "finding": "Three projecting wings and the low central roof follow the aerial. The east roof has a simplified profile."
+        "finding": "The three projecting wings follow GIS and the aerial. The east roof profile and plant layout remain schematic."
       },
       "Materials": {
-        "points": 1.15,
+        "points": 1.3,
         "possible": 1.5,
-        "finding": "Red metal seams, brick tones and overhangs read clearly. Brick detail and wall joints remain sparse."
+        "finding": "Louver blades, downpipes, masonry joints and window sills improve depth. Panel colors and reflections are approximate."
       },
       "Elevation consistency": {
-        "points": 0.7,
+        "points": 0.8,
         "possible": 1,
-        "finding": "The opposing views retain the U-shaped courts. The shared interior face is visible in the standalone reverse view."
+        "finding": "The front and corner agree in both views. Rear and shared faces have less photographic support."
       }
     },
     "Interior": {
       "Layout": {
-        "points": 2.2,
+        "points": 2.4,
         "possible": 3,
-        "finding": "The open breezeway and service aisle separate the ward rows. Their exact widths and reception route are inferred."
+        "finding": "Service aisles, stalls and breezeway have separate routes. Their widths and positions remain inferred."
       },
       "Distinctive rooms": {
-        "points": 2.05,
+        "points": 2.1,
         "possible": 2.5,
-        "finding": "There are 17 stall bays in three sizes and treatment frames. The imaging gantry is present, but its enclosure and the induction area remain schematic."
+        "finding": "Ward fronts, treatment rails, imaging and reception are distinct. The larger operating and induction spaces are simplified."
       },
       "Furniture": {
-        "points": 1.65,
+        "points": 1.7,
         "possible": 2,
-        "finding": "The rail, high teal doors, chair groups and stall grilles match the types shown. Hardware and treatment furniture repeat."
+        "finding": "Mobile carts, steel fittings, grilles and gantry are recognizable. Some stock fittings and fixtures still repeat."
       },
       "Finishes and lighting": {
-        "points": 1.1,
+        "points": 1.3,
         "possible": 1.5,
-        "finding": "Pale walls, timber backing and exposed fixtures reproduce the main color groups. Floor and ceiling textures are flat."
+        "finding": "White panels, gridded ceilings, pendant shades and timber backing follow the tour. The floor finish lacks texture."
       },
       "Walkthrough": {
-        "points": 0.7,
+        "points": 0.8,
         "possible": 1,
-        "finding": "Stall rows and central circulation are legible. The tour does not establish every connection between the wings."
+        "finding": "The different ward and breezeway views now read as separate spaces. Transitions to specialist rooms lack continuous coverage."
       }
     }
   },
@@ -92,7 +96,13 @@
     "equipment.jpg",
     "circulation.jpg",
     "treatment.jpg",
-    "specialty.jpg"
+    "specialty.jpg",
+    "approach.jpg",
+    "detail.jpg",
+    "waiting.jpg",
+    "fixtures.jpg",
+    "support.jpg",
+    "service.jpg"
   ],
   "sources": [
     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675201.009035433,4926893.706820749,-9675007.009035433,4927087.706820749&bboxSR=3857&imageSR=3857&size=500,500&format=jpg&f=image",
@@ -111,5 +121,6 @@
     "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=34",
     "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=35"
   ],
-  "limitations": "The first pass had a blocked treatment camera. The second pass corrected the camera and added exposed trusses, lights and service details. The third removed the duplicate shared facade. The fourth trimmed the two end returns and added door bars and a reception surround. The fifth pass added the corral glazing, imaging gantry, stall placards and masonry bands. The sixth enclosed the imaging bay."
+  "limitations": "Service-side opening positions and the arrangement of treatment areas remain inferred. The exterior pens, roof equipment and room-specific hardware still differ from the photographs.",
+  "changes": "Entrance E now wraps the corner with mullioned glazing, individual signs, a bench and bollards under a louvered ridge. The ward has silver mesh fronts and high windows opposite, while the breezeway has teal doors and overhead rails. The treatment frames, scanner, mobile furniture, ceiling panels and waiting area were reworked."
 }
