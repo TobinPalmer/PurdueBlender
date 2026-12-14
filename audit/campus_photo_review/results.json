@@ -5450,21 +5450,40 @@
   "modular/buildings/massing_house_301841603_654031c.blend": {
     "rank": 209,
     "name": "Alpha Sigma Phi",
-    "asset_sha256": "1aae3f06df5b5172ecc5fe03d3feb18d1337bf3caea1a06f69e63a86259c7718",
-    "exterior": 8.6,
-    "interior": 8.3,
+    "asset_sha256": "2b1501419016eba0f24e5d502a51339fed2d2802ed37e2f267f0e6502b7225c3",
+    "exterior": 9.1,
+    "interior": 9.0,
     "status": "official",
-    "finding": "Angled footprint and brick bays are clear. Ceremonial room and red shelving are distinctive but unconfirmed.",
+    "finding": "The April 2024 drone view and page 22 of the fall magazine show stacked dark letters on the driveway end above the wraparound canopy. The revised approach and aerial views now show these, the red bench at the terrace wall and the contrast between brick piers and continuous dark window panels. The side stair and grade at the driveway remain simplified. At 00:42 the tour shows a stone hearth and crest. At 01:00 it shows pale tables, dark chairs, a ceiling grid, service counter and cooler. The hearth detail and reverse dining views now capture these features. The fireplace stone is too regular and the dining arrangements are more evenly spaced than in the tour. The upstairs study and bedroom have fewer personal effects than the tour. The current layout of the game room and basement and the extent of the rear recreation area are uncertain. The floor plans and exact position of the service counter remain estimates.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_house_301841603_654031c/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841603_654031c/)",
     "views": [
-      "finished_buildings/massing_house_301841603_654031c/"
+      "audit/campus_photo_review/revisions/209/2b1501419016/views_1.jpg",
+      "audit/campus_photo_review/revisions/209/2b1501419016/views_2.jpg",
+      "audit/campus_photo_review/revisions/209/2b1501419016/views_3.jpg",
+      "audit/campus_photo_review/revisions/209/2b1501419016/views_4.jpg",
+      "audit/campus_photo_review/revisions/209/2b1501419016/views_5.jpg",
+      "audit/campus_photo_review/revisions/209/2b1501419016/views_6.jpg",
+      "audit/campus_photo_review/revisions/209/2b1501419016/views_7.jpg",
+      "audit/campus_photo_review/revisions/209/2b1501419016/section.jpg"
     ],
     "references": [
       "audit/massing_house_301841603_654031c/second_pass/sources/ndhm_asp_heatmap.png",
       "audit/massing_house_301841603_654031c/second_pass/sources/sv_01_wide.jpg",
       "audit/massing_house_301841603_654031c/second_pass/sources/sv_06_wide.jpg",
-      "audit/massing_house_301841603_654031c/second_pass/sources/sv_07_wide.jpg"
-    ]
+      "audit/massing_house_301841603_654031c/second_pass/sources/sv_07_wide.jpg",
+      "audit/massing_house_301841603_654031c/second_pass/sources/esri_z19_asp.jpg",
+      "audit/massing_house_301841603_654031c/second_pass/sources/sv_05_zoom.jpg",
+      "https://www.alphasigmaphiarchives.org/wp-content/uploads/2025/02/Fall-2024.pdf#page=22",
+      "https://www.youtube.com/watch?v=YLWzxE_-6_o&t=0s",
+      "https://www.youtube.com/watch?v=YLWzxE_-6_o&t=36s",
+      "https://www.youtube.com/watch?v=YLWzxE_-6_o&t=42s",
+      "https://www.youtube.com/watch?v=YLWzxE_-6_o&t=60s",
+      "https://www.youtube.com/watch?v=YLWzxE_-6_o&t=78s",
+      "https://www.youtube.com/watch?v=YLWzxE_-6_o&t=132s",
+      "https://www.youtube.com/watch?v=YLWzxE_-6_o&t=156s",
+      "https://www.youtube.com/watch?v=YLWzxE_-6_o&t=228s"
+    ],
+    "report": "audit/campus_photo_review/revisions/209/2b1501419016/README.md"
   },
   "modular/buildings/alpha_epsilon_pi.blend": {
     "rank": 210,

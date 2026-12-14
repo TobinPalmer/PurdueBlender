@@ -6277,6 +6277,127 @@ elif rank=="205":
         box(x+.119,y,.921,.133,.036,.021,"oak")
     for x in (7.719,8.537):
         journal(x,-4.25,.61,"crimson",10)
+elif rank=="209":
+    frame(0,0,48.75)
+    palette.update(iron="18191b",sand="c7ab80",buff="e4ceab",slate="9d896b",milk="fffdf5",ash="5e5652")
+    # The drone view opens on a vertical ΑΣΦ at the driveway end.
+    for letter,z in zip("ΑΣΦ",(7.925,6.32,4.715)):
+        font=bpy.data.curves.new("Alpha Pi facade","FONT")
+        font.body=letter
+        font.align_x=font.align_y='CENTER'
+        font.size=1.78
+        font.extrude=.047
+        obj=bpy.data.objects.new("Greek letter",font)
+        collection.objects.link(obj)
+        bpy.context.view_layer.update()
+        temp=bpy.data.meshes.new_from_object(obj.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+        transform=pose@Matrix.Translation((-20.775,-8.142,z))@Matrix.Rotation(-math.pi/2,4,"Z")@Matrix.Rotation(math.pi/2,4,"X")
+        vs=[bm.verts.new(transform@v.co) for v in temp.vertices]
+        for f in temp.polygons:
+            bm.faces.new([vs[k] for k in f.vertices]).material_index=finish_slot("iron")
+        bpy.data.meshes.remove(temp)
+        bpy.data.objects.remove(obj,do_unlink=True)
+        bpy.data.curves.remove(font)
+    # Red slatted bench in front of the terrace display.
+    for j in range(4):
+        box(-11.8,-12.641-.126*j,.487,2.944,.113,.071,"rust")
+    for x in (-13.041,-11.8,-10.559):
+        box(x,-12.825,.414,.086,.525,.085,"coal")
+        for y in (-12.622,-13.01):
+            box(x,y,.188,.073,.075,.408,"coal")
+    # 00:42 limestone facing and dark inset around the parlor firebox.
+    for j in range(13):
+        for k in range(6):
+            if j<5 and k in (2,3):continue
+            x=-14.202+.292*k
+            z=.253+j*.216
+            box(x,.533,z,.287,.143,.21,("sand","slate","buff","sand","buff")[(k*7+j*j)%5],radius=.013)
+    box(-13.4,.441,1.363,1.224,.085,.292,"iron")
+    for x in (-13.759,-13.041):
+        box(x,.446,.677,.083,.118,1.066,"iron")
+    box(-13.4,.433,.196,.785,.119,.072,"iron")
+    # Preserve the chapter crest from the original framed artwork.
+    if not already_revised:
+        ob=bpy.data.objects["ASP_Int_L1_FoyerParlorRec"]
+        inv=pose.inverted()@ob.matrix_world
+        for v in ob.data.vertices:
+            p=inv@v.co
+            if -14.21<p.x<-12.59 and 1.20<p.y<1.301 and 1.65<p.z<2.81:
+                p.y-=.854
+                v.co=inv.inverted()@p
+        ob.data.update()
+        ob=bpy.data.objects["ASP_Int_L1_DiningKitchen"]
+        inv=pose.inverted()@ob.matrix_world
+        edit=bmesh.new()
+        edit.from_mesh(ob.data)
+        dark=len(ob.data.materials)
+        ob.data.materials.append(mesh.materials[finish_slot("iron")])
+        ob.data.materials.append(mesh.materials[finish_slot("paper")])
+        gone=[]
+        pool=set(edit.verts)
+        while pool:
+            part=[pool.pop()]
+            for u in part:
+                for edge in u.link_edges:
+                    v=edge.other_vert(u)
+                    if v in pool:
+                        pool.remove(v)
+                        part.append(v)
+            x,y,z=inv@(sum((v.co for v in part),Vector())/len(part))
+            if 1.53<x<11 and -9.35<y<1.85:
+                if z>2.18 or .79<z<.95 and any(abs(y-c)<.61 for c in (-7.2,-3.2,.2)):
+                    gone.extend(part)
+                else:
+                    for v in part:
+                        for f in v.link_faces:
+                            if f.material_index>=dark:continue
+                            mat=ob.data.materials[f.material_index].name
+                            if mat in ("ASP_Fabric_Cardinal","ASP_Wood_Walnut"):
+                                f.material_index=dark+int(mat=="ASP_Wood_Walnut" and .74<z<.79)
+        bmesh.ops.delete(edit,geom=gone,context="VERTS")
+        edit.to_mesh(ob.data)
+        edit.free()
+    # Ceiling grid and flush luminaires in the tour's dining room.
+    for j in range(18):
+        box(1.234+.613*j,-4.369,2.969,.019,12.84,.019,"steel")
+    for j in range(21):
+        box(6.47,-10.611+j*.61,2.968,10.94,.019,.018,"steel")
+    for x in (2.153,4.605,7.057,9.509):
+        for y in (-8.476,-5.426,-2.376,.674):
+            box(x,y,2.944,.626,.624,.043,"steel")
+            box(x,y,2.917,.588,.587,.024,"milk")
+    lampmat=mesh.materials[slots["milk"]].node_tree.nodes.get("Principled BSDF")
+    lampmat.inputs["Emission Color"].default_value=(1,.978,.94,1)
+    lampmat.inputs["Emission Strength"].default_value=4
+    for x,y in ((3.2,-7.2),(9.337,-3.2),(3.7,.2)):
+        box(x,y,.954,.172,.177,.321,"paper",radius=.022)
+        box(x,y,1.135,.07,.071,.047,"navy")
+        for j in range(3):
+            box(x+.37+j*.113,y,.849,.081,.087,.114,"steel",radius=.009)
+    # Servery and drink cooler from the dining-room walkthrough.
+    for x in (5.408,6.288,7.168,8.048):
+        box(x,1.842,.473,.874,.564,.901,"ash")
+        box(x,1.548,.521,.811,.046,.791,"steel")
+        box(x,1.505,.856,.343,.039,.041,"iron")
+    box(6.729,1.787,.959,3.558,.68,.081,"paper")
+    box(6.719,2.094,1.569,3.521,.076,1.103,"steel")
+    for x in (5.572,6.408,7.244):
+        box(x,1.908,1.311,.589,.365,.621,"iron")
+        box(x,1.71,1.296,.457,.036,.354,"ash")
+        box(x,1.68,1.446,.063,.066,.091,"steel")
+        box(x,1.662,1.091,.471,.19,.041,"steel")
+    box(9.484,1.746,1.072,.923,.738,2.101,"navy")
+    box(9.484,1.364,1.116,.784,.046,1.699,"coal")
+    for j in range(5):
+        box(9.484,1.255,.326+j*.303,.756,.212,.035,"paper")
+        for k in range(6):
+            box(9.198+.115*k,1.266,.448+j*.303,.081,.084,.207,("rust","sky","teal","gold","cream")[j],radius=.019)
+    box(9.484,1.341,1.99,.888,.042,.135,"milk")
+    for x in (5.011,8.44):
+        box(x,1.997,1.598,.117,.231,1.347,"coal")
+    for x in (3.68,8.863):
+        for y in (-6.95,-3.085,.177):
+            journal(x-.541,y,.791,"navy",4)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
