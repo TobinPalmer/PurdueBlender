@@ -38,7 +38,10 @@
       "light": "Default",
       "exposure": 1.3600000143051147,
       "hidden": [
-        "Roof | copper hips and screened plant"
+        "Roof | link",
+        "Roof | copper hips and screened plant",
+        "Roof | upper suite lighting",
+        "Roof | support room panels"
       ]
     },
     "reverse.jpg": {
@@ -173,16 +176,22 @@
       "light": "Default",
       "exposure": 1.3600000143051147,
       "hidden": [
+        "Upper | glazed crossing",
+        "Roof | link",
         "Upper | surgery suites",
         "Upper | meeting room and suites",
         "Upper | ground floor lighting and soffits",
-        "Roof | copper hips and screened plant"
+        "Roof | copper hips and screened plant",
+        "Upper | suspended panels",
+        "Roof | upper suite lighting",
+        "Upper | support rooms",
+        "Roof | support room panels"
       ]
     },
     "entry.jpg": {
       "position": [
-        4.367981910705566,
-        33.9742546081543,
+        4.109974384307861,
+        24.6278133392334,
         1.649999976158142
       ],
       "rotation_xyz_rad": [
@@ -192,29 +201,29 @@
       ],
       "projection": "PERSP",
       "scale": 190.82618713378906,
-      "lens_mm": 18.0,
+      "lens_mm": 20.0,
       "shadows": false,
-      "light": "paint.sl",
-      "exposure": 0.11999999731779099,
+      "light": "studio.sl",
+      "exposure": 0.8899999856948853,
       "hidden": []
     },
     "reception.jpg": {
       "position": [
-        4.264070510864258,
-        43.98093032836914,
+        3.2368571758270264,
+        43.00890350341797,
         1.6799999475479126
       ],
       "rotation_xyz_rad": [
-        1.5707964897155762,
-        -0.0,
-        -0.3642727732658386
+        1.570796251296997,
+        1.7526204487694486e-08,
+        -0.5531817078590393
       ],
       "projection": "PERSP",
       "scale": 190.82618713378906,
-      "lens_mm": 18.0,
+      "lens_mm": 20.0,
       "shadows": false,
-      "light": "paint.sl",
-      "exposure": 0.11999999731779099,
+      "light": "studio.sl",
+      "exposure": 0.8899999856948853,
       "hidden": []
     },
     "ward.jpg": {
@@ -230,10 +239,10 @@
       ],
       "projection": "PERSP",
       "scale": 190.82618713378906,
-      "lens_mm": 18.0,
+      "lens_mm": 20.0,
       "shadows": false,
-      "light": "paint.sl",
-      "exposure": 0.11999999731779099,
+      "light": "studio.sl",
+      "exposure": 0.8899999856948853,
       "hidden": []
     },
     "room.jpg": {
@@ -249,29 +258,29 @@
       ],
       "projection": "PERSP",
       "scale": 190.82618713378906,
-      "lens_mm": 18.0,
+      "lens_mm": 20.0,
       "shadows": false,
-      "light": "paint.sl",
-      "exposure": 0.11999999731779099,
+      "light": "studio.sl",
+      "exposure": 0.8899999856948853,
       "hidden": []
     },
     "equipment.jpg": {
       "position": [
-        21.463199615478516,
-        -21.51861000061035,
+        20.463579177856445,
+        -21.491016387939453,
         1.649999976158142
       ],
       "rotation_xyz_rad": [
-        1.5707964897155762,
-        -1.0489723756279545e-08,
-        0.18895243108272552
+        1.5707963705062866,
+        -0.0,
+        -0.37315353751182556
       ],
       "projection": "PERSP",
       "scale": 190.82618713378906,
-      "lens_mm": 18.0,
+      "lens_mm": 20.0,
       "shadows": false,
-      "light": "paint.sl",
-      "exposure": 0.11999999731779099,
+      "light": "studio.sl",
+      "exposure": 0.8899999856948853,
       "hidden": []
     },
     "circulation.jpg": {
@@ -287,10 +296,10 @@
       ],
       "projection": "PERSP",
       "scale": 190.82618713378906,
-      "lens_mm": 18.0,
+      "lens_mm": 20.0,
       "shadows": false,
-      "light": "paint.sl",
-      "exposure": 0.11999999731779099,
+      "light": "studio.sl",
+      "exposure": 0.8899999856948853,
       "hidden": []
     },
     "treatment.jpg": {
@@ -306,10 +315,10 @@
       ],
       "projection": "PERSP",
       "scale": 190.82618713378906,
-      "lens_mm": 18.0,
+      "lens_mm": 20.0,
       "shadows": false,
-      "light": "paint.sl",
-      "exposure": 0.11999999731779099,
+      "light": "studio.sl",
+      "exposure": 0.8899999856948853,
       "hidden": []
     },
     "specialty.jpg": {
@@ -325,10 +334,124 @@
       ],
       "projection": "PERSP",
       "scale": 190.82618713378906,
-      "lens_mm": 18.0,
+      "lens_mm": 20.0,
       "shadows": false,
-      "light": "paint.sl",
-      "exposure": 0.11999999731779099,
+      "light": "studio.sl",
+      "exposure": 0.8899999856948853,
+      "hidden": []
+    },
+    "approach.jpg": {
+      "position": [
+        -34.908016204833984,
+        2.0458929538726807,
+        4.800000190734863
+      ],
+      "rotation_xyz_rad": [
+        1.5707964897155762,
+        -8.601451639833613e-08,
+        -1.3723260164260864
+      ],
+      "projection": "PERSP",
+      "scale": 190.82618713378906,
+      "lens_mm": 27.0,
+      "shadows": false,
+      "light": "studio.sl",
+      "exposure": 0.8899999856948853,
+      "hidden": []
+    },
+    "detail.jpg": {
+      "position": [
+        -10.529305458068848,
+        -20.805522918701172,
+        1.649999976158142
+      ],
+      "rotation_xyz_rad": [
+        1.5707964897155762,
+        6.042142786100158e-08,
+        -1.598394513130188
+      ],
+      "projection": "PERSP",
+      "scale": 190.82618713378906,
+      "lens_mm": 27.0,
+      "shadows": false,
+      "light": "studio.sl",
+      "exposure": 0.8899999856948853,
+      "hidden": []
+    },
+    "waiting.jpg": {
+      "position": [
+        21.872543334960938,
+        44.04505920410156,
+        1.600000023841858
+      ],
+      "rotation_xyz_rad": [
+        1.570796251296997,
+        4.10823730589982e-08,
+        -0.4504518508911133
+      ],
+      "projection": "PERSP",
+      "scale": 190.82618713378906,
+      "lens_mm": 20.0,
+      "shadows": false,
+      "light": "studio.sl",
+      "exposure": 0.8899999856948853,
+      "hidden": []
+    },
+    "fixtures.jpg": {
+      "position": [
+        28.74877166748047,
+        -47.509544372558594,
+        1.649999976158142
+      ],
+      "rotation_xyz_rad": [
+        1.5707963705062866,
+        -0.0,
+        -2.108882427215576
+      ],
+      "projection": "PERSP",
+      "scale": 190.82618713378906,
+      "lens_mm": 20.0,
+      "shadows": false,
+      "light": "studio.sl",
+      "exposure": 0.8899999856948853,
+      "hidden": []
+    },
+    "support.jpg": {
+      "position": [
+        29.192598342895508,
+        48.29468536376953,
+        5.920000076293945
+      ],
+      "rotation_xyz_rad": [
+        1.5707963705062866,
+        -1.191979350778638e-07,
+        1.5431987047195435
+      ],
+      "projection": "PERSP",
+      "scale": 190.82618713378906,
+      "lens_mm": 20.0,
+      "shadows": false,
+      "light": "studio.sl",
+      "exposure": 0.8899999856948853,
+      "hidden": []
+    },
+    "service.jpg": {
+      "position": [
+        -3.10990309715271,
+        -41.948307037353516,
+        5.960000038146973
+      ],
+      "rotation_xyz_rad": [
+        1.5707964897155762,
+        -8.277033458625738e-08,
+        -2.621450424194336
+      ],
+      "projection": "PERSP",
+      "scale": 190.82618713378906,
+      "lens_mm": 20.0,
+      "shadows": false,
+      "light": "studio.sl",
+      "exposure": 0.8899999856948853,
       "hidden": []
     }
   }

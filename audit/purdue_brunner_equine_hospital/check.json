@@ -1,8 +1,8 @@
 {
-  "sha256": "25ca4d6b33eb025c5ec42c0ac112ee0284c19ac6d7fa6770667ddffda8d314d3",
+  "sha256": "2d51fb514585022586019f383f8b2be832c44c891b0e00b7a97d6fd990bfc058",
   "blender": "5.3.1",
-  "objects": 11,
-  "vertices": 55356,
+  "objects": 21,
+  "vertices": 107924,
   "bounds": [
     [
       -62.2854,

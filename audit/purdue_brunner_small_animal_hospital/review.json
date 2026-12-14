@@ -2,76 +2,80 @@
   "method": "photo-v1",
   "reviewer": "Codex",
   "date": "2026-12-14",
-  "asset_sha256": "ef976b602846ea1131ac3aa0e19a04df21c29447890e09862bf639c03a66e869",
+  "asset_sha256": "99e246aee1acf405ac9d1c4377d5aa9e9d257b593a86bf4effd33b553091894c",
   "revision_hashes": [
     "4bcc1080ed4340bc690731563a69f73df981ec5e7ef205fcdd943180d5ecc91b",
     "1912d3d3551b842f6c713268ad7ee8c21a2127094d61b3708fb5233ff0316a8b",
     "f06837b5e9a507fafa12b8ea70be1ee6843508393bc576ed1c79da1df9573fd1",
     "9b39fc23429825708595b85772edad2bc9f0732fa074174173f10fad2b8ea442",
     "c102a9c883974228d44f143bfd16e6728ea0daabc657328697fbec44d10a2bde",
-    "ef976b602846ea1131ac3aa0e19a04df21c29447890e09862bf639c03a66e869"
+    "ef976b602846ea1131ac3aa0e19a04df21c29447890e09862bf639c03a66e869",
+    "b35bd27aa85cf366b0fc94079c599fb997a9be148f6b9972016e0d0664390015",
+    "9b89c213ff5d902c3236c96d5b7f96f82d78fbb084bdb3844d97b52b5f787f4d",
+    "a4e54227f04b09b644a42b8bd671399a805afad227b1d61f140543aeb5f777a7",
+    "99e246aee1acf405ac9d1c4377d5aa9e9d257b593a86bf4effd33b553091894c"
   ],
   "previous_provisional_scores": [
-    7.3,
-    7.2
+    7.7,
+    7.6
   ],
-  "exterior": 7.7,
-  "interior": 7.6,
+  "exterior": 8.7,
+  "interior": 8.4,
   "status": "provisional",
   "accepted": false,
   "criteria": {
     "Exterior": {
       "Openings": {
-        "points": 2.35,
+        "points": 2.6,
         "possible": 3,
-        "finding": "The dog run photo shows tall paired lights and distinct window groups. The model repeats a single module too often."
+        "finding": "Six lower groups and upper clusters now match the parking view. Side openings are less varied than in the dog-run photo."
       },
       "Entrances": {
-        "points": 1.7,
+        "points": 2.2,
         "possible": 2.5,
-        "finding": "The garden link is glazed and there are two entries. The canopy shape and west emergency entrance are inferred."
+        "finding": "The tall center, side lights, canopy struts and piers match the garden view. Door hardware and the secondary entry remain approximate."
       },
       "Proportions and roof": {
         "points": 1.8,
         "possible": 2,
-        "finding": "Four red roof sections and low links follow the aerial. Eaves and plant screens have approximate heights."
+        "finding": "The four main roofs and tall glazed links follow the aerial and parking view. Roof plant and overhang depths are estimates."
       },
       "Materials": {
-        "points": 1.15,
+        "points": 1.3,
         "possible": 1.5,
-        "finding": "Brick color and sill depth are present. Masonry bonds and alternating trim are missing."
+        "finding": "Masonry joints, limestone surrounds, gutters and glazing frames give depth. Reflections and trim colors differ from the photos."
       },
       "Elevation consistency": {
-        "points": 0.7,
+        "points": 0.8,
         "possible": 1,
-        "finding": "The wing sequence reads across opposing views. The service elevations lack distinctive details."
+        "finding": "The public faces now have distinct window rhythms. Service walls still use repeated modules."
       }
     },
     "Interior": {
       "Layout": {
-        "points": 2.1,
+        "points": 2.4,
         "possible": 3,
-        "finding": "Two floors and a return stair connect exam and upper areas. The position of the stair and room sequence are estimated."
+        "finding": "Both levels, the return stair and upper links are present. The landing and room adjacencies remain inferred."
       },
       "Distinctive rooms": {
-        "points": 2.05,
+        "points": 2.2,
         "possible": 2.5,
-        "finding": "The 16 exam rooms and 11 upper suites follow published counts. The pool is visible, but the treadmill and full feline waiting suite are missing."
+        "finding": "Three feline rooms and a treadmill complement the exam and surgical spaces. Specialist support rooms are simplified."
       },
       "Furniture": {
-        "points": 1.6,
+        "points": 1.7,
         "possible": 2,
-        "finding": "Exam tables, monitors, purple seating and kennels correspond to the tour. Casework and mobile equipment are simplified."
+        "finding": "Waiting tables, wall monitors, carts and examination lights match the tour types. Many cabinets and fixtures repeat."
       },
       "Finishes and lighting": {
-        "points": 1.15,
+        "points": 1.3,
         "possible": 1.5,
-        "finding": "Pendant lighting and the pale reception surround are present. Ceiling tone and flooring differ from the tour."
+        "finding": "Tile grids, pendant lights and two-tone partitions match the reference palette. Floor textures and light variation are simplified."
       },
       "Walkthrough": {
-        "points": 0.7,
+        "points": 0.8,
         "possible": 1,
-        "finding": "The two exam rows and upstairs passage are continuous. Some specialist rooms lack transition areas."
+        "finding": "The waiting, exam and support views show connected passages. No continuous reference confirms the entire route."
       }
     }
   },
@@ -92,7 +96,13 @@
     "equipment.jpg",
     "circulation.jpg",
     "treatment.jpg",
-    "specialty.jpg"
+    "specialty.jpg",
+    "approach.jpg",
+    "detail.jpg",
+    "waiting.jpg",
+    "fixtures.jpg",
+    "support.jpg",
+    "service.jpg"
   ],
   "sources": [
     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675257.727003954,4927000.894291388,-9675063.727003954,4927194.894291388&bboxSR=3857&imageSR=3857&size=500,500&format=jpg&f=image",
@@ -118,5 +128,6 @@
     "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=10",
     "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=18"
   ],
-  "limitations": "The first pass blocked several links with exterior panels. The second pass opened passages, added stairs and lined the rooms. The third moved the emergency canopy off the common wall. The fourth added corridor trim, reception framing and lettering. The fifth pass varied the window groups, added a rehabilitation pool and storage, and revised reception and corridor finishes. The sixth pass separated imaging and rehabilitation spaces. The stair and west entrance still need measured plans."
+  "limitations": "The exterior still repeats window modules on the far side. The exact stair location, upper partitions, location of the emergency entry and room-to-room sequence are inferred.",
+  "changes": "The parking facade now has six broad storefront groups under narrower upper windows. The garden entry uses a two-story glazed center, masonry piers and a supported canopy. The interior revisions added three feline rooms, a waiting alcove, overhead storage, a treadmill, exercise equipment, mobile carts and upper support spaces."
 }

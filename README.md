@@ -18,8 +18,8 @@ The overlap column measures how much of the modeled floor slab and GIS footprint
 | 810 | [Transportation Service Wash Facility](modular/buildings/purdue_transportation_service_wash.blend) | Kyle | 99.87% | [Incomplete · views and gaps](audit/purdue_transportation_service_wash/README.md) |
 | 808 | [ADM Agricultural Innovation Center](modular/buildings/purdue_adm_agricultural_innovation_center.blend) | Kyle | 99.97% | [Incomplete · views and gaps](audit/purdue_adm_agricultural_innovation_center/README.md) |
 | 807 | [Well House No. 9](modular/buildings/purdue_well_house_9.blend) | Kyle | 100.00% | [Incomplete · views and gaps](audit/purdue_well_house_9/README.md) |
-| 691 | [David and Bonnie Brunner Small Animal Hospital](modular/buildings/purdue_brunner_small_animal_hospital.blend) | Kyle | 100.00% | [7.7 ext · 7.6 int · provisional](audit/purdue_brunner_small_animal_hospital/README.md) |
-| 689 | [David and Bonnie Brunner Equine Hospital](modular/buildings/purdue_brunner_equine_hospital.blend) | Kyle | 100.00% | [7.7 ext · 7.7 int · provisional](audit/purdue_brunner_equine_hospital/README.md) |
+| 691 | [David and Bonnie Brunner Small Animal Hospital](modular/buildings/purdue_brunner_small_animal_hospital.blend) | Kyle | 100.00% | [8.7 ext · 8.4 int · provisional](audit/purdue_brunner_small_animal_hospital/README.md) |
+| 689 | [David and Bonnie Brunner Equine Hospital](modular/buildings/purdue_brunner_equine_hospital.blend) | Kyle | 100.00% | [8.7 ext · 8.3 int · provisional](audit/purdue_brunner_equine_hospital/README.md) |
 
 ## Quick-Start Prompts
 
