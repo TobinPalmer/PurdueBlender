@@ -147,18 +147,18 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 101 | [McDonald's](modular/buildings/mcdonald_s_ab77b70.blend) | Tobin | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/101/39de50bdd0aa/README.md) · official |
 | 102 | [Windsor Halls](modular/buildings/massing_windsor_halls_80aeb51.blend) | Tobin | [8.8/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-102) · official |
 | 103 | [Frieda Parker Hall](modular/buildings/frieda_parker_hall.blend) | Tobin | [9.1/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-103) · official |
-| 104 | [Alpha Tau Omega](modular/buildings/massing_house_301840870_c45a5f4.blend) | Tobin | [8.3/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-104) · official |
+| 104 | [Alpha Tau Omega](modular/buildings/massing_house_301840870_c45a5f4.blend) | Tobin | [8.6/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/104/5953a35ed600/README.md) · official |
 | 105 | [Horticulture Building](modular/buildings/horticulture_building.blend) | Tobin | [9.1/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-105) · official |
 | 106 | [Life Science Plant and Soils Laboratory](modular/buildings/life_science_plant_and_soils_laboratory.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/106/df41375d97e6/README.md) · official |
 | 107 | [Alpha Chi Rho](modular/buildings/alpha_chi_rho_0cb591a.blend) | Tobin | [9.1/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/107/07b3a4667290/README.md) · official |
-| 108 | [Pi Kappa Alpha (Pike)](modular/buildings/massing_house_301841252_e4f8f05.blend) | Tobin | [8.9/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-108) · official |
+| 108 | [Pi Kappa Alpha (Pike)](modular/buildings/massing_house_301841252_e4f8f05.blend) | Tobin | [9.1/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/108/2b7ea1bad604/README.md) · official |
 | 109 | [FarmHouse Fraternity, Purdue Chapter](modular/buildings/farmhouse_fraternity_purdue_chapter_0b8908b.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/109/668e8fb8ef78/README.md) · official |
 | 110 | [Winifred Parker Hall](modular/buildings/winifred_parker_hall.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/110/def68494bbc0/README.md) · official |
 | 111 | [Lyles-Porter Hall](modular/buildings/lyles_porter_hall.blend) | Tobin | [9.2/10 ext · 8.7/10 int](audit/campus_photo_review/README.md#rank-111) · official |
 | 112 | [Sigma Phi Epsilon](modular/buildings/massing_house_301841250_d63b09a.blend) | Tobin | [8.7/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-112) · official |
 | 113 | [Ernest C. Young Hall (YONG)](modular/buildings/young_hall_yong_cae1b95.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/113/04b7fadc53b2/README.md) · official |
 | 114 | [Dauch Alumni Center](modular/buildings/dauch_alumni_center.blend) | Tobin | [9.1/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-114) · official |
-| 115 | [Philip E. Nelson Hall of Food Science (NLSN)](modular/buildings/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend) | Tobin | [8.8/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-115) · official |
+| 115 | [Philip E. Nelson Hall of Food Science (NLSN)](modular/buildings/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend) | Tobin | [9.0/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/115/f5c25fc51b74/README.md) · official |
 | 116 | [MRI Modular Facility (MRI1 / PMRI)](modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend) | Tobin | [9.3/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/116/a58f2185dda8/README.md) · official |
 | 117 | [Sigma Kappa](modular/buildings/house_301840869_1b80ace.blend) | Tobin | [8.9/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-117) · official |
 | 118 | [Delta Chi](modular/buildings/delta_chi.blend) | Tobin | [8.8/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-118) · official |

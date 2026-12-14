@@ -3968,6 +3968,51 @@ elif rank=="151":
     for x,y in ((-2.45,-14.2),(2.45,-9.2)):
         journal(x,y,.82,"navy",4)
         journal(x,y,.852,"gold",-4)
+elif rank=="104":
+    frame(-425.2839,65.0183,1.4017)
+    journal(.62,15.25,1.63,"navy",8)
+    journal(.62,15.25,1.662,"gold",-5)
+    for x in (-6.45,-3.65):
+        journal(x-.53,13.84,1.977,"teal",7)
+        journal(x+.41,14.22,1.977,"rust",-4)
+    # Pair of cues across the long side and chalk at the corner.
+    for j in range(2):
+        box(.98,-1.226+j*.046,1.99,1.38,.025,.03,"oak",radius=.01)
+        box(.43,-1.226+j*.046,1.99,.283,.029,.031,"navy",radius=.011)
+    box(2.16,-1.201,1.995,.04,.04,.04,"sky",radius=.004)
+elif rank=="108":
+    frame()
+    journal(-277.52,411.9,.9,"navy",13)
+    journal(-277.52,411.9,.932,"gold",-5)
+    lamp(-283.05,404.94,.91)
+    # Small service items and a pair of trays on the kitchen worktop.
+    for y in (394.52,396.27):
+        box(-282.75,y,1.372,.74,.453,.044,"walnut",radius=.012)
+        for j in range(4):
+            x=-283.02+j*.174
+            box(x,y,1.49,.125,.14,.194,"teal" if j%2 else "cream",radius=.027)
+            box(x,y,1.594,.135,.148,.018,"steel",radius=.007)
+    for j in range(4):
+        box(-279.68,392.58+j*.31,1.439,.179,.206,.158,"paper",radius=.025)
+        box(-279.68,392.58+j*.31,1.522,.116,.139,.01,"coal",radius=.004)
+elif rank=="115":
+    frame(-151.99734,-647.596842,-1.3405)
+    # Public seminar room and lobby counter.
+    for j in range(6):
+        x=13.4+j*1.38
+        side=1 if j%2 else -1
+        y=26.1+side*.61
+        journal(x,y,1.03,("navy","teal","rust")[j%3],side*8)
+        if j in (1,2,4):
+            x+=.457
+            box(x,y,1.041,.35,.234,.022,"steel",radius=.008)
+            box(x,y-side*.104,1.16,.35,.015,.23,"coal")
+            box(x,y-side*.095,1.16,.325,.004,.195,"navy")
+            for k in range(4):
+                box(x,y+side*(.07-.025*k),1.054,.274,.018,.004,"coal")
+                box(x,y-side*.091,1.205-k*.024,.201-.02*k,.002,.009,"sky")
+    journal(4.5,17.57,1.02,"navy",8)
+    journal(4.5,17.57,1.052,"gold",-4)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

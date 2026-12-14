@@ -2472,21 +2472,30 @@
   "modular/buildings/massing_house_301840870_c45a5f4.blend": {
     "rank": 104,
     "name": "Alpha Tau Omega",
-    "asset_sha256": "1735ded72655197cc60e262fea64e5e4402bed97afd16ba84475995929c67d1c",
-    "exterior": 8.3,
-    "interior": 8.1,
+    "asset_sha256": "5953a35ed6005da5a59f46f60ef749ac23b170d206560e8a3d8c71041096aa52",
+    "exterior": 8.6,
+    "interior": 8.5,
     "status": "official",
-    "finding": "Main portal reads well but check long side wings against dated views. Lounge and billiard room lack finer wall detail.",
+    "finding": "The gabled entrance section and recessed door agree with the historic front. The wider corner views reveal a taller return wing whose window count has less support in the older photos. The lounge rug, fireplace, reading tables and billiards room are now furnished at different scales. The new views show the paired cues and study materials. The washroom and stair return remain visually sparse. The available room photograph predates the current furniture. The wing junction warrants a contemporary oblique comparison.",
     "previous": "[9.08/10 ext · 9.05/10 int (solo)](audit/grade9/104.md) · [Earlier review](audit/massing_house_301840870_c45a5f4/second_pass/review_r06/result.json)",
     "views": [
-      "audit/grade9/104.jpg"
+      "audit/campus_photo_review/revisions/104/5953a35ed600/views_1.jpg",
+      "audit/campus_photo_review/revisions/104/5953a35ed600/views_2.jpg",
+      "audit/campus_photo_review/revisions/104/5953a35ed600/views_3.jpg",
+      "audit/campus_photo_review/revisions/104/5953a35ed600/views_4.jpg",
+      "audit/campus_photo_review/revisions/104/5953a35ed600/section.jpg"
     ],
     "references": [
       "audit/massing_house_301840870_c45a5f4/second_pass/sources/gsv_01_north_4th_w_2023-07.jpg",
       "audit/massing_house_301840870_c45a5f4/second_pass/sources/nrhp_photo_04_int_living_inglenook.png",
       "audit/massing_house_301840870_c45a5f4/second_pass/sources/nrhp_photo_01_west_front_tower.png",
-      "audit/massing_house_301840870_c45a5f4/second_pass/sources/gsv_04_west_russell_nw_2023-07.jpg"
-    ]
+      "audit/massing_house_301840870_c45a5f4/second_pass/sources/gsv_04_west_russell_nw_2023-07.jpg",
+      "audit/massing_house_301840870_c45a5f4/second_pass/sources/BIL-2023_front_walk_and_reuse_context.jpg",
+      "audit/massing_house_301840870_c45a5f4/second_pass/sources/COMMONS-2009_glazing_interior_visibility_1600.jpg",
+      "audit/massing_house_301840870_c45a5f4/second_pass/sources/IND-ORT-2005_and_2018_comparison_1520.jpg",
+      "audit/massing_house_301840870_c45a5f4/second_pass/sources/NPS-2000-P11_north_elevation_4th_st_1480.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/104/5953a35ed600/README.md"
   },
   "modular/buildings/horticulture_building.blend": {
     "rank": 105,
@@ -2571,19 +2580,31 @@
   "modular/buildings/massing_house_301841252_e4f8f05.blend": {
     "rank": 108,
     "name": "Pi Kappa Alpha (Pike)",
-    "asset_sha256": "69f27acbfa78842d881cb581560368f21b6fa5e79e15426542911fdd9e5e8bbc",
-    "exterior": 8.9,
-    "interior": 8.1,
+    "asset_sha256": "2b7ea1bad604eda35ae7c04ba92ce521a8e045aef97e8fe1ec1c87f5d89fbcb0",
+    "exterior": 9.1,
+    "interior": 8.6,
     "status": "official",
-    "finding": "Repeated windows and central columns match. Dining groups and kitchen lack smaller fixtures.",
+    "finding": "The wider east view now shows the full shuttered frontage. The chapter photograph agrees on the three levels, pediment and four tall columns. The exterior brick and landscaping appear lighter. The foyer and lounge have distinct floor treatments. The service trays and covered work surface give the kitchen scale beside the dining room. The library and upper bedroom remain lightly furnished. The exterior has stronger coverage than the private rooms. The washroom render has low contrast.",
     "previous": "[9.35/10 ext · 9.5/10 int (r02)](audit/massing_house_301841252_e4f8f05/second_pass/review_r02/result.json)",
     "views": [
-      "audit/campus_photo_review/views/108.jpg"
+      "audit/campus_photo_review/revisions/108/2b7ea1bad604/views_1.jpg",
+      "audit/campus_photo_review/revisions/108/2b7ea1bad604/views_2.jpg",
+      "audit/campus_photo_review/revisions/108/2b7ea1bad604/views_3.jpg",
+      "audit/campus_photo_review/revisions/108/2b7ea1bad604/views_4.jpg",
+      "audit/campus_photo_review/revisions/108/2b7ea1bad604/section.jpg"
     ],
     "references": [
       "audit/massing_house_301841252_e4f8f05/second_pass/sources/pike_chapter_house_2023.jpg",
-      "audit/massing_house_301841252_e4f8f05/second_pass/sources/esri_z19_aerial.jpg"
-    ]
+      "audit/massing_house_301841252_e4f8f05/second_pass/sources/esri_z19_aerial.jpg",
+      "audit/massing_house_301841252_e4f8f05/second_pass/sources/s04_chapter_east_elevation_hero_full.jpg",
+      "audit/massing_house_301841252_e4f8f05/second_pass/sources/s07_reunion_2016_porch_north_oblique.jpg",
+      "audit/massing_house_301841252_e4f8f05/second_pass/sources/s09_portal_2024_closeup_and_materials.jpg",
+      "audit/massing_house_301841252_e4f8f05/second_pass/sources/s10_west_south_north_offnadir_elevation_strips.jpg",
+      "audit/massing_house_301841252_e4f8f05/second_pass/sources/s12_archival_1964_completion_and_drawing.jpg",
+      "audit/massing_house_301841252_e4f8f05/second_pass/sources/s14_interior_evidence_2023_renovations_overview.jpg",
+      "audit/massing_house_301841252_e4f8f05/sources/pike_chapter_house_2023.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/108/2b7ea1bad604/README.md"
   },
   "modular/buildings/farmhouse_fraternity_purdue_chapter_0b8908b.blend": {
     "rank": 109,
@@ -2736,21 +2757,30 @@
   "modular/buildings/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend": {
     "rank": 115,
     "name": "Philip E. Nelson Hall of Food Science (NLSN)",
-    "asset_sha256": "93d506da98a3e49504d3f82510742ae77a83fa4d2cac2bb34482ad1059a64e0d",
-    "exterior": 8.8,
-    "interior": 8.1,
+    "asset_sha256": "f5c25fc51b741ff9f2091054783f96ac10f03994e07d3f34a69b684bb0b097b1",
+    "exterior": 9.0,
+    "interior": 8.6,
     "status": "official",
-    "finding": "Stepped roof and brick bands agree. Benches are legible but repeated white laboratory surfaces lack equipment.",
+    "finding": "The complete north view shows the central bay and horizontal pale bands between the brick levels. The stepped side roof and service entrance agree with the street views. The facade is more uniform than in the photos. The open stair, reception area and tiered lecture seating are visible from separate angles. The seminar room now has laptops and notebooks at staggered seats. Other teaching areas still repeat similar white finishes. The public exterior photographs provide little information about upper-floor room finishes.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/)",
     "views": [
-      "audit/campus_photo_review/views/115.jpg"
+      "audit/campus_photo_review/revisions/115/f5c25fc51b74/views_1.jpg",
+      "audit/campus_photo_review/revisions/115/f5c25fc51b74/views_2.jpg",
+      "audit/campus_photo_review/revisions/115/f5c25fc51b74/views_3.jpg",
+      "audit/campus_photo_review/revisions/115/f5c25fc51b74/views_4.jpg",
+      "audit/campus_photo_review/revisions/115/f5c25fc51b74/section.jpg"
     ],
     "references": [
       "audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/second_pass/sources/gsv_north_center.jpg",
       "audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/sources/events_building_photo.jpg",
       "audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/second_pass/sources/gsv_east_mid.jpg",
-      "audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/second_pass/sources/gsv_south_east_oblique.jpg"
-    ]
+      "audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/second_pass/sources/gsv_south_east_oblique.jpg",
+      "audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/second_pass/sources/gsv_south_west_oblique.jpg",
+      "audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/second_pass/sources/gsv_west_mid.jpg",
+      "audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/sources/events_photo_2.jpg",
+      "audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/sources/history_portrait.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/115/f5c25fc51b74/README.md"
   },
   "modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend": {
     "rank": 116,
