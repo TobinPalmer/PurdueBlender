@@ -5334,21 +5334,36 @@
   "modular/buildings/massing_house_301841332_9b3bd1f.blend": {
     "rank": 221,
     "name": "Zeta Beta Tau",
-    "asset_sha256": "14bdcd88465fe9c5156072d7034dd24dc7b5fbb8f3a82f1b08572dbe151de313",
-    "exterior": 8.4,
-    "interior": 8.1,
+    "asset_sha256": "17d02d22c622443f2f067a44f744d170622b36bde0647bc038561c472798f0eb",
+    "exterior": 9.1,
+    "interior": 8.7,
     "status": "official",
-    "finding": "Broad horizontal bands and logo identify the house. Repeated lounge and dining elements need room-specific evidence.",
+    "finding": "The opening frame of the chapter drone video places AA toward the parking lot and ZBT toward the link. The rebuilt lettering now reads in that order. The dark deck rails, blue name on stacked timber and pavilion window grid follow the chapter photos. The retaining wall position, site slope and gazebo shape remain approximate. The awards photo shows pale lettering high on a blue wall. The new backdrop follows that composition. The trophy case, billiards room and dining hall are legible in separate views. The photo does not establish the backdrop location or verify dorm and kitchen finishes. The aerial confirms the pavilion and dorm relationship. The street monument and garden sign are separate features. The precise deck supports and upper-room arrangements need closer views.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_house_301841332_9b3bd1f/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841332_9b3bd1f/)",
     "views": [
-      "finished_buildings/massing_house_301841332_9b3bd1f/"
+      "audit/campus_photo_review/revisions/221/17d02d22c622/views_1.jpg",
+      "audit/campus_photo_review/revisions/221/17d02d22c622/views_2.jpg",
+      "audit/campus_photo_review/revisions/221/17d02d22c622/views_3.jpg",
+      "audit/campus_photo_review/revisions/221/17d02d22c622/views_4.jpg",
+      "audit/campus_photo_review/revisions/221/17d02d22c622/views_5.jpg",
+      "audit/campus_photo_review/revisions/221/17d02d22c622/views_6.jpg",
+      "audit/campus_photo_review/revisions/221/17d02d22c622/section.jpg"
     ],
     "references": [
       "audit/massing_house_301841332_9b3bd1f/second_pass/sources/ndhm_zbt_heatmap.png",
       "audit/massing_house_301841332_9b3bd1f/second_pass/sources/sv_01_david_ross_sw_wide.jpg",
       "audit/massing_house_301841332_9b3bd1f/second_pass/sources/zbt_official_chapter_house_photo.jpg",
-      "audit/massing_house_301841332_9b3bd1f/second_pass/sources/sv_05_david_ross_ne_wide.jpg"
-    ]
+      "audit/massing_house_301841332_9b3bd1f/second_pass/sources/sv_05_david_ross_ne_wide.jpg",
+      "audit/massing_house_301841332_9b3bd1f/second_pass/sources/esri_z19_zbt.jpg",
+      "audit/massing_house_301841332_9b3bd1f/second_pass/sources/sv_04_david_ross_n_zoom.jpg",
+      "audit/massing_house_301841332_9b3bd1f/second_pass/sources/sv_06_tower_dr_s_wide.jpg",
+      "https://zbtpurdue.com/wp-content/uploads/2025/07/ZBT-House.jpg",
+      "https://zbtpurdue.com/wp-content/uploads/2025/01/ZBT-Purdue.mp4",
+      "https://zbtpurdue.com/wp-content/uploads/2024/08/ZBT-4.jpg",
+      "https://zbtpurdue.com/wp-content/uploads/2024/08/ZBT-2-scaled.jpeg",
+      "https://zbtpurdue.com/wp-content/uploads/2024/08/ZBT-1.png"
+    ],
+    "report": "audit/campus_photo_review/revisions/221/17d02d22c622/README.md"
   },
   "modular/buildings/purdue_university_daniel_turf_center_e69b7da.blend": {
     "rank": 222,

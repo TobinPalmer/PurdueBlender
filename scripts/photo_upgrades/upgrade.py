@@ -4489,6 +4489,55 @@ elif rank=="196":
         for sign in (-1,1):
             box(25.442,y+sign*.152,.609,.087,.29,.059,"steel")
             box(25.442,y+sign*.287,.612,.146,.117,.075,"rubberFW",radius=.016)
+elif rank=="221":
+    frame(-975.066,752.75,45.2872)
+    palette.update(blueZBT="163b91",wallZBT="07589b",tieZBT="503c31",deckZBT="634438")
+    # In the chapter drone view the double A is nearest the rear parking lot.
+    roof=collection.all_objects["ZBT_Ext_Roof"].data
+    paint=roof.materials.find("ZBT_Mat_tex_roof_paint")
+    assert paint>=0
+    # The old texture reversed the line order. Lay out the strokes in survey space.
+    roof.materials[paint]=roof.materials[roof.materials.find("ZBT_Roof_TPO_White")]
+    def stroke(x1,y1,x2,y2):
+        box(-6.65-(x1+x2)/2,-10.86-(y1+y2)/2,9.358,
+            math.hypot(x2-x1,y2-y1)+.08,.144,.012,"navy",
+            math.degrees(math.atan2(y2-y1,x2-x1)))
+    for cx in (-2.05,2.05):
+        stroke(cx-1.74,.55,cx,4.67)
+        stroke(cx,4.67,cx+1.74,.55)
+        stroke(cx-.95,2.26,cx+.95,2.26)
+    for line in ((-4.9,-.48,-1.83,-.48),(-1.83,-.48,-4.9,-4.64),(-4.9,-4.64,-1.83,-4.64),
+                 (-1.03,-.48,-1.03,-4.64),(2.61,-.48,5.87,-.48),(4.24,-.48,4.24,-4.64)):
+        stroke(*line)
+    for top in (-.48,-2.56):
+        path=[(-1.03,top),(.87,top),(1.52,top-.36),(1.74,top-1.04),
+              (1.52,top-1.72),(.87,top-2.08),(-1.03,top-2.08)]
+        for a,b in zip(path,path[1:]):
+            stroke(*a,*b)
+    box(-16.8,4.41,.027,7.68,.357,.054,"tieZBT")
+    trim=collection.all_objects["ZBT_Ext_Trim"].data
+    trim.materials[trim.materials.find("ZBT_Deck_Terracotta")]=mesh.materials[finish_slot("deckZBT")]
+    for z in (.439,.731,1.023):
+        box(2.6,23.658,z,16.39,.058,.139,"deckZBT")
+    # Raised blue lettering on weathered timber in the chapter's gazebo view.
+    for j in range(6):
+        box(-16.8,4.41,.145+j*.22,7.68,.347,.21,"tieZBT" if j%2 else "deckZBT",radius=.012)
+    def chapter_letters(key,body,xyz,size,rz,color):
+        data=bpy.data.curves.new(key,"FONT")
+        data.body,data.size,data.align_x,data.extrude=body,size,"CENTER",.024
+        data.materials.append(mesh.materials[finish_slot(color)])
+        ob=bpy.data.objects.new(key,data)
+        collection.objects.link(ob)
+        ob.matrix_world=pose @ Matrix.Translation(xyz) @ Matrix.Rotation(rz,4,'Z') @ Matrix.Rotation(math.pi/2,4,'X')
+    chapter_letters("Garden name","Zeta Beta Tau",(-16.8,4.623,.357),1.009,math.pi,"blueZBT")
+    # Award photograph shows an illuminated blue backdrop with silver letters.
+    box(5.536,6.99,1.528,.032,4.71,3.01,"wallZBT")
+    box(5.493,6.99,3.003,.095,4.71,.067,"cream")
+    chapter_letters("Awards wall","Z E T A   B E T A   T A U",(5.51,6.99,2.52),.277,-math.pi/2,"paper")
+    journal(2.6,13.883,.83,"navy",6)
+    for j,x in enumerate((-3.8,-.60,5.8,9)):
+        for y in (12.23,14.94):
+            journal(x+.18,y,4.02,("teal","navy","rust","gold")[j],4*j)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

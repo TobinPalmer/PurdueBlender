@@ -279,7 +279,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 218 | [Phi Kappa Psi / Indiana Delta](modular/buildings/phi_kappa_psi_fid856.blend) | Tobin Mac | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/218/3b0587d22850/README.md) · official |
 | 219 | [Purdue Center for Regional Development (Schowe House)](modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend) | Tobin | [8.8/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-219) · official |
 | 220 | [Theta Chi](modular/buildings/massing_house_301841328_39f169f.blend) | Tobin Mac | [8.9/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-220) · official |
-| 221 | [Zeta Beta Tau](modular/buildings/massing_house_301841332_9b3bd1f.blend) | Tobin | [8.4/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-221) · official |
+| 221 | [Zeta Beta Tau](modular/buildings/massing_house_301841332_9b3bd1f.blend) | Tobin | [9.1/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/221/17d02d22c622/README.md) · official |
 | 222 | [Purdue University Daniel Turf Center](modular/buildings/purdue_university_daniel_turf_center_e69b7da.blend) | Tobin Mac | [9.0/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-222) · official |
 | 223 | [Joyful Journeys](modular/buildings/massing_joyful_journeys_abaf5c3.blend) | Tobin | [8.8/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/223/0fabc2a7f26f/README.md) · official |
 | 224 | [Zundo Family Dentistry](modular/buildings/zundo_family_dentistry.blend) | Tobin Mac | [8.5/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/224/5ea2e2b3db7e/README.md) · official |
