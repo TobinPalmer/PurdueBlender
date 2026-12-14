@@ -2142,21 +2142,33 @@
   "modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend": {
     "rank": 96,
     "name": "Honors College and Residences North",
-    "asset_sha256": "be93161e79e40f066615f1c3009fd8849c2abc5e647350314262006f90f7c270",
+    "asset_sha256": "d0fcada9c416dc5ff872aa22aea3f22d6186ab87783e4e55a3f0a4573bbcde66",
     "exterior": 9.2,
-    "interior": 7.8,
+    "interior": 9.1,
     "status": "official",
-    "finding": "The corner tower and roof forms match. Lounge and meeting spaces are detailed but the photographed triple room and loft arrangement need verification.",
+    "finding": "The tall glazed corner, gable, red brick wings and circular approach agree with the oblique and courtyard views. The roof surface and parts of the arcade are simplified. The triple gallery shows a timber ladder, dark safety rail and drawers against the window wall. The bunk and reverse room views now establish these details together with the study positions. The great hall and piano lounge are distinct. The modeled window spacing differs in this bay. The triple is one documented variant. Confirm which rooms use that configuration and the window pattern at those positions.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_honors_college_and_residences_north_3de3b7c/)",
     "views": [
-      "finished_buildings/massing_honors_college_and_residences_north_3de3b7c/"
+      "audit/campus_photo_review/revisions/96/d0fcada9c416/views_1.jpg",
+      "audit/campus_photo_review/revisions/96/d0fcada9c416/views_2.jpg",
+      "audit/campus_photo_review/revisions/96/d0fcada9c416/views_3.jpg",
+      "audit/campus_photo_review/revisions/96/d0fcada9c416/views_4.jpg",
+      "audit/campus_photo_review/revisions/96/d0fcada9c416/views_5.jpg",
+      "audit/campus_photo_review/revisions/96/d0fcada9c416/section.jpg"
     ],
     "references": [
       "https://www.housing.purdue.edu/images/_gallery/honors-college-residences-room-photos/hcrn-triple-fall-2024-mw-1-640x360.jpg",
       "https://www.housing.purdue.edu/images/_gallery/honors-college-residences-room-photos/hcrn-triple-fall-2024-mw-4-640x360.jpg",
       "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/P02_powers_ne_corner_third_and_russell_oblique.jpg",
-      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/I02_jmhc_tour_ne_lobby_and_innovation_forum_corner.jpg"
-    ]
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/I02_jmhc_tour_ne_lobby_and_innovation_forum_corner.jpg",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/D02_baseline_vs_evidence_discrepancy_sheet.jpg",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/I11_cso_upper_curtain_bay_pod_study_lounges_north_and_east.jpg",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/P06_context_sw_oblique_south_gable_and_sw_wing.jpg",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/P07_cso_courtyard_twilight_honors_hall_and_firepit.jpg",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/sv_01_east_russell_mid_wide.jpg",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/sv_03_north_third_mid_wide.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/96/d0fcada9c416/README.md"
   },
   "modular/buildings/cary_quadrangle_south_cqs_7ee2283.blend": {
     "rank": 97,
@@ -4268,21 +4280,28 @@
   "modular/buildings/house_301841331_735e92f.blend": {
     "rank": 200,
     "name": "Alpha Phi",
-    "asset_sha256": "47e2123cf52ec30ca68f29af1cc758bb83647bfcee8dccdf8f01c534d8085c56",
-    "exterior": 8.2,
-    "interior": 7.7,
+    "asset_sha256": "6c18740781a977b0ec08deb4431620a9c05c5403b53bfca94ba5c01398ad94d9",
+    "exterior": 8.5,
+    "interior": 8.4,
     "status": "official",
-    "finding": "Curved frontage is plausible against the design image. Sparse kitchen view and aerial sources limit interior confidence.",
+    "finding": "The architect view supports the terrace, tall pale window bays and corner lettering. The oblique photos establish the two wings but do not resolve the rear openings or confirm all details of the illustrated exterior. The kitchen and service alcove now show preparation surfaces, shelf storage and equipment beside the dining route. The stair, piano room and boardroom are distinct. Bedroom and bathroom finishes remain generic. The HP Legacy presentation image is design evidence. Obtain current built elevations and an interior tour before relying on the modeled room assignments.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/house_301841331_735e92f/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301841331_735e92f/)",
     "views": [
-      "finished_buildings/house_301841331_735e92f/"
+      "audit/campus_photo_review/revisions/200/6c18740781a9/views_1.jpg",
+      "audit/campus_photo_review/revisions/200/6c18740781a9/views_2.jpg",
+      "audit/campus_photo_review/revisions/200/6c18740781a9/views_3.jpg",
+      "audit/campus_photo_review/revisions/200/6c18740781a9/views_4.jpg",
+      "audit/campus_photo_review/revisions/200/6c18740781a9/views_5.jpg",
+      "audit/campus_photo_review/revisions/200/6c18740781a9/section.jpg"
     ],
     "references": [
       "audit/house_301841331_735e92f/second_pass/sources/hplegacy_alpha_phi_exterior.png",
       "audit/house_301841331_735e92f/second_pass/sources/bing_birdseye_z20_east_looking_west.jpg",
       "audit/house_301841331_735e92f/second_pass/sources/bing_birdseye_z21_north_looking_south.jpg",
-      "audit/house_301841331_735e92f/second_pass/sources/bing_birdseye_z21_east_looking_west.jpg"
-    ]
+      "audit/house_301841331_735e92f/second_pass/sources/bing_birdseye_z21_east_looking_west.jpg",
+      "audit/house_301841331_735e92f/second_pass/sources/bing_z19_aerial.png"
+    ],
+    "report": "audit/campus_photo_review/revisions/200/6c18740781a9/README.md"
   },
   "modular/buildings/massing_3rd_and_west_ffa3d05.blend": {
     "rank": 201,
@@ -4621,22 +4640,27 @@
   "modular/buildings/phi_kappa_psi_fid856.blend": {
     "rank": 218,
     "name": "Phi Kappa Psi / Indiana Delta",
-    "asset_sha256": "f824c689f13e247888a9d596ae8f20df20e3d0b544ee9fad9449194a6af91cde",
-    "exterior": 8.8,
-    "interior": 7.7,
+    "asset_sha256": "3b0587d228503efdbf307832879c401865a8d3723de206ed929471640f3f2815",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Central pediment and broad entrance read well. Repeated dining views leave the historic foyer and stairs unresolved.",
+    "finding": "The pediment, colonnade, central stair and dark masonry base follow the contractor montage. The roof plan is consistent with the aerial. Window surrounds and the rear service side are less detailed. Contractor images 5 and 6 show dark casework, the crest floor panel and returning stair. The new angles resolve the balustrade, table lamps, display shelves and adjoining parlor. Furnishings are more regular than the photographs. The historic photos establish the architectural details. Trophy positions and the present arrangement of upper rooms are less certain.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/phi_kappa_psi_fid856/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/phi_kappa_psi_fid856/)",
     "views": [
-      "audit/campus_photo_review/views/218.jpg",
-      "finished_buildings/phi_kappa_psi_fid856/"
+      "audit/campus_photo_review/revisions/218/3b0587d22850/views_1.jpg",
+      "audit/campus_photo_review/revisions/218/3b0587d22850/views_2.jpg",
+      "audit/campus_photo_review/revisions/218/3b0587d22850/views_3.jpg",
+      "audit/campus_photo_review/revisions/218/3b0587d22850/views_4.jpg",
+      "audit/campus_photo_review/revisions/218/3b0587d22850/views_5.jpg",
+      "audit/campus_photo_review/revisions/218/3b0587d22850/section.jpg"
     ],
     "references": [
       "audit/phi_kappa_psi_fid856/sources/contractor_photos/contact_sheet.jpg",
       "audit/phi_kappa_psi_fid856/sources/contractor_photos/photo_5.jpg",
       "audit/phi_kappa_psi_fid856/sources/contractor_photos/photo_6.jpg",
       "audit/phi_kappa_psi_fid856/sources/esri_aerial_1307_tower.jpg"
-    ]
+    ],
+    "report": "audit/campus_photo_review/revisions/218/3b0587d22850/README.md"
   },
   "modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend": {
     "rank": 219,

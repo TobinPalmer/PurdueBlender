@@ -2068,6 +2068,58 @@ elif rank in ("165","193"):
             box(x+1.385,-3.34,8.021,1.04,.03,.212,"cream")
             for k in range(27):
                 box(x+.921+.0357*k,-3.317,8.021,.018,.02,.149,"coal")
+elif rank == "96":
+    # Purdue's triple-room gallery shows a timber ladder and metal upper rail.
+    frame(-492.30,-70.20,.3454)
+    x,y=-25.93,33.5
+    for end in (-1,1):
+        for side in (-1,1):
+            box(x+side*.417,y+end*.98,5.228,.057,.058,2.126,"oak")
+        for z in (4.99,5.287,5.584,5.881):
+            box(x,y+end*.98,z,.815,.052,.071,"oak")
+    for side in (-1,1):
+        box(x+side*.404,y,5.772,.041,1.92,.085,"coal")
+    for j in range(15):
+        box(x,y-.9+j*.127,5.782,.82,.049,.038,"coal")
+    box(x,y,5.898,.83,1.91,.178,"cream",radius=.045)
+    box(x,y-.719,6.063,.605,.339,.152,"paper",radius=.058)
+    box(x,y+.218,6.01,.843,1.405,.056,"navy",radius=.024)
+    for dy in (-.844,.466):
+        box(x-.434,y+dy,6,.027,.028,.445,"coal")
+    for z in (6.065,6.21):
+        box(x-.434,y-.189,z,.028,1.33,.029,"coal")
+    for x in (-29.35,-26.05):
+        journal(x+.27,36.54,4.93,"rust")
+    box(-27.7,36.688,4.591,.979,.609,.853,"oak")
+    for j in range(3):
+        box(-27.7,36.37,4.341+j*.255,.922,.033,.231,"oak")
+        for dx in (-.247,.247):
+            box(-27.7+dx,36.339,4.35+j*.255,.124,.035,.024,"steel")
+
+elif rank == "218":
+    frame(0,0,math.degrees(math.atan2(.541647798,.840605533)))
+    # Formal parlor in the contractor archive, with table lamps and volumes.
+    for x,y in ((6.4,2.2),(10.5,1.6)):
+        lamp(x,y,3.275)
+        journal(x-.39,y-.165,3.275,"navy",-7)
+    for j,z in enumerate((3.399,3.764,4.128,4.493)):
+        for k in range(5+j%2):
+            h=.21+.022*((j+2*k)%4)
+            box(13.62,-3.81+.067*k,z+h/2,.182,.061,h,
+                ("navy","rust","moss","walnut","cream")[(j+k)%5])
+            box(13.525,-3.81+.067*k,z+.062,.009,.057,.012,"gold")
+    journal(0,-5.6,3.295,"rust",9)
+
+elif rank == "200":
+    frame(-1138.0775,757.0302,math.degrees(math.atan2(-.60574477,.79565902)))
+    # Service island, range side shelf and wall counter.
+    for y in (26.31,27.36,28.48):
+        box(5.11,y,1.002,.584,.733,.044,"oak",radius=.014)
+        for h in range(3):
+            box(4.87,y,1.714+.061*h,.37,.572,.061,"steel",radius=.02)
+    for x in (2.04,2.65,3.25):
+        for h in range(5):
+            box(x,18.163,1.612+.025*h,.276,.263,.024,"cream",radius=.01)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
