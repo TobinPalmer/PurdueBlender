@@ -6,7 +6,7 @@ Run every command from `C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-
 
 ## Committed so far (from .git/logs/HEAD)
 
-- 08:09Z `lawson_hall baseline: fresh-open check, 13-view Cycles baseline renders, contact sheet, provisional interior status, research tools`
+- 08:09Z `lawson_hall baseline: fresh-open check, 13-view Cycles baseline renders, contact sheet, historical interior status, research tools`
 - 08:31Z `lawson_hall research: reference snapshots (Purdue News 2006, CS building updates, W23 crops, Flickr comparison copy) and research batch tools`
 
 ## Probably uncommitted (written after 08:31Z)

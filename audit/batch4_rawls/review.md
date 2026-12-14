@@ -1,8 +1,8 @@
 # Rawls Hall independent review
 
-Reviewed the proposed improvement script, supplied 2024 first-floor plan and archived interior photograph. This is a provisional source review; a finished saved-model render has not yet been independently inspected.
+Reviewed the proposed improvement script, supplied 2024 first-floor plan and archived interior photograph. This is a historical source review; a finished saved-model render has not yet been independently inspected.
 
-Provisional rating: 5.7/10 (exterior 17/30, textures 12/20, interior 12/30, technical 8/10, evidence 8/10). This is not a 9/10 completion certification.
+Historical rating: 5.7/10 (exterior 17/30, textures 12/20, interior 12/30, technical 8/10, evidence 8/10). This is not a 9/10 completion certification.
 
 The first-floor classroom curves and several boundaries are meaningfully supported by the published plan. The registration uses an approximate similarity transform with stated 1–2 m uncertainty; it must not be described as surveyed or exact. The archived interior photo supports warm ochre walls, pale masonry/plaster, dark framing and wood, but is dated 2003 and does not certify current finishes throughout all rooms.
 

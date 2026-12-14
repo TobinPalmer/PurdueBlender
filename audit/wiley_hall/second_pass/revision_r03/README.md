@@ -1,6 +1,6 @@
 # Wiley Hall · revision 03 · 13 December 2026
 
-**Provisional solo assessment — exterior 9.7/10, interior 9.2/10.** The [independent r02 acceptance](../review_r02/result.json) covers the previous file. This rebuild addresses the [photographic regrade](../photo_regrade/README.md) and has no independent sign-off.
+**Solo assessment — exterior 9.7/10, interior 9.2/10.** The [independent r02 acceptance](../review_r02/result.json) covers the previous file. This rebuild addresses the [photographic regrade](../photo_regrade/README.md) and has no independent sign-off.
 
 [Standalone asset](../../../../modular/buildings/wiley_hall.blend) · [Builder](../../../../modular/buildings/build_wiley_hall_second_pass.py) · [Inspection report](inspection_report.json)
 

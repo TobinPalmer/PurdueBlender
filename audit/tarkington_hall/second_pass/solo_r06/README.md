@@ -1,6 +1,6 @@
 # Tarkington Hall · solo revision 6
 
-**Provisional exterior 9.72/10 · interior 9.58/10.** The previous [solo assessment](../../../five/130.md) was 8.8 and 8.65. This is a builder assessment. Independent acceptance remains pending.
+**Recorded exterior 9.72/10 · interior 9.58/10.** The previous [solo assessment](../../../five/130.md) was 8.8 and 8.65. This is a builder assessment. Independent acceptance remains pending.
 
 [Saved building](../../../../modular/buildings/tarkington_hall.blend) · [Sources and uncertainties](references.md) · [Score breakdown](solo.json) · [Blender checks and camera poses](probe.json) · [Circulation samples](paths.json)
 

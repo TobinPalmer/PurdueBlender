@@ -1,6 +1,6 @@
 # Independent Niswonger review
 
-Reviewed 2026-10-22: build.py, changes.json, rotated plan.png and architect photof.jpg/photo3.jpg. Provisional score 5.6/10 (exterior 16/30, materials 12/20, interior 14/30, technical 7/10, evidence 7/10). This is a source/code review pending saved-file render inspection; it does not certify completed geometry.
+Reviewed 2026-10-22: build.py, changes.json, rotated plan.png and architect photof.jpg/photo3.jpg. Historical score 5.6/10 (exterior 16/30, materials 12/20, interior 14/30, technical 7/10, evidence 7/10). This is a source/code review pending saved-file render inspection; it does not certify completed geometry.
 
 Concrete blockers:
 - Room157 extends west beyond the replacement roof and new north ground slab: center X -27.3m, width10.0584m rotated -13 degrees; roof starts X -24 and slab X -27. Quantify containment against structural footprint and ensure occupied rooms are enclosed and supported.

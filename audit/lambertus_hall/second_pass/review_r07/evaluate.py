@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce provisional visual scores from documented reviewer judgments, not geometry metrics."""
+"""Reproduce historical visual scores from documented reviewer judgments, not geometry metrics."""
 
 from decimal import Decimal
 import json, hashlib, sys
@@ -105,7 +105,7 @@ result = dict(
     max_score="10.0",
     exterior=dict(score=total(exterior), criteria=exterior),
     interior=dict(score=total(interior), criteria=interior),
-    score_status="provisional: incomplete evidence; current room and floor views not comprehensively inspected",
+    score_status="historical: incomplete evidence; current room and floor views not comprehensively inspected",
     acceptance_threshold="10.0",
     threshold_approval=None,
     accepted=False,
@@ -140,7 +140,7 @@ result = dict(
         "saved_file_reopen_blender_5_3": "pass",
         "expected_collection": "pass",
         "portable_dependencies": "pass for libraries and unpacked FILE images",
-        "correct_identity": "provisional pass",
+        "correct_identity": "historical pass",
         "reference_coverage": "fail",
         "no_material_exterior_discrepancies": "fail",
         "interior_reference_coverage": "fail",
@@ -149,7 +149,7 @@ result = dict(
         "footprint_orientation_scale_regression": "not verified; master and alignment not inspected",
         "master_integration": "not checked",
     },
-    review_scope="Partial independent review; visual scores are provisional and are not acceptance.",
+    review_scope="Partial independent review; visual scores are historical and are not acceptance.",
 )
 result["score"] = result["exterior_score"] = result["exterior"]["score"]
 result["interior_score"] = result["interior"]["score"]

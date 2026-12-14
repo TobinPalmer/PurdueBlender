@@ -21,7 +21,7 @@ Required before9/10: reconstruct source-supported story heights and partial leve
 
 ## Iteration 2 review
 
-Updated build.py inspected after corrective edits. Revised provisional score: **3.8/10 (38/100)**: exterior14/30, textures7/20, interior3/30, technical8/10, source fidelity6/10.
+Updated build.py inspected after corrective edits. Revised historical score: **3.8/10 (38/100)**: exterior14/30, textures7/20, interior3/30, technical8/10, source fidelity6/10.
 
 Source-supported floor elevations now use basement-4.064m, first0.6096m, second4.8768m, third9.144m. Typical glazing now0.71x0.7066m, approximately5.4sf, and0.4064m overhang objects have been added. Normal-based selection now uses X on Y-facing walls and Y on X-facing walls, addressing the cardinal-wall projection defect; curved/noncardinal surfaces still require material-render inspection. These changes improve source fidelity.
 

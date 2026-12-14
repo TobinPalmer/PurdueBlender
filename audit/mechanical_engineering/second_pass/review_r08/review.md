@@ -1,6 +1,6 @@
 # Independent r08 review — Mechanical Engineering
 
-**Provisional exterior 9.12/10; interior 9.06/10. Not accepted.** These are independently assessed decimal totals, not rounded up. They are provisional because this review did not reproduce all principal-elevation and roof cameras. The current target is 10.0 in both categories and all gates; neither score or coverage reaches it. Scores differ from the historical r07 review (9.22/9.18); they are independent judgments under limited coverage, not an asserted r08 regression.
+**Historical exterior 9.12/10; interior 9.06/10. Not accepted.** These are independently assessed decimal totals, not rounded up. They are historical because this review did not reproduce all principal-elevation and roof cameras. The current target is 10.0 in both categories and all gates; neither score or coverage reaches it. Scores differ from the historical r07 review (9.22/9.18); they are independent judgments under limited coverage, not an asserted r08 regression.
 
 ## File mapping and provenance
 

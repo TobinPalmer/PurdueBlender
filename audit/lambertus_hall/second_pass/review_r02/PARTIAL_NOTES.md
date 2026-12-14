@@ -27,7 +27,7 @@ The asset SHA-256 was `74f6708a050bfa32a389f833535ff5321ec76b8c1cc8f14addb7423ab
 - `evidence_catwalk_plan_C.jpg`: plan C zooms. Lambertus's void has no walkway; Dudley's lab on the same sheet has the walkway, a DN stair and crane rails.
 - Cache: inspection outputs, `scripts/make_review_data.py` (exterior and gates drafted; render-dependent items marked TBD) and `scripts/make_sheets.py`.
 
-## Provisional findings (verified from plans, photos, geometry or builder code; render-dependent checks pending)
+## Historical findings (verified from plans, photos, geometry or builder code; render-dependent checks pending)
 1. **West S bay: 8 lites vs 7** (L2–L4 and the L5 ribbon). Confirmed by mullion count in `ortho_west`, plans C–F and the dedication photo.
 2. **East windows.** All 74 are 2.0–2.3 m wide and evenly spaced. The plans show paired 1.52 m lites. Counts are right.
 3. **East M block L1: 3 windows vs 1** (plan B).
@@ -46,8 +46,8 @@ The asset SHA-256 was `74f6708a050bfa32a389f833535ff5321ec76b8c1cc8f14addb7423ab
    - The model puts a door in the high-bay north glass wall; the plans show zero doors.
    - The glass wall ends at x 9.0 instead of 8.15.
 9. **East alcoves** (modeler-acknowledged): an L1 west wall and door; 1.67/1.76 m deep vs ~2.10 m; the S alcove is not mirrored; the L2 void walls are glass rather than solid.
-10. **Gates (provisional).**
+10. **Gates (historical).**
     - identity, reference_coverage, reopen, collection, portability, no_footprint_regression: pass.
     - **no_unresolved_material_discrepancy: fail** (items 1–4).
 
-Provisional scores are not stated: they depend on the pending renders (matched west views, roof ortho, interiors, cutaways).
+Historical scores are not stated: they depend on the pending renders (matched west views, roof ortho, interiors, cutaways).

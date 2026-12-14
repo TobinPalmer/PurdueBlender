@@ -1,6 +1,6 @@
 # Lambertus Hall r08 — independent review, not accepted
 
-**Provisional exterior 8.60/10; interior 7.85/10. Neither reaches the required exact 10.0; applicable gates do not all pass.** These are bounded assessments, not a complete all-sides or all-rooms review. The evaluator and criterion-level deductions are in `evaluate.py` and `result.json`. The scores should not be read as precision measurements or as evidence that unseen areas are accurate. Master integration remains a separate coordinator/Tobin gate.
+**Historical exterior 8.60/10; interior 7.85/10. Neither reaches the required exact 10.0; applicable gates do not all pass.** These are bounded assessments, not a complete all-sides or all-rooms review. The evaluator and criterion-level deductions are in `evaluate.py` and `result.json`. The scores should not be read as precision measurements or as evidence that unseen areas are accurate. Master integration remains a separate coordinator/Tobin gate.
 
 The candidate `modular/buildings/lambertus_hall.blend` was independently hashed **b7421164bd8cb62b0309ddc696d52ac24796260f6c980b534cabcc2466583cea**, and baseline r07 **8ca98ad1bf8d2ee2c8aa38497a43d2869b921c6b20f61d00485a099fbe47e1c6**. Both were freshly opened in native Blender 5.3.0; neither asset was saved. The candidate has `Asset_lambertus_hall`, no linked libraries, and no unpacked FILE images. This is a partial portability test, not a comprehensive dependency audit. No master, marker, or placement/alignment check was performed.
 
@@ -22,7 +22,7 @@ There are **66 deck/beam component pairs and 516 intersecting face pairs** in bo
 
 Fresh saved-file comparison (`compare_meshes.py`, `comparison.json`) found no added or removed mesh objects, and only `High-bay | round high-bay pendants` changed in raw and evaluated world-space geometry at 1e-6 rounding. `Exterior | parapet coping` changed material slots. The independent partial metadata and material fingerprint (`data_compare.py`, `data_comparison.json`) finds no object add/remove, no changes in tested material node/basic-property signatures, and only coping changed in tested object metadata/polygon material assignments. The comparison does not exhaustively cover modifier parameters, lights, world, all rendering and dependencies; it supports a careful r07 carry-forward rather than certifying equivalence everywhere. It is also not an alignment check. The comparison identifies both revisions by SHA-256.
 
-The r07 review was provisional exterior 8.75 and interior 8.05. The r08 numbers use this reviewer's own bounded criteria and should not be interpreted as a measured decline or direct progress delta; greater deductive caution reflects the unverified coverage and intent. The scores are sums of the individual awards in `result.json`.
+The r07 review was historical exterior 8.75 and interior 8.05. The r08 numbers use this reviewer's own bounded criteria and should not be interpreted as a measured decline or direct progress delta; greater deductive caution reflects the unverified coverage and intent. The scores are sums of the individual awards in `result.json`.
 
 ## Reproduce and handoff
 

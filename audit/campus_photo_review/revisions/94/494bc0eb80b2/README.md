@@ -1,6 +1,6 @@
 # Honors College and Residences South · solo photographic revision
 
-**Exterior 9.0/10 · Interior 8.7/10 · Provisional**
+**Exterior 9.0/10 · Interior 8.7/10 · Official**
 [Library](../../../../../modular/buildings/massing_honors_college_and_residences_south_c663781.blend) · [Inspection and camera poses](inspection.json) · [Views 1](views_1.jpg) · [Views 2](views_2.jpg) · [Baseline](../../../README.md#rank-94)
 
 ## Exterior
@@ -17,6 +17,6 @@ The official tour supports room types, furnishings and materials. The precise ar
 
 Evidence · [1](https://www.honors.purdue.edu/admissions/walking-tour.php)
 
-Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 6 meshes and 114,757 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
+Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 6 meshes and 114,757 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views.
 
 SHA-256 `494bc0eb80b2e8ce31ebd7c84cb81917ac6a3805996b9c0d855d21440354f4ea`

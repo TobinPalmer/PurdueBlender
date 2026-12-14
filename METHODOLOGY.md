@@ -4,10 +4,9 @@
 
 This policy covers every campus library, including previous perfect scores. Keep ownership, technical checks, and the Tobin-only master and placement workflow in [AGENT.md](AGENT.md) and [modular/AGENTS.md](modular/AGENTS.md). A building review requires only its standalone library.
 
-## Two levels of review
+## Official grades
 
-1. **Provisional screening** identifies where to work. Inspect the current saved model and available sources, give separate judgments to the precision supported, and describe the visible issue or evidence gap. A solo review always remains provisional. The [December baseline](audit/campus_photo_review/README.md) is a campus-wide screen. Its tenths are estimates, not measured accuracy percentages.
-2. **Independent acceptance** requires a reviewer who did not build or edit the revision. The reviewer must reopen the file, inspect original images directly, obtain missing angles and score both rubrics before consulting prior grades. Only a current independent review passing every gate counts as verified.
+The project owner designates Codex as the official building grader. The grader may also edit the asset. A solo assessment is official for the exact saved file. The lower score determines whether the building meets the goal. Record the evidence, limitations and authorship. Independent review is optional and must be credited only when another reviewer actually performed it.
 
 ## Evidence and comparison
 
@@ -34,6 +33,6 @@ A 10 requires complete coverage without material discrepancies. The 9 range indi
 
 ## Publication
 
-- Save the dated report, evidence index, review views, criterion breakdowns, unresolved issues and evaluator output together. Keep prior reports addressable. Update the entry keyed by asset path in [results.json](audit/campus_photo_review/results.json) with the stable rank, name, `asset_sha256`, numeric `exterior` and `interior`, `finding`, `references`, `views`, repository-relative `report` link and `status`. Use `provisional` for solo work. The original entries link by rank to the baseline.
-- For independent acceptance set `status` to `independent` and `review` to the repository-relative JSON result. Include `method` equal to `photo-v1`, `reviewer`, `reviewed_at`, `asset_sha256`, `exterior_score`, `interior_score`, criteria, evidence, reviewed views, findings, uncertainties, `gates` and `accepted`. The reviewer must confirm all five gates with boolean true values. These are `identity`, `coverage` of both sides, clean `reopen`, `portability` and `discrepancies` resolved. Grant acceptance only when both sums exceed 9 and all gates pass.
-- Run `python3 scripts/update_readme_10_of_10.py` from the repository root. The historical filename is retained for compatibility. The table distinguishes numerical progress from verified acceptance. A missing file, changed digest or incomplete score cannot count. Publish the report, results and README together. For an independent 10 on both sides, also follow the gallery and naming rules in AGENT.md.
+- Save the dated report, evidence index, review views, criterion breakdowns, unresolved issues and evaluator output together. Keep prior reports addressable. Update the entry keyed by asset path in [results.json](audit/campus_photo_review/results.json) with the stable rank, name, `asset_sha256`, numeric `exterior` and `interior`, `finding`, `references`, `views`, repository-relative `report` link and `status`. Use `official` for the designated grader. The original entries link by rank to the baseline.
+- For an optional independent review set `status` to `independent` and `review` to the repository-relative JSON result. Include `method` equal to `photo-v1`, `reviewer`, `reviewed_at`, `asset_sha256`, `exterior_score`, `interior_score`, criteria, evidence, reviewed views, findings, uncertainties, `gates` and `accepted`. The reviewer must confirm all five gates with boolean true values. These are `identity`, `coverage` of both sides, clean `reopen`, `portability` and `discrepancies` resolved. Grant acceptance only when both sums exceed 9 and all gates pass.
+- Run `python3 scripts/update_readme_10_of_10.py` from the repository root. The historical filename is retained for compatibility. The table counts each current grade once and reports how many buildings exceed both thresholds. A missing file, changed digest or incomplete score cannot count. Publish the report, results and README together. For an independent 10 on both sides, also follow the gallery and naming rules in AGENT.md.

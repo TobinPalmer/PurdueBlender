@@ -1,4 +1,4 @@
-"""Calculate the two provisional totals from the saved solo review findings."""
+"""Calculate the two score totals from the saved solo review findings."""
 from decimal import Decimal
 from pathlib import Path
 from hashlib import sha256

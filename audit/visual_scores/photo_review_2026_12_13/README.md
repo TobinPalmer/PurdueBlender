@@ -1,6 +1,6 @@
 # Ten photographic regrades · 13 December 2026
 
-The table follows the requested review order. Each building links to the observations, photographs and model views. Both grades are provisional solo judgments. The earlier independent reviews remain available.
+The table follows the requested review order. Each building links to the observations, photographs and model views. Both grades are solo assessments. The earlier independent reviews remain available.
 
 | # | Building | Exterior /10 | Interior /10 | External photo links | Hash vs earlier review |
 |---|---|---:|---:|---:|---|

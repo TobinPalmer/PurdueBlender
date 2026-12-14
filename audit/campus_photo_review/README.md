@@ -1,6 +1,6 @@
 # Campus photographic review · 13 December 2026
 
-All 232 standalone libraries at `b97f42b` reopened in Blender 5.3.1 with automatic script execution disabled. Each SHA-256 matched its Git LFS pointer. This is a **provisional solo screening** under the [photographic review method](../../METHODOLOGY.md). It supplies a work queue. Independent acceptance still requires matched views, criterion scores and coverage checks.
+All 232 standalone libraries at `b97f42b` reopened in Blender 5.3.1 with automatic script execution disabled. Each SHA-256 matched its Git LFS pointer. This is a **solo assessment** under the [photographic review method](../../METHODOLOGY.md). It supplies a work queue. Current grades are published in the main README.
 
 The list starts with the lower of the two grades, then uses campus rank to break ties. The rank in each heading is the stable README row. See [scores](results.json), [reopen inventory](reopens.json), [camera positions, targets and focal lengths in mm](cameras.json) and [external source checksums](sources.json). Earlier scores are retained as history, even for changed files.
 

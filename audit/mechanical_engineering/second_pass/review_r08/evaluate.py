@@ -211,7 +211,7 @@ r = {
     "accepted": False,
     "overall_accepted": False,
     "valid": True,
-    "grade_scope": "Provisional independent scores: constrained source and render coverage; no 10/10 acceptance.",
+    "grade_scope": "Historical independent scores: constrained source and render coverage; no 10/10 acceptance.",
 }
 (p / "result.json").write_text(json.dumps(r, indent=2) + "\n")
 print("exterior", r["exterior_score"], "interior", r["interior_score"])

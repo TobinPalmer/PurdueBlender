@@ -1,6 +1,6 @@
 # Building upgrades and solo visual assessments
 
-Each sheet shows the saved building reopened in Blender 5.3.1. Scores reflect visible exterior detail, coherence, interior coverage, furnishings and circulation. These are provisional judgments by the builder. Room plans, furnishings and added facade features are inferred. No field measurements, accessibility checks or independent certification are implied. Felix Haas retains the prior exterior score.
+Each sheet shows the saved building reopened in Blender 5.3.1. Scores reflect visible exterior detail, coherence, interior coverage, furnishings and circulation. These are assessments by the builder. Room plans, furnishings and added facade features are inferred. No field measurements, accessibility checks or independent certification are implied. Felix Haas retains the prior exterior score.
 
 [Saved file checks and camera coordinates](checks.json) · [Source hashes](sources.json) · [Earlier sheets](../visual_scores/README.md)
 

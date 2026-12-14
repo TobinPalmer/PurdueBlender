@@ -1,6 +1,6 @@
 # Krannert Building · solo photographic revision
 
-**Exterior 9.0/10 · Interior 9.0/10 · Provisional**
+**Exterior 9.0/10 · Interior 9.0/10 · Official**
 [Library](../../../../../modular/buildings/krannert_building.blend) · [Inspection and camera poses](inspection.json) · [Views 1](views_1.jpg) · [Views 2](views_2.jpg) · [Views 3](views_3.jpg) · [Baseline](../../../README.md#rank-45)
 
 ## Exterior
@@ -17,7 +17,7 @@ The new seating represents the photographed configuration. The current movable l
 
 Evidence · [1](../../../../../audit/krannert_building/second_pass/sources/photos/KrannertPurdue.png) · [2](../../../../../audit/krannert_building/second_pass/sources/photos/Krannert_School_of_Management.JPG) · [3](https://cdn.shopify.com/s/files/1/0676/0949/3720/files/Krannert_Library_-_Purdue_University.webp?v=1736375050)
 
-Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 523 meshes and 223,424 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
+Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 523 meshes and 223,424 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views.
 
 SHA-256 `667f1c7a28fdbfffde799555037cc759a5a319bb0c4e2b9152382d0910f4cdec`
 

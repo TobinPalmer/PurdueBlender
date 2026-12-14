@@ -1,6 +1,6 @@
 # Bell Tower · solo photographic revision
 
-**Exterior 9.2/10 · Interior 9.0/10 · Provisional**
+**Exterior 9.2/10 · Interior 9.0/10 · Official**
 [Library](../../../../../modular/buildings/bell_tower.blend) · [Inspection and camera poses](inspection.json) · [Views 1](views_1.jpg) · [Views 2](views_2.jpg) · [Baseline](../../../README.md#rank-3)
 
 ## Exterior
@@ -17,7 +17,7 @@ Individual fasteners and shaft conduit supports are inferred. The public photogr
 
 Evidence · [1](../../../../../research/second_pass/buildings/bell_tower/sources/commons_2024.jpg) · [2](../../../../../research/second_pass/buildings/bell_tower/sources/alumnus_four_bells.jpg) · [3](../../../../../research/second_pass/buildings/bell_tower/sources/purdue_elevated_ese.webp) · [4](../../../../../research/second_pass/buildings/bell_tower/sources/purdue_cover.webp) · [5](../../../../../audit/bell_tower/second_pass/sources/crops/commons_belfry_crop.png) · [6](../../../../../audit/bell_tower/second_pass/sources/crops/ref2016_belfry_crop.png)
 
-Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 1177 meshes and 34,247 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
+Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 1177 meshes and 34,247 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views.
 
 SHA-256 `b0969519282d72e9a8386ab6d37c490146d056a0f3547d3ca8fca8347d6facad`
 

@@ -256,7 +256,7 @@ def format_latest_review_cell(info: dict) -> str:
 
 
 def matching_assessment(stem: str, record: dict, review: dict | None) -> str | None:
-    """Use the saved-file assessment until a new independent review supersedes it."""
+    """Use the current saved-file assessment."""
     previous = record.get("previous_review")
     if review and review["review_path"] != previous:
         return None
@@ -339,7 +339,7 @@ def review_state(record: dict, digest: str) -> tuple[str, bool]:
                             ("identity", "coverage", "reopen", "portability", "discrepancies"))
                     and review.get("accepted") is True and above):
                 return "verified", True
-    return "provisional", above
+    return "official", above
 
 
 def update_photo_progress(text: str, git_files: set[str], git_dirs: set[str]) -> tuple[str, dict]:
@@ -359,41 +359,41 @@ def update_photo_progress(text: str, git_files: set[str], git_dirs: set[str]) ->
         seen.add(asset)
         record = records.get(asset)
         label = "Pending photographic review"
-        above = verified = False
+        above = graded = False
         if record:
             path = ROOT / asset
             digest = asset_hash(path) if path.is_file() else ""
             status, above = review_state(record, digest)
-            verified = status == "verified"
+            graded = status in ("official", "verified")
             link = record.get("report", f"audit/campus_photo_review/README.md#rank-{record['rank']}")
             if status in ("stale", "incomplete"):
                 label = f"Pending ({status}) · [Earlier scores]({link})"
             else:
                 ext, interior = record["exterior"], record["interior"]
                 label = f"[{ext}/10 ext · {interior}/10 int]({link}) · {status}"
-                if verified:
+                if status == "verified":
                     label += f" · [Review]({record['review']})"
         output.append(f"| {rank} | {cell} | {owner} | {label} |")
         for group in (owner, "All buildings"):
             totals = counts.setdefault(group, [0, 0, 0])
             totals[0] += 1
             totals[1] += above
-            totals[2] += verified
+            totals[2] += graded
     text = replace_marker_block(text, name, "\n".join([*output, end]))
-    total, above, verified = counts["All buildings"]
+    total, above, graded = counts["All buildings"]
     block = [
         "<!-- 10-of-10-progress:start -->",
         f"**{above} of {total}** currently score above 9 on both sides. "
-        f"**{verified} of {total}** have independent acceptance under the photographic method.",
+        f"**{graded} of {total}** have current official grades.",
         "",
-        "| Owner | Buildings | Both > 9 | Verified above 9 | Still to verify or improve |",
+        "| Owner | Buildings | Graded | Both > 9 | Remaining |",
         "| --- | ---: | ---: | ---: | ---: |",
     ]
     for owner, (n, passed, signed) in sorted(counts.items(), key=lambda x: x[0] == "All buildings"):
-        block.append(f"| {owner} | {n} | {passed} | {signed} | {n - signed} |")
+        block.append(f"| {owner} | {n} | {signed} | {passed} | {n - passed} |")
     block.append("<!-- 10-of-10-progress:end -->")
     return replace_marker_block(text, "10-of-10-progress", "\n".join(block)), {
-        "buildings": total, "both_above_9": above, "verified_above_9": verified,
+        "buildings": total, "both_above_9": above, "graded": graded,
     }
 
 

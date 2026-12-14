@@ -1,6 +1,6 @@
 # Independent review — Alpha Epsilon Pi candidate
 
-**Not accepted. Exterior 3.8/10; interior 2.0/10, provisional evidence-limited fidelity score.** Neither supports the required 10/10. Reviewed the saved asset SHA-256 `1a975f85a27231fe4d6071f5f15cb552c3e4def0d15a69f0b3354df2120feea5`. Scores are independent judgments, not measurements; missing evidence deducts supported credit. Interior score is for demonstrable fidelity, not a judgment that the furniture is 2/10 as decoration.
+**Not accepted. Exterior 3.8/10; interior 2.0/10, historical evidence-limited fidelity score.** Neither supports the required 10/10. Reviewed the saved asset SHA-256 `1a975f85a27231fe4d6071f5f15cb552c3e4def0d15a69f0b3354df2120feea5`. Scores are independent judgments, not measurements; missing evidence deducts supported credit. Interior score is for demonstrable fidelity, not a judgment that the furniture is 2/10 as decoration.
 
 ## Evidence and views
 

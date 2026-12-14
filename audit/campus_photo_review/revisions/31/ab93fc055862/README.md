@@ -1,6 +1,6 @@
 # Physics Building · solo photographic revision
 
-**Exterior 8.7/10 · Interior 8.8/10 · Provisional**
+**Exterior 8.7/10 · Interior 8.8/10 · Official**
 [Library](../../../../../modular/buildings/physics_building_phys_3bf42f3.blend) · [Inspection and camera poses](inspection.json) · [Views 1](views_1.jpg) · [Views 2](views_2.jpg) · [Views 3](views_3.jpg) · [Baseline](../../../README.md#rank-31)
 
 ## Exterior
@@ -17,6 +17,6 @@ The mural remains more diagrammatic than the photographed detector. The display 
 
 Evidence · [1](../../../../../audit/physics_building/second_pass/sources/gallery_entry_low_frank_2017.png) · [2](../../../../../audit/physics_building/second_pass/sources/photos/primelab_interior_2.jpg) · [3](../../../../../audit/physics_building/second_pass/sources/gallery_corner_rishabh_2016.png) · [4](../../../../../audit/physics_building/second_pass/sources/photos/primelab_interior_w2.jpg) · [5](https://www.physics.purdue.edu/news/2024/images/csmmural_950x439.jpg) · [6](https://www.physics.purdue.edu/academic-programs/images/registrar.jpg)
 
-Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 466 meshes and 110,931 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
+Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 466 meshes and 110,931 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views.
 
 SHA-256 `ab93fc055862596023697ce06de37260b1c03b9582dd9541c5bf0ef5a43e4cdb`

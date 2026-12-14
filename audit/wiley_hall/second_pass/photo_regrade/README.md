@@ -1,6 +1,6 @@
 # Wiley Hall photographic regrade · 2026-12-13
 
-**Exterior 9.2/10 · Interior 8.0/10 · Provisional solo assessment**
+**Exterior 9.2/10 · Interior 8.0/10 · Solo assessment**
 
 The expanded evidence does not support a perfect match. The [independent r02 review](../review_r02/result.json) remains the historical acceptance record. This assessment revisits visual fidelity on the same file. It does not certify a new revision or re-run the earlier technical acceptance tests.
 

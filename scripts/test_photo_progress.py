@@ -19,7 +19,7 @@ class PhotoProgressTests(unittest.TestCase):
             for score in (0, 8.99, 9.0, None, True, 10.1, float("nan")):
                 with self.subTest(side=side, score=score):
                     self.assertFalse(progress.review_state({**self.entry, side: score}, self.digest)[1])
-        self.assertEqual(progress.review_state(self.entry, self.digest), ("provisional", True))
+        self.assertEqual(progress.review_state(self.entry, self.digest), ("official", True))
         self.assertEqual(progress.review_state(self.entry, "changed"), ("stale", False))
         self.assertEqual(progress.review_state(self.entry, ""), ("stale", False))
 
@@ -31,7 +31,7 @@ class PhotoProgressTests(unittest.TestCase):
             path.write_text(f"version https://git-lfs.github.com/spec/v1\noid sha256:{self.digest}\nsize 7\n")
             self.assertEqual(progress.asset_hash(path), self.digest)
 
-    def test_acceptance_requires_matching_independent_report(self):
+    def test_optional_independent_credit_requires_matching_report(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(progress, "ROOT", Path(tmp)):
             self.entry.update(status="independent", review="review.json")
             path = Path(tmp) / "review.json"
@@ -42,7 +42,7 @@ class PhotoProgressTests(unittest.TestCase):
             for override in (dict(accepted=False), dict(gates={}), dict(method="legacy"),
                              dict(asset_sha256="changed"), dict(interior_score=9.3)):
                 path.write_text(json.dumps({**review, **override}))
-                self.assertEqual(progress.review_state(self.entry, self.digest), ("provisional", True))
+                self.assertEqual(progress.review_state(self.entry, self.digest), ("official", True))
             path.write_text(json.dumps(review))
             self.assertEqual(progress.review_state(self.entry, self.digest), ("verified", True))
 
