@@ -178,6 +178,13 @@
     "previous_review": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/review_r04/result.json",
     "sha256": "c9fbf8e6a5657672248ea263c290e63f5d22566b7bfb322f098132785071f667"
   },
+  "massing_ralph_bettye_bailey_hall_406c4db": {
+    "evidence": "audit/grade9/44.md",
+    "exterior_score": 9.06,
+    "interior_score": 9.08,
+    "previous_review": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/review_r05/result.json",
+    "sha256": "d0b680d34bd1cafe2567611241ba6b9094933fdfacd45ca1b40188297a4a87f5"
+  },
   "massing_smith_hall_4c2018f": {
     "evidence": "audit/grade9/70.md",
     "exterior_score": 9.12,
