@@ -88,18 +88,20 @@ if rank == "50":
                 box(u, side, .941, .57, .043, .034, "steel", radius=.014)
         box(1.105, 0, .822, .06, .976, .31, "cream", radius=.024)
         box(1.138, 0, .89, .012, .396, .066, "teal")
-    # Rounded conference tops with straight runs along the long seating sides.
+    # Oval debrief tables, aligned with the two separate seating groups.
     for o in collection.all_objects:
-        if o.name != "L1 Tabletop Walnut" or o.get("rounded"):
+        if o.name != "L1 Tabletop Walnut":
             continue
-        o["rounded"] = True
         bt = bmesh.new()
-        bt.from_mesh(o.data)
-        corners = [e for e in bt.edges if abs((e.verts[0].co-e.verts[1].co).z)>.075]
-        bmesh.ops.bevel(bt,geom=corners,offset=.30,segments=12,affect="EDGES")
+        for x,y in ((-150.5055,219.90),(-148.565,217.521)):
+            frame(x,y,39.2)
+            transform = (o.matrix_world.inverted() @ pose @ Matrix.Translation((0,0,.7945))
+                         @ Matrix.Diagonal((1.185,.663,1,1)))
+            bmesh.ops.create_cone(bt,cap_ends=True,segments=64,radius1=1,radius2=1,
+                                  depth=.083,matrix=transform)
         bt.to_mesh(o.data)
         bt.free()
-        bevel = o.modifiers.new("Debrief eased edges",'BEVEL')
+        bevel = o.modifiers.get("Debrief eased edges") or o.modifiers.new("Debrief eased edges",'BEVEL')
         bevel.width = .009
         bevel.segments = 3
         bevel.limit_method = 'ANGLE'
@@ -401,6 +403,21 @@ elif rank == "210":
                     z = 3.834+.192*j+story
                     box(x,9.187,z,.483,.024,.169,"oak",radius=.007)
                     box(x,9.157,z+.018,.174,.046,.021,"steel")
+    # Historic photograph shows brown-grey brick, warm slate and solid screen infills.
+    for key,colors in [
+        ("Waldron brick",((.29,.221,.177),(.15,.125,.097),(.48,.425,.356))),
+        ("Charcoal shingle",((.164,.161,.129),(.231,.218,.189),(.074,.063,.05)))]:
+        node = bpy.data.materials[key].node_tree.nodes.get("Brick Texture")
+        for socket,rgb in zip(list(node.inputs)[1:4],colors):
+            socket.default_value = (*rgb,1)
+    palette["bronze"] = "534c40"
+    for y in (-12.9,-7.4):
+        box(-9.231,y,1.964,.046,1.59,1.77,"bronze")
+        box(-9.228,y,.652,.041,1.59,.816,"walnut")
+        for z in (.262,1.067,2.866):
+            box(-9.267,y,z,.049,1.61,.073,"coal")
+        for j in range(11):
+            box(-9.262,y-.73+j*.146,.66,.024,.016,.723,"bronze")
 elif rank == "67":
     frame(175.4,-500,.50)
     # Work in the local coordinates of the actual bedding faces, including mirrored rooms.
@@ -426,19 +443,18 @@ elif rank == "67":
             box(-20.01,y+(.326 if y<5 else -.326),4.295+j*.228,.15,.032,.022,"steel")
         lamp(-20.01,y,4.888)
 elif rank == "170":
-    frame(-111.48,-1037.22,-1.17)
-    # Freestanding display trolley visible in the historical interior photograph.
-    for x in (-.314,.314):
-        for y in (-.21,.21):
-            box(x,y,.245,.08,.092,.126,"coal",radius=.036)
-            box(x,y,.766,.028,.028,.97,"steel")
-    for z in (.365,.742,1.23):
-        box(0,0,z,.69,.5,.043,"steel",radius=.014)
-    box(0,0,1.46,.54,.39,.416,"cream",radius=.04)
-    box(0,-.199,1.46,.454,.024,.34,"coal",radius=.011)
-    box(0,-.213,1.46,.39,.01,.283,"navy")
-    for j in range(5):
-        box(.29,-.202,1.35+j*.047,.023,.022,.018,"steel")
+    # The historical photograph shows ribbed tambour doors beside a small screen.
+    frame(-133.207,-1036.858,-1.174)
+    for x in (.97,1.85):
+        for row in range(15):
+            box(x,.285,1.64+row*.04,.759,.018,.018,"steel",radius=.006)
+        box(x,.268,1.687,.24,.025,.034,"coal",radius=.009)
+    for x in (-.242,.242):
+        box(x,-.22,1.421,.028,.029,.388,"cream")
+    for z in (1.244,1.607):
+        box(0,-.22,z,.473,.028,.026,"cream")
+    for j in range(4):
+        box(.245,-.241,1.308+.043*j,.021,.012,.016,"coal")
 elif rank == "166":
     # Panel reveals, glazed reception screen and information boards.
     for x in range(-4,5):

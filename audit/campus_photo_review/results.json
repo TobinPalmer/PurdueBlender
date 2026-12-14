@@ -970,16 +970,16 @@
   "modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend": {
     "rank": 50,
     "name": "Johnson Hall of Nursing (JNSN)",
-    "asset_sha256": "cdfe71dc37f3ae3f28a3a4f1fe216baf9eea814639deaf38a1f3d9f4dd5cb850",
+    "asset_sha256": "9b2278d4687efebab3ff0bc728eb2aeeba8d37e9eee85f4f9c1829db0b5ac947",
     "exterior": 9.1,
-    "interior": 8.9,
+    "interior": 9.1,
     "status": "provisional",
-    "finding": "Increased the projection of the fifty concrete fins and inspected the shadow lines at walking height. The narrow blue glazing, raised horizontal band and brick base now agree closely with the campus views. The clinical bays, ceiling tracks, curtains, split bed rails, debrief room and control desks are distinguishable. Rounded the debrief worktops and checked both simulation angles again. The reference has a single oval table and patterned seating. The model still has paired tables and several room finishes differ.",
+    "finding": "The dedicated facade detail shows the increased projection of the concrete fins, narrow glazing, brick base and window groups from the exterior photographs. Replaced the rectangular debrief tops with oval walnut tops and checked the new profile from above. The blue wall, presentation screen, bed rails, curtains, clinical casework and monitor positions correspond closely to the teaching photographs. The reference shows one seating group. The two modeled groups and fabric patterns remain approximate. The back elevation is less well documented.",
     "previous": "[9.18/10 ext · 9.07/10 int (solo)](audit/grade9/50.md) · [Earlier review](audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/review_r04/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/50/cdfe71dc37f3/views_1.jpg",
-      "audit/campus_photo_review/revisions/50/cdfe71dc37f3/views_2.jpg",
-      "audit/campus_photo_review/revisions/50/cdfe71dc37f3/views_3.jpg"
+      "audit/campus_photo_review/revisions/50/9b2278d4687e/views_1.jpg",
+      "audit/campus_photo_review/revisions/50/9b2278d4687e/views_2.jpg",
+      "audit/campus_photo_review/revisions/50/9b2278d4687e/views_3.jpg"
     ],
     "references": [
       "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/hhs_2022_cnes_sim_room_mirror_door.jpg",
@@ -994,7 +994,7 @@
       "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2009_hc09_8634_lobby_directory.jpg",
       "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2015_cnes1_wood_headwall_sim.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/50/cdfe71dc37f3/README.md"
+    "report": "audit/campus_photo_review/revisions/50/9b2278d4687e/README.md"
   },
   "modular/buildings/delta_tau_delta_e06b0b5.blend": {
     "rank": 51,
@@ -3218,22 +3218,23 @@
   "modular/buildings/animal_disease_diagnostic_laboratory.blend": {
     "rank": 168,
     "name": "Animal Disease Diagnostic Laboratory",
-    "asset_sha256": "9f476476f61a37df9cbedac85db68a3d77d22959aa47b46345d2888a7fd77f39",
+    "asset_sha256": "8c020c04d1ee7289833245f9be2e8f619426b77eeb0f92123d887c99c398e2e6",
     "exterior": 9.1,
-    "interior": 8.5,
+    "interior": 8.8,
     "status": "provisional",
-    "finding": "Rebuilt the west entrance with deeper brick piers, a shallow seamed canopy, smaller paired three-light windows, a single offset upper opening and solid brick beside the door. The lintel, recess and plaque now agree more closely with the approach photo. The three floors include reception, offices, stairs and a boardroom with twelve writing places. New counter fittings and conference materials reduce the earlier expanse of empty surfaces. The upper setback, side openings and public-room layout are less certain than the photographed entry. The newsletter does not establish the full interior.",
+    "finding": "The widened brick piers, canopy seams, solid return, plaque and paired three-light windows track the west photograph. The northeast service side is less well established. Replaced the unsupported slat wall and reception sign with a pale wall, pinned notices, dual displays and keyboard details from the Winter 2016 portrait. The new desk and waiting views supplement the boardroom, office and stair views. The photograph establishes only part of the reception area. The wide waiting area, unbroken work areas and upper-level layout lack comparable room or plan evidence.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/animal_disease_diagnostic_laboratory/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/animal_disease_diagnostic_laboratory/)",
     "views": [
-      "audit/campus_photo_review/revisions/168/9f476476f61a/views_1.jpg",
-      "audit/campus_photo_review/revisions/168/9f476476f61a/views_2.jpg"
+      "audit/campus_photo_review/revisions/168/8c020c04d1ee/views_1.jpg",
+      "audit/campus_photo_review/revisions/168/8c020c04d1ee/views_2.jpg",
+      "audit/campus_photo_review/revisions/168/8c020c04d1ee/views_3.jpg"
     ],
     "references": [
       "https://www.addl.purdue.edu/Newsletters/2016/Winter/Winter2016.pdf",
       "https://www.beefmagazine.com/livestock-management/purdue-animal-disease-diagnostic-laboratory-gets-boost-from-state",
       "https://vet.purdue.edu/addl/news/files/documents/ADDL%202024%20ANNUAL%20REPORT.pdf"
     ],
-    "report": "audit/campus_photo_review/revisions/168/9f476476f61a/README.md"
+    "report": "audit/campus_photo_review/revisions/168/8c020c04d1ee/README.md"
   },
   "modular/buildings/massing_shreve_hall_06d270a.blend": {
     "rank": 169,
@@ -3252,22 +3253,24 @@
   "modular/buildings/veterinary_medicine_isolation_facility_66d1305.blend": {
     "rank": 170,
     "name": "Veterinary Medicine Isolation Facility",
-    "asset_sha256": "55276d3ed219dfc9571f7fba5ec611b43e5a94a4e85dcae7ba31a9a11eaae036",
-    "exterior": 8.5,
-    "interior": 8.6,
+    "asset_sha256": "4e19a4c79166333e1317c316cbbfcdaec1643458c5eac64e9c296b88bc2b2b35",
+    "exterior": 8.6,
+    "interior": 9.1,
     "status": "provisional",
-    "finding": "The stepped roof and cruciform wings agree with aerial coverage. The masonry courses, glazing and service openings are modeled but have less direct support. The corridor, painted block walls, dark panels and office are visible. Added the wheeled display and shelving from the historic photograph and verified it from the room entrance. The archive photograph does not establish the current finishes. No matching street-level view was found for the full front elevation.",
+    "finding": "The two roof projections and long wing match the aerial view. The structure is separate as described by Purdue Archives. The building height and contrasting masonry remain estimates. The section shows the eight main stalls documented by Purdue. A closer camera found the existing wheeled monitor in the pictured room. Removed a duplicate from a different bay. Added ribbed gray cabinet fronts, handles and a cream bezel to match the archive photograph. Exterior material, window rhythm and the entrance sign lack an eye-level reference. The interior finishes are based on an older photograph and the archival description.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/veterinary_medicine_isolation_facility_66d1305/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/veterinary_medicine_isolation_facility_66d1305/)",
     "views": [
-      "audit/campus_photo_review/revisions/170/55276d3ed219/views_1.jpg",
-      "audit/campus_photo_review/revisions/170/55276d3ed219/views_2.jpg"
+      "audit/campus_photo_review/revisions/170/4e19a4c79166/views_1.jpg",
+      "audit/campus_photo_review/revisions/170/4e19a4c79166/views_2.jpg",
+      "audit/campus_photo_review/revisions/170/4e19a4c79166/views_3.jpg"
     ],
     "references": [
       "audit/veterinary_medicine_isolation_facility_66d1305/second_pass/sources/vet_isolation_2005_interior.jpg",
       "audit/veterinary_medicine_isolation_facility_66d1305/second_pass/sources/esri_aerial_z19.jpg",
-      "audit/veterinary_medicine_isolation_facility_66d1305/second_pass/sources/esri_z19_197686_135565.jpg"
+      "audit/veterinary_medicine_isolation_facility_66d1305/second_pass/sources/esri_z19_197686_135565.jpg",
+      "https://archives.lib.purdue.edu/agents/corporate_entities/973"
     ],
-    "report": "audit/campus_photo_review/revisions/170/55276d3ed219/README.md"
+    "report": "audit/campus_photo_review/revisions/170/4e19a4c79166/README.md"
   },
   "modular/buildings/massing_gemini_cooperative_fid825.blend": {
     "rank": 171,
@@ -3996,24 +3999,25 @@
   "modular/buildings/alpha_epsilon_pi.blend": {
     "rank": 210,
     "name": "Alpha Epsilon Pi",
-    "asset_sha256": "89b2edbf0806df2fdd33b0b68cf21744d64218a832ce07e3b6f60ab53ea97201",
-    "exterior": 8.6,
+    "asset_sha256": "af0c0c7cd980b1c03f07cb15fec16ce0ef6a78a88b76d48e7011e0c2fd63c424",
+    "exterior": 9.1,
     "interior": 8.5,
     "status": "provisional",
-    "finding": "The letters, projecting wing, banked windows and air conditioners align with the historic photograph. The brick and shingle finishes remain estimates. Purdue confirms the chapter address. Added drawer fronts and pulls at the paired nightstands on both upper levels. A direct view confirms the twin beds and bedside fixtures, complementing the lounge, stair and dining views. The current street elevation and interior layout lack matching recent photography. The bedroom furniture is provisional and a current match cannot be established.",
+    "finding": "The matching low approach now shows the muted brown brick, solid screened wings, vertical lower boards, staggered letters and gray-brown shingled top from the 2009 image. Window cooling units and panel seams read individually. The second and third floors have paired beds, bedside fixtures and individual drawer units. The lounge, stair, study and dining spaces read from separate views. The room arrangements remain conjectural. Purdue lists the chapter at 1051 David Ross Road. The historic image is the only direct frontage comparison. No matching interior photograph or current plan establishes the upstairs layout and finishes.",
     "previous": "[9.11/10 ext · 9.02/10 int (solo)](audit/grade9/210.md) · [Earlier review](audit/alpha_epsilon_pi/second_pass/review_r01/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/210/89b2edbf0806/views_1.jpg",
-      "audit/campus_photo_review/revisions/210/89b2edbf0806/views_2.jpg",
-      "audit/campus_photo_review/revisions/210/89b2edbf0806/views_3.jpg"
+      "audit/campus_photo_review/revisions/210/af0c0c7cd980/views_1.jpg",
+      "audit/campus_photo_review/revisions/210/af0c0c7cd980/views_2.jpg",
+      "audit/campus_photo_review/revisions/210/af0c0c7cd980/views_3.jpg"
     ],
     "references": [
       "research/second_pass/buildings/alpha_epsilon_pi/purdue_aepi_2009.jpg",
       "audit/alpha_epsilon_pi/fid821_tiles/tile_z19_y197667_x135576.jpg",
       "audit/alpha_epsilon_pi/tiles/tile_z19_y197652_x135549.jpg",
-      "https://boilerlink.purdue.edu/organization/aepi"
+      "https://boilerlink.purdue.edu/organization/aepi",
+      "https://commons.wikimedia.org/wiki/File:PurdueAEPIhouse.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/210/89b2edbf0806/README.md"
+    "report": "audit/campus_photo_review/revisions/210/af0c0c7cd980/README.md"
   },
   "modular/buildings/massing_house_301841609_c6c9ac4.blend": {
     "rank": 211,

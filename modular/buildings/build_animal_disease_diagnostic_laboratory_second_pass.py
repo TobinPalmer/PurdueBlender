@@ -1883,13 +1883,29 @@ def build_interior(g_int: MeshGroup, g_door: MeshGroup, g_glass: MeshGroup,
 
     # 1F West Reception Lobby & Client Waiting Lounge (u = I_WP_S..CU0-INT_T, v = -8.34..8.20)
     g_int.add_box(IW + 0.012, CU0 - INT_T, 8.06, 8.20, Z_1F, Z_1C - 0.016, "ADDL_Drywall")
-    # Accent wood-slat feature wall behind reception desk w/ dark-bronze contrast backing strip behind gold letters!
-    g_furn.add_box(-5.40, -5.28, -2.20, 4.20, Z_1F + 0.02, Z_1C - 0.02, "ADDL_AccentWall")
-    for sv in np.linspace(-2.0, 4.0, 20):
-        g_furn.add_box(-5.46, -5.40, float(sv) - 0.03, float(sv) + 0.03, Z_1F + 0.05, Z_1C - 0.05, "ADDL_OakDoor")
-    # Slim architectural dark-bronze backing bar proud of oak slats -> crisp high-contrast gold typography!
-    g_furn.add_box(-5.490, -5.462, -1.65, 3.65, Z_1F + 2.34, Z_1F + 2.76, "ADDL_BronzeAnod")
-    add_3d_text_to_group(g_sign, "INDIANA ADDL  |  RECEPTION", -5.508, 1.00, Z_1F + 2.55, "W", size=0.22, depth=0.018, mat="ADDL_PurdueGold")
+    # The winter 2016 reception portrait shows a pale wall and pinned notices
+    # above side-by-side displays. Keep the public counter and clear the sightline.
+    g_furn.add_box(-5.40,-5.28,-2.20,4.20,.38,4.08,"ADDL_Drywall")
+    for y in (0.1,2.2):
+        g_furn.add_box(-5.47,-5.4,y-.83,y+.83,1.41,2.54,"ADDL_BrushedAlum")
+        g_furn.add_box(-5.481,-5.47,y-.80,y+.80,1.44,2.51,"ADDL_OakDoor")
+        for j in range(4):
+            v = y-.58+j*.38
+            z = 2.18-.065*(j%3)
+            g_furn.add_box(-5.494,-5.481,v-.14,v+.14,z-.195,z+.195,
+                           ["ADDL_Drywall","ADDL_FabricGold","ADDL_EquipWhite","ADDL_PipeRed"][j])
+            for k in range(4):
+                g_furn.add_box(-5.499,-5.494,v-.096,v+.096,z+.077-k*.041,z+.086-k*.041,"ADDL_AccentWall")
+            g_furn.add_box(-5.505,-5.494,v-.016,v+.016,z+.143,z+.175,"ADDL_BronzeAnod")
+        g_furn.add_box(-7.72,-7.34,y+.44,y+.71,1.143,1.166,"ADDL_BronzeAnod")
+        g_furn.add_box(-7.55,-7.50,y+.56,y+.61,1.166,1.43,"ADDL_Chrome")
+        g_furn.add_box(-7.57,-7.49,y+.33,y+.84,1.34,1.68,"ADDL_BrushedAlum")
+        g_furn.add_box(-7.49,-7.48,y+.35,y+.82,1.36,1.66,"ADDL_ScreenDark")
+        g_furn.add_box(-7.26,-7.075,y-.23,y+.23,1.143,1.166,"ADDL_BronzeAnod")
+        for k in range(5):
+            u=-7.244+.034*k
+            g_furn.add_box(u,u+.025,y-.208,y+.208,1.166,1.175,"ADDL_BrushedAlum")
+
     # Curved/L-shaped Specimen Check-In & Reception Desk (u = -8.20..-6.60, v = -1.20..+3.80)
     g_furn.add_box(-8.20, -6.60, -1.20, 3.80, Z_1F + 0.015, Z_1F + 0.78, "ADDL_Walnut")
     g_furn.add_box(-8.24, -7.85, -1.20, 3.80, Z_1F + 0.78, Z_1F + 1.12, "ADDL_Walnut")
