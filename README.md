@@ -29,14 +29,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**70 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
+**71 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
 
 | Owner | Buildings | Graded | Both > 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
-| Tobin | 143 | 143 | 47 | 96 |
+| Tobin | 143 | 143 | 48 | 95 |
 | Rossen | 41 | 41 | 10 | 31 |
 | Tobin Mac | 48 | 48 | 13 | 35 |
-| All buildings | 232 | 232 | 70 | 162 |
+| All buildings | 232 | 232 | 71 | 161 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -96,7 +96,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 50 | [Johnson Hall of Nursing (JNSN)](modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend) | Rossen | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/50/9b2278d4687e/README.md) · official |
 | 51 | [Delta Tau Delta](modular/buildings/delta_tau_delta_e06b0b5.blend) | Tobin | [9.0/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-51) · official |
 | 52 | [University Church](modular/buildings/massing_university_church_84b2a1b.blend) | Rossen | [9.3/10 ext · 8.8/10 int](audit/campus_photo_review/README.md#rank-52) · official |
-| 53 | [Shoemaker Cooperative](modular/buildings/shoemaker_cooperative_2159ea4.blend) | Tobin | [8.8/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-53) · official |
+| 53 | [Shoemaker Cooperative](modular/buildings/shoemaker_cooperative_2159ea4.blend) | Tobin | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/53/cbae289d091c/README.md) · official |
 | 54 | [Zeta Tau Alpha](modular/buildings/zeta_tau_alpha.blend) | Rossen | [9.1/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-54) · official |
 | 55 | [Phi Delta Theta](modular/buildings/phi_delta_theta_258cddd.blend) | Tobin | [8.9/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-55) · official |
 | 56 | [Purdue Lutheran Ministry](modular/buildings/massing_purdue_lutheran_ministry_5425b3c.blend) | Rossen | [9.0/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-56) · official |
@@ -232,7 +232,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 186 | [Sigma Alpha Epsilon](modular/buildings/sigma_alpha_epsilon_fid849.blend) | Tobin Mac | [8.6/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-186) · official |
 | 187 | [Kappa Delta Rho](modular/buildings/massing_house_1089876362_14ecd2c.blend) | Tobin | [9.2/10 ext · 8.7/10 int](audit/campus_photo_review/README.md#rank-187) · official |
 | 188 | [First Street Towers, West (FSTW)](modular/buildings/first_street_towers_west_fstw_b6c3bbe.blend) | Tobin Mac | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/188/d2b1f0b11277/README.md) · official |
-| 189 | [Purdue Village Administration Building](modular/buildings/massing_purdue_village_administration_building_3faae6c.blend) | Tobin | [8.3/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-189) · official |
+| 189 | [Purdue Village Administration Building](modular/buildings/massing_purdue_village_administration_building_3faae6c.blend) | Tobin | [8.4/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/189/484ce5e4f33f/README.md) · official |
 | 190 | [Mccutcheon Hall](modular/buildings/mccutcheon_hall.blend) | Tobin Mac | [9.3/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/190/a42a30d71af2/README.md) · official |
 | 191 | [South Hall](modular/buildings/south_hall.blend) | Tobin | [8.6/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-191) · official |
 | 192 | [SAMARA (John and Catherine Christian House)](modular/buildings/samara_f6b8e61.blend) | Tobin Mac | [9.3/10 ext · 9.2/10 int](audit/campus_photo_review/README.md#rank-192) · official |

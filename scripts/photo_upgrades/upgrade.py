@@ -4249,6 +4249,58 @@ elif rank=="201":
             a=math.tau*j/7
             box(-1322.27+.066*math.cos(a),y+.066*math.sin(a),1.38,
                 .052,.069,.197,"moss",j*51,radius=.021,tilt=24)
+elif rank=="189":
+    frame(-869.69233,-797.562046,45.292851)
+    # Purdue Archives identifies paint and maintenance storage in this facility.
+    for j,color in enumerate(("teal","navy","rust","gold","teal")):
+        x=-7.64+j*.307
+        for z,r,h,mat in ((1.115,.114,.254,"steel"),(1.115,.116,.168,color),
+                          (1.246,.122,.012,"coal"),(1.255,.107,.006,"paper")):
+            slot=finish_slot(mat)
+            verts=bmesh.ops.create_cone(bm,cap_ends=True,segments=28,radius1=r,radius2=r,
+                depth=h,matrix=pose @ Matrix.Translation((x,14.375,z)))["verts"]
+            for vert in verts:
+                for face in vert.link_faces:
+                    face.material_index=slot
+    for x in (11.95,6.4,-.1):
+        journal(x+.61,28.21 if x<10 else 28.42,.834,"teal",-7)
+    for j in range(4):
+        journal(4.44+j*.92,19.46,.862,("rust","navy","teal","gold")[j],6-j*3)
+    for j in range(3):
+        journal(10.38,19.35,1.166+j*.032,("teal","rust","navy")[j],j*4)
+elif rank=="53":
+    frame(346.4,-50.1382,38.5604)
+    import random
+    rng=random.Random(53)
+    palette.update(shade53="20381e",leaf53="37542d",tip53="597435",
+                   ribbon53="de9eab",taupe53="b2a494")
+    floor=collection.all_objects["SOSH_Interior_Basement_Level"]
+    idx=floor.data.materials.find("SOSH_Plaster_DiningTaupe")
+    assert idx>=0
+    finish_slot("taupe53")
+    floor.data.materials[idx]=mesh.materials[slots["taupe53"]]
+    # Foundation planting and taller corner shrubs behind the low sign.
+    for x,y,w,h in [(-3,14.91,.72,2.45),(-1.68,14.92,.72,.81),(-.33,14.85,.93,.98),
+                    (1.04,14.9,.68,.61),(2.16,14.9,.71,.63),(3.4,14.9,.84,.76),
+                    (4.9,14.92,.79,.69),(6.48,15.1,.84,.89),(7.9,15.05,1.11,2.2),
+                    (8.97,13.08,.89,1.98),(9.11,11.49,.81,1.19)]:
+        for k in range(50):
+            a=k*2.39996
+            t=rng.uniform(-.94,1)
+            r=math.sqrt(1-t*t)*rng.uniform(.51,.8)
+            p=(x+w*r*math.cos(a),y+w*r*math.sin(a),h*(.48+.37*t))
+            mat=finish_slot(rng.choice(("shade53","leaf53","leaf53","tip53")))
+            tr=pose @ Matrix.Translation(p) @ Matrix.Diagonal((w*.37,w*.36,h*.189,1))
+            for v in bmesh.ops.create_icosphere(bm,subdivisions=1,radius=1,matrix=tr)["verts"]:
+                for face in v.link_faces:
+                    face.material_index=mat
+    # Pink streamers suspended across the dining tables in the event photograph.
+    for y in (5.75,9.52,11.57):
+        for j in range(40):
+            t=(j+.5)/40
+            z=.405-.32*math.sin(math.pi*t)
+            box(2.03+6.14*t,y,z,.158,.055,.01,"ribbon53",
+                tilt=math.degrees(math.atan(.32*math.pi/6.14*math.cos(math.pi*t))))
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

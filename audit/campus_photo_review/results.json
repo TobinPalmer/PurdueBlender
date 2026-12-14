@@ -1260,21 +1260,32 @@
   "modular/buildings/shoemaker_cooperative_2159ea4.blend": {
     "rank": 53,
     "name": "Shoemaker Cooperative",
-    "asset_sha256": "8de3a961fb9b6cbe34cebb9e715b2bc4bd5e0cb5b18ec1d468db82eb0f8e8a73",
-    "exterior": 8.8,
-    "interior": 8.2,
+    "asset_sha256": "cbae289d091c5b60ec40729c26ebc0631e6c51cd52b384d72d9441b4fbb04b96",
+    "exterior": 9.2,
+    "interior": 9.2,
     "status": "official",
-    "finding": "The light facade and high roof read well. Lounge seating is clearer than the photographed long dining arrangement.",
+    "finding": "The operator photograph shows the shallow gable with three small vents, paired central openings, shutters, projecting corner porch and freestanding sign. New foundation shrubs frame the sign. The porch screen and planting remain simplified. The dining photograph shows long white tables, narrow pink runners, black spindle chairs, a mirror, flowers and suspended ribbons. The warmer wall finish and new ribbons bring the room closer. The foyer portrait arrangement, lamp pair and lower shelf match the close-up, though the lamp bases lack texture. The photographs show an event arrangement. Portrait details, the exact chair count and upstairs bedroom furnishings remain approximate.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/shoemaker_cooperative_2159ea4/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/shoemaker_cooperative_2159ea4/)",
     "views": [
-      "audit/campus_photo_review/views/53.jpg"
+      "audit/campus_photo_review/revisions/53/cbae289d091c/views_1.jpg",
+      "audit/campus_photo_review/revisions/53/cbae289d091c/views_2.jpg",
+      "audit/campus_photo_review/revisions/53/cbae289d091c/views_3.jpg",
+      "audit/campus_photo_review/revisions/53/cbae289d091c/views_4.jpg",
+      "audit/campus_photo_review/revisions/53/cbae289d091c/views_5.jpg",
+      "audit/campus_photo_review/revisions/53/cbae289d091c/section.jpg"
     ],
     "references": [
       "research/second_pass/buildings/shoemaker_cooperative_2159ea4/sources/operator_exterior_2016.jpg",
       "audit/shoemaker_cooperative_2159ea4/second_pass/sources/shoemaker_interior_dining.jpg",
       "audit/shoemaker_cooperative_2159ea4/second_pass/sources/fcsla_2024_p18_img0_Im0.jpg",
-      "audit/shoemaker_cooperative_2159ea4/second_pass/sources/shoemaker_interior_foyer.jpg"
-    ]
+      "audit/shoemaker_cooperative_2159ea4/second_pass/sources/shoemaker_interior_foyer.jpg",
+      "audit/shoemaker_cooperative_2159ea4/second_pass/sources/_zoom_roof_bw.jpg",
+      "audit/shoemaker_cooperative_2159ea4/second_pass/sources/aerial_wayback_2023.jpg",
+      "audit/shoemaker_cooperative_2159ea4/second_pass/sources/wix_22_c8d403_8a3303dfae8e4a76a4d3dd21978ae6db~mv2.jpg",
+      "audit/shoemaker_cooperative_2159ea4/second_pass/sources/wix_23_c8d403_8b577fa42cfe48e0a15b718f70167512~mv2.jpg",
+      "audit/shoemaker_cooperative_2159ea4/second_pass/sources/wix_26_c8d403_a163853f3667420d855151d1498e9df9~mv2.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/53/cbae289d091c/README.md"
   },
   "modular/buildings/zeta_tau_alpha.blend": {
     "rank": 54,
@@ -4558,21 +4569,29 @@
   "modular/buildings/massing_purdue_village_administration_building_3faae6c.blend": {
     "rank": 189,
     "name": "Purdue Village Administration Building",
-    "asset_sha256": "82c91ed4abfddbde759b14e9bc8b65eeb7cf3de5bd4865ec85dea40545744bee",
-    "exterior": 8.3,
-    "interior": 8.1,
+    "asset_sha256": "484ce5e4f33f46655467917aef6a18441cc6e6118d77972ef8d55d7fb1d3d5db",
+    "exterior": 8.4,
+    "interior": 8.6,
     "status": "official",
-    "finding": "Low facade and service openings are plausible. Office and long shelving aisle lack room-specific photo support.",
+    "finding": "The aerial supports a low warehouse with an offset office and the service view shows a covered loading area. The entry glazing, sign and service openings remain difficult to confirm from the tree-lined road. Purdue Archives identifies administrative offices, maintenance equipment and paint storage. The new paint bench, reception documents and meeting materials distinguish these areas. The storage aisles and forklift read clearly but the office partitions are inferred. The archive description establishes use. It gives no room dimensions or views of the counters, equipment positions or finishes.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r01)](audit/massing_purdue_village_administration_building_3faae6c/second_pass/review_r01/result.json)** · [Gallery](finished_buildings/massing_purdue_village_administration_building_3faae6c/)",
     "views": [
-      "finished_buildings/massing_purdue_village_administration_building_3faae6c/"
+      "audit/campus_photo_review/revisions/189/484ce5e4f33f/views_1.jpg",
+      "audit/campus_photo_review/revisions/189/484ce5e4f33f/views_2.jpg",
+      "audit/campus_photo_review/revisions/189/484ce5e4f33f/views_3.jpg",
+      "audit/campus_photo_review/revisions/189/484ce5e4f33f/views_4.jpg",
+      "audit/campus_photo_review/revisions/189/484ce5e4f33f/section.jpg"
     ],
     "references": [
       "audit/massing_purdue_village_administration_building_3faae6c/second_pass/sources/ndhm_2018_pvab_heightmap.png",
       "audit/massing_purdue_village_administration_building_3faae6c/second_pass/sources/sv_01_airport_w_wide.jpg",
       "audit/massing_purdue_village_administration_building_3faae6c/second_pass/sources/sv_06_airport_nw_wide.jpg",
-      "audit/massing_purdue_village_administration_building_3faae6c/second_pass/sources/sv_05_ne_harrison_wide.jpg"
-    ]
+      "audit/massing_purdue_village_administration_building_3faae6c/second_pass/sources/sv_05_ne_harrison_wide.jpg",
+      "audit/massing_purdue_village_administration_building_3faae6c/second_pass/sources/esri_z19_pvab_current.jpg",
+      "audit/massing_purdue_village_administration_building_3faae6c/second_pass/sources/sv_05_ne_harrison_zoom.jpg",
+      "https://archives.lib.purdue.edu/agents/corporate_entities/900"
+    ],
+    "report": "audit/campus_photo_review/revisions/189/484ce5e4f33f/README.md"
   },
   "modular/buildings/mccutcheon_hall.blend": {
     "rank": 190,
