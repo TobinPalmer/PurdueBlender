@@ -2381,21 +2381,41 @@
   "modular/buildings/massing_house_301841254_29ab02d.blend": {
     "rank": 90,
     "name": "Beta Sigma Psi",
-    "asset_sha256": "355448b0e481d7e0ca3fb4788027194930f6f3b1ee1d864539f696316c6d74bb",
-    "exterior": 8.9,
-    "interior": 8.4,
+    "asset_sha256": "1c2966b0972fb44d8cd142978e813570f7c3fd83817cd3abd27b0eff0e8209a2",
+    "exterior": 9.1,
+    "interior": 9.0,
     "status": "official",
-    "finding": "Dormers and white entrance columns align. Library shelving and lounge detail are more convincing than the plain stair landing.",
+    "finding": "Compared the paired white porch columns, red entry, crest, gable shield and bench against the University Street photos and chapter newsletter. Restored lawn inside the low wall, denser evergreen cores, an arched attic accent, lantern trim and a connected entry walk. The trees read more regularly spaced and the yard is flatter than photographed. The living area now combines pale upholstery with darker seating as in the winter 2024 issue. Added a dining composite gallery, settings and study supplies. Moved the media console between windows after the first view showed an obstructed doorway. Checked the room from the table and from the bookcase aisle. The composite portraits are abstract and upper bedrooms repeat. The newsletter shows different renovations over several years. Room assignments, media equipment location and the upper recreation room are partly inferred. The basement bar remains undocumented in these renders.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/massing_house_301841254_29ab02d/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_house_301841254_29ab02d/)",
     "views": [
-      "finished_buildings/massing_house_301841254_29ab02d/"
+      "audit/campus_photo_review/revisions/90/1c2966b0972f/views_1.jpg",
+      "audit/campus_photo_review/revisions/90/1c2966b0972f/views_2.jpg",
+      "audit/campus_photo_review/revisions/90/1c2966b0972f/views_3.jpg",
+      "audit/campus_photo_review/revisions/90/1c2966b0972f/views_4.jpg",
+      "audit/campus_photo_review/revisions/90/1c2966b0972f/views_5.jpg",
+      "audit/campus_photo_review/revisions/90/1c2966b0972f/views_6.jpg",
+      "audit/campus_photo_review/revisions/90/1c2966b0972f/views_7.jpg",
+      "audit/campus_photo_review/revisions/90/1c2966b0972f/views_8.jpg",
+      "audit/campus_photo_review/revisions/90/1c2966b0972f/section.jpg"
     ],
     "references": [
       "audit/massing_house_301841254_29ab02d/second_pass/sources/sv_01_east_front_wide.jpg",
       "audit/massing_house_301841254_29ab02d/second_pass/sources/beta_rays_2024_2025_kitchen_dining_and_bar.jpg",
       "audit/massing_house_301841254_29ab02d/second_pass/sources/beta_rays_spring2025_p2_axo_1965_history.jpg",
-      "audit/massing_house_301841254_29ab02d/second_pass/sources/sv_02_ne_corner_wide.jpg"
-    ]
+      "audit/massing_house_301841254_29ab02d/second_pass/sources/sv_02_ne_corner_wide.jpg",
+      "audit/massing_house_301841254_29ab02d/second_pass/sources/beta_rays_winter2021_p3_study_room_renovation.jpg",
+      "audit/massing_house_301841254_29ab02d/second_pass/sources/indiana_gio_2023_wide_site_context.jpg",
+      "audit/massing_house_301841254_29ab02d/second_pass/sources/sv_06_south_side_wide.jpg",
+      "audit/massing_house_301841254_29ab02d/second_pass/sources/sv_2026_04_north_6th_st_canopy_oblique.jpg",
+      "audit/massing_house_301841254_29ab02d/second_pass/sources/beta_rays_fall2014_living_library_kitchen.jpg",
+      "audit/massing_house_301841254_29ab02d/second_pass/sources/beta_rays_fall2015_stairwells_and_schmidt_trophy.jpg",
+      "audit/massing_house_301841254_29ab02d/second_pass/sources/beta_rays_fall2017_p3_dining_hall_and_steps.jpg",
+      "audit/massing_house_301841254_29ab02d/second_pass/sources/beta_rays_winter2023_p1_dining_paint_and_basement_bar.jpg",
+      "audit/massing_house_301841254_29ab02d/second_pass/sources/beta_rays_winter2023_p3_porch_crest.jpg",
+      "audit/massing_house_301841254_29ab02d/second_pass/sources/beta_rays_winter2024_living_and_avr.jpg",
+      "audit/massing_house_301841254_29ab02d/second_pass/sources/sv_01_east_front_zoom.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/90/1c2966b0972f/README.md"
   },
   "modular/buildings/black_cultural_center.blend": {
     "rank": 91,

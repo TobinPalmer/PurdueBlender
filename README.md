@@ -150,7 +150,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 87 | [Islamic Society of Greater Lafayette (ISGL)](modular/buildings/islamic_societyof_greater_lafayette_0130012.blend) | Tobin | [8.5/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-87) · official |
 | 88 | [Rawls Hall](modular/buildings/rawls_hall.blend) | Tobin | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/88/dc8ca841237c/README.md) · official |
 | 89 | [Grant Street Parking Garage (PGG)](modular/buildings/grant_street_parking_garage_pgg_f46c894.blend) | Tobin | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/89/7cf110f979cd/README.md) · official |
-| 90 | [Beta Sigma Psi](modular/buildings/massing_house_301841254_29ab02d.blend) | Tobin | [8.9/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-90) · official |
+| 90 | [Beta Sigma Psi](modular/buildings/massing_house_301841254_29ab02d.blend) | Tobin | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/90/1c2966b0972f/README.md) · official |
 | 91 | [Black Cultural Center](modular/buildings/black_cultural_center.blend) | Tobin | [9.2/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-91) · official |
 | 92 | [Kappa Kappa Gamma](modular/buildings/massing_house_301840871_5d1bc06.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/92/55c74664fd9b/README.md) · official |
 | 93 | [Ward L. Lambert Fieldhouse and Gymnasium](modular/buildings/lambert_fieldhouse.blend) | Tobin | [8.8/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-93) · official |

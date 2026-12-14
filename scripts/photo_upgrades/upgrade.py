@@ -6829,6 +6829,78 @@ elif rank=="88":
         for j in range(6):
             x=-46.476+3.113*j
             box(x,y,17.5,.104,.076,4.571,"coal",tilt=41 if j%2 else -41)
+elif rank=="90":
+    frame(-287.2305,289.8108,-1.4275)
+    palette.update(cypress="38582c",turf="58783d",bed="5e3e28",linen="ebdfc6",slate="49515b")
+    # The front elevation in the University Street series has a lawn behind the wall.
+    box(11.284,.615,.004,7.594,22.936,.009,"turf")
+    box(7.783,1.875,.027,.177,1.55,.055,"steel")
+    for x in (8.92,10.49,12.06,13.63,15.2):
+        box(x,1.875,.062,.023,1.54,.006,"slate")
+    box(11.172,-5.166,.021,1.306,9.527,.036,"bed")
+    for y in (-8.8,-5.2,-1.6):
+        # Densify the core of each of the sparse leaf-card trees.
+        for n in range(10):
+            w=.838-.065*n
+            box(11.15,y,.359+.302*n,w,w,.665,"cypress",n*31,radius=.086)
+    for y in (3.574,9.586):
+        for j in range(4):
+            box(7.251,y+.432*j,.335,.593,.529,.683,"cypress",j*11,radius=.143)
+    # A semicircular opening below the east gable ridge and a framed porch lantern.
+    for j in range(21):
+        a=math.pi*j/20
+        box(10.594,-5.18+.444*math.cos(a),8.215+.447*math.sin(a),.057,.087,.094,"walnut")
+    for z in (3.092,3.408):
+        box(4.919,1.7,z,.263,.264,.054,"coal")
+    for x in (4.84,4.995):
+        for y in (1.612,1.788):
+            box(x,y,3.25,.018,.022,.279,"coal")
+    # Winter 2024 shows pale living-room upholstery alongside dark seating.
+    furn=bpy.data.objects["BSP_Int_L1_Furn"].data
+    idx=finish_slot("linen")
+    if not already_revised:
+        inv=pose.inverted()@bpy.data.objects["BSP_Int_L1_Furn"].matrix_world
+        furn.materials.append(mesh.materials[idx])
+        for poly in furn.polygons:
+            x,y,z=inv@poly.center
+            if 3.78<x<6.31 and -8.4<y<-1.88 and "fabric_navy" in furn.materials[poly.material_index].name.lower():
+                poly.material_index=len(furn.materials)-1
+    for y in (-7.2,-3.5):
+        for x in (-6.9,-5.5,-4.1,-2.7):
+            for side in (-1,1):
+                box(x+side*.224,y+.342*side,1.246,.118,.222,.01,"cream")
+                box(x+side*.224,y+.342*side,1.257,.023,.181,.012,"steel")
+                vs=bmesh.ops.create_cone(bm,segments=18,cap_ends=True,cap_tris=False,
+                    radius1=.031,radius2=.044,depth=.127,
+                    matrix=pose@Matrix.Translation((x-side*.203,y+.231*side,1.304)))["verts"]
+                for v in vs:
+                    for f in v.link_faces:f.material_index=finish_slot("rust")
+    # Portable study materials and dry-erase rail, based on the renovation photographs.
+    for x,y in ((5.115,-4.181),(6.745,-6.269),(5.12,-5.222),(6.739,-5.21)):
+        journal(x,y,4.102,"navy" if x<6 else "rust",8 if y<-5 else -12)
+    box(5.94,-.804,4.515,2.59,.123,.036,"steel")
+    for j,color in enumerate(("teal","coal","rust","navy")):
+        box(5.038+.18*j,-.809,4.548,.148,.031,.03,color)
+    # Framed composites between the south windows and on the dining wall.
+    for x in (-5.42,-3.61,-1.8,.01,5.4):
+        box(x,-9.638,2.052,1.433,.093,.887,"walnut")
+        box(x,-9.581,2.052,1.337,.024,.794,"linen")
+        box(x,-9.565,2.351,.834,.01,.046,"rust")
+        for n in range(9):
+            for j in range(3):
+                u=x-.544+n*.136
+                z=1.801+j*.174
+                box(u,-9.564,z,.096,.011,.121,"slate")
+                box(u,-9.555,z+.018,.044,.009,.056,"cream",radius=.004)
+    # Media center between the study windows, clear of the west doorway.
+    pose=pose@Matrix.Translation((5.4,-9.7,0))@Matrix.Rotation(math.pi/2,4,"Z")@Matrix.Translation((-1.4,3.592,0))
+    box(1.692,-3.592,3.653,.531,1.597,.617,"coal")
+    for y in (-4.088,-3.592,-3.096):
+        box(1.972,y,3.662,.033,.455,.492,"walnut")
+        box(1.997,y,3.821,.043,.107,.021,"steel")
+    box(1.536,-3.592,4.784,.113,1.521,.929,"coal")
+    box(1.603,-3.592,4.784,.024,1.443,.846,"navy")
+    box(1.43,-3.592,4.784,.104,.693,.425,"steel")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
