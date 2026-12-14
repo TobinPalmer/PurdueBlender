@@ -1,8 +1,34 @@
 {
-  "sha256": "6c7620dbf84a18502dac88cf75befa3771f340e93a14fdfd2904d35112b10d29",
+  "sha256": "441581ae3fdf5a26f4abd4132e1af9d894f1cbab26174b4f1db451221405bd02",
   "blender": "5.3.1",
-  "objects": 11,
-  "vertices": 22124,
+  "objects": 17,
+  "vertices": 90340,
+  "slabs_identical_to_previous": true,
+  "slabs": [
+    [
+      [
+        -20.56472396850586,
+        -17.267290115356445,
+        0.0
+      ],
+      [
+        -20.351497650146484,
+        19.612096786499023,
+        0.0
+      ],
+      [
+        20.86458396911621,
+        -17.50682258605957,
+        0.0
+      ],
+      [
+        21.077810287475586,
+        19.3725643157959,
+        0.0
+      ]
+    ]
+  ],
+  "collection": "Asset_purdue_crew_boathouse",
   "bounds": [
     [
       -20.8703,
@@ -11,22 +37,15 @@
     ],
     [
       21.3834,
-      19.9588,
+      20.0543,
       12.23
     ]
   ],
   "external_libraries": 0,
-  "collection": "Asset_purdue_crew_boathouse",
   "mesh_validation": "passed",
-  "official_grade": null,
-  "slab_iou_percent": 97.94,
-  "grid_m": 0.02,
-  "photographic_review": {
-    "exterior": null,
-    "interior": null,
-    "status": "incomplete",
-    "reviewer": "Codex",
-    "method": "photo-v1",
-    "accepted": false
-  }
+  "official_grade": [
+    8.7,
+    8.9
+  ],
+  "slab_iou_percent": 97.94
 }

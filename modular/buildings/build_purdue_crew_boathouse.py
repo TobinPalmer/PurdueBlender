@@ -18,8 +18,8 @@ asset['GIS_FID']=data['attributes']['FID']
 asset['author']='Kyle'
 asset['review']='Draft | inferred elevations and interior layout'
 materials=[]
-for name,h in zip(['Brick','Limestone','Graphite','Glass','Old gold','Oak','Turf','Porcelain','Metal roof','Concrete','Upholstery','Lighting'],
-                  '994d38 e0d3b9 222930 4f8295 d5ad60 ac6639 39765c f5efe1 c2bab0 999995 364051 fff5d2'.split()):
+for name,h in zip(['Brick','Limestone','Graphite','Glass','Old gold','Oak','Turf','Porcelain','Metal roof','Concrete','Upholstery','Lighting','Rubber'],
+                  '994d38 e0d3b9 222930 4f8295 d5ad60 ac6639 39765c f5efe1 c2bab0 999995 364051 fff5d2 453c38'.split()):
     m=bpy.data.materials.new(ID+' | '+name)
     m.use_nodes=True
     c=tuple((v/255)**2.2 for v in bytes.fromhex(h))+(1,)
@@ -119,14 +119,36 @@ end(-1.63,-36.88,36.88,4.55)
 end(39.6,-36.88,36.88,4.55)
 facade(-1.73,-36.88,41.43,4.55,-1,12,doors=(5,6,9))
 last=-1.73
+# Garage face in West Lafayette parks plan p.82. North-facing doors read
+# from east to west, with two service doors between the two eastern bays.
 for a in [0,7.62,15.23,22.34,31.98]:
     box((last+a)/2,-.1,2.27,a-last,.3,4.54,0)
     box(a+2.435,-.1,4.26,4.87,.34,.58,1)
-    for j in range(9):
-        box(a+2.435,-.31,.37+j*.42,4.87,.12,.396,3 if j in (5,6) else 8)
-    for j in range(5): box(a+j*1.2175,-.22,2,.055,.1,3.84,2)
+    box(a+2.435,-.15,2.06,4.86,.095,3.82,8)
+    for j in range(41):box(a+2.435,-.093,.21+j*.092,4.84,.024,.012,9)
+    for x in (a+.038,a+4.832):box(x,-.085,2.06,.076,.31,3.82,2)
+    box(a+2.435,.025,4,.105+4.87,.27,.095,2)
+    for j in range(4):
+        box(a+2.435,.12+j*.078,5.52,.53,.09,.21,2)
+    box(a+2.435,.32,5.409,.46,.29,.035,11)
     last=a+4.87
 box((last+39.7)/2,-.1,2.27,39.7-last,.3,4.54,0)
+for x in (28.48,30.67):
+    box(x,.064,1.414,1.23,.067,2.51,2)
+    box(x,.106,1.39,1.064,.037,2.41,13)
+    box(x+.41,.15,1.28,.045,.073,.241,9)
+    box(x,.147,2.95,.14,.19,.24,2)
+box(18.985,.073,4.26,41.43,.104,.53,1)
+box(18.985,-.02,6.75,41.43,.245,4.42,1)
+for x in (5.86,13.91,21.13,29.56):
+    for y in (.129,-.182):
+        box(x,y,6.56,.94,.079,1.84,2)
+        box(x,y+.051*(1 if y>0 else -1),6.56,.819,.029,1.68,3)
+        box(x,y,6.18,.95,.24,.069,7)
+for label,x,z,size in [('City of West Lafayette',34.41,4.72,.351),('Community Bay',34.41,4.356,.221)]:
+    sign(label,x,.151,z,size,1)
+    bpy.context.object.data.materials[0]=materials[2]
+
 group='Boat storage | racks and shells'
 for x in [2.435,10.055,17.665,24.775]:
     for s in [-1,1]:
@@ -146,11 +168,14 @@ for x in [2.435,10.055,17.665,24.775]:
 for y in range(-31,-3,4):
     box(38,y,.65,1,3,1,8)
     box(38,y,1.2,1.1,3.2,.11,5)
-    for x in (6,13.8,21,29,37): box(x,y,4.24,.38,2.2,.1,11)
+    for x in (6,13.8,21,29,37):
+        if x==37 and y<-28:continue
+        box(x,y,4.04,.38,2.2,.1,11)
+        for dy in (-.82,.82):box(x,y+dy,4.25,.03,.03,.36,2)
 group='Upper level | training rooms'
 box(16.135,-18.44,4.55,35.73,36.88,.24,9)
 box(36.85,-14,4.55,5.7,28,.24,9)
-for y,s in [(-36.88,-1),(0,1)]: facade(-1.73,y,41.43,4.42,s,12,4.55)
+for y,s in [(-36.88,-1)]: facade(-1.73,y,41.43,4.42,s,12,4.55)
 for x in [-1.63,39.6]: box(x,-18.44,6.76,.23,36.88,4.42,1)
 for y in (-30,-10):
     box(19,y,6.67,.17,12,4,1)
@@ -161,8 +186,8 @@ for x in [2,6,10,14,23,27,31]:
     for y in range(-30,-2,4):
         box(x,y,4.92,.14,2.52,.13,8)
         box(x,y-.3,5.07,.44,.45,.17,2)
-        box(x,y+1,5.12,.36,.54,.86,2)
-        box(x,y+1,5.7,.08,.08,.56,8)
+        box(x,y+1,5.11,.094,.136,.52,2)
+        box(x,y+1,5.7,.068,.068,.56,2)
         box(x,y+1,5.99,.36,.09,.27,2)
         for yy in (y-1.1,y+1): box(x,yy,4.8,.65,.22,.24,2)
         box(x,y,8.65,.4,2,.12,11)
@@ -205,10 +230,104 @@ for x in (18.69,19.31):
     for y in (-31,-27,-23,-14,-10,-6):
         box(x,y,7.52,.14,1.48,.89,2)
         box(x+(.09 if x>19 else -.09),y,7.52,.05,1.32,.73,3)
-group='Community bay'
-box(34.4,.19,4.38,6.1,.24,.67,2)
-sign('COMMUNITY BAY',34.4,.35,4.38,.5,1)
-
+group='Training | flywheels, footrests and floor tiles'
+def rod(a,b,r,c,n=12):
+    a,b=Vector(a),Vector(b)
+    axis=(b-a).normalized()
+    p=axis.orthogonal().normalized()*r
+    q=axis.cross(p)
+    pts=[v+p*math.cos(i*math.tau/n)+q*math.sin(i*math.tau/n) for v in (a,b) for i in range(n)]
+    solid(pts,[tuple(reversed(range(n))),tuple(range(n,2*n))]+[(j,(j+1)%n,(j+1)%n+n,j+n) for j in range(n)],c)
+def wheel(x,y,z):
+    for w,r,c in [(.18,.318,2),(.193,.267,9),(.212,.245,10),(.23,.093,2),(.248,.041,4)]:
+        rod((x-w/2,y,z),(x+w/2,y,z),r,c,24)
+    for k in range(16):
+        t=math.tau*k/16
+        for s in (-1,1):
+            rod((x+.108*s,y,z),(x+.108*s,y+.253*math.cos(t),z+.253*math.sin(t)),.008,2,6)
+for x in [2,6,10,14,23,27,31]:
+    for y in range(-30,-2,4):
+        wheel(x,y+1,5.27)
+        rod((x-.29,y+.62,5.41),(x+.29,y+.62,5.41),.031,2)
+        rod((x,y+.65,5.40),(x,y+1,5.31),.019,9)
+        box(x,y+.94,5.99,.31,.042,.217,3)
+        for s in (-1,1):
+            box(x+s*.144,y+.4,5.09,.174,.39,.066,2,.74)
+            box(x+s*.144,y+.4,5.14,.188,.094,.053,9,.74)
+for x,w,y,d in [(16.135,35.73,-18.44,36.88),(36.85,5.7,-14,28)]:
+    box(x,y,4.676,w,d,.012,13)
+    for j in range(int(w/1.2)):box(x-w/2+.6+j*1.2,y,4.683,.015,d,.004,10)
+    for j in range(int(d/1.2)):box(x,y-d/2+.6+j*1.2,4.683,w,.015,.004,10)
+group='Roof | exposed steel and pendant supports'
+for y in (-34,-26,-18,-10,-2):
+    box(19,y,8.91,41.14,.16,.19,2)
+    for s in (-1,1):
+        rod((19,y,11.82),(19+s*20.32,y,8.96),.107,2)
+        for j in range(1,8):
+            x=19+s*2.5*j
+            box(x,y,8.94+(2.91-.353*j)/2,.083,.107,2.91-.353*j,2)
+for x in (2,6,10,14,23,27,31):
+    box(x,-18.44,8.94,.086,36.42,.09,2)
+    for y in range(-30,-2,4):
+        for s in (-1,1):box(x,y+s*.79,8.792,.027,.027,.199,9)
+group='Lower training bay | cycle row and lifting frames'
+for j in range(7):
+    y=-6.7-j*2.74
+    for k in range(3):
+        for l in range(3):
+            box(30.32+k*.84,y-.86+l*.86,.174,.832,.851,.027,13 if (k+l+j)%2 else 10)
+    x=31.16
+    wheel(x,y+.44,.536)
+    for s in (-1,1):box(x,y+s*.55,.236,.76,.117,.103,2)
+    for a,b in [((x,y-.55,.24),(x,y+.55,.24)),((x,y-.55,.24),(x,y+.52,.97)),
+                ((x,y-.37,1.12),(x,y,.42)),((x,y+.55,.24),(x,y+.38,1.32))]:
+        rod(a,b,.052,2)
+    box(x,y-.37,1.14,.29,.39,.09,2)
+    rod((x-.31,y+.38,1.32),(x+.31,y+.38,1.32),.031,2)
+    for s in (-1,1):box(x+s*.17,y+s*.12,.494,.162,.22,.053,9)
+for y in (-24.4,-27.7,-31):
+    for s in (-1,1):
+        box(31,y+s*.8,1.5,.09,.09,2.68,2)
+        box(31,y+s*.8,.223,1.54,.14,.127,2)
+    box(31,y,2.8,.12,1.75,.091,2)
+    rod((31.13,y-1.21,1.46),(31.13,y+1.21,1.46),.031,9)
+    for s in (-1,1):
+        rod((31.13,y+s*.93,1.46),(31.13,y+s*1.07,1.46),.226,2)
+        box(31.1,y+s*.8,1.41,.29,.11,.07,9)
+group='Team history | framed regatta gallery and oars'
+box(-1.46,-18.7,6.69,.1,31.34,4.03,7)
+box(-1.39,-18.7,5.78,.064,31.33,.092,2)
+for j in range(14):
+    y=-32.4+j*2.07
+    for k in range(2):
+        z=6.44+k*.91
+        box(-1.38,y,z,.073,1.24,.786,2)
+        box(-1.337,y,z,.022,1.115,.665,7)
+        box(-1.319,y,z,.014,.985,.524,10 if j%2 else 9)
+        box(-1.305,y,z-.203,.021,.519,.058,4)
+group='Bay | joists, block lining and equipment racks'
+box(39.43,-13.93,2.28,.09,27.41,4.23,1)
+for k in range(18):box(39.372,-13.93,.41+k*.22,.026,27.41,.012,9)
+for y in range(-26,-2,4):
+    box(32.97,y,4.31,12.75,.18,.185,2)
+    box(32.97,y,4.196,12.75,.29,.05,2)
+for y in (-4,-15,-23):
+    for z in (1.4,2.12,2.84):
+        box(39.12,y,z,.48,2.27,.073,2)
+        box(38.92,y,z+.167,.12,1.94,.25,4)
+for x in (34.05,):
+    box(x,-32.44,5.68,.087,8.75,.093,2)
+    for j in range(8):box(x,-36.63+j*1.16,4.99,.074,.084,1.38,2)
+group='Garage face | brick coursing and sills'
+for a,b in ((-1.73,0),(4.87,7.62),(12.49,15.23),(20.1,22.34),(27.21,27.84),(29.13,30.03),(31.32,31.98),(36.85,39.7)):
+    box((a+b)/2,.067,.38,b-a,.044,.44,13)
+    for j in range(36):
+        z=.62+j*.093
+        box((a+b)/2,.056,z,b-a,.017,.009,9)
+        for k in range(int((b-a-.14)/.28)):
+            box(a+.105+k*.28+.14*(j%2),.056,z+.046,.009,.017,.089,9)
+for x in (5.86,13.91,21.13,29.56):
+    box(x,.14,5.61,1.16,.29,.096,9)
 
 def gable_detail(x,y,d,h,s,n,levels):
     pitch=d/n
