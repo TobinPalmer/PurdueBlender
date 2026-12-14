@@ -227,6 +227,13 @@
     "previous_review": "audit/massing_twin_pines_cooperative_8f606f9/second_pass/review_r01/result.json",
     "sha256": "719b61d3b7a0555cca387f9b379277a7c4804eea404c120487b29668701e082f"
   },
+  "massing_union_club_hotel_0d22460": {
+    "evidence": "audit/grade9/32.md",
+    "exterior_score": 9.04,
+    "interior_score": 9.06,
+    "previous_review": "audit/massing_union_club_hotel_0d22460/second_pass/review_r06/result.json",
+    "sha256": "4fb320bd98bc73aa777a86b9251004762d596a0d1a5b5b13c2ebda2a99eb6ec9"
+  },
   "massing_university_book_store_717bf2c": {
     "evidence": "audit/five/68.md",
     "exterior_score": 9.05,
