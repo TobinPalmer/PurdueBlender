@@ -1992,21 +1992,36 @@
   "modular/buildings/massing_whistler_hall_6f6bf8d.blend": {
     "rank": 78,
     "name": "Roy L. Whistler Hall of Agricultural Research (WSLR)",
-    "asset_sha256": "2f495deec21b6d5dfdf8e9fc21d820e90ea6bd87c9c5ccaa65816a214d9a13b2",
-    "exterior": 8.7,
-    "interior": 8.3,
+    "asset_sha256": "5f9efa1e346d5853906d295f1b310624fe825231e40968f2fe59c4a2a49bc7d8",
+    "exterior": 9.1,
+    "interior": 9.0,
     "status": "official",
-    "finding": "Dark brick and inset entry are convincing. Bench runs are simpler than the instrument photos.",
+    "finding": "The west entrance now sets the bronze doors behind brick returns and a shaded soffit, matching the depth visible in the street photograph. The low planting, dark ribbon windows and south greenhouse distinguish the elevations. The exact recess depth and planting profile are estimates. The room 141 photographs show illuminated metal racks with open aisles. These replace the misplaced ground-floor microscopy furniture. The below-grade suite now places the tall instruments beside paired screens and seating as seen in S046. The stair lobby and greenhouse benches remain legible across the reverse views. Purdue locates microscopy in the sub-basement. The model shows its two bays and an inferred enclosed lift connection, omitting the intermediate basement layout. Individual rack counts, lab partitions and the lift position are approximate.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_whistler_hall_6f6bf8d/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_whistler_hall_6f6bf8d/)",
     "views": [
-      "finished_buildings/massing_whistler_hall_6f6bf8d/"
+      "audit/campus_photo_review/revisions/78/5f9efa1e346d/views_1.jpg",
+      "audit/campus_photo_review/revisions/78/5f9efa1e346d/views_2.jpg",
+      "audit/campus_photo_review/revisions/78/5f9efa1e346d/views_3.jpg",
+      "audit/campus_photo_review/revisions/78/5f9efa1e346d/views_4.jpg",
+      "audit/campus_photo_review/revisions/78/5f9efa1e346d/views_5.jpg",
+      "audit/campus_photo_review/revisions/78/5f9efa1e346d/views_6.jpg",
+      "audit/campus_photo_review/revisions/78/5f9efa1e346d/section.jpg"
     ],
     "references": [
       "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/photo_purdue_events_nw_entrance_hero.jpg",
       "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/interior_pemc_wslr_s044_s048_s050_s062_sheet.jpg",
       "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/archival_scholer_1979_sheet4_elevations_section.jpg",
-      "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/sv_01_univ_nw_wide.jpg"
-    ]
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/sv_01_univ_nw_wide.jpg",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/interior_whistler_lab_cmu_reference_2025.jpg",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/ndhm_wslr_heatmap.png",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/sv_03_univ_center_wide.jpg",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/sv_06_south_se_wide.jpg",
+      "https://ag.purdue.edu/department/arge/facilities-and-research/microscopy/microscopy-directions.html",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/archival_scholer_1979_sheet3_floor_site_plans.jpg",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/interior_pemc_wslr_s046_tecnai_tem_lab.jpg",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/interior_pgcc_wslr_141_plant_growth_room_2021.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/78/5f9efa1e346d/README.md"
   },
   "modular/buildings/university_street_parking_garage_pgu_be81bec.blend": {
     "rank": 79,

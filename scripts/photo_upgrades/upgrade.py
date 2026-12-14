@@ -5469,6 +5469,125 @@ elif rank=="55":
             a=math.pi*k/4
             box(x+.104*math.cos(a),10.903+.104*math.sin(a),1.101+.03*(k%3),
                 .19,.206,.29,"moss",k*17,radius=.061)
+elif rank=="78":
+    frame()
+    # The suite is below the basement. Leave the survey origin at grade.
+    if not already_revised:
+        obj=bpy.data.objects["WSLR_Int_L1_Furn"]
+        inv=obj.matrix_world.inverted()
+        for v in obj.data.vertices:
+            p=obj.matrix_world @ v.co
+            if -6<p.x<9 and -20<p.y<-12 and p.z<3.85:
+                p.z-=8
+                v.co=inv @ p
+        obj.data.update()
+    palette.update(tile="b8b6a9",block="d8d1bb",diffuser="fffee4",sage="6f9257")
+    box(1.6,-16.8,-8.046,15.26,12.0,.16,"tile")
+    box(1.6,-16.8,-4.25,15.26,12.0,.16,"cream")
+    box(1.6,-15.495,-6.15,.14,9.33,3.64,"block")
+    for x in (-5.95,9.15):
+        box(x,-16.8,-6.15,.14,11.95,3.64,"block")
+    for y in (-10.88,-22.72):
+        box(1.6,y,-6.15,15.18,.15,3.64,"block")
+    for x in (-2.18,5.38):
+        for side in (-1,1):
+            box(x+side*2.23,-20.11,-6.15,3.09,.139,3.64,"block")
+            box(x+side*.701,-20.11,-6.84,.064,.196,2.25,"walnut")
+        box(x,-20.11,-5.036,1.45,.14,1.414,"block")
+        box(x,-20.11,-5.693,1.46,.199,.11,"walnut")
+        for y in (-13.5,-16.67,-19.1,-21.48):
+            box(x,y,-4.369,1.29,.605,.086,"steel")
+            box(x,y,-4.419,1.2,.543,.029,"diffuser")
+        for j in range(16):
+            box(x,-10.967,-7.78+.21*j,7.38,.011,.009,"tile")
+    # A second chair, adjacent console and overhead cable runs in each bay.
+    for x in (-3.4,6.6):
+        box(x-.898,-18.326,-7.453,.502,.451,.108,"walnut",radius=.045)
+        box(x-.898,-18.546,-7.189,.511,.076,.417,"walnut",radius=.033)
+        box(x-.898,-18.326,-7.723,.067,.067,.444,"steel")
+        for j in range(5):
+            a=math.tau*j/5
+            box(x-.898+.135*math.cos(a),-18.326+.135*math.sin(a),-7.896,
+                .323,.051,.055,"coal",j*72)
+        for dx in (-.508,.508):
+            box(x+dx,-17.465,-7.213,.447,.171,.027,"coal")
+            for j in range(4):
+                box(x+dx,-17.518+.034*j,-7.194,.411,.013,.009,"steel")
+        for dx in (-.69,-.54,.837):
+            box(x+dx,-11.005,-6.061,.047,.049,3.469,"steel")
+            box(x+dx,-12.68,-4.672,.049,3.37,.051,"steel")
+        box(x+.84,-11.046,-6.087,.438,.16,.76,"steel")
+        box(x+.84,-11.135,-5.968,.341,.039,.221,"coal")
+    # Slotted steel rack frames, parallel light strips and trays in the
+    # first-floor growth room. The archival plan does not fix each rack.
+    for x in (-5.66,-2.38,1.05,4.48,7.91,11.34):
+        for y in (-19.06,-13.43):
+            for dx in (-.611,.611):
+                for dy in (-2.211,0,2.211):
+                    box(x+dx,y+dy,1.417,.057,.055,2.764,"steel")
+            for level in range(5):
+                z=.274+.612*level
+                box(x,y,z,1.283,4.47,.077,"steel")
+                for dx in (-.413,0,.413):
+                    box(x+dx,y,z-.062,.097,4.351,.046,"diffuser")
+                if level<4:
+                    for j in range(5):
+                        box(x,y-1.72+j*.86,z+.097,1.149,.786,.114,"tile")
+                        box(x,y-1.72+j*.86,z+.155,1.056,.71,.01,"coal")
+    for j in range(7):
+        x=-18.06
+        y=37.929+.648*j
+        box(x,y,.394,.817,.86,.76,"moss",j*11,radius=.158)
+    light_material=mesh.materials[slots["diffuser"]]
+    shader=light_material.node_tree.nodes.get("Principled BSDF")
+    shader.inputs["Emission Color"].default_value=(1,.968,.842,1)
+    shader.inputs["Emission Strength"].default_value=4.8
+    # Enclosed lift with paired landings, indicating the vertical connection
+    # without exposing a void through either floor.
+    box(5.38,-23.93,-2.598,2.4,2.402,10.8,"block")
+    for z in (-7.965,.034):
+        for side in (-1,1):
+            box(5.38+side*.368,-22.621,z+1.102,.721,.077,2.197,"steel")
+            box(5.38+side*.771,-22.609,z+1.135,.07,.13,2.27,"coal")
+        box(5.38,-22.609,z+2.247,1.605,.13,.091,"coal")
+        box(6.316,-22.624,z+1.126,.123,.07,.281,"steel")
+        box(6.316,-22.578,z+1.149,.04,.034,.04,"gold")
+    for x in (-3.4,6.6):
+        box(x,-16.067,-6.858,2.1,.248,.361,"steel")
+        for j in range(10):
+            box(x-.87+.194*j,-16.201,-6.861,.106,.047,.188,"coal")
+        for dx in (-.51,.51):
+            box(x+dx,-16.915,-6.95,.451,.168,.564,"steel")
+            box(x+dx,-17.008,-6.9,.408,.045,.114,"navy")
+            for k in range(4):
+                box(x+dx-.149+k*.09,-17.04,-7.024,.056,.042,.059,"coal")
+    for x in (-2.18,5.38):
+        box(x+1.03,-20.192,-6.44,.427,.042,.218,"navy")
+        for z in (-6.486,-6.428):
+            box(x+1.03,-20.218,z,.278,.023,.018,"paper")
+    # Set the bronze door assembly behind the outer brick plane.
+    if not already_revised:
+        for key,count in (("WSLR_Ext_Trim",112),("WSLR_Ext_Glazing",32)):
+            obj=bpy.data.objects[key]
+            inv=obj.matrix_world.inverted()
+            parts=[]
+            for v in obj.data.vertices:
+                p=obj.matrix_world@v.co
+                if -15.6<p.x<-15 and 28.18<p.y<32.63 and p.z<3:
+                    parts.append((v,p))
+            assert len(parts)==count
+            for v,p in parts:
+                p.x+=1.82
+                v.co=inv@p
+            obj.data.update()
+    slots["reveal"]=len(mesh.materials)
+    mesh.materials.append(bpy.data.materials["WSLR_Brick_Russet"])
+    for y in (28.12,32.68):
+        box(-14.14,y,1.516,1.819,.16,2.99,"reveal")
+    box(-14.14,30.4,3.034,1.819,4.406,.168,"reveal")
+    box(-14.446,30.4,.042,1.875,4.394,.036,"tile")
+    for y in (29.36,31.44):
+        box(-14.44,y,2.941,.231,.231,.025,"diffuser")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

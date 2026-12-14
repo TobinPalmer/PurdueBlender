@@ -138,7 +138,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 75 | [Chi Omega](modular/buildings/chi_omega_a9eb08d.blend) | Tobin | [9.0/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-75) · official |
 | 76 | [Delta Gamma](modular/buildings/massing_house_301840872_582df9d.blend) | Rossen | [8.8/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/76/0b2b763bc84e/README.md) · official |
 | 77 | [Mackey Arena](modular/buildings/mackey_arena.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-77) · official |
-| 78 | [Roy L. Whistler Hall of Agricultural Research (WSLR)](modular/buildings/massing_whistler_hall_6f6bf8d.blend) | Tobin | [8.7/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-78) · official |
+| 78 | [Roy L. Whistler Hall of Agricultural Research (WSLR)](modular/buildings/massing_whistler_hall_6f6bf8d.blend) | Tobin | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/78/5f9efa1e346d/README.md) · official |
 | 79 | [University Street Parking Garage](modular/buildings/university_street_parking_garage_pgu_be81bec.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/79/64b53c572922/README.md) · official |
 | 80 | [Agricultural and Biological Engineering](modular/buildings/agricultural_and_biological_engineering_abe.blend) | Tobin | [9.2/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-80) · official |
 | 81 | [Marc and Sharon Hagle Hall (HAGL)](modular/buildings/marc_and_sharon_hagle_hall_hagl_071ffd6.blend) | Tobin | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/81/aef0b93b31b9/README.md) · official |
