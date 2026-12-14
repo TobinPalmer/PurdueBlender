@@ -6139,6 +6139,84 @@ elif rank=="178":
             if z<3 and y>21:continue
             for dy in (-.424,-.215,.215,.424):
                 box(x,y+dy,z,.042,.025,h,"putty")
+elif rank=="191":
+    frame()
+    palette.update(bronze="473730",limestone="d9c7a3",mortar="998175",burgundy="63433b",
+                   clay="714f44",tile="ece7df",quartz="443937",black="15141a")
+    # October occupancy photograph: recessed punched openings between
+    # horizontally rusticated piers and thin continuous stone courses.
+    slots["brickSH"]=len(mesh.materials)
+    mesh.materials.append(bpy.data.materials["SH_Brick_Russet"])
+    for j in range(1,16):
+        x=4.14+2.72972*j
+        y=-53.778-.00178*x
+        width=1.338
+        box(x,y,2.104,width,.245,3.946,"brickSH",-.102)
+        for k in range(12):
+            box(x,y-.133,.312+k*.316,width+.022,.066,.049,"burgundy",-.102)
+        box(x,y-.113,.169,width+.054,.154,.321,"bronze")
+    box(25.978,-53.879,4.14,44.288,.324,.306,"limestone",-.102)
+    box(22.57,-53.821,19.282,37.248,.265,.131,"limestone",-.102)
+    # Freestanding campus sign and brick bond beyond the walk.
+    x,y=44.56,-57.57
+    box(x,y,.343,1.871,.574,.686,"mortar")
+    for j in range(8):
+        for k in range(9):
+            w=.204 if j%2==0 else (.099 if k==0 else .204)
+            dx=(k-4)*.209 if not j%2 else (-.887 if k==0 else -.941+k*.209)
+            box(x+dx,y-.001,.043+.085*j,w,.586,.079,"burgundy" if (j+k)%3 else "clay")
+        if j%2:box(x+.887,y,.043+.085*j,.099,.586,.079,"clay")
+    for z,w,d,h,c in ((.726,1.968,.638,.099,"limestone"),(.835,1.692,.299,.119,"gold"),(1.359,1.681,.27,.94,"black"),(1.909,1.787,.326,.172,"gold"),(2.021,1.851,.389,.063,"bronze")):
+        box(x,y,z,w,d,h,c)
+    for line,z,size,depth,c in (("SOUTH HALL",1.348,.19,.143,"paper"),("PURDUE UNIVERSITY",1.912,.071,.169,"bronze")):
+        font=bpy.data.curves.new("South Hall monument","FONT")
+        font.body=line
+        font.size=size
+        font.align_x=font.align_y="CENTER"
+        font.extrude=.003
+        label=bpy.data.objects.new("South Hall letters",font)
+        collection.objects.link(label)
+        bpy.context.view_layer.update()
+        temp=bpy.data.meshes.new_from_object(label.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+        for sign in (-1,1):
+            m=Matrix.Translation((x,y+sign*depth,z))@Matrix.Rotation(math.pi if sign==1 else 0,4,"Z")@Matrix.Rotation(math.pi/2,4,"X")
+            verts=[bm.verts.new(m@v.co) for v in temp.vertices]
+            for poly in temp.polygons:
+                bm.faces.new([verts[k] for k in poly.vertices]).material_index=finish_slot(c)
+        bpy.data.meshes.remove(temp)
+        bpy.data.objects.remove(label,do_unlink=True)
+        bpy.data.curves.remove(font)
+    # Reception waterfall counter, inset ceiling grid and visitor seating.
+    box(35.185,-45.713,1.001,1.715,1.156,.151,"quartz")
+    box(36.042,-45.713,.708,.139,1.156,.739,"quartz")
+    box(36.05,-43.505,1.02,.128,3.27,.123,"quartz")
+    for y in (-44.601,-42.85):
+        box(33.715,y,.486,.56,.525,.106,"coal",radius=.043)
+        box(33.452,y,.806,.09,.547,.671,"coal",radius=.044)
+        box(33.718,y,.238,.069,.069,.466,"steel")
+        for a in (0,60,120):box(33.718,y,.061,.651,.057,.069,"coal",a)
+        box(34.685,y,1.073,.161,.483,.019,"coal")
+        box(35.602,y,1.418,.037,.538,.34,"black")
+        box(35.578,y,1.417,.016,.492,.295,"navy")
+        box(35.616,y,1.153,.04,.047,.188,"steel")
+    for j in range(7):
+        for k in range(14):
+            box(37.916+j*1.21,-48.34+k*.608,3.746,1.192,.594,.065,"tile")
+    for x in (37.21,45.971):
+        box(x,-44.371,3.591,.221,8.749,.372,"cream")
+    for y in (-47.12,-41.651):
+        box(41.543,y,3.701,4.773,.146,.048,"paper")
+    for x in (21.586,23.532):
+        journal(x,-52.264,5.035,"navy" if x<22 else "rust",7)
+        for j in range(3):
+            box(x-.317+j*.048,-52.42,5.179,.041,.18,.281,"teal" if j==1 else "oak")
+    for x in (21.55,23.675):
+        box(x,-50.062,5.051,.845,.412,.063,"cream",radius=.026)
+        box(x,-50.062,5.087,.845,.091,.014,"gold")
+    box(35.19,-46.281,.71,1.826,.101,.736,"quartz")
+    box(34.315,-45.713,.949,.128,1.158,.251,"quartz")
+    for y in (-44.601,-42.85):
+        box(35.584,y,1.079,.223,.302,.032,"steel")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

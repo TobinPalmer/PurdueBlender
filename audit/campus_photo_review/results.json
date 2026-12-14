@@ -4969,21 +4969,36 @@
   "modular/buildings/south_hall.blend": {
     "rank": 191,
     "name": "South Hall",
-    "asset_sha256": "9232f01d62263ab5843bffa841080b3810fd3f663df2da63b8277adc8c6b4bf9",
-    "exterior": 8.6,
-    "interior": 8.3,
+    "asset_sha256": "7b552e958a583c60f2fa6365b44a412c8684fc19c54857249c86e4991ddde74c",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Tall corner and regular bays read clearly. Pale lobby and green accents align better than the balcony detail.",
+    "finding": "Purdue Administrative Operations’ October 2026 photo supersedes the construction view for finish review. The sign now has a bonded brick base, black face and gold cap. Horizontal brick reveals on the lower piers and the upper limestone course follow the finished elevation. The corner glazing is still wider than the narrow return in the photo and sign placement is approximate. The main floor image shows a dark counter end over a mint patterned front, a wood back wall and a gridded ceiling with recessed strips. The new customer and staff views show the counter return, seating and terminals. Opposing beds and paired closets in the double follow the published layout, but the modeled room appears deeper and the desks are inferred. The housing hero image is a design visualization. The occupied exterior photograph has greater weight for finishes. The bedroom diagrams document layout rather than current resident furnishings. Exact room depth, counter veining and lobby lighting still need a measured comparison.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/south_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/south_hall/)",
     "views": [
-      "finished_buildings/south_hall/"
+      "audit/campus_photo_review/revisions/191/7b552e958a58/views_1.jpg",
+      "audit/campus_photo_review/revisions/191/7b552e958a58/views_2.jpg",
+      "audit/campus_photo_review/revisions/191/7b552e958a58/views_3.jpg",
+      "audit/campus_photo_review/revisions/191/7b552e958a58/views_4.jpg",
+      "audit/campus_photo_review/revisions/191/7b552e958a58/views_5.jpg",
+      "audit/campus_photo_review/revisions/191/7b552e958a58/views_6.jpg",
+      "audit/campus_photo_review/revisions/191/7b552e958a58/views_7.jpg",
+      "audit/campus_photo_review/revisions/191/7b552e958a58/section.jpg"
     ],
     "references": [
       "audit/south_hall/second_pass/sources/purdue_southhall_exterior_construction_2026.jpg",
       "audit/south_hall/second_pass/sources/purdue_sh_room_double.png",
       "audit/south_hall/second_pass/sources/purdue_sh_room_triple.png",
-      "audit/south_hall/second_pass/sources/purdue_southhall_mainfloor_2026.jpg"
-    ]
+      "audit/south_hall/second_pass/sources/purdue_southhall_mainfloor_2026.jpg",
+      "audit/south_hall/second_pass/sources/esri_aerial_south_hall_z18_context.jpg",
+      "audit/south_hall/second_pass/sources/esri_aerial_south_hall_z19.jpg",
+      "audit/south_hall/second_pass/sources/purdue_sh_room_single.png",
+      "https://www.purdue.edu/operations/blog/2026/10/07/south-hall/",
+      "https://www.purdue.edu/operations/wp-content/uploads/2026/10/IMG_5086.jpg",
+      "https://housing.purdue.edu/my-housing/options/residence-halls/south-hall.html",
+      "https://housing.purdue.edu/images/_hero/hall-south-of-hillebrand-hero.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/191/7b552e958a58/README.md"
   },
   "modular/buildings/samara_f6b8e61.blend": {
     "rank": 192,
