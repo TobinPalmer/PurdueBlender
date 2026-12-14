@@ -13,7 +13,7 @@ The overlap column measures how much of the modeled floor slab and GIS footprint
 | GIS ID | Building library | Contributor | Slab overlap | Photographic grades |
 | ---: | --- | --- | ---: | --- |
 | 863 | [Purdue Softball Clubhouse](modular/buildings/purdue_softball_clubhouse.blend) | Kyle | 99.54% | [Incomplete · views and gaps](audit/purdue_softball_clubhouse/README.md) |
-| 814 | [Purdue Baseball Clubhouse](modular/buildings/purdue_baseball_clubhouse.blend) | Kyle | 99.25% | [Incomplete · views and gaps](audit/purdue_baseball_clubhouse/README.md) |
+| 814 | [Purdue Baseball Clubhouse](modular/buildings/purdue_baseball_clubhouse.blend) | Kyle | 99.25% | [9.1 ext · 9.1 int · official](audit/purdue_baseball_clubhouse/README.md) |
 | 811 | [Purdue Crew Boathouse](modular/buildings/purdue_crew_boathouse.blend) | Kyle | 97.94% | [8.7 ext · 8.9 int · official](audit/purdue_crew_boathouse/README.md) |
 | 810 | [Transportation Service Wash Facility](modular/buildings/purdue_transportation_service_wash.blend) | Kyle | 99.87% | [Incomplete · refreshed views and gaps](audit/purdue_transportation_service_wash/README.md) |
 | 808 | [ADM Agricultural Innovation Center](modular/buildings/purdue_adm_agricultural_innovation_center.blend) | Kyle | 99.97% | [8.1 ext · 8.5 int · official](audit/purdue_adm_agricultural_innovation_center/README.md) |

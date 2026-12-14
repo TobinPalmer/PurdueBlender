@@ -1,0 +1,100 @@
+{
+  "method": "photo-v1",
+  "date": "2026-12-14",
+  "asset_sha256": "93f84828eba36786aa83a0895f35d4b43868dfab5654d4a29464ef62f261630f",
+  "revision_hashes": [
+    "4c1c15357b9d04190cc0deb9e4b2a5a62e365b4bf048f0206d3feb7d68f96762",
+    "93f84828eba36786aa83a0895f35d4b43868dfab5654d4a29464ef62f261630f"
+  ],
+  "criteria": {
+    "Exterior": {
+      "Openings": {
+        "points": 2.8,
+        "possible": 3,
+        "finding": "CDFL field and front views. The paired punched windows and five overhead openings now match the field photograph. The far side is less certain."
+      },
+      "Entrances": {
+        "points": 2.3,
+        "possible": 2.5,
+        "finding": "Team door, field and hall. Two stone-framed entries and the link follow the image. Hardware and the connection to the dugout are approximate."
+      },
+      "Proportions and roof": {
+        "points": 1.9,
+        "possible": 2,
+        "finding": "Aerial and roof. Both hips and short link follow the plan. Roof vents are estimated."
+      },
+      "Materials": {
+        "points": 1.3,
+        "possible": 1.5,
+        "finding": "Hall and entry. Brick, pale overhead doors and light stone bands agree. The metal surface lacks weathering."
+      },
+      "Elevation consistency": {
+        "points": 0.8,
+        "possible": 1,
+        "finding": "Field and reverse. The visible front and return align. The parking side still repeats generic bays."
+      }
+    },
+    "Interior": {
+      "Layout": {
+        "points": 2.6,
+        "possible": 3,
+        "finding": "Purdue guide and connector. Separate locker, meeting and practice zones connect across the hall. Support-room placement is inferred."
+      },
+      "Distinctive rooms": {
+        "points": 2.4,
+        "possible": 2.5,
+        "finding": "CDFL locker and seating. The dark lounge, warm ceiling, media wall and perimeter lockers are distinct. Panel details are simplified."
+      },
+      "Furniture": {
+        "points": 1.9,
+        "possible": 2,
+        "finding": "Names and nets. Hangers, cubbies, display shelves, batting mats and ceiling nets match the guide. Jerseys and seating are angular."
+      },
+      "Finishes and lighting": {
+        "points": 1.3,
+        "possible": 1.5,
+        "finding": "Locker and home plate. The carpet stripes and linear lights match. The training hall is darker than the open-door photo."
+      },
+      "Walkthrough": {
+        "points": 0.9,
+        "possible": 1,
+        "finding": "Transition, connector and cages. The route is continuous in the reopened model. No complete public walkthrough confirms every doorway."
+      }
+    }
+  },
+  "sources": [
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9678395.760272706,4929752.09103125,-9678283.760272706,4929864.09103125&bboxSR=3857&imageSR=3857&size=500,500&format=jpg&f=image",
+    "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D814&outFields=*&outSR=4326&f=json",
+    "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/purduesports.com/documents/2018/5/22/2017BSBGuide.pdf?timestamp=20180522082415#page=9",
+    "https://cdfl.com/purdue-university-alexander-field",
+    "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/purduesports.com/documents/2018/5/23/PSUnotes.pdf#page=13",
+    "https://github.com/TobinPalmer/PurdueBlender/tree/d1c19cd/audit/purdue_baseball_clubhouse"
+  ],
+  "changes": "The architect’s field view shows two short window groups, two clubhouse doors and five pale practice openings. The revised elevation follows that rhythm. The locker room and practice views now show a striped display wall, dark lounge seating, hanging rails, ceiling nets, red mats and white markings as shown by CDFL and Purdue’s 2017 guide.",
+  "limitations": "The rear openings, dugout connection and treatment-room positions remain inferred. Furniture edges, jersey shapes and display graphics are simplified. Verify the service side and room sequence with a dated walkthrough.",
+  "status": "official",
+  "reviewer": "Codex, solo",
+  "previous_sha256": "4c1c15357b9d04190cc0deb9e4b2a5a62e365b4bf048f0206d3feb7d68f96762",
+  "exterior": 9.1,
+  "interior": 9.1,
+  "accepted": true,
+  "views": [
+    "current/views_1.jpg",
+    "current/views_2.jpg",
+    "current/views_3.jpg",
+    "current/views_4.jpg",
+    "current/views_5.jpg",
+    "current/north.jpg",
+    "current/south.jpg",
+    "current/east.jpg",
+    "current/west.jpg",
+    "current/section.jpg"
+  ],
+  "photos": [
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9678395.760272706,4929752.09103125,-9678283.760272706,4929864.09103125&bboxSR=3857&imageSR=3857&size=500,500&format=jpg&f=image",
+    "https://images.squarespace-cdn.com/content/v1/5e5d7e27c9d384390620df61/e50b066f-c07d-4fd1-825d-c14c69532fe6/Alexander+Resized+2.jpg",
+    "https://images.squarespace-cdn.com/content/v1/5e5d7e27c9d384390620df61/f139ef00-157e-4be8-91cd-dc937a9ffad9/Alexander+Resized+6.jpg",
+    "https://images.squarespace-cdn.com/content/v1/5e5d7e27c9d384390620df61/59391566-829c-4f2e-aff5-69859a18a514/Alexander+Resized+10.jpg",
+    "https://images.squarespace-cdn.com/content/v1/5e5d7e27c9d384390620df61/e572e056-506c-470c-8567-6d3c9cf882fa/Alexander+Resized+9.jpg"
+  ]
+}
