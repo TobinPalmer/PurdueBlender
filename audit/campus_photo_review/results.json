@@ -40,21 +40,25 @@
   "modular/buildings/bell_tower.blend": {
     "rank": 3,
     "name": "Bell Tower",
-    "asset_sha256": "c663fd9c3c80b19122e55aadd3439b945166cc79b82b4f1b754e7b53627691c1",
+    "asset_sha256": "b0969519282d72e9a8386ab6d37c490146d056a0f3547d3ca8fca8347d6facad",
     "exterior": 9.2,
-    "interior": 8.6,
+    "interior": 9.0,
     "status": "provisional",
-    "finding": "Taper, clock faces and belfry are recognizable. The bell mount and stair enclosure need closer detail checks.",
+    "finding": "Opposing approaches and a crown view retain the characteristic taper, dial surrounds, open arches and ribbed spire in the campus photographs. The four-bell photograph shows dark suspension fittings below light steelwork. Added paired saddle plates, tie rods, nuts and yoke straps at the four crossings, plus riser supports along the stair. The reopened deck view resolves the different drops and clappers. The pavilion plaque, stacked flights and dial backs are visible separately. Individual fasteners and shaft conduit supports are inferred. The public photographs establish the belfry much better than the service levels.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r05)](audit/bell_tower/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/bell_tower/)",
     "views": [
-      "finished_buildings/bell_tower/"
+      "audit/campus_photo_review/revisions/3/b0969519282d/views_1.jpg",
+      "audit/campus_photo_review/revisions/3/b0969519282d/views_2.jpg"
     ],
     "references": [
       "research/second_pass/buildings/bell_tower/sources/commons_2024.jpg",
       "research/second_pass/buildings/bell_tower/sources/alumnus_four_bells.jpg",
       "research/second_pass/buildings/bell_tower/sources/purdue_elevated_ese.webp",
-      "research/second_pass/buildings/bell_tower/sources/purdue_cover.webp"
-    ]
+      "research/second_pass/buildings/bell_tower/sources/purdue_cover.webp",
+      "audit/bell_tower/second_pass/sources/crops/commons_belfry_crop.png",
+      "audit/bell_tower/second_pass/sources/crops/ref2016_belfry_crop.png"
+    ],
+    "report": "audit/campus_photo_review/revisions/3/b0969519282d/README.md"
   },
   "modular/buildings/wetherill_laboratory_of_chemistry.blend": {
     "rank": 4,

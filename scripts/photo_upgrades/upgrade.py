@@ -543,6 +543,24 @@ elif rank == "94":
         box(x,-24.3,3.619,.057,12.6,.057,"rust")
         for j in range(5):
             box(x,-29.6+j*2.62,3.69,.104,.045,.16,"steel")
+elif rank == "3":
+    # Four saddles at the intersections of the rotated belfry frame.
+    frame(0, 0, 39.35)
+    for x, y, top in [(-.55,-.55,37.89),(.55,.55,38.14),(-.55,.55,38.36),(.55,-.55,38.535)]:
+        box(x,y,38.75,.36,.32,.04,"coal",radius=.008)
+        box(x,y,38.99,.36,.32,.04,"coal",radius=.008)
+        for side in (-1,1):
+            box(x+side*.144,y,(38.75+top)/2,.023,.046,38.75-top,"steel")
+            for end in (-1,1):
+                box(x+side*.144,y+end*.125,38.88,.024,.024,.32,"steel")
+                box(x+side*.144,y+end*.125,39.02,.041,.041,.026,"coal",radius=.004)
+        box(x,y,top,.344,.13,.042,"coal",radius=.009)
+    frame()
+    for k in range(17):
+        z=7.85+1.59*k
+        box(-2.47,-.21,z,.114,.43,.045,"steel",39.35)
+        for j in (-1,1):
+            box(-2.47-.116*j,-.21+.14*j,z,.12,.026,.084,"coal",39.35)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
