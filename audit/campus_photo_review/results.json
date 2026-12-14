@@ -3961,19 +3961,38 @@
   "modular/buildings/sigma_chi_fid828.blend": {
     "rank": 176,
     "name": "Sigma Chi",
-    "asset_sha256": "bf77787825b36c6196f65d3ecb0a3ca84cc6fe93882307777b80ea75fb9f1c71",
-    "exterior": 7.9,
-    "interior": 8.2,
+    "asset_sha256": "61821294d9118f21dd6f862e7b23a6c29fdfa311000055770ace345a6504faba",
+    "exterior": 8.7,
+    "interior": 8.9,
     "status": "official",
-    "finding": "Brick and projecting entrance are recognizable. Gable and dormer rhythm need reconciliation with the chapter photo. Timber commons lack direct room evidence.",
+    "finding": "The Delta Delta overhead and entry photos show pale masonry, a red tiled roof with dominant paired gables, a wood porch, dark window trim and a low balcony. These supersede the incompatible columned house in the FSCL header. Revised the center roof, marker and casements. The court footprint, secondary gable depth, upper arch shapes and dormers still differ. Chapter Great Hall photos support the stone arch, checker hearth, wall lights, wood panels and red upholstery. Dining images show the dark grid now visible beyond the tables. Room proportions, arched glazing, long rows of dining chairs and upper bedroom details are less resolved. Use the chapter overhead for another pass on the roof and courtyard wings. Great Hall height and full dining seating layout remain important discrepancies. The chapter marker identifies 202 Littleton.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/sigma_chi_fid828/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/sigma_chi_fid828/)",
     "views": [
-      "audit/campus_photo_review/views/176.jpg"
+      "audit/campus_photo_review/revisions/176/61821294d911/views_1.jpg",
+      "audit/campus_photo_review/revisions/176/61821294d911/views_2.jpg",
+      "audit/campus_photo_review/revisions/176/61821294d911/views_3.jpg",
+      "audit/campus_photo_review/revisions/176/61821294d911/views_4.jpg",
+      "audit/campus_photo_review/revisions/176/61821294d911/views_5.jpg",
+      "audit/campus_photo_review/revisions/176/61821294d911/views_6.jpg",
+      "audit/campus_photo_review/revisions/176/61821294d911/section.jpg"
     ],
     "references": [
       "https://www.purdue.edu/fscl/images/_hero/sigma-chi-1280x720.jpg",
-      "audit/sigma_chi/sources/renovation_sept2006.jpg"
-    ]
+      "audit/sigma_chi/sources/renovation_sept2006.jpg",
+      "https://thesighouse.com/wp-content/uploads/2026/10/DD-front-view-of-house-x644.jpg",
+      "https://thesighouse.com/wp-content/uploads/2025/10/Dean-Brandon-Cutler-speaking-at-Sig-House-9-26-25-x2500.jpg",
+      "https://thesighouse.com/wp-content/uploads/2024/02/Delta-Delta-Chapter-House-1.jpg",
+      "https://thesighouse.com/wp-content/uploads/2023/08/Chapter-House-balcony.jpg",
+      "https://thesighouse.com/wp-content/uploads/2021/06/DD-chapter-house-overhead-view-x-720.jpg",
+      "https://thesighouse.com/wp-content/uploads/2020/10/Great-Hall-sconce-lights-west-med-1.jpg",
+      "https://thesighouse.com/wp-content/uploads/2020/10/Great-Hall-fireplace-with-lights-med.jpg",
+      "https://thesighouse.com/wp-content/uploads/2020/10/GH-Sconce-lights-eastside-med.jpg",
+      "https://thesighouse.com/wp-content/uploads/2020/08/Delta-Delta-Chapter-House-2020-x612.jpg",
+      "https://thesighouse.com/wp-content/uploads/2026/01/BF-2025-Dining-room-x-2000.jpg",
+      "https://thesighouse.com/wp-content/uploads/2018/09/Dining-room-2018-x1288.jpg",
+      "https://thesighouse.com/wp-content/uploads/2018/09/Dining-room-2018-2-x1288.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/176/61821294d911/README.md"
   },
   "modular/buildings/massing_marwood_cooperative_fid827.blend": {
     "rank": 177,

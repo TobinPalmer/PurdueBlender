@@ -219,7 +219,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 173 | [Purdue Fire Department](modular/buildings/massing_purdue_fire_department_520430b.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-173) · official |
 | 174 | [First Street Towers, Central (FSTC)](modular/buildings/first_street_towers_central_fstc_929924d.blend) | Tobin Mac | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/174/55b9111fe54e/README.md) · official |
 | 175 | [David and Bonnie Brunner Farm Animal Hospital](modular/buildings/david_and_bonnie_brunner_farm_animal_hospital.blend) | Tobin | [9.0/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-175) · official |
-| 176 | [Sigma Chi](modular/buildings/sigma_chi_fid828.blend) | Tobin Mac | [7.9/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-176) · official |
+| 176 | [Sigma Chi](modular/buildings/sigma_chi_fid828.blend) | Tobin Mac | [8.7/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/176/61821294d911/README.md) · official |
 | 177 | [Marwood Cooperative](modular/buildings/massing_marwood_cooperative_fid827.blend) | Tobin | [9.3/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-177) · official |
 | 178 | [Beta Theta Pi](modular/buildings/beta_theta_pi_fid826.blend) | Tobin Mac | [8.4/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-178) · official |
 | 179 | [Purdue Football Performance Complex (Kozuch Football Performance Center)](modular/buildings/massing_purdue_football_performance_complex_f106c29.blend) | Tobin | [9.2/10 ext · 8.7/10 int](audit/campus_photo_review/README.md#rank-179) · official |

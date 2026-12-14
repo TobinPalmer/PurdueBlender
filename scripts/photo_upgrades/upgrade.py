@@ -2883,6 +2883,124 @@ elif rank == "162":
     for x in (3.49,4.58,5.67,6.76):
         for y in (3.65,4.95):
             journal(x,y,4.62,"navy",3)
+elif rank == "176":
+    # Delta Delta chapter's overhead and Littleton Street entrance photographs.
+    # The FSCL header depicts a different, columned facade.
+    frame(861.3872,-278.1862,-math.degrees(math.atan2(13.116,26.7125)))
+    for material,colors in (
+        ("SC_Brick",((.72,.53,.302),(.61,.423,.218),(.554,.417,.245))),
+        ("SC_SlateRoof",((.405,.108,.065),(.286,.064,.039),(.111,.05,.039)))):
+        mat=bpy.data.materials[material]
+        mat.diffuse_color=(*colors[0],1)
+        for key,c in zip(("Color1","Color2","Mortar"),colors):
+            mat.node_tree.nodes["Brick Texture"].inputs[key].default_value=(*c,1)
+    for name,c in (("SC_Leather",(.187,.021,.019,1)),("SC_SofaNavy",(.23,.028,.024,1))):
+        m=bpy.data.materials[name]
+        m.diffuse_color=c
+        m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=c
+    palette.update(beam="3b271e",tile="8a4233",stone="bc9e73",linen="ffdb99",brick="784235")
+    # Lower the street-facing center peak toward the eaves between the paired gables.
+    for name in ("Ext_Roof","Ext_Shell","Ext_Trim"):
+        obj=bpy.data.objects[name]
+        to_local=pose.inverted() @ obj.matrix_world
+        world=to_local.inverted()
+        for v in obj.data.vertices:
+            p=to_local @ v.co
+            if -.55<p.x<6.6 and 10.56<p.y<19.21 and 10.27<p.z<14.13:
+                p.z -= 2.24*max(0,1-p.x/6.65)*min(1,(p.z-10.27)/3.42)
+                if name!="Ext_Roof" and p.x<.5:
+                    p.z = min(p.z,11.33-.489*abs(p.y-14.88))
+                v.co=world @ p
+    # Dark casements and contrasting brick edging around the front openings.
+    for y,span in ((3.2,1.92),(7.4,1.92),(10.6,1.22),(19.16,1.22),(22.4,1.92),(26.55,1.92)):
+        for z,h,w in ((2.25,1.86,span),(5.8,1.56,span-.15)):
+            for s in (-1,1):
+                box(-.121,y+s*(w/2+.058),z,.095,.102,h+.21,"beam")
+                box(-.124,y,z+s*(h/2+.056),.105,w+.208,.098,"beam")
+                for k in range(8):
+                    box(-.095,y+s*(w/2+.172),z-h/2+.07+k*h/7.7,.077,.157,.064,"brick")
+            for j in (-1,0,1):
+                box(-.064,y+j*w/4,z,.055,.036,h,"beam")
+            for j in (-1,1):
+                box(-.063,y,z+j*h/6,.054,w,.039,"beam")
+    # Canopy and upper balcony across the recessed central bay.
+    box(-.68,14.88,6.94,1.46,8.08,.166,"beam")
+    box(-.71,14.88,7.14,1.55,8.18,.131,"tile",tilt=-12)
+    box(-.544,14.88,4.42,1.12,7.14,.15,"beam")
+    for y in (11.43,18.33):
+        box(-1.04,y,5.639,.14,.14,2.32,"beam")
+    for j in range(42):
+        box(-1.05,11.48+j*.166,4.944,.043,.039,.899,"beam")
+    box(-1.049,14.88,5.422,.125,7.04,.095,"beam")
+    for y in (13.02,16.74):
+        box(-2.182,y,1.615,.135,.82,2.091,"beam")
+        for j in range(5):
+            box(-2.258,y-.324+j*.161,1.568,.04,.124,1.739,"walnut")
+        for j in (-1,0,1):
+            box(-2.17,y+.222*j,3.04,.09,.061,.814,"beam")
+    # Great Hall fireplace with stone surround, checker hearth, panels and sconces.
+    for x in (3.41,6.99):
+        box(x,10.818,2.17,1.272,.109,3.029,"beam")
+        for k in range(3):
+            box(x-.39+.39*k,10.748,1.626,.351,.061,1.751,"walnut")
+        box(x,10.665,2.73,.207,.185,.609,"coal")
+        box(x,10.551,2.73,.164,.068,.525,"linen")
+        for dz in (-.222,.222):
+            box(x,10.51,2.73+dz,.211,.025,.032,"beam")
+    for x in (4.31,6.09):
+        for k in range(6):
+            box(x,10.733,.817+.21*k,.342,.224,.199,"stone")
+    for i in range(-6,7):
+        u=i*.142
+        box(5.2+u,10.723,2.534-.516*abs(u),.154,.222,.295,"stone",
+            tilt=26 if i>0 else -26 if i<0 else 0)
+    for i in range(16):
+        for j in range(3):
+            box(3.895+i*.174,10.41+j*.164,.721,.173,.163,.016,
+                "coal" if (i+j)%2 else "paper")
+    # Timber grid on the dining room end wall, leaving the kitchen passage clear.
+    for y0,y1,n in ((23.37,25.27,2),(27.56,30.64,3)):
+        for k in range(n+1):
+            box(20.917,y0+(y1-y0)*k/n,2.167,.099,.083,3.014,"beam")
+        for z in (1.52,2.24,2.96,3.59):
+            box(20.915,(y0+y1)/2,z,.102,y1-y0,.082,"beam")
+    for y in (23.82,29.42):
+        box(20.855,y,3.287,.027,.545,.37,"steel")
+        for k in range(7):
+            box(20.835,y,3.16+.04*k,.024,.48,.018,"coal")
+    # Edge planting and the carved stone at the chapter entrance.
+    palette.update(hedge="375239",leaf="66814a",granite="aaa69a")
+    for y0 in (4.33,18.64):
+        box(-.92,y0+3.17,.048,1.71,7.68,.096,"walnut")
+        for k in range(42):
+            x=-.86+.34*math.cos(2.4*k)
+            y=y0-.32+.171*k
+            p=pose @ Matrix.Translation((x,y,.37+.16*math.sin(k)))
+            idx=finish_slot("hedge" if k%3 else "leaf")
+            for v in bmesh.ops.create_icosphere(bm,subdivisions=2,radius=.37,matrix=p)["verts"]:
+                for f in v.link_faces:
+                    f.material_index=idx
+    box(-2.23,11.46,.54,.57,1.44,1.08,"granite",radius=.082)
+    for i,(title,z) in enumerate((("Sigma Chi",.61),("202 LITTLETON ST.",.365))):
+        key="Littleton marker "+str(i)
+        if key in collection.objects:
+            bpy.data.objects.remove(collection.objects[key],do_unlink=True)
+        data=bpy.data.curves.new(key,"FONT")
+        data.body,data.size,data.align_x,data.extrude=title,(.145,.084)[i],"CENTER",.004
+        data.materials.append(mesh.materials[finish_slot("beam")])
+        ob=bpy.data.objects.new(key,data)
+        collection.objects.link(ob)
+        ob.matrix_world=(pose @ Matrix.Translation((-2.521,11.46,z)) @
+                         Matrix.Rotation(-math.pi/2,4,'Z') @ Matrix.Rotation(math.pi/2,4,'X'))
+    # Keep the plaster ceiling below the new center roof slopes.
+    inner=bpy.data.objects["Int_Structure"]
+    local=pose.inverted() @ inner.matrix_world
+    back=local.inverted()
+    for v in inner.data.vertices:
+        p=local @ v.co
+        if .34<p.x<2.15 and 12.4<p.y<17.36 and 10.53<p.z<10.62:
+            p.z-=.394
+            v.co=back @ p
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
