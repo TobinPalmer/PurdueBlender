@@ -4853,21 +4853,33 @@
   "modular/buildings/massing_house_301841330_f58ae87.blend": {
     "rank": 199,
     "name": "Sigma Nu",
-    "asset_sha256": "5aec86edb84eff43be92b35fdba133a56c8c459c32be0eb2ed189fc90de934dd",
-    "exterior": 8.8,
-    "interior": 8.1,
+    "asset_sha256": "a0f247d16f3ac16a29702587f0349d3aeba5cde4b03085b45410c22bb392b100",
+    "exterior": 9.2,
+    "interior": 8.9,
     "status": "official",
-    "finding": "End gables and central porch agree. Stair and lounge are developed but service partitions look plain.",
+    "finding": "The chapter group photograph reveals two stacked decks between the rear wings, three gables, timber rails and a central flag. These are now present. Tower Drive views support the brick courses, address panel and entry proportions. The side flags, chimney and grade changes remain simplified. The spring 2022 renovation newsletter shows a pale mottled floor around the floor letters, a charcoal lower wall and darker upper corridor floors. The new surfaces follow those images. The lounge and service rooms are distinct, but the dining arrangement and bathroom hardware differ. The deck photo does not disclose the upper access openings behind the group. No new doors were inferred. Room furnishings and precise rail spacing need additional coverage.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/massing_house_301841330_f58ae87/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_house_301841330_f58ae87/)",
     "views": [
-      "finished_buildings/massing_house_301841330_f58ae87/"
+      "audit/campus_photo_review/revisions/199/a0f247d16f3a/views_1.jpg",
+      "audit/campus_photo_review/revisions/199/a0f247d16f3a/views_2.jpg",
+      "audit/campus_photo_review/revisions/199/a0f247d16f3a/views_3.jpg",
+      "audit/campus_photo_review/revisions/199/a0f247d16f3a/views_4.jpg",
+      "audit/campus_photo_review/revisions/199/a0f247d16f3a/views_5.jpg",
+      "audit/campus_photo_review/revisions/199/a0f247d16f3a/section.jpg"
     ],
     "references": [
       "audit/massing_house_301841330_f58ae87/second_pass/sources/gsv_01_tower_n_center_2023-07_wide.jpg",
       "audit/massing_house_301841330_f58ae87/second_pass/sources/beta_zeta_fall_2019_newsletter_page2_900.jpg",
       "audit/massing_house_301841330_f58ae87/second_pass/sources/gsv_02_tower_nw_1_2023-07_wide.jpg",
-      "audit/massing_house_301841330_f58ae87/second_pass/sources/beta_zeta_spring_2022_page_2_900.jpg"
-    ]
+      "audit/massing_house_301841330_f58ae87/second_pass/sources/beta_zeta_spring_2022_page_2_900.jpg",
+      "audit/massing_house_301841330_f58ae87/second_pass/sources/beta_zeta_spring_2022_page_0_900.jpg",
+      "audit/massing_house_301841330_f58ae87/second_pass/sources/esri_z19_sn_context.jpg",
+      "audit/massing_house_301841330_f58ae87/second_pass/sources/gsv_04_tower_nw_2_2023-07_wide.jpg",
+      "audit/massing_house_301841330_f58ae87/second_pass/sources/gsv_05_tower_ne_2_2023-07_wide.jpg",
+      "https://static.wixstatic.com/media/0003a9_6e7e375c2e734570be0a186aaee127a3~mv2.jpeg",
+      "https://static.wixstatic.com/media/0003a9_dd960d6a61f448cb9dbc95aa777c6c55~mv2.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/199/a0f247d16f3a/README.md"
   },
   "modular/buildings/house_301841331_735e92f.blend": {
     "rank": 200,

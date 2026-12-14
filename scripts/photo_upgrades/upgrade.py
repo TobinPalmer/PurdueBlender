@@ -4538,6 +4538,63 @@ elif rank=="221":
     for j,x in enumerate((-3.8,-.60,5.8,9)):
         for y in (12.23,14.94):
             journal(x+.18,y,4.02,("teal","navy","rust","gold")[j],4*j)
+elif rank=="199":
+    frame(-991.704422,619.254765,17.04739)
+    palette.update(timberSN="75523a",railSN="98745a",cedarSN="8a6344",
+                   flagSN="55242b",wallSN="35363c",floorSN="624538",tileSN="b6aea2")
+    # The chapter's group photograph shows two decks across the recessed south bay.
+    for x in (-6.19,-2.83,.63,3.99):
+        box(x,-8.04,4.02,.196,.217,8.04,"timberSN")
+        box(x,-4.08,3.416,.191,.19,6.832,"timberSN")
+    for z in (3.584,6.884):
+        for y in (-8.04,-4.08):
+            box(-1.1,y,z-.292,10.5,.234,.287,"timberSN")
+        for i in range(24):
+            box(-6.19+i*10.18/23,-5.99,z-.133,.069,4.179,.175,"cedarSN")
+        for i in range(26):
+            box(-1.1,-3.936-i*.164,z-.025,10.48,.158,.05,"railSN")
+        for h in (.136,1.084):
+            box(-1.1,-8.125,z+h,10.44,.124,.094,"timberSN")
+        for i in range(74):
+            box(-6.268+.1416*i,-8.132,z+.609,.048,.052,.942,"railSN")
+        box(-1.1,-8.125,z+1.151,10.55,.153,.04,"railSN")
+    # Suspended chapter flag on the lower beam.
+    box(-1.1,-8.219,2.764,1.576,.028,1.023,"flagSN")
+    data=bpy.data.curves.new("South deck insignia","FONT")
+    data.body,data.size,data.align_x,data.extrude="ΣΝ",.754,"CENTER",.009
+    data.materials.append(mesh.materials[finish_slot("paper")])
+    ob=bpy.data.objects.new(data.name,data)
+    collection.objects.link(ob)
+    ob.matrix_world=pose @ Matrix.Translation((-1.1,-8.239,2.511)) @ Matrix.Rotation(math.pi/2,4,'X')
+    for level,source,finish in (("F1","SN_Charcoal_Wainscot","wallSN"),("F1","SN_LVT_Plank","tileSN"),
+                                ("Upper","SN_Walnut_Plank","floorSN"),("Upper","SN_Charcoal_Wainscot","wallSN")):
+        obj=collection.all_objects["SN_Int_"+level+"_Arch"]
+        idx=obj.data.materials.find(source)
+        assert idx>=0
+        obj.data.materials[idx]=mesh.materials[finish_slot(finish)]
+    # Solid gable fronts with sloping rake caps at the eave.
+    palette.update(gableSN="904938")
+    for x in (-4.4,-1.1,2.2):
+        points=[bm.verts.new(pose @ Vector((x+u,y,z)))
+                for y in (-4.28,-3.37) for u,z in ((-1.15,10.08),(1.15,10.08),(0,10.81))]
+        for face in ((0,1,2),(5,4,3),(0,3,4,1),(1,4,5,2),(2,5,3,0)):
+            bm.faces.new([points[k] for k in face]).material_index=finish_slot("gableSN")
+        for side in (-1,1):
+            box(x+.577*side,-4.315,10.464,1.419,.162,.146,"cream",tilt=side*32)
+            box(x+.577*side,-3.817,10.512,1.403,.898,.052,"coal",tilt=side*32)
+    # Mottled gray floor in the chapter's 2022 renovation photographs.
+    mat=mesh.materials[slots["tileSN"]]
+    nodes,links=mat.node_tree.nodes,mat.node_tree.links
+    coords=nodes.new("ShaderNodeTexCoord")
+    noise=nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value=3.8
+    noise.inputs["Detail"].default_value=4
+    ramp=nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color=(.192,.171,.158,1)
+    ramp.color_ramp.elements[1].color=(.733,.691,.622,1)
+    links.new(coords.outputs["Object"],noise.inputs["Vector"])
+    links.new(noise.outputs["Fac"],ramp.inputs[0])
+    links.new(ramp.outputs[0],nodes.get("Principled BSDF").inputs["Base Color"])
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

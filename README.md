@@ -259,7 +259,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 196 | [Faith West Community Center](modular/buildings/faith_west_community_center_84aa829.blend) | Tobin Mac | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/196/30b62d9e1053/README.md) · official |
 | 197 | [Niswonger Aviation Tech](modular/buildings/niswonger_aviation_tech.blend) | Tobin | [9.1/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-197) · official |
 | 198 | [Redeemer Lutheran Church](modular/buildings/redeemer_lutheran_church_2e5ce2f.blend) | Tobin Mac | [9.3/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-198) · official |
-| 199 | [Sigma Nu](modular/buildings/massing_house_301841330_f58ae87.blend) | Tobin | [8.8/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-199) · official |
+| 199 | [Sigma Nu](modular/buildings/massing_house_301841330_f58ae87.blend) | Tobin | [9.2/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/199/a0f247d16f3a/README.md) · official |
 | 200 | [Alpha Phi](modular/buildings/house_301841331_735e92f.blend) | Tobin Mac | [8.5/10 ext · 8.4/10 int](audit/campus_photo_review/revisions/200/6c18740781a9/README.md) · official |
 | 201 | [3rd and West](modular/buildings/massing_3rd_and_west_ffa3d05.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/201/d54faf4cd849/README.md) · official |
 | 202 | [Alpha Chi Omega](modular/buildings/alpha_chi_omega_fid765.blend) | Tobin Mac | [8.9/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-202) · official |
