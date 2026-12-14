@@ -136,6 +136,29 @@ for y in [2,9,16]:
     for j in range(3): box(.91,y-.23+j*.23,1.56,.07,.1,.14,4)
 
 
+
+# The aerial shows a pitched brown roof, short concrete thresholds and a west apron.
+group='Aprons | paving and control joints'
+for y in (-.94,20.02):
+    box(3.745,y,.065,5.04,1.56,.12,9)
+    box(3.745,y,.126,.019,1.55,.005,8)
+box(-3.32,9.54,.063,6.06,22.5,.116,9)
+for j in range(7):box(-3.32,.02+j*3.18,.124,6.02,.018,.007,8)
+group='Wash lane | light wall lining and ceiling rails'
+for x in (.219,7.271):
+    box(x,9.54,2.21,.035,18.78,4.1,7)
+    box(x,9.54,.483,.054,18.78,.64,9)
+    for j in range(15):box(x,.83+j*1.24,2.35,.057,.026,3.62,9)
+for x in (2,5.49):
+    box(x,9.54,4.34,.129,18.84,.114,9)
+    for y in (2.6,5.9,9.2,12.5,15.8):
+        cylinder(x,y,4.05,.032,.31,9)
+        cylinder(x,y,4.38,.032,.47,9)
+for j in range(6):
+    y=1.84+j*3.08
+    box(3.745,y,4.51,7.16,.1,.21,7)
+    for x in (1.023,6.47):box(x,y,.169,1.56,.02,.012,8)
+
 for name,(verts,faces,indices) in parts.items():
     mesh=bpy.data.meshes.new(name)
     mesh.from_pydata(verts,[],faces)

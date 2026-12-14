@@ -1,32 +1,48 @@
 {
-  "sha256": "a1ab3f97ad22abb51e097aa82fd66871eb091eb2eb81df44c4a4a34306116eef",
+  "sha256": "5bc3d94867d0dcffd71c59bcb4cef5203ff6099380e9b8c5df4b4787fccc6711",
   "blender": "5.3.1",
-  "objects": 5,
-  "vertices": 3820,
+  "objects": 7,
+  "vertices": 5628,
+  "slabs_identical_to_previous": true,
+  "slabs": [
+    [
+      [
+        -3.8293871879577637,
+        -9.508268356323242,
+        0.0
+      ],
+      [
+        -3.65810489654541,
+        9.570962905883789,
+        0.0
+      ],
+      [
+        3.660310745239258,
+        -9.575506210327148,
+        0.0
+      ],
+      [
+        3.8315930366516113,
+        9.503725051879883,
+        0.0
+      ]
+    ]
+  ],
+  "collection": "Asset_purdue_transportation_service_wash",
   "bounds": [
     [
-      -4.0667,
-      -9.9993,
+      -10.1945,
+      -11.2844,
       0.0
     ],
     [
       4.0689,
-      9.9947,
+      11.3379,
       5.28
     ]
   ],
   "external_libraries": 0,
-  "collection": "Asset_purdue_transportation_service_wash",
   "mesh_validation": "passed",
   "official_grade": null,
-  "slab_iou_percent": 99.87,
-  "grid_m": 0.02,
-  "photographic_review": {
-    "exterior": null,
-    "interior": null,
-    "status": "incomplete",
-    "reviewer": "Codex",
-    "method": "photo-v1",
-    "accepted": false
-  }
+  "slab_iou_percent": 99.87
 }

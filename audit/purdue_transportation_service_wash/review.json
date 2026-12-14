@@ -1,0 +1,35 @@
+{
+  "method": "photo-v1",
+  "date": "2026-12-14",
+  "asset_sha256": "5bc3d94867d0dcffd71c59bcb4cef5203ff6099380e9b8c5df4b4787fccc6711",
+  "revision_hashes": [
+    "a1ab3f97ad22abb51e097aa82fd66871eb091eb2eb81df44c4a4a34306116eef",
+    "5bc3d94867d0dcffd71c59bcb4cef5203ff6099380e9b8c5df4b4787fccc6711"
+  ],
+  "sources": [
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675334.091632763,4926164.795151575,-9675244.091632763,4926254.795151575&bboxSR=3857&imageSR=3857&size=500,500&format=jpg&f=image",
+    "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D810&outFields=*&outSR=4326&f=json",
+    "https://www.purdue.edu/campus-map/graphics/campusmap.pdf"
+  ],
+  "changes": "The roof view and aerial agree on the narrow brown span, longitudinal ridge and two roof features. The revision adds a west paved strip, threshold aprons, interior wall panels and light supports. Forward and reverse views show an uninterrupted wash lane with a central grate.",
+  "limitations": "The campus map identifies TSWF but provides no elevations. Ground-level opening dimensions, cladding, wash equipment and internal arrangement remain inferred. Obtain matched photography of the ends, side elevations and wash lane before scoring.",
+  "status": "incomplete",
+  "reviewer": "Codex, solo",
+  "previous_sha256": "a1ab3f97ad22abb51e097aa82fd66871eb091eb2eb81df44c4a4a34306116eef",
+  "exterior": null,
+  "interior": null,
+  "accepted": false,
+  "views": [
+    "current/views_1.jpg",
+    "current/views_2.jpg",
+    "current/views_3.jpg",
+    "current/north.jpg",
+    "current/south.jpg",
+    "current/east.jpg",
+    "current/west.jpg",
+    "current/section.jpg"
+  ],
+  "photos": [
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675334.091632763,4926164.795151575,-9675244.091632763,4926254.795151575&bboxSR=3857&imageSR=3857&size=500,500&format=jpg&f=image"
+  ]
+}
