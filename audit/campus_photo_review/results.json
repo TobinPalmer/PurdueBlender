@@ -1623,21 +1623,30 @@
   "modular/buildings/massing_kappa_sigma_c1b36ec.blend": {
     "rank": 72,
     "name": "Kappa Sigma",
-    "asset_sha256": "174f7fc084fa23cd438ad8e728e45be43f270f54efab9b0ffa950ce8b23e0570",
-    "exterior": 8.9,
-    "interior": 7.9,
+    "asset_sha256": "b7fee44bed2447f5550ff5f892dccf10ee4a2b04803003fd7bd379ea8e117487",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Gabled entrance is recognizable. The game area is darker and less glazed than the bright photo.",
+    "finding": "The 308 North frontage supports the pale gable rake and returns, attic vent, arched lower window and alternating single and paired sashes. Portal, dormers and twin stacks read from the street and oblique. The brick reads lighter and courtyard details are less secure than the front. The reverse billiard view now matches the photographed screen, oak wall panels, arch blinds, red cloth, tiled floor and flush ceiling lights. The north dining image supports wood reveals, light plaster and framed art. Dining windows still read smaller, the billiard legs are simplified and stair and bedroom finishes have weaker coverage. Library and theater are distinct along the route. The photo set is stronger for street and public rooms than upper sleeping rooms. No full measured upper plan or matching modern rear photo was available.",
     "previous": "[9.06/10 ext · 9.01/10 int (solo)](audit/grade9/72.md) · [Earlier review](audit/massing_kappa_sigma_c1b36ec/second_pass/review_r02/result.json)",
     "views": [
-      "audit/grade9/72.jpg"
+      "audit/campus_photo_review/revisions/72/b7fee44bed24/views_1.jpg",
+      "audit/campus_photo_review/revisions/72/b7fee44bed24/views_2.jpg",
+      "audit/campus_photo_review/revisions/72/b7fee44bed24/views_3.jpg",
+      "audit/campus_photo_review/revisions/72/b7fee44bed24/views_4.jpg",
+      "audit/campus_photo_review/revisions/72/b7fee44bed24/section.jpg"
     ],
     "references": [
       "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_exterior_01_south_frontal.jpg",
       "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_interior_01_dining_hall_north_windows.jpg",
       "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/chiks_2003_garage_elevated_south.jpg",
-      "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_interior_07_billiards_arched_window.jpg"
-    ]
+      "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_interior_07_billiards_arched_window.jpg",
+      "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_exterior_06_north_courtyard_deck.jpg",
+      "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_interior_08_knotty_pine_library.jpg",
+      "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/loc_sanborn_1951_sheet64_308_north.jpg",
+      "audit/massing_kappa_sigma_c1b36ec/sources/kappa_sigma_chi_chapter_house_event_official.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/72/b7fee44bed24/README.md"
   },
   "modular/buildings/cary_quadrangle_east_cqe_230c813.blend": {
     "rank": 73,

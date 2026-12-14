@@ -2604,6 +2604,142 @@ elif rank == "110":
         box(side*1.466,-1.98,6.832,.075,2.17,.065,"steel")
         box(side*1.466,-2.496,5.74,.048,1.04,2.09,"oak")
         box(side*1.511,-2.09,5.67,.041,.042,.235,"steel")
+elif rank == "72":
+    frame(353.5739,-150.7012,-1.688)
+    # 308 North frontal view: limestone rakes and a small apex vent.
+    for s in (-1,1):
+        box(17.79+1.86*s,-1.532,10.51,4.88,.175,.151,"cream",tilt=s*39.97)
+        box(17.79+3.77*s,-1.535,8.97,.36,.231,.18,"cream")
+    box(17.79,-1.53,11.14,.37,.165,.525,"cream")
+    for k in range(5):
+        box(17.79,-1.622,10.98+.077*k,.245,.024,.051,"walnut")
+    # The room photograph shows flush troffers, tile and a carved table.
+    for ob in list(collection.all_objects):
+        if (ob.name.startswith(("Fitout Detail Felt runner","Fitout Detail Cross runner","Milk glass","Billiard shade","Pendant chain"))
+            or ob.name in {f"{part}.{i:03d}" for part in ("Stem","Shade","Rim") for i in (12,13,14)}):
+            bpy.data.objects.remove(ob,do_unlink=True)
+    palette.update(diffuser="f5f7ff",espresso="40261f",screen="13151d")
+    panel = mesh.materials[finish_slot("diffuser")].node_tree.nodes["Principled BSDF"]
+    panel.inputs["Emission Color"].default_value=(.96,.97,1,1)
+    panel.inputs["Emission Strength"].default_value=4.5
+    for x in (15.6,18.04,20.48):
+        for y in (1.06,3.5,5.94):
+            box(x,y,3.107,.605,.604,.037,"steel")
+            box(x,y,3.082,.566,.566,.017,"diffuser")
+    for i,x in enumerate((16,19.7)):
+        key = "Billiards recessed fill "+str(i)
+        if key in collection.objects:
+            bpy.data.objects.remove(collection.objects[key],do_unlink=True)
+        area=bpy.data.lights.new(key,"AREA")
+        area.energy,area.size=145,3.1
+        light=bpy.data.objects.new(key,area)
+        collection.objects.link(light)
+        light.location=pose @ Vector((x,2.93,3.045))
+    for name in ("billiards table","pool side rail","pool end rail","billiard leg"):
+        for ob in collection.all_objects:
+            if ob.name.split('.')[0]==name:
+                ob.data.materials[0]=mesh.materials[finish_slot("espresso")]
+    for x in (16.8,18.8):
+        for y in (3.55,4.45):
+            for z,w,h in ((.91,.175,.11),(1.04,.112,.16),(1.17,.16,.12),
+                          (1.29,.196,.135),(1.42,.137,.155),(1.525,.21,.067)):
+                box(x,y,z,w,w,h,"espresso",angle=9)
+            box(x,y,1.54,.219,.219,.019,"oak")
+    for side in (-1,1):
+        for z in (1.59,1.716):
+            box(17.8,4+.657*side,z,2.48,.038,.025,"walnut")
+        for k in range(7):
+            box(16.86+.313*k,4+.62*side,1.89,.025,.025,.008,"cream",45)
+    # When looking toward the street the television is on the east wall.
+    box(21.21,3.15,2.465,.17,1.97,1.104,"coal")
+    box(21.116,3.15,2.465,.02,1.91,1.05,"screen")
+    box(21.163,3.66,1.691,.017,.013,.508,"coal")
+    for y in (1.35,3.66,5.72):
+        box(21.183,y,1.41,.024,.109,.152,"cream")
+        for z in (1.385,1.435):
+            box(21.167,y,z,.015,.027,.021,"steel")
+    for k in range(8):
+        box(17.79,-1.195,1.72+.108*k,3.56,.044,.012,"oak")
+    for x in (16.61,17.79,18.97):
+        box(x,-1.19,1.845,.034,.056,1.78,"walnut")
+    for light in collection.all_objects:
+        if light.type=="LIGHT" and 367<light.location.x<375 and -152<light.location.y<-143 and light.location.z<3.4:
+            light.visible_camera=False
+            light.visible_glossy=False
+    for side in (-1,1):
+        x=17.79+side*2.72
+        box(x,-1.175,2.485,1.648,.066,1.327,"cream")
+        box(x,-1.137,1.338,1.648,.11,.999,"oak")
+        for h in (.906,1.74,1.835):
+            box(x,-1.047,h,1.658,.08,.064,"oak")
+        for dx in (-.78,0,.78):
+            box(x+dx,-1.054,1.324,.06,.075,.791,"oak")
+    for y in (.17,1.13):
+        box(21.124,y,2.29,.125,.05,1.41,"walnut")
+    for z in (1.88,2.29,2.94):
+        box(21.12,.65,z,.13,1.02,.065,"walnut")
+    for k in range(5):
+        box(21.055,.31+k*.16,2.4,.025,.025,1.15,"oak")
+    for k in range(12):
+        box(14.55+.6*k,2.63,.824,.006,7.45,.005,"steel")
+        box(17.85,-.88+.6*k,.824,6.92,.006,.005,"steel")
+    for x in (14.25,21.35):
+        box(x,3.0,2.495,.101,7.395,1.323,"cream")
+        box(x,-.9,2.495,.101,.45,1.323,"cream")
+    for x in (14.64,20.94):
+        box(x,-1.103,2.48,.47,.066,1.326,"cream")
+        box(x,-1.097,1.335,.47,.111,1.023,"oak")
+    # White returns under the rake and a narrow reveal around the arched bay.
+    for x in (15.885,19.695):
+        box(x,-1.592,1.812,.076,.09,1.739,"cream")
+    for i in range(16):
+        a,b = -1+i/8,-1+(i+1)/8
+        dz = .315*(a*a-b*b)
+        box(17.79+.925*(a+b),-1.591,2.978-.1575*(a*a+b*b),
+            math.hypot(.23125,dz)+.004,.095,.082,"cream",
+            tilt=-math.degrees(math.atan2(dz,.23125)))
+    # North dining hall. Retain the shell openings, line the reveals and
+    # restore the pale plaster band seen above the oak dado.
+    box(17.8,2.65,3.18,7.11,7.59,.042,"cream")
+    box(31.2,12.2,3.18,18.91,4.27,.043,"cream")
+    box(31.2,14.377,2.862,18.98,.069,.553,"cream")
+    last=21.7
+    for x,w in ((24.8,1.02),(28.4,2),(32.3,2),(36.2,2),(39.2,1.02)):
+        left=x-w/2
+        box((last+left)/2,14.368,2.18,left-last,.076,.836,"cream")
+        for s in (-1,1):
+            box(x+s*w/2,14.312,2.17,.068,.105,.816,"oak")
+        box(x,14.301,2.571,w+.116,.11,.089,"oak")
+        box(x,14.288,2.3,w,.078,.048,"walnut")
+        box(x,14.288,2.166,.054,.078,.802,"walnut")
+        last=x+w/2
+    box(40.23,14.37,2.18,1.032,.074,.836,"cream")
+    box(31.2,14.264,1.781,18.98,.183,.054,"oak")
+    for j in range(7):
+        box(22.8+2.44*j,12.225,3.11,.575,.575,.019,"diffuser")
+    for x in (23.2,27,30.8,34.6,38.4):
+        box(x+.31,13,1.77,.229,.17,.21,"walnut")
+        box(x+.31,13,1.881,.223,.163,.015,"steel")
+        box(x+.31,13,1.922,.103,.026,.082,"paper",tilt=12)
+    for i,x in enumerate((24,30,36.5)):
+        key = "Dining room ceiling fill "+str(i)
+        if key in collection.objects:
+            bpy.data.objects.remove(collection.objects[key],do_unlink=True)
+        area = bpy.data.lights.new(key,"AREA")
+        area.energy,area.size = 205,3.7
+        light = bpy.data.objects.new(key,area)
+        collection.objects.link(light)
+        light.location = pose @ Vector((x,12.2,3.06))
+    box(40.839,12.2,2.472,.08,4.18,1.384,"cream")
+    box(40.825,12.2,1.298,.094,4.18,.946,"oak")
+    for y in (11.28,13.25):
+        box(40.76,y,2.43,.061,.847,.668,"walnut")
+        box(40.717,y,2.43,.031,.762,.581,"paper")
+        box(40.696,y,2.43,.014,.645,.475,"sky")
+        box(40.685,y,2.31,.016,.645,.24,"moss")
+        box(40.671,y,2.408,.015,.32,.206,"rust")
+        for j in range(3):
+            box(40.66,y-.115+.115*j,2.42,.01,.057,.106,"cream")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
