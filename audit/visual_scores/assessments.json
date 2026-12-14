@@ -13,6 +13,24 @@
     "previous_review": "audit/alpha_epsilon_pi/second_pass/review_r01/result.json",
     "sha256": "c49977e9147a66a02b7f6a5921253d1fa71990fc3c82eb26b8f5a8853c1663c2"
   },
+  "cary_quadrangle_east_cqe_230c813": {
+    "evidence": "audit/visual_scores/photo_review_2026_12_13/2.md",
+    "exterior_score": 9.1,
+    "interior_score": 7.7,
+    "photo_regrade": true,
+    "previous_review": "audit/cary_quadrangle_east_cqe_230c813/second_pass/review_r02/result.json",
+    "previous_sha256": "0231cdc1079c3ce5b66235039fda3eb90efbfb51ebf51239e91da540753d6604",
+    "sha256": "a0ccf14c962dab4fe5aca569d7d70dddc7b446d06f7c7a86fdbe79333132f975"
+  },
+  "cary_quadrangle_south_cqs_7ee2283": {
+    "evidence": "audit/visual_scores/photo_review_2026_12_13/3.md",
+    "exterior_score": 9.0,
+    "interior_score": 7.5,
+    "photo_regrade": true,
+    "previous_review": "audit/cary_quadrangle_south_cqs_7ee2283/second_pass/review_r02/result.json",
+    "previous_sha256": "09241dfad8bd41c117554e95f57e20a69fcb23b346de0a37e4772b57fcae470f",
+    "sha256": "862abeddd94f8537e1705f2da3ce4492463cf18311ffbe4a1f85b829ae43073d"
+  },
   "dauch_alumni_center": {
     "evidence": "audit/grade9/114.md",
     "exterior_score": 9.23,
@@ -24,6 +42,15 @@
     "exterior_score": 9.18,
     "interior_score": 9.05,
     "sha256": "aeecbc1b97044d00fb1fffa1b033e318470da3512b3f6ab3dc7d09dcdd04163c"
+  },
+  "electrical_engineering": {
+    "evidence": "audit/visual_scores/photo_review_2026_12_13/4.md",
+    "exterior_score": 9.4,
+    "interior_score": 8.3,
+    "photo_regrade": true,
+    "previous_review": "audit/electrical_engineering/second_pass/review_r06/result.json",
+    "previous_sha256": "aa51e3aa841b9be068c12322dcb428af154daa4a41a488cafb6f346e64d9dd1f",
+    "sha256": "aa51e3aa841b9be068c12322dcb428af154daa4a41a488cafb6f346e64d9dd1f"
   },
   "felix_haas_hall": {
     "evidence": "audit/grade9/232.md",
@@ -37,6 +64,15 @@
     "exterior_score": 9.14,
     "interior_score": 9.08,
     "sha256": "2c690c3cb35caa8e05e2d1e2f3b732763054398b010f9b45bd16400adb88c772"
+  },
+  "france_a_c_rdova_recreational_sports_center_ae69df0": {
+    "evidence": "audit/visual_scores/photo_review_2026_12_13/1.md",
+    "exterior_score": 9.2,
+    "interior_score": 7.6,
+    "photo_regrade": true,
+    "previous_review": "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/review_r03/result.json",
+    "previous_sha256": "48b0aaa0646ea952fa87e976f32532a5efc45e9eba377c06f7e887c3413a7e1c",
+    "sha256": "32c0fbf07b8094e91298aed88a6e5acf395fd2b14db3edd7399f67417591a017"
   },
   "hicks_library": {
     "evidence": "audit/grade9/28.md",
@@ -79,6 +115,15 @@
     "previous_review": "audit/life_science_plant_and_soils_laboratory/second_pass/review_r01/result.json",
     "sha256": "6ace6b3ec030619d9a576b17ee5f8cdebfee50aed97153935a2fee8ec9d563bf"
   },
+  "lilly_hall_e7fc13e": {
+    "evidence": "audit/visual_scores/photo_review_2026_12_13/10.md",
+    "exterior_score": 9.1,
+    "interior_score": 7.6,
+    "photo_regrade": true,
+    "previous_review": "audit/lilly_hall_e7fc13e/second_pass/review_r02/result.json",
+    "previous_sha256": "d0b09502f94852a18c6d9e84f4b856a4815159a9ba86c00ce73ffa212fe774ba",
+    "sha256": "1ffffb4e59c1d852c03315e7c5ea1d7aa7e32cbe6c77629cb242a64961668ae3"
+  },
   "massing_alpha_kappa_lambda_88dda6c": {
     "evidence": "audit/grade9/74.md",
     "exterior_score": 9.14,
@@ -92,12 +137,39 @@
     "interior_score": 9.13,
     "sha256": "11a3825b78c439bc76bb6aefe5c1cbcc4075efc3e8f56e7f826a59f9ef2737ef"
   },
+  "massing_earhart_hall_0f14209": {
+    "evidence": "audit/visual_scores/photo_review_2026_12_13/6.md",
+    "exterior_score": 9.4,
+    "interior_score": 7.7,
+    "photo_regrade": true,
+    "previous_review": "audit/massing_earhart_hall_0f14209/second_pass/review_r02/result.json",
+    "previous_sha256": "9e11c7296230218556ce242da19bedc0b7293cad396e6315c8622b362034c05b",
+    "sha256": "9e11c7296230218556ce242da19bedc0b7293cad396e6315c8622b362034c05b"
+  },
   "massing_family_express_a07e1fb": {
     "evidence": "audit/grade9/228.md",
     "exterior_score": 9.17,
     "interior_score": 9.12,
     "previous_review": "audit/massing_family_express_a07e1fb/second_pass/review_r01/result.json",
     "sha256": "d994188d6075ded2ddd3b4cb3380138b9edbfd8ac3d9d997d257b67336227606"
+  },
+  "massing_hillenbrand_hall_a71e418": {
+    "evidence": "audit/visual_scores/photo_review_2026_12_13/8.md",
+    "exterior_score": 9.4,
+    "interior_score": 7.8,
+    "photo_regrade": true,
+    "previous_review": "audit/massing_hillenbrand_hall_a71e418/second_pass/review_r02/result.json",
+    "previous_sha256": "64c976ffb9cf2928b423b815eaa32e348bb85e9a96c835501a7a166b60615f20",
+    "sha256": "64c976ffb9cf2928b423b815eaa32e348bb85e9a96c835501a7a166b60615f20"
+  },
+  "massing_honors_college_and_residences_south_c663781": {
+    "evidence": "audit/visual_scores/photo_review_2026_12_13/9.md",
+    "exterior_score": 8.9,
+    "interior_score": 6.5,
+    "photo_regrade": true,
+    "previous_review": "audit/massing_honors_college_and_residences_south_c663781/second_pass/review_r02/result.json",
+    "previous_sha256": "5d8bf4238f2fa762de2070eb62884ea0b461fab6d698581766f53813d05be720",
+    "sha256": "5d8bf4238f2fa762de2070eb62884ea0b461fab6d698581766f53813d05be720"
   },
   "massing_house_301840865_cbf7de2": {
     "evidence": "audit/grade9/126.md",
@@ -199,6 +271,15 @@
     "previous_review": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/review_r05/result.json",
     "sha256": "d0b680d34bd1cafe2567611241ba6b9094933fdfacd45ca1b40188297a4a87f5"
   },
+  "massing_shreve_hall_06d270a": {
+    "evidence": "audit/visual_scores/photo_review_2026_12_13/5.md",
+    "exterior_score": 9.1,
+    "interior_score": 7.6,
+    "photo_regrade": true,
+    "previous_review": "audit/massing_shreve_hall_06d270a/second_pass/review_r02/result.json",
+    "previous_sha256": "2132cf2179f99348a4671bfb4ef22b72f0cabf2b37fb3889d0dbd9c800d88db8",
+    "sha256": "2132cf2179f99348a4671bfb4ef22b72f0cabf2b37fb3889d0dbd9c800d88db8"
+  },
   "massing_smith_hall_4c2018f": {
     "evidence": "audit/grade9/70.md",
     "exterior_score": 9.12,
@@ -287,6 +368,15 @@
     "interior_score": 9.09,
     "previous_review": "audit/math_sciences/second_pass/review_r03/result.json",
     "sha256": "8e162052be4e88b155f4cf32d7f042b3f8b70c635be08fcfeaddc91643951ac5"
+  },
+  "mccutcheon_hall": {
+    "evidence": "audit/visual_scores/photo_review_2026_12_13/7.md",
+    "exterior_score": 9.3,
+    "interior_score": 8.0,
+    "photo_regrade": true,
+    "previous_review": "audit/mccutcheon_hall/second_pass/review_r02/result.json",
+    "previous_sha256": "68fc1d252cc9a91f39cee4860e772620f93afdb94c22ea8c31a5926bb59b2eca",
+    "sha256": "68fc1d252cc9a91f39cee4860e772620f93afdb94c22ea8c31a5926bb59b2eca"
   },
   "mechanical_engineering": {
     "evidence": "audit/grade9/2.md",

@@ -1,0 +1,811 @@
+{
+  "1": {
+    "name": "France A. Córdova Recreational Sports Center",
+    "asset": "modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend",
+    "check": {
+      "sha256": "32c0fbf07b8094e91298aed88a6e5acf395fd2b14db3edd7399f67417591a017",
+      "version": "5.3.1",
+      "objects": 70,
+      "bounds": [
+        [
+          -793.394,
+          16.344,
+          -0.012
+        ],
+        [
+          -691.484,
+          209.63,
+          17.76
+        ]
+      ],
+      "unpacked": [],
+      "lights": 41
+    },
+    "earlier_review": "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/review_r03/result.json",
+    "earlier_hash": "48b0aaa0646ea952fa87e976f32532a5efc45e9eba377c06f7e887c3413a7e1c",
+    "external": [
+      {
+        "label": "arch_1",
+        "url": "https://www.architectmagazine.com/wp-content/uploads/sites/5/2025/06/purdue-9551-1-more-sky.jpg",
+        "sha256": "1ecc385bc88a19a42c4202c006dd2816190c21a3ec95dadfecf3bdec48114d3e"
+      },
+      {
+        "label": "arch_2",
+        "url": "https://www.architectmagazine.com/wp-content/uploads/sites/5/2025/06/purdue-9533.eastentry.jpg",
+        "sha256": "96d14d7fd167a570546564ce28f2c19cb8e1a34265cec57c10216740af499f9f"
+      },
+      {
+        "label": "arch_4",
+        "url": "https://www.architectmagazine.com/wp-content/uploads/sites/5/2025/06/purdue-8568-1.jpg",
+        "sha256": "5408d2e2b1577455b241b2b3ea8d1f532f9177e6aef39063fb0a4775bea5dec1"
+      },
+      {
+        "label": "arch_5",
+        "url": "https://www.architectmagazine.com/wp-content/uploads/sites/5/2025/06/purdue-8504.trackview.jpg",
+        "sha256": "9fde26f0bcea2802701f8f9771e22944bd5395a6e18b64b5bf555f3151d8b8f2"
+      },
+      {
+        "label": "turner_9",
+        "url": "https://ep-turnerconstruction-prod-asdcetgubtducba3.z01.azurefd.net/thumbs/3787-002_thumb-blocks-gallery-list.jpg?v=0ba8a",
+        "sha256": "5303fd05da166a0a732887e75dc19bf58a4a0c34ee4cdb04803f851881e5fdaf"
+      },
+      {
+        "label": "turner_10",
+        "url": "https://ep-turnerconstruction-prod-asdcetgubtducba3.z01.azurefd.net/thumbs/3787-003_thumb-blocks-gallery-list.jpg?v=0ba8a",
+        "sha256": "595d9ff04dddb29ab5fceb471c621695c99868196026b8705931007195fab45d"
+      },
+      {
+        "label": "turner_11",
+        "url": "https://ep-turnerconstruction-prod-asdcetgubtducba3.z01.azurefd.net/thumbs/3787-004_thumb-blocks-gallery-list.jpg?v=0ba8a",
+        "sha256": "4f3e70f6142e3849626484ecebb9bdde5a2f0ccb89ea407008d4804d521c271b"
+      },
+      {
+        "label": "turner_12",
+        "url": "https://ep-turnerconstruction-prod-asdcetgubtducba3.z01.azurefd.net/thumbs/3787-005_thumb-blocks-gallery-list.jpg?v=0ba8a",
+        "sha256": "b8b2edada0d3307bf2daf5c4006200dedc7652b858e93fc9c49eb03d05dd9b59"
+      }
+    ],
+    "archived": [
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_01_east_atrium_hero.jpg",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_04_se_corner_3rd_jisch.jpg",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_07_west_roundabout_s.jpg"
+    ]
+  },
+  "2": {
+    "name": "Cary Quadrangle East (CQE)",
+    "asset": "modular/buildings/cary_quadrangle_east_cqe_230c813.blend",
+    "check": {
+      "sha256": "a0ccf14c962dab4fe5aca569d7d70dddc7b446d06f7c7a86fdbe79333132f975",
+      "version": "5.3.1",
+      "objects": 108,
+      "bounds": [
+        [
+          -288.213,
+          508.659,
+          -1.83
+        ],
+        [
+          -267.54,
+          596.558,
+          18.45
+        ]
+      ],
+      "unpacked": [],
+      "lights": 98
+    },
+    "earlier_review": "audit/cary_quadrangle_east_cqe_230c813/second_pass/review_r02/result.json",
+    "earlier_hash": "0231cdc1079c3ce5b66235039fda3eb90efbfb51ebf51239e91da540753d6604",
+    "external": [
+      {
+        "label": "cqe6",
+        "url": "https://schooldesigns.com/wp-content/uploads/2019/09/208as2286.jpg",
+        "sha256": "cbfe5aa076c4fd08f67bce2683dc228f92fd7056f7675a50469393ac9c49ba96"
+      },
+      {
+        "label": "cqe7",
+        "url": "https://schooldesigns.com/wp-content/uploads/2019/09/208as2287.jpg",
+        "sha256": "8d93c05669c03704030c74b606b468294c35c6e797a2547978952f2155a0956a"
+      },
+      {
+        "label": "cqe8",
+        "url": "https://schooldesigns.com/wp-content/uploads/2019/09/208as2288.jpg",
+        "sha256": "324370b25efc03688983db4cdab50cdab7b99aac0beca4405c418518cf3f3bb9"
+      },
+      {
+        "label": "cqe9",
+        "url": "https://schooldesigns.com/wp-content/uploads/2019/09/208as2289.jpg",
+        "sha256": "b9a991c6fdb29dc696da7a3a7a7873f96e741abff11a4f353f526af62a3d6993"
+      },
+      {
+        "label": "cary1",
+        "url": "https://www.housing.purdue.edu/images/_gallery/cary-quad-double-suite-room-photos/ur-cary-alt-double-resize-1-640x360.jpg",
+        "sha256": "303d65995b625565677a6a66831a9827eca827c6a4bc501a40e317a75be43381"
+      },
+      {
+        "label": "cary2",
+        "url": "https://www.housing.purdue.edu/images/_gallery/cary-quad-double-suite-room-photos/ur-cary-alt-double-resize-2-640x360.jpg",
+        "sha256": "f57359501668cca329fedeec138f8bff8f74d6e92ea8f2724f23cd420f46f5bf"
+      },
+      {
+        "label": "cary3",
+        "url": "https://www.housing.purdue.edu/images/_gallery/cary-quad-double-suite-room-photos/ur-cary-alt-double-suite-resize-1-640x360.jpg",
+        "sha256": "a13a01772ad471cfaa8764f40c43a6e8920869fa7cf750788b4812f86f4c6e6d"
+      },
+      {
+        "label": "cary4",
+        "url": "https://www.housing.purdue.edu/images/_gallery/cary-quad-double-suite-room-photos/ur-cary-alt-double-suite-resize-2-640x360.jpg",
+        "sha256": "a79ee8dc0024c2751753ae7622ebbd1ba91dcf0a7f4aaaa9bf51f977c657d201"
+      },
+      {
+        "label": "cary5",
+        "url": "https://www.housing.purdue.edu/images/_gallery/cary-quad-double-suite-room-photos/ur-cary-alt-double-suite-resize-3-640x360.jpg",
+        "sha256": "0c26891e09cbcc87b9444845137fb26127ca3e13ef0854fb8cb901505611c052"
+      },
+      {
+        "label": "cary6",
+        "url": "https://www.housing.purdue.edu/images/_gallery/cary-quad-double-suite-room-photos/ur-cary-alt-double-suite-resize-4-640x360.jpg",
+        "sha256": "d91cb83c529279fc3d35a601b62bbf09287bb99223ea6c7a6c74e10963da2cc2"
+      }
+    ],
+    "archived": [
+      "audit/cary_quadrangle_east_cqe_230c813/second_pass/sources/sv_east_mid_center_gable.jpg",
+      "audit/cary_quadrangle_east_cqe_230c813/second_pass/sources/sv_north_end_gable.jpg",
+      "audit/cary_quadrangle_east_cqe_230c813/second_pass/sources/sv_east_south_oblique.jpg"
+    ]
+  },
+  "3": {
+    "name": "Cary Quadrangle South (CQS)",
+    "asset": "modular/buildings/cary_quadrangle_south_cqs_7ee2283.blend",
+    "check": {
+      "sha256": "862abeddd94f8537e1705f2da3ce4492463cf18311ffbe4a1f85b829ae43073d",
+      "version": "5.3.1",
+      "objects": 165,
+      "bounds": [
+        [
+          -447.578,
+          477.235,
+          0.0
+        ],
+        [
+          -277.602,
+          525.793,
+          22.1
+        ]
+      ],
+      "unpacked": [],
+      "lights": 149
+    },
+    "earlier_review": "audit/cary_quadrangle_south_cqs_7ee2283/second_pass/review_r02/result.json",
+    "earlier_hash": "09241dfad8bd41c117554e95f57e20a69fcb23b346de0a37e4772b57fcae470f",
+    "external": [
+      {
+        "label": "herocary-quad",
+        "url": "https://www.housing.purdue.edu/images/_hero/ur-caryquad3.jpg",
+        "sha256": "339e9b36eae9ebaad5f1333fd23739982a55778429fe39dc99b43521348aff53"
+      },
+      {
+        "label": "cary20",
+        "url": "https://www.housing.purdue.edu/images/_gallery/cary-gallery/cary-exterior-spring-21-640x360.jpg",
+        "sha256": "e4b6d3ac88f73b9cb6438b60ca92837cad38019901dd586f048a1e706070bb73"
+      },
+      {
+        "label": "cary15",
+        "url": "https://www.housing.purdue.edu/images/_gallery/cary-quad-double-room-photos/ur-cary-double-room-interior-summer-2021-resize-1-640x360.jpg",
+        "sha256": "6aec7f6f6281622d7e406b7098046dadeadb32fc77beaf660aa27299b9d137f2"
+      },
+      {
+        "label": "cary16",
+        "url": "https://www.housing.purdue.edu/images/_gallery/cary-quad-double-room-photos/ur-cary-double-room-interior-summer-2021-resize-2-640x360.jpg",
+        "sha256": "1971d040712b90fecdb78532cd05db984f3d8110d244f1fe0e1fae54e84bdc87"
+      },
+      {
+        "label": "cary17",
+        "url": "https://www.housing.purdue.edu/images/_gallery/cary-quad-double-room-photos/ur-cary-double-room-interior-summer-2021-resize-3-640x360.jpg",
+        "sha256": "baa3f7b7a5f27a896b067374c15839e1cc25201f6b632ca6128b7f2f5d332137"
+      },
+      {
+        "label": "cary18",
+        "url": "https://www.housing.purdue.edu/images/_gallery/cary-quad-double-room-photos/ur-cary-double-room-interior-summer-2021-resize-4-640x360.jpg",
+        "sha256": "a360beb6fbf34be90bf80e80dbb2a3a2d72d243ffe0fd7e8e5cb620e79a8fbf1"
+      },
+      {
+        "label": "cary19",
+        "url": "https://www.housing.purdue.edu/images/_gallery/cary-gallery/cary-common-area-2-640x360.jpg",
+        "sha256": "5e611009070a08e71bc712500f6b09a6a2669a1f405cd2beb1ad81feba22bd29"
+      },
+      {
+        "label": "cary22",
+        "url": "https://www.housing.purdue.edu/images/_gallery/cary-gallery/cary-study-rec-area-640x360.jpg",
+        "sha256": "c8b35b9f9c610be86a67284515751dd7c4782afef9a82494e8d402e642cf0b31"
+      },
+      {
+        "label": "cary23",
+        "url": "https://www.housing.purdue.edu/images/_gallery/cary-gallery/cary_640x360.jpg",
+        "sha256": "942c88e05a513161f461521dfeb99b6a027442ce78aa1a4f53c8414fed7913c7"
+      }
+    ],
+    "archived": [
+      "audit/cary_quadrangle_south_cqs_7ee2283/second_pass/sources/sv_south_center_towers.jpg",
+      "audit/cary_quadrangle_south_cqs_7ee2283/second_pass/sources/sv_south_east_wing.jpg",
+      "audit/cary_quadrangle_south_cqs_7ee2283/second_pass/sources/sv_east_university_end.jpg"
+    ]
+  },
+  "4": {
+    "name": "Electrical Engineering",
+    "asset": "modular/buildings/electrical_engineering.blend",
+    "check": {
+      "sha256": "aa51e3aa841b9be068c12322dcb428af154daa4a41a488cafb6f346e64d9dd1f",
+      "version": "5.3.1",
+      "objects": 435,
+      "bounds": [
+        [
+          -44.306,
+          -51.989,
+          -0.18
+        ],
+        [
+          52.519,
+          56.868,
+          19.15
+        ]
+      ],
+      "unpacked": [],
+      "lights": 0
+    },
+    "earlier_review": "audit/electrical_engineering/second_pass/review_r06/result.json",
+    "earlier_hash": "aa51e3aa841b9be068c12322dcb428af154daa4a41a488cafb6f346e64d9dd1f",
+    "external": [
+      {
+        "label": "ee_0",
+        "url": "https://engineering.purdue.edu/ECE/News/2025/a-century-of-circuits-and-community-purdues-electrical-engineering-building-turns-100/ee-web.jpg",
+        "sha256": "f4eed4c8b047d2e571c7b2047cd2a6455b6bc2d143224dbe28c7fdb12ab1d065"
+      },
+      {
+        "label": "ee_1",
+        "url": "https://engineering.purdue.edu/ECE/News/2025/a-century-of-circuits-and-community-purdues-electrical-engineering-building-turns-100/bhee.jpg",
+        "sha256": "f40d2de24106728c462aafac5933e3d2bf35de79063e6d7117f5247e7907dda7"
+      },
+      {
+        "label": "ms_0",
+        "url": "https://msktd.com/wp-content/uploads/2019/09/project-pue-f.jpg",
+        "sha256": "672561b35cb51d5ba12c828bcd41c470288ed4dfa64858fa73c3b2ba8d85957c"
+      },
+      {
+        "label": "ms_1",
+        "url": "https://msktd.com/wp-content/uploads/2019/09/project-pue-1.jpg",
+        "sha256": "4d1fbb9a94a7978bc2236e9ab4fcd5d8d3bd881b3352c74e1b04afe2643d4f61"
+      },
+      {
+        "label": "ms_2",
+        "url": "https://msktd.com/wp-content/uploads/2019/09/project-pue-2.jpg",
+        "sha256": "0a38d62b349f8e985a195b9101bd5fa1b00d2c6c86d89a265828a009052ca803"
+      },
+      {
+        "label": "ms_3",
+        "url": "https://msktd.com/wp-content/uploads/2019/09/project-pue-3.jpg",
+        "sha256": "48734a0297254dd8b0cf1046bf863ed243bee81884e8664b0afb7477ba5c10a7"
+      },
+      {
+        "label": "ms_4",
+        "url": "https://msktd.com/wp-content/uploads/2019/09/project-pue-4.jpg",
+        "sha256": "d35dd9584963b630a14c26ed05d8a7d480ff91dabd4195271876a8dc20df2ef8"
+      },
+      {
+        "label": "ms_5",
+        "url": "https://msktd.com/wp-content/uploads/2019/09/project-pue-5.jpg",
+        "sha256": "43ec6b831eff5d49b3ed4c1171c1191b93e9e1d972584e0eda7f23ee689c6728"
+      },
+      {
+        "label": "ms_6",
+        "url": "https://msktd.com/wp-content/uploads/2019/09/project-pue-6.jpg",
+        "sha256": "6bc0ff50c00bfdd546171234b8347f2091c2f27792efc7794809002dcdd2cde2"
+      },
+      {
+        "label": "ms_7",
+        "url": "https://msktd.com/wp-content/uploads/2019/09/project-pue-7.jpg",
+        "sha256": "b13e5a748c9639aac3bb92e8994e2e1f0d6bdb9c54f79ce7e5e33aa1f2f5c817"
+      },
+      {
+        "label": "ms_8",
+        "url": "https://msktd.com/wp-content/uploads/2019/09/project-pue-8.jpg",
+        "sha256": "3f1ffd06548b9061aa3e982e81f5e9c7e0006e12370fdcab2a5e0b6aaf6a7f60"
+      },
+      {
+        "label": "ms_9",
+        "url": "https://msktd.com/wp-content/uploads/2019/09/project-pue-9.jpg",
+        "sha256": "6dd84b9146a09dd67ccc6fc4084ff180c1b1073d12bf5839b9a35c32966d658b"
+      },
+      {
+        "label": "ms_10",
+        "url": "https://msktd.com/wp-content/uploads/2019/09/project-pue-10.jpg",
+        "sha256": "bbd4d96ff413dc0c203e1886cb688527191b718d14f22241baee589f50deb7ad"
+      }
+    ],
+    "archived": []
+  },
+  "5": {
+    "name": "Shreve Hall",
+    "asset": "modular/buildings/massing_shreve_hall_06d270a.blend",
+    "check": {
+      "sha256": "2132cf2179f99348a4671bfb4ef22b72f0cabf2b37fb3889d0dbd9c800d88db8",
+      "version": "5.3.1",
+      "objects": 159,
+      "bounds": [
+        [
+          -1000.961,
+          -107.565,
+          -0.06
+        ],
+        [
+          -909.507,
+          -25.061,
+          26.2
+        ]
+      ],
+      "unpacked": [],
+      "lights": 148
+    },
+    "earlier_review": "audit/massing_shreve_hall_06d270a/second_pass/review_r02/result.json",
+    "earlier_hash": "2132cf2179f99348a4671bfb4ef22b72f0cabf2b37fb3889d0dbd9c800d88db8",
+    "external": [
+      {
+        "label": "heroshreve",
+        "url": "https://www.housing.purdue.edu/images/_hero/shreve-exterior.jpg",
+        "sha256": "c52e1ff762d4404639a0a59201b72627406718163dcfdae44a919165b64e679b"
+      },
+      {
+        "label": "shreve16",
+        "url": "https://www.housing.purdue.edu/images/_gallery/shreve-hall-gallery/ur-shreve-hall-gallery-spring2021-mi-resize-1-640x360.jpg",
+        "sha256": "3506f5faf71837a6d69991d9009f803b261961ee675d68d8d3a18cc35f4c6af0"
+      },
+      {
+        "label": "shreve17",
+        "url": "https://www.housing.purdue.edu/images/_gallery/shreve-hall-gallery/ur-shreve-hall-gallery-spring2021-mi-resize-4-640x360.jpg",
+        "sha256": "0c47972f62927994a89548ebaa38f89622e49192247f1d4be45242761153cda2"
+      },
+      {
+        "label": "shreve18",
+        "url": "https://www.housing.purdue.edu/images/_gallery/shreve-hall-gallery/ur-shreve-hall-gallery-spring2021-mi-resize-5-640x360.jpg",
+        "sha256": "c3794ebbaf7cfe4923852fe5daed72a00c8cf6a859a209c1b64c5fba0590d209"
+      },
+      {
+        "label": "shreve19",
+        "url": "https://www.housing.purdue.edu/images/_gallery/shreve-hall-gallery/ur-shreve-hall-gallery-spring2021-mi-resize-7-640x360.jpg",
+        "sha256": "ba11a0b1dbfc10fd7992700e4a6b0c9a5ca55bdd96997de775686a5e3a9b7a1c"
+      },
+      {
+        "label": "shreve20",
+        "url": "https://www.housing.purdue.edu/images/_gallery/shreve-hall-gallery/ur-shreve-hall-gallery-spring2021-mi-resize-9-640x360.jpg",
+        "sha256": "73188e65fa9158e0c24bbd9c12d0b9bdb62e9bdf0c90eb94a10a0e4bc70d50a3"
+      },
+      {
+        "label": "shreve21",
+        "url": "https://www.housing.purdue.edu/images/_gallery/shreve-hall-room-photos/ur-shreve-showroom-spring2021-mi-resize-2-640x360.jpg",
+        "sha256": "84a0df58db4b91b442168db5e51da75bea62a9821e1b96ffaf5d7df06d92f2c9"
+      },
+      {
+        "label": "shreve23",
+        "url": "https://www.housing.purdue.edu/images/_gallery/shreve-hall-room-photos/ur-shreve-showroom-spring2021-mi-resize-4-640x360.jpg",
+        "sha256": "291c99ff67de602c4ec2e220e38829734a04babc1fc5805cdc55de0342c59e32"
+      },
+      {
+        "label": "shreve24",
+        "url": "https://www.housing.purdue.edu/images/_gallery/shreve-hall-room-photos/ur-shreve-showroom-spring2021-mi-resize-5-640x360.jpg",
+        "sha256": "9c8e58ddf4b409fa82a237825069ffd6c70d15e842c29e45a11f83a2acb31eaa"
+      },
+      {
+        "label": "shreve25",
+        "url": "https://www.housing.purdue.edu/images/_gallery/shreve-hall-room-photos/ur-shreve-showroom-spring2021-mi-resize-6-640x360.jpg",
+        "sha256": "ecd29f7bedf1fda130f8279c0327500b3c0003f441894d68c314a708ddc9665e"
+      },
+      {
+        "label": "shreve26",
+        "url": "https://www.housing.purdue.edu/images/_gallery/shreve-hall-room-photos/ur-shreve-showroom-spring2021-mi-resize-7-640x360.jpg",
+        "sha256": "bdb9d671afd5359c48a813553bcf42263211e15ff1edab9148d4858afc252b17"
+      }
+    ],
+    "archived": [
+      "audit/massing_shreve_hall_06d270a/second_pass/sources/sv_01_north_center_colonnade.jpg",
+      "audit/massing_shreve_hall_06d270a/second_pass/sources/sv_05_ne_corner_3rd_earhartdr.jpg",
+      "audit/massing_shreve_hall_06d270a/second_pass/sources/sv_09_west_south_macarthur.jpg"
+    ]
+  },
+  "6": {
+    "name": "Earhart Hall",
+    "asset": "modular/buildings/massing_earhart_hall_0f14209.blend",
+    "check": {
+      "sha256": "9e11c7296230218556ce242da19bedc0b7293cad396e6315c8622b362034c05b",
+      "version": "5.3.1",
+      "objects": 97,
+      "bounds": [
+        [
+          -1001.072,
+          -213.958,
+          -0.14
+        ],
+        [
+          -907.932,
+          -135.791,
+          26.63
+        ]
+      ],
+      "unpacked": [],
+      "lights": 90
+    },
+    "earlier_review": "audit/massing_earhart_hall_0f14209/second_pass/review_r02/result.json",
+    "earlier_hash": "9e11c7296230218556ce242da19bedc0b7293cad396e6315c8622b362034c05b",
+    "external": [
+      {
+        "label": "heroearhart",
+        "url": "https://www.housing.purdue.edu/images/_hero/earhart-exterior-statue.jpg",
+        "sha256": "dc719899829e559427a4678c519278c4366c9b17c8338ad9cc3bc2b0fc6b6f15"
+      },
+      {
+        "label": "earhart3",
+        "url": "https://www.housing.purdue.edu/images/_gallery/earhart-hall-room-photos/ehrt-triple-fall-2024-mv-4-640x360.jpg",
+        "sha256": "557268581b14c3b00a2f9e1ab69e93bd4d86b622496fe447dbb6744244df4a63"
+      },
+      {
+        "label": "earhart20",
+        "url": "https://www.housing.purdue.edu/images/_gallery/earhart-hall-room-photos/ur-earhart-showroom-spring2021-mi-resize-1-640x360.jpg",
+        "sha256": "484ca279fc2168fd566a42748d775f8b7bf310c9a80d9d8d9161be97504503a2"
+      },
+      {
+        "label": "earhart21",
+        "url": "https://www.housing.purdue.edu/images/_gallery/earhart-hall-room-photos/ur-earhart-showroom-spring2021-mi-resize-2-640x360.jpg",
+        "sha256": "e668b008b557159efe649fe07c61fb50ee27a63f8af42e31a471627bad4f3373"
+      },
+      {
+        "label": "earhart22",
+        "url": "https://www.housing.purdue.edu/images/_gallery/earhart-hall-room-photos/ur-earhart-showroom-spring2021-mi-resize-3-640x360.jpg",
+        "sha256": "8fa41c26c8419b95ceb42e858fa4330d906e39b8d0d7ac21d589900d0195e417"
+      },
+      {
+        "label": "earhart23",
+        "url": "https://www.housing.purdue.edu/images/_gallery/earhart-hall-room-photos/ur-earhart-showroom-spring2021-mi-resize-4-640x360.jpg",
+        "sha256": "efca37345755a8532b429f8860c43e3928e4403c08a3ba8e1c307014f4d00079"
+      },
+      {
+        "label": "earhart24",
+        "url": "https://www.housing.purdue.edu/images/_gallery/earhart-hall-room-photos/ur-earhart-showroom-spring2021-mi-resize-5-640x360.jpg",
+        "sha256": "9e02320a4acf6bbdc10dd554f9ddb9430eb7f41df194403586f209bf47f9a9e5"
+      },
+      {
+        "label": "earhart25",
+        "url": "https://www.housing.purdue.edu/images/_gallery/earhart-gallery/earhart-exterior-640x360.jpg",
+        "sha256": "2504ccceea70e811acb8a61278ebc940406d9095a8e879c371f7b00b9d19a7f6"
+      },
+      {
+        "label": "earhart26",
+        "url": "https://www.housing.purdue.edu/images/_gallery/earhart-gallery/earhart-lobby-640x360.jpg",
+        "sha256": "fa50279b9f9fb0c30a8c162eea02f6262965261c136e327ccd48fb2e6fc6c107"
+      },
+      {
+        "label": "earhart27",
+        "url": "https://www.housing.purdue.edu/images/_gallery/earhart-gallery/earhart-piano-640x360.jpg",
+        "sha256": "540adebc9d33508bf6bc772eb36fd88109e4b67a65bbd6f06c8e302bbf77e315"
+      }
+    ],
+    "archived": [
+      "audit/massing_earhart_hall_0f14209/second_pass/sources/sv_01_south_center_colonnade.jpg",
+      "audit/massing_earhart_hall_0f14209/second_pass/sources/sv_06_west_mid_macarthur.jpg",
+      "audit/massing_earhart_hall_0f14209/second_pass/sources/sv_11_east_north_earhartdr.jpg"
+    ]
+  },
+  "7": {
+    "name": "McCutcheon Hall",
+    "asset": "modular/buildings/mccutcheon_hall.blend",
+    "check": {
+      "sha256": "68fc1d252cc9a91f39cee4860e772620f93afdb94c22ea8c31a5926bb59b2eca",
+      "version": "5.3.1",
+      "objects": 97,
+      "bounds": [
+        [
+          -37.744,
+          -43.91,
+          -0.03
+        ],
+        [
+          33.692,
+          42.608,
+          25.95
+        ]
+      ],
+      "unpacked": [],
+      "lights": 82
+    },
+    "earlier_review": "audit/mccutcheon_hall/second_pass/review_r02/result.json",
+    "earlier_hash": "68fc1d252cc9a91f39cee4860e772620f93afdb94c22ea8c31a5926bb59b2eca",
+    "external": [
+      {
+        "label": "heromccutcheon",
+        "url": "https://www.housing.purdue.edu/images/_hero/mccutcheon-exterior.jpg",
+        "sha256": "08e5009841537e7afde37a3215725c06e00334b52dfef9dccaaf4e5d19efc562"
+      },
+      {
+        "label": "mccutcheon1",
+        "url": "https://www.housing.purdue.edu/images/_gallery/mccutcheon-hall-room-photos/ur-mccutcheon-showroom-spring2021-mi-resize-1-640x360.jpg",
+        "sha256": "d34851bfa83823503591b6b08e5d4767aeb12346fc614137d85c02af13be37c0"
+      },
+      {
+        "label": "mccutcheon3",
+        "url": "https://www.housing.purdue.edu/images/_gallery/mccutcheon-hall-room-photos/ur-mccutcheon-showroom-spring2021-mi-resize-3-640x360.jpg",
+        "sha256": "bd33a5a9d3ace6ecf59332b50b7bdc511695cd5987bff88a2931c4677305cc58"
+      },
+      {
+        "label": "mccutcheon4",
+        "url": "https://www.housing.purdue.edu/images/_gallery/mccutcheon-hall-room-photos/ur-mccutcheon-showroom-spring2021-mi-resize-4-640x360.jpg",
+        "sha256": "8ba66abdafe8412ac09a2aad316ea2796afcdcc133d28714336738a7a2e45f74"
+      },
+      {
+        "label": "mccutcheon5",
+        "url": "https://www.housing.purdue.edu/images/_gallery/mccutcheon-hall-room-photos/ur-mccutcheon-showroom-spring2021-mi-resize-5-640x360.jpg",
+        "sha256": "e889ffa6c53c3b23c413d23eea2169002aa215a65f82796c734b212c463ee699"
+      },
+      {
+        "label": "mccutcheon6",
+        "url": "https://www.housing.purdue.edu/images/_gallery/mccutcheon-hall-room-photos/ur-mccutcheon-showroom-spring2021-mi-resize-8-640x360.jpg",
+        "sha256": "05fc1b3598454d036919277d3e89a361f625bce9d8142b35c3b2d9a91e4c1467"
+      },
+      {
+        "label": "mccutcheon7",
+        "url": "https://www.housing.purdue.edu/images/_gallery/mccutcheon-gallery/mccutcheon-commonareas-640x360.jpg",
+        "sha256": "c6a44a7ed2fbbe91d636494a0354c2321cc89414a2d83b477c9ddc71912698ca"
+      },
+      {
+        "label": "mccutcheon8",
+        "url": "https://www.housing.purdue.edu/images/_gallery/mccutcheon-gallery/mccutcheon-exterior-640x360.jpg",
+        "sha256": "2ffa3d8d03bd756aee01d599de642382602f67b5f9118e59b71542d2b8dee4fc"
+      },
+      {
+        "label": "mccutcheon9",
+        "url": "https://www.housing.purdue.edu/images/_gallery/mccutcheon-gallery/mccutcheon-students-640x360.jpg",
+        "sha256": "2038fd089af67dcc10e34bdca805bcb6ace5940c137a2efde8fd496bb0c314ea"
+      }
+    ],
+    "archived": [
+      "audit/mccutcheon_hall/second_pass/sources/sv_01_W_center.jpg",
+      "audit/mccutcheon_hall/second_pass/sources/sv_10_E_lot_north.jpg",
+      "audit/mccutcheon_hall/second_pass/sources/sv_18_W_screen_zoom.jpg"
+    ]
+  },
+  "8": {
+    "name": "Hillenbrand Hall",
+    "asset": "modular/buildings/massing_hillenbrand_hall_a71e418.blend",
+    "check": {
+      "sha256": "64c976ffb9cf2928b423b815eaa32e348bb85e9a96c835501a7a166b60615f20",
+      "version": "5.3.1",
+      "objects": 33,
+      "bounds": [
+        [
+          -1162.78,
+          -143.4,
+          -0.014
+        ],
+        [
+          -1040.0,
+          -16.5,
+          30.25
+        ]
+      ],
+      "unpacked": [],
+      "lights": 28
+    },
+    "earlier_review": "audit/massing_hillenbrand_hall_a71e418/second_pass/review_r02/result.json",
+    "earlier_hash": "64c976ffb9cf2928b423b815eaa32e348bb85e9a96c835501a7a166b60615f20",
+    "external": [
+      {
+        "label": "herohillenbrand",
+        "url": "https://www.housing.purdue.edu/images/_hero/hillenbrand-exterior.jpg",
+        "sha256": "3f65b20c042b8fedbd2b8f270988926ce80e7dded56a24f7fe8d692d5421efc2"
+      },
+      {
+        "label": "hillenbrand3",
+        "url": "https://www.housing.purdue.edu/images/_gallery/hillenbrand-room-photos/hill-triple-fall-2024-jw-5-640x360.jpg",
+        "sha256": "2ffcacc2c74c8cddd8456cd7f5f96fa331bf0d6d6cba536891a218a1e83ad499"
+      },
+      {
+        "label": "hillenbrand7",
+        "url": "https://www.housing.purdue.edu/images/_gallery/hillenbrand-room-photos/hill-triple-fall-2024-jw-640x360.jpg",
+        "sha256": "12c7cc8b0a053d9a6b20095fbb94c7597d688db0fd5806278d961abdfc3143c6"
+      },
+      {
+        "label": "hillenbrand9",
+        "url": "https://www.housing.purdue.edu/images/_gallery/hillenbrand-room-photos/ur-hillenbrand-double-ada-showroom-spring2021-mi-resize-2-640x360.jpg",
+        "sha256": "2034c9ba86cda2c668207de9f1fcfb8488045b00624a78cc2eb7642d8dde7411"
+      },
+      {
+        "label": "hillenbrand11",
+        "url": "https://www.housing.purdue.edu/images/_gallery/hillenbrand-room-photos/ur-hillenbrand-double-ada-showroom-spring2021-mi-resize-4-640x360.jpg",
+        "sha256": "40099cc5d294921b49ed2e92464d62df538a74c7f0b0a6d7f159f37517f305f8"
+      },
+      {
+        "label": "hillenbrand12",
+        "url": "https://www.housing.purdue.edu/images/_gallery/hillenbrand-room-photos/ur-hillenbrand-double-ada-showroom-spring2021-mi-resize-5-640x360.jpg",
+        "sha256": "9564e010479575338505163b7e695cd541790623de8dd5177abe4c70f746d09e"
+      },
+      {
+        "label": "hillenbrand13",
+        "url": "https://www.housing.purdue.edu/images/_gallery/hillenbrand-room-photos/ur-hillenbrand-double-ada-showroom-spring2021-mi-resize-6-640x360.jpg",
+        "sha256": "ff7ffe4fc9d86aec69530c456903f89cf922b988aa4da55077d58e10ed4e7b84"
+      },
+      {
+        "label": "hillenbrand15",
+        "url": "https://www.housing.purdue.edu/images/_gallery/hillenbrand-room-photos/ur-hillenbrand-single-showroom-spring2021-mi-resize-1-640x360.jpg",
+        "sha256": "4760898b6cdabc8093c6976ed0130095006e735440d32143964595a5f3b264ec"
+      },
+      {
+        "label": "hillenbrand18",
+        "url": "https://www.housing.purdue.edu/images/_gallery/hillenbrand-room-photos/ur-hillenbrand-single-showroom-spring2021-mi-resize-4-640x360.jpg",
+        "sha256": "c459f219d230a084a0057892dc42b33a1a257b4524bd1fa6df76103147c9094e"
+      },
+      {
+        "label": "hillenbrand19",
+        "url": "https://www.housing.purdue.edu/images/_gallery/hillenbrand-gallery/hillenbrand-diningcourt-640x360.jpg",
+        "sha256": "8030192f3548d7961b91c8e024ea78b21eec72f86d6bb9482226147f1c88a2b2"
+      },
+      {
+        "label": "hillenbrand20",
+        "url": "https://www.housing.purdue.edu/images/_gallery/hillenbrand-gallery/hillenbrand-exterior-640x360.jpg",
+        "sha256": "67b0073dc325a829d9e3463bff13741ec46bae9e1b79d0394a596f3784bc2009"
+      }
+    ],
+    "archived": [
+      "audit/massing_hillenbrand_hall_a71e418/second_pass/sources/esri_z19_hill_aerial.jpg"
+    ]
+  },
+  "9": {
+    "name": "Honors College and Residences South",
+    "asset": "modular/buildings/massing_honors_college_and_residences_south_c663781.blend",
+    "check": {
+      "sha256": "5d8bf4238f2fa762de2070eb62884ea0b461fab6d698581766f53813d05be720",
+      "version": "5.3.1",
+      "objects": 31,
+      "bounds": [
+        [
+          -507.413,
+          -231.799,
+          -0.06
+        ],
+        [
+          -470.233,
+          -126.589,
+          28.42
+        ]
+      ],
+      "unpacked": [],
+      "lights": 24
+    },
+    "earlier_review": "audit/massing_honors_college_and_residences_south_c663781/second_pass/review_r02/result.json",
+    "earlier_hash": "5d8bf4238f2fa762de2070eb62884ea0b461fab6d698581766f53813d05be720",
+    "external": [
+      {
+        "label": "walk4",
+        "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/Innovation%20Forum%20-%202.JPG",
+        "sha256": "3a2157f424cd70f8fe9ffd595fe289f7301b4739e4ce929a99ca4fadcecba8e7"
+      },
+      {
+        "label": "walk5",
+        "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/Innovation%20Forum.JPG",
+        "sha256": "c5bbf1710e438965a3ffeb0cfaa8208f7f779609eaf1e72e307fc7cbc3d5e166"
+      },
+      {
+        "label": "walk7",
+        "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/JMHC-12.jpg",
+        "sha256": "319d5da0f75347b50c6a084d354fde508d5a035fbe641062882fe3eb46ebd1b9"
+      },
+      {
+        "label": "walk8",
+        "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/Courtyard.JPG",
+        "sha256": "db875bba1111448c585d90fe159e248e182cffcd43bc7d9fbbd7e472375e896f"
+      },
+      {
+        "label": "walk12",
+        "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/Computer%20Collaboratory.JPG",
+        "sha256": "d479c962c8186fd5a4bd8d4575f0d88010bc5e95975516f5c45ca5790491bef8"
+      },
+      {
+        "label": "walk13",
+        "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/HCRS%20Living%20Room%20-%202.JPG",
+        "sha256": "e8f6c7def068c049bd3118ad65e68cffd875c34fd011089c0c47c3383cbf7a5c"
+      },
+      {
+        "label": "walk14",
+        "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/reading-room.jpg",
+        "sha256": "cf855f9c439088025622d794979678d6dbd0f991d469d92188f89c0f12704bd8"
+      },
+      {
+        "label": "walk15",
+        "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/NISO.jpg",
+        "sha256": "608b1e0f05cdaf2eeae98a21cf528e5ad8317fb385bb9de24a52b6ef1e6f563f"
+      },
+      {
+        "label": "walk16",
+        "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/STEAM%20Lab.JPG",
+        "sha256": "abb328e4a510d473c97228c3f84b9e4a12af94307da18e880e736bcafd46aa67"
+      },
+      {
+        "label": "walk17",
+        "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/Courtyard%20-%202.JPG",
+        "sha256": "7b9aa77f0582bf05275ecfdee8609ec29d412654d993917cda954e010f9aa326"
+      },
+      {
+        "label": "honors5",
+        "url": "https://www.housing.purdue.edu/images/_gallery/honors-college-gallery/honors-commonarea2-640x360.jpg",
+        "sha256": "302817d626af2a3b3a69933a84f3015c552da5b3eb12666100cb199a98949e52"
+      },
+      {
+        "label": "honors6",
+        "url": "https://www.housing.purdue.edu/images/_gallery/honors-college-gallery/honors-exterior-640x360.jpg",
+        "sha256": "e1d16840f0694c45cde3e99704df1f65b719877a9497db5a14fa00729d029e21"
+      },
+      {
+        "label": "honors7",
+        "url": "https://www.housing.purdue.edu/images/_gallery/honors-college-gallery/honors-studyroom-640x360.jpg",
+        "sha256": "a44128392dcb12b9fd486e78911b7003e5fa7234dbdf322a8af4ac2f19f3ed3f"
+      }
+    ],
+    "archived": [
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/sv_01_south_state_sw.jpg",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/sv_04_east_russell_s.jpg",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/sv_07_se_gable_roof_up.jpg"
+    ]
+  },
+  "10": {
+    "name": "Lilly Hall of Life Sciences",
+    "asset": "modular/buildings/lilly_hall_e7fc13e.blend",
+    "check": {
+      "sha256": "1ffffb4e59c1d852c03315e7c5ea1d7aa7e32cbe6c77629cb242a64961668ae3",
+      "version": "5.3.1",
+      "objects": 216,
+      "bounds": [
+        [
+          -458.919,
+          -518.082,
+          -0.25
+        ],
+        [
+          -319.067,
+          -402.624,
+          20.35
+        ]
+      ],
+      "unpacked": [],
+      "lights": 204
+    },
+    "earlier_review": "audit/lilly_hall_e7fc13e/second_pass/review_r02/result.json",
+    "earlier_hash": "d0b09502f94852a18c6d9e84f4b856a4815159a9ba86c00ce73ffa212fe774ba",
+    "external": [
+      {
+        "label": "lilly_24",
+        "url": "https://hmdp-officeworks.nyc3.cdn.digitaloceanspaces.com/production/primaryImages/_1000x499_crop_center-center_82_line/PULilly-primary.jpg",
+        "sha256": "79f9344760ef0eb29e18d98ca64bda313e4f5521482ee5a7e74556bfb5524c8b"
+      },
+      {
+        "label": "lilly_25",
+        "url": "https://hmdp-officeworks.nyc3.cdn.digitaloceanspaces.com/production/primaryImages/_2048x1367_crop_center-center_82_line/PULilly-1.jpg",
+        "sha256": "55808136c00387129ea56ad202c065d55d3aa40bbb9ac4b5c261066670adc5c8"
+      },
+      {
+        "label": "lilly_26",
+        "url": "https://hmdp-officeworks.nyc3.cdn.digitaloceanspaces.com/production/primaryImages/_2048x1367_crop_center-center_82_line/PULilly-2.jpg",
+        "sha256": "ad6116003444f3837f3efee47b6a859a8c3165449993506dcfe1f214d6822cc6"
+      },
+      {
+        "label": "lilly_27",
+        "url": "https://hmdp-officeworks.nyc3.cdn.digitaloceanspaces.com/production/primaryImages/_2048x1367_crop_center-center_82_line/PULilly-3.jpg",
+        "sha256": "0ffd99e17a0e609422b015190f24954856c4fa2894830bf9a6cbf3cec4f0b432"
+      }
+    ],
+    "archived": [
+      "audit/lilly_hall_e7fc13e/second_pass/sources/purdue_archives_pbuildings_2515.jpg",
+      "audit/lilly_hall_e7fc13e/second_pass/sources/purdue_archives_pbuildings_786.jpg",
+      "audit/lilly_hall_e7fc13e/second_pass/sources/purdue_archives_pbuildings_789.jpg",
+      "audit/lilly_hall_e7fc13e/second_pass/sources/purdue_archives_pbuildings_790.jpg",
+      "audit/lilly_hall_e7fc13e/second_pass/sources/sv_north_main_entrance.jpg",
+      "audit/lilly_hall_e7fc13e/second_pass/sources/sv_nw_corner.jpg",
+      "audit/lilly_hall_e7fc13e/second_pass/sources/sv_south_service_mid.jpg",
+      "audit/lilly_hall_e7fc13e/second_pass/sources/sv_west_north.jpg"
+    ]
+  }
+}

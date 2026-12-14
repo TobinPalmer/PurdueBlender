@@ -397,7 +397,9 @@ def update_upgrades_section(
         elif prev_status.startswith("**[10.0/10"):
             # Preserve an already-verified 10/10 row from origin/master if not materialized locally
             dones[owner] += 1
-            status_cell = prev_status.replace("**[10.0/10 (", "**[10.0/10 ext · 10.0/10 int (")
+            status_cell = prev_status.split(" · Photo regrade ", 1)[0].replace(
+                "**[10.0/10 (", "**[10.0/10 ext · 10.0/10 int ("
+            )
         elif assessment:
             graded_in_progress[owner] += 1
             status_cell = assessment
@@ -424,6 +426,16 @@ def update_upgrades_section(
             status_cell = prev_status
         else:
             status_cell = "Remaining"
+
+        # Keep independent acceptance visible on an unchanged file. Retire
+        # the companion grade when a new independent review replaces it.
+        if (
+            assessment and record.get("photo_regrade")
+            and previous_hash == record["sha256"]
+            and status_cell.startswith("**[10.0/10")
+            and f"]({record['previous_review']})" in status_cell
+        ):
+            status_cell += " · Photo regrade " + assessment.split(" · [Earlier review]", 1)[0]
 
         updated_rows.append(f"| {rank_str} | {asset_cell} | {owner} | {status_cell} |")
 
