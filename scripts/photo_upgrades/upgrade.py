@@ -6741,6 +6741,94 @@ elif rank=="74":
     box(-377.53,150.35,.005,12.55,38.11,.01,"turf")
     for j in range(7):
         box(-379.492+j*.32,138,1.782-j*1.78/7,.038,3.649,.007,"joint")
+elif rank=="88":
+    frame(0,0,.625)
+    palette.update(terrazzo="47474a",maple="bb743e",umber="834825",brass="ae8654",paver="b4aa99")
+    # State Street terrace, August 2025. The dark railing has a patterned upper strip.
+    for j in range(22):
+        for k in range(10):
+            box(-19.89+j*2.45+k*.195,23.701,.836,.043,.018,.147,"coal",tilt=32 if k%2 else -32)
+    for x in (14.5,19.5,24.5):
+        for side in (-1,1):
+            u=x+.742*side
+            box(u,22.79,.471,.396,.402,.056,"coal",radius=.025)
+            for y in (22.641,22.939):
+                box(u+.156*side,y,.41,.029,.03,.816,"coal")
+                box(u-.156*side,y,.227,.029,.03,.45,"coal")
+            for z in (.651,.73,.809):
+                box(u+.16*side,22.79,z,.028,.361,.043,"coal")
+    for x,y in ((-26,19.74),(-28.67,12.08),(-20.77,22.8)):
+        box(x,y,.096,.44,.44,.188,"coal",radius=.068)
+        box(x,y,.554,.234,.234,.871,"coal",radius=.062)
+        box(x,y,2.493,.116,.116,3.222,"coal")
+        box(x,y,4.132,.576,.576,.135,"coal")
+        box(x,y,4.448,.394,.394,.523,"cream")
+        box(x,y,4.752,.576,.576,.09,"coal")
+        for a in (-.2,.2):
+            for b in (-.2,.2):
+                box(x+a,y+b,4.45,.029,.029,.55,"coal")
+    for j in range(5):
+        box(-31.21+j*2.12,15.91,.002,.024,8.324,.005,"steel")
+    # The Scholer photograph shows the north gallery turning into the east return.
+    if not already_revised:
+        glass=bpy.data.objects["Int_AtriumRail_L2_N_Glass0"].data.materials[0]
+        glass.name="Rawls atrium balustrade glass"
+        for obj in list(collection.all_objects):
+            if obj.name.startswith("Int_AtriumRail_") and ("_N_" in obj.name or "_E_" in obj.name):
+                bpy.data.objects.remove(obj,do_unlink=True)
+            elif obj.name.startswith(("Int_AtriumCol_","Int_Slab_L1_Atrium","Int_AtriumGrandStair_")):
+                col="maple" if obj.name.startswith("Int_AtriumCol_") else "terrazzo"
+                if "Stair" in obj.name and "Tread" not in obj.name:
+                    continue
+                obj.data=obj.data.copy()
+                obj.data.materials.clear()
+                obj.data.materials.append(mesh.materials[finish_slot(col)])
+    slots["guardglass"]=len(mesh.materials)
+    mesh.materials.append(bpy.data.materials["Rawls atrium balustrade glass"])
+    for level in (5.45,10.45,15.45):
+        arc=[(5.68+7*math.sin(j*math.pi/32),2.68+7*math.cos(j*math.pi/32)) for j in range(17)]
+        # Close the curved deck to the existing slab edges with a continuous soffit.
+        edge=arc+[(12.68,9.68)]
+        rings=[[bm.verts.new(pose@Vector((x,y,z))) for x,y in edge] for z in (level-.268,level-.003)]
+        bm.faces.new(rings[0][::-1]).material_index=finish_slot("cream")
+        bm.faces.new(rings[1]).material_index=finish_slot("terrazzo")
+        for j in range(len(edge)):
+            k=(j+1)%len(edge)
+            bm.faces.new((rings[0][j],rings[0][k],rings[1][k],rings[1][j])).material_index=finish_slot("cream")
+        path=[(-19.45+25.13*j/14,9.68) for j in range(14)]+arc+[(12.68,2.68-1.016*j) for j in range(1,6)]
+        for (x,y),(u,v) in zip(path,path[1:]):
+            angle=math.degrees(math.atan2(v-y,u-x))
+            span=math.hypot(v-y,u-x)
+            for z,h,d,color,extra in ((-.174,.326,.36,"cream",.029),(-.279,.044,.381,"gold",.026),
+                                       (.048,.093,.074,"steel",.005),(.535,.877,.021,"guardglass",-.046),
+                                       (1.012,.081,.117,"umber",.016)):
+                box((x+u)/2,(y+v)/2,level+z,span+extra,d,h,color,angle)
+            box(x,y,level+.517,.044,.054,.96,"steel",angle)
+        box(12.68,-2.4,level+.517,.044,.054,.96,"steel")
+    # Dark steps, continuous risers and wood-paneled landings.
+    for a,b,bottom,top in ((-17.8,-10.82,.08,5.45),(3.62,10.2,5.45,10.45),(-17.38,-10.82,10.45,15.45)):
+        rise=(top-bottom)/18
+        for j in range(18):
+            x=a+j*(b-a)/18
+            z=bottom+(j+1)*rise
+            box(x+.019,-1.175,z-rise/2-.025,.032,1.969,rise-.05,"terrazzo")
+            box(x+.025,-1.175,z+.003,.046,1.966,.008,"steel")
+        u=b+(.8 if b>0 else .9)
+        for j in range(10):
+            box(u-.765+j*.17,-.041,(bottom+top)/2,.167,.081,top-bottom-.018,"maple" if j%3 else "oak")
+        box(u,-.041,top-.069,1.719,.109,.137,"umber")
+    # Glazing subdivisions visible below the projecting upper shades in the dusk view.
+    for z in (5.54,6.87,8.28,9.76,10.58,11.88,13.23,14.79):
+        box(-29.416,7.68,z,.073,8.355,.081,"coal")
+        box(-25.332,11.932,z,8.215,.073,.081,"coal")
+    for z in (1.54,2.48,3.54,4.59,5.41):
+        box(-25.304,11.91,z,8.222,.038,.046,"steel")
+    for y in (-3.621,-.281):
+        for z,h in ((15.513,.426),(19.91,1.29)):
+            box(-38.692,y,z,18.667,.124,h,"coal")
+        for j in range(6):
+            x=-46.476+3.113*j
+            box(x,y,17.5,.104,.076,4.571,"coal",tilt=41 if j%2 else -41)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

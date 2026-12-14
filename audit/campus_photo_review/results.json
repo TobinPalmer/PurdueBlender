@@ -2311,21 +2311,44 @@
   "modular/buildings/rawls_hall.blend": {
     "rank": 88,
     "name": "Rawls Hall",
-    "asset_sha256": "d49f335c3f0d049b2524866e74283ff6c8fc13f98044fbe15766764cc3192dbf",
-    "exterior": 8.6,
-    "interior": 8.4,
+    "asset_sha256": "dc8ca841237c6061555fe0bbdc58d21a0f85ccd769533a1f68689ce32043180d",
+    "exterior": 9.2,
+    "interior": 9.2,
     "status": "official",
-    "finding": "Glazed end and bridge are distinctive. Atrium proportions read well but railing and warm finish contrasts are weak.",
+    "finding": "Compared the northwest corner to the Scholer dusk photograph and August 2025 street views. The tower now has intermediate horizontal divisions, the skywalk has dark bands and diagonals, and the State Street rail has contrasting patterned inserts beside cafe seating. The entrance lettering is readable in the close view. Reflections and the surrounding street remain less detailed. Scholer and business school gallery photos show a curved gallery edge with dark paving, wood-colored supports and a light fascia. Rebuilt the corner deck, glass guard and cap on three levels. Added dark stair risers and paneled landings. Checked the sweep from the gallery and below, as well as classroom, commons, trading lab, office, skywalk and washroom views. The light coves and warm reflected color in the photographs remain understated. The arc radius and stair enclosure details are inferred. The standalone skywalk ends at the library boundary. Furniture layouts outside the documented rooms have weaker coverage.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/rawls_hall/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/rawls_hall/)",
     "views": [
-      "finished_buildings/rawls_hall/"
+      "audit/campus_photo_review/revisions/88/dc8ca841237c/views_1.jpg",
+      "audit/campus_photo_review/revisions/88/dc8ca841237c/views_2.jpg",
+      "audit/campus_photo_review/revisions/88/dc8ca841237c/views_3.jpg",
+      "audit/campus_photo_review/revisions/88/dc8ca841237c/views_4.jpg",
+      "audit/campus_photo_review/revisions/88/dc8ca841237c/views_5.jpg",
+      "audit/campus_photo_review/revisions/88/dc8ca841237c/views_6.jpg",
+      "audit/campus_photo_review/revisions/88/dc8ca841237c/views_7.jpg",
+      "audit/campus_photo_review/revisions/88/dc8ca841237c/views_8.jpg",
+      "audit/campus_photo_review/revisions/88/dc8ca841237c/section.jpg"
     ],
     "references": [
       "audit/rawls_hall/second_pass/sources/frp_scholer_02_atrium_interior.jpg",
       "audit/rawls_hall/second_pass/sources/events_rawls_memorial_mall_arch.jpg",
       "audit/rawls_hall/second_pass/sources/gsv_01_nw_state_grant_2025-08_wide.jpg",
-      "audit/rawls_hall/second_pass/sources/int_kmag_fall2003_p07_nw_commons_curtainwall.jpg"
-    ]
+      "audit/rawls_hall/second_pass/sources/int_kmag_fall2003_p07_nw_commons_curtainwall.jpg",
+      "audit/rawls_hall/second_pass/sources/gsv_up_01_nw_state_grant_2025-08.jpg",
+      "audit/rawls_hall/second_pass/sources/int_kmag_fall2003_p06_commons_classroom.jpg",
+      "audit/rawls_hall/second_pass/sources/ndhm_rawls_heatmap.png",
+      "audit/rawls_hall/second_pass/sources/roadschool_2024_gis_registration.jpg",
+      "audit/rawls_hall/second_pass/sources/earchives_pbuildings_1128_nw_sunshades.jpg",
+      "audit/rawls_hall/second_pass/sources/earchives_pbuildings_2752_south_skybridge.jpg",
+      "audit/rawls_hall/second_pass/sources/earchives_pbuildings_3050_atrium.jpg",
+      "audit/rawls_hall/second_pass/sources/frp_scholer_01_nw_dusk.jpg",
+      "audit/rawls_hall/second_pass/sources/goodyclancy_nw_dusk.jpg",
+      "audit/rawls_hall/second_pass/sources/gsv_02_north_state_w_2025-08_wide.jpg",
+      "audit/rawls_hall/second_pass/sources/gsv_03_north_state_e_2025-08_wide.jpg",
+      "audit/rawls_hall/second_pass/sources/int_business_gallery_atrium_3views.jpg",
+      "audit/rawls_hall/second_pass/sources/int_uns_dedication_3f_commons_pitch_2003.jpg",
+      "audit/rawls_hall/second_pass/sources/int_uns_rawls_atrium_full_2003.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/88/dc8ca841237c/README.md"
   },
   "modular/buildings/grant_street_parking_garage_pgg_f46c894.blend": {
     "rank": 89,
