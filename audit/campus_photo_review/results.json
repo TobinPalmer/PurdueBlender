@@ -4846,22 +4846,30 @@
   "modular/buildings/house_301841610_b6ad6ed.blend": {
     "rank": 216,
     "name": "Evans Scholars House",
-    "asset_sha256": "5bfb0872f2428d38ed3e0ea617f779f143a5508cd70d7b6e029c5d189694e07d",
-    "exterior": 8.3,
-    "interior": 7.9,
+    "asset_sha256": "64effe45a9436192af1429c2add50a955b6d3a2f2dc7c3f7dc69ab24d96f29b3",
+    "exterior": 8.9,
+    "interior": 8.6,
     "status": "official",
-    "finding": "Roof outline matches the aerial. Large areas around the game table and dining sets have little detail.",
+    "finding": "The four aerial closeups support the opposing wings, cupola, long roof, side parking and split walk. I added the walk around the east steps. The shutters and crest detail are visible in the renders but cannot be checked closely from overhead. I corrected camera rotation and inspected the checkerboard foyer, great room, dining room, reading tables, bedroom, upper hall and service rooms. Added study materials and individual workstations. The second floor hall is plain and the chapter finishes lack direct room photos. These are overhead references. The interior layout and the portico details still need ground-level comparison before awarding higher scores.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/house_301841610_b6ad6ed/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301841610_b6ad6ed/)",
     "views": [
-      "audit/campus_photo_review/views/216.jpg",
-      "finished_buildings/house_301841610_b6ad6ed/"
+      "audit/campus_photo_review/revisions/216/64effe45a943/views_1.jpg",
+      "audit/campus_photo_review/revisions/216/64effe45a943/views_2.jpg",
+      "audit/campus_photo_review/revisions/216/64effe45a943/views_3.jpg",
+      "audit/campus_photo_review/revisions/216/64effe45a943/views_4.jpg",
+      "audit/campus_photo_review/revisions/216/64effe45a943/views_5.jpg",
+      "audit/campus_photo_review/revisions/216/64effe45a943/section.jpg"
     ],
     "references": [
       "audit/house_301841610_b6ad6ed/second_pass/sources/closeup_south_parking_facade.jpg",
       "audit/house_301841610_b6ad6ed/second_pass/sources/bing_birdseye_z21_east_looking_west.jpg",
       "audit/house_301841610_b6ad6ed/second_pass/sources/closeup_east_portico_cupola.jpg",
-      "audit/house_301841610_b6ad6ed/second_pass/sources/bing_birdseye_z21_west_looking_east.jpg"
-    ]
+      "audit/house_301841610_b6ad6ed/second_pass/sources/bing_birdseye_z21_west_looking_east.jpg",
+      "audit/house_301841610_b6ad6ed/second_pass/sources/esri_z19_aerial.png",
+      "audit/house_301841610_b6ad6ed/second_pass/sources/closeup_north_golf_rear.jpg",
+      "audit/house_301841610_b6ad6ed/second_pass/sources/closeup_west_wing_hip.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/216/64effe45a943/README.md"
   },
   "modular/buildings/massing_the_pete_dye_clubhouse_a3a9641.blend": {
     "rank": 217,

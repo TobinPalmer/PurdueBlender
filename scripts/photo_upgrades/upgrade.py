@@ -3245,6 +3245,25 @@ elif rank == "61":
             for v in result["verts"]:
                 for f in v.link_faces:
                     f.material_index=slot
+elif rank == "216":
+    frame(0,0,-21.8)
+    for y, desks in [(-2.23,(-11.62,-5.22,2.18,5.98,12.86)),(2.13,(-11.62,-5.22,5.98,12.86))]:
+        for j,x in enumerate(desks):
+            lamp(x+.415,y,4.396)
+            journal(x-.34,y,4.396,"teal" if j%2 else "navy",7)
+            box(x,y,4.411,.323,.216,.03,"steel",radius=.009)
+            box(x,y+math.copysign(.10,-y),4.53,.323,.02,.217,"coal",radius=.008)
+    for y in (-6.8,-9.4):
+        for j,x in enumerate((16.95,18.3,19.65)):
+            journal(x-.4,y+.22,1.124,"moss",9)
+            journal(x+.42,y-.20,1.124,"rust",-11)
+    # Walk from the east steps branches north and south in the oblique photos.
+    palette.update(paving="c9bfb0")
+    for side in (-1,1):
+        for j in range(7):
+            box(28.14,2.09+side*(1.695+j*1.19),.036,1.42,1.18,.072,"paving",radius=.01)
+        for j in range(3):
+            box(27.83-.63*j,2.09+side*(9.56+.88*j),.036,1.43,1.106,.072,"paving",side*35)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
