@@ -4894,6 +4894,67 @@ elif rank=="98":
             box(-.057,y,z,.177,.195,.038,"coal")
         for s in (-1,1):
             box(-.124,y+.072*s,2.715,.021,.019,.258,"coal")
+elif rank=="117":
+    frame(-508.848457,162.412921,1.421044)
+    # The anniversary photographs show a stained stair and wood foyer floor.
+    for part in ("SK_InteriorFurnishings","SK_InteriorStructure"):
+        obj=bpy.data.objects[part]
+        to_local=pose.inverted() @ obj.matrix_world
+        wood=obj.data.materials.find("SK_WalnutWood")
+        assert wood>=0
+        for poly in obj.data.polygons:
+            finish=obj.data.materials[poly.material_index].name
+            if finish=="SK_FoyerMarble":
+                poly.material_index=wood
+            elif finish=="SK_WhiteTrim":
+                x,y,z=to_local @ poly.center
+                if 14.95<x<18.6 and 18.35<y<23.1 and .74<z<5:
+                    poly.material_index=wood
+    # Cased openings and panels flank the hall, with the full stair run clear.
+    for y,x,width in ((14.04,15.89,5.04),(14.04,22.28,3.33),(23.82,16.36,5.62),(23.82,23.18,1.53)):
+        box(x,y,1.27,width,.048,1.01,"walnut")
+        for z in (.84,1.8):
+            box(x,y,z,width,.098,.073,"oak")
+        count=round(width/.64)
+        for j in range(count+1):
+            box(x+(width-.08)*(j/count-.5),y,1.325,.058,.068,.87,"oak")
+    for x in (19.196,22.405):
+        box(x,23.825,2.04,.128,.18,2.56,"walnut")
+    box(20.8,23.824,3.296,3.38,.182,.139,"walnut")
+    for x in (3.55,7.2):
+        for y in (27.6,32.8):
+            for dx in (-.71,0,.71):
+                for side in (-1,1):
+                    box(x+dx,y+.29*side,1.533,.45,.31,.018,"moss")
+                    box(x+dx,y+.29*side,1.558,.234,.234,.032,"paper",radius=.014)
+                    box(x+dx+.16,y+.29*side,1.55,.02,.175,.01,"steel")
+    for x in (16.52,19.88):
+        for y in (28,32.6):
+            box(x,y,1.043,.17,.17,.59,"walnut")
+            box(x,y,1.362,.61,.59,.063,"oak")
+            lamp(x,y,1.394)
+    for j,color in enumerate(("teal","rust","navy")):
+        journal(15.68+.49*j,7.23,1.524,color,8*j-9)
+    palette["claret"]="784039"
+    box(13.55,20.028,2.336,.041,7.64,3.144,"claret")
+    for y in (16.19,14.01):
+        box(13.605,y,1.901,.157,.134,2.29,"walnut")
+    box(13.607,15.1,3.03,.162,2.32,.147,"walnut")
+    box(13.61,20.045,.841,.095,7.64,.146,"walnut")
+    for x in (18.396,20.604):
+        box(x,14.025,1.996,.144,.175,2.469,"walnut")
+    box(19.5,14.025,3.215,2.35,.189,.163,"walnut")
+    for side in (-1,1):
+        y=18.52+side*1.925
+        for j in range(5):
+            x=26.47+.34*j
+            box(x,y,1.193-.15*j,.06,.06,.901,"paper")
+            if j<4:
+                box(x+.17,y,1.134-.15*j,.034,.034,.765,"paper")
+        box(27.15,y,1.347,1.65,.078,.069,"paper",tilt=23.8)
+        box(25.43,18.52+side*4.30,1.656,2.417,.08,.078,"paper")
+        for j in range(13):
+            box(24.33+.187*j,18.52+side*4.30,1.196,.041,.041,.9,"paper")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

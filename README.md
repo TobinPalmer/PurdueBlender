@@ -177,7 +177,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 114 | [Dauch Alumni Center](modular/buildings/dauch_alumni_center.blend) | Tobin | [9.1/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-114) · official |
 | 115 | [Philip E. Nelson Hall of Food Science (NLSN)](modular/buildings/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend) | Tobin | [9.0/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/115/f5c25fc51b74/README.md) · official |
 | 116 | [MRI Modular Facility (MRI1 / PMRI)](modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend) | Tobin | [9.3/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/116/a58f2185dda8/README.md) · official |
-| 117 | [Sigma Kappa](modular/buildings/house_301840869_1b80ace.blend) | Tobin | [8.9/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-117) · official |
+| 117 | [Sigma Kappa](modular/buildings/house_301840869_1b80ace.blend) | Tobin | [9.1/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/117/74ea4c2d3020/README.md) · official |
 | 118 | [Delta Chi](modular/buildings/delta_chi.blend) | Tobin | [8.8/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-118) · official |
 | 119 | [Wiley Dining Court (WDCT)](modular/buildings/wiley_dining_court_wdct_8a6c669.blend) | Tobin | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/119/f789a03214a2/README.md) · official |
 | 120 | [Life Science Ranges Greenhouse & Service Building (LSR)](modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend) | Tobin | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-120) · official |
