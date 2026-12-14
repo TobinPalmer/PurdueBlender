@@ -5938,6 +5938,66 @@ elif rank=="114":
             box(x,y+.113,1.742-.108*j,1.248-.116*(j%3),.021,.032,"coal",-1.745)
         box(x,y+.198,3.336,1.067,.442,.06,"bronze",-1.745)
         box(x,y+.236,3.289,.849,.149,.031,"opal",-1.745)
+elif rank=="150":
+    frame()
+    palette.update(slate="3b4351",denim="394965",linen="e0d7c1",leaf="365336",trim="f3f2ed")
+    # East and south porch frieze, with the narrow upright slots seen in
+    # the 2008-09 photograph. Leave the stair and house sign unobstructed.
+    for j in range(56):
+        box(10.227,-7.479+j*.159,3.098,.054,.058,.342,"trim")
+    for j in range(44):
+        box(3.021+j*.161,-7.737,3.098,.061,.063,.342,"trim")
+    for j in range(14):
+        box(7.859+j*.161,1.469,3.098,.059,.076,.342,"trim")
+    for x,y in ((10.14,1.4),(10.14,-1.75),(10.14,-4.25),(10.14,-7.65)):
+        for z in (1.46,2.858):
+            box(x,y,z,.252,.251,.087,"trim")
+    for j in range(6):
+        box(7.09-.749*j,2.783,.416,.947,.882,.814,"leaf",j*19,radius=.272)
+    for j in range(5):
+        box(10.834,-7.149+j*.53,.371,.817,.731,.739,"leaf",j*8,radius=.211)
+    # Chapter table in the 2014 image, with open notebooks and pens.
+    for j in range(3):
+        for s in (-1,1):
+            x=-.561+j*.991+.041*s
+            y=-4.851+s*.277
+            box(x,y,1.496,.405,.273,.011,"paper",s*4)
+            for k in range(5):
+                box(x+.092,y-.087+.038*k,1.503,.14,.005,.002,"sky",s*4)
+            box(x-.217,y,1.509,.014,.176,.014,"navy",12*s)
+            box(x,y+s*.05,1.504,.006,.157,.002,"slate")
+    journal(.025,-4.839,1.493,"rust",-12)
+    journal(.039,-4.836,1.524,"navy",1)
+    box(-1.51,-5.863,3.248,.496,.472,.071,"coal")
+    box(-1.519,-5.905,3.438,.237,.24,.329,"coal",radius=.022)
+    journal(5.193,-.061,1.19,"rust",-3)
+    journal(5.226,-.052,1.222,"cream",11)
+    for x in (4.781,6.063):
+        box(x,1.259,1.336,.328,.202,.333,"linen",radius=.061,tilt=-10)
+    # The upper east photograph shows dark drapes, a desk below a loft,
+    # a compact refrigerator, small posters and a sofa facing the screen.
+    for y in (-3.15,-.05):
+        box(7.328,y,6.175,.059,1.697,.046,"walnut")
+        for side in (-1,1):
+            for j in range(7):
+                box(7.338+.032*(j%2),y+side*(.322+j*.075),5.289,.057,.092,1.728,"slate",radius=.014)
+            box(7.282,y+side*.538,5.101,.035,.451,.062,"coal")
+    for x in (3.462,4.312):
+        box(x,1.784,5.831,.781,.054,1.096,"coal")
+        box(x,1.744,5.831,.727,.031,1.036,"rust" if x>4 else "denim")
+        for j in range(6):
+            box(x-.277+j*.111,1.72,5.686+j*.058,.083,.018,.4,"gold" if j%2 else "paper")
+    for x in (3.97,4.81):
+        journal(x,-4.335,4.74,"teal",11)
+    for x in (6.126,6.321):
+        for j in range(3):
+            box(x,1.266,4.261+j*.141,.128,.023,.09,("rust","navy","gold")[j],tilt=j*7)
+    for x in (5.512,6.812):
+        box(x,-2.303,4.609,.353,.217,.347,"denim",radius=.062,tilt=8)
+    for y in (-4.62,-4.132):
+        box(5.104,y,4.787,.045,.048,1.591,"oak")
+    for j in range(5):
+        box(5.113,-4.376,4.203+.287*j,.055,.49,.044,"oak")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

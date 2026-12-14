@@ -3952,21 +3952,27 @@
   "modular/buildings/chauncey_cooperative_fid805.blend": {
     "rank": 150,
     "name": "Chauncey Cooperative",
-    "asset_sha256": "53212086b4e5468ee9d069cbfb9381026fc45402eeb6a65d474f1c0f46274de3",
-    "exterior": 9.0,
-    "interior": 8.3,
+    "asset_sha256": "2433341495fd0de02326c1f82570b4436dd108e8ebd1986baf7f4be447df4678",
+    "exterior": 9.2,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Light gabled facade and external stair are convincing. Colored common areas have limited current interior evidence.",
+    "finding": "The 2008–09 east and north view and earlier porch photographs show white siding, dark shutters, openwork block rails and a narrow slotted frieze. The revision follows the porch around the corner and frames its steps with planting. The garden sign and screened gable match the street approach. Mature vegetation and adjacent paving remain simplified. The two 2014 views agree with the blue meeting room, paired windows and long table downstairs and the loft, curtain panels, sofa and small refrigerator in the upper front room. Reverse views now show the work surface, high corner speaker, loft access, wall art and window treatments. The kitchen and stair are legible, while the attic dorm relies on repeated bed units. The photos establish two dated interiors. The present arrangement, exact curtain lengths and wall graphics are uncertain. Bathroom and attic finishes have less direct evidence.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/chauncey_cooperative_fid805/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/chauncey_cooperative_fid805/)",
     "views": [
-      "finished_buildings/chauncey_cooperative_fid805/"
+      "audit/campus_photo_review/revisions/150/2433341495fd/views_1.jpg",
+      "audit/campus_photo_review/revisions/150/2433341495fd/views_2.jpg",
+      "audit/campus_photo_review/revisions/150/2433341495fd/views_3.jpg",
+      "audit/campus_photo_review/revisions/150/2433341495fd/views_4.jpg",
+      "audit/campus_photo_review/revisions/150/2433341495fd/section.jpg"
     ],
     "references": [
       "audit/chauncey_cooperative_fid805/second_pass/sources/s03_ics_2004_2007_multi_epoch_front_porch.jpg",
       "audit/chauncey_cooperative_fid805/second_pass/sources/s01_pcc_2008_09_east_north_5mp_full.jpg",
       "audit/chauncey_cooperative_fid805/second_pass/sources/s08_debris_1993_1994_1997_porch_and_entry_details.jpg",
-      "audit/chauncey_cooperative_fid805/second_pass/sources/s06_debris_1956_p466_south_cross_gable_and_porch.jpg"
-    ]
+      "audit/chauncey_cooperative_fid805/second_pass/sources/s06_debris_1956_p466_south_cross_gable_and_porch.jpg",
+      "audit/chauncey_cooperative_fid805/second_pass/sources/s05_ics_2014_south_1f_and_east_2f_window_crosscheck.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/150/2433341495fd/README.md"
   },
   "modular/buildings/slayter_center_for_performing_arts_f45259b.blend": {
     "rank": 151,
