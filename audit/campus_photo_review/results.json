@@ -2177,21 +2177,34 @@
   "modular/buildings/house_301836574_fff1661.blend": {
     "rank": 85,
     "name": "Phi Mu",
-    "asset_sha256": "31c027a615e5b0fc0528e53455289fb4d89593e2d2a638409df9b73283867228",
-    "exterior": 8.9,
-    "interior": 8.3,
+    "asset_sha256": "356fdb000084add05c54bf1a90e24ebd3bd21710237688ed121cf7855a451691",
+    "exterior": 9.2,
+    "interior": 8.8,
     "status": "official",
-    "finding": "Long dormered wing and central entrance are clear. Meeting and lounge furniture repeat with few wall details.",
+    "finding": "The east street views and 2010 portico detail support the four-column pediment, paired door lights and shuttered bays. Low railings and clipped planting frame the approach. The alley views show the long rear shed dormer and paired projecting windows. Grade changes at the sidewalk are simplified. The piano, fireplace seating, paired study tables and library shelving distinguish the first-floor rooms. The new chapter display panels and fabric hangings flank the lectern without covering the windows. Personal study items and parlor drapery soften the repeated furniture. Upstairs suites and dorm beds still repeat. The chapter site confirms the address. No current room photographs in this set confirm the panel layout, upholstery or sleeping arrangements. These remain design estimates.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/house_301836574_fff1661/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/house_301836574_fff1661/)",
     "views": [
-      "audit/campus_photo_review/views/85.jpg"
+      "audit/campus_photo_review/revisions/85/356fdb000084/views_1.jpg",
+      "audit/campus_photo_review/revisions/85/356fdb000084/views_2.jpg",
+      "audit/campus_photo_review/revisions/85/356fdb000084/views_3.jpg",
+      "audit/campus_photo_review/revisions/85/356fdb000084/views_4.jpg",
+      "audit/campus_photo_review/revisions/85/356fdb000084/views_5.jpg",
+      "audit/campus_photo_review/revisions/85/356fdb000084/views_6.jpg",
+      "audit/campus_photo_review/revisions/85/356fdb000084/views_7.jpg",
+      "audit/campus_photo_review/revisions/85/356fdb000084/section.jpg"
     ],
     "references": [
       "audit/house_301836574_fff1661/second_pass/sources/sv_01_east_front_straight.jpg",
       "audit/house_301836574_fff1661/second_pass/sources/source_phi_mu_2010_portico.jpg",
       "audit/house_301836574_fff1661/second_pass/sources/sv_02_east_portico_closeup.jpg",
-      "audit/house_301836574_fff1661/second_pass/sources/sv_12_nw_rear_oblique.jpg"
-    ]
+      "audit/house_301836574_fff1661/second_pass/sources/sv_12_nw_rear_oblique.jpg",
+      "audit/house_301836574_fff1661/second_pass/sources/aerial_esri_z20_raw.png",
+      "audit/house_301836574_fff1661/second_pass/sources/sv_03_se_oblique_waldron.jpg",
+      "audit/house_301836574_fff1661/second_pass/sources/sv_08_sw_corner_2nd_alley.jpg",
+      "audit/house_301836574_fff1661/second_pass/sources/sv_09_west_alley_south_rear.jpg",
+      "https://purdue.phimu.org/about"
+    ],
+    "report": "audit/campus_photo_review/revisions/85/356fdb000084/README.md"
   },
   "modular/buildings/massing_house_301836568_0fbca0e.blend": {
     "rank": 86,

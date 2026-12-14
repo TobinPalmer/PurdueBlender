@@ -5588,6 +5588,64 @@ elif rank=="78":
     box(-14.446,30.4,.042,1.875,4.394,.036,"tile")
     for y in (29.36,31.44):
         box(-14.44,y,2.941,.231,.231,.025,"diffuser")
+elif rank=="85":
+    frame(-390,-95,.559019)
+    palette.update(rose="a9546c",porcelain="ece8df",linen="e4c8bd",ivy="374b36")
+    # Waldron frontage, with paired iron rails on the low cheek walls.
+    for side in (-1,1):
+        y=-8.233+side*1.32
+        for j in range(11):
+            box(10.93+j*.24,y,.775,.031,.031,.59,"coal")
+        for z in (.582,1.078):
+            box(12.13,y,z,2.467,.052,.038,"coal")
+        for x in (10.93,13.33):
+            box(x,y,.804,.067,.067,.653,"coal")
+            box(x,y,1.134,.086,.086,.064,"coal",radius=.022)
+        for j in range(5):
+            box(10.99+.565*j,y+.62*side,.38,.746,.847,.716,"ivy",j*9,radius=.226)
+        for y0 in (-1.8,.5,2.8):
+            y=y0+side*.853
+            box(5.132,y,1.84,.069,.39,1.72,"coal")
+            for j in range(16):
+                box(5.173,y,1.09+.099*j,.029,.334,.032,"ivy")
+        box(5.26,-8.235+side*1.146,2.123,.214,.151,.344,"coal")
+        box(5.303,-8.235+side*1.146,2.123,.157,.16,.271,"porcelain")
+    # Soft treatments flanking the south parlor openings.
+    for x in (-5.475,2.875):
+        box(x,-20.105,2.854,1.983,.059,.049,"gold")
+        for side in (-1,1):
+            for k in range(5):
+                box(x+side*(.663+.062*k),-20.098+.039*(k%2),1.677,.078,.069,2.287,"linen",radius=.022)
+    for x in (-1.84,.94):
+        box(x,-19.916,2.172,.161,.11,.062,"gold")
+        box(x,-19.916,2.352,.199,.164,.296,"cream",radius=.041)
+    journal(-.46,-16.9,.78,"rose",12)
+    journal(-.453,-16.9,.812,"navy",-5)
+    for y in (-2.6,1.2):
+        for x in (.02,1.95):
+            journal(x,y,1.12,"teal" if x<1 else "rose",x*8)
+            box(x+.24,y,1.178,.079,.079,.116,"cream",radius=.014)
+    # Framed chapter composites flanking the rostrum.
+    for x in (-7.15,2.91):
+        box(x,19.553,1.956,1.535,.054,1.066,"walnut")
+        box(x,19.519,1.956,1.453,.019,.983,"cream")
+        box(x,19.501,2.348,.791,.016,.038,"gold")
+        for j in range(8):
+            for k in range(4):
+                u=x-.598+j*.171
+                z=1.632+.177*k
+                box(u,19.497,z,.118,.013,.142,"navy")
+                box(u,19.488,z+.012,.072,.012,.082,"linen",radius=.005)
+    for x in (-3.159,-.55):
+        box(x,19.521,1.912,.86,.096,2.61,"rose")
+        for z in (.728,.81,3.115):
+            box(x,19.461,z,.853,.033,.038,"gold")
+    for x in (-3.26,-.47):
+        box(x,18.009,.803,.365,.365,.601,"cream",radius=.047)
+        for j in range(6):
+            box(x+.155*math.cos(j),18.009+.155*math.sin(j),1.217+.048*j,.155,.132,.449,"ivy",j*35,radius=.056,tilt=24)
+    journal(8.91,15.22,1.12,"rose",8)
+    journal(8.94,15.24,1.151,"walnut",-4)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

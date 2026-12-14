@@ -145,7 +145,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 82 | [Biochemistry Building](modular/buildings/biochemistry_building.blend) | Tobin | [9.2/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-82) · official |
 | 83 | [Alpha Gamma Rho](modular/buildings/house_301841253_f0b3be3.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/83/0573dbf55286/README.md) · official |
 | 84 | [Bechtel Innovation Design Center](modular/buildings/bechtel_innovation_design_center_bidc.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/84/456780cc57e3/README.md) · official |
-| 85 | [Phi Mu](modular/buildings/house_301836574_fff1661.blend) | Tobin | [8.9/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-85) · official |
+| 85 | [Phi Mu](modular/buildings/house_301836574_fff1661.blend) | Tobin | [9.2/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/85/356fdb000084/README.md) · official |
 | 86 | [Sigma Pi](modular/buildings/massing_house_301836568_0fbca0e.blend) | Tobin | [8.9/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/86/cb2271b291a6/README.md) · official |
 | 87 | [Islamic Society of Greater Lafayette (ISGL)](modular/buildings/islamic_societyof_greater_lafayette_0130012.blend) | Tobin | [8.5/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-87) · official |
 | 88 | [Rawls Hall](modular/buildings/rawls_hall.blend) | Tobin | [8.6/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-88) · official |
