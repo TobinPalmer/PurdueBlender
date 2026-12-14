@@ -1280,21 +1280,29 @@
   "modular/buildings/delta_tau_delta_e06b0b5.blend": {
     "rank": 51,
     "name": "Delta Tau Delta",
-    "asset_sha256": "3ba3ae3c7763b8db340bc873bc39a3038d34a43bd679840cfd29994f432ae5dc",
-    "exterior": 9.0,
-    "interior": 8.2,
+    "asset_sha256": "d2e1fc0556dde867245ddbd3e0c47c04b844ef611613557bd1b1f2d4515f7a36",
+    "exterior": 9.1,
+    "interior": 8.7,
     "status": "official",
-    "finding": "Steep gables and contrasting trim are strong. Stair and sitting room have more detail than the nearly empty side room.",
+    "finding": "The snow photograph supports the pitched roof, patterned brickwork and recessed stone entrance. The oblique and rear renders show the full wing and chimney arrangement against the aerial footprint. Tree cover limits the comparison of individual side windows. The west windows now have paired drapes, the stone mantel has carved bands and the library has dark paneling and a radio cabinet. The 1929 account describes dining below the hall and a library corner fireplace. Those details differ from the modeled main-floor dining room and study. The archive describes the original interior. The colors and furniture positions are interpretations. A modern plan or photographs are needed to reconcile the floor levels and fireplace location.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r07)](audit/delta_tau_delta_e06b0b5/second_pass/review_r07/result.json)** · [Gallery](finished_buildings/delta_tau_delta_e06b0b5/)",
     "views": [
-      "audit/campus_photo_review/views/51.jpg"
+      "audit/campus_photo_review/revisions/51/d2e1fc0556dd/views_1.jpg",
+      "audit/campus_photo_review/revisions/51/d2e1fc0556dd/views_2.jpg",
+      "audit/campus_photo_review/revisions/51/d2e1fc0556dd/views_3.jpg",
+      "audit/campus_photo_review/revisions/51/d2e1fc0556dd/views_4.jpg",
+      "audit/campus_photo_review/revisions/51/d2e1fc0556dd/views_5.jpg",
+      "audit/campus_photo_review/revisions/51/d2e1fc0556dd/section.jpg"
     ],
     "references": [
       "audit/delta_tau_delta_e06b0b5/second_pass/sources/delta_tau_delta_profile_image_2026-10-26.jpg",
       "audit/delta_tau_delta_e06b0b5/second_pass/sources/wayback_202503.png",
       "audit/delta_tau_delta_e06b0b5/second_pass/sources/wayback_202403.png",
-      "audit/delta_tau_delta_e06b0b5/second_pass/sources/esri_z19_aerial_clean.png"
-    ]
+      "audit/delta_tau_delta_e06b0b5/second_pass/sources/esri_z19_aerial_clean.png",
+      "research/second_pass/buildings/delta_tau_delta_e06b0b5/sources/delta_tau_delta_profile_image_2026-10-26.jpg",
+      "https://www.deltataudeltaarchive.com/wp-content/uploads/2011/11/1929-NOV_VOL-53_NO-1.pdf#page=51"
+    ],
+    "report": "audit/campus_photo_review/revisions/51/d2e1fc0556dd/README.md"
   },
   "modular/buildings/massing_university_church_84b2a1b.blend": {
     "rank": 52,

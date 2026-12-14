@@ -4827,6 +4827,46 @@ elif rank=="47":
                     box(x-.291,u,.892,.065,.185,.235,"leatherST",radius=.008)
                     box(x-.291,u,1.011,.051,.17,.007,"paper")
                     box(x-.326,u,.947,.005,.074,.013,"gold")
+elif rank=="51":
+    frame()
+    palette.update(damask="68243a", fold="481e2b", mahogany="4c3028", sandstone="d3c2a3")
+    # Three west bays. Keep the center of each leaded light clear.
+    for y in (82.2,84.35,86.5):
+        box(316.03,y,3.59,.048,1.97,.048,"gold")
+        for side in (-1,1):
+            for j in range(7):
+                box(316.04+.04*(j%2),y+side*(.56+.063*j),2.155,.072,.071,2.85,
+                    "damask" if j%2 else "fold")
+            box(316.11,y+side*.75,1.74,.035,.455,.058,"gold")
+    for side in (-1,1):
+        y=83.4+side*.91
+        box(325.12,y,1.32,.1,.24,1.2,"sandstone")
+        for j in (-1,0,1):
+            box(325.055,y+j*.072,1.34,.038,.041,.97,"cream")
+        for z in (.82,1.89):
+            box(325.066,y,z,.205,.31,.095,"cream")
+    box(325.08,83.4,2.032,.19,2.4,.14,"sandstone")
+    for j in range(-11,12):
+        box(324.97,83.4+j*.098,2.03,.05,.047,.085,"cream")
+    # Library stile and rail panels stop at both study entrances.
+    for y,length in ((89.4,2.22),(92.6,2.24)):
+        box(326.68,y,2.19,.048,length,3.14,"mahogany")
+        for z in (.74,1.53,3.49):
+            box(326.64,y,z,.06,length,.083,"walnut")
+        for j in range(5):
+            box(326.64,y+(j-2)*.535,2.16,.054,.06,3.06,"walnut")
+    for x,w in ((321.665,3.33),(325.99,1.36)):
+        box(x,88.305,2.18,w,.044,3.1,"mahogany")
+        for z in (.75,1.55,3.49):
+            box(x,88.34,z,w,.044,.08,"walnut")
+    # Freestanding radio cabinet with grille, tuning scale and hinged lid.
+    box(326.385,92.48,1.25,.51,1.08,1.02,"walnut")
+    for z in (.705,1.775):
+        box(326.38,92.48,z,.575,1.15,.12,"mahogany")
+    box(326.12,92.48,1.195,.036,.92,.68,"coal")
+    for j in range(-5,6):
+        box(326.09,92.48+j*.078,1.195,.035,.032,.66,"oak")
+    box(326.105,92.48,1.625,.047,.49,.094,"gold")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
