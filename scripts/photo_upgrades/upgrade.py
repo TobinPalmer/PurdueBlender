@@ -6517,6 +6517,99 @@ elif rank=="215":
             a=j*math.pi/12
             box(.728,5.1+.119*k+.108*math.cos(a),2.245+.127*math.sin(a),.025,.058,.056,"du")
     box(.727,5.1,1.789,.027,.409,.053,"du")
+elif rank=="48":
+    frame()
+    palette.update(sage="93b299",claret="aa4643",leather="472d24",grass="73874c",path="bdb8ae",amber="c39942",plum="773667",saffron="dfa948")
+    # Fifth Street plaque border and approach, tour at 00:18.
+    for x in (3.69,4.73):
+        box(x,4.772,2.315,.026,.027,.836,"amber")
+    for z in (1.91,2.72):
+        box(4.21,4.772,z,1.051,.027,.025,"amber")
+    box(-2.245,9.02,.018,2.042,2.01,.035,"path")
+    box(-.1,10.85,.018,24,1.67,.035,"path")
+    for x in range(-11,12,2):
+        box(x,10.85,.037,.014,1.668,.005,"steel")
+    box(-.1,6.35,.004,24,7.33,.008,"grass")
+    # Both cases originally crossed room 206. Face them inward along the side walls.
+    if not already_revised:
+        for obj in collection.all_objects:
+            if obj.name.startswith("204 computer"):
+                obj.matrix_world=Matrix.Translation((-5.77,-7.36,0))@Matrix.Rotation(math.pi,4,'Z')@obj.matrix_world
+            if obj.name.startswith("206 Library"):
+                west="west" in obj.name
+                origin=(-3.14,2.87,0) if west else (-2.95,3.99,0)
+                dest=(-4.31,2.84,0) if west else (-1.75,2.624,0)
+                obj.matrix_world=Matrix.Translation(dest)@Matrix.Rotation(math.pi/2 if west else -math.pi/2,4,'Z')@Matrix.Translation(-Vector(origin))@obj.matrix_world
+            if obj.name.startswith("206 library reading chair"):
+                obj.matrix_world=Matrix.Translation((-2.58,2.81,0))@Matrix.Rotation(-math.pi/2,4,'Z')@Matrix.Translation((3.86,-3.47,0))@obj.matrix_world
+            if obj.name in ("Kitchen overhead white cupboard","Kitchen light painted base cabinets",
+                            "Kitchen recessed drawer fronts","Kitchen simple cabinet pulls","Kitchen charcoal worktop"):
+                # End the cabinet run on the kitchen side of the bathroom partition.
+                geom=bmesh.new()
+                geom.from_mesh(obj.data)
+                inv=obj.matrix_world.inverted()
+                delete=[]
+                for v in geom.verts:
+                    pt=obj.matrix_world@v.co
+                    if pt.x>.8 and obj.name!="Kitchen charcoal worktop":
+                        delete.append(v)
+                    elif pt.x>.574:
+                        pt.x=.574
+                        v.co=inv@pt
+                bmesh.ops.delete(geom,geom=delete,context='VERTS')
+                geom.to_mesh(obj.data)
+                geom.free()
+                obj.data.update()
+            if obj.name in ("Welcome room soft blue chair","204 computer lab task chairs","210 rounded upper conference table"):
+                col={"Welcome room soft blue chair":"leather","204 computer lab task chairs":"claret","210 rounded upper conference table":"walnut"}[obj.name]
+                finish_slot(col)
+                obj.data=obj.data.copy()
+                obj.data.materials.clear()
+                obj.data.materials.append(mesh.materials[slots[col]])
+    # Library loveseat and study desk in the 01:09 pan.
+    box(-3.05,4.005,3.79,1.431,.697,.348,"claret",radius=.067)
+    for x in (-3.698,-2.402):
+        box(x,4.005,3.985,.149,.703,.481,"claret",radius=.056)
+    for x in (-3.334,-2.766):
+        box(x,3.959,3.997,.553,.584,.129,"claret",radius=.046)
+        box(x,4.241,4.227,.561,.166,.565,"claret",radius=.064)
+    box(-3.184,2.755,4.34,.579,1.113,.061,"cream")
+    for x in (-3.406,-2.962):
+        for y in (2.286,3.224):
+            box(x,y,3.961,.037,.037,.707,"coal")
+    journal(-3.18,2.726,4.372,"teal",13)
+    # Layered throw on the leather couch, as seen at 00:22.
+    for j in range(23):
+        color=("navy","plum","claret","saffron","sky","navy","teal","cream")[j%8]
+        box(.698,3.886,1.405+j*.0136,1.79,.048,.014,color)
+        box(.698,3.894+j*.011,1.716,1.79,.0114,.024,color)
+    for j in range(30):
+        box(-.174+j*.06,3.868,1.362,.012,.022,.076,"cream")
+    # Kitchen microwave, refrigerator notes, computer room pinboard and keyboards.
+    for x in (-1.82,-.81,.168):
+        box(x,-4.039,2.51,.019,.05,.759,"steel")
+        for side in (-1,1):
+            box(x+side*.061,-4.002,2.267,.022,.114,.134,"coal")
+    box(-1.642,-4.195,1.862,.632,.452,.34,"coal",radius=.021)
+    box(-1.705,-3.961,1.861,.451,.024,.255,"steel")
+    box(-1.705,-3.945,1.861,.402,.015,.202,"navy")
+    for j in range(4):
+        box(-1.394,-3.957,1.772+.055*j,.069,.032,.026,"cream")
+    for j in range(3):
+        x=-2.323+.217*j
+        box(x,-1.19,2.235+.062*j,.159,.027,.232,"paper")
+        box(x,-1.167,2.312+.062*j,.053,.022,.041,("teal","claret","gold")[j])
+    box(-1.79,-2.381,5.006,.044,1.37,.905,"oak")
+    for j in range(5):
+        for k in range(2):
+            y=-2.89+.249*j
+            box(-1.826,y,4.814+.357*k,.028,.211,.301,"paper" if (j+k)%3 else "sky")
+            box(-1.844,y,4.936+.357*k,.023,.025,.027,"claret")
+    for x in (-3.82,-3.1,-2.21):
+        box(x,-4.095,4.41,.083,.064,.071,"coal")
+        box(x,-3.812,4.394,.404,.151,.034,"coal")
+        for j in range(4):
+            box(x,-3.869+.035*j,4.414,.367,.018,.008,"steel")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
