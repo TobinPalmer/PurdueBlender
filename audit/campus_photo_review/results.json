@@ -1924,21 +1924,31 @@
   "modular/buildings/bechtel_innovation_design_center_bidc.blend": {
     "rank": 84,
     "name": "Bechtel Innovation Design Center",
-    "asset_sha256": "3bb9579890347a4e2f3c3f5763842d38de9131ef752e4f78c888cd87c377ef45",
-    "exterior": 9.0,
-    "interior": 8.0,
+    "asset_sha256": "456780cc57e362a95e6024851ad4a99748aaf41add7f560f9ee69309b08ef78c",
+    "exterior": 9.2,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Transparent corner and long window wall match. Workbenches and equipment are sparse compared with the workshop images.",
+    "finding": "The street and architect views agree on the tilted glazed upper wall, steel canopy, long storefront and vertical brick corner. Entry lettering and sidewalk trees are distinct. Rear masonry and rooftop fittings are simpler than the public elevations. Oak gallery portals now frame angled light strips and white ribbed chair backs on the colored seats. Workstations and gold benchtop machines follow the shop photographs. The upper studio, lab, cafe and lounge read separately. The high bay is less densely furnished and the gallery table positions differ. The gallery and shop have the strongest photo matches. The section shows the shop and corridor relationship. Equipment placement and secondary room finishes are approximate.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/bechtel_innovation_design_center_bidc/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/bechtel_innovation_design_center_bidc/)",
     "views": [
-      "finished_buildings/bechtel_innovation_design_center_bidc/"
+      "audit/campus_photo_review/revisions/84/456780cc57e3/views_1.jpg",
+      "audit/campus_photo_review/revisions/84/456780cc57e3/views_2.jpg",
+      "audit/campus_photo_review/revisions/84/456780cc57e3/views_3.jpg",
+      "audit/campus_photo_review/revisions/84/456780cc57e3/views_4.jpg",
+      "audit/campus_photo_review/revisions/84/456780cc57e3/views_5.jpg",
+      "audit/campus_photo_review/revisions/84/456780cc57e3/section.jpg"
     ],
     "references": [
       "audit/bechtel_innovation_design_center_bidc/second_pass/sources/D3_south_and_west_facade_calibration.jpg",
       "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P07_purdue_2025_north_highbay_doors_interior.jpg",
       "audit/bechtel_innovation_design_center_bidc/second_pass/sources/D4_north_and_east_evidence_sheet.jpg",
-      "audit/bechtel_innovation_design_center_bidc/second_pass/sources/sv_01_south_3rd_mid.jpg"
-    ]
+      "audit/bechtel_innovation_design_center_bidc/second_pass/sources/sv_01_south_3rd_mid.jpg",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P15_shive_hattery_n29_f1_south_corridor_oak_portals.jpg",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P17_purdue_2021_f1_monumental_stair_1s01.jpg",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P23_purdue_2017_oversized_elevator_1e01_cab.jpg",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/sources/sv_04_west_russell_mid.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/84/456780cc57e3/README.md"
   },
   "modular/buildings/house_301836574_fff1661.blend": {
     "rank": 85,

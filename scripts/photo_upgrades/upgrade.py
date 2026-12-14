@@ -3136,6 +3136,45 @@ elif rank == "62":
         collection.objects.link(ob)
         ob.location=pose @ Vector((x,y,z))
         ob.visible_camera=False
+elif rank == "84":
+    # Follow the actual seat geometry around the round tables.
+    gallery = bpy.data.objects["BIDC_Interior_F1"]
+    for face in gallery.data.polygons:
+        p = gallery.matrix_world @ face.center
+        if (abs(face.area-.121) > .003
+                or abs(p.z-.82)>.01 or p.y > -11 or face.normal.z < .99):
+            continue
+        x = min((-7.9,1.3,5.9),key=lambda a:abs(p.x-a))
+        frame(p.x,p.y,math.degrees(math.atan2(p.y+12.8,p.x-x)))
+        box(.205,0,1.035,.065,.426,.49,"cream",radius=.03,tilt=8)
+        for k in range(-6,7):
+            box(.171,.027*k,1.07,.012,.009,.32,"steel",tilt=8)
+        for a in range(0,360,72):
+            t = math.radians(a)
+            box(.147*math.cos(t),.147*math.sin(t),.146,.30,.032,.03,"steel",a)
+            box(.28*math.cos(t),.28*math.sin(t),.103,.06,.04,.08,"coal",a,.016)
+    frame()
+    for x in (-7.9,1.3,5.9):
+        journal(x-.23,-12.96,1.06,"teal",12)
+        box(x+.08,-12.65,1.079,.36,.23,.038,"steel",radius=.012)
+        box(x+.08,-12.54,1.21,.36,.024,.25,"coal",radius=.008)
+        box(x+.08,-12.554,1.21,.33,.005,.21,"sky")
+    for j in range(4):
+        for s in (-1,1):
+            box(-7.9+j*4.6+s,-12.63,3.98,.071,3.27,.054,"paper",s*25)
+    for x,y in ((-8.1,-3.2),(-14.2,-6.4),(-5.8,2.2)):
+        frame(x,y)
+        box(0,0,1.08,.81,.71,.076,"coal",radius=.015)
+        box(0,0,1.142,.725,.95,.05,"steel")
+        for s in (-1,1):
+            box(s*.33,0,1.31,.09,.46,.398,"gold",radius=.02)
+            box(s*.33,-.25,1.36,.065,.043,.125,"coal")
+        box(0,0,1.49,.77,.52,.158,"gold",radius=.028)
+        box(0,-.266,1.49,.45,.018,.062,"coal")
+        box(.04,-.06,1.19,.26,.83,.046,"oak")
+        for j in range(4):
+            box(-.64,.03,1.058+j*.032,.22,.68,.032,"oak" if j%2 else "cream",j*3)
+        journal(.69,-.15,1.042,"rust")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
