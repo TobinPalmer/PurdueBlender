@@ -2854,22 +2854,32 @@
   "modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend": {
     "rank": 122,
     "name": "Cary Quadrangle West (CQW)",
-    "asset_sha256": "11a3825b78c439bc76bb6aefe5c1cbcc4075efc3e8f56e7f826a59f9ef2737ef",
-    "exterior": 9.1,
-    "interior": 8.0,
+    "asset_sha256": "dd6bd45e7e45c3474c4d7a334d3d9f43bfb5d3ebbc015e45a53e925f15088f5e",
+    "exterior": 9.2,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Gables and framed window groups are strong. Wood storage and bed configuration need checking against wing-specific rooms.",
+    "finding": "The aerial and campus photographs show a long brick range with projecting gables and repeated limestone surrounds. The opposing elevations, entry and roof show the same bay rhythm. The courtyard trim is simplified and the bright daylight washes out some stone detail. The bedroom reverse view shows the new shelving, recessed drawers, desk organizer and timber bed ends. The Purdue Brill drawing supplies the organizer width and height, and the bed sheet supplies the rail spacing reference. The section locates the repeated rooms either side of the central hall. The beds retain broader upholstered heads and the desks are wider than the stand-alone drawing. Purdue furniture sheets are specifications, not a survey of every room. The upper corridor and stair are darker than the main desk. The last desk view was rerendered individually after the first render process ended.",
     "previous": "[9.35/10 ext · 9.13/10 int (solo)](audit/grade9/122.md)",
     "views": [
-      "audit/campus_photo_review/views/122alt.jpg",
-      "audit/grade9/122.jpg"
+      "audit/campus_photo_review/revisions/122/dd6bd45e7e45/views_1.jpg",
+      "audit/campus_photo_review/revisions/122/dd6bd45e7e45/views_2.jpg",
+      "audit/campus_photo_review/revisions/122/dd6bd45e7e45/views_3.jpg",
+      "audit/campus_photo_review/revisions/122/dd6bd45e7e45/section.jpg"
     ],
     "references": [
       "https://www.housing.purdue.edu/images/_gallery/cary-quad-double-suite-room-photos/ur-cary-alt-double-resize-1-640x360.jpg",
       "https://www.housing.purdue.edu/images/_gallery/cary-quad-double-suite-room-photos/ur-cary-alt-double-suite-resize-3-640x360.jpg",
       "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_10_schooldesigns_2003_cqw_interiors.jpg",
-      "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_06_purdue_news_2004_ford_ext_cqw_west.jpg"
-    ]
+      "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_06_purdue_news_2004_ford_ext_cqw_west.jpg",
+      "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_01_purdue_housing_aerial_cary_quad.jpg",
+      "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_05_esri_world_imagery_z19_cqw.jpg",
+      "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_07_wikimedia_2016_cary_masonry_palette.jpg",
+      "https://housing.purdue.edu/images/measurements/NEW-Desk.jpg",
+      "https://housing.purdue.edu/images/measurements/Brill-Desk-w-DTO.jpg",
+      "https://housing.purdue.edu/images/measurements/New-Bed.jpg",
+      "https://housing.purdue.edu/images/measurements/4DRW-NEW-CQ.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/122/dd6bd45e7e45/README.md"
   },
   "modular/buildings/wiley_hall.blend": {
     "rank": 123,
@@ -3110,21 +3120,33 @@
   "modular/buildings/duhme_ophelia_residence_hall_1bb4e9c.blend": {
     "rank": 133,
     "name": "Duhme (Ophelia) Residence Hall",
-    "asset_sha256": "e7068518fdb30e3ae500045ae52ff02edb22695364780d33195010fa7f71e4a9",
-    "exterior": 9.1,
-    "interior": 8.0,
+    "asset_sha256": "0230ccb51409c1fa70f17aef585d3054b2220b7b312b0a92a2fa81b893c72275",
+    "exterior": 9.2,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Projecting gables and wing angle align. Meeting tables are plausible but Windsor room photos are group-level evidence.",
+    "finding": "The campus photograph and street view agree with the projecting stone oriel, gable vent, stair, brick wings and steep roofs. The oblique views and section show the splayed plan. The stepped stonework around the doorway and shrubs are simpler than photographed. The design photograph shows red and gold upholstery with cream seats around dark ottomans. The previous fabric read as a single pale color. The new close-up shows the contrasting motif, raised bases and tables, with reading materials added to the adjacent study area. The pattern scale is approximate and the windows need deeper reveals. The main lounge and south entry have the strongest evidence. Upper room furnishings and service spaces are less certain.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/duhme_ophelia_residence_hall_1bb4e9c/)",
     "views": [
-      "audit/campus_photo_review/views/133.jpg"
+      "audit/campus_photo_review/revisions/133/0230ccb51409/views_1.jpg",
+      "audit/campus_photo_review/revisions/133/0230ccb51409/views_2.jpg",
+      "audit/campus_photo_review/revisions/133/0230ccb51409/views_3.jpg",
+      "audit/campus_photo_review/revisions/133/0230ccb51409/views_4.jpg",
+      "audit/campus_photo_review/revisions/133/0230ccb51409/views_5.jpg",
+      "audit/campus_photo_review/revisions/133/0230ccb51409/section.jpg"
     ],
     "references": [
       "https://www.housing.purdue.edu/images/_gallery/windsor-halls-room-gallery/ur-reshallrooms-wood-summer2021-ks-7-640x360.jpg",
       "https://www.housing.purdue.edu/images/_gallery/windsor-halls-room-gallery/ur-reshallrooms-wood-summer2021-ks-6-640x360.jpg",
       "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_01_south_hero_center.jpg",
-      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/ndhm_duhme_2018.png"
-    ]
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/ndhm_duhme_2018.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/purdue_duhme_sq.jpg",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/rgcollaborative_image1.jpg",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_02_sw_wing_oblique.jpg",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_03_se_wing_oblique.jpg",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_04_west_end_gable.jpg",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_07_nw_wing_2026_closeup.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/133/0230ccb51409/README.md"
   },
   "modular/buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend": {
     "rank": 134,
@@ -4627,21 +4649,31 @@
   "modular/buildings/massing_house_301841608_d56a4c4.blend": {
     "rank": 203,
     "name": "Alpha Gamma Delta",
-    "asset_sha256": "c3fe5f829abdfa79749b76e567ffa227f7a9e562accb0fa7aad1066e0b97da3d",
-    "exterior": 8.8,
-    "interior": 8.0,
+    "asset_sha256": "ffcee6f674a36be9f1720c0ef33aa0ed96d9ff1b00c9958cf35a7f853e4ad643",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Columned facade and pale lounge read clearly. Dining furniture and dark details differ from the interior photos.",
+    "finding": "Street and overhead views support the broad lawn, pale wings, projecting gable, red gate and chapter lettering. The aerial and reverse oblique show the wing arrangement. Some side windows and landscaping are less certain under the tree cover. DSC_0154 shows patterned pillows, a red rug, a dark piano, panel molding and interlocking round mirrors. The new reverse seating view confirms these elements. The cherry dining furniture is darker and the buffet now has inserts as in DSC_0200. The foyer stair has the red runner in DSC_0212. Upholstery tufting and chandelier detail remain simplified. The foyer, dining space and music room have direct comparison views. Upper bedrooms and bath finishes have weaker coverage.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_house_301841608_d56a4c4/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841608_d56a4c4/)",
     "views": [
-      "finished_buildings/massing_house_301841608_d56a4c4/"
+      "audit/campus_photo_review/revisions/203/ffcee6f674a3/views_1.jpg",
+      "audit/campus_photo_review/revisions/203/ffcee6f674a3/views_2.jpg",
+      "audit/campus_photo_review/revisions/203/ffcee6f674a3/views_3.jpg",
+      "audit/campus_photo_review/revisions/203/ffcee6f674a3/views_4.jpg",
+      "audit/campus_photo_review/revisions/203/ffcee6f674a3/views_5.jpg",
+      "audit/campus_photo_review/revisions/203/ffcee6f674a3/section.jpg"
     ],
     "references": [
       "audit/massing_house_301841608_d56a4c4/second_pass/sources/DSC_0154-485x485.jpg",
       "audit/massing_house_301841608_d56a4c4/second_pass/sources/gsv_01_nw_road_2019-08_wide.jpg",
       "audit/massing_house_301841608_d56a4c4/second_pass/sources/DSC_0200-485x485.jpg",
-      "audit/massing_house_301841608_d56a4c4/second_pass/sources/gsv_03_far_sw_2019-08_wide.jpg"
-    ]
+      "audit/massing_house_301841608_d56a4c4/second_pass/sources/gsv_03_far_sw_2019-08_wide.jpg",
+      "audit/massing_house_301841608_d56a4c4/second_pass/sources/DSC_0212-485x485.jpg",
+      "audit/massing_house_301841608_d56a4c4/second_pass/sources/esri_z19_agd_context.jpg",
+      "audit/massing_house_301841608_d56a4c4/second_pass/sources/gsv_03_far_sw_2019-08_zoom.jpg",
+      "audit/massing_house_301841608_d56a4c4/second_pass/sources/gsv_04_south_road_2023-07_wide.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/203/ffcee6f674a3/README.md"
   },
   "modular/buildings/chi_psi.blend": {
     "rank": 204,

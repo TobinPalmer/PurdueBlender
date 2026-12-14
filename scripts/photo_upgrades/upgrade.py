@@ -3452,6 +3452,93 @@ elif rank == "141":
         bm.faces.new((a,b,tip)).material_index=finish_slot("coal")
         c,d=(bm.verts.new(v.co-Vector((0,0,.093))) for v in (a,b))
         bm.faces.new((b,a,c,d)).material_index=finish_slot("rust")
+elif rank == "122":
+    # Brill desk organizer: 40 inches across, about 30 inches tall.
+    # Retain the wider installed worktop in each of the double rooms.
+    for floor in range(3):
+        top=bpy.data.objects[f"Fitout {floor} Tabletop Painted warm white"]
+        for f in top.data.polygons:
+            if f.normal.z<.999 or not .88<f.area<1.03:
+                continue
+            x,y,z=top.matrix_world @ f.center
+            box(x,y-.27,z+.386,1.016,.031,.758,"walnut")
+            for s in (-1,1):
+                box(x+s*.495,y-.132,z+.385,.026,.27,.76,"oak")
+            for h in (.422,.758):
+                box(x,y-.13,z+h,.974,.285,.025,"oak")
+            for k in range(6):
+                h=.186+.017*(k%4)
+                box(x-.399+.053*k,y-.12,z+.436+h/2,.047,.18,h,("navy","rust","moss")[k%3])
+            journal(x+.221,y-.141,z+.435,"navy")
+            box(x+.23,y-.22,z+.216,.19,.037,.075,"cream")
+            for k in range(2):
+                box(x+.18+.1*k,y-.196,z+.215,.052,.011,.049,"coal")
+            # Recessed drawer faces and brass pulls under the worktop.
+            box(x-.518,y,z-.386,.351,.54,.64,"walnut")
+            for k in range(3):
+                box(x-.518,y+.279,z-.194-.193*k,.34,.029,.185,"oak")
+                box(x-.518,y+.305,z-.155-.193*k,.119,.026,.019,"gold")
+            for s in (-1,1):
+                bx=x+1.29*s
+                for side in (-1,1):
+                    box(bx+side*.473,y+.952,z-.25,.051,.061,.915,"oak")
+                for h in (.047,.184):
+                    box(bx,y+.952,z+h,.916,.042,.091,"oak")
+elif rank == "203":
+    frame(-896.7979,891.575,-50.5)
+    # The piano room photograph shows patterned cream cushions and a red volume.
+    palette.update(piping="796245",cocoa="68361e")
+    for y in (3.86,4.24,4.96,5.34):
+        box(4.538,y,.694,.165,.351,.407,"cream",radius=.076,tilt=13)
+        for k in range(4):
+            box(4.445,y+(k%2-.5)*.065,.693+(k//2-.5)*.124,.018,.021,.178,
+                "piping",tilt=13,radius=.006)
+        for k in range(3):
+            box(4.446+.022*(k-1),y,.69+.095*(k-1),.018,.227,.017,"piping",tilt=13)
+    journal(2.85,4.33,.49,"rust",9)
+    journal(2.85,4.33,.521,"walnut",6)
+    # Use the darker glossy finish on the chair backs and long dining tables.
+    wood=bpy.data.materials["AGD_Wood_Cherry"]
+    wood.diffuse_color=(.163,.048,.021,1)
+    if wood.use_nodes:
+        shader=wood.node_tree.nodes.get("Principled BSDF")
+        shader.inputs["Base Color"].default_value=wood.diffuse_color
+        shader.inputs["Roughness"].default_value=.29
+    for x in (26.8,30.2):
+        for y in (1.2,5.4,9.6):
+            box(x,y,.685,.925,2.24,.102,"cocoa",radius=.018)
+    for j in range(5):
+        box(23.94,6.9+j*1.08,1.012,.405,.565,.022,"coal",radius=.008)
+        box(23.94,6.9+j*1.08,1.017,.362,.522,.019,"steel",radius=.009)
+elif rank == "133":
+    # Upholstery in the lounge photograph has dense crimson and amber motifs.
+    frame(-595.0535,-205.7563,45.2916)
+    floral=bpy.data.materials["DUHME_Tex_Floral"]
+    floral.use_nodes=True
+    tree=floral.node_tree
+    shader=next(n for n in tree.nodes if n.type=="BSDF_PRINCIPLED")
+    texture=tree.nodes.new("ShaderNodeTexCoord")
+    noise=tree.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value=12
+    noise.inputs["Detail"].default_value=1
+    color=tree.nodes.new("ShaderNodeValToRGB")
+    stops=color.color_ramp
+    stops.interpolation="EASE"
+    stops.elements[0].position=.44
+    stops.elements[0].color=(.31,.008,.006,1)
+    stops.elements[1].position=.56
+    stops.elements[1].color=(.94,.45,.092,1)
+    stops.elements.new(.515).color=(.73,.047,.01,1)
+    tree.links.new(texture.outputs["Object"],noise.inputs["Vector"])
+    tree.links.new(noise.outputs["Fac"],color.inputs["Fac"])
+    tree.links.new(color.outputs["Color"],shader.inputs["Base Color"])
+    shader.inputs["Roughness"].default_value=.87
+    for j,x in enumerate((12.8,14.3)):
+        journal(x-.15,-6.2,2.17,"navy",9)
+        journal(x-.15,-6.2,2.202,"rust",-3)
+        box(x+.17,-6.2,2.182,.272,.19,.024,"steel",radius=.009)
+        box(x+.17,-6.11,2.296,.272,.019,.21,"coal",radius=.009)
+        box(x+.17,-6.122,2.296,.246,.003,.185,"sky")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

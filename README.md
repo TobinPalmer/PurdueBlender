@@ -29,14 +29,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**61 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
+**64 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
 
 | Owner | Buildings | Graded | Both > 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
-| Tobin | 143 | 143 | 41 | 102 |
+| Tobin | 143 | 143 | 44 | 99 |
 | Rossen | 41 | 41 | 10 | 31 |
 | Tobin Mac | 48 | 48 | 10 | 38 |
-| All buildings | 232 | 232 | 61 | 171 |
+| All buildings | 232 | 232 | 64 | 168 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -165,7 +165,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 119 | [Wiley Dining Court (WDCT)](modular/buildings/wiley_dining_court_wdct_8a6c669.blend) | Tobin | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/119/f789a03214a2/README.md) · official |
 | 120 | [Life Science Ranges Greenhouse & Service Building (LSR)](modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend) | Tobin | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-120) · official |
 | 121 | [FUSE](modular/buildings/fuse_39cf4b5.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/121/8fef16334f6e/README.md) · official |
-| 122 | [Cary Quadrangle West (CQW)](modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend) | Tobin | [9.1/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-122) · official |
+| 122 | [Cary Quadrangle West (CQW)](modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/122/dd6bd45e7e45/README.md) · official |
 | 123 | [Wiley Hall](modular/buildings/wiley_hall.blend) | Tobin | [9.7/10 ext · 9.2/10 int](audit/campus_photo_review/README.md#rank-123) · official |
 | 124 | [Von’s Shops](modular/buildings/massing_von_s_d207e41.blend) | Tobin | [9.0/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-124) · official |
 | 125 | [Hi Vine](modular/buildings/hi_vine_dbdf0c5.blend) | Tobin | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/125/95ff8203b76a/README.md) · official |
@@ -176,7 +176,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 130 | [Tarkington Hall](modular/buildings/tarkington_hall.blend) | Tobin | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/130/54f4691bedd3/README.md) · official |
 | 131 | [Latino Cultural Center (current, FID 925)](modular/buildings/latino_cultural_center_lcc_9cc71b3.blend) | Tobin | [9.2/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/131/71017859af68/README.md) · official |
 | 132 | [Purdue Drug Discovery Facility](modular/buildings/purdue_drug_discovery_facility_fc72a4a.blend) | Tobin Mac | [8.6/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-132) · official |
-| 133 | [Duhme (Ophelia) Residence Hall](modular/buildings/duhme_ophelia_residence_hall_1bb4e9c.blend) | Tobin | [9.1/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-133) · official |
+| 133 | [Duhme (Ophelia) Residence Hall](modular/buildings/duhme_ophelia_residence_hall_1bb4e9c.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/133/0230ccb51409/README.md) · official |
 | 134 | [Martin C. Jischke Hall of Biomedical Engineering](modular/buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend) | Tobin Mac | [9.2/10 ext · 8.8/10 int](audit/campus_photo_review/README.md#rank-134) · official |
 | 135 | [France A. Córdova Recreational Sports Center](modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend) | Tobin | [9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/135/c5206f0a2364/README.md) · official |
 | 136 | [Henni's Hair Shop](modular/buildings/henni_s_hair_shop_57f732b.blend) | Tobin Mac | [8.7/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-136) · official |
@@ -246,7 +246,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 200 | [Alpha Phi](modular/buildings/house_301841331_735e92f.blend) | Tobin Mac | [8.5/10 ext · 8.4/10 int](audit/campus_photo_review/revisions/200/6c18740781a9/README.md) · official |
 | 201 | [3rd and West](modular/buildings/massing_3rd_and_west_ffa3d05.blend) | Tobin | [9.0/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-201) · official |
 | 202 | [Alpha Chi Omega](modular/buildings/alpha_chi_omega_fid765.blend) | Tobin Mac | [8.9/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-202) · official |
-| 203 | [Alpha Gamma Delta](modular/buildings/massing_house_301841608_d56a4c4.blend) | Tobin | [8.8/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-203) · official |
+| 203 | [Alpha Gamma Delta](modular/buildings/massing_house_301841608_d56a4c4.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/203/ffcee6f674a3/README.md) · official |
 | 204 | [Chi Psi](modular/buildings/chi_psi.blend) | Tobin Mac | [9.0/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-204) · official |
 | 205 | [Crosswalk Commons](modular/buildings/massing_crosswalk_commons_7c01ecd.blend) | Tobin | [8.5/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-205) · official |
 | 206 | [Fairway Cooperative](modular/buildings/fairway_cooperative_2101b77.blend) | Tobin Mac | [9.0/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-206) · official |
