@@ -3640,21 +3640,29 @@
   "modular/buildings/veterinary_pathology_building_48b5a5b.blend": {
     "rank": 142,
     "name": "Veterinary Pathology Building",
-    "asset_sha256": "5364796e032ed8ef565384ddd2045f7844db4d88f60afab3d0a9355686786e67",
-    "exterior": 8.9,
-    "interior": 8.2,
+    "asset_sha256": "bb266f37baf12c4adb2508c131d42cd7c5ec60cb873ddd956fbab56d1c88886e",
+    "exterior": 9.1,
+    "interior": 8.7,
     "status": "official",
-    "finding": "Masonry gables and curved connector read well. Lab cabinetry is present with limited direct room evidence.",
+    "finding": "The paired chimney stacks, arched upper opening, limestone accents and brick corners correspond closely to the Purdue northeast view. The added rails follow the existing stair on the north elevation. The brick approach in the foreground of the campus photo is outside the modeled stair and remains absent. The classroom photograph shows a long chalkboard framed in light trim, dark grilles in the brickwork and a presenter station beside a folding table. The revision adds those details and equips the office and conference room. The curved passage and upper stairs are legible. Laboratory furniture is generic and sparsely distributed. The classroom crop does not show the rear seating or establish the full room dimensions. The historical oblique covers the roof and connector but offers little evidence of the upstairs layout.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/veterinary_pathology_building_48b5a5b/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/veterinary_pathology_building_48b5a5b/)",
     "views": [
-      "finished_buildings/veterinary_pathology_building_48b5a5b/"
+      "audit/campus_photo_review/revisions/142/bb266f37baf1/views_1.jpg",
+      "audit/campus_photo_review/revisions/142/bb266f37baf1/views_2.jpg",
+      "audit/campus_photo_review/revisions/142/bb266f37baf1/views_3.jpg",
+      "audit/campus_photo_review/revisions/142/bb266f37baf1/views_4.jpg",
+      "audit/campus_photo_review/revisions/142/bb266f37baf1/views_5.jpg",
+      "audit/campus_photo_review/revisions/142/bb266f37baf1/views_6.jpg",
+      "audit/campus_photo_review/revisions/142/bb266f37baf1/section.jpg"
     ],
     "references": [
       "audit/veterinary_pathology_building_48b5a5b/second_pass/sources/S07_events_purdue_ne_facade_closeup.jpg",
       "audit/veterinary_pathology_building_48b5a5b/second_pass/sources/S14_cpb_classroom_112_interior_presence.jpg",
       "audit/veterinary_pathology_building_48b5a5b/second_pass/sources/S02_gis_footprint_m1_m4_decomposition.jpg",
-      "audit/veterinary_pathology_building_48b5a5b/second_pass/sources/S08_cpb_west_facade_and_south_wing.jpg"
-    ]
+      "audit/veterinary_pathology_building_48b5a5b/second_pass/sources/S08_cpb_west_facade_and_south_wing.jpg",
+      "audit/veterinary_pathology_building_48b5a5b/second_pass/sources/S09_wayback_2007_ne_corner_and_se_tower.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/142/bb266f37baf1/README.md"
   },
   "modular/buildings/creighton_hall_of_animal_sciences_crtn_a88d450.blend": {
     "rank": 143,

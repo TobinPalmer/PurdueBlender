@@ -5074,6 +5074,48 @@ elif rank=="118":
                 p.x=1.72+.327*p.x
                 v.co=inv @ p
         obj.data.update()
+elif rank=="142":
+    frame(-2.45,7.968,-1.787628)
+    # Room 112. Extend the brick facing around the framed teaching board.
+    palette.update(clay="995c49",burnt="824b40",grout="bda79b")
+    for y in (2.735,8.185):
+        box(2.266,y,3.58,.081,1.14,2.29,"grout")
+        for row in range(26):
+            for j in range(6):
+                lo=max(-.57,-.57+j*.228-.114*(row%2))
+                hi=min(.57,-.57+(j+1)*.228-.114*(row%2))
+                if hi-lo>.02:
+                    box(2.314,y+(lo+hi)/2,2.48+row*.088,.02,hi-lo-.009,.078,
+                        "burnt" if (row+j)%4==0 else "clay")
+        box(2.339,y,3.055,.075,.726,.77,"coal")
+        for j in range(9):
+            box(2.382,y,2.744+j*.078,.026,.686,.026,"walnut")
+    for y in (3.312,7.598):
+        box(2.32,y,3.273,.094,.129,1.76,"cream")
+    box(2.26,5.455,2.462,.16,4.36,.171,"cream")
+    for y in (3.64,4.79,6.03,7.28):
+        box(2.347,y,2.454,.018,.105,.058,"steel")
+    # Portable presentation stand on the lectern.
+    box(3.894,3.61,2.467,.326,.217,.014,"coal")
+    box(3.874,3.61,2.641,.029,.029,.344,"coal")
+    box(3.892,3.706,2.816,.064,.231,.052,"coal")
+    box(3.89,3.806,2.783,.047,.042,.027,"steel")
+    for y in (5.39,6.51):
+        box(3.85,y,1.71,.072,.077,.715,"coal")
+        box(3.85,y,1.389,.666,.083,.06,"coal")
+    for x in (3.53,4.54,5.55,6.56):
+        for side in (-1,1):
+            journal(x,-5.45+side*.475,2.135,"navy" if side==1 else "walnut",side*90)
+    journal(-5.99,4.13,1.824,"teal",13)
+    box(-4.78,5.9,2.396,.388,.28,.047,"coal")
+    box(-4.78,5.9,2.544,.055,.05,.284,"steel")
+    box(-4.78,5.9,2.75,.676,.06,.39,"coal")
+    box(-4.78,5.934,2.75,.627,.011,.338,"navy")
+    # Paired handrails along the existing north stair.
+    for x in (-1.434,1.034):
+        for j in (0,3,6):
+            box(x,10.594+.3*j,1.694-.193*j,.045,.045,.91,"coal")
+        box(x,11.493,1.579,2.34,.054,.056,"coal",angle=90,tilt=32.76)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
