@@ -3405,6 +3405,53 @@ elif rank == "107":
         journal(x,y,z+.031,"rust",-6)
     lamp(-8.98,.374,1.23)
     lamp(7.45,7.6,4.458)
+elif rank == "141":
+    frame(449.5501,-401.1609,-10.3147)
+    palette.update(lettuce="7c963a",bread="d8a063",meat="b26659")
+    for j,(x,y) in enumerate(((5.1,2.35),(5.1,6.35),(-1.95,4.95),(1.45,4.95))):
+        box(x,y-.14,.844,.44,.266,.006,"cream",6)
+        for k,(mat,w,h) in enumerate((("bread",.109,.042),("lettuce",.124,.017),
+                                      ("meat",.115,.023),("bread",.106,.053))):
+            if k==0:
+                z=.848
+            box(x,y-.14,z+h/2,.32,w,h,mat,6,.019)
+            z+=h
+        box(x+.29,y-.115,.935,.108,.11,.19,"rust" if j%2 else "coal",radius=.046)
+        box(x+.29,y-.115,1.032,.114,.115,.018,"paper",radius=.008)
+        box(x+.29,y-.115,1.089,.011,.011,.109,"rust")
+    x=-5.5
+    for y in (2.62,4.5,6.35):
+        box(x,y,1.218,.15,.217,.156,"steel",radius=.017)
+        box(x+.075,y,1.242,.008,.168,.041,"paper")
+    for x in (1.2,1.6,2):
+        for j in range(3):
+            box(x,.88,1.075+j*.06,.32,.239,.057,"cream",radius=.019)
+            box(x,.88,1.077+j*.06,.062,.245,.061,"rust")
+    # Red laminate and overhead lighting in the State Street dining photos.
+    furniture=bpy.data.objects["JJ_Interior_Dining_Booths_Signs"]
+    furniture.data.materials.append(mesh.materials[finish_slot("rust")])
+    for f in furniture.data.polygons:
+        if furniture.data.materials[f.material_index].name=="JJ_White_Laminate" and abs((furniture.matrix_world @ f.center).z-.84)<.045:
+            f.material_index=len(furniture.data.materials)-1
+    for x in (-1.95,1.45):
+        box(x,4.95,3.03,.019,.019,1.93,"coal")
+        for k in range(6):
+            w=.17+.045*k
+            box(x,4.95,2.36-k*.043,w,w,.047,"rust",radius=.02)
+        box(x,4.95,2.113,.33,.33,.018,"cream",radius=.008)
+    # Dark canopy and red valance at the table to the left of the doors.
+    box(2.75,9.55,1.614,.038,.038,1.7,"steel")
+    apex=pose @ Vector((2.75,9.55,2.52))
+    tip=bm.verts.new(apex)
+    edge=[]
+    for j in range(8):
+        t=j*math.tau/8
+        edge.append(bm.verts.new(pose @ Vector((2.75+1.04*math.cos(t),9.55+1.04*math.sin(t),2.163))))
+    for j in range(8):
+        a,b=edge[j],edge[(j+1)%8]
+        bm.faces.new((a,b,tip)).material_index=finish_slot("coal")
+        c,d=(bm.verts.new(v.co-Vector((0,0,.093))) for v in (a,b))
+        bm.faces.new((b,a,c,d)).material_index=finish_slot("rust")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

@@ -3307,21 +3307,35 @@
   "modular/buildings/jimmy_john_s_12edba1.blend": {
     "rank": 141,
     "name": "Jimmy John's",
-    "asset_sha256": "b8579085f9689a74221a6676dc2dc3aa6d0bdb35ec39bd4a400ece2f60084eaf",
-    "exterior": 8.0,
-    "interior": 8.3,
+    "asset_sha256": "e6fd8ccb12cbfe3f871e3a792e07fc8d4c4550b5f81b1b67d76a34ddaaa346f5",
+    "exterior": 9.1,
+    "interior": 8.9,
     "status": "official",
-    "finding": "Check the simple shop shell against the surrounding storefront. Checkerboard floor and counter are distinct, with sparse graphics.",
+    "finding": "The restaurant images and north street view confirm the splayed posts, glass gable, circular sign, pylon and black patio railing. The added dark umbrella with red edging follows the front photo. The storefront is brighter than the source and the sidewalk fixtures are simplified. The dining photos show red tables and hanging lights in one view and a checkerboard floor and wooden stools in another. Added red tabletops, pendants, sandwich wraps and counter accessories. The tiled counter, chairs and menu arrangement still differ. The back rooms are unconfirmed. The gallery includes conflicting finishes and potentially other branches or dates. Only the exterior shots with matching gable geometry establish the location confidently.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r01)](audit/jimmy_john_s_12edba1/second_pass/review_r01/result.json)** · [Gallery](finished_buildings/jimmy_john_s_12edba1/)",
     "views": [
-      "audit/campus_photo_review/views/141.jpg"
+      "audit/campus_photo_review/revisions/141/e6fd8ccb12cb/views_1.jpg",
+      "audit/campus_photo_review/revisions/141/e6fd8ccb12cb/views_2.jpg",
+      "audit/campus_photo_review/revisions/141/e6fd8ccb12cb/views_3.jpg",
+      "audit/campus_photo_review/revisions/141/e6fd8ccb12cb/views_4.jpg",
+      "audit/campus_photo_review/revisions/141/e6fd8ccb12cb/section.jpg"
     ],
     "references": [
       "audit/jimmy_john_s_12edba1/second_pass/sources/gsv_01_north_front_state_st.jpg",
       "audit/jimmy_john_s_12edba1/second_pass/sources/gsv_04_far_nw_state_st.jpg",
       "audit/jimmy_john_s_12edba1/second_pass/sources/gsv_03_ne_oblique_state_st.jpg",
-      "audit/jimmy_john_s_12edba1/second_pass/sources/gsv_10_east_chauncey_side.jpg"
-    ]
+      "audit/jimmy_john_s_12edba1/second_pass/sources/gsv_10_east_chauncey_side.jpg",
+      "audit/jimmy_john_s_12edba1/second_pass/sources/esri_z20_aerial_clean.png",
+      "audit/jimmy_john_s_12edba1/second_pass/sources/gsv_07_south_rear_wood_st.jpg",
+      "audit/jimmy_john_s_12edba1/second_pass/sources/gsv_09_se_oblique_rear.jpg",
+      "audit/jimmy_john_s_12edba1/second_pass/sources/gsv_13_south_rear_zoom.jpg",
+      "https://s7.localdatacdn.com/in/west-lafayette/412869/original/waxTbByaxO.jpg",
+      "https://s2.localdatacdn.com/in/west-lafayette/412869/original/41OHKs7FAG.jpg",
+      "https://s10.localdatacdn.com/in/west-lafayette/412869/original/vDPsP4e9Sa.jpg",
+      "https://s1.localdatacdn.com/in/west-lafayette/412869/original/MslI4cUft3.jpg",
+      "https://s3.localdatacdn.com/in/west-lafayette/412869/original/L8L8CPWUYr.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/141/e6fd8ccb12cb/README.md"
   },
   "modular/buildings/veterinary_pathology_building_48b5a5b.blend": {
     "rank": 142,

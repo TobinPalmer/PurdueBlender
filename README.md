@@ -184,7 +184,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Tobin Mac | [9.1/10 ext · 8.7/10 int](audit/campus_photo_review/README.md#rank-138) · official |
 | 139 | [Stewart Cooperative House](modular/buildings/house_1089875810_8c9b95d.blend) | Tobin | [9.2/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/139/be981245f27a/README.md) · official |
 | 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Tobin Mac | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/140/4704559d5ac5/README.md) · official |
-| 141 | [Jimmy John's](modular/buildings/jimmy_john_s_12edba1.blend) | Tobin | [8.0/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-141) · official |
+| 141 | [Jimmy John's](modular/buildings/jimmy_john_s_12edba1.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/141/e6fd8ccb12cb/README.md) · official |
 | 142 | [Veterinary Pathology Building](modular/buildings/veterinary_pathology_building_48b5a5b.blend) | Tobin Mac | [8.9/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-142) · official |
 | 143 | [Creighton Hall of Animal Sciences](modular/buildings/creighton_hall_of_animal_sciences_crtn_a88d450.blend) | Tobin | [9.0/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-143) · official |
 | 144 | [Wood Street Parking Garage](modular/buildings/wood_street_garage_pgw_2fa056e.blend) | Tobin Mac | [8.8/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-144) · official |
