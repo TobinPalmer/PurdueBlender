@@ -1,0 +1,122 @@
+{
+  "method": "photo-v1",
+  "reviewer": "Codex",
+  "date": "2026-12-14",
+  "asset_sha256": "ef976b602846ea1131ac3aa0e19a04df21c29447890e09862bf639c03a66e869",
+  "revision_hashes": [
+    "4bcc1080ed4340bc690731563a69f73df981ec5e7ef205fcdd943180d5ecc91b",
+    "1912d3d3551b842f6c713268ad7ee8c21a2127094d61b3708fb5233ff0316a8b",
+    "f06837b5e9a507fafa12b8ea70be1ee6843508393bc576ed1c79da1df9573fd1",
+    "9b39fc23429825708595b85772edad2bc9f0732fa074174173f10fad2b8ea442",
+    "c102a9c883974228d44f143bfd16e6728ea0daabc657328697fbec44d10a2bde",
+    "ef976b602846ea1131ac3aa0e19a04df21c29447890e09862bf639c03a66e869"
+  ],
+  "previous_provisional_scores": [
+    7.3,
+    7.2
+  ],
+  "exterior": 7.7,
+  "interior": 7.6,
+  "status": "provisional",
+  "accepted": false,
+  "criteria": {
+    "Exterior": {
+      "Openings": {
+        "points": 2.35,
+        "possible": 3,
+        "finding": "The dog run photo shows tall paired lights and distinct window groups. The model repeats a single module too often."
+      },
+      "Entrances": {
+        "points": 1.7,
+        "possible": 2.5,
+        "finding": "The garden link is glazed and there are two entries. The canopy shape and west emergency entrance are inferred."
+      },
+      "Proportions and roof": {
+        "points": 1.8,
+        "possible": 2,
+        "finding": "Four red roof sections and low links follow the aerial. Eaves and plant screens have approximate heights."
+      },
+      "Materials": {
+        "points": 1.15,
+        "possible": 1.5,
+        "finding": "Brick color and sill depth are present. Masonry bonds and alternating trim are missing."
+      },
+      "Elevation consistency": {
+        "points": 0.7,
+        "possible": 1,
+        "finding": "The wing sequence reads across opposing views. The service elevations lack distinctive details."
+      }
+    },
+    "Interior": {
+      "Layout": {
+        "points": 2.1,
+        "possible": 3,
+        "finding": "Two floors and a return stair connect exam and upper areas. The position of the stair and room sequence are estimated."
+      },
+      "Distinctive rooms": {
+        "points": 2.05,
+        "possible": 2.5,
+        "finding": "The 16 exam rooms and 11 upper suites follow published counts. The pool is visible, but the treadmill and full feline waiting suite are missing."
+      },
+      "Furniture": {
+        "points": 1.6,
+        "possible": 2,
+        "finding": "Exam tables, monitors, purple seating and kennels correspond to the tour. Casework and mobile equipment are simplified."
+      },
+      "Finishes and lighting": {
+        "points": 1.15,
+        "possible": 1.5,
+        "finding": "Pendant lighting and the pale reception surround are present. Ceiling tone and flooring differ from the tour."
+      },
+      "Walkthrough": {
+        "points": 0.7,
+        "possible": 1,
+        "finding": "The two exam rows and upstairs passage are continuous. Some specialist rooms lack transition areas."
+      }
+    }
+  },
+  "views": [
+    "exterior.jpg",
+    "cutaway.jpg",
+    "reverse.jpg",
+    "front.jpg",
+    "back.jpg",
+    "left.jpg",
+    "right.jpg",
+    "roof.jpg",
+    "lower.jpg",
+    "entry.jpg",
+    "reception.jpg",
+    "ward.jpg",
+    "room.jpg",
+    "equipment.jpg",
+    "circulation.jpg",
+    "treatment.jpg",
+    "specialty.jpg"
+  ],
+  "sources": [
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675257.727003954,4927000.894291388,-9675063.727003954,4927194.894291388&bboxSR=3857&imageSR=3857&size=500,500&format=jpg&f=image",
+    "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D691&outFields=*&outSR=4326&f=json",
+    "https://www.pepperconstruction.com/annualreview22/purdue-university-veterinary-hospital",
+    "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=1",
+    "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=15",
+    "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=11",
+    "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=13",
+    "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=41",
+    "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=4",
+    "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=3",
+    "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=16",
+    "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=6",
+    "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=8",
+    "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=12",
+    "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=40",
+    "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=5",
+    "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=17",
+    "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=7",
+    "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=9",
+    "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=14",
+    "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=10",
+    "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=18"
+  ],
+  "limitations": "The first pass blocked several links with exterior panels. The second pass opened passages, added stairs and lined the rooms. The third moved the emergency canopy off the common wall. The fourth added corridor trim, reception framing and lettering. The fifth pass varied the window groups, added a rehabilitation pool and storage, and revised reception and corridor finishes. The sixth pass separated imaging and rehabilitation spaces. The stair and west entrance still need measured plans."
+}

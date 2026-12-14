@@ -1,0 +1,24 @@
+{
+  "sha256": "ef976b602846ea1131ac3aa0e19a04df21c29447890e09862bf639c03a66e869",
+  "blender": "5.3.1",
+  "objects": 14,
+  "vertices": 103436,
+  "bounds": [
+    [
+      -43.6312,
+      -57.3019,
+      0.0
+    ],
+    [
+      43.5507,
+      57.0312,
+      11.59
+    ]
+  ],
+  "external_libraries": 0,
+  "collection": "Asset_purdue_brunner_small_animal_hospital",
+  "mesh_validation": "passed",
+  "official_grade": null,
+  "outline_max_vertex_error_m": 7.099796723144661e-05,
+  "slab_iou_percent": 100.0
+}

@@ -1,0 +1,24 @@
+{
+  "sha256": "25ca4d6b33eb025c5ec42c0ac112ee0284c19ac6d7fa6770667ddffda8d314d3",
+  "blender": "5.3.1",
+  "objects": 11,
+  "vertices": 55356,
+  "bounds": [
+    [
+      -62.2854,
+      -45.5263,
+      0.0
+    ],
+    [
+      62.2901,
+      45.4862,
+      9.47
+    ]
+  ],
+  "external_libraries": 0,
+  "collection": "Asset_purdue_brunner_equine_hospital",
+  "mesh_validation": "passed",
+  "official_grade": null,
+  "outline_max_vertex_error_m": 6.6507840988848e-05,
+  "slab_iou_percent": 100.0
+}
