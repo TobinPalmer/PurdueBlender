@@ -1112,6 +1112,301 @@ elif rank == "164":
         for j in range(1,6):
             box(0,y,.52+j*.505,.444,.444,.012,"steel")
     box(-.645,0,3.664,.035,12.73,.036,"coal")
+elif rank == "66":
+    # The parcel record identifies three residential units. The east wing
+    # has its own entrance. Keep the desk and window hardware unit-local.
+    for x,y,a in [(312,146.08,0),(318,146.08,0),(313,153.05,180),
+                  (318.7,153.05,180),(321.65,151.5,90)]:
+        frame(x,y,a)
+        box(0,-.119,2.249,1.383,.103,.084,"cream")
+        box(0,-.147,.879,1.367,.225,.066,"cream")
+        box(0,.127,2.111,1.115,.079,.077,"cream")
+        for k in range(9):
+            box(0,.133,2.058-.039*k,1.024,.045,.015,"paper")
+        for u in (-.4,.4):
+            box(u,.155,1.926,.008,.009,.365,"oak")
+        for u in (-.628,.628):
+            box(u,-.112,1.559,.078,.068,1.312,"cream")
+    frame(321.65,149.4,90)
+    box(0,-.144,2.318,1.33,.173,.096,"cream")
+    box(0,-.159,.172,1.203,.238,.051,"steel")
+    box(.324,-.123,1.158,.091,.062,.239,"gold")
+    box(.278,-.169,1.156,.146,.045,.028,"coal")
+    frame()
+    lamp(314.672,151.986,1.243)
+    box(314.159,151.976,1.043,.391,.254,.034,"steel")
+    box(314.159,152.084,1.175,.393,.024,.259,"coal")
+    box(314.159,152.069,1.175,.367,.009,.235,"navy")
+    box(314.159,151.977,1.062,.348,.128,.009,"coal")
+    for j in range(5):
+        x=305.69+j*.164
+        box(x,155.983,1.927,.137,.14,.23,("teal","cream","navy")[j%3],radius=.009)
+        box(x,155.983,2.057,.148,.15,.03,"walnut")
+        box(x,155.909,1.928,.089,.009,.058,"paper")
+    # Grant Street assessor record S13 includes a full basement under the
+    # original house only. Partitions are a reconstruction of the room count.
+    palette.update(sand="b5ac98", linen="eee5cb")
+    bpy.data.objects.remove(bpy.data.objects["main foundation"],do_unlink=True)
+    def wall(x0,x1,y0,y1,z0,z1,c="cream"):
+        box((x0+x1)/2,(y0+y1)/2,(z0+z1)/2,x1-x0,y1-y0,z1-z0,c)
+    floor=-1.77
+    wall(295,309,147.88,156.42,-1.94,floor,"sand")
+    wall(295,309,147.88,148.09,floor,.8)
+    for x in (295,308.79):
+        wall(x,x+.21,148.09,156.42,floor,.8)
+    for x0,x1 in [(295.21,302.34),(303.94,308.79)]:
+        wall(x0,x1,156.22,156.42,floor,.8)
+    for x in (302.23,303.94):
+        wall(x,x+.11,156.42,158.79,floor,.08)
+    for j in range(10):
+        wall(302.34,303.94,156.42+j*.237,156.657+j*.237,floor,floor+.18*(j+1),"steel")
+    for x in (299.06,305.07):
+        for a,b in [(148.09,151.06),(152.02,156.22)]:
+            wall(x,x+.12,a,b,floor,.79)
+        wall(x,x+.12,151.06,152.02,.35,.79)
+        for y in (151.04,152.04):
+            box(x+.06,y,-.7,.174,.066,2.14,"oak")
+    for x,sign in ((295.95,1),(308.02,-1)):
+        box(x,149.63,floor+.228,1.28,2.12,.456,"walnut")
+        box(x,149.63,floor+.554,1.31,2.127,.204,"paper",radius=.055)
+        box(x,149.945,floor+.678,1.329,1.55,.073,"navy",radius=.035)
+        box(x,148.867,floor+.715,.953,.427,.16,"linen",radius=.075)
+        x1=x+sign*1.31
+        box(x1,148.906,floor+.293,.53,.548,.586,"oak")
+        lamp(x1,148.906,floor+.586)
+        box(x,151.824,floor+.77,.616,1.51,.065,"oak")
+        for dy in (-.675,.675):
+            box(x,151.824+dy,floor+.37,.57,.055,.74,"walnut")
+        journal(x,151.92,floor+.803,"rust",14)
+        box(x+sign*.697,151.88,floor+.226,.448,.445,.452,"teal",radius=.024)
+        box(x+sign*.898,151.88,floor+.641,.051,.445,.408,"teal")
+        box(x+sign*1.18,150.44,.734,.96,.49,.104,"paper")
+    def washroom(x,y,z):
+        box(x,y+.48,z+.044,1.17,.895,.088,"paper")
+        box(x,y+.888,z+1.65,.16,.073,.16,"steel")
+        box(x,y+.064,z+.95,1.12,.027,1.78,"sky")
+        box(x,y+2.639,z+.426,1.07,.57,.852,"oak")
+        box(x,y+2.639,z+.88,1.14,.601,.057,"paper")
+        box(x,y+2.591,z+.916,.52,.301,.026,"steel")
+        box(x,y+2.88,z+1.51,.792,.051,.86,"steel")
+        box(x+.34,y+1.637,z+.426,.212,.505,.852,"paper",radius=.046)
+        box(x+.019,y+1.637,z+.222,.531,.441,.444,"paper",radius=.092)
+    for x in (297.58,306.61):
+        wall(x-.72,x+.72,153.18,153.3,floor,.79)
+        for x1 in (x-.72,x+.62):
+            for a,b in [(153.3,154.29),(155.21,156.22)]:
+                wall(x1,x1+.10,a,b,floor,.79)
+            wall(x1,x1+.10,154.29,155.21,.35,.79)
+        wall(x+.62,x+.72,154.29,155.21,floor,.35)
+        washroom(x,153.3,floor)
+    for a,b in [(148.09,149.15),(150.13,151.26)]:
+        wall(307.404,307.51,a,b,.87,3.55)
+    wall(307.404,307.51,149.15,150.13,3.04,3.55)
+    wall(307.404,308.85,151.26,151.37,.87,3.55)
+    washroom(308.15,148.155,.87)
+    for x in (300,301,304.28):
+        box(x,148.6,floor+.47,.882,.798,.94,"paper")
+        box(x,149.003,floor+.47,.604,.027,.537,"steel")
+        box(x,149.022,floor+.47,.47,.017,.415,"navy")
+    for y in (149.48,152.32,154.95):
+        box(302,y,.73,1.286,.311,.111,"paper")
+    wall(308.762,308.84,148.07,151.27,.87,3.55)
+    for x in (295.95,308.02):
+        box(x,150.15,-1.754,1.89,3.7,.026,"rust")
+        box(x,148.136,-.709,1.493,.076,1.442,"walnut")
+        for j in range(6):
+            box(x-.59+j*.236,148.183,-.693,.211,.033,1.31,"oak")
+        box(x,148.149,-.003,1.284,.03,.456,"walnut")
+        box(x,148.17,-.003,1.195,.026,.397,"paper")
+        box(x,148.19,-.003,.979,.027,.285,"teal")
+    for x in (300,301,304.28):
+        for y in (148.188,148.958):
+            box(x,y,-.919,.765,.023,.084,"steel")
+        for dx in (-.238,-.084,.07):
+            box(x+dx,149.02,-.944,.084,.028,.054,"coal")
+        box(x,148.352,-.137,.972,.471,.77,"oak")
+        for off in (-.231,.231):
+            box(x+off,148.601,-.137,.45,.034,.73,"cream")
+            box(x+off*.26,148.629,-.267,.025,.028,.168,"steel")
+    box(300.5,148.608,-.791,1.965,.95,.064,"cream")
+    for j in range(4):
+        box(300.34,148.648,-.723+j*.073,.536,.39,.07,
+            ("linen","teal")[j%2],radius=.028)
+    for x,y in [(307.51,148.155),(296.94,153.3),(305.97,153.3)]:
+        z=.87 if y<150 else floor
+        box(x+.64,y+2.83,z+1.015,.035,.058,.217,"steel")
+        box(x+.64,y+2.75,z+1.105,.035,.189,.039,"steel")
+elif rank == "160":
+    # Set the well on the end axis of the lap pool, with its own deck.
+    # Keep the surveyed shell and the spectator stand in their original frame.
+    palette.update(pool="227bbb", tile="deddd7", stripe="bf9537")
+    for o in list(collection.all_objects):
+        n=o.name
+        if n.startswith("AQUA R1 | dive pool"):
+            o.matrix_world=(Matrix.Translation((0,-36.8,0)) @
+                            Matrix.Rotation(math.pi/2,4,"Z") @
+                            Matrix.Translation((21,0,0)) @ o.matrix_world)
+        elif (n.startswith("AQUA R1") and any(k in n for k in
+              ("south_end deck","dive lane","dive platform","diving platform",
+               "m platform","springboard"))) or "schematic lane starting block" in n:
+            bpy.data.objects.remove(o,do_unlink=True)
+        elif "linear LED high-bay diffuser 2-1" in n:
+            o.location.x+=5.5
+    box(-21,0,.19,14,23.8,.10,"tile")
+    for x in (-20.94,20.94):
+        box(x,-38.125,.19,18.08,26.25,.1,"tile")
+    for y,length in [(-27.4,4.8),(-47.525,7.45)]:
+        box(0,y,.19,23.8,length,.10,"tile")
+    # Tiled overflow lips, dark lane lines, alternating race floats.
+    for x in (-11.81,11.81):
+        box(x,-36.8,.245,.18,14,.033,"steel")
+    for y in (-43.73,-29.87):
+        box(0,y,.245,23.62,.14,.033,"steel")
+    for k in range(9):
+        x=(k-4)*3.0375
+        for j in range(50):
+            mat="gold" if (j%4<2) else "coal"
+            box(x,j-24.5,.255,.108,.966,.092,mat)
+        if k==8:
+            continue
+        x+=1.51875
+        for sign in (-1,1):
+            y=sign*25.42
+            box(x,y,.516,.38,.48,.56,"steel")
+            box(x,y,.818,.706,.826,.074,"paper")
+            box(x,y,.867,.676,.784,.033,"pool")
+            box(x,y+.297*sign,.92,.55,.114,.12,"navy")
+            box(x,y-.239*sign,.557,.271,.023,.14,"navy")
+    # Tower landings, offset cantilevers, guardrails and rear stair flights.
+    for x in (-1.95,1.95):
+        box(x,-45.42,5.16,.39,1.64,9.84,"cream")
+    base=.24
+    for i,(height,x,reach) in enumerate([(1,-1.5,2.65),(3,1.51,3.4),(5,-1.41,4.2),(7.5,1.25,4.7),(10,0,5.37)]):
+        z=height+.2
+        box(0,-45.535,z-.118,4.6,2.32,.236,"cream")
+        box(x,-44.38+reach/2,z-.127,1.62,reach,.254,"cream")
+        box(x,-44.38+reach/2,z+.008,1.553,reach,.021,"steel")
+        for side in (-1,1):
+            for dy in (-46.49,-45.64,-44.63):
+                box(side*2.205,dy,z+.49,.05,.05,1,"steel")
+            for h in (.28,.56,.79,1):
+                box(side*2.205,-45.56,z+h,.052,2.086,.045,"steel")
+        steps=round((z-base)/.177)
+        for j in range(steps):
+            dx=(j+.5)/steps
+            u=(-1.77+3.54*dx)*(-1)**i
+            v=base+(z-base)*(j+1)/steps
+            box(u,-47.26,v-.074,3.55/steps,1.22,.148,"steel")
+            if j%2==0:
+                box(u,-47.846,v+.498,.041,.041,1,"cream")
+        box(0,-47.846,(z+base)/2+1.095,math.hypot(3.54,z-base),.061,.061,
+            "cream",tilt=(-1)**(i+1)*math.degrees(math.atan2(z-base,3.54)))
+        for side in (-1,1):
+            box(2.043*side,-47.257,z-.09,.56,1.266,.18,"cream")
+        base=z
+    for x,z in [(-7,1.22),(-4.7,3.22),(4.7,3.22),(7,1.22)]:
+        box(x,-44.62,.24+(z-.24)/2,.54,.72,z-.24,"steel")
+        box(x,-42.91,z,.575,4.39,.094,"teal")
+    # Open steel webs below the roof, with longitudinal bracing.
+    for y in (-32.801,-16.401,0,16.401,32.801):
+        box(0,y,8.15,56,.161,.16,"paper")
+        for j in range(28):
+            x=-27+2*j
+            h=1.04+.087*(27-abs(x))
+            box(x,y,8.15+h/2,math.hypot(2,h),.128,.131,"paper",
+                tilt=(-1)**j*math.degrees(math.atan2(h,2)))
+            if j%2==0:
+                box(x-1,y,8.15+h/2,.088,.12,h,"steel")
+    for x in (-27,-14,0,14,27):
+        box(x,0,8.164,.14,65.71,.161,"paper")
+    # North entrance framing, hardware and the previously disconnected canopy.
+    for x in (-4.7,4.7):
+        box(x,51.61,3.047,.187,.17,.249,"steel")
+        box(x,51.61,.3,.29,.24,.154,"steel")
+    for x in (-2.35,-.78,.78,2.35):
+        box(x,49.962,1.14,1.42,.068,.071,"steel")
+        box(x,49.973,.404,1.42,.074,.228,"coal")
+        box(x+.483,50.029,1.41,.041,.08,.604,"steel")
+    for k in range(13):
+        box(-5.1+.85*k,50.61,3.138,.043,2.07,.059,"steel")
+    # Acoustic wall lining and the Purdue color bands behind the well.
+    for side in (-1,1):
+        for j in range(6):
+            x=side*(2.15+j*4.29)
+            y=-48.23 if side<0 else -47.99
+            box(x,y,4.64,4.27,.132,8.8,"tile")
+            for z,h,c in [(2.51,.87,"stripe"),(3.08,.27,"coal"),(3.33,.123,"stripe")]:
+                box(x,y+.082,z,4.27,.042,h,c)
+            box(x+side*2.07,y+.1,4.65,.144,.15,8.82,"paper")
+    for k in range(13):
+        y=-40.8+k*6.8
+        x=-28.06
+        box(x,y,4.7,.125,6.78,8.91,"tile")
+        box(x+.076,y,2.64,.057,6.78,.882,"stripe")
+        box(x+.076,y,3.242,.057,6.78,.276,"coal")
+        box(x+.138,y-3.32,4.7,.27,.176,8.91,"paper")
+    for side in (-1,1):
+        for x,z in [(4.7,3.22),(7,1.22)]:
+            u=side*x
+            steps=round((z-.24)/.18)
+            for j in range(steps):
+                box(u+side*(.436+j*.23),-44.71,z-.18-j*(z-.24)/steps,.235,.773,.213,"steel")
+            for s in (-1,1):
+                for j in range(0,steps,3):
+                    box(u+side*(.436+j*.23),-44.71+s*.367,z+.34-j*(z-.24)/steps,.04,.04,.857,"cream")
+                box(u+side*(.436+(steps-1)*.115),-44.71+s*.367,
+                    z+.77-(z-.24)*(steps-1)/(2*steps),
+                    math.hypot(.23,(z-.24)/steps)*steps,.044,.045,"paper",
+                    tilt=side*math.degrees(math.atan2((z-.24)/steps,.23)))
+    # Glazing stops and perimeter caps on the ribbon windows.
+    for o in collection.all_objects:
+        if not o.name.startswith("AQUA | facade bay") or "glazing" not in o.name:
+            continue
+        pts=[o.matrix_world@Vector(p) for p in o.bound_box]
+        axis=max((q-pts[0] for q in pts[1:]),key=lambda v:v.xy.length)
+        if axis.xy.length<2:
+            continue
+        center=sum(pts,Vector())/8
+        frame(center.x,center.y,math.degrees(math.atan2(axis.y,axis.x)))
+        w=axis.xy.length
+        for z in (3.55,5.35):
+            box(0,0,z,w,.258,.085,"steel")
+        for x in (-w*.25,w*.25):
+            box(x,0,4.45,.058,.19,1.8,"coal")
+    frame()
+    # Landing and flanking cheek walls fill the grade change at the entry.
+    box(0,51.51,.055,10.66,.884,.49,"tile")
+    for j in range(3):
+        box(0,52.22+.54*j,.02-.075*j,10.66,.54,.46-.15*j,"tile")
+    for side in (-1,1):
+        box(side*4.7,51.62,.332,.31,.27,.074,"steel")
+        box(side*5.42,52.352,.145,.22,2.74,.72,"cream")
+        for k in range(2):
+            x=side*(9+7*k)
+            box(x,-47.62,6.14,5.78,.169,2.47,"coal")
+            for col in range(2):
+                for row in range(7):
+                    box(x-2.4+col*2.72,-47.528,6.95-row*.269,.128,.018,.139,"gold")
+                    for j in range(6):
+                        box(x-2.05+col*2.72+.27*j,-47.528,6.95-row*.269,
+                            .21,.018,.083,"paper" if j<4 else "gold")
+    for j in range(5):
+        x=-27.94
+        box(x,-15+j*7.2,6.25,.206,5.45,3.35,"cream")
+        for k in range(9):
+            box(x+.114,-15+j*7.2,5.05+k*.3,.056,5.16,.059,"steel")
+    for j in range(6):
+        y=-42.5+j*15.5
+        box(-28.03,y,4.71,.39,.43,9.0,"paper")
+    for y in (-20,20):
+        for x in (-13.05,13.05):
+            box(x,y,1.65,.081,.081,2.82,"steel")
+        box(0,y,3.032,26.1,.028,.029,"coal")
+        for k in range(51):
+            x=-12.5+k*.5
+            for part in range(5):
+                box(x,y,2.988-part*.076,.39-.077*part,.021,.077,
+                    ("gold","coal")[k%2])
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

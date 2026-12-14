@@ -29,14 +29,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**30 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
+**31 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
 
 | Owner | Buildings | Graded | Both > 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
 | Tobin | 143 | 143 | 15 | 128 |
 | Rossen | 41 | 41 | 9 | 32 |
-| Tobin Mac | 48 | 48 | 6 | 42 |
-| All buildings | 232 | 232 | 30 | 202 |
+| Tobin Mac | 48 | 48 | 7 | 41 |
+| All buildings | 232 | 232 | 31 | 201 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -109,7 +109,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 63 | [Telecommunications Building (TEL)](modular/buildings/telecommunications_building_tel_8dfaccf.blend) | Tobin | [8.4/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-63) · official |
 | 64 | [Glenwood Cooperative](modular/buildings/massing_house_301841249_f827941.blend) | Rossen | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-64) · official |
 | 65 | [Hansen Life Sciences](modular/buildings/hansen_life_sciences.blend) | Tobin | [9.3/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-65) · official |
-| 66 | [The Moosehead Lounge](modular/buildings/massing_the_moosehead_lounge_f81529e.blend) | Rossen | [7.4/10 ext · 7.5/10 int](audit/campus_photo_review/README.md#rank-66) · official |
+| 66 | [The Moosehead Lounge](modular/buildings/massing_the_moosehead_lounge_f81529e.blend) | Rossen | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/66/443ac8515f5f/README.md) · official |
 | 67 | [Hawkins Hall](modular/buildings/hawkins_hall_282335f.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/67/c871299abbc4/README.md) · official |
 | 68 | [University Book Store](modular/buildings/massing_university_book_store_717bf2c.blend) | Rossen | [9.1/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-68) · official |
 | 69 | [Alpha Xi Delta](modular/buildings/house_301841248_fe939c7.blend) | Tobin | [9.1/10 ext · 7.6/10 int](audit/campus_photo_review/README.md#rank-69) · official |
@@ -203,7 +203,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 157 | [Burton D. Morgan Center for Entrepreneurship](modular/buildings/burton_morgan_center.blend) | Tobin | [9.0/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-157) · official |
 | 158 | [Unitarian Universalist Church of Tippecanoe County](modular/buildings/unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend) | Tobin Mac | [8.3/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-158) · official |
 | 159 | [Purdue Police Department (TERY)](modular/buildings/massing_purdue_police_department_19f467e.blend) | Tobin | [9.0/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-159) · official |
-| 160 | [Morgan J. Burke Boilermaker Aquatic Center](modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend) | Tobin Mac | [8.1/10 ext · 7.4/10 int](audit/campus_photo_review/README.md#rank-160) · official |
+| 160 | [Morgan J. Burke Boilermaker Aquatic Center](modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend) | Tobin Mac | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/160/d520d881bd41/README.md) · official |
 | 161 | [Animal Holding Facility](modular/buildings/massing_animal_holding_facility_4733f46.blend) | Tobin | [8.0/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-161) · official |
 | 162 | [Smalley Center](modular/buildings/smalley_center_1902608.blend) | Tobin Mac | [8.1/10 ext · 7.9/10 int](audit/campus_photo_review/README.md#rank-162) · official |
 | 163 | [First Street Towers, East (FSTE)](modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend) | Tobin | [9.0/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-163) · official |

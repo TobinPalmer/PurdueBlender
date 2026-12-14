@@ -19,7 +19,7 @@ digest = hashlib.sha256(library.read_bytes()).hexdigest()
 bpy.ops.wm.open_mainfile(filepath=str(library), load_ui=False, use_scripts=False)
 scene = bpy.context.scene
 for obj in scene.objects:
-    if obj.name == 'AEPi_Preview_Ground':
+    if obj.name in {'AEPi_Preview_Ground', 'AQUA R2 | preview ground plane'}:
         obj.hide_render = True
 corners = [o.matrix_world @ v.co for o in scene.objects if o.type == 'MESH' and not o.hide_render
            for v in o.data.vertices]

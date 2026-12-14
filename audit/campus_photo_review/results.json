@@ -1447,14 +1447,18 @@
   "modular/buildings/massing_the_moosehead_lounge_f81529e.blend": {
     "rank": 66,
     "name": "The Moosehead Lounge",
-    "asset_sha256": "9b4ce1b1f0bbb574a40b26fc2a7f78ea0301260cedd1ca739cb0f1808e2af27d",
-    "exterior": 7.4,
-    "interior": 7.5,
+    "asset_sha256": "443ac8515f5f7bee673576a755db1626c5ba791ae3f24d391575c16f14ab7f9f",
+    "exterior": 9.1,
+    "interior": 8.5,
     "status": "official",
-    "finding": "Porch and detached wing need direct street evidence. The brick photo is neighborhood context. Residential furnishings lack venue-specific support.",
+    "finding": "The measured main gable, cross dormers, lower east roof and bulkhead match the orthophoto and lidar evidence. The wing close-up resolves new jambs, sills, blind slats and entrance hardware. The porch dimensions are better documented than its individual braces and lights. The parcel file identifies three residential units. The wing study, upper beds, kitchen and new lower rooms reflect that use. The revised count of eight sleeping spaces and four bathrooms follows S13. The formerly solid base now contains the documented basement, with storage and laundry equipment. The assessor establishes totals. No unit plan or direct interior photography confirms the reconstructed lower bedrooms or private circulation. S15 shows neighboring finishes only. The new basement extends below the original grade datum. Further interior evidence is needed.",
     "previous": "[9.1/10 ext · 9.01/10 int (solo)](audit/grade9/66.md) · [Earlier review](audit/massing_the_moosehead_lounge_f81529e/second_pass/review_r02/result.json)",
     "views": [
-      "audit/grade9/66.jpg"
+      "audit/campus_photo_review/revisions/66/443ac8515f5f/views_1.jpg",
+      "audit/campus_photo_review/revisions/66/443ac8515f5f/views_2.jpg",
+      "audit/campus_photo_review/revisions/66/443ac8515f5f/views_3.jpg",
+      "audit/campus_photo_review/revisions/66/443ac8515f5f/views_4.jpg",
+      "audit/campus_photo_review/revisions/66/443ac8515f5f/section.jpg"
     ],
     "references": [
       "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s15_weida_lutz_chauncey_interior_palette.jpg",
@@ -1462,8 +1466,12 @@
       "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s08_weida_442_grant_context.jpg",
       "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s16_south_gable_glazing_and_slab_clearance.jpg",
       "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/ref04_multiyear_roof_comparison_2005_2025.jpg",
-      "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s12_sanborn_1951_sheet64_434_436_grant.jpg"
-    ]
+      "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s12_sanborn_1951_sheet64_434_436_grant.jpg",
+      "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s02_lidar_3dep_2018_elevation_sections.jpg",
+      "audit/massing_the_moosehead_lounge_f81529e/second_pass/reference_index.json",
+      "https://www.redfin.com/IN/West-Lafayette/434-N-Grant-St-47906/home/140895549"
+    ],
+    "report": "audit/campus_photo_review/revisions/66/443ac8515f5f/README.md"
   },
   "modular/buildings/hawkins_hall_282335f.blend": {
     "rank": 67,
@@ -3298,22 +3306,28 @@
   "modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend": {
     "rank": 160,
     "name": "Morgan J. Burke Boilermaker Aquatic Center",
-    "asset_sha256": "132a6905de49bff4df2a17c51d3aec45be8e50cc5cb5d47c904f68f875b00ab5",
-    "exterior": 8.1,
-    "interior": 7.4,
+    "asset_sha256": "d520d881bd41362de24039f6cd81069981872110c2772d33f7f14f1f9e66c5c0",
+    "exterior": 9.1,
+    "interior": 9.2,
     "status": "official",
-    "finding": "Roof footprint and lap lanes read well. Deck views show much less truss and diving structure detail than the pool photos.",
+    "finding": "The opposite views retain the low pitched roof and continuous high glazing around the surveyed perimeter. The entrance now has a stepped landing, supported canopy and framed doors. Glazing stops divide the long bands. Rear service fittings remain simplified. End-on and deck views show the diving well beyond the racing lanes, staggered platforms, rear stairs and paired springboards. White open webs run over the black and gold flags. The grandstand, banners and wall bands correspond to the venue photographs. Scoreboards lack individual event lettering. The end position of the well follows the pool sightline in the photos. The stair dimensions and board offsets are visual estimates. The images document pool areas better than the outer service elevations.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/morgan_j_burke_boilermaker_aquatic_center/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/morgan_j_burke_boilermaker_aquatic_center/)",
     "views": [
-      "audit/campus_photo_review/views/160focus.jpg",
-      "audit/campus_photo_review/views/160alt.jpg"
+      "audit/campus_photo_review/revisions/160/d520d881bd41/views_1.jpg",
+      "audit/campus_photo_review/revisions/160/d520d881bd41/views_2.jpg",
+      "audit/campus_photo_review/revisions/160/d520d881bd41/views_3.jpg",
+      "audit/campus_photo_review/revisions/160/d520d881bd41/views_4.jpg",
+      "audit/campus_photo_review/revisions/160/d520d881bd41/views_5.jpg",
+      "audit/campus_photo_review/revisions/160/d520d881bd41/section.jpg"
     ],
     "references": [
       "https://storage.googleapis.com/purduesports-com-prod/2025/05/16/11RbpZZnXLVzQ9GH9CyOTpHYkJfWMJ35KDVApDeO.jpg",
       "https://pbs.twimg.com/media/Eu6yhcyUYAEPKxY.jpg",
       "audit/morgan_j_burke_boilermaker_aquatic_center/second_pass/sources/aqua_aerial_ortho.jpg",
-      "https://www.arsee-engineers.com/images/project/athletic/Purdue%20Aquatic%20Center.JPG"
-    ]
+      "https://www.arsee-engineers.com/images/project/athletic/Purdue%20Aquatic%20Center.JPG",
+      "https://purduesports.com/facilities/morgan-j-burke-aquatic-center"
+    ],
+    "report": "audit/campus_photo_review/revisions/160/d520d881bd41/README.md"
   },
   "modular/buildings/massing_animal_holding_facility_4733f46.blend": {
     "rank": 161,
