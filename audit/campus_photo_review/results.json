@@ -2516,21 +2516,28 @@
   "modular/buildings/alpha_chi_rho_0cb591a.blend": {
     "rank": 107,
     "name": "Alpha Chi Rho",
-    "asset_sha256": "e8a6f92baaf2979d113aa1e05983b33db4d0f7a28e7b0a9630dee536ab185d59",
-    "exterior": 8.8,
-    "interior": 8.0,
+    "asset_sha256": "07b3a4667290b788088c53d101aef836e527f717a2de834037c031191186eeb3",
+    "exterior": 9.1,
+    "interior": 8.7,
     "status": "official",
-    "finding": "White portico and masonry end are recognizable. Landing and central hall appear sparsely dressed.",
+    "finding": "The south and east street photographs support the shuttered white facade, projecting pediment, large letters above the entrance and red brick tower. The roof view resolves the offset wing. Shrub volumes and siding contrast are still understated. The landing now has a framed chapter display and the lounge tables have reading material and lights. The stair guard, red runner and white spindles remain visible from the upper landing. The study and dorm views show usable furniture arrangements but the wall graphics are interpretive. The street photos establish the exterior far better than the public room decor. Direct photographs of the stair hall and dorm are still needed.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/alpha_chi_rho_0cb591a/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/alpha_chi_rho_0cb591a/)",
     "views": [
-      "audit/campus_photo_review/views/107.jpg"
+      "audit/campus_photo_review/revisions/107/07b3a4667290/views_1.jpg",
+      "audit/campus_photo_review/revisions/107/07b3a4667290/views_2.jpg",
+      "audit/campus_photo_review/revisions/107/07b3a4667290/views_3.jpg",
+      "audit/campus_photo_review/revisions/107/07b3a4667290/views_4.jpg",
+      "audit/campus_photo_review/revisions/107/07b3a4667290/section.jpg"
     ],
     "references": [
       "audit/alpha_chi_rho_0cb591a/second_pass/sources/sv_01_east_front_russell.jpg",
       "audit/alpha_chi_rho_0cb591a/second_pass/sources/sv_02_east_portico_close.jpg",
       "audit/alpha_chi_rho_0cb591a/second_pass/sources/sv_06_se_oblique_russell.jpg",
-      "audit/alpha_chi_rho_0cb591a/second_pass/sources/sv_07_south_east_russell.jpg"
-    ]
+      "audit/alpha_chi_rho_0cb591a/second_pass/sources/sv_07_south_east_russell.jpg",
+      "audit/alpha_chi_rho_0cb591a/second_pass/sources/esri_z20_axp_aerial.jpg",
+      "audit/alpha_chi_rho_0cb591a/second_pass/sources/sv_05_nw_corner_first_st.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/107/07b3a4667290/README.md"
   },
   "modular/buildings/massing_house_301841252_e4f8f05.blend": {
     "rank": 108,

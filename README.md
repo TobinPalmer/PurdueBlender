@@ -150,7 +150,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 104 | [Alpha Tau Omega](modular/buildings/massing_house_301840870_c45a5f4.blend) | Tobin | [8.3/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-104) · official |
 | 105 | [Horticulture Building](modular/buildings/horticulture_building.blend) | Tobin | [9.1/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-105) · official |
 | 106 | [Life Science Plant and Soils Laboratory](modular/buildings/life_science_plant_and_soils_laboratory.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/106/df41375d97e6/README.md) · official |
-| 107 | [Alpha Chi Rho](modular/buildings/alpha_chi_rho_0cb591a.blend) | Tobin | [8.8/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-107) · official |
+| 107 | [Alpha Chi Rho](modular/buildings/alpha_chi_rho_0cb591a.blend) | Tobin | [9.1/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/107/07b3a4667290/README.md) · official |
 | 108 | [Pi Kappa Alpha (Pike)](modular/buildings/massing_house_301841252_e4f8f05.blend) | Tobin | [8.9/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-108) · official |
 | 109 | [FarmHouse Fraternity, Purdue Chapter](modular/buildings/farmhouse_fraternity_purdue_chapter_0b8908b.blend) | Tobin | [9.1/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-109) · official |
 | 110 | [Winifred Parker Hall](modular/buildings/winifred_parker_hall.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/110/def68494bbc0/README.md) · official |

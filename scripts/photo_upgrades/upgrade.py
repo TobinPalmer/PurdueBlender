@@ -3374,6 +3374,37 @@ elif rank == "101":
         box(x+.114,y,1.069,.09,.09,.013,"paper",radius=.006)
         box(x+.114,y,1.121,.009,.009,.096,"rust")
         box(x-.058,y,.941,.154,.127,.122,"gold",radius=.025)
+elif rank == "107":
+    frame(-490,-260,-.4005)
+    # Framed chapter colors on the side and end walls of the top landing.
+    for j in range(3):
+        y=3.32+j*1.68
+        box(5.508,y,8.416,.039,1.10,.864,"walnut",radius=.01)
+        box(5.482,y,8.416,.015,1.03,.794,"cream")
+        for k in range(3):
+            z=8.38+.067*math.cos(2*k+j)
+            box(5.469,y+(k-1)*.276,z,.014,.24,.376,("rust","navy","moss")[(j+k)%3])
+            box(5.459,y+(k-1)*.276,z+.05,.009,.20,.019,"gold")
+        box(5.461,y,8.13,.011,.53,.042,"gold")
+    for j in range(2):
+        x=3.27+1.39*j
+        box(x,9.591,8.31,1.14,.049,1.069,"walnut")
+        box(x,9.556,8.31,1.056,.032,.984,"cream")
+        box(x,9.53,8.31,.948,.026,.874,"rust")
+        key="Chapter landing "+str(j)
+        if key in collection.objects:
+            bpy.data.objects.remove(collection.objects[key],do_unlink=True)
+        data=bpy.data.curves.new(key,"FONT")
+        data.body,data.size,data.align_x,data.extrude=("ΑΧΡ","PURDUE")[j],(.32,.174)[j],"CENTER",.007
+        data.materials.append(mesh.materials[finish_slot("gold")])
+        ob=bpy.data.objects.new(key,data)
+        collection.objects.link(ob)
+        ob.matrix_world=pose @ Matrix.Translation((x,9.504,8.218)) @ Matrix.Rotation(math.pi/2,4,'X')
+    for x,y,z in ((-8.88,-.86,1.11),(7.46,6.59,1.11),(7.97,3.57,4.19)):
+        journal(x,y,z,"navy",8)
+        journal(x,y,z+.031,"rust",-6)
+    lamp(-8.98,.374,1.23)
+    lamp(7.45,7.6,4.458)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
