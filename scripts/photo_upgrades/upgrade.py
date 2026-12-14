@@ -20,7 +20,8 @@ entry = next(a for a in json.loads(Path("modular/manifest.json").read_text())["a
 bpy.ops.wm.open_mainfile(filepath=str(Path(source).resolve()), use_scripts=False)
 collection = bpy.data.collections[entry["collection"]]
 name = "Photographic revision " + rank
-if name in collection.objects:
+already_revised = name in collection.objects
+if already_revised:
     bpy.data.objects.remove(collection.objects[name], do_unlink=True)
 
 palette = dict(cream="f2ebdc", paper="fcfaf3", oak="ad7048", walnut="624531",
@@ -5251,6 +5252,67 @@ elif rank=="186":
     for j in range(6):
         box(10.93+.048*math.sin(j*2.1),39.6+.052*math.cos(j*2.1),1.214,
             .049,.049,.049,("paper","gold","navy","rust","coal","teal")[j],radius=.022)
+elif rank=="21":
+    frame(-105.105555492,139.662375981,40.106509196)
+    # Follow each actual riser. The photographed upholstery wraps over the nose.
+    palette.update(plum="643c83",lagoon="007579",lapis="154b91",graphite="363037",birch="bc874f")
+    for i,colors in enumerate((("lagoon","plum"),("lapis","graphite"),("plum","lagoon"),
+                                ("graphite","lapis"),("lagoon","plum"))):
+        y,z=18.6+1.05*i,.9+.45*i
+        for j,x in enumerate((16.65+.3*i,19.55+.3*i)):
+            color=colors[j]
+            box(x,y+.266,z+.113,1.641,.607,.053,color,radius=.022)
+            box(x,y+.006,z+.003,1.642,.128,.247,color,radius=.03)
+        start=15.2+.3*i
+        for j in range(1,4):
+            box((start+22.35)/2,y-.003,z-.109*j,22.35-start,.007,.008,"birch")
+        for j in range(4):
+            box((start+22.35)/2,y+.604+.12*j,z+.002,22.35-start,.009,.005,"birch")
+        # Short return seats at the aisle end of the lower tiers.
+        if i<3:
+            box(21.774,y+.314,z+.07,.957,.57,.138,("graphite","plum","lapis")[i],-6,radius=.04)
+    for j in range(13):
+        box(23.25,18.614+.446*j,.624+.173*j,1.689,.026,.012,"birch")
+    for x in (19.25,20.13,21.02,21.91,22.8):
+        box(x,24.191,11.147,.849,.42,.777,"oak")
+        box(x,23.972,11.146,.79,.035,.735,"birch")
+        box(x,23.949,10.869,.206,.019,.022,"steel")
+    box(21,23.994,10.746,4.387,.102,.029,"cream")
+    for x in (19.41,19.63,19.85):
+        box(x,24.32,10.186,.166,.178,.247,"paper",radius=.026)
+        box(x,24.32,10.329,.177,.183,.044,"walnut",radius=.012)
+    for x in (20.25,22.44):
+        journal(x,22.163,10.161,"navy",8)
+    # Project the left ends of the five seat rows towards the lobby, keeping
+    # the aisle edge fixed. Move the fabric and nosing with each tread.
+    def seating_point(p):
+        x,y,z=p
+        if 15.1<x<22.35 and 18.4<y<23.9 and z<2.96:
+            p.y-=max(0,22.35-x)*.169
+        return p
+    for obj in collection.all_objects:
+        if already_revised or not obj.name.startswith("DSAI_IntAtrium_") or obj.name.split("_")[-1] not in (
+                "Oak","PurpleFabric","TealFabric","CharcoalFabric","RoyalBlue"):
+            continue
+        local=pose.inverted() @ obj.matrix_world
+        undo=local.inverted()
+        for v in obj.data.vertices:
+            p=local @ v.co
+            if 15.1<p.x<22.35 and 18.4<p.y<23.9 and p.z<2.96:
+                v.co=undo @ seating_point(p)
+        obj.data.update()
+    for v in bm.verts:
+        v.co=pose @ seating_point(pose.inverted() @ v.co)
+    # Fine joints in the limestone piers on the long street elevation.
+    palette["mortar_joint"]="92887a"
+    for y in (.38,7.82,30.58,38.04):
+        for j in range(1,20):
+            z=.48+.568*j
+            if 8.31<z<9.4:
+                continue
+            box(-.382,y,z,.012,.87,.018,"mortar_joint")
+            for side in (-1,1):
+                box(-.19,y+side*.441,z,.38,.01,.018,"mortar_joint")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
