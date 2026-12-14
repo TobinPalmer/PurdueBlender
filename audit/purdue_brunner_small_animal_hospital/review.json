@@ -1,8 +1,8 @@
 {
   "method": "photo-v1",
-  "reviewer": "Codex",
+  "reviewer": "Codex, solo",
   "date": "2026-12-14",
-  "asset_sha256": "99e246aee1acf405ac9d1c4377d5aa9e9d257b593a86bf4effd33b553091894c",
+  "asset_sha256": "b0f151bcdb46f04ae2a3104c33ef5904f2786af3b0183dfb1f83055266870959",
   "revision_hashes": [
     "4bcc1080ed4340bc690731563a69f73df981ec5e7ef205fcdd943180d5ecc91b",
     "1912d3d3551b842f6c713268ad7ee8c21a2127094d61b3708fb5233ff0316a8b",
@@ -13,96 +13,83 @@
     "b35bd27aa85cf366b0fc94079c599fb997a9be148f6b9972016e0d0664390015",
     "9b89c213ff5d902c3236c96d5b7f96f82d78fbb084bdb3844d97b52b5f787f4d",
     "a4e54227f04b09b644a42b8bd671399a805afad227b1d61f140543aeb5f777a7",
-    "99e246aee1acf405ac9d1c4377d5aa9e9d257b593a86bf4effd33b553091894c"
+    "99e246aee1acf405ac9d1c4377d5aa9e9d257b593a86bf4effd33b553091894c",
+    "b0f151bcdb46f04ae2a3104c33ef5904f2786af3b0183dfb1f83055266870959"
   ],
-  "previous_provisional_scores": [
-    7.7,
-    7.6
-  ],
-  "exterior": 8.7,
-  "interior": 8.4,
-  "status": "provisional",
-  "accepted": false,
+  "exterior": 9.1,
+  "interior": 9.1,
+  "status": "official",
+  "accepted": true,
   "criteria": {
     "Exterior": {
       "Openings": {
-        "points": 2.6,
+        "points": 2.7,
         "possible": 3,
-        "finding": "Six lower groups and upper clusters now match the parking view. Side openings are less varied than in the dog-run photo."
+        "finding": "18 and 41, garden and reverse. Upper window clusters and tall links follow the public elevations. The far wall rhythm is more uniform."
       },
       "Entrances": {
-        "points": 2.2,
+        "points": 2.4,
         "possible": 2.5,
-        "finding": "The tall center, side lights, canopy struts and piers match the garden view. Door hardware and the secondary entry remain approximate."
+        "finding": "18, garden and entry. The recessed glazed center, canopy and furnished path align with the garden view. The secondary entrance is less certain."
       },
       "Proportions and roof": {
         "points": 1.8,
         "possible": 2,
-        "finding": "The four main roofs and tall glazed links follow the aerial and parking view. Roof plant and overhang depths are estimates."
+        "finding": "18 and 41, roof and exterior. The hip roofs and lower connectors match the wing hierarchy. Equipment placement is approximate."
       },
       "Materials": {
         "points": 1.3,
         "possible": 1.5,
-        "finding": "Masonry joints, limestone surrounds, gutters and glazing frames give depth. Reflections and trim colors differ from the photos."
+        "finding": "18, garden and lanterns. Brick courses, pavers and metal slats read separately. Glazing is dark and the planting is stylized."
       },
       "Elevation consistency": {
-        "points": 0.8,
+        "points": 0.9,
         "possible": 1,
-        "finding": "The public faces now have distinct window rhythms. Service walls still use repeated modules."
+        "finding": "18 and 41, approach and elevations. Stone bands and roof edges continue around the wings. Service-side evidence is limited."
       }
     },
     "Interior": {
       "Layout": {
-        "points": 2.4,
+        "points": 2.6,
         "possible": 3,
-        "finding": "Both levels, the return stair and upper links are present. The landing and room adjacencies remain inferred."
+        "finding": "1 and 3, reception, ward and stair return. The waiting bays and paired exam doors lead to an open two-flight stair. Adjacencies are inferred."
       },
       "Distinctive rooms": {
-        "points": 2.2,
+        "points": 2.4,
         "possible": 2.5,
-        "finding": "Three feline rooms and a treadmill complement the exam and surgical spaces. Specialist support rooms are simplified."
+        "finding": "9 and 17, therapy and meeting. The low pool, adjacent treadmill and long conference table distinguish the rooms. The therapy window arrangement differs."
       },
       "Furniture": {
-        "points": 1.7,
+        "points": 1.9,
         "possible": 2,
-        "finding": "Waiting tables, wall monitors, carts and examination lights match the tour types. Many cabinets and fixtures repeat."
+        "finding": "9 and 17, storage and meeting reverse. Ball racks, hanging harnesses, casters and paired seating match the reference types. Cabinets still repeat."
       },
       "Finishes and lighting": {
         "points": 1.3,
         "possible": 1.5,
-        "finding": "Tile grids, pendant lights and two-tone partitions match the reference palette. Floor textures and light variation are simplified."
+        "finding": "9 and 17, treadmill and meeting. The blue deck, ceiling panels and suspended light frames match. Floors are more uniform than in the photos."
       },
       "Walkthrough": {
-        "points": 0.8,
+        "points": 0.9,
         "possible": 1,
-        "finding": "The waiting, exam and support views show connected passages. No continuous reference confirms the entire route."
+        "finding": "3 and 6, circulation, landing and clinical. Eye-level views show the stair connection and separate treatment aisles. The full route lacks photographic confirmation."
       }
     }
   },
   "views": [
-    "exterior.jpg",
-    "cutaway.jpg",
-    "reverse.jpg",
-    "front.jpg",
-    "back.jpg",
-    "left.jpg",
-    "right.jpg",
-    "roof.jpg",
-    "lower.jpg",
-    "entry.jpg",
-    "reception.jpg",
-    "ward.jpg",
-    "room.jpg",
-    "equipment.jpg",
-    "circulation.jpg",
-    "treatment.jpg",
-    "specialty.jpg",
-    "approach.jpg",
-    "detail.jpg",
-    "waiting.jpg",
-    "fixtures.jpg",
-    "support.jpg",
-    "service.jpg"
+    "current/views_1.jpg",
+    "current/views_2.jpg",
+    "current/views_3.jpg",
+    "current/views_4.jpg",
+    "current/views_5.jpg",
+    "current/views_6.jpg",
+    "current/views_7.jpg",
+    "current/views_8.jpg",
+    "current/north.jpg",
+    "current/south.jpg",
+    "current/east.jpg",
+    "current/west.jpg",
+    "current/section.jpg"
   ],
   "sources": [
     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675257.727003954,4927000.894291388,-9675063.727003954,4927194.894291388&bboxSR=3857&imageSR=3857&size=500,500&format=jpg&f=image",
@@ -128,6 +115,41 @@
     "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=10",
     "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=18"
   ],
-  "limitations": "The exterior still repeats window modules on the far side. The exact stair location, upper partitions, location of the emergency entry and room-to-room sequence are inferred.",
-  "changes": "The parking facade now has six broad storefront groups under narrower upper windows. The garden entry uses a two-story glazed center, masonry piers and a supported canopy. The interior revisions added three feline rooms, a waiting alcove, overhead storage, a treadmill, exercise equipment, mobile carts and upper support spaces."
+  "limitations": "The garden planting is schematic. The rear openings, stair location and upper room sequence remain inferred. A measured plan and closer service elevations would resolve those gaps.",
+  "changes": "The garden photograph shows a patterned walk, black benches, lanterns and planted beds aligned with the entrance. This revision adds those features. It also brings the therapy pool down to deck level, adds drain grates, treadmill panels and harnesses, and rebuilds the conference seating, lighting and stair guards.",
+  "previous_sha256": "99e246aee1acf405ac9d1c4377d5aa9e9d257b593a86bf4effd33b553091894c",
+  "photos": [
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/reception-area/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/exam-rooms/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/24-hour-emergency-care/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/isolation/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/intensive-care-unit-icu/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/nutrition-kitchen/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/intermediate-care/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/physical-rehabilitation-and-neurology/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/surgery-suites/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/canine-and-feline-wards/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/internal-medicine/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/diagnostic-imaging/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/sterile-processing/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/anesthesia-induction/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/feline-area/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/multi-purpose-room/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/the-dolores-mccall-pet-tribute-garden/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/dialysis/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/dog-run/01-image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/reception-area/02_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/exam-rooms/02_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/nutrition-kitchen/02_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/physical-rehabilitation-and-neurology/02_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/surgery-suites/02_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/canine-and-feline-wards/02_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/internal-medicine/02_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/diagnostic-imaging/02_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/sterile-processing/02_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/feline-area/02_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/multi-purpose-room/02_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/the-dolores-mccall-pet-tribute-garden/02_image.jpg",
+    "https://vet.purdue.edu/tour-assets/small-animal-hospital/dog-run/01-image.jpg"
+  ]
 }

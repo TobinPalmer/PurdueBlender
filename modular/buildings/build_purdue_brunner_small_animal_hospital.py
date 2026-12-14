@@ -473,12 +473,12 @@ for x in [-23,-18,-13,-8,-3,2,7,12]:
         counter(x,y+2.1,0,3.22)
         monitor(x,y+2,1.1)
 group='Rehabilitation | pool and exercise storage'
-box(21.2,-79.74,.29,5.41,3.82,.25,1)
-box(21.2,-79.74,.422,4.98,3.4,.032,17)
+box(21.2,-79.74,.185,5.41,3.82,.063,1)
+box(21.2,-79.74,.219,4.98,3.4,.032,17)
 for k in range(7):
-    box(19.08+k*.69,-79.74,.441,.052,3.26,.012,7)
+    box(19.08+k*.69,-79.74,.24,.052,3.26,.012,7)
 for y in (-81.21,-78.28):
-    for x in (19.17,23.2):cylinder(x,y,.44,.039,.77,9)
+    for x in (19.17,23.2):cylinder(x,y,.215,.039,.99,9)
     box(21.18,y,1.2,4.12,.071,.083,9)
 for j in range(4):
     box(26,-76.92,.55+j*.75,4.6,.92,.08,5)
@@ -534,7 +534,6 @@ for i in range(11):
         cylinder(x+dx,y,7.38,.041,1.12,9)
 for i in range(10):
     box(-5+i*2.12,15,5.3,2.12,2.1,.16,1)
-    for s in [-1,1]:chair(-5+i*2.12,15+1.68*s,4.28)
 group='Upper | ground floor lighting and soffits'
 for x,y,w,d in wings:
     for i in range(int(w/3)):
@@ -666,7 +665,7 @@ box(-9.93,15,6.27,.12,2.14,1.22,2)
 for x in [2.73,8.15,14.99,20.51]:
     for j in range(5):
         y=-4.35-j*6.65
-        cart(x,y,4.31)
+        cart(17.1 if x==14.99 and j==4 else x,y,4.31)
 group='Roof | support room panels'
 tile_grid(-25.83,-88.88,56.4,18.84,8.32)
 tile_grid(-1.96,-63.69,24.66,16.88,8.29)
@@ -680,6 +679,119 @@ for j in range(8):
         box(x,y-2.12,1.42,1.34,.041,.71,14)
         for k in range(3):box(x-.35+k*.37,y-2.09,1.46,.28,.023,.46,7)
 
+
+# Purdue tour 18, garden walk. Keep the paving within the west court.
+group='Garden | basket weave paving, benches and lanterns'
+for c,h in [('leaf','54713e'),('new growth','839652'),('bark','52382c'),('blue flooring','618ab1')]:
+    m=materials[7].copy()
+    m.name=ID+' | '+c
+    rgb=tuple((v/255)**2.2 for v in bytes.fromhex(h))+(1,)
+    m.diffuse_color=rgb
+    next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED').inputs['Base Color'].default_value=rgb
+    materials.append(m)
+box(-12.3,-55.17,.05,18.86,2.54,.1,9)
+for j in range(65):
+    for k in range(10):
+        for m in range(2):
+            q=(j+k)%2
+            box(-21.53+j*.25+q*(m-.5)*.125,-56.29+k*.25+(1-q)*(m-.5)*.125,.108,
+                .244-q*.125,.119+q*.125,.016,(0,15,15,5,15)[(j+3*k+m)%5])
+for s in (-1,1):
+    y=-55.17+2.47*s
+    box(-13.2,y,.043,16.97,2.4,.084,21)
+    for x in (-8,-15.5):
+        box(x,y,.11,2.56,2.36,.056,9)
+        for a in (-.79,.79):
+            cylinder(x+a,y,.136,.064,.44,2)
+            cylinder(x+a,y,.136,.136,.043,2)
+            rail((x+a,y-.29*s,.56),(x+a,y+.29*s,.56),.035,2)
+            rail((x+a,y+.26*s,.56),(x+a,y+.39*s,1.1),.035,2)
+        for j in range(16):
+            v=y+s*(-.26+j*.068 if j<8 else .27+.016*(j-8))
+            z=.59 if j<8 else .63+.065*(j-8)
+            box(x,v,z,2.09,.046,.046,2)
+    for j in range(12):
+        x=-20.88+j*1.38
+        if min(abs(x+8),abs(x+15.5))<1.45:continue
+        for k in range(6):
+            globe(x,y,.34+k*.172,.34-.04*k,19 if k%3 else 20)
+        for t in (-1,1):globe(x+.21,y+t*.71,.26,.2,20)
+    for x in (-6,-13,-18.6):
+        v=y-.81*s
+        cylinder(x,v,.08,.16,.19,2)
+        cylinder(x,v,.26,.071,2.86,2)
+        cylinder(x,v,3.12,.194,.45,11,8)
+        for j in range(8):
+            a=j*math.pi/4
+            cylinder(x+.195*math.cos(a),v+.195*math.sin(a),3.1,.012,.5,2,8)
+        for k in range(4):cylinder(x,v,3.56+.048*k,.25-.058*k,.05,2)
+        cylinder(x,v,3.06,.23,.067,2)
+# The therapy room has a continuous blue floor, flush pool edge, deck drains
+# and a freestanding treadmill with glazed sides (tour stop 9).
+group='Rehabilitation | blue deck and inset drains'
+for x,y,w,d in [(16.8,-79.74,3.4,6.9),(27.53,-79.74,7.65,6.9),
+                (21.1,-77.1,5.22,1.73),(21.1,-82.36,5.22,1.45)]:
+    box(x,y,.192,w,d,.025,22)
+for x in (18.23,24.13):
+    box(x,-79.74,.215,.34,3.73,.026,9)
+    for j in range(64):box(x,-81.51+j*.056,.232,.27,.025,.009,2)
+for s in (-1,1):
+    box(21.13,-82.29+s*.52,.936,3.36,.036,.72,3)
+    for x in (19.43,22.83):
+        for z in (.65,1.18):box(x,-82.29+s*.57,z,.14,.053,.08,9)
+for j in range(4):
+    x=24.14+j*.92
+    box(x,-83.13,1.39,.43,.17,.63,8)
+    for s in (-1,1):box(x+s*.14,-83.03,1.39,.047,.038,.66,2)
+    for z in (1.21,1.56):box(x,-83.02,z,.43,.04,.046,2)
+group='Upper | boardroom supports and presentation wall'
+for j in range(10):
+    x=-5+j*2.12
+    for s in (-1,1):
+        box(x,15+s*.67,4.82,.088,.088,.86,2)
+        box(x,15+s*.67,4.44,.86,.132,.09,2)
+    box(x,15,5.387,.43,.24,.02,2)
+    for s in (-1,1):
+        box(x,15+.64*s,5.393,.32,.24,.025,7)
+        box(x+.24,15+.64*s,5.395,.023,.219,.021,4)
+box(-7.7,15,6.27,.13,8.26,3.86,3)
+box(-7.59,15,6.52,.121,3.31,1.84,2)
+box(-7.51,15,6.52,.046,3.19,1.72,18)
+for j in range(4):
+    x=-3.65+j*5.16
+    for s in (-1,1):
+        box(x,15+s*1.09,7.78,3.9,.071,.072,11)
+        box(x+s*1.91,15,7.78,.071,2.16,.072,11)
+        cylinder(x+s*1.91,15,7.811,.019,.46,9)
+# Facing pairs of rolling chairs with gold cushions, as at tour stop 17.
+for j in range(10):
+    x=-5+j*2.12
+    for side in (-1,1):
+        y=15+side*1.68
+        cylinder(x,y,4.51,.053,.411,2)
+        box(x,y,4.93,.64,.63,.129,4)
+        box(x,y+side*.29,5.29,.64,.095,.71,2)
+        for k in range(5):
+            a=k*math.tau/5
+            u,v=x+.342*math.cos(a),y+.342*math.sin(a)
+            rail((x,y,4.59),(u,v,4.51),.029,2)
+            rail((u,v-.036,4.471),(u,v+.036,4.471),.061,2)
+        for t in (-1,1):
+            cylinder(x+t*.33,y,4.92,.022,.224,2)
+            box(x+t*.33,y,5.15,.059,.38,.058,2)
+group='Rehabilitation | control console'
+box(22.72,-82.29,.82,.112,.12,.688,9)
+box(22.72,-82.29,1.13,.48,.36,.079,2)
+group='Stairs | upper landing and open edges'
+for x,y,w,d in [(10.045,-33.665,.055,6.93),(15.78,-33.665,.055,6.93),
+                (12.92,-37.135,5.8,.055),(11.43,-30.184,2.77,.055),
+                (15.48,-30.184,.61,.055)]:
+    for z in (4.53,4.96,5.49):
+        box(x,y,z,w,d,.067,2 if z>5 else 9)
+    n=math.ceil(max(w,d)/.142)
+    for j in range(n+1):
+        u=j/n-.5
+        box(x+u*w if w>d else x,y+u*d if d>w else y,4.953,.026,.026,1.086,9)
 
 # Object-space running bond for material preview and final rendering.
 m=materials[0]

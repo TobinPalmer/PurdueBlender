@@ -1,8 +1,11 @@
 {
-  "sha256": "99e246aee1acf405ac9d1c4377d5aa9e9d257b593a86bf4effd33b553091894c",
+  "sha256": "b0f151bcdb46f04ae2a3104c33ef5904f2786af3b0183dfb1f83055266870959",
   "blender": "5.3.1",
-  "objects": 26,
-  "vertices": 189668,
+  "objects": 31,
+  "vertices": 239444,
+  "outline_max_vertex_error_m": 5.3947966093944364e-06,
+  "foundation_identical_to_previous": true,
+  "collection": "Asset_purdue_brunner_small_animal_hospital",
   "bounds": [
     [
       -43.6312,
@@ -16,9 +19,10 @@
     ]
   ],
   "external_libraries": 0,
-  "collection": "Asset_purdue_brunner_small_animal_hospital",
   "mesh_validation": "passed",
-  "official_grade": null,
-  "outline_max_vertex_error_m": 7.099796723144661e-05,
+  "official_grade": [
+    9.1,
+    9.1
+  ],
   "slab_iou_percent": 100.0
 }
