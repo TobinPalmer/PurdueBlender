@@ -2526,21 +2526,43 @@
   "modular/buildings/massing_windsor_halls_80aeb51.blend": {
     "rank": 102,
     "name": "Windsor Halls",
-    "asset_sha256": "156f578bdb31fae9452478fcf26acf20cd6e877d33392e2f1a0670754fbc1e70",
-    "exterior": 8.8,
-    "interior": 8.2,
+    "asset_sha256": "0f69d2c98e3e8f85a464f9a776047222607abb20f202bf7d254e473f41a4f6d5",
+    "exterior": 9.3,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Gabled complex and dining stations are distinct. Room shelving is simpler than the shared Windsor examples.",
+    "finding": "The circular Wood approach, tall projecting entrance, repeated brick gables and stepped ends correspond to the Purdue and street photographs. The aerial and cutaway distinguish the residential wings and dining court. Smaller garden openings and service connections are less certain. Purdue shows a patterned plum sofa, yellow chairs and a geometric ceiling. Those details now appear in the Wood parlor. Blue bedding, metal rails and paired wooden hutches follow the room gallery. The model places the desks beside windows rather than against the side wall in the example. The gallery is for the complex. Specific bedroom orientation, the exact wing photographed, lounge fabrics and the arrangement of the other floors remain uncertain.",
     "previous": "[9.04/10 ext · 9.11/10 int (solo)](audit/grade9/102.md) · [Earlier review](audit/massing_windsor_halls_80aeb51/second_pass/review_r06/result.json)",
     "views": [
-      "audit/grade9/102.jpg"
+      "audit/campus_photo_review/revisions/102/0f69d2c98e3e/views_1.jpg",
+      "audit/campus_photo_review/revisions/102/0f69d2c98e3e/views_2.jpg",
+      "audit/campus_photo_review/revisions/102/0f69d2c98e3e/views_3.jpg",
+      "audit/campus_photo_review/revisions/102/0f69d2c98e3e/views_4.jpg",
+      "audit/campus_photo_review/revisions/102/0f69d2c98e3e/views_5.jpg",
+      "audit/campus_photo_review/revisions/102/0f69d2c98e3e/views_6.jpg",
+      "audit/campus_photo_review/revisions/102/0f69d2c98e3e/views_7.jpg",
+      "audit/campus_photo_review/revisions/102/0f69d2c98e3e/section.jpg"
     ],
     "references": [
       "https://www.housing.purdue.edu/images/_gallery/windsor-halls-room-gallery/ur-reshallrooms-wood-summer2021-ks-7-640x360.jpg",
       "https://www.housing.purdue.edu/images/_gallery/windsor-halls-room-gallery/ur-reshallrooms-wood-summer2021-ks-6-640x360.jpg",
       "audit/massing_windsor_halls_80aeb51/second_pass/sources/purdue_housing_windsor_hero.jpg",
-      "audit/massing_windsor_halls_80aeb51/second_pass/sources/indiana_2023_6in_windsor.jpg"
-    ]
+      "audit/massing_windsor_halls_80aeb51/second_pass/sources/indiana_2023_6in_windsor.jpg",
+      "audit/massing_windsor_halls_80aeb51/second_pass/sources/esri_z19_windsor.jpg",
+      "audit/massing_windsor_halls_80aeb51/second_pass/sources/ndhm_windsor_heatmap.png",
+      "audit/massing_windsor_halls_80aeb51/second_pass/sources/sv_01_warren_south_3rd_wide.jpg",
+      "audit/massing_windsor_halls_80aeb51/second_pass/sources/sv_04_vawter_north_4th_wide.jpg",
+      "audit/massing_windsor_halls_80aeb51/second_pass/sources/sv_05_vawter_nw_wide.jpg",
+      "audit/massing_windsor_halls_80aeb51/second_pass/sources/sv_06_wood_sw_entry_wide.jpg",
+      "https://housing.purdue.edu/images/_gallery/windsor-hall-gallery/ur-windsor-hall-gallery-spring2021-mi-resize-1-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/windsor-hall-gallery/ur-windsor-hall-gallery-spring2021-mi-resize-4-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/windsor-hall-gallery/ur-windsor-hall-gallery-spring2021-mi-resize-9-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/windsor-halls-room-gallery/ur-reshallrooms-wood-summer2021-ks-7-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/windsor-halls-room-gallery/ur-reshallrooms-wood-summer2021-ks-6-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/windsor-halls-room-gallery/ur-reshallrooms-wood-summer2021-ks-5-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/windsor-halls-room-gallery/ur-reshallrooms-wood-summer2021-ks-9-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/windsor-halls-room-gallery/ur-reshallrooms-wood-summer2021-ks-8-640x360.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/102/0f69d2c98e3e/README.md"
   },
   "modular/buildings/frieda_parker_hall.blend": {
     "rank": 103,

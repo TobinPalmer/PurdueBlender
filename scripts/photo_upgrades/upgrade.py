@@ -4695,6 +4695,67 @@ elif rank=="43":
         for z in (1.357,1.713):
             box(23.25+.133*side,14.156,z,.044,.149,.041,"coal")
         box(23.25+.133*side,14.23,1.535,.041,.046,.397,"coal",radius=.015)
+elif rank=="102":
+    palette.update(plumWND="6a334e",goldWND="c1a051",blueWND="32517e",mapleWND="955124")
+    furn=collection.all_objects["Windsor_Interior_Furniture"]
+    mats=furn.data.materials
+    ids={m.name:i for i,m in enumerate(mats)}
+    new={}
+    for col in ("plumWND","goldWND","blueWND","mapleWND"):
+        new[col]=len(mats)
+        mats.append(mesh.materials[finish_slot(col)])
+    frame(-55.7,-24.4,90.29)
+    parlor=pose.inverted() @ furn.matrix_world
+    frame(-50.923271,-35.595966,135.29)
+    wing=pose.inverted() @ furn.matrix_world
+    for f in furn.data.polygons:
+        if f.material_index==ids["WND_Fabric_Sage"]:
+            x,y,z=parlor @ f.center
+            if 1.3<z<2.3 and -5.2<x<-.8 and -8<y<-3.6:
+                f.material_index=new["plumWND" if x> -2.69 else "goldWND"]
+        elif f.material_index in (ids["WND_Fabric_Burgundy"],ids["WND_Fabric_PurdueGold"],
+                                  ids["WND_Bedding_White"],ids["WND_QuarterSawn_Oak"]):
+            x,y,z=wing @ f.center
+            if -8.35<x<-.47 and -11<y<-.47 and 4.63<z<6.85:
+                f.material_index=new["mapleWND" if f.material_index==ids["WND_QuarterSawn_Oak"] else "blueWND"]
+    for x in (-5.917,-3.017):
+        for sign in (-1,1):
+            box(x+sign*.554,-.957,5.843,.031,.281,.886,"mapleWND")
+        box(x,-.955,6.295,1.144,.286,.033,"mapleWND")
+        box(x,-.853,6.064,1.085,.032,.431,"mapleWND")
+        box(x,-.955,5.875,1.085,.263,.032,"mapleWND")
+    frame(-55.7,-24.4,90.29)
+    journal(-3.58,-6.88,1.65,"teal",7)
+    journal(-3.58,-6.88,1.682,"navy",-4)
+    # Burgundy high-back textile and a pair of loose lounge chairs.
+    mat=mesh.materials[finish_slot("plumWND")]
+    nodes,links=mat.node_tree.nodes,mat.node_tree.links
+    coords=nodes.new("ShaderNodeTexCoord")
+    pattern=nodes.new("ShaderNodeTexVoronoi")
+    pattern.inputs["Scale"].default_value=15
+    pattern.inputs["Randomness"].default_value=.42
+    ramp=nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position=.12
+    ramp.color_ramp.elements[0].color=(.45,.17,.225,1)
+    ramp.color_ramp.elements[1].position=.235
+    ramp.color_ramp.elements[1].color=(.102,.019,.054,1)
+    links.new(coords.outputs["Object"],pattern.inputs["Vector"])
+    links.new(pattern.outputs["Distance"],ramp.inputs[0])
+    links.new(ramp.outputs[0],nodes.get("Principled BSDF").inputs["Base Color"])
+    for x,col in ((-3.64,"plumWND"),(-2.44,"goldWND")):
+        for sign in (-1,1):
+            for dy in (-.272,.272):
+                box(x+sign*.294,-8.54+dy,1.329,.047,.047,.298,"walnut")
+            box(x+sign*.328,-8.54,1.716,.093,.648,.328,col,radius=.046)
+        box(x,-8.54,1.546,.718,.708,.203,col,radius=.055)
+        box(x,-8.855,1.808,.72,.127,.721,col,radius=.06)
+    frame(-50.923271,-35.595966,135.29)
+    for x in (-5.917,-3.017):
+        box(x,-.965,6.082,.026,.247,.386,"mapleWND")
+    for x,side in ((-6.517,-1),(-2.417,1)):
+        for y in (-3.565,-2.175):
+            box(x+side*.421,y,5.239,.027,.027,.268,"coal")
+        box(x+side*.421,-2.87,5.376,.028,1.424,.028,"coal")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
