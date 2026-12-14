@@ -302,6 +302,13 @@
     "previous_review": "audit/neil_armstrong_hall/second_pass/review_r12/result.json",
     "sha256": "032a29410d859efb70ffee07b9ff0636c2a9935fcef49162c939ab3c00f44569"
   },
+  "peirce_hall": {
+    "evidence": "audit/grade9/34.md",
+    "exterior_score": 9.75,
+    "interior_score": 9.09,
+    "previous_review": "audit/peirce_hall/second_pass/review_r03/result.json",
+    "sha256": "4b42296ca725d76a20ca92e1eea9b8575009903acd1f5cd4eff51ee867005d52"
+  },
   "psychological_sciences": {
     "evidence": "audit/grade9/24.md",
     "exterior_score": 9.27,
