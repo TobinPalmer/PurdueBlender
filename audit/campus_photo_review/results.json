@@ -130,15 +130,16 @@
   "modular/buildings/potter_engineering.blend": {
     "rank": 8,
     "name": "Potter Engineering",
-    "asset_sha256": "1fcc60ccb9ab8d1e0613ea20273e8e01186767902286e11c7c35aaed2062c561",
-    "exterior": 8.8,
-    "interior": 8.9,
+    "asset_sha256": "40252371158681260567f8b7ad8d6a4230a3c50a8af9de20d21d341dccbdb3e2",
+    "exterior": 9.2,
+    "interior": 9.1,
     "status": "provisional",
-    "finding": "Brick stair towers, projecting cream fins, sheltered entrance and service steps read correctly. The tower finish is flat compared with the photographed masonry. The targeted walkthrough establishes the classroom, Malott seating, project tables, enclosure and pool. Added recessed desk outlet plates and course materials to the five teaching rows. Wall details in the classroom and commons are sparse. Several perimeter spaces are only visible at a distance.",
+    "finding": "The closer southeast and northeast views establish the brick curvature, canopy relief, entry stairs, handrails and screen fins. Both match the street approaches closely. The classroom, commons, arena, netting, pool and project island are now visible separately. Added tabletop project frames, trays and desk power inserts. The room 141 photo sheet supports these features. The project displays are simplified. The commons furniture grouping and finishes in distant perimeter rooms remain approximate.",
     "previous": "[9.51/10 ext · 9.5/10 int (r09)](audit/potter_engineering/second_pass/review_r09/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/8/1fcc60ccb9ab/views_1.jpg",
-      "audit/campus_photo_review/revisions/8/1fcc60ccb9ab/views_2.jpg"
+      "audit/campus_photo_review/revisions/8/402523711586/views_1.jpg",
+      "audit/campus_photo_review/revisions/8/402523711586/views_2.jpg",
+      "audit/campus_photo_review/revisions/8/402523711586/views_3.jpg"
     ],
     "references": [
       "research/second_pass/buildings/potter_engineering/sources/streetview_north_entry_2017.png",
@@ -146,31 +147,40 @@
       "research/second_pass/buildings/potter_engineering/sources/streetview_south_distant_2017.png",
       "research/second_pass/buildings/potter_engineering/sources/streetview_northwest_loading_2017.png",
       "audit/potter_engineering/second_pass/sources/purdue_exterior_full_potr_dscf1157.jpg",
-      "audit/potter_engineering/second_pass/sources/smartlab_potr141_interior_sheet.jpg"
+      "audit/potter_engineering/second_pass/sources/smartlab_potr141_interior_sheet.jpg",
+      "audit/potter_engineering/second_pass/sources/study2016_cad_evidence_sheet.jpg",
+      "audit/potter_engineering/second_pass/sources/study2016_p067_civil_and_p271_minutes.jpg",
+      "audit/potter_engineering/second_pass/sources/study2016_potr_labs_interior_sheet.jpg",
+      "research/second_pass/buildings/potter_engineering/sources/aerial_world_imagery.png",
+      "research/second_pass/buildings/potter_engineering/sources/purdue_exterior.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/8/1fcc60ccb9ab/README.md"
+    "report": "audit/campus_photo_review/revisions/8/402523711586/README.md"
   },
   "modular/buildings/stanley_coulter_hall.blend": {
     "rank": 9,
     "name": "Stanley Coulter Hall",
-    "asset_sha256": "d7296192081a6bb3e651ff180b4eba21babe98e9f22bde19835f03f3ebfa5cde",
-    "exterior": 9.1,
-    "interior": 8.9,
+    "asset_sha256": "ad6c53efe074f17c8c40eb7eccafc5ac04f767a717a2c22cf49788e78a269d30",
+    "exterior": 9.2,
+    "interior": 9.1,
     "status": "provisional",
-    "finding": "The centered limestone entrance, stepped surrounds, basement openings, paired windows and recessed court agree closely with the entrance and side views. Looking inside both doors shows a tiered lecture room, separate computer lab and shelving by the lounge. Added lecture materials and a reading lamp. The previous corridor view obscured both teaching rooms. Desk layouts and the lounge finishes remain approximate. The entrance surround reads lighter than the reference.",
+    "finding": "The closer view confirms the recessed central doors, inscription, three handrails, stone surround and alignment of the upper gallery. The courtyard also reads from the rotunda. The new sequence shows the skylight ribs, gallery benches, lecture tiers, computer lab and reading shelves. Added desktop inserts in the lecture rows. The room pair agrees with the floor plan for 231 and 239. The portico is pale and the upper transom appears less curved than in the entrance photo. The study furnishings are inferred.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r05)](audit/stanley_coulter_hall/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/stanley_coulter_hall/)",
     "views": [
-      "audit/campus_photo_review/revisions/9/d7296192081a/views_1.jpg",
-      "audit/campus_photo_review/revisions/9/d7296192081a/views_2.jpg"
+      "audit/campus_photo_review/revisions/9/ad6c53efe074/views_1.jpg",
+      "audit/campus_photo_review/revisions/9/ad6c53efe074/views_2.jpg",
+      "audit/campus_photo_review/revisions/9/ad6c53efe074/views_3.jpg"
     ],
     "references": [
       "audit/stanley_coulter_hall/second_pass/sources/purdue_english_front.jpg",
       "audit/stanley_coulter_hall/second_pass/sources/garden_northward_2004.jpg",
       "audit/stanley_coulter_hall/second_pass/sources/streetview_north_close_2017.png",
       "research/second_pass/buildings/stanley_coulter_hall/sources/purdue_english_front.jpg",
-      "https://www.cla.purdue.edu/academic/slc/images/about-us/about-us-2.jpeg"
+      "https://www.cla.purdue.edu/academic/slc/images/about-us/about-us-2.jpeg",
+      "audit/stanley_coulter_hall/second_pass/sources/garden_southward_2004.jpg",
+      "audit/stanley_coulter_hall/second_pass/sources/streetview_south_front_2019.png",
+      "https://engineering.purdue.edu/~frosch/Renderings/Masterplans/2015.02663%20--%20Potter%20Engineering%20Center%20Study%20--%20SUPPLEMENTAL%20--%20spreads.pdf#page=33"
     ],
-    "report": "audit/campus_photo_review/revisions/9/d7296192081a/README.md"
+    "report": "audit/campus_photo_review/revisions/9/ad6c53efe074/README.md"
   },
   "modular/buildings/lambertus_hall.blend": {
     "rank": 10,
@@ -251,24 +261,30 @@
   "modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend": {
     "rank": 14,
     "name": "Forney Hall of Chemical Engineering",
-    "asset_sha256": "bdc6e6afc76067d77934e9e098cf22e631b1fa7ad6f7256cbbbda8a9101f3e19",
-    "exterior": 8.8,
-    "interior": 8.8,
+    "asset_sha256": "155f34b32cd2380176ae682bd7dd805f67fad04ad25d136f42ca2468fab288d0",
+    "exterior": 9.2,
+    "interior": 9.1,
     "status": "provisional",
-    "finding": "The red brick ranges, varying roof levels and glazed link read clearly. The entrance masonry is less legible than the reference. Two new atrium views confirm gallery crossings, warm columns, brickwork and overhead glazing. Added screen framing and slatted wall panels in the auditorium. The tall framed teaching space is present. Auditorium treatment is inferred. The tiered seating is obscured by the desk surfaces in the rear view and the gallery rails need a closer comparison.",
+    "finding": "The entrance views confirm the layered round arch and roundel at the southwest portal and scrolls, glass block and lights on the southeast. Both brick ranges retain their roofline. Facing the auditorium from the front reveals the full stepped seating behind the continuous desks and overhead light strips. Updated desk fittings and inspected the galleries, tall framed teaching space and history wall. The wood acoustic treatment is inferred. Gallery rail details and the wall displays have less variation than the photographs.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r05)](audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/forney_hall_of_chemical_engineering_frny_d94ba3a/)",
     "views": [
-      "audit/campus_photo_review/revisions/14/bdc6e6afc760/views_1.jpg",
-      "audit/campus_photo_review/revisions/14/bdc6e6afc760/views_2.jpg",
-      "audit/campus_photo_review/revisions/14/bdc6e6afc760/views_3.jpg"
+      "audit/campus_photo_review/revisions/14/155f34b32cd2/views_1.jpg",
+      "audit/campus_photo_review/revisions/14/155f34b32cd2/views_2.jpg",
+      "audit/campus_photo_review/revisions/14/155f34b32cd2/views_3.jpg"
     ],
     "references": [
       "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/D09_F02_D06_SE_entrance_and_plaza_piers.jpg",
       "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/F02_commons_ForneyHall-April2021.jpg",
       "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I07_che_yip_2011_12_G014_unit_ops_highbay.jpg",
-      "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I04_che_impact_2007_henson_atrium_balconies.jpg"
+      "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I04_che_impact_2007_henson_atrium_balconies.jpg",
+      "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I01_che_about_leadership_interior.jpg",
+      "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I02_che_about_corridor_interior.jpg",
+      "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I03_che_news_li_dedication_henson_atrium.jpg",
+      "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I05_che_yip_2010_11_henson_atrium_lobby.jpg",
+      "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I06_che_yip_2012_13_G014_unit_ops_stair.jpg",
+      "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I08_che_fall_2019_G140_auditorium_2004_dedication.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/14/bdc6e6afc760/README.md"
+    "report": "audit/campus_photo_review/revisions/14/155f34b32cd2/README.md"
   },
   "modular/buildings/dudley_hall.blend": {
     "rank": 15,
@@ -577,16 +593,16 @@
   "modular/buildings/physics_building_phys_3bf42f3.blend": {
     "rank": 31,
     "name": "Physics Building",
-    "asset_sha256": "ab93fc055862596023697ce06de37260b1c03b9582dd9541c5bf0ef5a43e4cdb",
-    "exterior": 8.7,
-    "interior": 8.8,
+    "asset_sha256": "80f7301ec7c8c91bced31922f91ef05cd9734bd7c064179eae2c078459c55506",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "provisional",
-    "finding": "The connected wings, contrasting lintels and pedestrian bridge read from opposing angles. Brick looks pale and the entrance is less distinct than in the photos. The stair, lecture seating, display cases and help center survive inspection. Added concentric gold and silver segments to the third-floor CMS mural and study materials to the worktables. The mural remains more diagrammatic than the photographed detector. The display cases lack individual exhibits at close range.",
+    "finding": "The portal close-up confirms the repeated three bays, glass-block joints, four peaked stone crests and recessed entrance doors. The obliques preserve the bridge and wing proportions. The stair, lecture hall and help center connect to a lit display corridor. Added plinths, labels and faceplate details behind the glazing. The CMS mural now has concentric metallic segments in the photographed position. The cabinet contents repeat more than real exhibits would. The mural is a graphic interpretation and the brick reads light in daylight.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/physics_building/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/physics_building/)",
     "views": [
-      "audit/campus_photo_review/revisions/31/ab93fc055862/views_1.jpg",
-      "audit/campus_photo_review/revisions/31/ab93fc055862/views_2.jpg",
-      "audit/campus_photo_review/revisions/31/ab93fc055862/views_3.jpg"
+      "audit/campus_photo_review/revisions/31/80f7301ec7c8/views_1.jpg",
+      "audit/campus_photo_review/revisions/31/80f7301ec7c8/views_2.jpg",
+      "audit/campus_photo_review/revisions/31/80f7301ec7c8/views_3.jpg"
     ],
     "references": [
       "audit/physics_building/second_pass/sources/gallery_entry_low_frank_2017.png",
@@ -594,9 +610,16 @@
       "audit/physics_building/second_pass/sources/gallery_corner_rishabh_2016.png",
       "audit/physics_building/second_pass/sources/photos/primelab_interior_w2.jpg",
       "https://www.physics.purdue.edu/news/2024/images/csmmural_950x439.jpg",
-      "https://www.physics.purdue.edu/academic-programs/images/registrar.jpg"
+      "https://www.physics.purdue.edu/academic-programs/images/registrar.jpg",
+      "audit/physics_building/second_pass/sources/gallery_front_julian_2016.png",
+      "audit/physics_building/second_pass/sources/photos/henneman_2019_phys.jpg",
+      "audit/physics_building/second_pass/sources/photos/wiki_phys_2016_01.jpg",
+      "audit/physics_building/second_pass/sources/purdue_physics_official_facade.jpg",
+      "research/second_pass/buildings/physics_building/sources/facade_detail_review.png",
+      "research/second_pass/buildings/physics_building/sources/purdue_physics_event_2022.jpg",
+      "research/second_pass/buildings/physics_building/sources/purdue_physics_facade_contact.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/31/ab93fc055862/README.md"
+    "report": "audit/campus_photo_review/revisions/31/80f7301ec7c8/README.md"
   },
   "modular/buildings/massing_union_club_hotel_0d22460.blend": {
     "rank": 32,
@@ -947,16 +970,16 @@
   "modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend": {
     "rank": 50,
     "name": "Johnson Hall of Nursing (JNSN)",
-    "asset_sha256": "647599c4b89c89d92c4c8dcbbb39d144dc26b7732ec284c92dfde36e3545628d",
-    "exterior": 8.6,
-    "interior": 8.8,
+    "asset_sha256": "cdfe71dc37f3ae3f28a3a4f1fe216baf9eea814639deaf38a1f3d9f4dd5cb850",
+    "exterior": 9.1,
+    "interior": 8.9,
     "status": "provisional",
-    "finding": "The pale projecting upper band, narrow dark openings and brick end bay match the approach photo. The end wall is unusually plain. Five simulation beds now have raised split rails, shaped pillows and foot panels. The new views confirm headwalls, monitoring, privacy curtains, control stations and a furnished debrief space. The photographed round table and patterned upholstery are missing. Exposed brick and a long unbroken cream fascia need a closer check.",
+    "finding": "Increased the projection of the fifty concrete fins and inspected the shadow lines at walking height. The narrow blue glazing, raised horizontal band and brick base now agree closely with the campus views. The clinical bays, ceiling tracks, curtains, split bed rails, debrief room and control desks are distinguishable. Rounded the debrief worktops and checked both simulation angles again. The reference has a single oval table and patterned seating. The model still has paired tables and several room finishes differ.",
     "previous": "[9.18/10 ext · 9.07/10 int (solo)](audit/grade9/50.md) · [Earlier review](audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/review_r04/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/50/647599c4b89c/views_1.jpg",
-      "audit/campus_photo_review/revisions/50/647599c4b89c/views_2.jpg",
-      "audit/campus_photo_review/revisions/50/647599c4b89c/views_3.jpg"
+      "audit/campus_photo_review/revisions/50/cdfe71dc37f3/views_1.jpg",
+      "audit/campus_photo_review/revisions/50/cdfe71dc37f3/views_2.jpg",
+      "audit/campus_photo_review/revisions/50/cdfe71dc37f3/views_3.jpg"
     ],
     "references": [
       "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/hhs_2022_cnes_sim_room_mirror_door.jpg",
@@ -964,9 +987,14 @@
       "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2001_jnsn1_ese_entry.jpg",
       "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2017_debriefing_room_av_accent_wall.jpg",
       "https://www.purdue.edu/hhs/nur/nurse-online/images/2017spring/larger/Main-616x399.jpg",
-      "https://www.purdue.edu/hhs/nur/nurse-online/images/2017spring/fillinggap/Main.jpg"
+      "https://www.purdue.edu/hhs/nur/nurse-online/images/2017spring/fillinggap/Main.jpg",
+      "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2018_cnes_room_cabinet_floor_base.jpg",
+      "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2018_cnes_sim_headwall_monitors.jpg",
+      "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2006_cne_johnsonhall_sw_oblique.jpg",
+      "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2009_hc09_8634_lobby_directory.jpg",
+      "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2015_cnes1_wood_headwall_sim.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/50/647599c4b89c/README.md"
+    "report": "audit/campus_photo_review/revisions/50/cdfe71dc37f3/README.md"
   },
   "modular/buildings/delta_tau_delta_e06b0b5.blend": {
     "rank": 51,
@@ -2304,23 +2332,26 @@
   "modular/buildings/fuse_39cf4b5.blend": {
     "rank": 121,
     "name": "FUSE",
-    "asset_sha256": "1e724e4ee7c93834b00d49975e8c2827c8b02186e3c5fd2b0f5ead6fc09b823c",
+    "asset_sha256": "8fef16334f6eb949bb4458f335a44336ef0517c87b2c4cac2ddb8f0d8652e0f1",
     "exterior": 9.2,
-    "interior": 8.6,
+    "interior": 9.1,
     "status": "provisional",
-    "finding": "The eye-level southwest view establishes the projecting silver corner, two crown signs, white attic band, brick bays and glazed commercial base. The storefront fit-out is generalized. The bedroom, furnished kitchen, leasing desk and billiards room are distinct. Added kitchen counter accessories and bedroom study lighting. The bedroom view now clears the divider. Clubhouse walls and furniture grouping are sparse. Suite variations and retail interiors lack close coverage.",
+    "finding": "The eye-level corner closely matches the two crown signs, projecting silver bays, corner shop glass and red brick returns in the property gallery. Rebuilt the clubhouse media area with turquoise walls, black armchairs, a red sofa, low console and blue felt. The suite now shows white upper cabinets, walnut lower doors and metal pulls. The additional views establish the bed and island. The precise club seating spacing and booth placement differ. Leased retail and bedroom variants remain approximate.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/fuse_39cf4b5/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/fuse_39cf4b5/)",
     "views": [
-      "audit/campus_photo_review/revisions/121/1e724e4ee7c9/views_1.jpg",
-      "audit/campus_photo_review/revisions/121/1e724e4ee7c9/views_2.jpg"
+      "audit/campus_photo_review/revisions/121/8fef16334f6e/views_1.jpg",
+      "audit/campus_photo_review/revisions/121/8fef16334f6e/views_2.jpg",
+      "audit/campus_photo_review/revisions/121/8fef16334f6e/views_3.jpg"
     ],
     "references": [
       "audit/fuse_39cf4b5/second_pass/sources/official_01_archilovers_ext.jpg",
       "audit/fuse_39cf4b5/second_pass/sources/sv_01_sw_corner_northwestern.jpg",
       "audit/fuse_39cf4b5/second_pass/sources/sv_08_ne_corner_dodge_vine.jpg",
-      "audit/fuse_39cf4b5/second_pass/sources/sv_09_east_vine_north.jpg"
+      "audit/fuse_39cf4b5/second_pass/sources/sv_09_east_vine_north.jpg",
+      "https://fuse-living.com/photo-tour/",
+      "https://www.housing.purdue.edu/my-housing/options/apartments/fuse.html"
     ],
-    "report": "audit/campus_photo_review/revisions/121/1e724e4ee7c9/README.md"
+    "report": "audit/campus_photo_review/revisions/121/8fef16334f6e/README.md"
   },
   "modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend": {
     "rank": 122,
@@ -2659,24 +2690,31 @@
   "modular/buildings/ross_ade.blend": {
     "rank": 140,
     "name": "Ross Ade",
-    "asset_sha256": "d5d030ce424af0ec3f9740a19354004ca9d6fc3f77c237ba7bf527699aa3dfae",
-    "exterior": 8.9,
-    "interior": 8.9,
+    "asset_sha256": "4704559d5ac509b18fcecb11482558110641c9dd9a2c686ccfc0941ae6a9b84b",
+    "exterior": 9.2,
+    "interior": 9.1,
     "status": "provisional",
-    "finding": "The bowl, scoreboard, long pavilion glazing and layered brick base are present. Upper deck trim and approach details are simplified. The new suite camera confirms the stepped rows. Replaced gold and tan with black seats and added a wall screen in the sampled suite. Added paired armchairs to the Buchanan Club seating groups. Press and reception areas are distinct. The photographed suite has more seats and slimmer frames. Dark club finishes and the illuminated script wall are not established in these views.",
+    "finding": "The new approach shows the west pavilion window ribbons, panel seams, brick base, stair and projecting roof. These align closely with the contractor views and the bowl remains continuous in both aerials. Added Gate K seating, reception monitors and Shively standing tables. The suite shows two dark tiers and a wall display, the club has paired armchairs and the press row faces the field. The contractor sheet supports the pendant lights, seating and pavilion glazing. The actual suite has denser seating. The sampled club areas lack some of the darker wall graphics visible in renovation photography.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/ross_ade/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/ross_ade/)",
     "views": [
-      "audit/campus_photo_review/revisions/140/d5d030ce424a/views_1.jpg",
-      "audit/campus_photo_review/revisions/140/d5d030ce424a/views_2.jpg",
-      "audit/campus_photo_review/revisions/140/d5d030ce424a/views_3.jpg"
+      "audit/campus_photo_review/revisions/140/4704559d5ac5/views_1.jpg",
+      "audit/campus_photo_review/revisions/140/4704559d5ac5/views_2.jpg",
+      "audit/campus_photo_review/revisions/140/4704559d5ac5/views_3.jpg"
     ],
     "references": [
       "https://www.purdueforlife.org/app/uploads/Screen-Shot-2021-08-04-at-2.47.31-PM.png",
       "https://www.fortyninedegrees.com/assets/inc/timthumb.php?h=720&src=%2Fcdn%2F20240207-AS-002933.webp&w=1280",
       "audit/ross_ade/second_pass/sources/S10_smoot_west_pavilion_sw_street_oblique.jpg",
-      "audit/ross_ade/second_pass/sources/S13_commons_west_pavilion_frontal_elevation.jpg"
+      "audit/ross_ade/second_pass/sources/S13_commons_west_pavilion_frontal_elevation.jpg",
+      "audit/ross_ade/second_pass/sources/S06_commons_2021_north_aerial_hero.jpg",
+      "audit/ross_ade/second_pass/sources/S08_purdue_2023_sep01_completed_sez_aerial.jpg",
+      "audit/ross_ade/second_pass/sources/S09_summit_2023_gameday_sez_aerial_oblique.jpg",
+      "audit/ross_ade/second_pass/sources/S11_smoot_west_pavilion_nw_street_oblique.jpg",
+      "audit/ross_ade/second_pass/sources/S12_smoot_west_pavilion_east_field_facade.jpg",
+      "audit/ross_ade/second_pass/sources/S17_populous_northeast_context_from_kozuch.jpg",
+      "audit/ross_ade/second_pass/sources/S19_smoot_interior_glazing_backing_composite.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/140/d5d030ce424a/README.md"
+    "report": "audit/campus_photo_review/revisions/140/4704559d5ac5/README.md"
   },
   "modular/buildings/jimmy_john_s_12edba1.blend": {
     "rank": 141,
@@ -3958,23 +3996,24 @@
   "modular/buildings/alpha_epsilon_pi.blend": {
     "rank": 210,
     "name": "Alpha Epsilon Pi",
-    "asset_sha256": "00fdbb889b2a8b72a803acdea827b9a8738b2957d3f9008405d715d23f97a787",
+    "asset_sha256": "89b2edbf0806df2fdd33b0b68cf21744d64218a832ce07e3b6f60ab53ea97201",
     "exterior": 8.6,
-    "interior": 8.3,
+    "interior": 8.5,
     "status": "provisional",
-    "finding": "The letter wing, mansard, projecting mullions and paired window units agree with the historic image. Adjusted masonry and shingle tones and finished gate rails and pier caps. The stair connects a furnished lounge, study and sleeping areas. The built-in cabinets, dining group and bedroom details are legible, but their arrangement is inferred. The reference is historical. Current grounds, front openings and interior finishes remain uncertain. No matching bedroom photograph was available.",
+    "finding": "The letters, projecting wing, banked windows and air conditioners align with the historic photograph. The brick and shingle finishes remain estimates. Purdue confirms the chapter address. Added drawer fronts and pulls at the paired nightstands on both upper levels. A direct view confirms the twin beds and bedside fixtures, complementing the lounge, stair and dining views. The current street elevation and interior layout lack matching recent photography. The bedroom furniture is provisional and a current match cannot be established.",
     "previous": "[9.11/10 ext · 9.02/10 int (solo)](audit/grade9/210.md) · [Earlier review](audit/alpha_epsilon_pi/second_pass/review_r01/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/210/00fdbb889b2a/views_1.jpg",
-      "audit/campus_photo_review/revisions/210/00fdbb889b2a/views_2.jpg",
-      "audit/campus_photo_review/revisions/210/00fdbb889b2a/views_3.jpg"
+      "audit/campus_photo_review/revisions/210/89b2edbf0806/views_1.jpg",
+      "audit/campus_photo_review/revisions/210/89b2edbf0806/views_2.jpg",
+      "audit/campus_photo_review/revisions/210/89b2edbf0806/views_3.jpg"
     ],
     "references": [
       "research/second_pass/buildings/alpha_epsilon_pi/purdue_aepi_2009.jpg",
       "audit/alpha_epsilon_pi/fid821_tiles/tile_z19_y197667_x135576.jpg",
-      "audit/alpha_epsilon_pi/tiles/tile_z19_y197652_x135549.jpg"
+      "audit/alpha_epsilon_pi/tiles/tile_z19_y197652_x135549.jpg",
+      "https://boilerlink.purdue.edu/organization/aepi"
     ],
-    "report": "audit/campus_photo_review/revisions/210/00fdbb889b2a/README.md"
+    "report": "audit/campus_photo_review/revisions/210/89b2edbf0806/README.md"
   },
   "modular/buildings/massing_house_301841609_c6c9ac4.blend": {
     "rank": 211,

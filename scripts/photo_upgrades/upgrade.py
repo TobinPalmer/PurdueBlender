@@ -88,6 +88,35 @@ if rank == "50":
                 box(u, side, .941, .57, .043, .034, "steel", radius=.014)
         box(1.105, 0, .822, .06, .976, .31, "cream", radius=.024)
         box(1.138, 0, .89, .012, .396, .066, "teal")
+    # Rounded conference tops with straight runs along the long seating sides.
+    for o in collection.all_objects:
+        if o.name != "L1 Tabletop Walnut" or o.get("rounded"):
+            continue
+        o["rounded"] = True
+        bt = bmesh.new()
+        bt.from_mesh(o.data)
+        corners = [e for e in bt.edges if abs((e.verts[0].co-e.verts[1].co).z)>.075]
+        bmesh.ops.bevel(bt,geom=corners,offset=.30,segments=12,affect="EDGES")
+        bt.to_mesh(o.data)
+        bt.free()
+        bevel = o.modifiers.new("Debrief eased edges",'BEVEL')
+        bevel.width = .009
+        bevel.segments = 3
+        bevel.limit_method = 'ANGLE'
+    for o in collection.all_objects:
+        if not o.name.startswith("JNSN projecting fin") or o.get("ribbed"):
+            continue
+        o["ribbed"] = True
+        # Preserve inside faces and increase relief along the deep axis.
+        center = sum((v.co for v in o.data.vertices),Vector()) / len(o.data.vertices)
+        edge = max(o.data.edges,key=lambda e: (o.data.vertices[e.vertices[1]].co-o.data.vertices[e.vertices[0]].co).xy.length)
+        axis = (o.data.vertices[edge.vertices[1]].co-o.data.vertices[edge.vertices[0]].co).normalized()
+        if axis.dot(center-Vector((-154,225,4.5)))<0:
+            axis.negate()
+        for v in o.data.vertices:
+            if (v.co-center).dot(axis)>0:
+                v.co += axis*.152
+        o.data.update()
 elif rank == "9":
     frame(angle=.890453)
     for row in range(6):
@@ -96,6 +125,13 @@ elif rank == "9":
                 journal(seat, -14.4+row*1.65, 7.93-row*.16, ("navy","teal","rust")[row%3], row-4)
     lamp(11.71, -17.5, 3.31)
     journal(11.24, -17.51, 3.31, "teal", 8)
+    # Paired desktop power inserts at SC239.
+    for j in range(6):
+        y = -14.39+1.65*j
+        for x in (2.55,7.45):
+            box(x,y,7.941-.16*j,.314,.094,.022,"coal",radius=.008)
+            for dx in (-.081,.081):
+                box(x+dx,y,7.955-.16*j,.068,.046,.007,"steel")
 elif rank == "121":
     frame(-65.813, 602.6474, .6145)
     lamp(-11.68, -38.78, 6.522)
@@ -108,6 +144,67 @@ elif rank == "121":
         z = .16+.042*j
         box(-10.59+.167*j,-32.49,6.68+z/2,.14,.14,z,"cream",radius=.025)
         box(-10.59+.167*j,-32.49,6.689+z,.143,.143,.018,"walnut",radius=.008)
+    palette.update(aqua="12a6ac", crimson="c52648", pool="214c91")
+    # Clubhouse media wall, console and lounge group from the property photo tour.
+    box(-23.805,19.70,2.07,.044,10.77,4.08,"aqua")
+    box(-23.73,20.34,2.22,.094,2.84,1.64,"coal",radius=.042)
+    box(-23.677,20.34,2.22,.019,2.70,1.51,"navy")
+    for k in range(8):
+        box(-23.661,19.31+k*.10,2.28,.008,.038,1.02-.067*k,"sky")
+    box(-23.66,20.85,2.23,.009,.93,.06,"paper")
+    box(-23.66,20.85,2.06,.009,.93,.031,"gold")
+    for y in (19.02,21.66):
+        for x in (-23.65,-23.25):
+            box(x,y,.143,.035,.035,.23,"coal")
+    box(-23.45,20.34,.495,.57,3.02,.51,"walnut",radius=.016)
+    for j in range(4):
+        box(-23.156,19.215+.75*j,.49,.029,.73,.46,"oak")
+    for x,w in ((-11.555,2.07),(-4.445,2.07)):
+        box(x,14.123,2.08,w,.043,4.09,"aqua")
+    box(-8,14.122,.688,5.027,.041,1.302,"aqua")
+    box(-8,14.122,3.79,5.027,.041,.66,"aqua")
+    box(-8,16.80,.039,6.2,4.26,.019,"steel")
+    for x,y,angle,mat in [(-8,18.24,0,"crimson"),(-10.29,16.43,90,"coal"),(-5.71,16.43,-90,"coal")]:
+        frame(-65.813,602.6474,.6145)
+        pose = pose @ Matrix.Translation((x,y,0)) @ Matrix.Rotation(math.radians(angle),4,'Z')
+        w = 2.43 if angle == 0 else 1.16
+        for u in (-w/2+.105,w/2-.105):
+            for v in (-.346,.346):
+                box(u,v,.136,.07,.07,.18,"coal")
+        box(0,0,.293,w,.91,.2,mat,radius=.063)
+        box(0,.37,.64,w,.22,.69,mat,radius=.084)
+        for side in (-1,1):
+            box(side*(w/2-.082),-.061,.52,.17,.81,.44,mat,radius=.069)
+            box(side*(w-.36)/4,-.085,.46,(w-.37)/2,.67,.16,mat,radius=.064)
+    frame(-65.813,602.6474,.6145)
+    for x in (-8.69,-7.31):
+        for y in (16.09,16.72):
+            box(x,y,.24,.042,.042,.381,"coal")
+    box(-8,16.405,.448,1.56,.805,.06,"walnut",radius=.018)
+    journal(-8.45,16.45,.478,"teal",7)
+    felt = bpy.data.materials.get("FUSE_Int_BilliardFelt")
+    if felt:
+        felt.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value = (.019,.085,.342,1)
+    # White wall units and dark base units occur together in the furnished suite.
+    for o in collection.all_objects:
+        if not o.name.startswith("FUSE_Interior_Furnishings"):
+            continue
+        for color in ("paper","walnut"):
+            o.data.materials.append(mesh.materials[slots[color]])
+        mat = pose.inverted() @ o.matrix_world
+        for face in o.data.polygons:
+            x,y,z = mat @ face.center
+            if -10.84<x<-5.41 and -32.95<y<-32.23 and 5.78<z<8.05:
+                if o.data.materials[face.material_index].name.startswith("FUSE_Int_Walnut"):
+                    face.material_index = len(o.data.materials)-(2 if z>7 else 1)
+    for j in range(6):
+        x = -10.51+.565*j
+        box(x,-32.759,7.661,.551,.032,.67,"paper",radius=.008)
+        box(x+.205,-32.794,7.475,.023,.038,.18,"steel")
+    for j in range(6):
+        x = -10.502+.565*j
+        box(x,-32.937,6.16,.55,.036,.716,"walnut",radius=.009)
+        box(x,-32.968,6.434,.244,.036,.019,"steel")
 elif rank == "31":
     frame(angle=-50.8)
     # The photographed detector has a dark core and tightly spaced gold wedges.
@@ -124,6 +221,30 @@ elif rank == "31":
     for x in (.5, 5.2, 9.8):
         journal(x-.61,20.31,7.515,"navy",5)
         journal(x+.72,20.93,7.515,"rust",-11)
+    # Engraved labels, metal plinths and individual faceplates inside the glazed cases.
+    for j,x in enumerate((16.15,18.15,20.15,22.15)):
+        for k,z in enumerate((3.685,4.225,4.705)):
+            box(x-.32,8.12,z+.009,.282,.274,.018,"walnut")
+            box(x-.32,8.12,z+.305,.21,.21,.019,"steel",radius=.009)
+            for l in range(3):
+                box(x+.493,8.25,z+.062+l*.064,.039,.03,.037,"gold",radius=.014)
+            box(x-.071,8.307,z-.018,.384,.015,.047,"cream")
+            box(x-.071,8.317,z-.015,.215,.005,.009,"coal")
+            for l in range(7):
+                box(x+.15+l*.039,8.262,z+.135+math.sin(l+k)*.029,.025,.01,.011,"navy")
+    # Three seven-metre glass block panels and the four peaked limestone crests.
+    palette["joint"] = "617274"
+    for x in (15.8,19.2,22.6):
+        for j in range(1,8):
+            box(x-.84+.21*j,25.099,6.75,.013,.014,6.83,"joint")
+        for j in range(1,33):
+            box(x,25.105,3.33+j*6.84/33,1.68,.01,.013,"joint")
+    for x in (14.1,17.5,20.9,24.3):
+        base = pose.copy()
+        for side in (-1,1):
+            pose = base @ Matrix.Translation((x+side*.224,25.466,12.034)) @ Matrix.Rotation(side*.84,4,'Y')
+            box(0,0,0,.71,.097,.094,"cream")
+        pose = base
 elif rank == "8":
     for row in range(5):
         x = 33.645+1.7*row
@@ -134,6 +255,21 @@ elif rank == "8":
                 box(x,y+side,5.639,.069,.041,.006,"steel")
             if (row+j)%3:
                 journal(x,y+.45,5.62,("navy","teal","rust")[j%3],90+row)
+    # Small project displays and storage trays on the Room 141 island.
+    for x in (17.87,19.72):
+        box(x,28,1.40,.724,.604,.08,"coal",radius=.022)
+        for dx in (-.32,.32):
+            for dy in (-.26,.26):
+                box(x+dx,28+dy,1.759,.032,.032,.64,"steel")
+            box(x+dx,28,2.079,.039,.57,.04,"coal")
+        for dy in (-.26,.26):
+            box(x,28+dy,2.079,.68,.04,.042,"coal")
+        box(x,28,1.472,.48,.392,.056,"steel")
+        box(x,28,1.578,.22,.22,.159,"rust",radius=.025)
+        box(x,27.692,1.41,.153,.021,.053,"sky")
+    for x,y in ((54,8.6),(55.6,12.2)):
+        journal(x,y,1.35,"navy",17)
+        journal(x+.02,y,1.38,"gold",9)
 elif rank == "113":
     frame(260.91,-503.52)
     for x, y, z, count in [(-2.804,-28.697,.898,4),(-2.794,10.322,12.928,3)]:
@@ -160,6 +296,13 @@ elif rank == "14":
             box(x,y,5.17,.78,.08,2.96,"oak")
             for k in range(5):
                 box(x-.28+.14*k,y+(.05 if y<40 else -.05),5.17,.031,.027,2.89,"walnut")
+    # Reading strips along the curved auditorium writing surfaces.
+    for j in range(10):
+        x = 37.95+j*1.05
+        z = .9+j*.35
+        box(x,43.59,z+.009,.12,.278,.018,"steel")
+        for y in (43.52,43.66):
+            box(x,y,z+.021,.072,.083,.006,"coal")
 elif rank == "33":
     frame(-94.5281,317.6418,39.3064)
     for x,y in [(-21.5,-8.5),(-21.5,-3.2),(-17.2,-8.5),(-17.2,-3.2),(-14,-6),(-14,-1.2)]:
@@ -204,6 +347,29 @@ elif rank == "140":
                     f.material_index = black
     box(-75.98,-22.009,31.04,1.08,.125,.643,"coal",radius=.038)
     box(-75.98,-21.937,31.04,1.01,.02,.57,"navy")
+    # Gate K lounge grouping and tops for the standing area of the indoor club.
+    for x in (-89.64,-86.76):
+        for u in (-.315,.315):
+            for v in (-.32,.32):
+                box(x+u,-16.36+v,9.68,.048,.048,.2,"walnut")
+        box(x,-16.36,9.854,.83,.85,.193,"teal",radius=.074)
+        box(x+(-.331 if x < -88 else .331),-16.36,10.076,.18,.86,.634,"teal",radius=.081)
+        for v in (-.37,.37):
+            box(x,-16.36+v,10.003,.812,.123,.397,"teal",radius=.049)
+    journal(-88.24,-16.36,10.01,"navy",-10)
+    for x in (-95.54,-94.11,-92.68):
+        box(x,-26.68,10.652,.37,.21,.044,"coal")
+        box(x,-26.68,10.8,.057,.048,.29,"steel")
+        box(x,-26.68,10.98,.617,.055,.372,"coal",radius=.023)
+        box(x,-26.71,10.98,.56,.01,.307,"navy")
+    for y in (-28.7,-24.6,-20.5,-16.4):
+        box(-88.28,y,20.453,.56,.56,.046,"coal",45,.021)
+        box(-88.28,y,20.982,.072,.072,1.044,"coal")
+        verts = bmesh.ops.create_cone(bm,cap_ends=True,segments=32,radius1=.49,radius2=.49,
+                                      depth=.052,matrix=pose @ Matrix.Translation((-88.28,y,21.53)))["verts"]
+        for vertex in verts:
+            for f in vertex.link_faces:
+                f.material_index = slots["gold"]
 elif rank == "210":
     frame(angle=32.8)
     # Brick privacy wall and recessed gates. Carry the cap across each pier.
@@ -227,6 +393,14 @@ elif rank == "210":
                 mix.inputs[2].default_value = (*rgb,1)
                 tree.links.new(socket.links[0].from_socket,mix.inputs[1])
                 tree.links.new(mix.outputs[0],socket)
+    # Low drawer banks under the existing paired nightstands, clear of the beds.
+    for story in (0,3.12):
+        for center in (-9.8,-4.2,4.2,9.8):
+            for x in (center-.33,center+.33):
+                for j in range(3):
+                    z = 3.834+.192*j+story
+                    box(x,9.187,z,.483,.024,.169,"oak",radius=.007)
+                    box(x,9.157,z+.018,.174,.046,.021,"steel")
 elif rank == "67":
     frame(175.4,-500,.50)
     # Work in the local coordinates of the actual bedding faces, including mirrored rooms.

@@ -29,14 +29,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**13 of 232** currently score above 9 on both sides. **0 of 232** have independent acceptance under the photographic method.
+**19 of 232** currently score above 9 on both sides. **0 of 232** have independent acceptance under the photographic method.
 
 | Owner | Buildings | Both > 9 | Verified above 9 | Still to verify or improve |
 | --- | ---: | ---: | ---: | ---: |
-| Tobin | 143 | 7 | 0 | 143 |
-| Rossen | 41 | 2 | 0 | 41 |
-| Tobin Mac | 48 | 4 | 0 | 48 |
-| All buildings | 232 | 13 | 0 | 232 |
+| Tobin | 143 | 10 | 0 | 143 |
+| Rossen | 41 | 4 | 0 | 41 |
+| Tobin Mac | 48 | 5 | 0 | 48 |
+| All buildings | 232 | 19 | 0 | 232 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. **Provisional** means solo review. **Verified** requires independent photographic acceptance of the current file. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -51,13 +51,13 @@ Each row links to the current assessment, evidence and earlier grades. **Provisi
 | 5 | [University Hall](modular/buildings/university_hall.blend) | Tobin | [9.3/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-5) · provisional |
 | 6 | [Hovde Hall](modular/buildings/hovde_hall.blend) | Rossen | [9.1/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-6) · provisional |
 | 7 | [Electrical Engineering](modular/buildings/electrical_engineering.blend) | Tobin | [9.4/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-7) · provisional |
-| 8 | [Potter Engineering](modular/buildings/potter_engineering.blend) | Rossen | [8.8/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/8/1fcc60ccb9ab/README.md) · provisional |
-| 9 | [Stanley Coulter Hall](modular/buildings/stanley_coulter_hall.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/9/d7296192081a/README.md) · provisional |
+| 8 | [Potter Engineering](modular/buildings/potter_engineering.blend) | Rossen | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/8/402523711586/README.md) · provisional |
+| 9 | [Stanley Coulter Hall](modular/buildings/stanley_coulter_hall.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/9/ad6c53efe074/README.md) · provisional |
 | 10 | [Lambertus Hall](modular/buildings/lambertus_hall.blend) | Rossen | [8.9/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-10) · provisional |
 | 11 | [Beering Hall](modular/buildings/beering_hall.blend) | Tobin | [9.2/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-11) · provisional |
 | 12 | [Materials Science and Electrical Engineering](modular/buildings/materials_science_and_electrical_engineering_msee.blend) | Rossen | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-12) · provisional |
 | 13 | [Purdue Memorial Union](modular/buildings/purdue_memorial_union.blend) | Tobin | [8.8/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-13) · provisional |
-| 14 | [Forney Hall of Chemical Engineering](modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend) | Rossen | [8.8/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/14/bdc6e6afc760/README.md) · provisional |
+| 14 | [Forney Hall of Chemical Engineering](modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend) | Rossen | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/14/155f34b32cd2/README.md) · provisional |
 | 15 | [Dudley Hall](modular/buildings/dudley_hall.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-15) · provisional |
 | 16 | [Stewart Center](modular/buildings/stewart_center.blend) | Rossen | [8.6/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-16) · provisional |
 | 17 | [Armory](modular/buildings/armory.blend) | Tobin | [9.1/10 ext · 8.8/10 int](audit/campus_photo_review/README.md#rank-17) · provisional |
@@ -74,7 +74,7 @@ Each row links to the current assessment, evidence and earlier grades. **Provisi
 | 28 | [Hicks Library](modular/buildings/hicks_library.blend) | Rossen | [8.6/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-28) · provisional |
 | 29 | [Helen B. Schleman Hall](modular/buildings/schleman_hall_schm_ad4b05b.blend) | Tobin | [8.7/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-29) · provisional |
 | 30 | [Math Sciences](modular/buildings/math_sciences.blend) | Rossen | [9.3/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-30) · provisional |
-| 31 | [Physics Building](modular/buildings/physics_building_phys_3bf42f3.blend) | Tobin | [8.7/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/31/ab93fc055862/README.md) · provisional |
+| 31 | [Physics Building](modular/buildings/physics_building_phys_3bf42f3.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/31/80f7301ec7c8/README.md) · provisional |
 | 32 | [Union Club Hotel](modular/buildings/massing_union_club_hotel_0d22460.blend) | Rossen | [9.2/10 ext · 8.7/10 int](audit/campus_photo_review/README.md#rank-32) · provisional |
 | 33 | [Hampton Hall of Civil Engineering (HAMP)](modular/buildings/hampton_hall_of_civil_engineering_hamp_9715f0e.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/33/7905e7a54f39/README.md) · provisional |
 | 34 | [Peirce Hall](modular/buildings/peirce_hall.blend) | Rossen | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-34) · provisional |
@@ -93,7 +93,7 @@ Each row links to the current assessment, evidence and earlier grades. **Provisi
 | 47 | [St. Thomas Aquinas Center](modular/buildings/st_thomas_aquinas_5535390.blend) | Tobin | [8.9/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-47) · provisional |
 | 48 | [Native American Educational and Cultural Center](modular/buildings/native_american_educational_and_cultural_center_nacc.blend) | Rossen | [9.0/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-48) · provisional |
 | 49 | [Pi Kappa Phi (Omega)](modular/buildings/pi_kappa_phi_50e4645.blend) | Tobin | [9.0/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-49) · provisional |
-| 50 | [Johnson Hall of Nursing (JNSN)](modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend) | Rossen | [8.6/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/50/647599c4b89c/README.md) · provisional |
+| 50 | [Johnson Hall of Nursing (JNSN)](modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend) | Rossen | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/50/cdfe71dc37f3/README.md) · provisional |
 | 51 | [Delta Tau Delta](modular/buildings/delta_tau_delta_e06b0b5.blend) | Tobin | [9.0/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-51) · provisional |
 | 52 | [University Church](modular/buildings/massing_university_church_84b2a1b.blend) | Rossen | [9.3/10 ext · 8.8/10 int](audit/campus_photo_review/README.md#rank-52) · provisional |
 | 53 | [Shoemaker Cooperative](modular/buildings/shoemaker_cooperative_2159ea4.blend) | Tobin | [8.8/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-53) · provisional |
@@ -164,7 +164,7 @@ Each row links to the current assessment, evidence and earlier grades. **Provisi
 | 118 | [Delta Chi](modular/buildings/delta_chi.blend) | Tobin | [8.8/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-118) · provisional |
 | 119 | [Wiley Dining Court (WDCT)](modular/buildings/wiley_dining_court_wdct_8a6c669.blend) | Tobin | [9.0/10 ext · 7.7/10 int](audit/campus_photo_review/README.md#rank-119) · provisional |
 | 120 | [Life Science Ranges Greenhouse & Service Building (LSR)](modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend) | Tobin | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-120) · provisional |
-| 121 | [FUSE](modular/buildings/fuse_39cf4b5.blend) | Tobin | [9.2/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/121/1e724e4ee7c9/README.md) · provisional |
+| 121 | [FUSE](modular/buildings/fuse_39cf4b5.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/121/8fef16334f6e/README.md) · provisional |
 | 122 | [Cary Quadrangle West (CQW)](modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend) | Tobin | [9.1/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-122) · provisional |
 | 123 | [Wiley Hall](modular/buildings/wiley_hall.blend) | Tobin | [9.7/10 ext · 9.2/10 int](audit/campus_photo_review/README.md#rank-123) · provisional |
 | 124 | [Von’s Shops](modular/buildings/massing_von_s_d207e41.blend) | Tobin | [9.0/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-124) · provisional |
@@ -183,7 +183,7 @@ Each row links to the current assessment, evidence and earlier grades. **Provisi
 | 137 | [Maclure Cooperative](modular/buildings/maclure_cooperative.blend) | Tobin | [8.7/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-137) · provisional |
 | 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Tobin Mac | [9.1/10 ext · 8.7/10 int](audit/campus_photo_review/README.md#rank-138) · provisional |
 | 139 | [Stewart Cooperative House](modular/buildings/house_1089875810_8c9b95d.blend) | Tobin | [8.8/10 ext · 7.7/10 int](audit/campus_photo_review/README.md#rank-139) · provisional |
-| 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Tobin Mac | [8.9/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/140/d5d030ce424a/README.md) · provisional |
+| 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Tobin Mac | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/140/4704559d5ac5/README.md) · provisional |
 | 141 | [Jimmy John's](modular/buildings/jimmy_john_s_12edba1.blend) | Tobin | [8.0/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-141) · provisional |
 | 142 | [Veterinary Pathology Building](modular/buildings/veterinary_pathology_building_48b5a5b.blend) | Tobin Mac | [8.9/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-142) · provisional |
 | 143 | [Creighton Hall of Animal Sciences](modular/buildings/creighton_hall_of_animal_sciences_crtn_a88d450.blend) | Tobin | [9.0/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-143) · provisional |
@@ -253,7 +253,7 @@ Each row links to the current assessment, evidence and earlier grades. **Provisi
 | 207 | [Northwest Chiller Plant](modular/buildings/northwest_chiller_plant.blend) | Tobin | [9.0/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-207) · provisional |
 | 208 | [Convergence Center for Innovation and Collaboration](modular/buildings/convergence_center.blend) | Tobin Mac | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-208) · provisional |
 | 209 | [Alpha Sigma Phi](modular/buildings/massing_house_301841603_654031c.blend) | Tobin | [8.6/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-209) · provisional |
-| 210 | [Alpha Epsilon Pi](modular/buildings/alpha_epsilon_pi.blend) | Rossen | [8.6/10 ext · 8.3/10 int](audit/campus_photo_review/revisions/210/00fdbb889b2a/README.md) · provisional |
+| 210 | [Alpha Epsilon Pi](modular/buildings/alpha_epsilon_pi.blend) | Rossen | [8.6/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/210/89b2edbf0806/README.md) · provisional |
 | 211 | [Circle Pines](modular/buildings/massing_house_301841609_c6c9ac4.blend) | Tobin | [8.8/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-211) · provisional |
 | 212 | [Gamma Phi Beta](modular/buildings/gamma_phi_beta.blend) | Tobin Mac | [8.6/10 ext · 7.8/10 int](audit/campus_photo_review/README.md#rank-212) · provisional |
 | 213 | [Phi Kappa Tau](modular/buildings/massing_phi_kappa_tau_139b9d7.blend) | Tobin | [9.2/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-213) · provisional |
