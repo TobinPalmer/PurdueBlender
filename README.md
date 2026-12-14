@@ -46,14 +46,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**80 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
+**81 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
 
 | Owner | Buildings | Graded | Both > 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
 | Tobin | 143 | 143 | 54 | 89 |
-| Rossen | 41 | 41 | 11 | 30 |
+| Rossen | 41 | 41 | 12 | 29 |
 | Tobin Mac | 48 | 48 | 15 | 33 |
-| All buildings | 232 | 232 | 80 | 152 |
+| All buildings | 232 | 232 | 81 | 151 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -116,7 +116,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 53 | [Shoemaker Cooperative](modular/buildings/shoemaker_cooperative_2159ea4.blend) | Tobin | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/53/cbae289d091c/README.md) · official |
 | 54 | [Zeta Tau Alpha](modular/buildings/zeta_tau_alpha.blend) | Rossen | [9.1/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-54) · official |
 | 55 | [Phi Delta Theta](modular/buildings/phi_delta_theta_258cddd.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/55/585abe6f4b1e/README.md) · official |
-| 56 | [Purdue Lutheran Ministry](modular/buildings/massing_purdue_lutheran_ministry_5425b3c.blend) | Rossen | [9.0/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-56) · official |
+| 56 | [Purdue Lutheran Ministry](modular/buildings/massing_purdue_lutheran_ministry_5425b3c.blend) | Rossen | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/56/997d2de763d4/README.md) · official |
 | 57 | [Delta Sigma Phi](modular/buildings/house_860826641_2c90f97.blend) | Tobin | [8.8/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-57) · official |
 | 58 | [The Church of Jesus Christ of Latter-day Saints Institute of Religion](modular/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451.blend) | Rossen | [8.6/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/58/a5b34af5a56a/README.md) · official |
 | 59 | [Lilly Hall of Life Sciences](modular/buildings/lilly_hall_e7fc13e.blend) | Tobin | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/59/dd9e5ab460cf/README.md) · official |

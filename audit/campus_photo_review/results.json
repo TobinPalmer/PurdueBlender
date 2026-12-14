@@ -1452,21 +1452,40 @@
   "modular/buildings/massing_purdue_lutheran_ministry_5425b3c.blend": {
     "rank": 56,
     "name": "Purdue Lutheran Ministry",
-    "asset_sha256": "c9fbf8e6a5657672248ea263c290e63f5d22566b7bfb322f098132785071f667",
-    "exterior": 9.0,
-    "interior": 8.4,
+    "asset_sha256": "997d2de763d47a78f4d70dc2205fbade35dd346cc6a1da1cc4aa7b2d3c1d3f95",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Yellow siding and porch align. Small reading and dining areas have modest fixture detail.",
+    "finding": "Checked the 2017 and 2025 entry photos, including the updated logo and the glass door. Restored yellow rails at the steps and added a landing approach and mailbox trim. The narrow shutters and low roof over the enclosed porch agree with the photos. The siding appears less saturated and the surrounding street is simplified. The new pantry view shows stocked open shelves and lower cupboards alongside the refrigerator. The staff room now has carpet, books beside the chimney and a desktop monitor. Checked the microwave and coffee shelf under the United by Faith lettering against IN4 and IN5. The lounge has the sofa, noticeboard and writing surfaces but the seating is less varied than in IN8 and IN9. The documented first floor is more reliable than the upstairs kitchenette. The rear landing and upstairs finishes are approximate.",
     "previous": "[9.22/10 ext · 9.06/10 int (solo)](audit/grade9/56.md) · [Earlier review](audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/review_r04/result.json)",
     "views": [
-      "audit/grade9/56.jpg"
+      "audit/campus_photo_review/revisions/56/997d2de763d4/views_1.jpg",
+      "audit/campus_photo_review/revisions/56/997d2de763d4/views_2.jpg",
+      "audit/campus_photo_review/revisions/56/997d2de763d4/views_3.jpg",
+      "audit/campus_photo_review/revisions/56/997d2de763d4/views_4.jpg",
+      "audit/campus_photo_review/revisions/56/997d2de763d4/section.jpg"
     ],
     "references": [
       "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN1_plm_south_entry_glass_and_ceiling_light_2025.jpg",
       "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN10_plm_east_lounge_whiteboards_west_doorway_2024.jpg",
       "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/D2_baseline_vs_evidence_discrepancy_sheet.jpg",
-      "research/second_pass/buildings/massing_purdue_lutheran_ministry_5425b3c/sources/streetview_Ss1pkaQoKLWinLtzPWBBxA_yaw90.jpg"
-    ]
+      "research/second_pass/buildings/massing_purdue_lutheran_ministry_5425b3c/sources/streetview_Ss1pkaQoKLWinLtzPWBBxA_yaw90.jpg",
+      "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN5_plm_coffee_station_hutch_closeup_2024.jpg",
+      "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN7_plm_rear_wing_kitchenette_sink_2024.jpg",
+      "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/P2_plm_live_front_steps_group_2025.jpg",
+      "research/second_pass/buildings/massing_purdue_lutheran_ministry_5425b3c/sources/streetview_p96xZR5Qx7JJ1MCKPoKlpQ_yaw0.jpg",
+      "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN11_plm_staff_room_chimney_bookcase_carpet_2025.jpg",
+      "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN12_plm_interior_floorplans_and_section_diagram.jpg",
+      "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN2_plm_porch_vestibule_floor_and_inner_door_2025.jpg",
+      "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN3_plm_nw_dining_west_window_W1_W1_2024.jpg",
+      "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN4_plm_nw_dining_united_by_faith_north_view_2024.jpg",
+      "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN6_plm_rear_wing_pantry_cabinets_2024.jpg",
+      "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN8_plm_east_lounge_south_view_grid_ceiling_2024.jpg",
+      "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN9_plm_east_lounge_southeast_sofa_and_door_2024.jpg",
+      "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/P1_plm_archived_south_closeup_2017.jpg",
+      "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/P3_plm_live_rebranded_logo_2025.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/56/997d2de763d4/README.md"
   },
   "modular/buildings/house_860826641_2c90f97.blend": {
     "rank": 57,

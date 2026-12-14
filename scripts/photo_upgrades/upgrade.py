@@ -6610,6 +6610,83 @@ elif rank=="48":
         box(x,-3.812,4.394,.404,.151,.034,"coal")
         for j in range(4):
             box(x,-3.869+.035*j,4.414,.367,.018,.008,"steel")
+elif rank=="56":
+    frame()
+    palette.update(fowler="e9a721",honey="cc976a",carpet="596275",wine="87372a")
+    # Fowler Avenue archived and group views show yellow painted stair rails.
+    for obj in collection.all_objects:
+        if obj.name.startswith("South porch stair"):
+            finish_slot("fowler")
+            obj.data=obj.data.copy()
+            obj.data.materials.clear()
+            obj.data.materials.append(mesh.materials[slots["fowler"]])
+    box(-2.85,-9.861,.014,2.218,1.844,.027,"steel")
+    box(0,-11.53,.014,11.4,1.531,.027,"steel")
+    for x in (-3.9,-1.8):
+        box(x,-7.707,1.511,.114,.109,.906,"fowler")
+        box(x,-7.707,1.988,.149,.146,.053,"fowler")
+    box(-.343,-7.852,1.929,.387,.026,.06,"coal")
+    box(-.343,-7.866,1.917,.281,.016,.012,"steel")
+    if not already_revised:
+        for obj in collection.all_objects:
+            if obj.type=="FONT" and "united" in obj.data.body.lower():
+                obj.location.z+=.188
+    # Pantry from IN6, with an aisle to the adjacent room.
+    box(.022,5.514,1.532,1.517,.526,.9,"honey")
+    box(.022,5.498,2.008,1.551,.564,.054,"cream")
+    for j in range(3):
+        x=-.47+j*.494
+        box(x,5.238,1.529,.469,.044,.817,"oak")
+        box(x,5.207,1.529,.4,.031,.734,"honey")
+        box(x+.137,5.172,1.77,.036,.066,.099,"steel")
+    for x in (-.729,.777):
+        box(x,5.609,2.668,.046,.343,1.266,"cream")
+    for n,z in enumerate((2.035,2.442,2.833)):
+        if n:
+            box(.022,5.603,z-.02,1.485,.356,.04,"paper")
+        for k in range(8):
+            x=-.585+.171*k
+            h=.195+.032*((k*3+n)%5)
+            if n==0:
+                box(x,5.468,z+h/2,.149,.216,h,("rust","fowler","sky","wine","teal")[k%5])
+                box(x,5.352,z+.121,.125,.018,.081,"paper")
+                box(x,5.341,z+.126,.103,.007,.018,"navy")
+            else:
+                for m in range(6+n*2):
+                    box(x,5.57,z+.009+m*.018,.161,.203,.018,"paper" if m%2 else "cream",radius=.007)
+    # Coffee hutch, microwave and wall menu.
+    box(-3.338,3.204,2.268,.048,.295,.476,"oak")
+    box(-2.352,3.204,2.268,.048,.295,.476,"oak")
+    box(-2.842,3.15,2.523,1.049,.416,.046,"oak")
+    box(-2.953,3.15,2.714,.593,.382,.336,"coal",radius=.017)
+    box(-3.014,2.953,2.716,.431,.028,.27,"steel")
+    box(-3.014,2.934,2.716,.379,.012,.228,"navy")
+    for j in range(5):
+        box(-2.731,2.945,2.622+.044*j,.082,.034,.021,"cream")
+    box(-2.5,3.325,2.741,.279,.055,.506,"walnut")
+    box(-2.5,3.291,2.741,.237,.022,.468,"coal")
+    for j in range(6):
+        box(-2.5,3.275,2.872-.05*j,.168,.009,.012,"cream")
+    # IN11 shows blue carpet and books alongside the staff room chimney.
+    box(-2.539,-2.88,1.084,2.724,5.409,.009,"carpet")
+    for x in (-3.172,-2.556):
+        box(x,-.431,1.853,.028,.399,1.546,"oak")
+    for j in range(4):
+        for n in range(9):
+            h=.214+.019*((n+j)%5)
+            box(-3.117+n*.061,-.489,1.25+j*.33+h/2,.054,.232,h,("teal","navy","wine","cream")[n%4])
+    box(-2.876,-2.836,1.886,.284,.21,.051,"coal")
+    box(-2.876,-2.836,2.018,.056,.045,.222,"steel")
+    box(-2.876,-2.836,2.212,.557,.052,.347,"coal")
+    box(-2.876,-2.803,2.212,.513,.016,.304,"navy")
+    for j in range(4):
+        y=-1.163+j*.257
+        for n in range(2):
+            z=2.417+n*.328
+            box(3.842,y,z,.019,.196,.257,"cream" if (j+n)%3 else "fowler")
+            box(3.83,y,z+.101,.012,.029,.028,"wine")
+            for k in range(3):
+                box(3.83,y,z+.046-k*.032,.014,.124,.01,"steel")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
