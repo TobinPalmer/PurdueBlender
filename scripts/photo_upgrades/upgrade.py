@@ -147,6 +147,110 @@ elif rank == "113":
     for j in range(3):
         box(-4.775,-1.85+j*.255,1.174,.30,.22,.048,"navy")
         box(-4.775,-1.85+j*.255,1.202,.28,.202,.008,"cream")
+elif rank == "14":
+    frame(-26.755,193.22,math.degrees(math.atan2(36.23,43.937)))
+    # Front screen reveal, return trim and auditorium acoustic treatment.
+    for z in (2.04,5.63):
+        box(33.04,43.5,z,.11,6.82,.072,"coal")
+    for y in (40.16,46.84):
+        box(33.04,y,3.835,.11,.08,3.55,"coal")
+    for y in (34.665,52.335):
+        for j in range(10):
+            x = 38.2+j*.94
+            box(x,y,5.17,.78,.08,2.96,"oak")
+            for k in range(5):
+                box(x-.28+.14*k,y+(.05 if y<40 else -.05),5.17,.031,.027,2.89,"walnut")
+elif rank == "33":
+    frame(-94.5281,317.6418,39.3064)
+    for x,y in [(-21.5,-8.5),(-21.5,-3.2),(-17.2,-8.5),(-17.2,-3.2),(-14,-6),(-14,-1.2)]:
+        box(x,y,.784,.48,.13,.028,"steel",radius=.01)
+        for u in (-.16,0,.16):
+            box(x+u,y,.8,.105,.081,.007,"coal")
+        journal(x+.56,y-.31,.77,"navy",9)
+        journal(x-.42,y+.29,.77,"gold",-19)
+    for x in (-1.8,2.5):
+        journal(x,-12.1,.48,"teal",30)
+elif rank == "140":
+    frame(angle=15.19)
+    # Opposite the three couches, leave the aisle by the bar unobstructed.
+    for y in (-28,-22.2,-16):
+        for v in (y-.59,y+.59):
+            x = -82.17
+            for a in (-.33,.33):
+                for b in (-.32,.32):
+                    box(x+a,v+b,24.895,.055,.055,.19,"walnut")
+            box(x,v,25.032,.86,.88,.136,"coal",radius=.042)
+            box(x-.06,v,25.18,.72,.71,.16,"gold",radius=.07)
+            box(x+.365,v,25.35,.152,.9,.72,"coal",radius=.047)
+            for b in (-.398,.398):
+                box(x-.044,v+b,25.24,.766,.102,.42,"coal",radius=.043)
+        journal(-83.6,y,25.29,"coal",15)
+    for j in range(6):
+        y = -30+3.1*j
+        box(-92.32,y,25.95,.47,.32,.04,"walnut")
+        box(-92.32,y,26.117,.32,.055,.32,"coal")
+        box(-92.289,y,26.118,.008,.26,.025,"gold")
+    for o in collection.all_objects:
+        if not o.name.startswith("RA_Pavilion_Interiors_Furniture"):
+            continue
+        slots_by_name = {m.name:k for k,m in enumerate(o.data.materials)}
+        black = slots_by_name["RA_Int_Leather_Black"]
+        choices = {slots_by_name[k] for k in ("RA_Seat_Gold","RA_Int_Leather_Tan")}
+        mat = pose.inverted() @ o.matrix_world
+        for f in o.data.polygons:
+            if f.material_index in choices:
+                x,y,z = mat @ f.center
+                if -78 < x < -74.65 and 28.9 < z < 36:
+                    f.material_index = black
+    box(-75.98,-22.009,31.04,1.08,.125,.643,"coal",radius=.038)
+    box(-75.98,-21.937,31.04,1.01,.02,.57,"navy")
+elif rank == "210":
+    frame(angle=32.8)
+    # Brick privacy wall and recessed gates. Carry the cap across each pier.
+    for y in (-13.9,-11.9,-8.4,-6.4):
+        box(-9,y,3.483,.714,.483,.086,"cream")
+        box(-9,y,3.545,.622,.392,.038,"steel")
+    for y in (-12.9,-7.4):
+        for j in range(5):
+            box(-9.196,y,1.10+.46*j,.048,1.57,.044,"walnut")
+    # Muted masonry and warm gray shingles from the archived street photograph.
+    for key, rgb in [("Waldron brick",(.58,.53,.49)),("Charcoal shingle",(.93,.73,.54))]:
+        m = bpy.data.materials.get(key)
+        if m and m.use_nodes:
+            tree = m.node_tree
+            socket = tree.nodes.get("Principled BSDF").inputs["Base Color"]
+            if socket.links and socket.links[0].from_node.label != name:
+                mix = tree.nodes.new("ShaderNodeMixRGB")
+                mix.label = name
+                mix.blend_type = 'MULTIPLY'
+                mix.inputs[0].default_value = .7
+                mix.inputs[2].default_value = (*rgb,1)
+                tree.links.new(socket.links[0].from_socket,mix.inputs[1])
+                tree.links.new(mix.outputs[0],socket)
+elif rank == "67":
+    frame(175.4,-500,.50)
+    # Work in the local coordinates of the actual bedding faces, including mirrored rooms.
+    inv = pose.inverted()
+    for o in collection.all_objects:
+        if o.type != 'MESH' or not o.name.startswith("HAWK_Int_bedding_white"):
+            continue
+        mat = inv @ o.matrix_world
+        for f in o.data.polygons:
+            if f.normal.z < .99 or f.area < 1.3:
+                continue
+            x,y,z = mat @ f.center
+            if abs(x+21.38)<.05 or abs(x-9.8)<.05:
+                x += .57
+                box(x,y,z+.031,.49,.852,.062,"navy",radius=.029)
+                for j in range(3):
+                    box(x-.174+j*.175,y,z+.0635,.025,.81,.004,"gold")
+                for j in range(5):
+                    box(x,y-.34+j*.17,z+.066,.46,.019,.003,"cream")
+    for y in (3.52,6.98):
+        for j in range(3):
+            box(-20.01,y+(.302 if y<5 else -.302),4.245+j*.228,.55,.028,.209,"walnut")
+            box(-20.01,y+(.326 if y<5 else -.326),4.295+j*.228,.15,.032,.022,"steel")
+        lamp(-20.01,y,4.888)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
