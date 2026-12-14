@@ -1,0 +1,22 @@
+{
+  "sha256": "75df3b7de039ca767cdfb8882e3759e0dd9525812152bccc25d7e258ea28bee4",
+  "blender": "5.2.3 LTS",
+  "objects": 10,
+  "vertices": 18184,
+  "bounds": [
+    [
+      -32.9643,
+      -9.9159,
+      0.0
+    ],
+    [
+      32.9634,
+      8.5773,
+      8.82
+    ]
+  ],
+  "external_libraries": 0,
+  "collection": "Asset_purdue_softball_clubhouse",
+  "mesh_validation": "passed",
+  "official_grade": null
+}

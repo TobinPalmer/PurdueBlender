@@ -1,0 +1,89 @@
+{
+  "id": "purdue_softball_clubhouse",
+  "collection": "Asset_purdue_softball_clubhouse",
+  "center_local": [
+    32.60051088603685,
+    8.094937567857052,
+    0
+  ],
+  "angle_rad": -0.0016222352371263742,
+  "proposed_translation_m": [
+    -2223.3610752029545,
+    1020.6322945904753,
+    0
+  ],
+  "marker_rotation_rad": 0,
+  "source_crs": "EPSG:4326",
+  "source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D863&outFields=*&outSR=4326&f=json",
+  "retrieved": "2026-12-14",
+  "outline_relative_m": [
+    [
+      8.2206,
+      -3.4346
+    ],
+    [
+      3.3458,
+      -3.4267
+    ],
+    [
+      3.3382,
+      -8.1004
+    ],
+    [
+      -15.1455,
+      -8.0704
+    ],
+    [
+      -15.1425,
+      -6.2415
+    ],
+    [
+      -16.9706,
+      -6.2386
+    ],
+    [
+      -16.9736,
+      -8.0674
+    ],
+    [
+      -32.6136,
+      -8.042
+    ],
+    [
+      -32.5929,
+      4.7596
+    ],
+    [
+      3.359,
+      4.7013
+    ],
+    [
+      3.3562,
+      2.9741
+    ],
+    [
+      8.231,
+      2.9662
+    ],
+    [
+      8.2394,
+      8.1478
+    ],
+    [
+      32.6136,
+      8.1083
+    ],
+    [
+      32.5871,
+      -8.1478
+    ],
+    [
+      8.2131,
+      -8.1083
+    ],
+    [
+      8.2206,
+      -3.4346
+    ]
+  ]
+}

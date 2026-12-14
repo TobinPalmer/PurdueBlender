@@ -4,6 +4,16 @@
 
 **Official goal — every building must score above 9/10 for both exterior and interior.** A 9.0 on either side falls short. The [photographic review method](METHODOLOGY.md) governs official grading. Start with the [lowest current grades](audit/campus_photo_review/README.md) or [look up a building](#second-pass-exterior-ranking).
 
+## Kyle’s new building libraries
+
+Kyle is contributing three standalone drafts, listed in descending Purdue GIS feature order. The 232 linked buildings keep their existing ranks and assignments. These drafts await photographic review and master integration, so they do not count toward the grades below.
+
+| GIS ID | Building library | Contributor | Evidence and previews |
+| ---: | --- | --- | --- |
+| 863 | [Purdue Softball Clubhouse](modular/buildings/purdue_softball_clubhouse.blend) | Kyle | [Draft review](audit/purdue_softball_clubhouse/README.md) |
+| 814 | [Purdue Baseball Clubhouse](modular/buildings/purdue_baseball_clubhouse.blend) | Kyle | [Draft review](audit/purdue_baseball_clubhouse/README.md) |
+| 811 | [Purdue Crew Boathouse](modular/buildings/purdue_crew_boathouse.blend) | Kyle | [Draft review](audit/purdue_crew_boathouse/README.md) |
+
 ## Quick-Start Prompts
 
 ### Continue building upgrades above 9/10

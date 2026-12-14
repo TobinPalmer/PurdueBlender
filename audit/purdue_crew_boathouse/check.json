@@ -1,0 +1,22 @@
+{
+  "sha256": "c3da6a050a623db10f041ff6a49e19e1018207dc2d3ec0654d0d250001486557",
+  "blender": "5.2.3 LTS",
+  "objects": 7,
+  "vertices": 19904,
+  "bounds": [
+    [
+      -20.9172,
+      -19.3194,
+      0.0
+    ],
+    [
+      21.4303,
+      20.0391,
+      12.24
+    ]
+  ],
+  "external_libraries": 0,
+  "collection": "Asset_purdue_crew_boathouse",
+  "mesh_validation": "passed",
+  "official_grade": null
+}
