@@ -5313,6 +5313,81 @@ elif rank=="21":
             box(-.382,y,z,.012,.87,.018,"mortar_joint")
             for side in (-1,1):
                 box(-.19,y+side*.441,z,.38,.01,.018,"mortar_joint")
+elif rank=="23":
+    frame(0,0,.49207)
+    # BRWN 3154 is the shared instrumentation center. Remove the third-floor
+    # magnet displays and their stanchions, retaining desks, floor and lighting.
+    if not already_revised:
+        obj=bpy.data.objects["BRWN_Interior_Rooms"]
+        local=pose.inverted() @ obj.matrix_world
+        edit=bmesh.new()
+        edit.from_mesh(obj.data)
+        remove=[]
+        for v in edit.verts:
+            x,y,z=local @ v.co
+            if 9.82<x<19.36 and 9.82<y<12.58 and 7.716<z<10.28:
+                remove.append(v)
+        selected=set(remove)
+        assert remove and all(all(w in selected for w in edge.verts)
+                              for v in remove for edge in v.link_edges)
+        bmesh.ops.delete(edit,geom=remove,context="VERTS")
+        edit.to_mesh(obj.data)
+        edit.free()
+        assert not obj.data.validate()
+    palette.update(white_case="e6e9eb",anodized="424950",counter="ded6ca")
+    for j,x in enumerate((11.2,14.6,18.0)):
+        box(x,11.2,8.568,2.66,1.018,.087,"counter")
+        for side in (-1,1):
+            box(x+side*.991,11.2,8.127,.631,.946,.825,"steel")
+            for k in range(3):
+                box(x+side*.991,10.713,7.86+k*.259,.592,.043,.236,"white_case")
+                box(x+side*.991,10.683,7.932+k*.259,.196,.03,.019,"coal")
+        box(x-.795,11.38,8.636,.324,.222,.045,"coal")
+        box(x-.795,11.38,8.825,.063,.057,.363,"coal")
+        box(x-.795,11.342,9.027,.593,.054,.38,"coal")
+        box(x-.795,11.311,9.027,.559,.011,.337,"navy")
+        box(x-.795,10.922,8.627,.473,.168,.029,"anodized")
+        for k in range(4):
+            box(x-.795,10.866+k*.036,8.645,.437,.021,.008,"coal")
+        journal(x+.991,10.959,8.612,"navy",5)
+    # Display silhouettes from Purdue's three instrument portraits.
+    box(11.42,11.16,8.65,.314,.508,.076,"white_case")
+    box(11.42,11.34,8.867,.236,.152,.429,"white_case")
+    box(11.42,11.08,8.842,.329,.27,.038,"coal")
+    box(11.42,11.16,9.088,.225,.354,.131,"white_case")
+    box(11.42,11.03,8.982,.109,.093,.108,"anodized")
+    for dx in (-.046,.046):
+        box(11.42+dx,11.021,9.2,.064,.108,.166,"coal",tilt=-19)
+    box(11.42,11.235,9.267,.084,.084,.226,"coal")
+    box(11.42,11.235,9.4,.132,.132,.082,"anodized")
+    box(11.684,11.28,9.079,.304,.161,.156,"coal")
+    box(14.831,11.198,8.804,1.025,.695,.381,"white_case",radius=.045)
+    box(14.998,11.184,8.821,.212,.727,.411,"anodized",radius=.028)
+    box(14.611,11.165,9.004,.378,.314,.029,"steel")
+    box(14.49,10.845,8.695,.082,.035,.035,"coal")
+    box(18.132,11.25,8.991,.437,.731,.755,"white_case",radius=.045)
+    box(18.132,10.928,9.285,.379,.196,.313,"white_case",radius=.048)
+    box(18.132,10.823,9.293,.205,.046,.174,"navy",radius=.018)
+    box(18.13,10.873,8.858,.239,.047,.229,"anodized")
+    box(18.13,10.844,8.904,.189,.028,.098,"paper")
+    for x in (-.14,1.96,4.06,6.16):
+        box(x,18.513,2.06,.197,.101,.735,"steel")
+        box(x,18.572,2.061,.153,.042,.632,"paper")
+    box(11.42,11.213,8.841,.193,.118,.057,"coal")
+    box(11.42,11.079,9.038,.136,.137,.083,"coal")
+    box(11.42,11.127,9.182,.195,.169,.115,"anodized")
+    for i in range(4):
+        box(11.647+.034*i,11.308,9.08,.015,.177,.174,"anodized")
+    for x in (11.2,14.6,18):
+        for j in range(7):
+            box(x-1.007,11.303,9.132-.034*j,.036,.008,.019,"sky")
+            box(x-.798,11.303,9.132-.034*j,.23+.107*math.sin(j),.008,.01,"steel")
+    for x in (.31,5.76):
+        box(x,19.092,.514,.418,.463,.93,"coal")
+        box(x,19.092,1.002,.449,.483,.062,"steel")
+        box(x,19.092,1.037,.291,.28,.019,"coal")
+        for j in range(6):
+            box(x-.175+j*.07,19.329,.553,.017,.024,.792,"steel")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

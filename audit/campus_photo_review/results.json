@@ -592,21 +592,36 @@
   "modular/buildings/brown_laboratory_of_chemistry.blend": {
     "rank": 23,
     "name": "Brown Laboratory of Chemistry",
-    "asset_sha256": "52313c58a0f869627760253585945fe07732b7f78a0d7ed25ae5a32d64c96b0c",
-    "exterior": 9.1,
-    "interior": 8.3,
+    "asset_sha256": "526c755a9f2ebb13148d19468bf3a465d6d2cfc626826a1d57e4e8018f1d6b6a",
+    "exterior": 9.2,
+    "interior": 8.9,
     "status": "official",
-    "finding": "Strong vertical concrete fins and laboratory benches. Repeated corridor doors and finishes look simplified.",
+    "finding": "The north elevation photos support the precast fins, vertical strips of glass and recessed portico. The revised approach includes lights on the fins and paired receptacles. The south and bridge views show the connections and roof profile, with little of the weathering or landscaping visible in the photographs. The department handbook distinguishes the shared instrumentation center in 3154 from NMR in B124. The third-floor room now contains benches with monitors and three distinct instrument profiles based on Purdue photographs. The entrance display, seminar table and research benches are readable, but the long corridors lack the variety of departmental signs and notices. The equipment photographs establish object shapes rather than workstation spacing. B124 is outside the modeled above-ground floors and the old NMR image is not evidence for 3154. No basement layout is claimed.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/brown_laboratory_of_chemistry/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/brown_laboratory_of_chemistry/)",
     "views": [
-      "finished_buildings/brown_laboratory_of_chemistry/"
+      "audit/campus_photo_review/revisions/23/526c755a9f2e/views_1.jpg",
+      "audit/campus_photo_review/revisions/23/526c755a9f2e/views_2.jpg",
+      "audit/campus_photo_review/revisions/23/526c755a9f2e/views_3.jpg",
+      "audit/campus_photo_review/revisions/23/526c755a9f2e/views_4.jpg",
+      "audit/campus_photo_review/revisions/23/526c755a9f2e/views_5.jpg",
+      "audit/campus_photo_review/revisions/23/526c755a9f2e/section.jpg"
     ],
     "references": [
       "audit/brown_laboratory_of_chemistry/second_pass/sources/brown_exterior_1999.jpg",
       "audit/brown_laboratory_of_chemistry/second_pass/sources/purdue_chem_brown_ext.jpg",
       "audit/brown_laboratory_of_chemistry/second_pass/sources/gsv_east_far.jpg",
-      "audit/brown_laboratory_of_chemistry/second_pass/sources/gsv_north_entrance.jpg"
-    ]
+      "audit/brown_laboratory_of_chemistry/second_pass/sources/gsv_north_entrance.jpg",
+      "audit/brown_laboratory_of_chemistry/second_pass/sources/gsv_north_crown_center.jpg",
+      "audit/brown_laboratory_of_chemistry/second_pass/sources/gsv_north_east_bay.jpg",
+      "audit/brown_laboratory_of_chemistry/second_pass/sources/purdue_chem_facilities3.jpg",
+      "audit/brown_laboratory_of_chemistry/second_pass/sources/purdue_chem_facilities4.jpg",
+      "https://www.chem.purdue.edu/academic_programs/docs/2026-grad-handbook-final.pdf#page=54",
+      "https://www.chem.purdue.edu/ric/index.html",
+      "https://www.chem.purdue.edu/images/facilities/ric/instrumentation/olybxs1_sm.jpg",
+      "https://www.chem.purdue.edu/ric/images/cary_6000i.jpg",
+      "https://www.chem.purdue.edu/ric/images/advion.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/23/526c755a9f2e/README.md"
   },
   "modular/buildings/psychological_sciences.blend": {
     "rank": 24,
