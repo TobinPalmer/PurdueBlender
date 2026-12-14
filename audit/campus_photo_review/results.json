@@ -3014,21 +3014,31 @@
   "modular/buildings/delta_chi.blend": {
     "rank": 118,
     "name": "Delta Chi",
-    "asset_sha256": "aeecbc1b97044d00fb1fffa1b033e318470da3512b3f6ab3dc7d09dcdd04163c",
-    "exterior": 8.8,
-    "interior": 8.2,
+    "asset_sha256": "937f48c473ef6cb888a67eb69526b4a8e8bf301615b45ed1b581b56d916e0dea",
+    "exterior": 9.1,
+    "interior": 9.0,
     "status": "official",
-    "finding": "Brick wings and dormers read well. Timber commons are detailed but the documented bed and buffet fixtures need comparison.",
+    "finding": "The 2021 photograph establishes a second entrance on the south wing with a transom, paired lamps and large white divided windows. The new stoop clears the flower beds. The opposite elevation and aerial views show the dormer rhythm and main pediment. Upper sash colors and landscaping remain simplified. The photographed double now has a pale wood bunk with ladder and a study desk. The serving island has a full pan beside three smaller wells. The formal room now includes the raised piano lid, brown seating and shaded lamps. The photographs show lighter walls and a different distance between piano and fireplace. The double and serving photographs are close views. The model interprets room dimensions and circulation. The secondary south entrance is detailed externally and its internal connection is unverified.",
     "previous": "[9.18/10 ext · 9.05/10 int (solo)](audit/grade9/118.md)",
     "views": [
-      "audit/grade9/118.jpg"
+      "audit/campus_photo_review/revisions/118/937f48c473ef/views_1.jpg",
+      "audit/campus_photo_review/revisions/118/937f48c473ef/views_2.jpg",
+      "audit/campus_photo_review/revisions/118/937f48c473ef/views_3.jpg",
+      "audit/campus_photo_review/revisions/118/937f48c473ef/views_4.jpg",
+      "audit/campus_photo_review/revisions/118/937f48c473ef/views_5.jpg",
+      "audit/campus_photo_review/revisions/118/937f48c473ef/section.jpg"
     ],
     "references": [
       "audit/delta_chi/second_pass/sources/gsv_z13_se_south_facade.jpg",
       "audit/delta_chi/second_pass/sources/photo_501russell_000_double_room.jpeg",
       "audit/delta_chi/second_pass/sources/photo_501russell_030_serving_line.jpeg",
-      "audit/delta_chi/second_pass/sources/gsv_01c_west_alley_2007-09.jpg"
-    ]
+      "audit/delta_chi/second_pass/sources/gsv_01c_west_alley_2007-09.jpg",
+      "audit/delta_chi/second_pass/sources/gsv_08r_russell_far_n_2023-07.jpg",
+      "audit/delta_chi/second_pass/sources/photo_501russell_038_gang_bath.jpg",
+      "audit/delta_chi/second_pass/sources/photo_501russell_061_south_facade_2021.jpeg",
+      "audit/delta_chi/second_pass/sources/photo_501russell_134_formal_living_b.jpeg"
+    ],
+    "report": "audit/campus_photo_review/revisions/118/937f48c473ef/README.md"
   },
   "modular/buildings/wiley_dining_court_wdct_8a6c669.blend": {
     "rank": 119,

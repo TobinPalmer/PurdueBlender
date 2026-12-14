@@ -4955,6 +4955,125 @@ elif rank=="117":
         box(25.43,18.52+side*4.30,1.656,2.417,.08,.078,"paper")
         for j in range(13):
             box(24.33+.187*j,18.52+side*4.30,1.196,.041,.041,.9,"paper")
+elif rank=="118":
+    frame()
+    # Stack the existing two beds in one double, retaining both mattresses.
+    for label in ("Bed frame Walnut","Duvet Ivory linen","Headboard Slate upholstery",
+                  "Pillow Painted warm white","Throw Slate upholstery"):
+        obj=bpy.data.objects["Fitout 1 "+label]
+        inv=obj.matrix_world.inverted()
+        for v in obj.data.vertices:
+            p=obj.matrix_world @ v.co
+            if -2.81<p.x<-1.38 and -.9<p.y<1.55:
+                p.x-=2.58
+                if label.startswith("Bed frame"):
+                    p.z=max(p.z,4.29)
+                if label.startswith("Headboard"):
+                    p.z=max(p.z,4.3)
+                p.z+=1.30
+                v.co=inv @ p
+        obj.data.update()
+    palette.update(maple="cc9960", cherry_sauce="9b3921", peas="758348")
+    for obj in collection.all_objects:
+        if not obj.name.startswith(("Fitout Detail Back cushion","Fitout Detail Inlay","Fitout Detail Stitch")):
+            continue
+        inv=obj.matrix_world.inverted()
+        for v in obj.data.vertices:
+            p=obj.matrix_world @ v.co
+            if -2.81<p.x<-1.38 and -.9<p.y<1.55 and 4.6<p.z<5.2:
+                p.x-=2.58
+                p.z+=1.30
+                v.co=inv @ p
+        obj.data.update()
+    for x in (-5.33,-4.025):
+        for y in (-.785,1.38):
+            box(x,y,5.116,.098,.098,2.312,"maple")
+        for z in (4.39,5.68,6.16):
+            box(x,-.08 if z==6.16 else .295,z,.071,1.41 if z==6.16 else 2.16,.134,"maple")
+    for y in (.67,1.21):
+        box(-3.946,y,5.027,.07,.067,2.134,"maple")
+    for j in range(6):
+        box(-3.94,.94,4.18+j*.295,.092,.52,.05,"maple")
+    # The original serving-line photograph shows one full well and three pans.
+    box(0,16,1.51,2.8,1.24,.207,"steel")
+    for x,y,w,d,food in ((-.45,16,.74,1.03,"gold"),(.45,15.65,.8,.3,"peas"),
+                         (.45,16,.8,.3,"cherry_sauce"),(.45,16.35,.8,.3,"moss")):
+        box(x,y,1.623,w,d,.05,"coal")
+        box(x,y,1.65,w-.024,d-.024,.041,"steel")
+        box(x,y,1.674,w-.08,d-.08,.017,food)
+        for j in range(5):
+            for k in range(3):
+                box(x+(j-2)*w*.153,y+(k-1)*d*.21,1.693,.078,.047,.028,food,17*j-11*k)
+    for x in (-1.32,1.32):
+        box(x,16.49,1.958,.047,.047,.732,"steel")
+        box(x,16.17,2.299,.054,.68,.062,"steel")
+    box(0,16.16,2.348,2.75,.79,.066,"steel")
+    box(0,15.80,2.307,2.44,.039,.054,"cream")
+    for x in (-1.17,-1.04,1.075,1.195):
+        box(x,15.78,1.638,.044,.59,.035,"coal",7)
+        box(x-.039,16.078,1.64,.088,.131,.029,"steel",7)
+    # The formal-room photo shows a raised lid, brown leather and pale chairs.
+    lid=bpy.data.objects["Piano.001"]
+    pivot=Matrix.Translation((-9.97,-10.4,1.603))
+    if lid.matrix_world.translation.z < 1.7 and abs(lid.matrix_world.to_euler().y)<.01:
+        lid.matrix_world=pivot @ Matrix.Rotation(math.radians(-27),4,'Y') @ pivot.inverted() @ lid.matrix_world
+    box(-8.79,-11.04,1.875,.032,.039,.659,"walnut")
+    palette["leather"]="633b34"
+    for label,color in (("Velvet fern","leather"),("Slate upholstery","cream")):
+        seat=bpy.data.objects["Fitout 0 Upholstery "+label]
+        material=mesh.materials[finish_slot(color)]
+        if material.name not in seat.data.materials:
+            seat.data.materials.append(material)
+        for face in seat.data.polygons:
+            face.material_index=len(seat.data.materials)-1
+    for x in (-6.95,-3.09):
+        box(x,-5.07,.885,.118,.118,.59,"walnut")
+        box(x,-5.07,1.202,.59,.535,.061,"walnut")
+        lamp(x,-5.07,1.233)
+    # South entry and low stoop at the central bay, aligned to the masonry.
+    frame(-.52,-15.99,.778)
+    box(0,0,1.89,1.81,.24,2.67,"cream")
+    box(0,-.135,1.656,1.13,.068,2.142,"walnut")
+    for x in (-.26,.26):
+        for z in (1.14,2.066):
+            box(x,-.18,z,.404,.048,.793,"coal")
+    for j in range(4):
+        box((j-1.5)*.27,-.137,2.93,.225,.037,.276,"coal")
+    box(.406,-.23,1.62,.065,.092,.23,"gold")
+    for side in (-1,1):
+        x=.733*side
+        box(x,-.15,1.874,.245,.188,2.57,"paper")
+        for z in (.7,3.05):
+            box(x,-.185,z,.31,.224,.16,"cream")
+        box(side*1.088,.095,2.58,.097,.413,.069,"coal")
+        box(side*1.088,-.133,2.411,.173,.164,.287,"gold")
+        for z in (2.24,2.576):
+            box(side*1.088,-.133,z,.238,.224,.055,"coal")
+    box(0,-.132,3.246,2.055,.389,.152,"paper")
+    for j in range(4):
+        h=.59-.1475*j
+        box(0,-.54-.343*j-(.27 if j else 0),h/2,2.42,.923 if not j else .375,h,"cream")
+    for x in (-3.167,3.167):
+        box(x,.047,2.285,1.902,.18,1.897,"paper")
+        box(x,-.055,2.325,1.709,.062,1.642,"coal")
+        for j in range(-3,4):
+            box(x+j*.279,-.103,2.325,.048 if j%3 else .08,.068,1.678,"paper")
+        for j in range(-2,3):
+            box(x,-.103,2.325+.403*j,1.728,.063,.039,"paper")
+        box(x,-.068,1.435,2.061,.217,.107,"cream")
+    # Narrow the center flower bed so the landing and door are unobstructed.
+    for obj in collection.all_objects:
+        if not obj.name.startswith(("Fitout Detail Botanical","Fitout Detail Bed ","Fitout Detail Coping")):
+            continue
+        if not any(-2.5<(obj.matrix_world @ v.co).x<0 and (obj.matrix_world @ v.co).y<-15.9 for v in obj.data.vertices):
+            continue
+        inv=obj.matrix_world.inverted()
+        for v in obj.data.vertices:
+            p=obj.matrix_world @ v.co
+            if -2.5<p.x<2.5 and p.y<-15.9 and p.z<1.18:
+                p.x=1.72+.327*p.x
+                v.co=inv @ p
+        obj.data.update()
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
