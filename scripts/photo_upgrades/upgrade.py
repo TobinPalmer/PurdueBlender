@@ -1937,6 +1937,137 @@ elif rank == "119":
                     face.smooth=True
         box(.143,.082,p.z+.083,.075,.078,.026,"steel")
         box(.212,.174,p.z+.103,.026,.232,.022,"steel",-36)
+elif rank == "139":
+    # Stewart co-op tour. Display the open storage on the wall opposite the machines.
+    frame(-105.301473,676.582782,2.587513)
+    for row in range(4):
+        for column in range(6):
+            x,y,z=7.626+.39*column,17.84,-2.135+.39*row
+            for item in range(1+(row+column)%2):
+                dx=x+(.08 if item else -.072)
+                shade=("rust","navy","teal","cream","gold","moss")[(column+3*row+item)%6]
+                height=.195+.022*((column+item)%4)
+                box(dx,y,z+height/2,.12,.133,height,shade)
+                box(dx,y,z+height+.018,.06,.072,.036,"coal" if item else "paper")
+                box(dx,y+.068,z+.1,.093,.004,.084,"cream" if item else "sky")
+                box(dx,y+.071,z+.114,.063,.003,.014,"navy")
+    for x,y in ((2.92,10.62),(2.92,15.57),(7.47,5.87),(10.67,5.87),(7.47,10.27),(10.67,13.32)):
+        for k,c in enumerate(("moss","rust","gold","navy","cream")):
+            box(x-.733+k*.056,y-.332,5.168,.05,.184,.225,c)
+        journal(x-.37,y+.042,4.66,"rust",5)
+    for j in range(4):
+        box(1.04,7.23,4.475+j*.047,.75,.472,.046,("navy","cream")[j%2])
+
+elif rank == "153":
+    frame(-635.9855,-687.8624,7.4)
+    # Freestanding courtyard display and the potted planting in the Purdue approach photo.
+    palette.update(fern="64952e", lime="92b741", leaf="398038")
+    for x,y in ((-7.1,19),(-6.15,18.1),(-5.2,17.2),(-4.25,16.3)):
+        box(x,y,.229,.486,.486,.457,"coal",radius=.045)
+        box(x,y,.458,.514,.514,.06,"coal",radius=.024)
+        for j in range(37):
+            t=math.radians(j*137.5)
+            height=.67+.055*(j%9)
+            spread=.11+.014*(j%6)
+            box(x+spread*math.cos(t),y+spread*math.sin(t),height,.33,.112,.053,
+                ("fern","lime","leaf")[j%3],j*137.5,tilt=-24-j%43)
+            box(x+.047*math.cos(t),y+.047*math.sin(t),(.45+height)/2,.021,.024,height-.43,
+                "leaf",j*137.5,tilt=14)
+    box(-2,19.5,.084,.88,.88,.15,"steel")
+    box(-2,19.425,2.52,.082,.082,4.78,"steel")
+    box(-2,19.48,4.9,3.25,.11,.059,"steel")
+    for i,c in enumerate(("navy","gold","navy")):
+        x=-3.08+i*1.08
+        box(x,19.5,3.862,.976,.044,2.08,c)
+        for k in range(5):
+            box(x,19.53,4.48-k*.095,.72-.066*(k%3),.018,.036,"cream")
+        for j in range(7):
+            box(x+.23*math.sin(j*.65),19.533,3.92-.14*j,.12,.021,.12,"sky" if i==1 else "gold",tilt=45)
+        box(x,19.5,2.82,.998,.06,.044,"steel")
+    for x,y in ((-6.484,-14.5),(-7.382,-8.5),(-8.407,-3.5)):
+        for dx in (-1.18,-.35,.47,1.27):
+            journal(x+dx,y+.389,.774,"teal",8)
+            journal(x+dx,y-.389,.774,"navy",-4)
+        box(x,y,.799,.32,.185,.05,"coal")
+elif rank in ("165","193"):
+    # Both residence inventories link Purdue's Brill desk and organizer drawing.
+    earhart = rank == "165"
+    names = ["ERHT_Interior_WestTower","ERHT_Interior_EastTower"] if earhart else ["HARR_Interior_Architecture"]
+    timber = "ERHT_Dorm_Oak_Wood" if earhart else "HARR_OakWood"
+    slots["oak"]=len(mesh.materials)
+    mesh.materials.append(bpy.data.materials[timber])
+    desks=[]
+    for key in names:
+        o=bpy.data.objects[key]
+        for f in o.data.polygons:
+            if abs(f.area-(.7068 if earhart else .744))>.001 or f.normal.z<.99:
+                continue
+            if o.data.materials[f.material_index].name==timber:
+                desks.append(o.matrix_world @ f.center)
+    assert len(desks)==(198 if earhart else 46), len(desks)
+    for j,p in enumerate(desks):
+        other=desks[j^1]
+        if earhart:
+            assert abs(abs(p.y-other.y)-2.16)<.02
+            frame(p.x,p.y,(-.103 if p.y<other.y else 179.897))
+        else:
+            assert abs(abs(p.x-other.x)-3.17)<.02
+            frame(p.x,p.y,(-90 if p.x<other.x else 90))
+        z=p.z
+        for x in (-.496,.496):
+            box(x,-.182,z+.33,.024,.247,.66,"oak")
+        box(0,-.298,z+.33,.968,.015,.66,"oak")
+        box(0,-.185,z+.465,.968,.239,.026,"oak")
+        box(0,-.174,z+.445,.698,.067,.015,"cream")
+        for k,c in enumerate(("navy","gold","teal","cream")):
+            box(.138+k*.046,-.182,z+.568,.044,.144,.18,c)
+        journal(-.14,.169,z,"teal" if j%2 else "navy",-6)
+    if not earhart:
+        # Purdue Harrison closet elevation, with drawers below the mirror.
+        cabinets=[o.matrix_world @ f.center for f in o.data.polygons
+                  if f.normal.z>.99 and abs(f.area-.4704)<.001
+                  and o.data.materials[f.material_index].name=="HARR_DarkWalnut"
+                  and abs((o.matrix_world @ f.center).z-7.8)<.001]
+        assert len(cabinets)==46
+        for j,p in enumerate(cabinets):
+            frame(p.x,p.y,-90 if p.x<cabinets[j^1].x else 90)
+            box(0,0,7.962,.84,.56,.324,"oak")
+            box(-.246,.298,6.94,.302,.036,2.325,"oak")
+            box(-.142,.329,6.88,.023,.034,.16,"steel")
+            for k in range(3):
+                z=5.925+.26*k
+                box(.16,.305,z,.488,.058,.244,"oak")
+                box(.16,.347,z,.148,.038,.027,"coal")
+            box(.16,.346,6.616,.497,.146,.047,"oak")
+            box(.16,.302,7.055,.494,.04,.804,"oak")
+            box(.16,.328,7.055,.45,.014,.757,"steel")
+            box(.16,.312,7.797,.49,.061,.64,"oak")
+            box(.16,.36,7.551,.128,.042,.026,"coal")
+        # A furnished bunk variant in the next bay. The room number is illustrative.
+        frame(3.935,41.55)
+        for end in (-1,1):
+            for side in (-1,1):
+                box(side*.449,end*.983,6.765,.057,.054,2.02,"oak")
+            for h in (6.56,6.837,7.114,7.391):
+                box(0,end*.983,h,.876,.044,.082,"oak")
+        for side in (-1,1):
+            box(side*.439,0,7.283,.042,1.92,.085,"coal")
+        for k in range(14):
+            box(0,-.89+k*.137,7.286,.856,.064,.039,"coal")
+        box(0,0,7.397,.872,1.873,.159,"navy",radius=.047)
+        box(0,.698,7.537,.631,.328,.12,"teal",radius=.057)
+        for y in (-.425,.81):
+            box(.453,y,7.475,.031,.031,.45,"coal")
+        for h in (7.478,7.593,7.706):
+            box(.453,.193,h,.034,1.27,.032,"coal")
+        box(.059,-.675,7.503,.932,.451,.052,"sky")
+        box(.513,-.675,7.291,.036,.451,.453,"sky")
+        box(.536,-.675,7.113,.012,.451,.024,"navy")
+        for x in (-4.09,0):
+            box(x+1.385,-3.5,8.021,1.34,.3,.265,"oak")
+            box(x+1.385,-3.34,8.021,1.04,.03,.212,"cream")
+            for k in range(27):
+                box(x+.921+.0357*k,-3.317,8.021,.018,.02,.149,"coal")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

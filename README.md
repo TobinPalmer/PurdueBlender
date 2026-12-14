@@ -29,14 +29,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**44 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
+**47 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
 
 | Owner | Buildings | Graded | Both > 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
-| Tobin | 143 | 143 | 26 | 117 |
+| Tobin | 143 | 143 | 29 | 114 |
 | Rossen | 41 | 41 | 9 | 32 |
 | Tobin Mac | 48 | 48 | 9 | 39 |
-| All buildings | 232 | 232 | 44 | 188 |
+| All buildings | 232 | 232 | 47 | 185 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -182,7 +182,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 136 | [Henni's Hair Shop](modular/buildings/henni_s_hair_shop_57f732b.blend) | Tobin Mac | [8.7/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-136) · official |
 | 137 | [Maclure Cooperative](modular/buildings/maclure_cooperative.blend) | Tobin | [8.7/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-137) · official |
 | 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Tobin Mac | [9.1/10 ext · 8.7/10 int](audit/campus_photo_review/README.md#rank-138) · official |
-| 139 | [Stewart Cooperative House](modular/buildings/house_1089875810_8c9b95d.blend) | Tobin | [8.8/10 ext · 7.7/10 int](audit/campus_photo_review/README.md#rank-139) · official |
+| 139 | [Stewart Cooperative House](modular/buildings/house_1089875810_8c9b95d.blend) | Tobin | [9.2/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/139/be981245f27a/README.md) · official |
 | 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Tobin Mac | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/140/4704559d5ac5/README.md) · official |
 | 141 | [Jimmy John's](modular/buildings/jimmy_john_s_12edba1.blend) | Tobin | [8.0/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-141) · official |
 | 142 | [Veterinary Pathology Building](modular/buildings/veterinary_pathology_building_48b5a5b.blend) | Tobin Mac | [8.9/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-142) · official |
@@ -196,7 +196,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 150 | [Chauncey Cooperative](modular/buildings/chauncey_cooperative_fid805.blend) | Tobin Mac | [9.0/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-150) · official |
 | 151 | [Slayter Center for Performing Arts](modular/buildings/slayter_center_for_performing_arts_f45259b.blend) | Tobin | [9.0/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-151) · official |
 | 152 | [Hanley Hall](modular/buildings/hanley_hall_c8a4551.blend) | Tobin Mac | [9.0/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-152) · official |
-| 153 | [Hockmeyer Hall of Structural Biology (HOCK)](modular/buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab.blend) | Tobin | [8.8/10 ext · 7.7/10 int](audit/campus_photo_review/README.md#rank-153) · official |
+| 153 | [Hockmeyer Hall of Structural Biology (HOCK)](modular/buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab.blend) | Tobin | [9.1/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/153/e8dbe734d234/README.md) · official |
 | 154 | [Drew and Brittany Brees Student Athletic Academic Center](modular/buildings/brees_student_athletic_academic_center.blend) | Tobin Mac | [8.8/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-154) · official |
 | 155 | [Veterinary Animal Isolation Building 2 (VA2)](modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend) | Tobin | [7.8/10 ext · 7.8/10 int](audit/campus_photo_review/README.md#rank-155) · official |
 | 156 | [Mann Hall](modular/buildings/massing_mann_hall_2b4ebda.blend) | Tobin Mac | [9.1/10 ext · 8.7/10 int](audit/campus_photo_review/README.md#rank-156) · official |
@@ -208,7 +208,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 162 | [Smalley Center](modular/buildings/smalley_center_1902608.blend) | Tobin Mac | [8.1/10 ext · 7.9/10 int](audit/campus_photo_review/README.md#rank-162) · official |
 | 163 | [First Street Towers, East (FSTE)](modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend) | Tobin | [9.0/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-163) · official |
 | 164 | [Virginia C. Meredith Residence Hall](modular/buildings/meredith_hall_4bb4188.blend) | Tobin Mac | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/164/e63f847f3f45/README.md) · official |
-| 165 | [Earhart Hall](modular/buildings/massing_earhart_hall_0f14209.blend) | Tobin | [9.4/10 ext · 7.7/10 int](audit/campus_photo_review/README.md#rank-165) · official |
+| 165 | [Earhart Hall](modular/buildings/massing_earhart_hall_0f14209.blend) | Tobin | [9.3/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/165/98d0fe6e52a0/README.md) · official |
 | 166 | [Birck Nanotechnology Center](modular/buildings/birck_nanotechnology_center.blend) | Tobin Mac | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/166/d361c8bfd47f/README.md) · official |
 | 167 | [Turf Recreation Exercise Center (TREC)](modular/buildings/massing_turf_recreation_exercise_center_9622f45.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-167) · official |
 | 168 | [Animal Disease Diagnostic Laboratory](modular/buildings/animal_disease_diagnostic_laboratory.blend) | Tobin Mac | [9.1/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/168/8c020c04d1ee/README.md) · official |
@@ -236,7 +236,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 190 | [Mccutcheon Hall](modular/buildings/mccutcheon_hall.blend) | Tobin Mac | [9.3/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-190) · official |
 | 191 | [South Hall](modular/buildings/south_hall.blend) | Tobin | [8.6/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-191) · official |
 | 192 | [SAMARA (John and Catherine Christian House)](modular/buildings/samara_f6b8e61.blend) | Tobin Mac | [9.3/10 ext · 9.2/10 int](audit/campus_photo_review/README.md#rank-192) · official |
-| 193 | [Benjamin Harrison Hall](modular/buildings/benjamin_harrison_hall.blend) | Tobin | [8.9/10 ext · 7.7/10 int](audit/campus_photo_review/README.md#rank-193) · official |
+| 193 | [Benjamin Harrison Hall](modular/buildings/benjamin_harrison_hall.blend) | Tobin | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/193/4b1c1e6a1787/README.md) · official |
 | 194 | [Delta Delta Delta](modular/buildings/house_301841333_affe21e.blend) | Tobin Mac | [8.4/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-194) · official |
 | 195 | [Delta Zeta](modular/buildings/massing_house_301841601_7ae6159.blend) | Tobin | [9.0/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-195) · official |
 | 196 | [Faith West Community Center](modular/buildings/faith_west_community_center_84aa829.blend) | Tobin Mac | [8.7/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-196) · official |

@@ -3023,21 +3023,42 @@
   "modular/buildings/house_1089875810_8c9b95d.blend": {
     "rank": 139,
     "name": "Stewart Cooperative House",
-    "asset_sha256": "03d94a440679d5c379fe9d3c1f46408e12ffa28659874bd8513793f64942d21e",
-    "exterior": 8.8,
-    "interior": 7.7,
+    "asset_sha256": "be981245f27a9e6003a6bb5f69c02ff00c896470de0a06dedb2e3a173ebcebee",
+    "exterior": 9.2,
+    "interior": 9.3,
     "status": "official",
-    "finding": "Steep roof and chimney read clearly. Sparse rows of chairs leave the documented residential storage and wall decor unresolved.",
+    "finding": "Street views support the tall gables, flared eaves, stone finish and inset windows. The east escape is visible on the reverse. Fine stone joints and attic trim are simplified. The twelve tour frames support the blue laundry cubbies, circular wall graphics, white loft desk, terracotta window seat and shared lounge. The reverse basement camera now shows storage and the machine wall separately. The study corners have less clutter and softer colors than the tour. Tour filenames do not establish exact floor assignments. Recheck the chapter room and rear bedroom against a floor plan.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/house_1089875810_8c9b95d/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_1089875810_8c9b95d/)",
     "views": [
-      "audit/campus_photo_review/views/139.jpg"
+      "audit/campus_photo_review/revisions/139/be981245f27a/views_1.jpg",
+      "audit/campus_photo_review/revisions/139/be981245f27a/views_2.jpg",
+      "audit/campus_photo_review/revisions/139/be981245f27a/views_3.jpg",
+      "audit/campus_photo_review/revisions/139/be981245f27a/views_4.jpg",
+      "audit/campus_photo_review/revisions/139/be981245f27a/views_5.jpg",
+      "audit/campus_photo_review/revisions/139/be981245f27a/views_6.jpg",
+      "audit/campus_photo_review/revisions/139/be981245f27a/section.jpg"
     ],
     "references": [
       "audit/house_1089875810_8c9b95d/second_pass/sources/sv_01_sw_hero_corner.jpg",
       "audit/house_1089875810_8c9b95d/second_pass/sources/tour_01_great_room.jpg",
       "audit/house_1089875810_8c9b95d/second_pass/sources/official_about_rochdale.jpg",
-      "audit/house_1089875810_8c9b95d/second_pass/sources/sv_07_east_dodge_far.jpg"
-    ]
+      "audit/house_1089875810_8c9b95d/second_pass/sources/sv_07_east_dodge_far.jpg",
+      "audit/house_1089875810_8c9b95d/second_pass/sources/official_about_stewart_sign.jpg",
+      "audit/house_1089875810_8c9b95d/second_pass/sources/sv_04_nw_oblique.jpg",
+      "audit/house_1089875810_8c9b95d/second_pass/sources/sv_08_north_nw_far.jpg",
+      "audit/house_1089875810_8c9b95d/second_pass/sources/tour_07_room.jpg",
+      "audit/house_1089875810_8c9b95d/second_pass/sources/tour_02_interior_b.jpg",
+      "audit/house_1089875810_8c9b95d/second_pass/sources/tour_03_interior_c.jpg",
+      "audit/house_1089875810_8c9b95d/second_pass/sources/tour_04_interior_d.jpg",
+      "audit/house_1089875810_8c9b95d/second_pass/sources/tour_05_interior_e.jpg",
+      "audit/house_1089875810_8c9b95d/second_pass/sources/tour_06_interior_f.jpg",
+      "audit/house_1089875810_8c9b95d/second_pass/sources/tour_08_room.jpg",
+      "audit/house_1089875810_8c9b95d/second_pass/sources/tour_09_room.jpg",
+      "audit/house_1089875810_8c9b95d/second_pass/sources/tour_10_room.jpg",
+      "audit/house_1089875810_8c9b95d/second_pass/sources/tour_11_room.jpg",
+      "audit/house_1089875810_8c9b95d/second_pass/sources/tour_12_room.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/139/be981245f27a/README.md"
   },
   "modular/buildings/ross_ade.blend": {
     "rank": 140,
@@ -3300,21 +3321,31 @@
   "modular/buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab.blend": {
     "rank": 153,
     "name": "Hockmeyer Hall of Structural Biology (HOCK)",
-    "asset_sha256": "4eb5164dd0a37b6a22691df86d7796e46b1ff51825a06026369a8fc590413bd1",
-    "exterior": 8.8,
-    "interior": 7.7,
+    "asset_sha256": "e8dbe734d23433c3611f56091c38a469b0a18aa3703585b813fed1451e16b649",
+    "exterior": 9.1,
+    "interior": 8.7,
     "status": "official",
-    "finding": "Curved and angular wings are recognizable. Broad glazed spaces have few of the courtyard accents or interior fittings.",
+    "finding": "The Purdue dedication image shows the tall glazed return above the brick base. The later courtyard view adds banners and planters, now visible on approach. The central glazing is paler and the banner graphics are approximate. The new meeting table view and the entrance, lobby, high gallery and stair views show connected circulation. Glazed work areas have recognizable furnishings, but the finish and fit-out of several interior spaces repeat and private rooms lack direct photo support. The courtyard installation may be temporary. Check the back rooms and upper floor material changes against a current interior gallery before accepting the interior.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab/)",
     "views": [
-      "audit/campus_photo_review/views/153.jpg"
+      "audit/campus_photo_review/revisions/153/e8dbe734d234/views_1.jpg",
+      "audit/campus_photo_review/revisions/153/e8dbe734d234/views_2.jpg",
+      "audit/campus_photo_review/revisions/153/e8dbe734d234/views_3.jpg",
+      "audit/campus_photo_review/revisions/153/e8dbe734d234/views_4.jpg",
+      "audit/campus_photo_review/revisions/153/e8dbe734d234/views_5.jpg",
+      "audit/campus_photo_review/revisions/153/e8dbe734d234/section.jpg"
     ],
     "references": [
       "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/official_01_purdue_courtyard_hero.jpg",
       "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/sv_01_nw_harrison_jischke.jpg",
       "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/sources/purdue_hockmeyer_exterior_2009.jpg",
-      "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/sv_06_north_harrison_east.jpg"
-    ]
+      "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/sv_06_north_harrison_east.jpg",
+      "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/esri_z20_hock.jpg",
+      "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/sv_05_north_harrison_west.jpg",
+      "https://www.bio.purdue.edu/news/articles/2010/structural-biologists-welcome-home-2.html",
+      "https://www.bio.purdue.edu/news/articles/2010/images/hockmeyerarticle17.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/153/e8dbe734d234/README.md"
   },
   "modular/buildings/brees_student_athletic_academic_center.blend": {
     "rank": 154,
@@ -3528,16 +3559,35 @@
   "modular/buildings/massing_earhart_hall_0f14209.blend": {
     "rank": 165,
     "name": "Earhart Hall",
-    "asset_sha256": "9e11c7296230218556ce242da19bedc0b7293cad396e6315c8622b362034c05b",
-    "exterior": 9.4,
-    "interior": 7.7,
+    "asset_sha256": "98d0fe6e52a062db8b3e2aaaad3f35a01b8ff9471546828af474aeabd095ecda",
+    "exterior": 9.3,
+    "interior": 9.1,
     "status": "official",
-    "finding": "See the linked same-file review for the photographic comparison and limitations.",
+    "finding": "The two long wings, inset entry and statue court have strong agreement with both lawn and colonnade photographs. Upper brick tones are more uniform and the service edge less certain. The west tower room and reverse desk view now show the Brill shelf, paired study places with lamps, twin frames and under-bed drawers. The reception, dining, piano area and shared washroom are distinct. The study corner is lighter than the common areas. The housing sheets establish furniture types. Occupants vary the furniture layout and bed heights. Check the east tower for additional variations.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_earhart_hall_0f14209/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_earhart_hall_0f14209/) · Photo regrade [9.4/10 ext · 7.7/10 int (solo)](audit/visual_scores/photo_review_2026_12_13/6.md)",
     "views": [
-      "audit/visual_scores/photo_review_2026_12_13/6.md"
+      "audit/campus_photo_review/revisions/165/98d0fe6e52a0/views_1.jpg",
+      "audit/campus_photo_review/revisions/165/98d0fe6e52a0/views_2.jpg",
+      "audit/campus_photo_review/revisions/165/98d0fe6e52a0/views_3.jpg",
+      "audit/campus_photo_review/revisions/165/98d0fe6e52a0/views_4.jpg",
+      "audit/campus_photo_review/revisions/165/98d0fe6e52a0/views_5.jpg",
+      "audit/campus_photo_review/revisions/165/98d0fe6e52a0/section.jpg"
     ],
-    "references": []
+    "references": [
+      "audit/massing_earhart_hall_0f14209/second_pass/sources/odyssey_earhart_exterior_2015.jpg",
+      "audit/massing_earhart_hall_0f14209/second_pass/sources/pinola_earhart_daw05955_L_2026-10-12.jpg",
+      "audit/massing_earhart_hall_0f14209/second_pass/sources/sv_01_south_center_colonnade.jpg",
+      "audit/massing_earhart_hall_0f14209/second_pass/sources/sv_02_sw_dining_entrance.jpg",
+      "audit/massing_earhart_hall_0f14209/second_pass/sources/sv_03_sw_corner_tower.jpg",
+      "audit/massing_earhart_hall_0f14209/second_pass/sources/sv_09_east_south_earhartdr.jpg",
+      "audit/massing_earhart_hall_0f14209/second_pass/sources/sv_10_east_mid_earhartdr.jpg",
+      "audit/massing_earhart_hall_0f14209/second_pass/sources/sv_15_se_colonnade_entry.jpg",
+      "https://housing.purdue.edu/images/measurements/Brill-Desk-w-DTO.jpg",
+      "https://housing.purdue.edu/images/measurements/New-Bed.jpg",
+      "https://housing.purdue.edu/images/measurements/NEW-Loft.jpg",
+      "https://housing.purdue.edu/my-housing/options/residence-halls/earhart.html"
+    ],
+    "report": "audit/campus_photo_review/revisions/165/98d0fe6e52a0/README.md"
   },
   "modular/buildings/birck_nanotechnology_center.blend": {
     "rank": 166,
@@ -4068,21 +4118,38 @@
   "modular/buildings/benjamin_harrison_hall.blend": {
     "rank": 193,
     "name": "Benjamin Harrison Hall",
-    "asset_sha256": "9a72c01aa50f90ec3c1a12c295e89810a909f801f82237f4509c68067449c83e",
-    "exterior": 8.9,
-    "interior": 7.7,
+    "asset_sha256": "4b1c1e6a1787e4cbd9a4d5714e137df5007648d95e9fcc1c01446bf2600cb41e",
+    "exterior": 9.1,
+    "interior": 9.2,
     "status": "official",
-    "finding": "Tall residential ranges align. The simple twin room lacks the vertical density of the photographed lofts and cabinets.",
+    "finding": "The brick tower ends and central screen line up with the entrance photo, with the aerial supporting the setbacks. The repetitive grille is somewhat flat at eye level. The two Purdue fall 2024 triple photos show elevated dark rails, timber end ladders and mirrored storage flanking the entry grille. Those details now read separately from the low twin configuration. The housing diagram supports the organizers. Closet widths and bedding remain approximate. The bunk bay demonstrates a documented configuration. Its exact room number and the number of converted bays are unknown. Check the upper residential levels and closet sizes against current drawings.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/benjamin_harrison_hall/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/benjamin_harrison_hall/)",
     "views": [
-      "finished_buildings/benjamin_harrison_hall/"
+      "audit/campus_photo_review/revisions/193/4b1c1e6a1787/views_1.jpg",
+      "audit/campus_photo_review/revisions/193/4b1c1e6a1787/views_2.jpg",
+      "audit/campus_photo_review/revisions/193/4b1c1e6a1787/views_3.jpg",
+      "audit/campus_photo_review/revisions/193/4b1c1e6a1787/views_4.jpg",
+      "audit/campus_photo_review/revisions/193/4b1c1e6a1787/views_5.jpg",
+      "audit/campus_photo_review/revisions/193/4b1c1e6a1787/section.jpg"
     ],
     "references": [
       "https://www.housing.purdue.edu/images/_gallery/harrison-room-shots/harr-triple-fall-2024-mv-2-640x360.jpg",
       "https://www.housing.purdue.edu/images/_gallery/harrison-room-shots/harr-triple-fall-2024-mv-5-640x360.jpg",
       "audit/benjamin_harrison_hall/second_pass/sources/purdue_harrison_entrance_and_tower.jpg",
-      "audit/benjamin_harrison_hall/second_pass/sources/ndhm_harrison_heatmap.png"
-    ]
+      "audit/benjamin_harrison_hall/second_pass/sources/ndhm_harrison_heatmap.png",
+      "audit/benjamin_harrison_hall/second_pass/sources/esri_z19_harrison_clean.jpg",
+      "audit/benjamin_harrison_hall/second_pass/sources/sv_01_east_macarthur_center.jpg",
+      "audit/benjamin_harrison_hall/second_pass/sources/sv_02_east_macarthur_ne.jpg",
+      "audit/benjamin_harrison_hall/second_pass/sources/sv_05_south_state_center.jpg",
+      "audit/benjamin_harrison_hall/second_pass/sources/sv_07_west_service_lot.jpg",
+      "audit/benjamin_harrison_hall/second_pass/sources/sv_08_west_service_nw.jpg",
+      "https://housing.purdue.edu/images/measurements/Brill-Desk-w-DTO.jpg",
+      "https://housing.purdue.edu/images/measurements/Brill-Bed.jpg",
+      "https://housing.purdue.edu/images/measurements/Brill-Lofted-Bed.jpg",
+      "https://housing.purdue.edu/images/measurements/layouts/Harrison-Closet.jpg",
+      "https://housing.purdue.edu/my-housing/options/residence-halls/harrison.html"
+    ],
+    "report": "audit/campus_photo_review/revisions/193/4b1c1e6a1787/README.md"
   },
   "modular/buildings/house_301841333_affe21e.blend": {
     "rank": 194,
