@@ -5646,6 +5646,121 @@ elif rank=="85":
             box(x+.155*math.cos(j),18.009+.155*math.sin(j),1.217+.048*j,.155,.132,.449,"ivy",j*35,radius=.056,tilt=24)
     journal(8.91,15.22,1.12,"rose",8)
     journal(8.94,15.24,1.151,"walnut",-4)
+elif rank=="112":
+    frame()
+    palette.update(wood="5b3725",honey="805037",mahogany="452c23",pearl="fff4d9",
+                   roof="a44c32",shadow="463732",hedge="38572c",clay="914b31")
+    # Two clipped gable ends on Waldron. Keep the four original windows open.
+    def ridge(x0,x1,profile,color):
+        slot=finish_slot(color)
+        n=len(profile)
+        vv=[bm.verts.new((x,y,z)) for x in (x0,x1) for y,z in profile]
+        for ids in [list(reversed(range(n))),list(range(n,2*n))]+[
+                [j,(j+1)%n,(j+1)%n+n,j+n] for j in range(n)]:
+            bm.faces.new([vv[j] for j in ids]).material_index=slot
+    for key,x,y in (("NWBay",-330.62,412.45),("CWBay",-330.54,396.05)):
+        obj=bpy.data.objects.get("Ext_Roof_"+key)
+        if obj:bpy.data.objects.remove(obj,do_unlink=True)
+        ridge(x-.04,-327.21,[(y-3.07,10.62),(y+3.07,10.62),(y+2.05,11.86),(y-2.05,11.86)],"wood")
+        for s in (-1,1):
+            yz=[(y+s*4.716,8.598),(y+s*2.125,11.848),(y+s*2.125,12.069),(y+s*4.716,8.819)]
+            if s==1:yz.reverse()
+            ridge(x-.521,-327.15,yz,"roof")
+            ridge(x-.553,x-.522,[(a,b-.087) for a,b in yz],"shadow")
+            box(x-.064,y+s*2.507,9.712,.135,.121,1.812,"shadow")
+            for j in range(6):
+                box(x-.084,y+s*2.511,8.994+j*.28,.259,.182,.076,"honey")
+        box(x-.097,y,10.609,.206,5.907,.192,"shadow")
+        box(x+1.392,y,11.956,3.875,4.273,.224,"roof")
+        box(x-.027,y,8.872,.228,7.074,.139,"wood")
+        for dy in (-1.875,-.625,.625,1.875):
+            box(x-.042,y+dy,9.726,.066,.041,1.132,"honey")
+            box(x-.045,y+dy,9.981,.067,1.121,.048,"honey")
+    for j in range(14):
+        box(-333.044,405.954+.696*j,.418,.938,.886,.816,"hedge",j*4,radius=.158)
+    # The chapter gallery shows timber ceiling bands, bowl pendants, a
+    # dark mantel, sconces and patterned chairs in the Great Hall.
+    for y in (408.845,412.41,416.12):
+        box(-323.014,y,3.677,14.423,.198,.131,"wood")
+        box(-323.014,y,3.592,14.423,.137,.051,"mahogany")
+    for x in (-330.133,-326.918,-321.63,-315.901):
+        box(x,412.439,3.672,.179,7.622,.151,"wood")
+    for x in (-324.27,-318.83):
+        for y in (410.577,414.33):
+            box(x,y,3.456,.032,.032,.594,"mahogany")
+            for z,r,h,c in ((3.716,.179,.061,"wood"),(3.18,.64,.069,"mahogany"),(3.091,.571,.142,"pearl"),(3.009,.337,.061,"pearl"),(2.96,.096,.057,"gold")):
+                box(x,y,z,r,r,h,c,radius=min(h*.43,r*.32))
+    for side in (-1,1):
+        x=-321.6+side*1.016
+        box(x,415.738,1.247,.627,.115,1.574,"wood")
+        for dx in (-.238,.238):
+            box(x+dx,415.659,1.245,.094,.072,1.557,"honey")
+        box(x,416.193,2.697,.213,.103,.496,"mahogany")
+        box(x,416.091,2.737,.153,.153,.292,"pearl",radius=.032)
+        for z in (2.576,2.898):box(x,416.091,z,.18,.18,.039,"gold")
+    box(-321.6,415.711,1.895,2.72,.145,.289,"wood")
+    box(-321.6,415.619,2.053,2.935,.083,.094,"honey")
+    for x,y in ((-323.15,410.548),(-319.915,412.567)):
+        box(x,y,.639,.439,.437,.539,"wood")
+        box(x,y,.94,.625,.625,.063,"honey")
+        lamp(x,y,.973)
+    for x in (-322.193,-321.01):
+        box(x,410.39,1.026,.378,.226,.382,"navy",10,radius=.078,tilt=9)
+        box(x,410.504,1.018,.166,.027,.055,"gold",10)
+    journal(-321.242,412.15,.826,"rust",-9)
+    journal(-321.248,412.15,.858,"walnut",4)
+    # Frame the paired windows above the piano.
+    for y in (410.60,414.2):
+        for side in (-1,1):
+            box(-330.193,y+side*1.106,2.151,.101,.105,2.249,"wood")
+        for z in (1.044,3.225):
+            box(-330.193,y,z,.124,2.351,.119,"wood")
+        box(-330.209,y,2.122,.077,.05,2.105,"wood")
+        box(-330.209,y,2.401,.077,2.11,.054,"wood")
+    for y in (410.9,413.986):
+        box(-315.848,y,3.208,.147,2.101,.134,"wood")
+    if not already_revised:
+        for obj in collection.all_objects:
+            if not obj.name.startswith('Refinement Waldron Clay tile courses'):continue
+            tiles=bmesh.new()
+            tiles.from_mesh(obj.data)
+            gone={v for v in tiles.verts if (obj.matrix_world@v.co).x < -327.26}
+            stack=list(gone)
+            while stack:
+                v=stack.pop()
+                for edge in v.link_edges:
+                    u=edge.other_vert(v)
+                    if u not in gone:
+                        gone.add(u)
+                        stack.append(u)
+            bmesh.ops.delete(tiles,geom=list(gone),context="VERTS")
+            tiles.to_mesh(obj.data)
+            tiles.free()
+    for x,y in ((-330.62,412.45),(-330.54,396.05)):
+        for j in range(23):
+            u=x-.48+j*.166
+            for s in (-1,1):
+                yz=[(y+s*4.716,8.813),(y+s*2.125,12.063),(y+s*2.125,12.128),(y+s*4.716,8.878)]
+                if s==1:yz.reverse()
+                ridge(u,u+.067,yz,"clay" if j%3 else "roof")
+        for j in range(24):
+            box(x+1.4,y-2.02+j*.176,12.084,3.88,.068,.061,"clay")
+    # Dark wood around both openings, with a shallow segmented arch.
+    for x,w in ((-324.7,2.6),(-318.9,1.8)):
+        for side in (-1,1):
+            box(x+side*(w/2-.032),416.243,1.58,.124,.18,2.46,"wood")
+        for j in range(21):
+            t=(j-10)/10
+            h=.138+.259*t*t
+            box(x+(j-10)*w/21,416.243,3.043-h/2,w/21+.001,.18,h,"wood")
+    for x in (-323.508,):
+        for y in (412.94,414.407):
+            box(x,y,.604,.756,.786,.434,"honey",radius=.067)
+            box(x,y,.859,.732,.728,.137,"cream",radius=.046)
+            side=-1 if x<-321 else 1
+            box(x+side*.322,y,1.076,.144,.774,.549,"honey",radius=.054)
+            for a in (-1,1):
+                box(x,y+a*.362,.917,.698,.095,.326,"honey",radius=.042)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
