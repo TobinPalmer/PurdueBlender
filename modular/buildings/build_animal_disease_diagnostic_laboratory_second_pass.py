@@ -861,7 +861,7 @@ def build_exterior(g_shell: MeshGroup, g_trim: MeshGroup, g_roof: MeshGroup,
     #   South bay (U = U_WP_S = -18.73, v = -8.70..-1.69): lobby windows (1F) & library windows (2F)
     wp_south_bays = [(-7.8, -5.2), (-4.4, -2.4)]
     #   North bay (U = U_WP_N = -19.84 on 2F; U = U_WP_S = -18.73 on 1F entry vestibule):
-    wp_north_2f_bays = [(-0.8, +2.0), (+2.6, +5.0)]
+    wp_north_2f_bays = [(-0.24, 1.91), (2.34, 4.49)]
 
     def _win_ops(bays, z_flrs, sill_off=0.98, head_off=3.12):
         res = []
@@ -958,12 +958,12 @@ def build_exterior(g_shell: MeshGroup, g_trim: MeshGroup, g_roof: MeshGroup,
     # ---- 3. WEST MAIN PUBLIC ENTRANCE PAVILION (2 Stories, Z = Z_1F..Z_WING_PAR) ----
     # South half (u = U_WP_S..U_W, v = V_WP_S..V_WP_M):
     #   Split at Z_2F so 2F North end (v = V_WP_M facing inside overhanging 2F Study!) is ADDL_Drywall (ZERO raw brick indoors!)
-    ops_wp1 = _win_ops(wp_south_bays, (Z_1F,))
+    ops_wp1 = []  # Solid masonry beside the entrance in the west photograph.
     _ext_wall("V", U_WP_S, V_WP_S, V_WP_M, Z_1F, Z_2F, ops_wp1, "W")
-    ops_wp2 = _win_ops(wp_south_bays, (Z_2F,))
+    ops_wp2 = _win_ops([(-4.45, -2.72)], (Z_2F,), sill_off=2.15, head_off=3.49)
     _ext_wall("V", U_WP_S, V_WP_S, V_WP_M, Z_2F, Z_WING_PAR, ops_wp2, "W", end_mat_high="ADDL_Drywall")
     for sa, sb, za, zb in ops_wp1 + ops_wp2:
-        add_window_unit(g_trim, g_glass, "V", U_WP_S, -1, sa, sb, za, zb, panes=2, transom_z=zb - 0.55)
+        add_window_unit(g_trim, g_glass, "V", U_WP_S, -1, sa, sb, za, zb, panes=1)
     _ext_wall("U", V_WP_S, U_WP_S + WALL_T, U_W, Z_1F, Z_WING_PAR, [(-17.8, -16.0, Z_1F + 0.98, Z_1F + 3.12), (-17.8, -16.0, Z_2F + 0.98, Z_2F + 3.12)], "S")
     for zf in (Z_1F, Z_2F):
         add_window_unit(g_trim, g_glass, "U", V_WP_S, -1, -17.8, -16.0, zf + 0.98, zf + 3.12, panes=2)
@@ -1000,18 +1000,18 @@ def build_exterior(g_shell: MeshGroup, g_trim: MeshGroup, g_roof: MeshGroup,
         g_door.add_box(U_WP_S + 0.165, U_WP_S + 0.215, dv0 + 0.14, dv1 - 0.14, Z_1F + 0.96, Z_1F + 1.03, "ADDL_BrushedAlum")
 
     # Brick Entry Loggia Piers supporting 2F Overhang at U = U_WP_N (-19.84), stopping cleanly under soffit (Z=3.96)!
-    g_trim.add_box(U_WP_N, U_WP_N + 0.52, V_WP_M, V_WP_M + 0.56, Z_1F, 3.96, "ADDL_Brick")
-    g_trim.add_box(U_WP_N, U_WP_N + 0.52, V_WP_N - 0.56, V_WP_N, Z_1F, 3.96, "ADDL_Brick")
+    g_trim.add_box(U_WP_N, U_WP_N + 0.52, V_WP_M, V_WP_M + 1.28, Z_1F, 3.96, "ADDL_Brick")
+    g_trim.add_box(U_WP_N, U_WP_N + 0.52, V_WP_N - 1.28, V_WP_N, Z_1F, 3.96, "ADDL_Brick")
     # Loggia soffit & bronze-trimmed fascia band (strictly below 2F slab Z_1C=4.10 -> ZERO overlap w/ 2F floor!)
     g_trim.add_box(U_WP_N, U_WP_S, V_WP_M, V_WP_N, 3.96, Z_1C - 0.010, "ADDL_Limestone", {"D": "ADDL_CeilingTile"})
     # Exterior loggia recessed downlights (2 fixtures!)
     add_ceiling_light(g_trim, "LT_Ext_EntryLoggia_S", 0.5*(U_WP_N + U_WP_S), v_ec - 1.40, 3.955, power=140.0, size=(0.35, 0.35), warm=True)
     add_ceiling_light(g_trim, "LT_Ext_EntryLoggia_N", 0.5*(U_WP_N + U_WP_S), v_ec + 1.40, 3.955, power=140.0, size=(0.35, 0.35), warm=True)
     # 2F Overhanging West Wall of North Pavilion (U = U_WP_N, Z = Z_2F..Z_WING_PAR)
-    ops = _win_ops(wp_north_2f_bays, (Z_2F,), sill_off=1.35, head_off=3.18)  # higher sill leaves clean limestone sign frieze Z=4.50..5.75!
+    ops = _win_ops(wp_north_2f_bays, (Z_2F,), sill_off=1.53, head_off=2.72)
     _ext_wall("V", U_WP_N, V_WP_M, V_WP_N, Z_2F, Z_WING_PAR, ops, "W")
     for sa, sb, za, zb in ops:
-        add_window_unit(g_trim, g_glass, "V", U_WP_N, -1, sa, sb, za, zb, panes=2, transom_z=zb - 0.48)
+        add_window_unit(g_trim, g_glass, "V", U_WP_N, -1, sa, sb, za, zb, panes=3)
     # Photo review. The west entry has a shallow dark cap, pale lintel and brick piers.
     x, a, b = U_WP_N, V_WP_M, V_WP_N
     g_trim.add_box(x - 0.32, x, a - 0.06, b + 0.06, 3.96, 4.38, "ADDL_Limestone")
@@ -1021,8 +1021,8 @@ def build_exterior(g_shell: MeshGroup, g_trim: MeshGroup, g_roof: MeshGroup,
     for k in range(1, 34):
         v = a - 0.22 + (b - a + 0.44) * k / 34
         g_trim.add_sloped_bar_u(x - 0.61, 4.63, x, 5.03, v - 0.009, v + 0.009, 0.025, "ADDL_BronzeAnod")
-    g_trim.add_box(x - 0.025, x, a + 0.045, a + 0.515, 1.32, 1.68, "ADDL_Limestone")
-    add_3d_text_to_group(g_sign, "406", x - 0.035, a + 0.28, 1.50, "W", size=0.12, depth=0.012, mat="ADDL_BronzeAnod")
+    g_trim.add_box(x - 0.025, x, a + 0.30, a + 0.93, 1.32, 1.72, "ADDL_Limestone")
+    add_3d_text_to_group(g_sign, "406", x - 0.035, a + 0.615, 1.52, "W", size=0.12, depth=0.012, mat="ADDL_BronzeAnod")
 
     # West Pavilion North & Step Walls
     _ext_wall("U", V_WP_N - WALL_T, U_WP_S + WALL_T, U_W, Z_1F, Z_1C, [], "N")
@@ -1040,9 +1040,6 @@ def build_exterior(g_shell: MeshGroup, g_trim: MeshGroup, g_roof: MeshGroup,
     g_trim.add_box(U_WP_N + 0.05, U_WP_N + 0.43, V_WP_M - 1.11, V_WP_M - 0.11, 0.58, 0.62, "ADDL_SoilDark")
     for s_idx, (sv_p, r_p, h_p) in enumerate(((V_WP_M - 0.90, 0.22, 0.42), (V_WP_M - 0.60, 0.26, 0.52), (V_WP_M - 0.30, 0.22, 0.44))):
         g_trim.add_botanical_foliage(U_WP_N + 0.24, sv_p, 0.62, r_p, h_p, seed=s_idx + 1)
-    for bv in (v_ec - 1.65, v_ec + 1.65):
-        g_trim.add_cyl(U_WP_N + 0.25, bv, Z_1F + 0.005, Z_1F + 0.92, 0.075, "ADDL_BronzeAnod", 14)
-
     # ---- 4. SOUTHEAST BSL-3 / NECROPSY & LOADING DOCK WING (2 Stories, Z = Z_1F..Z_WING_PAR) ----
     # South Wall (V = V_SE_S = -36.97, u = U_SE_W..U_SE_E) — darker ironspot brick + high bio-containment clerestories!
     ops = _win_ops(se_south_bays, (Z_1F,), sill_off=2.15, head_off=3.35) + _win_ops(se_south_bays, (Z_2F,), sill_off=1.15, head_off=3.10)
@@ -2413,6 +2410,17 @@ def build_all():
     g_clg   = MeshGroup("ADDL_CeilingsLights")
     g_lab   = MeshGroup("ADDL_LabEquipment")
     g_furn  = MeshGroup("ADDL_FurnitureFixtures")
+    # Low visitor counter fittings and conference writing pads.
+    for y in (-0.45, 3.36):
+        g_furn.add_box(-8.18, -7.82, y-.24, y+.24, 1.53, 1.555, "ADDL_Walnut")
+        g_furn.add_box(-8.12, -7.86, y-.16, y+.16, 1.555, 1.573, "ADDL_Drywall")
+    for k in range(6):
+        y = -4.04 + k*1.365
+        for x in (-10.16, -7.02):
+            g_furn.add_box(x-.28,x+.28,y-.23,y+.23,9.27,9.282,"ADDL_BronzeAnod")
+            g_furn.add_box(x-.16,x+.16,y-.11,y+.11,9.282,9.292,"ADDL_Drywall")
+            g_furn.add_box(x-.1,x+.1,y+.14,y+.153,9.282,9.295,"ADDL_BrushedAlum")
+
     g_mech  = MeshGroup("ADDL_MechanicalHVAC")
 
     build_exterior(g_shell, g_trim, g_roof, g_glass, g_door, g_sign)

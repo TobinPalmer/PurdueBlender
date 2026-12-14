@@ -251,6 +251,108 @@ elif rank == "67":
             box(-20.01,y+(.302 if y<5 else -.302),4.245+j*.228,.55,.028,.209,"walnut")
             box(-20.01,y+(.326 if y<5 else -.326),4.295+j*.228,.15,.032,.022,"steel")
         lamp(-20.01,y,4.888)
+elif rank == "170":
+    frame(-111.48,-1037.22,-1.17)
+    # Freestanding display trolley visible in the historical interior photograph.
+    for x in (-.314,.314):
+        for y in (-.21,.21):
+            box(x,y,.245,.08,.092,.126,"coal",radius=.036)
+            box(x,y,.766,.028,.028,.97,"steel")
+    for z in (.365,.742,1.23):
+        box(0,0,z,.69,.5,.043,"steel",radius=.014)
+    box(0,0,1.46,.54,.39,.416,"cream",radius=.04)
+    box(0,-.199,1.46,.454,.024,.34,"coal",radius=.011)
+    box(0,-.213,1.46,.39,.01,.283,"navy")
+    for j in range(5):
+        box(.29,-.202,1.35+j*.047,.023,.022,.018,"steel")
+elif rank == "166":
+    # Panel reveals, glazed reception screen and information boards.
+    for x in range(-4,5):
+        box(x,38.586,.803,.016,.025,.945,"walnut")
+        box(x,38.72,1.813,.034,.043,.906,"oak")
+    for z in (.58,.91):
+        box(0,38.582,z,8.39,.014,.012,"walnut")
+    box(0,38.72,2.27,8.04,.048,.048,"oak")
+    box(0,38.72,1.81,7.98,.016,.89,"sky")
+    mesh.materials.append(bpy.data.materials["BRK_GlassInt"])
+    for f in bm.faces:
+        if f.material_index == slots["sky"]:
+            f.material_index = len(mesh.materials)-1
+    box(0,37.77,.206,7.83,1.55,.012,"walnut")
+    for x in (-2.9,2.9):
+        box(x,39.12,1.383,.42,.26,.046,"coal")
+        box(x,39.12,1.5,.047,.06,.21,"steel")
+        box(x,39.12,1.692,.59,.054,.34,"coal",radius=.016)
+        box(x,39.152,1.692,.548,.011,.307,"navy")
+    for j in range(2):
+        x = 5.4+1.04*j
+        box(x,38.62,.239,.9,.42,.078,"steel")
+        box(x,38.62,1.23,.83,.055,1.92,"cream")
+        box(x,38.579,2.02,.82,.035,.24,"rust" if j else "navy")
+        for k in range(3):
+            box(x-.18,38.581,.63+k*.47,.31,.03,.31,("teal","navy","oak")[k])
+            for l in range(4):
+                box(x+.167,38.58,.72+k*.47-.048*l,.29,.025,.018,"coal")
+    for x in (-3.98,3.98):
+        # Continuous oak cap following the stair pitch.
+        pose = Matrix.Translation((x,23.45,3.37)) @ Matrix.Rotation(-math.atan(.4),4,'X')
+        box(0,0,0,.102,11.51,.087,"oak",radius=.021)
+elif rank == "94":
+    frame(-489.29,-180.194,.345)
+    palette["sage"] = "94a253"
+    for y in (-28.5,-25.4,-22.3,-19.2):
+        for x in (-4.95,-1.3):
+            box(x,y,.905,.27,.13,.02,"coal")
+            for dx in (-.08,0,.08):
+                box(x+dx,y,.918,.051,.072,.006,"steel")
+            journal(x+.693,y,.895,"sage",8)
+    for x in (-8.5,-3.7):
+        for y in (21.4,26.6):
+            for u in (-1,0,1):
+                for side in (-1,1):
+                    box(x+u,y+side*1.203,.987,.436,.039,.052,"walnut")
+                    for k in range(-2,3):
+                        box(x+u+k*.079,y+side*1.203,.784,.024,.037,.37,"walnut")
+            journal(x-.84,y-.25,.92,"navy",8)
+            journal(x+.46,y+.27,.92,"rust",-6)
+    for o in collection.all_objects:
+        if o.name != "HCRS_Interior_L1":
+            continue
+        ids = {m.name:j for j,m in enumerate(o.data.materials)}
+        o.data.materials.append(mesh.materials[slots["sage"]])
+        for f in o.data.polygons:
+            x,y,z = o.matrix_world @ f.center
+            if -211<y<-198 and -496<x<-489 and f.material_index == ids.get("HCRS_FabricTeal"):
+                f.material_index = len(o.data.materials)-1
+    # Reading room settee on the cross axis, between the two groups of tables.
+    for x in (-6.98,-5.22):
+        for y in (23.99,24.81):
+            box(x,y,.306,.081,.081,.25,"walnut")
+    box(-6.1,24.4,.47,2.06,1.02,.182,"walnut",radius=.04)
+    box(-6.1,24.82,.86,2.04,.211,.78,"navy",radius=.077)
+    for x in (-7.05,-5.15):
+        box(x,24.35,.74,.184,.88,.44,"navy",radius=.068)
+    for x in (-6.53,-5.67):
+        box(x,24.29,.64,.846,.746,.191,"navy",radius=.068)
+    for j in range(19):
+        box(-7+j*.1,24.71,.93,.014,.015,.53,"cream")
+    for j in range(6):
+        box(-6.1,24.708,.71+j*.091,1.81,.019,.012,"gold")
+    # Paired walnut shelves flanking the east door.
+    for x in (-3.53,2.1):
+        box(x,18.144,1.81,2.54,.055,3.13,"walnut")
+        for u in (-1.238,0,1.238):
+            box(x+u,18.354,1.81,.064,.366,3.13,"walnut")
+        for j in range(7):
+            box(x,18.354,.41+j*.47,2.45,.361,.056,"walnut")
+    for y in (-28.5,-25.4,-22.3,-19.2):
+        for x in (-4.95,-1.3):
+            for dx in (-.7,.7):
+                box(x+dx,y-1.022,.956,.42,.045,.337,"sage",radius=.019)
+    for x in (-5.55,-2.22):
+        box(x,-24.3,3.619,.057,12.6,.057,"rust")
+        for j in range(5):
+            box(x,-29.6+j*2.62,3.69,.104,.045,.16,"steel")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

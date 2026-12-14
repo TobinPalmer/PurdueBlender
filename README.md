@@ -29,14 +29,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**11 of 232** currently score above 9 on both sides. **0 of 232** have independent acceptance under the photographic method.
+**13 of 232** currently score above 9 on both sides. **0 of 232** have independent acceptance under the photographic method.
 
 | Owner | Buildings | Both > 9 | Verified above 9 | Still to verify or improve |
 | --- | ---: | ---: | ---: | ---: |
-| Tobin | 143 | 6 | 0 | 143 |
+| Tobin | 143 | 7 | 0 | 143 |
 | Rossen | 41 | 2 | 0 | 41 |
-| Tobin Mac | 48 | 3 | 0 | 48 |
-| All buildings | 232 | 11 | 0 | 232 |
+| Tobin Mac | 48 | 4 | 0 | 48 |
+| All buildings | 232 | 13 | 0 | 232 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. **Provisional** means solo review. **Verified** requires independent photographic acceptance of the current file. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -137,7 +137,7 @@ Each row links to the current assessment, evidence and earlier grades. **Provisi
 | 91 | [Black Cultural Center](modular/buildings/black_cultural_center.blend) | Tobin | [9.2/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-91) · provisional |
 | 92 | [Kappa Kappa Gamma](modular/buildings/massing_house_301840871_5d1bc06.blend) | Tobin | [8.8/10 ext · 7.8/10 int](audit/campus_photo_review/README.md#rank-92) · provisional |
 | 93 | [Ward L. Lambert Fieldhouse and Gymnasium](modular/buildings/lambert_fieldhouse.blend) | Tobin | [8.8/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-93) · provisional |
-| 94 | [Honors College and Residences South](modular/buildings/massing_honors_college_and_residences_south_c663781.blend) | Tobin | [9.0/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/94/494bc0eb80b2/README.md) · provisional |
+| 94 | [Honors College and Residences South](modular/buildings/massing_honors_college_and_residences_south_c663781.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/94/efd7bf531b94/README.md) · provisional |
 | 95 | [Baptist Student Foundation](modular/buildings/baptist_student_foundation_c3d8114.blend) | Tobin | [8.7/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-95) · provisional |
 | 96 | [Honors College and Residences North](modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend) | Tobin | [9.2/10 ext · 7.8/10 int](audit/campus_photo_review/README.md#rank-96) · provisional |
 | 97 | [Cary Quadrangle South (CQS)](modular/buildings/cary_quadrangle_south_cqs_7ee2283.blend) | Tobin | [9.0/10 ext · 7.5/10 int](audit/campus_photo_review/README.md#rank-97) · provisional |
@@ -209,11 +209,11 @@ Each row links to the current assessment, evidence and earlier grades. **Provisi
 | 163 | [First Street Towers, East (FSTE)](modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend) | Tobin | [9.0/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-163) · provisional |
 | 164 | [Virginia C. Meredith Residence Hall](modular/buildings/meredith_hall_4bb4188.blend) | Tobin Mac | [8.6/10 ext · 7.3/10 int](audit/campus_photo_review/README.md#rank-164) · provisional |
 | 165 | [Earhart Hall](modular/buildings/massing_earhart_hall_0f14209.blend) | Tobin | [9.4/10 ext · 7.7/10 int](audit/campus_photo_review/README.md#rank-165) · provisional |
-| 166 | [Birck Nanotechnology Center](modular/buildings/birck_nanotechnology_center.blend) | Tobin Mac | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/166/1f82f48d5dcd/README.md) · provisional |
+| 166 | [Birck Nanotechnology Center](modular/buildings/birck_nanotechnology_center.blend) | Tobin Mac | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/166/d361c8bfd47f/README.md) · provisional |
 | 167 | [Turf Recreation Exercise Center (TREC)](modular/buildings/massing_turf_recreation_exercise_center_9622f45.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-167) · provisional |
-| 168 | [Animal Disease Diagnostic Laboratory](modular/buildings/animal_disease_diagnostic_laboratory.blend) | Tobin Mac | [8.8/10 ext · 8.2/10 int](audit/campus_photo_review/revisions/168/e9b80e72ca87/README.md) · provisional |
+| 168 | [Animal Disease Diagnostic Laboratory](modular/buildings/animal_disease_diagnostic_laboratory.blend) | Tobin Mac | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/168/9f476476f61a/README.md) · provisional |
 | 169 | [Shreve Hall](modular/buildings/massing_shreve_hall_06d270a.blend) | Tobin | [9.1/10 ext · 7.6/10 int](audit/campus_photo_review/README.md#rank-169) · provisional |
-| 170 | [Veterinary Medicine Isolation Facility](modular/buildings/veterinary_medicine_isolation_facility_66d1305.blend) | Tobin Mac | [8.5/10 ext · 8.4/10 int](audit/campus_photo_review/revisions/170/adb9c8c5216e/README.md) · provisional |
+| 170 | [Veterinary Medicine Isolation Facility](modular/buildings/veterinary_medicine_isolation_facility_66d1305.blend) | Tobin Mac | [8.5/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/170/55276d3ed219/README.md) · provisional |
 | 171 | [Gemini Cooperative](modular/buildings/massing_gemini_cooperative_fid825.blend) | Tobin | [8.8/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-171) · provisional |
 | 172 | [Bindley Bioscience Center](modular/buildings/bindley_bioscience_center.blend) | Tobin Mac | [9.1/10 ext · 8.8/10 int](audit/campus_photo_review/README.md#rank-172) · provisional |
 | 173 | [Purdue Fire Department](modular/buildings/massing_purdue_fire_department_520430b.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-173) · provisional |

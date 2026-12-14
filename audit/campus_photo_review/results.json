@@ -1785,20 +1785,30 @@
   "modular/buildings/massing_honors_college_and_residences_south_c663781.blend": {
     "rank": 94,
     "name": "Honors College and Residences South",
-    "asset_sha256": "494bc0eb80b2e8ce31ebd7c84cb81917ac6a3805996b9c0d855d21440354f4ea",
-    "exterior": 9.0,
-    "interior": 8.7,
+    "asset_sha256": "efd7bf531b945b0391a8ea2bbd6aabdf88bd3f1fb65330a0679d5e41f665aab5",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "provisional",
-    "finding": "Kept the stepped roof and brick gables. Refined the projecting study bay glazing. The west elevation and entrance depth still need matched obliques. Replaced the North building’s LED floor and auditorium with group teaching space. Rebuilt the South reading area with walnut panels, pendant lamps and paired long tables. Added mobile tables and suspended lights to the STEAM room and checked the existing computer stations from inside the Collaboratory. The official tour supports room types, furnishings and materials. The precise arrangement of the academic rooms, reading room doors and upper wings remains inferred. Check the studio chairs and wood trim against closer photos.",
+    "finding": "The additional west view confirms the glazed study bays, dormers, limestone base and stepped roof against the architectural views. The street-level portal and north gable remain visible from the two approaches. Matched the opposite reading-room photographs with dark shelves, spindle backs, pendants and a checked settee. Added green chair backs, tabletop outlets and overhead red runs in the STEAM classroom. The computer rows and group teaching space remain separate. The east doorway and shelving alignment, finer ceiling services and upper rooms are approximate. The study-bay frame is heavier than in the street photo.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_honors_college_and_residences_south_c663781/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_honors_college_and_residences_south_c663781/) · Photo regrade [8.9/10 ext · 6.5/10 int (solo)](audit/visual_scores/photo_review_2026_12_13/9.md)",
     "views": [
-      "audit/campus_photo_review/revisions/94/494bc0eb80b2/views_1.jpg",
-      "audit/campus_photo_review/revisions/94/494bc0eb80b2/views_2.jpg"
+      "audit/campus_photo_review/revisions/94/efd7bf531b94/views_1.jpg",
+      "audit/campus_photo_review/revisions/94/efd7bf531b94/views_2.jpg",
+      "audit/campus_photo_review/revisions/94/efd7bf531b94/views_3.jpg"
     ],
     "references": [
-      "https://www.honors.purdue.edu/admissions/walking-tour.php"
+      "https://www.honors.purdue.edu/admissions/walking-tour.php",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/I01_jmhc_tour_hcrs_1021_computer_collaboratory.jpg",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/I03_jmhc_tour_hcrs_1060_reading_room_west.jpg",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/I04_powers_hcrs_1060_reading_room_east_cross_axis.jpg",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/I06_cso_hcrs_1f_learning_studio_west.jpg",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/I07_jmhc_tour_hcrs_1076_steam_lab.jpg",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/P1_cso_03_nw_oblique_north_gable_and_west_facade.jpg",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/P2_cso_02_ne_plaza_breezeway_and_north_gable.jpg",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/P3_frp_03_se_corner_monument_sign_and_russell_east.jpg",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/P4_frp_04_west_grove_curtain_monitor_and_entry.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/94/494bc0eb80b2/README.md"
+    "report": "audit/campus_photo_review/revisions/94/efd7bf531b94/README.md"
   },
   "modular/buildings/baptist_student_foundation_c3d8114.blend": {
     "rank": 95,
@@ -3130,15 +3140,15 @@
   "modular/buildings/birck_nanotechnology_center.blend": {
     "rank": 166,
     "name": "Birck Nanotechnology Center",
-    "asset_sha256": "1f82f48d5dcdf552e0a174e3c1b82576766c0ef65f36651d6d612ed0c96c4dcb",
+    "asset_sha256": "d361c8bfd47fb98bc8044ac4dc477907cbbfc6e2dceb239d55b65976e0c08dc0",
     "exterior": 9.1,
-    "interior": 8.5,
+    "interior": 9.1,
     "status": "provisional",
-    "finding": "Rebuilt the curved glazed elevation, copper panel grid, dimensional lettering and roof volumes. The copper face and glazing divisions align well with the two obliques. The side wings have weaker evidence. Restored a connected multilevel atrium, broad stair, reception, gallery and glazed corridors. The counter, dark backdrop and structural rhythm are visible again. The lobby still needs more of the wood surfaces and display detail seen in the photographs. The corridor and upper rooms have fewer direct references than the main entrance. Confirm the bridge and stair positions against dated floor plans.",
+    "finding": "The curved curtain wall, projecting copper grid, entrance lettering and roof volumes agree closely with the official front view and the contractor oblique. The reception now has glazed panels, oak framing, a segmented counter face, monitors, an inset mat and two information boards. The stair has wood caps. The new angles show the corridor glazing, stair and two levels of bridge rails. The photo shows warmer lighting and additional track fixtures. The far wings and exact information-board positions remain approximate.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/birck_nanotechnology_center/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/birck_nanotechnology_center/)",
     "views": [
-      "audit/campus_photo_review/revisions/166/1f82f48d5dcd/views_1.jpg",
-      "audit/campus_photo_review/revisions/166/1f82f48d5dcd/views_2.jpg"
+      "audit/campus_photo_review/revisions/166/d361c8bfd47f/views_1.jpg",
+      "audit/campus_photo_review/revisions/166/d361c8bfd47f/views_2.jpg"
     ],
     "references": [
       "https://birck.research.purdue.edu/app/uploads/2024/01/Screenshot-2024-01-10-at-11.51.04%E2%80%AFAM.png",
@@ -3146,7 +3156,7 @@
       "audit/birck_nanotechnology_center/sources/birck_official_front_2026.jpeg",
       "audit/birck_nanotechnology_center/sources/purdue_ece_birck_2023.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/166/1f82f48d5dcd/README.md"
+    "report": "audit/campus_photo_review/revisions/166/d361c8bfd47f/README.md"
   },
   "modular/buildings/massing_turf_recreation_exercise_center_9622f45.blend": {
     "rank": 167,
@@ -3170,22 +3180,22 @@
   "modular/buildings/animal_disease_diagnostic_laboratory.blend": {
     "rank": 168,
     "name": "Animal Disease Diagnostic Laboratory",
-    "asset_sha256": "e9b80e72ca879f0a64d265ba8e1a174d2f830df06c1af9ccc01cd0ade32f015b",
-    "exterior": 8.8,
-    "interior": 8.2,
+    "asset_sha256": "9f476476f61a37df9cbedac85db68a3d77d22959aa47b46345d2888a7fd77f39",
+    "exterior": 9.1,
+    "interior": 8.5,
     "status": "provisional",
-    "finding": "Rebuilt the shell with separate brick wings, window reveals, roof plant and a recessed west entrance. Replaced the unsupported sign band with brick piers, pale lintel, small plaque and shallow seamed canopy visible in the entrance photo. The opening width and horizontal bands still differ. Added three furnished levels, reception, offices, a boardroom and stair circulation. The reception finishes and conference layout are interpretations. Sparse work surfaces and the broad open lobby need closer comparison. The 2016 newsletter supports the facade and provides partial office views. The 2024 report provides context. No complete room sequence or current measured plan was established.",
+    "finding": "Rebuilt the west entrance with deeper brick piers, a shallow seamed canopy, smaller paired three-light windows, a single offset upper opening and solid brick beside the door. The lintel, recess and plaque now agree more closely with the approach photo. The three floors include reception, offices, stairs and a boardroom with twelve writing places. New counter fittings and conference materials reduce the earlier expanse of empty surfaces. The upper setback, side openings and public-room layout are less certain than the photographed entry. The newsletter does not establish the full interior.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/animal_disease_diagnostic_laboratory/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/animal_disease_diagnostic_laboratory/)",
     "views": [
-      "audit/campus_photo_review/revisions/168/e9b80e72ca87/views_1.jpg",
-      "audit/campus_photo_review/revisions/168/e9b80e72ca87/views_2.jpg"
+      "audit/campus_photo_review/revisions/168/9f476476f61a/views_1.jpg",
+      "audit/campus_photo_review/revisions/168/9f476476f61a/views_2.jpg"
     ],
     "references": [
       "https://www.addl.purdue.edu/Newsletters/2016/Winter/Winter2016.pdf",
       "https://www.beefmagazine.com/livestock-management/purdue-animal-disease-diagnostic-laboratory-gets-boost-from-state",
       "https://vet.purdue.edu/addl/news/files/documents/ADDL%202024%20ANNUAL%20REPORT.pdf"
     ],
-    "report": "audit/campus_photo_review/revisions/168/e9b80e72ca87/README.md"
+    "report": "audit/campus_photo_review/revisions/168/9f476476f61a/README.md"
   },
   "modular/buildings/massing_shreve_hall_06d270a.blend": {
     "rank": 169,
@@ -3204,22 +3214,22 @@
   "modular/buildings/veterinary_medicine_isolation_facility_66d1305.blend": {
     "rank": 170,
     "name": "Veterinary Medicine Isolation Facility",
-    "asset_sha256": "adb9c8c5216eca79afa3afa233bc3dce057912cad1bfc49a2d0df8c6c06215cb",
+    "asset_sha256": "55276d3ed219dfc9571f7fba5ec611b43e5a94a4e85dcae7ba31a9a11eaae036",
     "exterior": 8.5,
-    "interior": 8.4,
+    "interior": 8.6,
     "status": "provisional",
-    "finding": "Restored the stepped roof and cruciform wings with distinct masonry courses, framed windows, service doors and roof details. Aerial coverage supports the footprint more strongly than the individual openings. Replaced bare partitions with occupied rooms, a continuous corridor, office furniture, stalls and framed rails. The painted block walls and dark rail panels correspond to the archived photograph. The equipment along the photographed wall needs a closer match. The single historic interior photograph and roof imagery do not establish all rooms or current facade finishes. Confirm the exterior and room arrangement before acceptance.",
+    "finding": "The stepped roof and cruciform wings agree with aerial coverage. The masonry courses, glazing and service openings are modeled but have less direct support. The corridor, painted block walls, dark panels and office are visible. Added the wheeled display and shelving from the historic photograph and verified it from the room entrance. The archive photograph does not establish the current finishes. No matching street-level view was found for the full front elevation.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/veterinary_medicine_isolation_facility_66d1305/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/veterinary_medicine_isolation_facility_66d1305/)",
     "views": [
-      "audit/campus_photo_review/revisions/170/adb9c8c5216e/views_1.jpg",
-      "audit/campus_photo_review/revisions/170/adb9c8c5216e/views_2.jpg"
+      "audit/campus_photo_review/revisions/170/55276d3ed219/views_1.jpg",
+      "audit/campus_photo_review/revisions/170/55276d3ed219/views_2.jpg"
     ],
     "references": [
       "audit/veterinary_medicine_isolation_facility_66d1305/second_pass/sources/vet_isolation_2005_interior.jpg",
       "audit/veterinary_medicine_isolation_facility_66d1305/second_pass/sources/esri_aerial_z19.jpg",
       "audit/veterinary_medicine_isolation_facility_66d1305/second_pass/sources/esri_z19_197686_135565.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/170/adb9c8c5216e/README.md"
+    "report": "audit/campus_photo_review/revisions/170/55276d3ed219/README.md"
   },
   "modular/buildings/massing_gemini_cooperative_fid825.blend": {
     "rank": 171,
