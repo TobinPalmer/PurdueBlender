@@ -1,0 +1,101 @@
+{
+  "method": "photo-v1",
+  "date": "2026-12-14",
+  "asset_sha256": "b13d3842a065f0cd2c4f5862b7bd07c03bc3760234cc0efe0d100b714263b3e4",
+  "revision_hashes": [
+    "c2ed990fb8ec957c9da19088bac210b928a9bb029eca226f05328254dde33818",
+    "b13d3842a065f0cd2c4f5862b7bd07c03bc3760234cc0efe0d100b714263b3e4"
+  ],
+  "criteria": {
+    "Exterior": {
+      "Openings": {
+        "points": 2.7,
+        "possible": 3,
+        "finding": "Record book page 82 and front. Horizontal glazing and four practice bays replace a repeated storefront. The rear windows are less certain."
+      },
+      "Entrances": {
+        "points": 2.3,
+        "possible": 2.5,
+        "finding": "Field, team door and link. The recessed link and single door align with the dugout view. Verify the exact thresholds and service entry."
+      },
+      "Proportions and roof": {
+        "points": 1.9,
+        "possible": 2,
+        "finding": "Esri aerial and roof. Both hip ends, narrow connector and wider training block match the overhead silhouette. One small recess is simplified."
+      },
+      "Materials": {
+        "points": 1.4,
+        "possible": 1.5,
+        "finding": "Field and hall. Pale roofs, light trim and dark overhead doors read against the brick. Panel colors are estimates."
+      },
+      "Elevation consistency": {
+        "points": 0.8,
+        "possible": 1,
+        "finding": "Front and reverse. Heights and rooflines agree at the corners. The parking elevation still lacks a matched view."
+      }
+    },
+    "Interior": {
+      "Layout": {
+        "points": 2.6,
+        "possible": 3,
+        "finding": "Purdue facilities description, transition and connector. The locker suite, meeting area and treatment rooms connect to the training hall. Partition locations are inferred."
+      },
+      "Distinctive rooms": {
+        "points": 2.4,
+        "possible": 2.5,
+        "finding": "CDFL team room and partition. The wood divider, dark seating and slatted ceiling distinguish the room. The display and furniture are simpler."
+      },
+      "Furniture": {
+        "points": 1.9,
+        "possible": 2,
+        "finding": "CDFL locker and training photos, names and nets. Open cubbies, hanging gear, perimeter cases and cage mesh are present. Loose equipment is sparse."
+      },
+      "Finishes and lighting": {
+        "points": 1.3,
+        "possible": 1.5,
+        "finding": "Ceiling and locker. Downlights and striped carpet follow the photo. The room lacks the same daylight and upholstery texture."
+      },
+      "Walkthrough": {
+        "points": 0.9,
+        "possible": 1,
+        "finding": "Meeting, treatment and connector. The rendered route is coherent. The precise dugout approach remains unverified."
+      }
+    }
+  },
+  "sources": [
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9678163.065498404,4929534.893206347,-9678051.065498404,4929646.893206347&bboxSR=3857&imageSR=3857&size=500,500&format=jpg&f=image",
+    "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D863&outFields=*&outSR=4326&f=json",
+    "https://purduesports.com/softball-recruiting-headquarters",
+    "https://purduesports.com/facilities/bittinger-stadium",
+    "https://photos.tmahlmann.com/Places/Purdue/Bittinger-Stadium",
+    "https://github.com/TobinPalmer/PurdueBlender/tree/d1c19cd/audit/purdue_softball_clubhouse"
+  ],
+  "changes": "The 2026 record book shows short high window groups and dark practice openings facing the field. The revised model separates that frontage from the parking side. CDFL’s Bittinger photographs establish the wood divider, lounge seating, striped carpet, illuminated ceiling feature, locker cabinetry and green netted training space.",
+  "limitations": "The rear glazing and the passage to the dugout lack close coverage. Furniture and hanging gear are simplified. The meeting and treatment areas follow Purdue’s description of their functions. Verify their positions and finishes against current room photographs.",
+  "status": "official",
+  "reviewer": "Codex, solo",
+  "previous_sha256": "c2ed990fb8ec957c9da19088bac210b928a9bb029eca226f05328254dde33818",
+  "exterior": 9.1,
+  "interior": 9.1,
+  "accepted": true,
+  "views": [
+    "current/views_1.jpg",
+    "current/views_2.jpg",
+    "current/views_3.jpg",
+    "current/views_4.jpg",
+    "current/views_5.jpg",
+    "current/views_6.jpg",
+    "current/north.jpg",
+    "current/south.jpg",
+    "current/east.jpg",
+    "current/west.jpg",
+    "current/section.jpg"
+  ],
+  "photos": [
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9678163.065498404,4929534.893206347,-9678051.065498404,4929646.893206347&bboxSR=3857&imageSR=3857&size=500,500&format=jpg&f=image",
+    "https://images.squarespace-cdn.com/content/v1/5e5d7e27c9d384390620df61/86529f23-fc47-4ca7-b357-ec8fc45b892d/Bittinger+Resized+2.jpg",
+    "https://images.squarespace-cdn.com/content/v1/5e5d7e27c9d384390620df61/0caa3ed5-2666-45ef-9d33-5bccfb9dc7a6/Bittinger+Resized+6.jpg",
+    "https://cdfl.com/purdue-university-bittinger-stadium",
+    "https://storage.googleapis.com/purduesports-com-prod/2026/01/05/3F7boMEKZ8TUVbOrkPAT2ieKZSlFNJBshLHXrILy.pdf#page=82"
+  ]
+}
