@@ -134,7 +134,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 71 | [Asian American and Asian Resource and Cultural Center](modular/buildings/asian_american_resource_and_cultural_center.blend) | Tobin | [9.1/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/71/9368ac713d6e/README.md) · official |
 | 72 | [Kappa Sigma](modular/buildings/massing_kappa_sigma_c1b36ec.blend) | Rossen | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/72/b7fee44bed24/README.md) · official |
 | 73 | [Cary Quadrangle East (CQE)](modular/buildings/cary_quadrangle_east_cqe_230c813.blend) | Tobin | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/73/0421a6c2b483/README.md) · official |
-| 74 | [Alpha Kappa Lambda](modular/buildings/massing_alpha_kappa_lambda_88dda6c.blend) | Rossen | [8.8/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-74) · official |
+| 74 | [Alpha Kappa Lambda](modular/buildings/massing_alpha_kappa_lambda_88dda6c.blend) | Rossen | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/74/98ad6ec0ce67/README.md) · official |
 | 75 | [Chi Omega](modular/buildings/chi_omega_a9eb08d.blend) | Tobin | [9.0/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-75) · official |
 | 76 | [Delta Gamma](modular/buildings/massing_house_301840872_582df9d.blend) | Rossen | [8.8/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/76/0b2b763bc84e/README.md) · official |
 | 77 | [Mackey Arena](modular/buildings/mackey_arena.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-77) · official |

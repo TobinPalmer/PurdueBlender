@@ -1933,21 +1933,38 @@
   "modular/buildings/massing_alpha_kappa_lambda_88dda6c.blend": {
     "rank": 74,
     "name": "Alpha Kappa Lambda",
-    "asset_sha256": "19adc8921e3863bf3cf893b3c14903bf3b1e5cb4576eb5e2cdc885d92a9542a0",
-    "exterior": 8.8,
-    "interior": 8.4,
+    "asset_sha256": "98ad6ec0ce67d7db084263ad4e06a2516050da412a16cf494c7778c6030ec2f4",
+    "exterior": 9.1,
+    "interior": 9.0,
     "status": "official",
-    "finding": "Portico and central stair hall give identity. Event imagery offers limited confirmation of furniture layouts.",
+    "finding": "The 2022 chapter photos show a shallow peaked monument between brick piers, white porch rails and contrasting letters beside the chimney. Added a base under the suspended panel, a peaked cap, a simplified crest, approach paving and contrasting tread edges. The planting and rear courtyard remain schematic. The winter cover supports the broad white transom frame and flanking wood doors. Replaced the isolated risers and sunken patch between the entry and gallery with a level stone landing. Reverse views check the transition and the parlor fireplace surround. The reception room has the paneled lower wall but less varied furnishings than the chapter pictures. The level landing is a reconstruction based on adjacent floor elevations. Study and sleeping areas have much weaker photographic support than the entrance. The crest is approximate.",
     "previous": "[9.14/10 ext · 9.04/10 int (solo)](audit/grade9/74.md) · [Earlier review](audit/massing_alpha_kappa_lambda_88dda6c/second_pass/review_r03/result.json)",
     "views": [
-      "audit/grade9/74.jpg"
+      "audit/campus_photo_review/revisions/74/98ad6ec0ce67/views_1.jpg",
+      "audit/campus_photo_review/revisions/74/98ad6ec0ce67/views_2.jpg",
+      "audit/campus_photo_review/revisions/74/98ad6ec0ce67/views_3.jpg",
+      "audit/campus_photo_review/revisions/74/98ad6ec0ce67/views_4.jpg",
+      "audit/campus_photo_review/revisions/74/98ad6ec0ce67/views_5.jpg",
+      "audit/campus_photo_review/revisions/74/98ad6ec0ce67/views_6.jpg",
+      "audit/campus_photo_review/revisions/74/98ad6ec0ce67/section.jpg"
     ],
     "references": [
       "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/H2_purdue_debris_1977_1979_northeast_courtyard_facades.jpg",
       "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/I1_insideakl_2022_winter_cover_east_foyer_full_height.jpg",
       "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/D2_baseline_vs_evidence_discrepancy_sheet.jpg",
-      "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/P2_insideakl_2022_east_portico_and_steps.jpg"
-    ]
+      "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/P2_insideakl_2022_east_portico_and_steps.jpg",
+      "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/H1_purdue_debris_2001_remodeled_east_portico.jpg",
+      "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/H3_purdue_debris_1964_1968_construction_chronology.jpg",
+      "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/I4_purdue_debris_1998_two_story_central_entryway_and_gallery.jpg",
+      "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/P3_insideakl_2022_flagpole_context_and_foyer_glazing.jpg",
+      "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/I2_insideakl_2022_spring_chapter_reception_room_and_storefront.jpg",
+      "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/I3_logos_1969_april_new_houses_kappa_program_and_courtyard.jpg",
+      "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/I5_purdue_debris_1979_1999_parlor_trophy_room_and_wainscot.jpg",
+      "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/I6_logos_1950_fall_basement_kitchen_dining_rec_origin.jpg",
+      "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/I7_through_glazing_day_night_and_interior_floor_zoning_diagram.jpg",
+      "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/P1_insideakl_2022_east_mansard_chimney_and_sign.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/74/98ad6ec0ce67/README.md"
   },
   "modular/buildings/chi_omega_a9eb08d.blend": {
     "rank": 75,

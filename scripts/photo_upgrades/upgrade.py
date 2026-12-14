@@ -6687,6 +6687,60 @@ elif rank=="56":
             box(3.83,y,z+.101,.012,.029,.028,"wine")
             for k in range(3):
                 box(3.83,y,z+.046-k*.032,.014,.124,.01,"steel")
+elif rank=="74":
+    frame()
+    palette.update(stone="c3b59d",kelly="315a46",ash="524b46",joint="928678",turf="677444")
+    # In the winter cover the transom and side doors share a continuous lobby.
+    # Remove the three isolated risers and bridge both abrupt drops to the landing.
+    if not already_revised:
+        for obj in list(collection.all_objects):
+            if obj.name.startswith("foyer marble riser"):
+                bpy.data.objects.remove(obj,do_unlink=True)
+    box(-385.925,137.95,1.464,4.15,2.7,.632,"stone")
+    for j in range(6):
+        box(-387.97+j*.689,137.95,1.781,.009,2.699,.004,"joint")
+    for y in (137.278,137.95,138.624):
+        box(-385.925,y,1.781,4.147,.01,.004,"joint")
+    for y in (136.952,138.947):
+        box(-384.101,y,3.12,.054,.152,2.67,"cream")
+        for z in (1.927,4.367):
+            box(-384.138,y,z,.044,.198,.131,"cream")
+    for z in (3.918,4.448):
+        box(-384.111,137.95,z,.06,2.129,.079,"cream")
+    for y in (137.512,138.39):
+        box(-384.099,y,2.846,.044,.079,2.132,"cream")
+    # Hearth, recessed surround and projecting wood shelf, facing the parlor.
+    box(-386.409,147,1.082,1.122,2.001,.064,"ash")
+    for y in (146.29,147.71):
+        box(-386.272,y,1.749,.37,.316,1.278,"walnut")
+        for z in (1.205,2.23):
+            box(-386.299,y,z,.397,.353,.117,"oak")
+        for j in range(3):
+            box(-386.469,y-.087+j*.087,1.696,.043,.048,.878,"oak")
+    box(-386.271,147,2.238,.372,1.121,.274,"walnut")
+    box(-386.297,147,2.412,.531,1.899,.108,"oak")
+    for j in range(12):
+        box(-386.459,146.519+j*.0868,1.351,.039,.022,.475,"coal")
+    box(-386.464,147,1.588,.065,1.068,.038,"coal")
+    # P1 shows a peaked stone panel and a green and gold device over the letters.
+    box(-377.9,140.95,.061,.568,1.821,.122,"joint")
+    vs=[bm.verts.new((x,y,z)) for x in (-378.119,-377.688)
+        for y,z in ((140.081,1.909),(141.819,1.909),(140.95,2.164))]
+    for face in ((0,2,1),(3,4,5),(0,1,4,3),(1,2,5,4),(2,0,3,5)):
+        bm.faces.new([vs[j] for j in face]).material_index=finish_slot("stone")
+    for j in range(8):
+        w=.142+.029*min(j,5)
+        box(-377.669,140.95,1.684+j*.04,.05,w,.042,"kelly")
+    for y,z in ((140.891,1.9),(141.009,1.9),(140.95,1.784)):
+        box(-377.633,y,z,.033,.077,.071,"cream",radius=.012)
+    for j in range(5):
+        box(-377.636,140.85+j*.05,1.98,.023,.036,.035,"gold")
+    box(-374.41,138,.014,6.312,3.683,.026,"stone")
+    for j in range(5):
+        box(-377.42+j*1.395,138,.028,.021,3.68,.006,"joint")
+    box(-377.53,150.35,.005,12.55,38.11,.01,"turf")
+    for j in range(7):
+        box(-379.492+j*.32,138,1.782-j*1.78/7,.038,3.649,.007,"joint")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
