@@ -302,11 +302,11 @@
     "sha256": "22276da6d9926a374c547af5476e4dce1de110495991a556a92534c7e2b1a69a"
   },
   "winifred_parker_hall": {
-    "evidence": "audit/grade8/README.md#rank-110",
-    "exterior_score": 8.4,
-    "interior_score": 8.6,
+    "evidence": "audit/grade9/110.md",
+    "exterior_score": 9.05,
+    "interior_score": 9.07,
     "previous_review": "audit/winifred_parker_hall/second_pass/review_r02/result.json",
-    "sha256": "c54b125966a7febfbc45410969b94819ed9998091bf5c1cb715305df2bcfbffa"
+    "sha256": "83f78520c3d34748324a5817ab9691201d2a766b755131fcaba58a485a0971fc"
   },
   "zeta_tau_alpha": {
     "evidence": "audit/grade9/54.md",
