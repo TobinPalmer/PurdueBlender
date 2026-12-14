@@ -232,21 +232,31 @@
   "modular/buildings/beering_hall.blend": {
     "rank": 11,
     "name": "Beering Hall",
-    "asset_sha256": "0320b21b1b4414b230c528113e65bdc76fdb9a03691927e1bdc1d2c5f4461a8b",
+    "asset_sha256": "765eb9b7684d132e7f728a7641e05e0030a48216074ebb4c07e8bfbf96a832dc",
     "exterior": 9.2,
-    "interior": 8.6,
+    "interior": 9.0,
     "status": "provisional",
-    "finding": "Curved front and tower are strong. Lecture seating and reception are modeled more simply than the massing.",
+    "finding": "The courtyard, opposite oblique and roof detail show the curved corner, long vertical strips of glass and distinct circular lantern visible in the aerial. The upper room photograph shows a dark radial table framing a planted center. Replaced the bright tabletop appearance with six divided sections and planted infill. Checked the surround of chairs and glazing, reception, commons and the paired screens, housings and chalk tray in 2280. The tabletop is an overlay on the original geometry. The plant species, lecture hardware and exact upholstery colors are interpreted. The roof room photo is historical.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r07)](audit/beering_hall/second_pass/review_r07/result.json)** · [Gallery](finished_buildings/beering_hall/)",
     "views": [
-      "finished_buildings/beering_hall/"
+      "audit/campus_photo_review/revisions/11/765eb9b7684d/views_1.jpg",
+      "audit/campus_photo_review/revisions/11/765eb9b7684d/views_2.jpg",
+      "audit/campus_photo_review/revisions/11/765eb9b7684d/views_3.jpg"
     ],
     "references": [
       "research/second_pass/buildings/beering_hall/sources/DJI_0527-1024x768.jpg",
       "research/second_pass/buildings/beering_hall/sources/streetview_northwest_2019.png",
       "research/second_pass/buildings/beering_hall/sources/bcr_detail_0527.jpg",
-      "research/second_pass/buildings/beering_hall/sources/streetview_west_2019.png"
-    ]
+      "research/second_pass/buildings/beering_hall/sources/streetview_west_2019.png",
+      "audit/beering_hall/second_pass/sources/aerial_calibrated_grid.png",
+      "research/second_pass/buildings/beering_hall/sources/DJI_0561-scaled.jpg",
+      "research/second_pass/buildings/beering_hall/sources/aerial_world_imagery.png",
+      "research/second_pass/buildings/beering_hall/sources/bcr_aerial_0561.jpg",
+      "research/second_pass/buildings/beering_hall/sources/streetview_southwest_context_2023.png",
+      "https://i.imgur.com/KqLXnna.jpg",
+      "https://www.reddit.com/r/Purdue/comments/21csgd/in_case_you_wondered_what_the_inside_of_the_jedi/"
+    ],
+    "report": "audit/campus_photo_review/revisions/11/765eb9b7684d/README.md"
   },
   "modular/buildings/materials_science_and_electrical_engineering_msee.blend": {
     "rank": 12,
@@ -548,22 +558,28 @@
   "modular/buildings/lawson_hall.blend": {
     "rank": 26,
     "name": "Lawson Hall",
-    "asset_sha256": "7202f6c5b4a1d8e91fde7797773364af5fce575d18c6f5493439c261e48cc480",
+    "asset_sha256": "6eab77face3234afb08e1276851b64efac65d73032a40f41a4f991b1ce1b4b51",
     "exterior": 9.1,
-    "interior": 8.4,
+    "interior": 9.0,
     "status": "provisional",
-    "finding": "The projecting glazed bay matches the construction views. The atrium lacks the visible lighting contrast of the corridor photo.",
+    "finding": "The bowed curtain wall, entrance arch and projecting bay correspond to the construction and finished photographs. Detached the previous reference collection from the active scene. The saved building now spans 48 meters east to west without the distant reference geometry. The lobby view now resolves the blue-lit oculus and segmented steel artwork together. The commons has pendant fittings, a two-flight stair, glazed gallery and study seating. A lecture room and upper conference suite were checked as well. The lit ring is an approximation of the photographed blue and green lighting states. The suspended fixtures, lounge density and furniture finishes are less certain.",
     "previous": "[9.1/10 ext · 9.17/10 int (solo)](audit/grade9/26.md) · [Earlier review](audit/lawson_hall/second_pass/review_r05/result.json)",
     "views": [
-      "audit/campus_photo_review/views/26alt.jpg",
-      "audit/grade9/26.jpg"
+      "audit/campus_photo_review/revisions/26/6eab77face32/views_1.jpg",
+      "audit/campus_photo_review/revisions/26/6eab77face32/views_2.jpg",
+      "audit/campus_photo_review/revisions/26/6eab77face32/views_3.jpg"
     ],
     "references": [
       "audit/lawson_hall/second_pass/sources/cs_2006_movie_south_frontal.jpg",
       "audit/lawson_hall/second_pass/sources/commons_2021_ross_ade_north_context.jpg",
       "audit/lawson_hall/second_pass/sources/cs_2005_bldg-update-sept1.jpg",
-      "audit/lawson_hall/second_pass/sources/int_kurz_lobby_spine_purdue_2006.jpg"
-    ]
+      "audit/lawson_hall/second_pass/sources/int_kurz_lobby_spine_purdue_2006.jpg",
+      "audit/lawson_hall/second_pass/sources/flickr_tim1522_49472634441_b.jpg",
+      "audit/lawson_hall/second_pass/sources/flickr_wenyuzhang_23053681713_wnw_2015.jpg",
+      "audit/lawson_hall/second_pass/sources/int_kurz_lobby_oculus_port_cafe_gibraltar.jpg",
+      "audit/lawson_hall/second_pass/sources/purdue_science_2024_entrance.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/26/6eab77face32/README.md"
   },
   "modular/buildings/grissom_hall_01fd0e0.blend": {
     "rank": 27,
@@ -930,20 +946,23 @@
   "modular/buildings/krannert_building.blend": {
     "rank": 45,
     "name": "Krannert Building",
-    "asset_sha256": "cc60d21db8cae5ee882412a2eeed33a37f343952862a2c82494437a8f96d2473",
-    "exterior": 8.9,
-    "interior": 8.4,
+    "asset_sha256": "667f1c7a28fdbfffde799555037cc759a5a319bb0c4e2b9152382d0910f4cdec",
+    "exterior": 9.0,
+    "interior": 9.0,
     "status": "provisional",
-    "finding": "Repeated vertical fins are strong. Curved stair and trading desks identify the program but have weak photographic support.",
+    "finding": "Paired obliques confirm the L-shaped tower and deep vertical fins. The close entrance view now resolves the recessed lights, soffit joints, masonry screen and lettering under the canopy. Added curved red upholstered screens at the group tables using the library furniture photograph. The study area, winding table, helical stair, trading lab and stepped classroom were checked separately. The terminal banks now have power strips, cable troughs and study materials. The new seating represents the photographed configuration. The current movable layout, screen content and exact canopy fixture spacing remain uncertain.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/krannert_building/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/krannert_building/)",
     "views": [
-      "audit/campus_photo_review/views/45alt.jpg",
-      "finished_buildings/krannert_building/"
+      "audit/campus_photo_review/revisions/45/667f1c7a28fd/views_1.jpg",
+      "audit/campus_photo_review/revisions/45/667f1c7a28fd/views_2.jpg",
+      "audit/campus_photo_review/revisions/45/667f1c7a28fd/views_3.jpg"
     ],
     "references": [
       "audit/krannert_building/second_pass/sources/photos/KrannertPurdue.png",
-      "audit/krannert_building/second_pass/sources/photos/Krannert_School_of_Management.JPG"
-    ]
+      "audit/krannert_building/second_pass/sources/photos/Krannert_School_of_Management.JPG",
+      "https://cdn.shopify.com/s/files/1/0676/0949/3720/files/Krannert_Library_-_Purdue_University.webp?v=1736375050"
+    ],
+    "report": "audit/campus_photo_review/revisions/45/667f1c7a28fd/README.md"
   },
   "modular/buildings/massing_triangle_fraternity_8477ad9.blend": {
     "rank": 46,
@@ -2658,16 +2677,33 @@
   "modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend": {
     "rank": 135,
     "name": "France A. Córdova Recreational Sports Center",
-    "asset_sha256": "32c0fbf07b8094e91298aed88a6e5acf395fd2b14db3edd7399f67417591a017",
+    "asset_sha256": "c5206f0a2364bb0263ccd1109d227808291e774473be4e4a8c6d88edca66640f",
     "exterior": 9.2,
-    "interior": 7.6,
+    "interior": 9.0,
     "status": "provisional",
-    "finding": "See the linked same-file review for the photographic comparison and limitations.",
+    "finding": "The east entrance and oblique view show the projecting portal and the rhythm of glazing beside it. The rear and roof views check the larger gym volumes against the aerial. The track comparison now shows steel infill, lane lines and a gold edge above the reception route. The climbing pinnacle and mat, two-story concourse, strength stations, court and counter are visible on the same reopen. The additional interior photographs support the material and circulation changes. Track corners, climbing surface texture, equipment density and branding are simplified. The sampled gyms do not establish the fit of every court or locker area.",
     "previous": "[9.2/10 ext · 7.6/10 int (solo)](audit/visual_scores/photo_review_2026_12_13/1.md) · [Earlier review](audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/review_r03/result.json)",
     "views": [
-      "audit/visual_scores/photo_review_2026_12_13/1.md"
+      "audit/campus_photo_review/revisions/135/c5206f0a2364/views_1.jpg",
+      "audit/campus_photo_review/revisions/135/c5206f0a2364/views_2.jpg",
+      "audit/campus_photo_review/revisions/135/c5206f0a2364/views_3.jpg"
     ],
-    "references": []
+    "references": [
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/architect_east_entry_reference.jpg",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/esri_z19_stitched.jpg",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_01_east_atrium_hero.jpg",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_02_east_se_fitness.jpg",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_05_south_3rd_center.jpg",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_07_west_roundabout_s.jpg",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_08_west_roundabout_n.jpg",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/wikimedia_exterior_reference.jpg",
+      "https://campusrecmag.com/wp-content/uploads/2018/11/Cover2.jpg",
+      "https://img.athleticbusiness.com/files/base/abmedia/all/image/projects/2014/03/arch_FOM/2014/large/1024purdueuniversity14.jpg?auto=format%2Ccompress&fit=crop&h=586&q=70&w=879",
+      "https://ep-turnerconstruction-prod-asdcetgubtducba3.z01.azurefd.net/thumbs/3787-004_thumb-blocks-gallery-list.jpg?v=0ba8a",
+      "https://img.athleticbusiness.com/files/base/abmedia/all/image/projects/2014/03/arch_FOM/2014/large/1024C-614-AB_Purdue.jpg?auto=format%2Ccompress&fit=crop&h=586&q=70&w=879",
+      "https://campusrecmag.com/wp-content/uploads/2018/11/Cover11.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/135/c5206f0a2364/README.md"
   },
   "modular/buildings/henni_s_hair_shop_57f732b.blend": {
     "rank": 136,

@@ -676,6 +676,105 @@ elif rank == "16":
         for j in range(7):
             box(-74.16,y+.14*(j-3),4.58,.21,.065,2.34,"cream")
         box(-74.19,y,3.44,.24,1.08,.115,"steel")
+elif rank == "135":
+    frame(-740,113,-1.5274)
+    # Long track edges with a gold fascia and infill below the handrail.
+    for y in (13.0,36.2):
+        box(1.75,y,8.20,63.95,.075,.34,"gold")
+        for z in (8.5,9.42):
+            box(1.75,y,z,64,.052,.05,"steel")
+        for j in range(49):
+            x=-30.15+j*1.33
+            box(x,y,8.92,.045,.045,1.04,"steel")
+            if j<48:
+                for k in range(1,9):
+                    box(x+k*1.33/9,y,8.94,.012,.012,.88,"steel")
+    for y in (10.08,12.20,37.01,39.13):
+        box(1.75,y,8.42,63.2,.045,.012,"paper")
+    for x in (-26,-10,6,22):
+        for j in (-1,1):
+            box(x,10.98+j*.14,8.42,.52,.065,.012,"paper",j*32)
+elif rank == "45":
+    frame()
+    # Jointed bronze soffit and recessed lighting along the north canopy.
+    for j in range(13):
+        box(-5.5+1.4*j,19.65,3.487,.029,4.23,.044,"walnut")
+    for x in (-4.8,-2,.8,3.6,6.4,9.2):
+        box(x,20.72,3.47,.44,.44,.07,"coal")
+        box(x,20.72,3.426,.37,.37,.025,"paper")
+    # Parrish study stations and stock lab cable troughs.
+    for x in (-22.2,-16):
+        for y in (8.2,12.6):
+            box(x,y,5.396,4.08,.115,.057,"coal",radius=.012)
+            for j in (-1,0,1):
+                u=x+1.4*j
+                box(u,y,5.44,.29,.12,.06,"steel",radius=.013)
+                for k in (-1,1):
+                    box(u+k*.072,y,5.473,.047,.051,.009,"coal")
+                box(u+.42,y-.32,5.378,.29,.34,.024,"navy",radius=.005)
+                box(u+.42,y-.32,5.393,.265,.306,.01,"paper")
+    for x in (10.5,14.5,18.5):
+        box(x,-1.6,5.393,.43,.31,.04,"walnut",radius=.01)
+        box(x,-1.6,5.418,.39,.28,.012,"paper")
+        box(x,-1.6,5.54,.34,.021,.25,"coal",radius=.008)
+        box(x,-1.615,5.54,.313,.01,.22,"navy")
+    # Curved upholstered study screens around the library group tables.
+    palette.update(claret="953442")
+    for x in (10.5,14.5,18.5):
+        for j in range(23):
+            a=math.radians(-28+6.5*j)
+            box(x+1.54*math.cos(a),-1.60+1.54*math.sin(a),5.24,
+                .105,.181,1.28,"claret",math.degrees(a),.014)
+elif rank == "26":
+    # Keep the archived off-site reference available as an unlinked datablock.
+    old = bpy.data.collections.get("LWSN_Previous_Interior_Reference")
+    if old:
+        old.use_fake_user = True
+        for parent in [bpy.context.scene.collection, *bpy.data.collections]:
+            if old.name in parent.children:
+                parent.children.unlink(old)
+    frame()
+    cove = bpy.data.objects["LWSN_R04_blue"].data.materials[0]
+    shader = cove.node_tree.nodes.get("Principled BSDF") if cove.use_nodes else None
+    if shader:
+        shader.inputs['Emission Color'].default_value = (.015,.32,1,1)
+        shader.inputs['Emission Strength'].default_value = 4
+    for j in range(48):
+        a=j*math.tau/48
+        x,y=3.2+2.22*math.cos(a),-32+2.22*math.sin(a)
+        box(x,y,4.265,.09,.292,.052,"steel",math.degrees(a))
+        if j%4==0:
+            box(x,y,4.229,.08,.118,.026,"paper",math.degrees(a))
+    # Suspended line of pendants along the two-storey commons.
+    for y in (-16,-13,-10,-7,-4):
+        box(8.45,y,8.45,.025,.025,2.24,"steel")
+        box(8.45,y,7.32,.38,.38,.12,"steel",radius=.045)
+        box(8.45,y,7.21,.34,.34,.12,"paper",radius=.054)
+elif rank == "11":
+    frame()
+    # Vision 21 has a divided dark table with a recessed planted center.
+    palette.update(espresso="392e29")
+    x,y=33.357,8.519
+    for j in range(96):
+        a=j*math.tau/96
+        b=(j+1)*math.tau/96
+        if j%16==0:
+            a+=.008
+        verts=[bm.verts.new((x+r*math.cos(t),y+r*math.sin(t),25.688))
+               for r,t in ((.719,a),(1.80,a),(1.80,b),(.719,b))]
+        if j==0:
+            box(x,y,25.682,1.03,1.03,.009,"espresso")
+        bm.faces.new(verts).material_index=slots["espresso"]
+        box(x+.703*math.cos(a),y+.703*math.sin(a),25.698,.036,.048,.052,"walnut",math.degrees(a))
+    for j in range(64):
+        a=j*2.4
+        r=.64*math.sqrt(j/64)
+        box(x+r*math.cos(a),y+r*math.sin(a),25.718,.105,.04,.14,"moss",math.degrees(a),.015,35)
+    # Projection housings, metal pull bars and a continuous chalk tray.
+    for y in (-22.58,-12.48):
+        box(-6.49,y,8.76,.19,3.55,.14,"coal",radius=.024)
+        box(-6.59 if y < -20 else -6.54,y,6.12,.09,3.36,.05,"steel",.29)
+    box(-6.44,-17.53,5.56,.24,5.98,.04,"steel")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

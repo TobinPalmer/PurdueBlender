@@ -42,7 +42,9 @@ lo, hi = (Vector(f(p[k] for p in corners) for k in range(3)) for f in (min, max)
 center = (lo + hi) / 2
 w, d, h = hi - lo
 height = {"31": 4.57, "8": 2.26, "140": 26.8, "67": 5.62, "210": 5.22,
-          "9": 4.21, "121": 7.25}.get(rank, 1.86)
+          "9": 4.21, "121": 7.25, "3": 37.95, "13": 5.45, "5": 4.25,
+          "6": 5.55, "16": 2.7, "135": 2.2, "45": 6.05, "26": 2.4,
+          "11": 5.95, "97": 2.15}.get(rank, 1.86)
 cam = bpy.data.objects.new("Orthographic inspection", bpy.data.cameras.new("Inspection"))
 scene.collection.objects.link(cam)
 scene.camera = cam
