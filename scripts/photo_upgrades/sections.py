@@ -19,7 +19,8 @@ digest = hashlib.sha256(library.read_bytes()).hexdigest()
 bpy.ops.wm.open_mainfile(filepath=str(library), load_ui=False, use_scripts=False)
 scene = bpy.context.scene
 for obj in scene.objects:
-    if obj.name in {'AEPi_Preview_Ground', 'AQUA R2 | preview ground plane'}:
+    if obj.name in {'AEPi_Preview_Ground', 'AQUA R2 | preview ground plane',
+                    'AGAD_agricultural_administration_building_render_ground_details'}:
         obj.hide_render = True
 corners = [o.matrix_world @ v.co for o in scene.objects if o.type == 'MESH' and not o.hide_render
            for v in o.data.vertices]
@@ -45,7 +46,8 @@ height = {"110": 5.79, "31": 4.57, "8": 2.26, "140": 26.8, "67": 5.62, "210": 5.
           "9": 4.21, "121": 7.25, "3": 37.95, "13": 5.45, "5": 4.25,
           "6": 5.55, "16": 2.7, "135": 2.2, "45": 6.05, "26": 2.4,
           "11": 5.95, "97": 2.15, "10": 1.62, "15": 1.62, "7": 5.12,
-          "20": 1.88, "28": -3.76, "25": 4.0, "17": 2.55, "130": 5.86}.get(rank, 1.86)
+          "20": 1.88, "28": -3.76, "25": 4.0, "17": 2.55, "130": 5.86,
+          "38": 4.05}.get(rank, 1.86)
 cam = bpy.data.objects.new("Orthographic inspection", bpy.data.cameras.new("Inspection"))
 scene.collection.objects.link(cam)
 scene.camera = cam

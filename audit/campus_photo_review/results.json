@@ -980,22 +980,34 @@
   "modular/buildings/agricultural_administration_building.blend": {
     "rank": 38,
     "name": "Agricultural Administration Building",
-    "asset_sha256": "82e8667bc7a8b5556eba7c4225dfafc57dca5e460a233f55ececbead8069a345",
+    "asset_sha256": "111d897596da3e8e5b5e2bd16b42b55c38adecfacd207298afe6700d4262b472",
     "exterior": 9.3,
-    "interior": 8.3,
+    "interior": 8.8,
     "status": "official",
-    "finding": "Pediment and two-story central arch are close. The lobby is much less specific than the exterior.",
+    "finding": "The north portal, central arched glazing, pediment, contrasting base and rows of limestone accents track the Purdue spring and summer views. The courtyard, red roof and east entry remain coherent from the other angles. The west terrace and landscaping lack the detail of the north elevation. The first-floor Hageman reception now identifies the Office of Academic Programs and includes a visitor counter, computer and printed materials. Both stair cameras show the runs and landings. The upper arched meeting room has identifiable glazing and botanical prints. The gallery portrait inserts and repetitive office furnishings still read as placeholders. Purdue confirms the office and floor but the counter lettering and furniture positions are interpretations. Most current photos face the north steps. The inspection excludes the oversized preview ground and cuts through the occupied main floor.",
     "previous": "[9.04/10 ext · 9.06/10 int (solo)](audit/grade9/38.md) · [Earlier review](audit/agricultural_administration_building/second_pass/review_r04/result.json)",
     "views": [
-      "audit/campus_photo_review/views/38alt.jpg",
-      "audit/grade9/38.jpg"
+      "audit/campus_photo_review/revisions/38/111d897596da/views_1.jpg",
+      "audit/campus_photo_review/revisions/38/111d897596da/views_2.jpg",
+      "audit/campus_photo_review/revisions/38/111d897596da/views_3.jpg",
+      "audit/campus_photo_review/revisions/38/111d897596da/views_4.jpg",
+      "audit/campus_photo_review/revisions/38/111d897596da/section.jpg"
     ],
     "references": [
       "audit/agricultural_administration_building/second_pass/sources/photo_purdue_ag_north_elevation.jpg",
       "audit/agricultural_administration_building/second_pass/sources/photo_purdue_agcomm_north_ne_banner.jpg",
       "audit/agricultural_administration_building/second_pass/sources/photo_purdue_oap_north_nw_oblique.jpg",
-      "audit/agricultural_administration_building/second_pass/sources/photo_purdue_events_north_spring_overcast.jpg"
-    ]
+      "audit/agricultural_administration_building/second_pass/sources/photo_purdue_events_north_spring_overcast.jpg",
+      "audit/agricultural_administration_building/second_pass/r01/evidence/pb120_archival_pavilion_x230-430_y85-260.jpg",
+      "audit/agricultural_administration_building/second_pass/r01/evidence/s03_pavilion_frame_window_portal.jpg",
+      "audit/agricultural_administration_building/second_pass/r01/evidence/s03_stair.jpg",
+      "audit/agricultural_administration_building/second_pass/sources/aerial_esri_2023_clean.jpg",
+      "audit/agricultural_administration_building/second_pass/sources/photo_purdue_stories_2023_east_entry.jpg",
+      "https://ag.purdue.edu/department/oap/",
+      "https://ag.purdue.edu/department/oap/_media/agad-building_sunny2.jpg",
+      "https://ag.purdue.edu/department/agry/students/prospective-students/index.html"
+    ],
+    "report": "audit/campus_photo_review/revisions/38/111d897596da/README.md"
   },
   "modular/buildings/university_lutheran_church_20903f1.blend": {
     "rank": 39,

@@ -5388,6 +5388,51 @@ elif rank=="23":
         box(x,19.092,1.037,.291,.28,.019,"coal")
         for j in range(6):
             box(x-.175+j*.07,19.329,.553,.017,.024,.792,"steel")
+elif rank=="38":
+    frame()
+    # Public-facing reception desks for AGAD 121 and the dean's suite.
+    for x,y,z in ((-30.14,8.68,3.66),(18.085,8.47,3.68)):
+        box(x,y,z+.019,.331,.201,.038,"coal")
+        box(x,y,z+.145,.045,.054,.262,"steel")
+        box(x,y,z+.35,.57,.049,.346,"coal")
+        box(x,y-.027,z+.35,.53,.008,.309,"navy")
+        box(x,y-.255,z+.015,.401,.146,.027,"coal")
+        for j in range(3):
+            journal(x-.819,y+.064,z+j*.032,("gold","navy","teal")[j],4*j)
+        box(x+1.12,y+.21,z+.097,.483,.178,.193,"walnut")
+        for j in range(3):
+            box(x+.973+.147*j,y+.216,z+.251,.125,.023,.222,"paper")
+            box(x+.973+.147*j,y+.232,z+.299,.118,.012,.065,("gold","teal","moss")[j])
+    # A dark fascia carries the department name. Convert the type to local mesh.
+    box(-30.14,9.265,3.123,3.45,.047,.434,"coal")
+    font=bpy.data.curves.new("AGAD reception lettering","FONT")
+    font.body="OFFICE OF ACADEMIC PROGRAMS"
+    font.align_x="CENTER"
+    font.align_y="CENTER"
+    font.size=.163
+    font.extrude=.002
+    text_obj=bpy.data.objects.new("AGAD reception lettering",font)
+    collection.objects.link(text_obj)
+    bpy.context.view_layer.update()
+    temp=bpy.data.meshes.new_from_object(text_obj.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    transform=Matrix.Translation((-30.14,9.295,3.123)) @ Matrix.Rotation(math.pi,4,"Z") @ Matrix.Rotation(math.pi/2,4,"X")
+    glyphs=[bm.verts.new(transform @ v.co) for v in temp.vertices]
+    for poly in temp.polygons:
+        bm.faces.new([glyphs[k] for k in poly.vertices]).material_index=finish_slot("gold")
+    bpy.data.meshes.remove(temp)
+    bpy.data.objects.remove(text_obj,do_unlink=True)
+    bpy.data.curves.remove(font)
+    for x in (20.35,21.625):
+        for side in (-1,1):
+            journal(x,11.9+side*.309,3.289,"teal" if side>0 else "navy",side*4)
+    for x,y in ((24.6,11.63),(26.46,13.72)):
+        lamp(x+.531,y+.122,3.288)
+        box(x-.136,y,3.31,.393,.257,.043,"steel")
+        box(x-.136,y+.124,3.441,.394,.023,.251,"coal")
+    for x in (-5.606,.331):
+        for y in (5.43,7.09,8.73,10.39):
+            box(x,y,3.762,.092,.346,.096,"gold")
+            box(x,y,3.761,.096,.274,.024,"walnut")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
