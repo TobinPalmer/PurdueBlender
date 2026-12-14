@@ -7052,6 +7052,83 @@ elif rank=="127":
             depth=h,matrix=pose@Matrix.Translation((8,20.6,z)))["verts"]
         for v in vs:
             for f in v.link_faces:f.material_index=finish_slot(color)
+elif rank == "175":
+    frame(angle=math.degrees(-.027625))
+    palette.update(zinc="758797", graphite="343841", seam="b6bec1", amber="faca23")
+    # Ribbed liner panels, exhaust registers and suspended tracks in the barn bays.
+    for x,y,w,d in [(-26,0,8,37),(0,-2,23.6,12),(-1.8,7.55,12.5,2.4)]:
+        for j in range(int(w/.32)):
+            box(x-w/2+.16+j*.32,y,4.34,.019,d,.022,"seam")
+        for j in range(int(d/5)):
+            v=y-d/2+2.1+j*5
+            box(x+1.3,v,4.32,.57,.48,.045,"zinc")
+            for k in range(9):
+                box(x+1.3,v-.19+k*.047,4.292,.49,.022,.014,"graphite")
+    # Pinch gates, black upper frame, hanging service lines and control boxes.
+    for y in (-2.26,-.94):
+        for x in (-3.87,-3.22,-2.55,-1.88,-1.19):
+            box(x,y,1.61,.081,.084,1.57,"graphite")
+            box(x,y,.87,.13,.12,.096,"zinc")
+        for z in (.34,.81,2.23):
+            box(-2.4,y,z,3.21,.11,.073,"zinc")
+        for x in (-3.79,-1.03):
+            box(x,y,2.57,.18,.21,.19,"graphite")
+            box(x,y,2.86,.046,.05,.48,"steel")
+            box(x,y,3.11,.18,.16,.09,"graphite")
+        box(-2.41,y,3.17,3.03,.095,.09,"graphite")
+    for x in (-3.79,-1.03,3.75,7.45):
+        y=-1.95 if x>0 else -1.6
+        z=3.28 if x>0 else 3.15
+        box(x,y,(4.35+z)/2,.043,.043,4.35-z,"graphite")
+        box(x,y,4.285,.32,.29,.11,"zinc")
+        box(x,y,z,.104,1.46 if x<0 else .38,.085,"graphite")
+        for k in range(2):
+            box(x+.075*k,y-.09,3.74,.024,.026,1.14,"coal")
+        if x>0:
+            box(x,y-.09,2.65,.024,.026,1.12,"coal")
+            box(x,y-.09,2.05,.093,.09,.2,"amber",radius=.018)
+            box(x,y-.14,2.08,.042,.018,.048,"coal")
+            for sign in (-1,1):
+                for h in (.38,.85,1.28,1.69):
+                    box(x+sign*.18,-1.823,h,.07,.045,.07,"steel")
+    # Dense welded mesh, hinge blocks and gate labels on the small-stock pens.
+    for j in range(6):
+        x=-7.16+j*2.15
+        for k in range(22):
+            box(x-.83+k*.079,6.45,.993,.009,.014,.84,"zinc")
+        for k in range(10):
+            box(x,6.459,.60+k*.084,1.76,.014,.01,"zinc")
+        for h in (.39,1.21):
+            box(x-.87,6.465,h,.097,.073,.16,"graphite")
+        box(x+.58,6.483,1.29,.32,.032,.18,"navy")
+        box(x+.58,6.503,1.29,.22,.013,.087,"paper")
+    # Loading aisle sliding-gate tracks and roller carriages.
+    for x in (-22.2,-20.4):
+        for z,w,h in [(2.54,.1,.08),(2.62,.055,.1),(2.68,.13,.035)]:
+            box(x,-1.55,z,w,30.6,h,"zinc")
+        for j in range(9):
+            y=-16.8+j*3.4
+            box(x,y,3.52,.047,.047,1.66,"steel")
+            for v in (y+.08,y+3.19):
+                box(x,v,2.16,.052,.052,.81,"zinc")
+                box(x,v,2.47,.14,.22,.12,"graphite")
+                box(x,v,1.75,.118,.118,.19,"steel")
+    for j in range(6):
+        box(-1.125,20.531,.172+.157*j,2.84,.022,.149,("oak","walnut","oak","oak","walnut","oak")[j])
+    journal(-3.24,20.9,.88,"navy",.12)
+    # Accessible drop-off beside the striped access aisle in the arrival photo.
+    palette.update(marking="63acdb")
+    for x in (-15.82,-19.57):
+        box(x,25.83,.008,.055,2.81,.007,"marking")
+    box(-14.99,25.82,.008,1.39,1.4,.009,"marking")
+    for j in range(16):
+        a=math.radians(65+16*j)
+        box(-15.08+.354*math.cos(a),25.69+.354*math.sin(a),.016,.108,.068,.005,"paper",a+math.pi/2)
+    for x,y,w,h,a in [(-15.13,25.99,.084,.53,.19),(-14.96,25.81,.41,.084,0),
+                      (-14.73,25.64,.083,.421,.42),(-14.59,25.46,.177,.076,.25)]:
+        box(x,y,.019,w,h,.005,"paper",a)
+    box(-15.2,26.31,.018,.196,.196,.007,"paper",math.pi/4)
+    box(-10.65,26.194,.052,6.99,.105,.098,"cream",radius=.016)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

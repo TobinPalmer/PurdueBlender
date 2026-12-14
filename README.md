@@ -46,14 +46,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**84 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
+**85 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
 
 | Owner | Buildings | Graded | Both > 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
-| Tobin | 143 | 143 | 57 | 86 |
+| Tobin | 143 | 143 | 58 | 85 |
 | Rossen | 41 | 41 | 12 | 29 |
 | Tobin Mac | 48 | 48 | 15 | 33 |
-| All buildings | 232 | 232 | 84 | 148 |
+| All buildings | 232 | 232 | 85 | 147 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -235,7 +235,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 172 | [Bindley Bioscience Center](modular/buildings/bindley_bioscience_center.blend) | Tobin Mac | [9.1/10 ext · 8.8/10 int](audit/campus_photo_review/README.md#rank-172) · official |
 | 173 | [Purdue Fire Department](modular/buildings/massing_purdue_fire_department_520430b.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-173) · official |
 | 174 | [First Street Towers, Central (FSTC)](modular/buildings/first_street_towers_central_fstc_929924d.blend) | Tobin Mac | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/174/55b9111fe54e/README.md) · official |
-| 175 | [David and Bonnie Brunner Farm Animal Hospital](modular/buildings/david_and_bonnie_brunner_farm_animal_hospital.blend) | Tobin | [9.0/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-175) · official |
+| 175 | [David and Bonnie Brunner Farm Animal Hospital](modular/buildings/david_and_bonnie_brunner_farm_animal_hospital.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/175/02adb45cbbbb/README.md) · official |
 | 176 | [Sigma Chi](modular/buildings/sigma_chi_fid828.blend) | Tobin Mac | [8.7/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/176/61821294d911/README.md) · official |
 | 177 | [Marwood Cooperative](modular/buildings/massing_marwood_cooperative_fid827.blend) | Tobin | [9.3/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-177) · official |
 | 178 | [Beta Theta Pi](modular/buildings/beta_theta_pi_fid826.blend) | Tobin Mac | [8.8/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/178/b4cbbddc0ea8/README.md) · official |

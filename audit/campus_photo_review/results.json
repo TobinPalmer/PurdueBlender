@@ -4665,21 +4665,43 @@
   "modular/buildings/david_and_bonnie_brunner_farm_animal_hospital.blend": {
     "rank": 175,
     "name": "David and Bonnie Brunner Farm Animal Hospital",
-    "asset_sha256": "eb20b07e1c6df0129bafbcf7f1ae8c92c29c39f3e228fce026f31f75882efb92",
-    "exterior": 9.0,
-    "interior": 8.2,
+    "asset_sha256": "02adb45cbbbbc46f05d9200c0734bfa3288987e904eae036b7cea8ac4a86ea1b",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Low hospital volumes and entry align. Pen rails are present but mechanical and animal care fittings are reduced.",
+    "finding": "The Purdue arrival photograph and reopened northwest views agree on the stepped brick front, horizontal band, paired loading openings and lower hipped entrance. The accessible approach now includes the blue pavement symbol and curb. The apron ends early and the signs and planting differ. The plan and opposite aisle views support separate unloading, pen, treatment and reception routes. Comparing the tour to the reopened library now shows the ceiling ribs, sliding gate carriages, mesh pens, service drops, dark chute framing and orange straps. The operating lights and wall fittings are simpler and the slab lacks the photographed surface variation. The rear and shared elevations have less direct coverage. The equipment is visually reconstructed and the office furnishing layout is inferred. The model retains its surveyed origin.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/david_and_bonnie_brunner_farm_animal_hospital/)",
     "views": [
-      "finished_buildings/david_and_bonnie_brunner_farm_animal_hospital/"
+      "audit/campus_photo_review/revisions/175/02adb45cbbbb/views_1.jpg",
+      "audit/campus_photo_review/revisions/175/02adb45cbbbb/views_2.jpg",
+      "audit/campus_photo_review/revisions/175/02adb45cbbbb/views_3.jpg",
+      "audit/campus_photo_review/revisions/175/02adb45cbbbb/views_4.jpg",
+      "audit/campus_photo_review/revisions/175/02adb45cbbbb/views_5.jpg",
+      "audit/campus_photo_review/revisions/175/02adb45cbbbb/views_6.jpg",
+      "audit/campus_photo_review/revisions/175/02adb45cbbbb/views_7.jpg",
+      "audit/campus_photo_review/revisions/175/02adb45cbbbb/views_8.jpg",
+      "audit/campus_photo_review/revisions/175/02adb45cbbbb/section.jpg"
     ],
     "references": [
       "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/oep_brfm_exterior_hero.png",
       "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/oep_brfm_eaa_map.jpg",
       "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_fah_hero_ext.jpg",
-      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_cattle_treatment_area_02.jpg"
-    ]
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_cattle_treatment_area_02.jpg",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/esri_aerial_brfm_z18_context.jpg",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/oep_brfm_pdf_plan.jpg",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_drive_through_01.jpg",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pepper_farm_1.jpg",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pepper_farm_2.jpg",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pepper_farm_animal_ext.jpg",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_cattle_stalls_01.jpg",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_cattle_treatment_01.jpg",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_drive_through_unloading_02.jpg",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_reception_01.jpg",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_separation_stalls_01.jpg",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_small_farm_treatment_01.jpg",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_surgery_01.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/175/02adb45cbbbb/README.md"
   },
   "modular/buildings/sigma_chi_fid828.blend": {
     "rank": 176,
