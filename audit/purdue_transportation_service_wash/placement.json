@@ -1,0 +1,41 @@
+{
+  "id": "purdue_transportation_service_wash",
+  "collection": "Asset_purdue_transportation_service_wash",
+  "center_local": [
+    3.7438766148714535,
+    9.542262389779449,
+    0
+  ],
+  "angle_rad": -0.008977104360778964,
+  "proposed_translation_m": [
+    -76.44083628164947,
+    -1546.783513327532,
+    0
+  ],
+  "marker_rotation_rad": 0,
+  "source_crs": "EPSG:4326",
+  "source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D810&outFields=*&outSR=4326&f=json",
+  "retrieved": "2026-12-14",
+  "outline_relative_m": [
+    [
+      -3.6581,
+      9.571
+    ],
+    [
+      3.829,
+      9.5037
+    ],
+    [
+      3.6581,
+      -9.571
+    ],
+    [
+      -3.829,
+      -9.5038
+    ],
+    [
+      -3.6581,
+      9.571
+    ]
+  ]
+}

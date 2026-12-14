@@ -19,7 +19,7 @@ asset['author']='Kyle'
 asset['review']='Draft | inferred elevations and interior layout'
 materials=[]
 for name,h in zip(['Brick','Limestone','Graphite','Glass','Old gold','Oak','Turf','Porcelain','Metal roof','Concrete','Upholstery','Lighting'],
-                  '994d38 e0d3b9 222930 4f8295 d5ad60 ac6639 39765c f5efe1 45505a 999995 364051 fff5d2'.split()):
+                  '994d38 e0d3b9 222930 4f8295 d5ad60 ac6639 39765c f5efe1 c2bab0 999995 364051 fff5d2'.split()):
     m=bpy.data.materials.new(ID+' | '+name)
     m.use_nodes=True
     c=tuple((v/255)**2.2 for v in bytes.fromhex(h))+(1,)
@@ -173,7 +173,41 @@ for x in (13.5,24.45):
 box(18.975,-37.6,4.12,11.65,2.22,.27,2)
 box(18.975,-38.65,4.23,11.65,.18,.99,2)
 sign('P U R D U E    C R E W',18.975,-38.77,4.24,.71)
-roof(-1.73,-36.88,41.43,36.88,8.97,3.1)
+group='Roof | longitudinal span and south portal'
+for side in (-1,1):
+    x=18.985+side*10.5
+    def along(y,d,z,w,h,c):
+        # Centre ridge runs north to south.
+        angle=math.atan2(3.1,21)
+        start=len(parts.get(group,([],))[0]) if group in parts else 0
+        box(0,side*10.5,z,d,w,h,c,-side*angle)
+        verts=parts[group][0]
+        for k in range(start,len(verts)):
+            v=verts[k]
+            verts[k]=Vector((18.985+v.y,y-v.x,v.z))
+    along(-18.44,37.57,10.52,21.24,.17,8)
+    for n in range(62):along(-36.85+n*.6,.038,10.625,21.24,.042,1)
+for y in (-36.88,0):
+    solid([(xx,y+t,z) for t in (-.1,.1) for xx,z in [(-1.73,8.97),(39.7,8.97),(18.985,12.07)]],
+          [(0,1,2),(5,4,3),(0,3,4,1),(1,4,5,2),(2,5,3,0)],1)
+box(18.985,-18.44,12.1,.21,37.6,.15,8)
+box(18.98,-32.5,11.64,11.65,10,1.04,8)
+box(18.98,-32.5,12.18,11.89,10.19,.1,8)
+group='Stair | rails and floor edging'
+for x in (34.58,37.42):
+    for i in range(0,26,3):
+        box(x,-36.21+i*.31,.16+(i+1)*4.51/26+.48,.06,.06,.96,2)
+    box(x,-32.34,3.42,.08,9.25,.08,2,math.atan2(4.51,8.06))
+for x in [34.05]:
+    box(x,-32.4,5.16,.08,8.72,1.03,2)
+group='Upper level | monitor bank and mirrors'
+for x in (18.69,19.31):
+    for y in (-31,-27,-23,-14,-10,-6):
+        box(x,y,7.52,.14,1.48,.89,2)
+        box(x+(.09 if x>19 else -.09),y,7.52,.05,1.32,.73,3)
+group='Community bay'
+box(34.4,.19,4.38,6.1,.24,.67,2)
+sign('COMMUNITY BAY',34.4,.35,4.38,.5,1)
 
 
 def gable_detail(x,y,d,h,s,n,levels):

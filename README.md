@@ -6,13 +6,18 @@
 
 ## Kyle’s new building libraries
 
-Kyle is contributing three standalone drafts, listed in descending Purdue GIS feature order. The 232 linked buildings keep their existing ranks and assignments. These drafts await photographic review and master integration, so they do not count toward the grades below.
+Kyle has six standalone drafts in descending Purdue GIS feature order. These buildings are outside the 232 linked and graded entries. The [photographic review](METHODOLOGY.md) needs more views for both grades on each draft. Unavailable views were skipped. No draft has cleared the two required scores above 9.
 
-| GIS ID | Building library | Contributor | Evidence and previews |
-| ---: | --- | --- | --- |
-| 863 | [Purdue Softball Clubhouse](modular/buildings/purdue_softball_clubhouse.blend) | Kyle | [Draft review](audit/purdue_softball_clubhouse/README.md) |
-| 814 | [Purdue Baseball Clubhouse](modular/buildings/purdue_baseball_clubhouse.blend) | Kyle | [Draft review](audit/purdue_baseball_clubhouse/README.md) |
-| 811 | [Purdue Crew Boathouse](modular/buildings/purdue_crew_boathouse.blend) | Kyle | [Draft review](audit/purdue_crew_boathouse/README.md) |
+The overlap column measures how much of the modeled floor slab and GIS footprint coincide on a 2 cm grid. It does not measure facade or interior accuracy.
+
+| GIS ID | Building library | Contributor | Slab overlap | Photographic grades |
+| ---: | --- | --- | ---: | --- |
+| 863 | [Purdue Softball Clubhouse](modular/buildings/purdue_softball_clubhouse.blend) | Kyle | 99.54% | [Incomplete · views and gaps](audit/purdue_softball_clubhouse/README.md) |
+| 814 | [Purdue Baseball Clubhouse](modular/buildings/purdue_baseball_clubhouse.blend) | Kyle | 99.25% | [Incomplete · views and gaps](audit/purdue_baseball_clubhouse/README.md) |
+| 811 | [Purdue Crew Boathouse](modular/buildings/purdue_crew_boathouse.blend) | Kyle | 97.94% | [Incomplete · views and gaps](audit/purdue_crew_boathouse/README.md) |
+| 810 | [Transportation Service Wash Facility](modular/buildings/purdue_transportation_service_wash.blend) | Kyle | 99.87% | [Incomplete · views and gaps](audit/purdue_transportation_service_wash/README.md) |
+| 808 | [ADM Agricultural Innovation Center](modular/buildings/purdue_adm_agricultural_innovation_center.blend) | Kyle | 99.97% | [Incomplete · views and gaps](audit/purdue_adm_agricultural_innovation_center/README.md) |
+| 807 | [Well House No. 9](modular/buildings/purdue_well_house_9.blend) | Kyle | 100.00% | [Incomplete · views and gaps](audit/purdue_well_house_9/README.md) |
 
 ## Quick-Start Prompts
 

@@ -19,7 +19,7 @@ asset['author']='Kyle'
 asset['review']='Draft | inferred elevations and interior layout'
 materials=[]
 for name,h in zip(['Brick','Limestone','Graphite','Glass','Old gold','Oak','Turf','Porcelain','Metal roof','Concrete','Upholstery','Lighting'],
-                  '994d38 e0d3b9 222930 4f8295 d5ad60 ac6639 39765c f5efe1 45505a 999995 364051 fff5d2'.split()):
+                  '994d38 e0d3b9 222930 4f8295 d5ad60 ac6639 39765c f5efe1 c2cbd0 999995 364051 fff5d2'.split()):
     m=bpy.data.materials.new(ID+' | '+name)
     m.use_nodes=True
     c=tuple((v/255)**2.2 for v in bytes.fromhex(h))+(1,)
@@ -53,22 +53,25 @@ def end(x,y,d,h,gap=0,mid=None):
     if gap: box(x,mid,(h+2.65)/2,.21,gap,h-2.65,1)
 def roof(x,y,w,d,h,rise):
     global group
-    old=group
-    group='Roof | standing seams'
-    slope=math.atan2(rise,d/2)
-    for s in (-1,1):
-        length=(d/2+.36)/math.cos(slope)
-        cy=y+d/2+s*(d/4+.18)
-        cz=h+rise/2-.18*math.tan(slope)
-        box(x+w/2,cy,cz,w+.64,length,.17,8,-s*slope)
-        for j in range(int(w/.68)+1):
-            box(x+j*.68,cy,cz+.1,.032,length,.045,2,-s*slope)
-        box(x+w/2,y+d/2+s*(d/2+.34),h-.13,w+.7,.17,.27,2)
-    box(x+w/2,y+d/2,h+rise+.09,w+.68,.24,.16,2)
-    for xx in [x,x+w]:
-        solid([(xx+k,yy,zz) for k in (-.1,.1) for yy,zz in [(y,h),(y+d,h),(y+d/2,h+rise)]],
-              [(2,1,0),(3,4,5),(0,1,4,3),(1,2,5,4),(2,0,3,5)],1)
-    group=old
+    prev=group
+    group='Roof | metal hips'
+    x-=.29
+    y-=.29
+    w+=.58
+    d+=.58
+    a=d/2
+    solid([(x,y,h),(x+w,y,h),(x+w,y+d,h),(x,y+d,h),(x+a,y+a,h+rise),(x+w-a,y+a,h+rise)],
+          [(0,1,5,4),(1,2,5),(2,3,4,5),(3,0,4),(3,2,1,0)],8)
+    box(x+w/2,y+a,h+rise,w-d+.1,.15,.13,7)
+    for s in [-1,1]:
+        box(x+w/2,y+a+s*a,h-.08,w,.13,.23,1)
+        box(x+w/2+s*w/2,y+a,h-.08,.13,d,.23,1)
+        for j in range(1,int(w/.55)):
+            u=.55*j
+            length=min(u,w-u,a)
+            box(x+u,y+a+s*(a-length/2),h+rise*.5*length/a+.02,.028,length*math.hypot(a,rise)/a,.036,7,-s*math.atan2(rise,a))
+    group=prev
+
 def facade(x,y,w,h,s,n,z=0,doors=()):
     pitch=w/n
     for i in range(n):
@@ -128,7 +131,10 @@ slab(length,link,start-length,span)
 for y in [link,link+span]:
     box((length+start)/2,y,1.82,start-length,.15,3.64,3)
     for i in range(5): box(length+i*(start-length)/4,y,1.82,.12,.26,3.64,2)
-box((length+start)/2,link+span/2,3.68,start-length,span+.3,.25,8)
+group='Roof | connector'
+for side in (-1,1):
+    box((length+start)/2,link+span/2+side*span/4,4.25,start-length+.25,span*.56,.18,8,-side*.36)
+    box((length+start)/2,link+span/2+side*span/2,3.64,start-length,.21,.18,1)
 group='Practice hall | shell'
 d=16.26 if soft else 16.35
 slab(start,base,width,d,6)
@@ -159,6 +165,11 @@ for y in [3.375,8.125,12.875]:
     for i in range(5):
         box(start+2+i*(width-4)/4,y,6,2.5,.32,.12,11)
 group='Team suite | lockers'
+box(6.5,depth/2,.177,12.45,depth-.48,.034,10)
+box(6.5,depth/2,.202,4.28,2.4,.025,4)
+box(6.5,depth/2,.22,4.06,2.18,.02,2)
+for x in [4.5,8.5]:
+    box(x,depth/2,.236,.08,2.18,.015,4)
 for x in [13,23,29]:
     for a,b in [(0,5),(7.4,depth)]: box(x,(a+b)/2,2,.14,b-a,4,1)
 for side in [-1,1]:
@@ -172,6 +183,22 @@ for side in [-1,1]:
         box(x,y-side*.37,2.27,.59,.05,.21,4)
     box(6.5,y-side*1.82,.64,9.6,.55,.12,5)
     for x in (2.2,6.5,10.8): box(x,y-side*1.82,.37,.17,.49,.46,2)
+group='Locker details | labels and gear'
+for side in (-1,1):
+    y=depth/2+side*4.75
+    for j in range(14 if soft else 16):
+        x=1.06+j*(10.95/(13 if soft else 15))
+        sign(str(1+j+(0 if side<0 else (14 if soft else 16))).zfill(2),x,y-side*.41,2.27,.14,-side)
+        box(x,y-side*.37,2.27,.51,.066,.185,2)
+        if j%3:
+            box(x,y,1.62,.39,.23,.66,7 if j%2 else 2)
+            box(x,y,1.85,.57,.25,.23,7 if j%2 else 2)
+            box(x,y-side*.13,1.57,.33,.04,.044,4)
+        box(x,y,.91,.52,.33,.21,10)
+        box(x,y-.01,.99,.39,.34,.03,4)
+if not soft:
+    sign('BASEBALL',6.5,6.45,.24,.58)
+    bpy.context.view_layer.objects.active.rotation_euler=(0,0,0)
 group='Meeting room | lounge | treatment'
 for i in range(4):
     for j in range(4):
@@ -179,6 +206,7 @@ for i in range(4):
         box(x,y,.58,.89,.83,.71,10)
         box(x,y+.39,1.05,.89,.12,.65,10)
 box(16.3,.25,2.1,4,.12,1.95,2)
+box(16.3,.33,2.1,3.77,.03,1.72,3)
 for x in (21,25):
     box(x,10,.56,3.5,1,.75,10)
     box(x,10.5,1.08,3.5,.26,.8,10)

@@ -1,22 +1,32 @@
 {
-  "sha256": "75df3b7de039ca767cdfb8882e3759e0dd9525812152bccc25d7e258ea28bee4",
-  "blender": "5.2.3 LTS",
-  "objects": 10,
-  "vertices": 18184,
+  "sha256": "c2ed990fb8ec957c9da19088bac210b928a9bb029eca226f05328254dde33818",
+  "blender": "5.3.1",
+  "objects": 40,
+  "vertices": 36144,
   "bounds": [
     [
-      -32.9643,
+      -32.9691,
       -9.9159,
       0.0
     ],
     [
-      32.9634,
-      8.5773,
-      8.82
+      32.9682,
+      8.5408,
+      8.715
     ]
   ],
   "external_libraries": 0,
   "collection": "Asset_purdue_softball_clubhouse",
   "mesh_validation": "passed",
-  "official_grade": null
+  "official_grade": null,
+  "slab_iou_percent": 99.54,
+  "grid_m": 0.02,
+  "photographic_review": {
+    "exterior": null,
+    "interior": null,
+    "status": "incomplete",
+    "reviewer": "Codex",
+    "method": "photo-v1",
+    "accepted": false
+  }
 }

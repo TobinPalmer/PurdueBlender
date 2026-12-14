@@ -1,0 +1,32 @@
+{
+  "sha256": "9ee89103a7f7f29bd73e00896ae67bd6e1b8c4bc66af24ac2dcaa00cf297aadd",
+  "blender": "5.3.1",
+  "objects": 7,
+  "vertices": 18308,
+  "bounds": [
+    [
+      -46.0925,
+      -16.555,
+      0.0
+    ],
+    [
+      46.0931,
+      16.0808,
+      8.57
+    ]
+  ],
+  "external_libraries": 0,
+  "collection": "Asset_purdue_adm_agricultural_innovation_center",
+  "mesh_validation": "passed",
+  "official_grade": null,
+  "slab_iou_percent": 99.97,
+  "grid_m": 0.02,
+  "photographic_review": {
+    "exterior": null,
+    "interior": null,
+    "status": "incomplete",
+    "reviewer": "Codex",
+    "method": "photo-v1",
+    "accepted": false
+  }
+}

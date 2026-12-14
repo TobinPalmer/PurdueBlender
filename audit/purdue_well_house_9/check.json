@@ -1,0 +1,32 @@
+{
+  "sha256": "0ddc615bebc054c014c05b54a84aa872434f44c46d4defddffcf68e03904dd8a",
+  "blender": "5.3.1",
+  "objects": 4,
+  "vertices": 3264,
+  "bounds": [
+    [
+      -6.2794,
+      -5.0063,
+      0.0
+    ],
+    [
+      6.2835,
+      4.7829,
+      5.36
+    ]
+  ],
+  "external_libraries": 0,
+  "collection": "Asset_purdue_well_house_9",
+  "mesh_validation": "passed",
+  "official_grade": null,
+  "slab_iou_percent": 100.0,
+  "grid_m": 0.02,
+  "photographic_review": {
+    "exterior": null,
+    "interior": null,
+    "status": "incomplete",
+    "reviewer": "Codex",
+    "method": "photo-v1",
+    "accepted": false
+  }
+}

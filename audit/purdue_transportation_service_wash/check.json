@@ -1,0 +1,32 @@
+{
+  "sha256": "a1ab3f97ad22abb51e097aa82fd66871eb091eb2eb81df44c4a4a34306116eef",
+  "blender": "5.3.1",
+  "objects": 5,
+  "vertices": 3820,
+  "bounds": [
+    [
+      -4.0667,
+      -9.9993,
+      0.0
+    ],
+    [
+      4.0689,
+      9.9947,
+      5.28
+    ]
+  ],
+  "external_libraries": 0,
+  "collection": "Asset_purdue_transportation_service_wash",
+  "mesh_validation": "passed",
+  "official_grade": null,
+  "slab_iou_percent": 99.87,
+  "grid_m": 0.02,
+  "photographic_review": {
+    "exterior": null,
+    "interior": null,
+    "status": "incomplete",
+    "reviewer": "Codex",
+    "method": "photo-v1",
+    "accepted": false
+  }
+}

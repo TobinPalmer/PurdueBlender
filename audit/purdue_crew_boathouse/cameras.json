@@ -1,0 +1,241 @@
+{
+  "lighting": "Workbench studio, material colors, cavity, Standard",
+  "views": {
+    "exterior.png": {
+      "position": [
+        48.84992218017578,
+        -95.28402709960938,
+        57.415000915527344
+      ],
+      "rotation_xyz_rad": [
+        1.124010443687439,
+        -2.5177678608656606e-08,
+        0.4737377166748047
+      ],
+      "projection": "ORTHO",
+      "scale": 59.40888214111328,
+      "lens_mm": 50.0,
+      "shadows": true,
+      "hidden": []
+    },
+    "cutaway.png": {
+      "position": [
+        24.150331497192383,
+        -95.14122009277344,
+        186.61500549316406
+      ],
+      "rotation_xyz_rad": [
+        0.498081773519516,
+        -1.7721726308650432e-08,
+        0.24858637154102325
+      ],
+      "projection": "ORTHO",
+      "scale": 72.70291900634766,
+      "lens_mm": 50.0,
+      "shadows": true,
+      "hidden": [
+        "Roof | longitudinal span and south portal"
+      ]
+    },
+    "reverse.png": {
+      "position": [
+        -51.69987869262695,
+        95.30050659179688,
+        51.714996337890625
+      ],
+      "rotation_xyz_rad": [
+        1.1726723909378052,
+        -7.695718551303798e-08,
+        -2.644531011581421
+      ],
+      "projection": "ORTHO",
+      "scale": 59.77782440185547,
+      "lens_mm": 50.0,
+      "shadows": true,
+      "hidden": []
+    },
+    "front.png": {
+      "position": [
+        -0.5492537617683411,
+        -94.9984130859375,
+        6.114999771118164
+      ],
+      "rotation_xyz_rad": [
+        1.5707963705062866,
+        6.585417766657997e-10,
+        -0.005781651008874178
+      ],
+      "projection": "ORTHO",
+      "scale": 45.090309143066406,
+      "lens_mm": 50.0,
+      "shadows": true,
+      "hidden": []
+    },
+    "back.png": {
+      "position": [
+        0.5492537617683411,
+        94.9984130859375,
+        6.114999771118164
+      ],
+      "rotation_xyz_rad": [
+        1.570796251296997,
+        -8.782973992538246e-08,
+        3.1358110904693604
+      ],
+      "projection": "ORTHO",
+      "scale": 45.090293884277344,
+      "lens_mm": 50.0,
+      "shadows": true,
+      "hidden": []
+    },
+    "left.png": {
+      "position": [
+        -94.9984130859375,
+        0.5492537617683411,
+        6.114999771118164
+      ],
+      "rotation_xyz_rad": [
+        1.5707963705062866,
+        2.9888351349427467e-08,
+        -1.5765780210494995
+      ],
+      "projection": "ORTHO",
+      "scale": 42.116153717041016,
+      "lens_mm": 50.0,
+      "shadows": true,
+      "hidden": []
+    },
+    "right.png": {
+      "position": [
+        94.9984130859375,
+        -0.5492537617683411,
+        6.114999771118164
+      ],
+      "rotation_xyz_rad": [
+        1.570796251296997,
+        -5.977670269885493e-08,
+        1.5650147199630737
+      ],
+      "projection": "ORTHO",
+      "scale": 42.11614990234375,
+      "lens_mm": 50.0,
+      "shadows": true,
+      "hidden": []
+    },
+    "roof.png": {
+      "position": [
+        0.0,
+        0.0,
+        101.11499786376953
+      ],
+      "rotation_xyz_rad": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "projection": "ORTHO",
+      "scale": 63.4691276550293,
+      "lens_mm": 50.0,
+      "shadows": true,
+      "hidden": []
+    },
+    "bays.png": {
+      "position": [
+        -20.35039710998535,
+        95.11924743652344,
+        167.61500549316406
+      ],
+      "rotation_xyz_rad": [
+        0.542110800743103,
+        1.3457392533666734e-08,
+        -2.930824041366577
+      ],
+      "projection": "ORTHO",
+      "scale": 74.57780456542969,
+      "lens_mm": 50.0,
+      "shadows": true,
+      "hidden": [
+        "P U R D U E    C R E W",
+        "COMMUNITY BAY",
+        "Upper level | training rooms",
+        "Entrance | canopy and lettering",
+        "Roof | longitudinal span and south portal",
+        "Stair | rails and floor edging",
+        "Upper level | monitor bank and mirrors",
+        "Community bay",
+        "End elevations | pilasters and trim"
+      ]
+    },
+    "entry.png": {
+      "position": [
+        0.09867721796035767,
+        -25.386892318725586,
+        1.649999976158142
+      ],
+      "rotation_xyz_rad": [
+        1.7000715732574463,
+        2.888522754318501e-13,
+        -0.005781651474535465
+      ],
+      "projection": "PERSP",
+      "scale": 74.57780456542969,
+      "lens_mm": 19.0,
+      "shadows": false,
+      "hidden": []
+    },
+    "interior.png": {
+      "position": [
+        -16.203128814697266,
+        17.58807945251465,
+        1.649999976158142
+      ],
+      "rotation_xyz_rad": [
+        1.570796251296997,
+        -8.782973992538246e-08,
+        3.1358110904693604
+      ],
+      "projection": "PERSP",
+      "scale": 74.57780456542969,
+      "lens_mm": 19.0,
+      "shadows": false,
+      "hidden": []
+    },
+    "interior2.png": {
+      "position": [
+        -12.633190155029297,
+        17.56743812561035,
+        6.210000038146973
+      ],
+      "rotation_xyz_rad": [
+        1.570796251296997,
+        -8.782973992538246e-08,
+        3.1358110904693604
+      ],
+      "projection": "PERSP",
+      "scale": 74.57780456542969,
+      "lens_mm": 19.0,
+      "shadows": false,
+      "hidden": []
+    }
+  },
+  "slabs": [
+    [
+      [
+        -20.351497650146484,
+        19.612096786499023
+      ],
+      [
+        21.077810287475586,
+        19.3725643157959
+      ],
+      [
+        20.86458396911621,
+        -17.50682258605957
+      ],
+      [
+        -20.56472396850586,
+        -17.267290115356445
+      ]
+    ]
+  ]
+}
