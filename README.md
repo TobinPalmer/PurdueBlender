@@ -100,7 +100,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 39 | [University Lutheran Church](modular/buildings/university_lutheran_church_20903f1.blend) | Tobin | [9.2/10 ext · 9.4/10 int](audit/campus_photo_review/revisions/39/1d20bba4e6b9/README.md) · official |
 | 40 | [Yue-Kong Pao Hall](modular/buildings/massing_yue_kong_pao_hall_a3cb766.blend) | Rossen | [8.9/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-40) · official |
 | 41 | [Marriott Hall](modular/buildings/marriot_hall_7cd3eb5.blend) | Tobin | [8.8/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-41) · official |
-| 42 | [Purdue Graduate Student Center](modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend) | Rossen | [8.2/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-42) · official |
+| 42 | [Purdue Graduate Student Center](modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend) | Rossen | [9.0/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/42/add8d2bcbac5/README.md) · official |
 | 43 | [Student Health Center (PUSH)](modular/buildings/student_health_center_push_1200c3b.blend) | Tobin | [8.7/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-43) · official |
 | 44 | [Ralph & Bettye Bailey Hall (BALY)](modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend) | Rossen | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/44/9931d8663f18/README.md) · official |
 | 45 | [Krannert Building](modular/buildings/krannert_building.blend) | Tobin | [9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/45/667f1c7a28fd/README.md) · official |

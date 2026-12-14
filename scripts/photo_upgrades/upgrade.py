@@ -4301,6 +4301,112 @@ elif rank=="53":
             z=.405-.32*math.sin(math.pi*t)
             box(2.03+6.14*t,y,z,.158,.055,.01,"ribbon53",
                 tilt=math.degrees(math.atan(.32*math.pi/6.14*math.cos(math.pi*t))))
+elif rank=="42":
+    frame()
+    # Kitchen photograph 27 shows a snack machine and a red drink dispenser.
+    palette.update(vendRed="c51c0d",vendSilver="bbb8ad",vendBlack="191922",vendBlue="245196")
+    for cy,mat in ((-.595,"vendSilver"),(-1.601,"vendRed")):
+        box(3.314,cy,.996,.745,.973,1.802,mat,radius=.028)
+        for x in (3.05,3.57):
+            for y in (cy-.381,cy+.381):
+                box(x,y,.068,.086,.09,.076,"coal")
+        box(2.929,cy-.337,1.204,.033,.19,1.146,"vendBlack",radius=.012)
+        box(2.904,cy-.337,1.59,.023,.14,.13,"vendBlue")
+        for row in range(4):
+            for j in range(3):
+                box(2.906,cy-.38+j*.045,1.33-.057*row,.018,.032,.032,"paper")
+        box(2.92,cy+.101,.421,.055,.565,.196,"vendBlack",radius=.019)
+        box(2.886,cy+.101,.436,.018,.49,.092,"steel")
+    box(2.928,-.487,1.219,.044,.689,1.223,"vendBlack")
+    for row in range(6):
+        box(2.874,-.49,.693+.192*row,.094,.669,.019,"steel")
+        for j in range(5):
+            y=-.749+.13*j
+            z=.778+.192*row
+            box(2.883,y,z,.057,.111,.141,("navy","rust","gold","teal","vendRed")[(row+j*3)%5],radius=.016)
+            box(2.852,y,z,.009,.082,.026,"cream")
+    box(2.929,-1.78,1.197,.043,.08,1.374,"paper")
+    for j in range(3):
+        for row in range(2):
+            y=-1.631+j*.18
+            z=.97+.34*row
+            box(2.92,y,z,.053,.13,.23,"paper",radius=.022)
+            box(2.887,y,z,.019,.104,.132,("vendRed","vendBlue","teal")[j],radius=.008)
+            box(2.92,y,z-.139,.047,.049,.035,"coal")
+    # Counter microwave facing into the kitchen.
+    box(3.21,-2.704,1.081,.538,.398,.316,"steel",radius=.016)
+    box(3.21,-2.499,1.081,.517,.022,.286,"vendBlack")
+    box(3.159,-2.483,1.081,.365,.014,.199,"coal")
+    box(3.41,-2.481,1.134,.078,.013,.052,"teal")
+    # Dark stained furniture rails and graphic prints inside lounge frames.
+    finish_slot("walnut")
+    for suffix in ("wood frame","frame post","armrest"):
+        obj=collection.all_objects["PGSC lounge "+suffix]
+        obj.data.materials[0]=mesh.materials[slots["walnut"]]
+    obj=collection.all_objects["PGSC lounge notice board"]
+    edges=sorted(set(round((obj.matrix_world @ v.co).y,3) for v in obj.data.vertices))
+    for left,right in zip(edges[::2],edges[1::2]):
+        if not .48<right-left<1.6:
+            continue
+        y=(left+right)/2
+        box(14.641,y,1.665,.021,right-left,.97,"coal")
+        box(14.627,y,1.665,.011,right-left-.084,.88,"paper")
+        box(14.618,y,1.704,.008,right-left-.18,.674,"navy")
+        for j in range(5):
+            box(14.61,y+(j-2)*.061,1.62+.067*math.sin(j),.006,.049,
+                .21+.09*j,("gold","teal","sky","rust","gold")[j])
+        box(14.61,y,1.308,.006,.29,.024,"walnut")
+    # Give the storefront vinyl the heavier strokes visible in the entrance crop.
+    for word in ("PURDUE","GRADUATE","STUDENT","CENTER"):
+        obj=collection.all_objects["PGSC window graphic lettering "+word]
+        offset=Vector((.0031,-.0066,.002))
+        verts=[bm.verts.new(obj.matrix_world @ v.co+offset) for v in obj.data.vertices]
+        for poly in obj.data.polygons:
+            bm.faces.new([verts[k] for k in poly.vertices]).material_index=finish_slot("paper")
+    # Graphic interpretation of the Boilermaker Special on the basement study wall.
+    palette.update(sky42="8b88a2",iron42="191927",brick42="994f3c")
+    def print_panel(layer,y,z,width,height,ink):
+        box(-2.108-.002*layer,y,z,.0018,width,height,ink)
+    print_panel(0,2.07,-2.142,4.79,2.44,"sky42")
+    for j in range(11):
+        h=.78+.42*math.sin(j*1.83)
+        print_panel(1,.02+j*.413,-2.93+h*.5,.399,h,"brick42")
+        for k in range(3):
+            print_panel(2,-.11+j*.413+k*.124,-2.93+h*.69,.069,.23,"cream")
+    print_panel(2,2.07,-3.115,4.79,.49,"walnut")
+    print_panel(3,2.04,-2.65,4.07,.145,"gold")
+    print_panel(4,2.85,-2.24,2.18,.755,"iron42")
+    print_panel(4,2.61,-1.83,1.22,.92,"iron42")
+    print_panel(5,2.61,-1.339,1.4,.095,"gold")
+    for j in range(3):
+        print_panel(5,2.239+j*.37,-1.695,.296,.42,"sky")
+    print_panel(5,1.185,-2.192,1.611,.806,"iron42")
+    print_panel(6,1.185,-1.921,1.606,.033,"gold")
+    print_panel(6,.692,-1.575,.224,.49,"iron42")
+    print_panel(7,.692,-1.296,.418,.117,"iron42")
+    for y,r in ((.676,.252),(1.39,.384),(2.345,.384),(3.419,.285)):
+        for layer,scale,col in ((7,1,"iron42"),(8,.81,"gold"),(9,.7,"coal"),(10,.23,"gold")):
+            tr=Matrix.Translation((-2.108-.002*layer,y,-3.14+r)) @ Matrix.Rotation(math.pi/2,4,'Y')
+            slot=finish_slot(col)
+            for v in bmesh.ops.create_cone(bm,cap_ends=True,segments=36,radius1=r*scale,
+                      radius2=r*scale,depth=.0018,matrix=tr)["verts"]:
+                for face in v.link_faces:
+                    face.material_index=slot
+    print_panel(11,1.868,-2.756,.975,.044,"steel")
+    # Two colors of seating in 105AB. Keep meeting rooms 108 and 112 dark.
+    palette.update(sage42="92ab59",gray42="77796f",brown42="493127")
+    for suffix in ("chair back","chair cushion"):
+        obj=collection.all_objects["PGSC "+suffix]
+        start=len(obj.data.materials)
+        for mat in ("sage42","gray42","vendBlack"):
+            finish_slot(mat)
+            obj.data.materials.append(mesh.materials[slots[mat]])
+        for poly in obj.data.polygons:
+            p=obj.matrix_world @ poly.center
+            poly.material_index=start+((int(p.x>2.55)) if -1.31<p.x<7.6 and p.y<-3 else 2)
+    for suffix in ("basement teal seating","basement black powder coat"):
+        obj=collection.all_objects["PGSC "+suffix]
+        obj.data.materials[0]=mesh.materials[slots["vendBlack"]]
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
