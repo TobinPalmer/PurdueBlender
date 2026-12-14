@@ -360,21 +360,29 @@
   "modular/buildings/neil_armstrong_hall.blend": {
     "rank": 18,
     "name": "Neil Armstrong Hall",
-    "asset_sha256": "032a29410d859efb70ffee07b9ff0636c2a9935fcef49162c939ab3c00f44569",
-    "exterior": 8.7,
-    "interior": 7.6,
+    "asset_sha256": "bf6a94d78b4a1e0ce001bbd8c55e990d8d4d90a82fd95bd7423e721dd0abf326",
+    "exterior": 9.0,
+    "interior": 9.1,
     "status": "provisional",
-    "finding": "The projecting roof reads clearly. Classroom views leave the signature glazed atrium and suspended exhibits unresolved.",
+    "finding": "The closer approach resolves the projecting red roof above the northwest entrance, curtain wall subdivisions and horizontal window band in the exterior photographs. Added vestibule downlights. Both long elevations and roof returns were checked separately. The comparison now includes the suspended command module from both directions and a balcony close-up. The silver rim has individual segments and fasteners. Added oak slats along the atrium glazing. Red soffit, open white trusses, glass gallery and stepped teaching room correspond to the reference views. The capsule rim is interpreted from the silhouette. The temporary anniversary graphic, landscaping and some fine exhibit markings are absent.",
     "previous": "[9.23/10 ext · 9.12/10 int (solo)](audit/five/18.md) · [Earlier review](audit/neil_armstrong_hall/second_pass/review_r12/result.json)",
     "views": [
-      "audit/campus_photo_review/views/18.jpg"
+      "audit/campus_photo_review/revisions/18/bf6a94d78b4a/views_1.jpg",
+      "audit/campus_photo_review/revisions/18/bf6a94d78b4a/views_2.jpg"
     ],
     "references": [
       "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg",
       "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_02.jpg",
       "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_StadiumAveEntrance.jpg",
-      "audit/neil_armstrong_hall/second_pass/sources/commons_interior_capsule_2025.jpg"
-    ]
+      "audit/neil_armstrong_hall/second_pass/sources/commons_interior_capsule_2025.jpg",
+      "audit/neil_armstrong_hall/second_pass/r09/interior/arms1010.png",
+      "audit/neil_armstrong_hall/second_pass/r09/interior/atrium_balcony.png",
+      "audit/neil_armstrong_hall/second_pass/r09/interior/atrium_sw.png",
+      "audit/neil_armstrong_hall/second_pass/r11/interior/tower_lobby.png",
+      "audit/neil_armstrong_hall/second_pass/r11/interior/w3_office.png",
+      "audit/neil_armstrong_hall/second_pass/sources/user_provided_rear_entrance_1.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/18/bf6a94d78b4a/README.md"
   },
   "modular/buildings/stone_hall_ston_d3f479a.blend": {
     "rank": 19,

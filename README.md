@@ -61,7 +61,7 @@ Each row links to the current assessment, evidence and earlier grades. **Provisi
 | 15 | [Dudley Hall](modular/buildings/dudley_hall.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-15) · provisional |
 | 16 | [Stewart Center](modular/buildings/stewart_center.blend) | Rossen | [8.6/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-16) · provisional |
 | 17 | [Armory](modular/buildings/armory.blend) | Tobin | [9.1/10 ext · 8.8/10 int](audit/campus_photo_review/README.md#rank-17) · provisional |
-| 18 | [Neil Armstrong Hall](modular/buildings/neil_armstrong_hall.blend) | Rossen | [8.7/10 ext · 7.6/10 int](audit/campus_photo_review/README.md#rank-18) · provisional |
+| 18 | [Neil Armstrong Hall](modular/buildings/neil_armstrong_hall.blend) | Rossen | [9.0/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/18/bf6a94d78b4a/README.md) · provisional |
 | 19 | [Stone Hall (STON)](modular/buildings/stone_hall_ston_d3f479a.blend) | Tobin | [8.6/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-19) · provisional |
 | 20 | [Knoy Hall](modular/buildings/knoy_hall.blend) | Rossen | [8.8/10 ext · 7.6/10 int](audit/campus_photo_review/README.md#rank-20) · provisional |
 | 21 | [Hall of Data Science and AI](modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend) | Tobin | [8.9/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-21) · provisional |

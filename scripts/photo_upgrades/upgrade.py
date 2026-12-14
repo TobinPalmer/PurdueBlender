@@ -599,6 +599,25 @@ elif rank == "13":
                 for n in range(3):
                     box(a+.27*(n-1),y-.16*sign,5.74,.19,.025,.27,("paper","gold","cream")[(n+j)%3])
                 box(a,y-.16*sign,6.22,.57,.025,.055,"gold")
+elif rank == "18":
+    frame()
+    # Jointed oak slats and recessed end supports on the atrium benches.
+    for x,y in ((-44.8,-1.15),(-28.8,-1.15),(-24.8,-1.15),(-42.8,-11.05),(-39.3,-11.05)):
+        for j in range(6):
+            box(x,y+(j-2.5)*.081,.526,2.38,.074,.032,"oak",radius=.005)
+        for j in (-1,1):
+            box(x+j*.91,y,.288,.065,.505,.445,"steel",radius=.01)
+    # Follow the segmented metal rim just outside the capsule heat shield.
+    for j in range(64):
+        a=j*math.tau/64
+        x,y=-35.5+2.055*math.cos(a),-5.8+2.055*math.sin(a)
+        box(x,y,7.745,.032,.198,.08,"steel",math.degrees(a))
+        box(x,y,7.747,.049,.025,.025,"coal",math.degrees(a))
+    # Downlights below the north-west vestibule canopy.
+    for j in range(4):
+        x,y=-70.925-.64*j,5.978+.768*j
+        box(x,y,3.795,.11,.11,.18,"steel")
+        box(x,y,3.69,.15,.15,.04,"cream")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
