@@ -3460,21 +3460,37 @@
   "modular/buildings/house_301837281_58ead22.blend": {
     "rank": 127,
     "name": "Phi Gamma Delta",
-    "asset_sha256": "f8301a72c23794babc165a621bf7dfd593375578d921818959ddade15f922a78",
-    "exterior": 8.7,
-    "interior": 8.4,
+    "asset_sha256": "25494233a34fc5ace2938d3de9a5b02ac8be7c55657cbe0e5cd530bb6657e06f",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Deep overhang and brick block align. Colored chairs and lounge rug give character with little room evidence.",
+    "finding": "The dedication photo shows a white radial fanlight above a recessed doorway. The new arch follows that shape and the walk and planting frame the approach. Ivy coverage and the exact side openings remain less faithful. The chapter gallery shows red drapes below arched lights, paired sconces and seating around a round wood table. The reopened parlor now carries those elements with clear passage to dining and stairs. The seating is less dense and the lower walls lighter. The historical parlor photograph predates later work. Basement finishes and the current furniture arrangement remain inferred.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/house_301837281_58ead22/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301837281_58ead22/)",
     "views": [
-      "audit/campus_photo_review/views/127.jpg"
+      "audit/campus_photo_review/revisions/127/25494233a34f/views_1.jpg",
+      "audit/campus_photo_review/revisions/127/25494233a34f/views_2.jpg",
+      "audit/campus_photo_review/revisions/127/25494233a34f/views_3.jpg",
+      "audit/campus_photo_review/revisions/127/25494233a34f/views_4.jpg",
+      "audit/campus_photo_review/revisions/127/25494233a34f/views_5.jpg",
+      "audit/campus_photo_review/revisions/127/25494233a34f/views_6.jpg",
+      "audit/campus_photo_review/revisions/127/25494233a34f/views_7.jpg",
+      "audit/campus_photo_review/revisions/127/25494233a34f/views_8.jpg",
+      "audit/campus_photo_review/revisions/127/25494233a34f/views_9.jpg",
+      "audit/campus_photo_review/revisions/127/25494233a34f/section.jpg"
     ],
     "references": [
       "audit/house_301837281_58ead22/second_pass/sources/construction_progress_june_2025.jpg",
       "audit/house_301837281_58ead22/second_pass/sources/sv_01_w_russell_north.jpg",
       "audit/house_301837281_58ead22/second_pass/sources/sv_06_n_stadium_w.jpg",
-      "audit/house_301837281_58ead22/second_pass/sources/sv_05_nw_corner.jpg"
-    ]
+      "audit/house_301837281_58ead22/second_pass/sources/sv_05_nw_corner.jpg",
+      "audit/house_301837281_58ead22/second_pass/sources/floor_plan-1.png",
+      "audit/house_301837281_58ead22/second_pass/sources/official_site_plan_2024.png",
+      "https://purduefiji.org/gallery/",
+      "https://purduefiji.org/fiji-house-dedication/",
+      "https://purduefiji.org/wp-content/uploads/sites/165/2022/04/d4c6e6bccf643d5daf2e6294.jpg",
+      "https://purduefiji.org/wp-content/uploads/sites/165/2022/04/e46fc40e6cad753ba13ebfbb.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/127/25494233a34f/README.md"
   },
   "modular/buildings/krach_leadership_center.blend": {
     "rank": 128,

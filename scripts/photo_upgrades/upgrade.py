@@ -6983,6 +6983,75 @@ elif rank=="105":
             box(x+.474,16.53+.137*n,1.037,.719,.007,.005,"navy")
         for n in range(9):
             box(x+.118+.089*n,16.736,1.037,.005,.414,.005,"navy")
+elif rank=="127":
+    frame(-442.7198,397.6231,.6431)
+    palette.update(claret="781d29",velvet="9a3540",gilt="b98c47",ivory="fff0c8",ivy="3c5833",lawn="708653",slate="5c5a59")
+    # The chapter gallery shows the original white fanlight and dark entry walk.
+    # Sweep the fanlight trim in the vertical plane.
+    for segment in range(48):
+        angle = math.pi * (segment + .5) / 48
+        center = Vector((-.103, 12.75 + .936*math.cos(angle), 2.141 + .936*math.sin(angle)))
+        transform = pose @ Matrix.Translation(center) @ Matrix.Rotation(angle, 4, 'X')
+        scale = Matrix.Diagonal((.091, .079, .065, 1))
+        vertices = bmesh.ops.create_cube(bm, size=1, matrix=transform @ scale)["verts"]
+        for vertex in vertices:
+            for face in vertex.link_faces:
+                face.material_index = finish_slot("cream")
+    box(-.093,12.75,2.155,.073,1.892,.086,"cream")
+    for y in (11.817,13.683):
+        box(-.091,y,1.093,.071,.08,2.125,"cream")
+    box(-6.465,12.75,-.08,2.737,3.011,.056,"slate")
+    for y in (1.32,20.92):
+        box(-6.131,y,-.058,3.386,13.21 if y>12 else 19.63,.039,"lawn")
+    for y in (10.59,14.86):
+        for j in range(4):
+            box(-4.89-.732*j,y,.308,.837,.823,.844+.14*(j%2),"ivy",j*23,radius=.268)
+    # Full length red draperies, brass sconces and small framed works flank
+    # the arched windows in the alumni gallery's living-room photograph.
+    def dress_window(x,y,width):
+        box(x,y,2.419,width+.762,.079,.066,"walnut")
+        for s in (-1,1):
+            for j in range(7):
+                u=x+s*(width/2-.118+.061*j)
+                box(u,y-.031*(j%2),1.263,.083,.099,2.259,
+                    "claret" if j%2 else "velvet",radius=.023)
+            box(x+s*(width/2+.068),y-.063,1.019,.391,.085,.054,"gilt")
+    def sconce(x,y):
+        box(x,y,2.052,.086,.093,.314,"gilt")
+        box(x,y-.076,1.997,.29,.194,.046,"gilt")
+        for d in (-.125,.125):
+            box(x+d,y-.146,2.128,.032,.042,.267,"gilt")
+            box(x+d,y-.146,2.293,.113,.119,.192,"ivory",radius=.032)
+    for x in (3.2,6.8,10.4):
+        dress_window(x,25.221,1.21)
+    for x in (1.625,4.99,8.58,11.708):
+        sconce(x,25.329)
+    pose=pose@Matrix.Rotation(math.pi/2,4,'Z')
+    dress_window(20.6,-.443,1.683)
+    for x in (19.092,22.109):
+        box(x,-.337,1.862,.481,.096,.664,"walnut")
+        box(x,-.399,1.862,.421,.037,.601,"cream")
+        box(x,-.427,1.862,.359,.025,.526,"oak")
+    frame(-442.7198,397.6231,.6431)
+    # Replace the rectangular coffee table with the photographed round top.
+    if not already_revised:
+        obj=bpy.data.objects["FIJI_F1_Liv_wood_walnut"]
+        edit=bmesh.new()
+        edit.from_mesh(obj.data)
+        inv=pose.inverted()@obj.matrix_world
+        old=[]
+        for v in edit.verts:
+            x,y,z=inv@v.co
+            if abs(x-8)<.73 and abs(y-20.6)<.62 and z<.48:
+                old.append(v)
+        bmesh.ops.delete(edit,geom=old,context='VERTS')
+        edit.to_mesh(obj.data)
+        edit.free()
+    for z,h,r,color in ((.066,.078,.401,"walnut"),(.239,.274,.115,"oak"),(.405,.063,.574,"walnut"),(.462,.06,.767,"oak")):
+        vs=bmesh.ops.create_cone(bm,segments=48,cap_ends=True,cap_tris=False,radius1=r,radius2=r,
+            depth=h,matrix=pose@Matrix.Translation((8,20.6,z)))["verts"]
+        for v in vs:
+            for f in v.link_faces:f.material_index=finish_slot(color)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
