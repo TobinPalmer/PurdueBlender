@@ -2377,21 +2377,30 @@
   "modular/buildings/mcdonald_s_ab77b70.blend": {
     "rank": 101,
     "name": "McDonald's",
-    "asset_sha256": "3981c0d169fc27699b7f369274a2eb76724c2c6bb99777928bb306a9f0b92a94",
-    "exterior": 8.6,
-    "interior": 8.0,
+    "asset_sha256": "39de50bdd0aabace3087e688a30c979fcc5d88d4b18f44b49495fca535d22670",
+    "exterior": 9.1,
+    "interior": 9.2,
     "status": "official",
-    "finding": "Dark fascias and yellow bands identify the restaurant. Service equipment reads more clearly than menu graphics and seating.",
+    "finding": "The corner photograph shows a bright yellow arch and canopy, a light strip above the windows and downlights above the entrance. Those features now read against the dark cladding. Daylight makes the brick lighter than the night photograph and the temporary window advertisements are absent. The counter image shows a central food graphic between menu lists, the blue divider and display case. The banquette photograph establishes the curved dark back, pale worktop and stools with footrests. Added foot rings, a menu illustration and dining trays. Screen tilt and the register accessories still differ. The public counter and dining photographs provide much better coverage than the kitchen and crew spaces. The rear ordering lane and roof were checked separately.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/mcdonald_s_ab77b70/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/mcdonald_s_ab77b70/)",
     "views": [
-      "audit/campus_photo_review/views/101.jpg"
+      "audit/campus_photo_review/revisions/101/39de50bdd0aa/views_1.jpg",
+      "audit/campus_photo_review/revisions/101/39de50bdd0aa/views_2.jpg",
+      "audit/campus_photo_review/revisions/101/39de50bdd0aa/views_3.jpg",
+      "audit/campus_photo_review/revisions/101/39de50bdd0aa/views_4.jpg",
+      "audit/campus_photo_review/revisions/101/39de50bdd0aa/section.jpg"
     ],
     "references": [
       "audit/mcdonald_s_ab77b70/second_pass/sources/real_ext_01_night_entry_eyebrow.jpg",
       "audit/mcdonald_s_ab77b70/second_pass/sources/real_int_02_dining_banquette_drinks.jpg",
       "audit/mcdonald_s_ab77b70/second_pass/sources/sv_01_n_stadium_west.jpg",
-      "audit/mcdonald_s_ab77b70/second_pass/sources/real_int_01_counter_entry.jpg"
-    ]
+      "audit/mcdonald_s_ab77b70/second_pass/sources/real_int_01_counter_entry.jpg",
+      "audit/mcdonald_s_ab77b70/second_pass/sources/esri_z20_stitched.jpg",
+      "audit/mcdonald_s_ab77b70/second_pass/sources/indiana_ortho_close.jpg",
+      "audit/mcdonald_s_ab77b70/second_pass/sources/sv_06_e_grant_mid.jpg",
+      "audit/mcdonald_s_ab77b70/second_pass/sources/sv_08_sw_nw_ave_south.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/101/39de50bdd0aa/README.md"
   },
   "modular/buildings/massing_windsor_halls_80aeb51.blend": {
     "rank": 102,

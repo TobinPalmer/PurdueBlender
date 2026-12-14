@@ -3331,6 +3331,49 @@ elif rank == "155":
         box(x,-17.437,1.79,.20,.021,.085,"navy",radius=.006)
         for k in range(i+1):
             box(x+(k-i/2)*.031,-17.424,1.79,.014,.008,.048,"cream")
+elif rank == "101":
+    frame(45.221014,390.860800,37.899494)
+    # Match the bright yellow blade and the linear strip above the metal facing.
+    for label,rgb in [("MCD_YellowAwning",(.98,.76,.009,1)),("MCD_StoolGray",(.32,.35,.38,1))]:
+        mat=bpy.data.materials[label]
+        mat.diffuse_color=rgb
+        if mat.use_nodes:
+            mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=rgb
+    box(6.55,-2.81,4.72,4.61,.16,.09,"steel")
+    box(6.55,-2.902,4.71,4.52,.031,.052,"paper")
+    for x in (1.15,2.03,2.91):
+        box(x,-.86,3.052,.182,.182,.023,"paper",radius=.01)
+    # Foot rings at each bucket seat, fitted to the tops in the reopened library.
+    ob=bpy.data.objects["MCD_InteriorFurnishings"]
+    local=pose.inverted() @ ob.matrix_world
+    for f in ob.data.polygons:
+        if ob.data.materials[f.material_index].name!="MCD_StoolGray":
+            continue
+        p=local @ f.center
+        if abs(p.z-.874)>.002 or f.area<.10:
+            continue
+        for k in range(20):
+            a=k*math.tau/20
+            box(p.x+.153*math.cos(a),p.y+.153*math.sin(a),.343,.019,.05,.019,"coal",k*18)
+        box(p.x,p.y,.343,.304,.019,.02,"coal")
+    # Insert a graphic panel between the text menus, like the counter photograph.
+    palette.update(bun="edab54",salad="779c38",panel="1c3345")
+    box(9.43,9.8,2.52,.016,1.26,.866,"panel")
+    for j,(color,w,h) in enumerate([("bun",.64,.101),("walnut",.71,.091),("gold",.73,.043),
+                                    ("rust",.65,.052),("salad",.73,.054),("bun",.69,.164)]):
+        if not j:
+            z=2.258
+        box(9.46,9.8,z+h/2,.045,w,h,color,radius=.02)
+        z+=h
+    for k in range(9):
+        box(9.487,9.55+.06*k,2.70+.025*math.cos(k*4),.01,.031,.012,"cream")
+    for x,y in [(5,-1.05),(8.9,-1.05),(14.3,.05),(18.45,4.1)]:
+        box(x,y,.859,.41,.29,.03,"rust",radius=.013)
+        box(x,y,.876,.383,.261,.006,"paper")
+        box(x+.114,y,.974,.082,.082,.19,"cream",radius=.026)
+        box(x+.114,y,1.069,.09,.09,.013,"paper",radius=.006)
+        box(x+.114,y,1.121,.009,.009,.096,"rust")
+        box(x-.058,y,.941,.154,.127,.122,"gold",radius=.025)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

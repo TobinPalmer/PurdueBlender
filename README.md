@@ -29,14 +29,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**60 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
+**61 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
 
 | Owner | Buildings | Graded | Both > 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
-| Tobin | 143 | 143 | 40 | 103 |
+| Tobin | 143 | 143 | 41 | 102 |
 | Rossen | 41 | 41 | 10 | 31 |
 | Tobin Mac | 48 | 48 | 10 | 38 |
-| All buildings | 232 | 232 | 60 | 172 |
+| All buildings | 232 | 232 | 61 | 171 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -144,7 +144,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 98 | [Acacia](modular/buildings/massing_house_301841251_8a9a05b.blend) | Tobin | [8.2/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-98) · official |
 | 99 | [Pi Beta Phi](modular/buildings/house_301838781_891384f.blend) | Tobin | [9.3/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/99/deb52e2d5522/README.md) · official |
 | 100 | [Our Saviour Lutheran Church](modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend) | Tobin | [9.4/10 ext · 8.8/10 int](audit/campus_photo_review/README.md#rank-100) · official |
-| 101 | [McDonald's](modular/buildings/mcdonald_s_ab77b70.blend) | Tobin | [8.6/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-101) · official |
+| 101 | [McDonald's](modular/buildings/mcdonald_s_ab77b70.blend) | Tobin | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/101/39de50bdd0aa/README.md) · official |
 | 102 | [Windsor Halls](modular/buildings/massing_windsor_halls_80aeb51.blend) | Tobin | [8.8/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-102) · official |
 | 103 | [Frieda Parker Hall](modular/buildings/frieda_parker_hall.blend) | Tobin | [9.1/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-103) · official |
 | 104 | [Alpha Tau Omega](modular/buildings/massing_house_301840870_c45a5f4.blend) | Tobin | [8.3/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-104) · official |
