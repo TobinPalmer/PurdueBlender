@@ -1759,21 +1759,31 @@
   "modular/buildings/marc_and_sharon_hagle_hall_hagl_071ffd6.blend": {
     "rank": 81,
     "name": "Marc and Sharon Hagle Hall (HAGL)",
-    "asset_sha256": "bb223c2462fc90cdbb4bd5abb8dd00d98e1c5ae21b3fa39b3818ad51c9897bac",
-    "exterior": 8.9,
-    "interior": 7.6,
+    "asset_sha256": "aef0b93b31b9fcd87163cf441efe65dc9e2ce7a7b3b653fc36fc246bccc55bbc",
+    "exterior": 9.2,
+    "interior": 9.2,
     "status": "official",
-    "finding": "Curved glass and brick massing are strong. Sparse pale rooms do not establish the photographed ensemble hall or display case.",
+    "finding": "The glass corner follows the curve around the drum and the canopy edge reads clearly against the masonry wings. The rear brick looks more uniform than the street photographs. The exhibition shelves, drum frame, rehearsal seating and conductor score carry the music program through the lobby and halls. Wright rehearsal hall is lighter than in the photographs. Individual awards and the smaller practice room layouts are approximate.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/marc_and_sharon_hagle_hall_hagl_071ffd6/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/marc_and_sharon_hagle_hall_hagl_071ffd6/)",
     "views": [
-      "audit/campus_photo_review/views/81.jpg"
+      "audit/campus_photo_review/revisions/81/aef0b93b31b9/views_1.jpg",
+      "audit/campus_photo_review/revisions/81/aef0b93b31b9/views_2.jpg",
+      "audit/campus_photo_review/revisions/81/aef0b93b31b9/views_3.jpg",
+      "audit/campus_photo_review/revisions/81/aef0b93b31b9/views_4.jpg",
+      "audit/campus_photo_review/revisions/81/aef0b93b31b9/views_5.jpg",
+      "audit/campus_photo_review/revisions/81/aef0b93b31b9/section.jpg"
     ],
     "references": [
       "audit/marc_and_sharon_hagle_hall_hagl_071ffd6/second_pass/sources/bd_interior_01.jpg",
       "audit/marc_and_sharon_hagle_hall_hagl_071ffd6/second_pass/sources/purdue_bands_dedication.jpg",
       "audit/marc_and_sharon_hagle_hall_hagl_071ffd6/second_pass/sources/bd_interior_18.jpg",
-      "audit/marc_and_sharon_hagle_hall_hagl_071ffd6/second_pass/sources/purdue_news_03.jpg"
-    ]
+      "audit/marc_and_sharon_hagle_hall_hagl_071ffd6/second_pass/sources/purdue_news_03.jpg",
+      "audit/marc_and_sharon_hagle_hall_hagl_071ffd6/second_pass/sources/bd_interior_15.jpg",
+      "audit/marc_and_sharon_hagle_hall_hagl_071ffd6/second_pass/sources/esri_z19_hagle_aerial.png",
+      "audit/marc_and_sharon_hagle_hall_hagl_071ffd6/second_pass/sources/purduetoday_hagle_construction_2022.jpg",
+      "audit/marc_and_sharon_hagle_hall_hagl_071ffd6/sources/purduetoday_hagle_construction_2022.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/81/aef0b93b31b9/README.md"
   },
   "modular/buildings/biochemistry_building.blend": {
     "rank": 82,
@@ -3619,21 +3629,29 @@
   "modular/buildings/first_street_towers_central_fstc_929924d.blend": {
     "rank": 174,
     "name": "First Street Towers, Central (FSTC)",
-    "asset_sha256": "1f56dc5e4b7c1a012cf131e1b5961c673c4597ea99b0c73e422f7cd7f65abc6f",
-    "exterior": 8.9,
-    "interior": 7.6,
+    "asset_sha256": "55b9111fe54ed105ea9582d72b715f034c2b698124d5f7b67e94d1cf3e82e143",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Central wings and roofline are convincing. Sparse pale rooms lack the distinctive storage seen in shared tower photos.",
+    "finding": "Recessed entry, pale sill courses and regular window stacks follow the residence photographs around the returns. Roof equipment placement is less certain. The single room has a separate wardrobe, a lamp and shelving at the study position facing the chair. The fireplace lounge, game tables and laundry are distinct. Room finishes are plainer than the furnished housing photos. Desk contents vary by resident. Bathroom storage and upper room variations have weaker coverage.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/first_street_towers_central_fstc_929924d/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/first_street_towers_central_fstc_929924d/)",
     "views": [
-      "audit/campus_photo_review/views/174.jpg"
+      "audit/campus_photo_review/revisions/174/55b9111fe54e/views_1.jpg",
+      "audit/campus_photo_review/revisions/174/55b9111fe54e/views_2.jpg",
+      "audit/campus_photo_review/revisions/174/55b9111fe54e/views_3.jpg",
+      "audit/campus_photo_review/revisions/174/55b9111fe54e/views_4.jpg",
+      "audit/campus_photo_review/revisions/174/55b9111fe54e/views_5.jpg",
+      "audit/campus_photo_review/revisions/174/55b9111fe54e/section.jpg"
     ],
     "references": [
       "https://www.housing.purdue.edu/images/_gallery/first-street-rooms/first-street-bathroom2-640x360.jpg",
       "https://www.housing.purdue.edu/images/_gallery/first-street-rooms/ur-first-street-towers-showroom-spring2021-mi-resize-2-640x360.jpg",
       "audit/first_street_towers_central_fstc_929924d/sources/mapquest_yelp_first_street_towers_exterior.jpg",
-      "audit/first_street_towers_central_fstc_929924d/sources/purdue_first_street_towers_interior_lounge_fall2022.jpg"
-    ]
+      "audit/first_street_towers_central_fstc_929924d/sources/purdue_first_street_towers_interior_lounge_fall2022.jpg",
+      "audit/first_street_towers_central_fstc_929924d/sources/purdue_first_street_towers_exterior_BrianTedeschi2_2019.jpg",
+      "audit/first_street_towers_central_fstc_929924d/sources/purdue_first_street_towers_exterior_hero_undated.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/174/55b9111fe54e/README.md"
   },
   "modular/buildings/david_and_bonnie_brunner_farm_animal_hospital.blend": {
     "rank": 175,

@@ -1601,6 +1601,95 @@ elif rank == "214":
                     "cream",90*j,radius=.012)
     journal(-5.65,15.41,3.44,"teal",-9)
     journal(-5.62,15.42,3.47,"cream",11)
+elif rank == "81":
+    # Hagle heritage corridor. Add labeled awards between the existing
+    # framed pieces. The coordinates below follow the glass shelf tops.
+    for k in range(4):
+        frame(-425.9715+2.424*k,-32.3965-.0734*k,-1.7336)
+        for z in (1.296,1.896):
+            for side in (-1,1):
+                x=side*.751
+                box(x,0,z+.029,.24,.221,.058,"walnut")
+                box(x,0,z+.116,.036,.036,.131,"gold")
+                for j in range(4):
+                    box(x,0,z+.178+j*.034,.069+j*.035,.071+j*.035,.035,"gold")
+                box(x,.114,z+.032,.134,.011,.031,"cream")
+    def hagle(x,y,angle=0):
+        a=math.radians(-1.7336)
+        frame(-433.2+x*math.cos(a)-y*math.sin(a),
+              -36.2+y*math.cos(a)+x*math.sin(a),angle-1.7336)
+    hagle(-4.43,12.964)
+    for x in (-1.96,-1.0,0,1.0,1.96):
+        box(x,0,4.112,.032,2.73,.035,"steel")
+    # Conducting stand on the rostrum, with a folded score.
+    hagle(5,-3.4)
+    box(0,.223,12.306,.63,.462,.071,"coal")
+    box(0,.223,12.803,.073,.076,.93,"steel")
+    box(0,.223,13.264,.74,.471,.045,"coal")
+    for x in (-.155,.155):
+        box(x,.223,13.296,.302,.374,.019,"paper")
+        for row in range(5):
+            for staff in range(5):
+                box(x,.08+.063*row+.007*staff,13.306,.248,.0018,.001,"coal")
+    for x,y in ((4.029,8.912),(4.628,8.552)):
+        hagle(x,y)
+        for j in range(8):
+            a=math.tau*j/8
+            r=.361 if x<4.5 else .321
+            box(r*math.cos(a),r*math.sin(a),12.756,.041,.042,.17,"steel")
+elif rank == "174":
+    # Fit hutches to the long edge of each single-room desk. The paired
+    # chair gives the room-facing side for mirrored and rotated plans.
+    from mathutils.kdtree import KDTree
+    for o in collection.all_objects:
+        if not o.name.endswith("_Furnishings"):
+            continue
+        chairs=[]; desks=[]
+        for f in o.data.polygons:
+            if f.normal.z<.99:
+                continue
+            mat=o.data.materials[f.material_index].name
+            if mat=="FSTC_SofaCharcoal" and .209<f.area<.214:
+                chairs.append(o.matrix_world@f.center)
+            if mat=="FSTC_Oak" and .821<f.area<.899 and len(f.vertices)==4:
+                pts=[o.matrix_world@o.data.vertices[j].co for j in f.vertices]
+                edge=max((pts[1]-pts[0],pts[2]-pts[1]),key=lambda v:v.length)
+                if 1.25<edge.length<1.36:
+                    desks.append((o.matrix_world@f.center,edge.normalized()))
+        if not chairs:
+            continue
+        tree=KDTree(len(chairs))
+        for j,b in enumerate(chairs):
+            tree.insert(b,j)
+        tree.balance()
+        for j,(p,u) in enumerate(desks):
+            b,_,dist=tree.find(p)
+            if dist>.91 or abs(p.z-b.z)>1:
+                continue
+            if u.cross(b-p).z>0:
+                u=-u
+            frame(p.x,p.y,math.degrees(math.atan2(u.y,u.x)))
+            z=p.z
+            for side in (-1,1):
+                box(side*.581,.152,z+.426,.038,.29,.852,"oak")
+            box(0,.275,z+.411,1.131,.036,.808,"walnut")
+            for h in (.526,.852):
+                box(0,.145,z+h,1.17,.292,.036,"oak")
+            for k in range(6):
+                box(-.49+.049*k,.123,z+.658,.045,.164,.228,
+                    ("cream","teal","rust","navy")[(j+k)%4])
+            lamp(.39,-.114,z)
+            journal(-.207,-.146,z,"navy",3)
+    frame(-958.504041,-289.443527,-.10332)
+    for o in collection.all_objects:
+        if o.name!="FSTC_ExteriorTrim":
+            continue
+        for f in o.data.polygons:
+            if f.normal.z>.99 and .336<f.area<.402 and len(f.vertices)==4:
+                x,y,z=o.matrix_world@f.center
+                if y<-289.18 and z>1:
+                    frame(x,y,-.10332)
+                    box(0,-.088,z+.009,1.76,.086,.026,"steel")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
