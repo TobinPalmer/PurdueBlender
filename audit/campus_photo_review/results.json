@@ -1604,21 +1604,32 @@
   "modular/buildings/asian_american_resource_and_cultural_center.blend": {
     "rank": 71,
     "name": "Asian American and Asian Resource and Cultural Center",
-    "asset_sha256": "f961fb8948b7cfbc21bad02a01004fa6193a1b0e59a98da459dacd2c55b5a50d",
+    "asset_sha256": "9368ac713d6ea71be33d515f267bf5e1c07479bacb1cbd20a64815ad9d998cc5",
     "exterior": 9.1,
-    "interior": 8.0,
+    "interior": 9.3,
     "status": "official",
-    "finding": "Porch and light siding match. The round table and bright decor differ from the documented rectangular meeting setup.",
+    "finding": "Front and corner photographs support the white siding, inset porch, window groupings, black gable roof and projecting sunroom. The rear has less direct coverage, and the entrance planting and sash depth are simplified. The dining photo confirms a round table beneath the colorful flags, flanked by patterned curtains and the purple cart. The rectangular table belongs upstairs in the conference room, where the reverse view now shows the radiator and planted corner. Gallery prints, stair, tower planter and reception match the room sequence. Poster motifs and the lounge furnishings remain simplified. The first assessment conflated the conference room with the dining bay. The two photos establish separate spaces. The flags use simplified graphics and the exact seating count is uncertain.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/asian_american_resource_and_cultural_center/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/asian_american_resource_and_cultural_center/)",
     "views": [
-      "finished_buildings/asian_american_resource_and_cultural_center/"
+      "audit/campus_photo_review/revisions/71/9368ac713d6e/views_1.jpg",
+      "audit/campus_photo_review/revisions/71/9368ac713d6e/views_2.jpg",
+      "audit/campus_photo_review/revisions/71/9368ac713d6e/views_3.jpg",
+      "audit/campus_photo_review/revisions/71/9368ac713d6e/views_4.jpg",
+      "audit/campus_photo_review/revisions/71/9368ac713d6e/views_5.jpg",
+      "audit/campus_photo_review/revisions/71/9368ac713d6e/section.jpg"
     ],
     "references": [
       "audit/asian_american_resource_and_cultural_center/second_pass/sources/ext_front1.jpg",
       "audit/asian_american_resource_and_cultural_center/second_pass/sources/int_conference_room.jpg",
       "audit/asian_american_resource_and_cultural_center/second_pass/sources/ext_corner_waldron_5th.jpg",
-      "audit/asian_american_resource_and_cultural_center/second_pass/sources/int_kitchen2.jpg"
-    ]
+      "audit/asian_american_resource_and_cultural_center/second_pass/sources/int_kitchen2.jpg",
+      "audit/asian_american_resource_and_cultural_center/second_pass/sources/int_dining_veggies3.jpg",
+      "audit/asian_american_resource_and_cultural_center/second_pass/sources/int_frontdesk.jpg",
+      "audit/asian_american_resource_and_cultural_center/second_pass/sources/int_nook.jpg",
+      "audit/asian_american_resource_and_cultural_center/sources/purdue_aaarcc_front1.jpg",
+      "audit/asian_american_resource_and_cultural_center/sources/purdue_aaarcc_waldron_fifth_corner.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/71/9368ac713d6e/README.md"
   },
   "modular/buildings/massing_kappa_sigma_c1b36ec.blend": {
     "rank": 72,

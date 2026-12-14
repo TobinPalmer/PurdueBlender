@@ -3001,6 +3001,44 @@ elif rank == "176":
         if .34<p.x<2.15 and 12.4<p.y<17.36 and 10.53<p.z<10.62:
             p.z-=.394
             v.co=back @ p
+elif rank == "71":
+    # AAARCC dining photograph: the table really is round. The rectangular
+    # mahogany meeting table belongs in the upstairs conference room.
+    frame()
+    palette.update(coral="de4635",yellow="edc842",leaf="6c9839",cyan="36aeb1",
+                   pink="cc467a",umber="88552e")
+    for k in range(9):
+        x=-2.39+k*.37
+        z=2.828+.014*(k-4)**2
+        box(x,-2.898,z,.372,.012,.012,"coal",tilt=-math.degrees(math.atan(.028*(k-4)/.37)))
+        box(x,-2.891,z-.16,.277,.013,.321,
+            ("cyan","yellow","leaf","yellow","coral","cyan","yellow","pink","leaf")[k],tilt=6-k)
+        for j in (-1,0,1):
+            box(x+j*.048,-2.881,z-.15,.027,.005,.077-.024*abs(j),"navy",tilt=23*j)
+        box(x,-2.881,z-.247,.144,.005,.012,"walnut")
+    for j in range(6):
+        x=-1.58+.266*j
+        box(x,-3.248,1.459,.104,.098,.107,"cream",radius=.015)
+        for k in range(5):
+            box(x+.036*math.cos(k*1.26),-3.248+.036*math.sin(k*1.26),1.555,
+                .028,.011,.17+.045*(k%3),"leaf",angle=k*72,tilt=32)
+    # White radiator below the meeting-room window, with a low side table.
+    for j in range(12):
+        box(-2.78,2.04+.069*j,3.806,.126,.052,.565,"cream",radius=.016)
+    for z in (3.64,3.99):
+        box(-2.78,2.413,z,.064,.873,.052,"steel")
+    box(-2.53,3.78,4.102,.187,.171,.16,"cream",radius=.018)
+    for k in range(12):
+        box(-2.53+.052*math.cos(k),3.78+.049*math.sin(k),4.257,.038,.014,.23,
+            "leaf",angle=k*30,tilt=36)
+    # Warm floor and deeper table colors in the reference photographs.
+    for name,shade in (("AACC_Wood_Mahogany",(.198,.047,.028,1)),
+                       ("AACC_Floor_Oak",(.318,.139,.052,1))):
+        mat=bpy.data.materials[name]
+        mat.diffuse_color=shade
+        bsdf=next(n for n in mat.node_tree.nodes if n.type=="BSDF_PRINCIPLED")
+        if not bsdf.inputs["Base Color"].is_linked:
+            bsdf.inputs["Base Color"].default_value=shade
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
