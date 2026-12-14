@@ -3923,6 +3923,51 @@ elif rank=="109":
     box(5.14,-4.295,3.231,11.69,.09,.104,"espressoFH")
     for j in range(3):
         box(-3.325,-15.11+.204*j,1.08,.13,.145,.184,"gold",radius=.021)
+elif rank=="29":
+    frame(-127.8054,-176.7655,1.2786)
+    # The two second-floor team tables and the reception desk in suite 207.
+    for x,y,spacing in ((5.4,-20.5,1.06),(-7.2,-22.2,.82)):
+        for j in range(4):
+            u=x+(j-1.5)*spacing
+            side=1 if j%2 else -1
+            v=y+side*.447
+            journal(u+.21,v,5.232,("teal","rust","navy","gold")[j],-6*side)
+            if j in (1,2):
+                box(u-.17,v,5.242,.344,.225,.02,"steel",radius=.006)
+                box(u-.17,v-side*.105,5.36,.344,.016,.23,"coal")
+                box(u-.17,v-side*.094,5.36,.315,.006,.199,"navy")
+                for k in range(4):
+                    box(u-.17,v+side*(.06-.028*k),5.254,.292,.02,.004,"coal")
+                    box(u-.17,v-side*.089,5.42-k*.026,.224-.02*k,.002,.007,"sky")
+    journal(4.31,2.025,5.58,"teal",9)
+    journal(4.31,2.025,5.612,"gold",4)
+    box(6.82,2.26,5.715,.334,.138,.27,"navy",radius=.008)
+    for j in range(3):
+        box(6.82,2.187,5.785-j*.039,.25-j*.044,.005,.014,"cream")
+    for x in (-9.2,-5.2):
+        lamp(x+.44,-17.12,5.222)
+        journal(x-.23,-17.25,5.222,"rust",12)
+elif rank=="151":
+    frame(-750.4582,495.4768,33.0383)
+    # Two wheeled equipment trunks beside the rehearsal room piano.
+    for y in (1.04,1.93):
+        for dx in (-.28,.28):
+            for dy in (-.22,.22):
+                box(8.78+dx,y+dy,.109,.074,.109,.114,"coal",radius=.026)
+        box(8.78,y,.44,.738,.6,.56,"coal",radius=.014)
+        for z in (.177,.595,.702):
+            box(8.78,y,z,.752,.614,.027,"steel")
+        for dx in (-.36,.36):
+            for dy in (-.29,.29):
+                box(8.78+dx,y+dy,.44,.033,.032,.542,"steel")
+        for dy in (-.184,.184):
+            box(8.396,y+dy,.589,.026,.063,.106,"steel")
+        box(8.405,y,.42,.025,.227,.113,"cream")
+        for j in range(3):
+            box(8.389,y,.448-j*.026,.007,.158-.021*j,.011,"coal")
+    for x,y in ((-2.45,-14.2),(2.45,-9.2)):
+        journal(x,y,.82,"navy",4)
+        journal(x,y,.852,"gold",-4)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

@@ -72,7 +72,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 26 | [Lawson Hall](modular/buildings/lawson_hall.blend) | Rossen | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/26/6eab77face32/README.md) · official |
 | 27 | [Grissom Hall](modular/buildings/grissom_hall_01fd0e0.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/27/c5bcf2172ec6/README.md) · official |
 | 28 | [Hicks Library](modular/buildings/hicks_library.blend) | Rossen | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/28/6e392804038c/README.md) · official |
-| 29 | [Helen B. Schleman Hall](modular/buildings/schleman_hall_schm_ad4b05b.blend) | Tobin | [8.7/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-29) · official |
+| 29 | [Helen B. Schleman Hall](modular/buildings/schleman_hall_schm_ad4b05b.blend) | Tobin | [9.0/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/29/1e0dcc0bf6c3/README.md) · official |
 | 30 | [Math Sciences](modular/buildings/math_sciences.blend) | Rossen | [9.3/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-30) · official |
 | 31 | [Physics Building](modular/buildings/physics_building_phys_3bf42f3.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/31/80f7301ec7c8/README.md) · official |
 | 32 | [Union Club Hotel](modular/buildings/massing_union_club_hotel_0d22460.blend) | Rossen | [9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/32/6d38e739c1f2/README.md) · official |
@@ -194,7 +194,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 148 | [National Soil Erosion Laboratory](modular/buildings/national_soil_erosion_laboratory.blend) | Tobin Mac | [8.7/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-148) · official |
 | 149 | [Owen Hall](modular/buildings/owen_hall.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/149/fec734e61fe9/README.md) · official |
 | 150 | [Chauncey Cooperative](modular/buildings/chauncey_cooperative_fid805.blend) | Tobin Mac | [9.0/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-150) · official |
-| 151 | [Slayter Center for Performing Arts](modular/buildings/slayter_center_for_performing_arts_f45259b.blend) | Tobin | [9.0/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-151) · official |
+| 151 | [Slayter Center for Performing Arts](modular/buildings/slayter_center_for_performing_arts_f45259b.blend) | Tobin | [9.1/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/151/206b51a7ed62/README.md) · official |
 | 152 | [Hanley Hall](modular/buildings/hanley_hall_c8a4551.blend) | Tobin Mac | [9.0/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-152) · official |
 | 153 | [Hockmeyer Hall of Structural Biology (HOCK)](modular/buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab.blend) | Tobin | [9.1/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/153/e8dbe734d234/README.md) · official |
 | 154 | [Drew and Brittany Brees Student Athletic Academic Center](modular/buildings/brees_student_athletic_academic_center.blend) | Tobin Mac | [8.8/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-154) · official |

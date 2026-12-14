@@ -727,21 +727,32 @@
   "modular/buildings/schleman_hall_schm_ad4b05b.blend": {
     "rank": 29,
     "name": "Helen B. Schleman Hall",
-    "asset_sha256": "1a666a1884120486c35b575595d4ed8592fb83a3de3186d2f651d1309db799ad",
-    "exterior": 8.7,
-    "interior": 8.1,
+    "asset_sha256": "1e0dcc0bf6c38b2993188dd3c594c7ba8611cad3a7f8820570c15b98fa516c29",
+    "exterior": 9.0,
+    "interior": 8.7,
     "status": "official",
-    "finding": "The long wings read well, with less definition at the stone portal. Seating groups show limited finish variety.",
+    "finding": "The paired stone columns and inscribed lintel frame the recessed entrance. The long wings and arched stair window agree with the former Recitation building. The pale brick and shallow portal shadows remain less distinct. The second floor reception counter, library desks and conference table now carry different fittings. The arched stair window is visible from inside and out. Classrooms still repeat similar desk groups. The review uses the building on Oval Drive. Images of the former student services building elsewhere on campus do not establish its room finishes.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r05)](audit/schleman_hall_schm_ad4b05b/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/schleman_hall_schm_ad4b05b/)",
     "views": [
-      "audit/campus_photo_review/views/29.jpg"
+      "audit/campus_photo_review/revisions/29/1e0dcc0bf6c3/views_1.jpg",
+      "audit/campus_photo_review/revisions/29/1e0dcc0bf6c3/views_2.jpg",
+      "audit/campus_photo_review/revisions/29/1e0dcc0bf6c3/views_3.jpg",
+      "audit/campus_photo_review/revisions/29/1e0dcc0bf6c3/views_4.jpg",
+      "audit/campus_photo_review/revisions/29/1e0dcc0bf6c3/section.jpg"
     ],
     "references": [
       "audit/schleman_hall_schm_ad4b05b/second_pass/sources/Recitation_accessible_entrances_2019.jpg",
       "audit/schleman_hall_schm_ad4b05b/second_pass/sources/Schleman_Hall_portico_current_unknown_date.jpg",
       "research/second_pass/buildings/schleman_hall_schm_ad4b05b/sources/HDSAI_MS KTD_exterior_wide_2025.jpg",
-      "research/second_pass/buildings/schleman_hall_schm_ad4b05b/sources/Schleman_green_roof_north2_2019_original.jpg"
-    ]
+      "research/second_pass/buildings/schleman_hall_schm_ad4b05b/sources/Schleman_green_roof_north2_2019_original.jpg",
+      "audit/schleman_hall_schm_ad4b05b/second_pass/sources/aerial_schm_zoom.png",
+      "audit/schleman_hall_schm_ad4b05b/second_pass/sources/zoom_south_from_sw_2022.png",
+      "research/second_pass/buildings/schleman_hall_schm_ad4b05b/sources/DSAI_exterior_DSC_7263.jpg",
+      "research/second_pass/buildings/schleman_hall_schm_ad4b05b/sources/Recitation_accessible_entrances_2019.jpg",
+      "research/second_pass/buildings/schleman_hall_schm_ad4b05b/sources/Schleman_Hall_portico_current_unknown_date.jpg",
+      "research/second_pass/buildings/schleman_hall_schm_ad4b05b/sources/Schleman_north_green_roof_2019_original.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/29/1e0dcc0bf6c3/README.md"
   },
   "modular/buildings/math_sciences.blend": {
     "rank": 30,
@@ -3591,21 +3602,30 @@
   "modular/buildings/slayter_center_for_performing_arts_f45259b.blend": {
     "rank": 151,
     "name": "Slayter Center for Performing Arts",
-    "asset_sha256": "bac38612536fb3b7c1afe4b6f09d13fddce53a472a3304920ef444f279612ca0",
-    "exterior": 9.0,
-    "interior": 8.1,
+    "asset_sha256": "206b51a7ed62397ce23ddcea6b84735140b959f2f3c9055f1a5820a8f8d0a937",
+    "exterior": 9.1,
+    "interior": 8.8,
     "status": "official",
-    "finding": "Triangular rig and performance canopy match. Rehearsal chairs and stands read well but backstage finishes are uncertain.",
+    "finding": "The hill views agree on the triangular support frame, raised stone platform and suspended canopy. The simplified slope and limited detail at the sides of the plinth remain visible. The conductor view separates the grand piano, chairs, music stands and patterned rear glazing. Backstage, the rolling cases beside the rehearsal piano and folders in the connecting corridor distinguish the spaces. The backstage palette remains generic. The stage is visible from public viewpoints. The lounge and dressing area have limited direct photographic evidence.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/slayter_center_for_performing_arts_f45259b/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/slayter_center_for_performing_arts_f45259b/)",
     "views": [
-      "audit/campus_photo_review/views/151.jpg"
+      "audit/campus_photo_review/revisions/151/206b51a7ed62/views_1.jpg",
+      "audit/campus_photo_review/revisions/151/206b51a7ed62/views_2.jpg",
+      "audit/campus_photo_review/revisions/151/206b51a7ed62/views_3.jpg",
+      "audit/campus_photo_review/revisions/151/206b51a7ed62/views_4.jpg",
+      "audit/campus_photo_review/revisions/151/206b51a7ed62/section.jpg"
     ],
     "references": [
       "audit/slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_01_south_stadium_center.jpg",
       "audit/slayter_center_for_performing_arts_f45259b/second_pass/sources/official_01_downhill_arboretum.jpg",
       "audit/slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_03_sw_stadium.jpg",
-      "audit/slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_02_se_stadium_entry.jpg"
-    ]
+      "audit/slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_02_se_stadium_entry.jpg",
+      "audit/slayter_center_for_performing_arts_f45259b/second_pass/sources/official_02_wikimedia_2016.jpg",
+      "audit/slayter_center_for_performing_arts_f45259b/second_pass/sources/official_03_wikimedia_side.jpg",
+      "audit/slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_05_sw_stadium_far.jpg",
+      "audit/slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_06_east_jischke.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/151/206b51a7ed62/README.md"
   },
   "modular/buildings/hanley_hall_c8a4551.blend": {
     "rank": 152,
