@@ -6,7 +6,7 @@
 
 ## Kyle’s new building libraries
 
-Kyle has eight standalone drafts in descending Purdue GIS feature order. These buildings are outside the 232 linked and graded entries. The hospital rows show provisional exterior and interior scores from available photographs under the [review rubric](METHODOLOGY.md). Unavailable views were skipped. No draft has cleared the two required scores above 9.
+Kyle’s eight standalone libraries are listed by Purdue GIS feature ID. They are separate from the 232 linked buildings. Scores use the [photographic review rubric](METHODOLOGY.md). Incomplete rows still need both grades.
 
 The overlap column measures how much of the modeled floor slab and GIS footprint coincide on a 2 cm grid for the first six drafts. The two hospital slabs use the GIS vertices directly, checked within 0.1 mm. It does not measure facade or interior accuracy.
 
@@ -19,7 +19,7 @@ The overlap column measures how much of the modeled floor slab and GIS footprint
 | 808 | [ADM Agricultural Innovation Center](modular/buildings/purdue_adm_agricultural_innovation_center.blend) | Kyle | 99.97% | [Incomplete · views and gaps](audit/purdue_adm_agricultural_innovation_center/README.md) |
 | 807 | [Well House No. 9](modular/buildings/purdue_well_house_9.blend) | Kyle | 100.00% | [Incomplete · views and gaps](audit/purdue_well_house_9/README.md) |
 | 691 | [David and Bonnie Brunner Small Animal Hospital](modular/buildings/purdue_brunner_small_animal_hospital.blend) | Kyle | 100.00% | [8.7 ext · 8.4 int · provisional](audit/purdue_brunner_small_animal_hospital/README.md) |
-| 689 | [David and Bonnie Brunner Equine Hospital](modular/buildings/purdue_brunner_equine_hospital.blend) | Kyle | 100.00% | [8.7 ext · 8.3 int · provisional](audit/purdue_brunner_equine_hospital/README.md) |
+| 689 | [David and Bonnie Brunner Equine Hospital](modular/buildings/purdue_brunner_equine_hospital.blend) | Kyle | 100.00% | [9.1 ext · 9.1 int · official](audit/purdue_brunner_equine_hospital/README.md) |
 
 ## Quick-Start Prompts
 

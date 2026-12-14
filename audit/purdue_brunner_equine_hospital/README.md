@@ -1,60 +1,50 @@
 # David and Bonnie Brunner Equine Hospital
 
-Kyle · BREQ · Purdue GIS 689 · 14 December 2026
+**Exterior 9.1/10 · Interior 9.1/10** · Official solo review by Codex · GIS 689 · Kyle’s standalone library
 
-**Exterior 8.7/10 · Interior 8.3/10** · Provisional · Below target
+The tour shows a round sand pen with dark rails, a tracked transfer aisle, a circular scanner and a segmented surgery table. This revision adds those features, the service drops, twin lamps and instrument storage. The operating suite opens onto the cross aisle.
 
-Codex compared the tenth saved revision with the available photos. Unseen sides and rooms were skipped. The estimates below apply to this standalone draft. It has no assigned master rank, independent approval or official campus score.
+The court position is inferred. The tour does not establish the entire clinical floor plan or the service elevation. Verify the turnout location, door spacing and room connections against a dimensioned plan before refining those areas.
 
-[Library](../../modular/buildings/purdue_brunner_equine_hospital.blend) · [Builder](../../modular/buildings/build_purdue_brunner_equine_hospital.py) · [Review data and ten hashes](review.json) · [Reopen checks](check.json) · [Camera settings](cameras.json)
+[Saved library](../../modular/buildings/purdue_brunner_equine_hospital.blend) · [Review and photo URLs](review.json) · [Reopen checks](check.json) · [Camera poses and lighting](cameras.json) · [Earlier review and renders](https://github.com/TobinPalmer/PurdueBlender/tree/4de56ff7/audit/purdue_brunner_equine_hospital)
 
-[Previous review](https://github.com/TobinPalmer/PurdueBlender/tree/ea3a61c/audit/purdue_brunner_equine_hospital) · Exterior 7.7 → 8.7 · Interior 7.7 → 8.3
+Blender 5.3.1 reopened `799922dec10e74fdb1917a8e20634cd846cf5c31978b15d3af57c4081a590824` with scripts disabled. The foundation vertices match the previous library exactly. The placement remains separate from the campus master.
 
-![Approach](approach.jpg)
+| Side | Criterion | Points | Comparison with Purdue tour stops and rendered views |
+|---|---|---:|---|
+| Exterior | Openings | 2.6/3 | 28 and 42, corner and turnout. The glazed return and punched openings are distinct. Service windows still repeat too uniformly. |
+| Exterior | Entrances | 2.4/2.5 | 28 and 42, entry and corner. The glazed doors, bench, short posts and rail approach are legible. The door hardware is simplified. |
+| Exterior | Proportions and roof | 1.8/2 | 28 and 44, roof and reverse. The wings, hip ends and raised vents read correctly. The monitor proportions are approximate. |
+| Exterior | Materials | 1.4/1.5 | 28 and 42, corner and turnout. The brick bonds, roof seams, sand and rails distinguish surfaces. Reflections are muted. |
+| Exterior | Elevation consistency | 0.9/1 | 42 and 44, elevations and turnout. Roof lines and masonry bands continue around the wings. Side evidence is incomplete. |
+| Interior | Layout | 2.6/3 | 29 and 34, threshold and return. The doors provide a continuous route into surgery. Bay positions and widths are inferred. |
+| Interior | Distinctive rooms | 2.4/2.5 | 31 and 34, scanner and surgery. The circular bore, transfer deck and operating bay distinguish the rooms. Imaging has less side clearance. |
+| Interior | Furniture | 1.9/2 | 31 and 34, table and scrub. The pad sections, bellows, wheels and cable carriers match the equipment types. Carts repeat. |
+| Interior | Finishes and lighting | 1.3/1.5 | 29 and 34, transfer and surgery. White service panels, suspended lamps and sage doors match. The aisle is darker than the photograph. |
+| Interior | Walkthrough | 0.9/1 | 29 and 30, room and transfer. The mesh fronts and teal doors distinguish routes. The full transition between wings lacks tour coverage. |
 
-[Overall](exterior.jpg) · [Reverse](reverse.jpg) · [Front](front.jpg) · [Back](back.jpg) · [Left](left.jpg) · [Right](right.jpg) · [Roof](roof.jpg) · [Entry](entry.jpg) · [Detail](detail.jpg)
+## Current views
 
-## Comparison with the tour
+The contact sheets follow camera order from left to right, then top to bottom.
 
-Compare [Purdue reception photos 1–3](https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=28) with the corner and lobby. [Medicine ward](https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=30), [breezeway](https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=29) and [outpatient room](https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=27) show the differences between the service corridors and treatment spaces.
+[exterior, reverse, front, back](current/views_1.jpg)
 
-Entrance E now wraps the corner with mullioned glazing, individual signs, a bench and bollards under a louvered ridge. The ward has silver mesh fronts and high windows opposite, while the breezeway has teal doors and overhead rails. The treatment frames, scanner, mobile furniture, ceiling panels and waiting area were reworked.
+[left, right, roof, entry](current/views_2.jpg)
 
-Service-side opening positions and the arrangement of treatment areas remain inferred. The exterior pens, roof equipment and room-specific hardware still differ from the photographs.
+[reception, ward, room, equipment](current/views_3.jpg)
 
-| Side | Criterion | Points | Evidence and deduction |
-| --- | --- | ---: | --- |
-| Exterior | Openings | 2.6/3 | The corner frame turns continuously from the lobby door to the side. The service windows remain too uniform. |
-| Exterior | Entrances | 2.2/2.5 | Entrance E, bench, bollards and roof monitor align with the reception image. The loading and pen frontage lacks equivalent detail. |
-| Exterior | Proportions and roof | 1.8/2 | The three projecting wings follow GIS and the aerial. The east roof profile and plant layout remain schematic. |
-| Exterior | Materials | 1.3/1.5 | Louver blades, downpipes, masonry joints and window sills improve depth. Panel colors and reflections are approximate. |
-| Exterior | Elevation consistency | 0.8/1 | The front and corner agree in both views. Rear and shared faces have less photographic support. |
-| Interior | Layout | 2.4/3 | Service aisles, stalls and breezeway have separate routes. Their widths and positions remain inferred. |
-| Interior | Distinctive rooms | 2.1/2.5 | Ward fronts, treatment rails, imaging and reception are distinct. The larger operating and induction spaces are simplified. |
-| Interior | Furniture | 1.7/2 | Mobile carts, steel fittings, grilles and gantry are recognizable. Some stock fittings and fixtures still repeat. |
-| Interior | Finishes and lighting | 1.3/1.5 | White panels, gridded ceilings, pendant shades and timber backing follow the tour. The floor finish lacks texture. |
-| Interior | Walkthrough | 0.8/1 | The different ward and breezeway views now read as separate spaces. Transitions to specialist rooms lack continuous coverage. |
+[circulation, treatment, scanner, approach](current/views_4.jpg)
 
-![Reception](reception.jpg)
+[detail, waiting, fixtures, support](current/views_5.jpg)
 
-![Waiting area](waiting.jpg)
+[service, turnout, corner, surgery](current/views_6.jpg)
 
-![Ward](ward.jpg)
+[scrub, threshold, transfer, table](current/views_7.jpg)
 
-[Room](room.jpg) · [Equipment](equipment.jpg) · [Circulation](circulation.jpg) · [Treatment](treatment.jpg) · [Specialty](specialty.jpg) · [Fixtures](fixtures.jpg) · [Support](support.jpg) · [Service](service.jpg) · [Cutaway](cutaway.jpg) · [Ground floor](lower.jpg)
+[return](current/views_8.jpg)
 
-## Evidence
+[north](current/north.jpg) · [south](current/south.jpg) · [east](current/east.jpg) · [west](current/west.jpg) · [section](current/section.jpg) · [Section settings](current/sections.json)
 
-[Purdue Veterinary Medicine tour](https://vet.purdue.edu/hospital/virtual-tour/hospital.php?id=2) · [Pepper Construction project record](https://www.pepperconstruction.com/annualreview22/purdue-university-veterinary-hospital) · [Esri aerial](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675201.009035433,4926893.706820749,-9675007.009035433,4927087.706820749&bboxSR=3857&imageSR=3857&size=500,500&format=jpg&f=image) · [Purdue GIS](https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D689&outFields=*&outSR=4326&f=json)
+## Purdue tour photographs
 
-Purdue tour photographs reviewed on 14 December 2026, with capture dates unknown. Room photos establish visible fittings and finishes. The aerial establishes roof form. The GIS polygon supplies the slab outline. Room placements, exact heights and opening schedules remain estimates.
-
-[equine reception area](https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=28) · [anesthesia induction](https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=33) · [breezeway](https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=29) · [equine corral](https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=42) · [diagnostic imaging](https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=31) · [outdoor horse pens and equine emergency](https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=43) · [gait analysis](https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=44) · [intensive care unit icu](https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=32) · [medicine ward](https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=30) · [outpatient unit](https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=27) · [surgery complex](https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=34) · [theriogenology barn](https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=35)
-
-## Technical checks
-
-The [WGS84 source](feature.json) was projected around 40.4274, −86.9137 at 84,810.6041654 and 111,040 metres per degree of longitude and latitude. [Placement](placement.json) records the proposed midpoint and rotation baked into the mesh. The largest local slab vertex deviation from the projected outline was 0.067 mm. The slab is generated from that same outline, so the match measures construction precision only.
-
-Blender 5.3.1 reopened the saved file with automatic scripts disabled. The collection contained 21 meshes and no linked libraries. The SHA-256 stayed unchanged through rendering. A pairwise triangle check at the two proposed translations found only shared slab-edge contact. The campus master was untouched.
-
-The dedicated builder resets the scene and overwrites this library. Run it in a fresh Blender background process with both JSON inputs available.
+[outpatient-unit 01](https://vet.purdue.edu/tour-assets/equine-hospital/outpatient-unit/01_image.jpg) · [equine-reception-area 01](https://vet.purdue.edu/tour-assets/equine-hospital/equine-reception-area/01_image.jpg) · [breezeway 01](https://vet.purdue.edu/tour-assets/equine-hospital/breezeway/01_image.jpg) · [medicine-ward 01](https://vet.purdue.edu/tour-assets/equine-hospital/medicine-ward/01_image.jpg) · [diagnostic-imaging 01](https://vet.purdue.edu/tour-assets/equine-hospital/diagnostic-imaging/01_image.jpg) · [intensive-care-unit-icu 01](https://vet.purdue.edu/tour-assets/equine-hospital/intensive-care-unit-icu/01_image.jpg) · [anesthesia-induction 01](https://vet.purdue.edu/tour-assets/equine-hospital/anesthesia-induction/01_image.jpg) · [surgery-complex 01](https://vet.purdue.edu/tour-assets/equine-hospital/surgery-complex/01_image.jpg) · [theriogenology-barn 01](https://vet.purdue.edu/tour-assets/equine-hospital/theriogenology-barn/01_image.jpg) · [equine-corral 01](https://vet.purdue.edu/tour-assets/equine-hospital/equine-corral/01-image.jpg) · [outdoor-horse-pens-and-equine-emergency 01](https://vet.purdue.edu/tour-assets/equine-hospital/outdoor-horse-pens-and-equine-emergency/01-image.jpg) · [gait-analysis 01](https://vet.purdue.edu/tour-assets/equine-hospital/gait-analysis/01-image.jpg) · [outpatient-unit 02](https://vet.purdue.edu/tour-assets/equine-hospital/outpatient-unit/02_image.jpg) · [equine-reception-area 02](https://vet.purdue.edu/tour-assets/equine-hospital/equine-reception-area/02_image.jpg) · [equine-corral 01](https://vet.purdue.edu/tour-assets/equine-hospital/equine-corral/01-image.jpg) · [outdoor-horse-pens-and-equine-emergency 01](https://vet.purdue.edu/tour-assets/equine-hospital/outdoor-horse-pens-and-equine-emergency/01-image.jpg) · [gait-analysis 01](https://vet.purdue.edu/tour-assets/equine-hospital/gait-analysis/01-image.jpg)

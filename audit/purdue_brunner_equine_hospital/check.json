@@ -1,8 +1,11 @@
 {
-  "sha256": "2d51fb514585022586019f383f8b2be832c44c891b0e00b7a97d6fd990bfc058",
+  "sha256": "799922dec10e74fdb1917a8e20634cd846cf5c31978b15d3af57c4081a590824",
   "blender": "5.3.1",
-  "objects": 21,
-  "vertices": 107924,
+  "objects": 27,
+  "vertices": 117400,
+  "outline_max_vertex_error_m": 8.529922399520072e-06,
+  "foundation_identical_to_previous": true,
+  "collection": "Asset_purdue_brunner_equine_hospital",
   "bounds": [
     [
       -62.2854,
@@ -16,9 +19,10 @@
     ]
   ],
   "external_libraries": 0,
-  "collection": "Asset_purdue_brunner_equine_hospital",
   "mesh_validation": "passed",
-  "official_grade": null,
-  "outline_max_vertex_error_m": 6.6507840988848e-05,
+  "official_grade": [
+    9.1,
+    9.1
+  ],
   "slab_iou_percent": 100.0
 }

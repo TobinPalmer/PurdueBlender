@@ -465,12 +465,30 @@ box(47.3,-99.51,2.57,6.77,.14,4.84,7)
 box(47.3,-104,4.98,6.69,9.07,.14,7)
 for y in (-101,-104,-107):
     box(47.3,y,4.85,1.36,.65,.08,11)
-for j in range(40):
-    a=j*math.tau/40
-    box(47.3+1.38*math.cos(a),-102.32,1.87+1.38*math.sin(a),.48,1.42,.48,7)
-box(47.3,-105.1,.34,2.21,4.88,.34,18)
-box(47.3,-105.1,1.06,.43,3.06,1.46,9)
-box(47.3,-105.1,1.79,.95,4.79,.17,7)
+# Continuous scanner housing with a true circular bore (tour stop 31).
+for r0,r1,d,c in [( .78,1.56,.66,7),(.76,.81,.686,16)]:
+    pts=[]
+    for i in range(72):
+        a=i*math.tau/72
+        for r,v in ((r0,-d),(r1,-d),(r1,d),(r0,d)):
+            pts.append((47.3+r*math.cos(a),-102.32+v,2.06+r*math.sin(a)))
+    solid(pts,[(4*i+j,4*((i+1)%72)+j,4*((i+1)%72)+(j+1)%4,4*i+(j+1)%4)
+               for i in range(72) for j in range(4)],c)
+box(47.3,-104.7,.37,2.58,5.74,.42,2)
+box(47.3,-104.7,.67,2.37,5.37,.32,9)
+for j in range(9):
+    box(47.3,-105.3,.868+j*.093,.71+.09*(j%2),2.05+.08*(j%2),.093,7 if j%2 else 16)
+for k in range(36):
+    box(47.3,-107.27+k*.117,.84,2.32,.036,.023,16)
+for s in (-1,1):
+    x=47.3+s*1.06
+    for j in range(15):
+        a=math.pi*j/14
+        box(x,-106.25+.27*math.cos(a),1.22+.27*math.sin(a),.139,.074,.073,2)
+    for y in (-106.52,-105.98):
+        for j in range(6):box(x,y,.864+j*.061,.14,.081,.055,2)
+box(47.3,-105.1,1.74,.95,4.79,.109,7)
+box(47.3,-105.1,1.824,.89,4.73,.064,16)
 group='Breezeway | overhead track and fixtures'
 for i in range(8):
     y=-133+i*4.48
@@ -637,6 +655,109 @@ group='Roof | lower acoustic panels'
 tile_grid(38.05,-127.49,15.72,17.83,4.98)
 tile_grid(-25.91,-158,15.26,47,5.09)
 
+
+# Purdue tour stops 29, 33 and 34. The connections are inferred.
+group='Operating suite | open transfer bay and scrub walls'
+for x in (7.5,18.5):
+    box(x,-112,2.33,.14,12,4.34,7)
+    box(x,-112,.31,.17,12,.29,16)
+for y in (-118,-106):
+    for x in (9.53,16.47):
+        box(x,y,2.33,4.08,.14,4.34,7)
+        box(x,y,.31,4.08,.17,.29,16)
+        s=1 if x<13 else -1
+        box(x+s*1.19,y+(.14 if y==-106 else -.14),1.77,1.57,.11,3.22,14)
+        box(x+s*1.19,y+(.14 if y==-106 else -.14),2.13,.89,.14,.82,3)
+        box(x+s*1.79,y+(.14 if y==-106 else -.14),1.49,.056,.21,.46,2)
+    box(13,y,3.94,2.94,.15,1.12,7)
+    box(13,y+(.14 if y==-106 else -.14),3.42,6.35,.21,.13,9)
+box(13,-112,4.49,11,12,.12,7)
+for j in range(9):
+    for k in range(7):
+        x,y=8.4+j*1.15,-116.8+k*1.6
+        box(x,y,4.409,1.075,1.51,.05,11 if j in (1,7) or k in (0,6) else 16)
+for x in (9.4,16.6):
+    box(x,-112,4.31,.28,1.54,.17,2)
+    for j,c in enumerate((12,2,4,8,3)):
+        y=-112.59+.28*j
+        rail((x,y,4.27),(x,y,2.8+j*.068),.017,c)
+        cylinder(x,y,2.72+j*.068,.036,.09,9)
+    cart(x,-115)
+    counter(x,-117.49,0,1.54)
+    box(x,-117.8,2.31,1.38,.28,.94,16)
+    monitor(x,-117.19,1.1)
+group='Surgery | padded articulated table and suspended lamps'
+box(13,-112,.42,3.54,1.39,.17,12)
+for s in (-1,1):
+    for t in (-1,1):
+        x,y=13+s*1.58,-112+t*.57
+        rail((x,y-.059,.27),(x,y+.059,.27),.107,2)
+        rail((x,y-.068,.27),(x,y+.068,.27),.055,9)
+    x=13+s*1.35
+    cylinder(x,-112,4.12,.12,.29,7)
+    rail((x,-112,4.12),(13+s*.38,-112.38,3.95),.061,7)
+    rail((13+s*.38,-112.38,3.95),(x,-112.6,3.46),.053,7)
+    cylinder(x,-112.6,3.18,.043,.29,7)
+    cylinder(x,-112.6,3.04,.43,.16,7)
+    cylinder(x,-112.6,3.012,.39,.034,9)
+    for k in range(8):
+        a=k*math.pi/4
+        cylinder(x+.24*math.cos(a),-112.6+.24*math.sin(a),2.99,.082,.027,11)
+for j in range(6):
+    box(13,-112,.56+j*.103,2.51-.11*(j%2),1.2-.09*(j%2),.092,2)
+for j in range(4):
+    for k in (-1,0,1):
+        x,y=11.62+j*.92,-112+k*.65
+        box(x,y,1.18,.909,.64,.1,12)
+        box(x,y,1.31,.875,.619,.158,18)
+        box(x,y,1.235,.9,.624,.032,9)
+group='Transfer aisle | ceiling services and travelling carriage'
+for x in (55.6,56,56.4):
+    rail((x,-98.74,4.91),(x,-91,4.91),.057,9)
+for y in (-94.65,-94.39):
+    box(60.8,y,4.24,15.92,.11,.2,2)
+    box(59.29,y,4.13,.77,.18,.23,4)
+    rail((59.29,y,4.08),(59.29,y,3.22),.02,2)
+box(59.29,-94.52,3.19,.16,.45,.095,4)
+for x in (53.5,58,62.5,67):
+    box(x,-94.52,4.95,.094,.12,1.29,9)
+group='Exterior | turnout fence and corral'
+# Keep the rails inside the open court between the two wings.
+for x in (56.3,66):
+    for j in range(9):box(x,-135+j*2.65,.81,.15,.15,1.62,5)
+    for z in (.35,.7,1.05,1.4):box(x,-124.4,z,.081,21.3,.145,2)
+for j in range(19):
+    a,b=j*math.pi/10,(j+1)*math.pi/10
+    x,y=61.15+4.15*math.cos(a),-128+4.15*math.sin(a)
+    cylinder(x,y,0,.071,1.58,2)
+    for z in (.41,.76,1.11,1.46):
+        rail((x,y,z),(61.15+4.15*math.cos(b),-128+4.15*math.sin(b),z),.043,2)
+cylinder(61.15+4.15*math.cos(b),-128+4.15*math.sin(b),0,.071,1.58,2)
+group='Operating suite | instrument storage and display'
+for j in range(3):
+    y=-113+j*1.22
+    box(7.81,y,1.6,.49,1.2,2.87,9)
+    box(8.07,y,1.75,.051,1.1,2.36,3)
+    for k in range(5):
+        box(8.096,y,.61+.561*k,.04,1.12,.043,9)
+    box(8.14,y-.42,1.61,.068,.048,.57,2)
+box(18.38,-112,2.12,.12,2.04,1.36,2)
+box(18.306,-112,2.12,.041,1.94,1.25,3)
+for j in range(4):
+    box(18.28,-112.69,2.44-j*.18,.02,.37,.053,14)
+    box(18.28,-111.78,2.44-j*.18,.02,1.13,.024,12)
+for y in (-115,-109):
+    for j in range(2):
+        box(18.37,y+.96*j,1.73,.11,.95,3.14,14)
+        box(18.307,y+.96*j,2.14,.038,.61,.91,3)
+        box(18.24,y+.39+.18*j,1.42,.082,.045,.4,2)
+# Open fenced approach to the paddock with post bases.
+for j in range(4):
+    for x in (56.3,66):
+        box(x,-135+5.3*j,.12,.26,.26,.24,9)
+group='Turnout | sand and turf'
+box(61.15,-124.4,.012,10.17,21.8,.024,6)
+cylinder(61.15,-128,.024,4.12,.031,1,64)
 
 # Object-space running bond for material preview and final rendering.
 m=materials[0]

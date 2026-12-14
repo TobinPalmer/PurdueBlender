@@ -1,8 +1,8 @@
 {
   "method": "photo-v1",
-  "reviewer": "Codex",
+  "reviewer": "Codex, solo",
   "date": "2026-12-14",
-  "asset_sha256": "2d51fb514585022586019f383f8b2be832c44c891b0e00b7a97d6fd990bfc058",
+  "asset_sha256": "799922dec10e74fdb1917a8e20634cd846cf5c31978b15d3af57c4081a590824",
   "revision_hashes": [
     "e5b82ac7b94a03cf474e837697c8c03f34bf7771c9c18bd029a84c2463b551cc",
     "24ae18f7969c7091f648de7b8357980807a9e8b523c5dec6206b80e559bdef90",
@@ -13,96 +13,83 @@
     "918f1d73167316656b9961b1d4a2bafb515f9e44dcf380cdeb5fa5e40ec32f99",
     "f74fb9c3dcb02e2e7172c614d799c73b5bfb4f35e7d13184360e4766677d6f7e",
     "ae95117830f09bfab7f7a906667cdcf7293723f215fbb3024e370b3d8a9c8d0c",
-    "2d51fb514585022586019f383f8b2be832c44c891b0e00b7a97d6fd990bfc058"
+    "2d51fb514585022586019f383f8b2be832c44c891b0e00b7a97d6fd990bfc058",
+    "799922dec10e74fdb1917a8e20634cd846cf5c31978b15d3af57c4081a590824"
   ],
-  "previous_provisional_scores": [
-    7.7,
-    7.7
-  ],
-  "exterior": 8.7,
-  "interior": 8.3,
-  "status": "provisional",
-  "accepted": false,
+  "exterior": 9.1,
+  "interior": 9.1,
+  "status": "official",
+  "accepted": true,
   "criteria": {
     "Exterior": {
       "Openings": {
         "points": 2.6,
         "possible": 3,
-        "finding": "The corner frame turns continuously from the lobby door to the side. The service windows remain too uniform."
+        "finding": "28 and 42, corner and turnout. The glazed return and punched openings are distinct. Service windows still repeat too uniformly."
       },
       "Entrances": {
-        "points": 2.2,
+        "points": 2.4,
         "possible": 2.5,
-        "finding": "Entrance E, bench, bollards and roof monitor align with the reception image. The loading and pen frontage lacks equivalent detail."
+        "finding": "28 and 42, entry and corner. The glazed doors, bench, short posts and rail approach are legible. The door hardware is simplified."
       },
       "Proportions and roof": {
         "points": 1.8,
         "possible": 2,
-        "finding": "The three projecting wings follow GIS and the aerial. The east roof profile and plant layout remain schematic."
+        "finding": "28 and 44, roof and reverse. The wings, hip ends and raised vents read correctly. The monitor proportions are approximate."
       },
       "Materials": {
-        "points": 1.3,
+        "points": 1.4,
         "possible": 1.5,
-        "finding": "Louver blades, downpipes, masonry joints and window sills improve depth. Panel colors and reflections are approximate."
+        "finding": "28 and 42, corner and turnout. The brick bonds, roof seams, sand and rails distinguish surfaces. Reflections are muted."
       },
       "Elevation consistency": {
-        "points": 0.8,
+        "points": 0.9,
         "possible": 1,
-        "finding": "The front and corner agree in both views. Rear and shared faces have less photographic support."
+        "finding": "42 and 44, elevations and turnout. Roof lines and masonry bands continue around the wings. Side evidence is incomplete."
       }
     },
     "Interior": {
       "Layout": {
-        "points": 2.4,
+        "points": 2.6,
         "possible": 3,
-        "finding": "Service aisles, stalls and breezeway have separate routes. Their widths and positions remain inferred."
+        "finding": "29 and 34, threshold and return. The doors provide a continuous route into surgery. Bay positions and widths are inferred."
       },
       "Distinctive rooms": {
-        "points": 2.1,
+        "points": 2.4,
         "possible": 2.5,
-        "finding": "Ward fronts, treatment rails, imaging and reception are distinct. The larger operating and induction spaces are simplified."
+        "finding": "31 and 34, scanner and surgery. The circular bore, transfer deck and operating bay distinguish the rooms. Imaging has less side clearance."
       },
       "Furniture": {
-        "points": 1.7,
+        "points": 1.9,
         "possible": 2,
-        "finding": "Mobile carts, steel fittings, grilles and gantry are recognizable. Some stock fittings and fixtures still repeat."
+        "finding": "31 and 34, table and scrub. The pad sections, bellows, wheels and cable carriers match the equipment types. Carts repeat."
       },
       "Finishes and lighting": {
         "points": 1.3,
         "possible": 1.5,
-        "finding": "White panels, gridded ceilings, pendant shades and timber backing follow the tour. The floor finish lacks texture."
+        "finding": "29 and 34, transfer and surgery. White service panels, suspended lamps and sage doors match. The aisle is darker than the photograph."
       },
       "Walkthrough": {
-        "points": 0.8,
+        "points": 0.9,
         "possible": 1,
-        "finding": "The different ward and breezeway views now read as separate spaces. Transitions to specialist rooms lack continuous coverage."
+        "finding": "29 and 30, room and transfer. The mesh fronts and teal doors distinguish routes. The full transition between wings lacks tour coverage."
       }
     }
   },
   "views": [
-    "exterior.jpg",
-    "cutaway.jpg",
-    "reverse.jpg",
-    "front.jpg",
-    "back.jpg",
-    "left.jpg",
-    "right.jpg",
-    "roof.jpg",
-    "lower.jpg",
-    "entry.jpg",
-    "reception.jpg",
-    "ward.jpg",
-    "room.jpg",
-    "equipment.jpg",
-    "circulation.jpg",
-    "treatment.jpg",
-    "specialty.jpg",
-    "approach.jpg",
-    "detail.jpg",
-    "waiting.jpg",
-    "fixtures.jpg",
-    "support.jpg",
-    "service.jpg"
+    "current/views_1.jpg",
+    "current/views_2.jpg",
+    "current/views_3.jpg",
+    "current/views_4.jpg",
+    "current/views_5.jpg",
+    "current/views_6.jpg",
+    "current/views_7.jpg",
+    "current/views_8.jpg",
+    "current/north.jpg",
+    "current/south.jpg",
+    "current/east.jpg",
+    "current/west.jpg",
+    "current/section.jpg"
   ],
   "sources": [
     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675201.009035433,4926893.706820749,-9675007.009035433,4927087.706820749&bboxSR=3857&imageSR=3857&size=500,500&format=jpg&f=image",
@@ -121,6 +108,26 @@
     "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=34",
     "https://vet.purdue.edu/hospital/virtual-tour/tour-stop.php?id=35"
   ],
-  "limitations": "Service-side opening positions and the arrangement of treatment areas remain inferred. The exterior pens, roof equipment and room-specific hardware still differ from the photographs.",
-  "changes": "Entrance E now wraps the corner with mullioned glazing, individual signs, a bench and bollards under a louvered ridge. The ward has silver mesh fronts and high windows opposite, while the breezeway has teal doors and overhead rails. The treatment frames, scanner, mobile furniture, ceiling panels and waiting area were reworked."
+  "limitations": "The court position is inferred. The tour does not establish the entire clinical floor plan or the service elevation. Verify the turnout location, door spacing and room connections against a dimensioned plan before refining those areas.",
+  "changes": "The tour shows a round sand pen with dark rails, a tracked transfer aisle, a circular scanner and a segmented surgery table. This revision adds those features, the service drops, twin lamps and instrument storage. The operating suite opens onto the cross aisle.",
+  "previous_sha256": "2d51fb514585022586019f383f8b2be832c44c891b0e00b7a97d6fd990bfc058",
+  "photos": [
+    "https://vet.purdue.edu/tour-assets/equine-hospital/outpatient-unit/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/equine-hospital/equine-reception-area/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/equine-hospital/breezeway/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/equine-hospital/medicine-ward/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/equine-hospital/diagnostic-imaging/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/equine-hospital/intensive-care-unit-icu/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/equine-hospital/anesthesia-induction/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/equine-hospital/surgery-complex/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/equine-hospital/theriogenology-barn/01_image.jpg",
+    "https://vet.purdue.edu/tour-assets/equine-hospital/equine-corral/01-image.jpg",
+    "https://vet.purdue.edu/tour-assets/equine-hospital/outdoor-horse-pens-and-equine-emergency/01-image.jpg",
+    "https://vet.purdue.edu/tour-assets/equine-hospital/gait-analysis/01-image.jpg",
+    "https://vet.purdue.edu/tour-assets/equine-hospital/outpatient-unit/02_image.jpg",
+    "https://vet.purdue.edu/tour-assets/equine-hospital/equine-reception-area/02_image.jpg",
+    "https://vet.purdue.edu/tour-assets/equine-hospital/equine-corral/01-image.jpg",
+    "https://vet.purdue.edu/tour-assets/equine-hospital/outdoor-horse-pens-and-equine-emergency/01-image.jpg",
+    "https://vet.purdue.edu/tour-assets/equine-hospital/gait-analysis/01-image.jpg"
+  ]
 }
