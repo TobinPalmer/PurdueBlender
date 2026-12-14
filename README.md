@@ -29,14 +29,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**41 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
+**44 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
 
 | Owner | Buildings | Graded | Both > 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
-| Tobin | 143 | 143 | 23 | 120 |
+| Tobin | 143 | 143 | 26 | 117 |
 | Rossen | 41 | 41 | 9 | 32 |
 | Tobin Mac | 48 | 48 | 9 | 39 |
-| All buildings | 232 | 232 | 41 | 191 |
+| All buildings | 232 | 232 | 44 | 188 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -116,13 +116,13 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 70 | [Smith Hall](modular/buildings/massing_smith_hall_4c2018f.blend) | Rossen | [8.7/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-70) · official |
 | 71 | [Asian American and Asian Resource and Cultural Center](modular/buildings/asian_american_resource_and_cultural_center.blend) | Tobin | [9.1/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-71) · official |
 | 72 | [Kappa Sigma](modular/buildings/massing_kappa_sigma_c1b36ec.blend) | Rossen | [8.9/10 ext · 7.9/10 int](audit/campus_photo_review/README.md#rank-72) · official |
-| 73 | [Cary Quadrangle East (CQE)](modular/buildings/cary_quadrangle_east_cqe_230c813.blend) | Tobin | [9.1/10 ext · 7.7/10 int](audit/campus_photo_review/README.md#rank-73) · official |
+| 73 | [Cary Quadrangle East (CQE)](modular/buildings/cary_quadrangle_east_cqe_230c813.blend) | Tobin | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/73/0421a6c2b483/README.md) · official |
 | 74 | [Alpha Kappa Lambda](modular/buildings/massing_alpha_kappa_lambda_88dda6c.blend) | Rossen | [8.8/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-74) · official |
 | 75 | [Chi Omega](modular/buildings/chi_omega_a9eb08d.blend) | Tobin | [9.0/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-75) · official |
 | 76 | [Delta Gamma](modular/buildings/massing_house_301840872_582df9d.blend) | Rossen | [8.7/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-76) · official |
 | 77 | [Mackey Arena](modular/buildings/mackey_arena.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-77) · official |
 | 78 | [Roy L. Whistler Hall of Agricultural Research (WSLR)](modular/buildings/massing_whistler_hall_6f6bf8d.blend) | Tobin | [8.7/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-78) · official |
-| 79 | [University Street Parking Garage](modular/buildings/university_street_parking_garage_pgu_be81bec.blend) | Tobin | [9.0/10 ext · 7.7/10 int](audit/campus_photo_review/README.md#rank-79) · official |
+| 79 | [University Street Parking Garage](modular/buildings/university_street_parking_garage_pgu_be81bec.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/79/64b53c572922/README.md) · official |
 | 80 | [Agricultural and Biological Engineering](modular/buildings/agricultural_and_biological_engineering_abe.blend) | Tobin | [9.2/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-80) · official |
 | 81 | [Marc and Sharon Hagle Hall (HAGL)](modular/buildings/marc_and_sharon_hagle_hall_hagl_071ffd6.blend) | Tobin | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/81/aef0b93b31b9/README.md) · official |
 | 82 | [Biochemistry Building](modular/buildings/biochemistry_building.blend) | Tobin | [9.2/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-82) · official |
@@ -162,7 +162,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 116 | [MRI Modular Facility (MRI1 / PMRI)](modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend) | Tobin | [9.3/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/116/a58f2185dda8/README.md) · official |
 | 117 | [Sigma Kappa](modular/buildings/house_301840869_1b80ace.blend) | Tobin | [8.9/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-117) · official |
 | 118 | [Delta Chi](modular/buildings/delta_chi.blend) | Tobin | [8.8/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-118) · official |
-| 119 | [Wiley Dining Court (WDCT)](modular/buildings/wiley_dining_court_wdct_8a6c669.blend) | Tobin | [9.0/10 ext · 7.7/10 int](audit/campus_photo_review/README.md#rank-119) · official |
+| 119 | [Wiley Dining Court (WDCT)](modular/buildings/wiley_dining_court_wdct_8a6c669.blend) | Tobin | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/119/f789a03214a2/README.md) · official |
 | 120 | [Life Science Ranges Greenhouse & Service Building (LSR)](modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend) | Tobin | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-120) · official |
 | 121 | [FUSE](modular/buildings/fuse_39cf4b5.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/121/8fef16334f6e/README.md) · official |
 | 122 | [Cary Quadrangle West (CQW)](modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend) | Tobin | [9.1/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-122) · official |

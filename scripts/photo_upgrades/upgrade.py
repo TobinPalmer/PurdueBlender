@@ -1815,6 +1815,128 @@ elif rank == "169":
             box(.16+.048*n,-.187,z+.492+h/2,.046,.15,h,color)
         if j%3:
             journal(.26,.108,z,"navy" if j%2 else "teal",4)
+elif rank == "73":
+    # Cary East double suites. Match Purdue's 40 x 9 x 26 inch desk organizer.
+    for key, material in (("oak","CQE_Oak_Honey"), ("walnut","CQE_Oak_Dark")):
+        slots[key]=len(mesh.materials)
+        mesh.materials.append(bpy.data.materials[material])
+    for level in (2,3):
+        suite = bpy.data.objects[f"CQE_Interior_F{level}_Suites"]
+        beds = []
+        for face in suite.data.polygons:
+            if face.normal.z < .99:
+                continue
+            p = suite.matrix_world @ face.center
+            material = suite.data.materials[face.material_index].name
+            east = (p.x+277.8764) + .004966*(p.y-551.9038) > 0
+            if material == "CQE_Oak_Honey" and .75 < face.area < .78:
+                frame(p.x,p.y,.284508+(90 if east else -90))
+                for x in (-.496,.496):
+                    box(x,-.213,p.z+.33,.024,.228,.66,"oak")
+                for h in (.08,.495,.637):
+                    box(0,-.315,p.z+h,.968,.022,.046,"oak")
+                box(0,-.213,p.z+.49,.968,.228,.024,"oak")
+                for k,c in enumerate(("teal","navy","gold","cream")):
+                    h=.18+.019*(k%3)
+                    box(.17+.043*k,-.214,p.z+.502+h/2,.041,.161,h,c)
+                journal(-.18,.158,p.z,"teal",-4)
+            elif material == "CQE_Oak_Honey" and 1.83 < face.area < 1.86:
+                beds.append((p,east))
+            elif material == "CQE_Oak_Dark" and .41 < face.area < .43 and abs(p.z-5.2-(level-2)*3.1)<.01:
+                frame(p.x,p.y,.284508+(90 if east else -90))
+                box(0,0,p.z+.107,.94,.43,.214,"walnut")
+                box(0,.22,p.z+.107,.905,.02,.19,"walnut")
+                for dx in (-.245,.245):
+                    box(dx,.247,p.z+.107,.104,.032,.024,"gold")
+        assert len(beds)==40
+        for j,(p,east) in enumerate(beds):
+            other=beds[j^1][0]
+            assert abs(p.x-other.x)<.03 and 2.4<abs(p.y-other.y)<4
+            toward=1 if p.y<other.y else -1
+            depth=.61 if toward==1 else .508
+            frame(p.x,p.y,.284508)
+            x=(-1 if east else 1)*1.5
+            y=toward*(depth-.96)/2
+            z=p.z-.35
+            box(x,y,z+1.035,.649,depth,2.07,"oak")
+            for k in (-1,1):
+                box(x+k*.155,y+toward*(depth/2+.012),z+1.05,.299,.024,1.94,"walnut")
+                box(x+k*.155,y+toward*(depth/2+.026),z+1.05,.272,.014,1.9,"oak")
+                box(x+k*.04,y+toward*(depth/2+.052),z+1.02,.021,.038,.185,"steel")
+elif rank == "79":
+    # Level plates on opposing faces of painted piers. Local +Y follows the garage grid.
+    piers = bpy.data.objects["PGU_Columns_Beams_And_Striping"]
+    digits = ("bc", "abged", "abgcd", "fgbc", "afgcd")
+    for f in piers.data.polygons:
+        if f.normal.z < .99 or not .48 < f.area < .51:
+            continue
+        if piers.data.materials[f.material_index].name != "PGU_Safety_Yellow":
+            continue
+        p=piers.matrix_world @ f.center
+        level=round((p.z-1.22)/3.05)
+        for angle in (-1.58,178.42):
+            frame(p.x,p.y,angle)
+            z=p.z+.532
+            box(0,-.351,z,.402,.026,.502,"navy")
+            box(0,-.367,z-.211,.4,.009,.04,"gold")
+            for seg,x,h in (("a",0,.163),("b",.083,.091),("c",.083,-.053),
+                            ("d",0,-.125),("e",-.083,-.053),("f",-.083,.091),("g",0,.019)):
+                if seg in digits[level]:
+                    box(x,-.37,z+h,.174 if x==0 else .033,.012,.033 if x==0 else .125,"paper")
+            for dx in (-.146,.146):
+                box(dx,-.361,p.z-.089,.054,.019,.167,"paper")
+elif rank == "119":
+    # Infill along the gable windows, keeping clear cross aisles at the columns.
+    for key, material in (("oak","WDCT_Int_WarmOak"), ("slate","WDCT_Int_TableSlate")):
+        slots[key]=len(mesh.materials)
+        mesh.materials.append(bpy.data.materials[material])
+    for x in (-13,-6.45):
+        for y in (13.5,21,-12.6,-19.2):
+            frame(x,y)
+            box(0,0,.96,1.55,.91,.05,"oak")
+            box(0,0,.99,1.46,.83,.012,"slate")
+            for dx in (-.6,.6):
+                box(dx,0,.58,.07,.64,.71,"oak")
+            for dx in (-.38,.38):
+                for side in (-1,1):
+                    box(dx,.676*side,.674,.449,.443,.046,"oak")
+                    for sx in (-.19,.19):
+                        box(dx+sx,.492*side,.439,.035,.035,.435,"oak")
+                        box(dx+sx,.866*side,.72,.035,.035,.998,"oak")
+                    for h in (.88,1.01,1.145):
+                        box(dx,.866*side,h,.38,.029,.07,"oak")
+            box(0,0,1.08,.18,.11,.168,"coal")
+            box(0,0,1.166,.12,.035,.034,"paper")
+    # Food pans beneath the counter glazing.
+    counters=bpy.data.objects["WDCT_Int_Counters"]
+    colors=("rust","gold","moss","cream")
+    # Reuse the same low-resolution ellipsoid topology for portions in the trays.
+    template=bmesh.new()
+    bmesh.ops.create_icosphere(template, subdivisions=2, radius=1)
+    template.verts.index_update()
+    unit=[v.co.copy() for v in template.verts]
+    tris=[[v.index for v in f.verts] for f in template.faces]
+    template.free()
+    for j,f in enumerate(counters.data.polygons):
+        if f.normal.z<.99 or abs(f.area-.2464)>.001:
+            continue
+        p=counters.matrix_world @ f.center
+        if abs(p.z-1.22)>.001:
+            continue
+        frame(p.x,p.y,90 if abs(p.y)<3 else 0)
+        box(0,0,p.z+.003,.515,.39,.006,"coal")
+        for row in range(3):
+            for k in range(5):
+                mat=finish_slot(colors[(j+(k+row)%2)%4])
+                size=.044+.003*((k+j)%3)
+                verts=[bm.verts.new(pose @ Vector(((k-2)*.098+v.x*size,
+                         (row-1)*.12+v.y*.055,p.z+.044+v.z*.03))) for v in unit]
+                for tri in tris:
+                    face=bm.faces.new([verts[i] for i in tri])
+                    face.material_index=mat
+                    face.smooth=True
+        box(.143,.082,p.z+.083,.075,.078,.026,"steel")
+        box(.212,.174,p.z+.103,.026,.232,.022,"steel",-36)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

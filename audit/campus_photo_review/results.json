@@ -1642,16 +1642,37 @@
   "modular/buildings/cary_quadrangle_east_cqe_230c813.blend": {
     "rank": 73,
     "name": "Cary Quadrangle East (CQE)",
-    "asset_sha256": "a0ccf14c962dab4fe5aca569d7d70dddc7b446d06f7c7a86fdbe79333132f975",
-    "exterior": 9.1,
-    "interior": 7.7,
+    "asset_sha256": "0421a6c2b483ba806e4ba4e3cdaf5444ebff23ecb44d815aed3038a8415bc408",
+    "exterior": 9.2,
+    "interior": 9.2,
     "status": "official",
-    "finding": "See the linked same-file review for the photographic comparison and limitations.",
+    "finding": "The east portal, stepped end approaches and tall chimney stacks align with the street views. The carved trim reads more softly at distance. The courtyard return has less direct coverage. Purdue describes two renovated rooms linked by a bathroom. The paired desks, upper organizers and four-drawer fronts now agree with the furniture sheets. The second and third floor views show the route from bed to storage and the paired sinks. The commons and basement are visually distinct. Closet locations are inferred. Their depths follow the housing page, but widths are reduced to fit the available headboard clearance. Confirm widths and door swings against a measured East plan.",
     "previous": "[9.1/10 ext · 7.7/10 int (solo)](audit/visual_scores/photo_review_2026_12_13/2.md) · [Earlier review](audit/cary_quadrangle_east_cqe_230c813/second_pass/review_r02/result.json)",
     "views": [
-      "audit/visual_scores/photo_review_2026_12_13/2.md"
+      "audit/campus_photo_review/revisions/73/0421a6c2b483/views_1.jpg",
+      "audit/campus_photo_review/revisions/73/0421a6c2b483/views_2.jpg",
+      "audit/campus_photo_review/revisions/73/0421a6c2b483/views_3.jpg",
+      "audit/campus_photo_review/revisions/73/0421a6c2b483/views_4.jpg",
+      "audit/campus_photo_review/revisions/73/0421a6c2b483/views_5.jpg",
+      "audit/campus_photo_review/revisions/73/0421a6c2b483/section.jpg"
     ],
-    "references": []
+    "references": [
+      "audit/cary_quadrangle_east_cqe_230c813/second_pass/sources/esri_z19_cqe_aerial.png",
+      "audit/cary_quadrangle_east_cqe_230c813/second_pass/sources/purdue_archives_1102_cary_2004_color.jpg",
+      "audit/cary_quadrangle_east_cqe_230c813/second_pass/sources/purdue_archives_2683_cary_2004_ext.jpg",
+      "audit/cary_quadrangle_east_cqe_230c813/second_pass/sources/sv_courtyard_n.jpg",
+      "audit/cary_quadrangle_east_cqe_230c813/second_pass/sources/sv_east_mid_center_gable.jpg",
+      "audit/cary_quadrangle_east_cqe_230c813/second_pass/sources/sv_ne_corner_oblique.jpg",
+      "audit/cary_quadrangle_east_cqe_230c813/second_pass/sources/sv_nw_corner.jpg",
+      "audit/cary_quadrangle_east_cqe_230c813/second_pass/sources/sv_se_corner_oblique.jpg",
+      "audit/cary_quadrangle_east_cqe_230c813/second_pass/sources/sv_stadium_south_gable.jpg",
+      "https://housing.purdue.edu/my-housing/options/residence-halls/cary-quad.html",
+      "https://housing.purdue.edu/images/measurements/4DRW-NEW-CQ.jpg",
+      "https://housing.purdue.edu/images/measurements/NEW-DTO.jpg",
+      "https://housing.purdue.edu/images/measurements/NEW-Desk.jpg",
+      "https://housing.purdue.edu/images/measurements/New-Bed.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/73/0421a6c2b483/README.md"
   },
   "modular/buildings/massing_alpha_kappa_lambda_88dda6c.blend": {
     "rank": 74,
@@ -1751,21 +1772,29 @@
   "modular/buildings/university_street_parking_garage_pgu_be81bec.blend": {
     "rank": 79,
     "name": "University Street Parking Garage",
-    "asset_sha256": "b53e992dfddfde9f0279b5130235cc4067a139d7d311b2ce7804dd1ce60deee1",
-    "exterior": 9.0,
-    "interior": 7.7,
+    "asset_sha256": "64b53c572922208b39606809ede05e63ac7feaba0e8ac74df14e9909b248d674",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Open deck bands and end piers match. The single interior ramp view leaves markings and parking bays unresolved.",
+    "finding": "Brick towers frame the open precast bands as in the approach photographs. The portal and glazed corner read at street height and the split deck agrees with the aerial. Back wall surface variation is limited. The aisle views now establish the angled spaces, accessible bay markings, stops, arrows and level plates. The ramp, switchback stair, elevator bank and open deck give separate circulation checks. Some deck edges read too uniformly. The level plates and reflector positions are inferred. Verify their exact design and the upper aisle lighting on a current walkthrough.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/university_street_parking_garage_pgu_be81bec/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/university_street_parking_garage_pgu_be81bec/)",
     "views": [
-      "audit/campus_photo_review/views/79.jpg"
+      "audit/campus_photo_review/revisions/79/64b53c572922/views_1.jpg",
+      "audit/campus_photo_review/revisions/79/64b53c572922/views_2.jpg",
+      "audit/campus_photo_review/revisions/79/64b53c572922/views_3.jpg",
+      "audit/campus_photo_review/revisions/79/64b53c572922/views_4.jpg",
+      "audit/campus_photo_review/revisions/79/64b53c572922/section.jpg"
     ],
     "references": [
       "audit/university_street_parking_garage_pgu_be81bec/second_pass/sources/sv_01_se_corner_oblique.jpg",
       "audit/university_street_parking_garage_pgu_be81bec/second_pass/sources/sv_02_south_east_half.jpg",
       "audit/university_street_parking_garage_pgu_be81bec/second_pass/sources/sv_09_ne_corner_oblique.jpg",
-      "audit/university_street_parking_garage_pgu_be81bec/second_pass/sources/sv_12_north_west_half.jpg"
-    ]
+      "audit/university_street_parking_garage_pgu_be81bec/second_pass/sources/sv_12_north_west_half.jpg",
+      "audit/university_street_parking_garage_pgu_be81bec/second_pass/sources/indiana_current_ortho_pgu.jpg",
+      "audit/university_street_parking_garage_pgu_be81bec/second_pass/sources/sv_08_east_ne_oblique.jpg",
+      "audit/university_street_parking_garage_pgu_be81bec/second_pass/sources/sv_10_north_east_half.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/79/64b53c572922/README.md"
   },
   "modular/buildings/agricultural_and_biological_engineering_abe.blend": {
     "rank": 80,
@@ -2573,21 +2602,31 @@
   "modular/buildings/wiley_dining_court_wdct_8a6c669.blend": {
     "rank": 119,
     "name": "Wiley Dining Court (WDCT)",
-    "asset_sha256": "dc6512807a3b3353fe6b7864363c07cb322b093f93c4c77212702f6570b21a09",
-    "exterior": 9.0,
-    "interior": 7.7,
+    "asset_sha256": "f789a03214a25805a0bc71a7f70bb69f474eb084b04722baf1ac1f074b29de72",
+    "exterior": 9.1,
+    "interior": 9.2,
     "status": "official",
-    "finding": "Gabled head and spreading wings match. Serving counters are present with sparse seating and very little food display.",
+    "finding": "Gable glazing, high brick walls and horizontal trim correspond to the daylight and evening front photos. The service approach is simpler around the dock. The dining photographs show dense oak seating under repeated pendant rows and a contrasting strip at the service area. Both halls now mix rectangular tables and round groups. The serving view shows individual pans under glazing. Floor sheen and soffit curvature remain simplified. Seating counts and individual menu items are illustrative. The kitchen layout needs comparison with a back-of-house photograph.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/wiley_dining_court_wdct_8a6c669/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/wiley_dining_court_wdct_8a6c669/)",
     "views": [
-      "audit/campus_photo_review/views/119.jpg"
+      "audit/campus_photo_review/revisions/119/f789a03214a2/views_1.jpg",
+      "audit/campus_photo_review/revisions/119/f789a03214a2/views_2.jpg",
+      "audit/campus_photo_review/revisions/119/f789a03214a2/views_3.jpg",
+      "audit/campus_photo_review/revisions/119/f789a03214a2/views_4.jpg",
+      "audit/campus_photo_review/revisions/119/f789a03214a2/views_5.jpg",
+      "audit/campus_photo_review/revisions/119/f789a03214a2/section.jpg"
     ],
     "references": [
       "audit/wiley_dining_court_wdct_8a6c669/second_pass/sources/purdue_wiley_exterior_2008.jpg",
       "audit/wiley_dining_court_wdct_8a6c669/second_pass/sources/frp_wiley_reference_01.jpg",
       "audit/wiley_dining_court_wdct_8a6c669/second_pass/sources/sv_03_nw_north_gable.jpg",
-      "audit/wiley_dining_court_wdct_8a6c669/second_pass/sources/sv_04_sw_oblique.jpg"
-    ]
+      "audit/wiley_dining_court_wdct_8a6c669/second_pass/sources/sv_04_sw_oblique.jpg",
+      "audit/wiley_dining_court_wdct_8a6c669/second_pass/sources/frp_wiley_reference_03.jpg",
+      "audit/wiley_dining_court_wdct_8a6c669/second_pass/sources/frp_wiley_reference_04.jpg",
+      "audit/wiley_dining_court_wdct_8a6c669/second_pass/sources/sv_02_nw_oblique.jpg",
+      "audit/wiley_dining_court_wdct_8a6c669/second_pass/sources/sv_07_east_dock.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/119/f789a03214a2/README.md"
   },
   "modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend": {
     "rank": 120,
