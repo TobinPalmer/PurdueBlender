@@ -1,6 +1,6 @@
 # David and Bonnie Brunner Small Animal Hospital
 
-**Exterior 9.1/10 · Interior 9.1/10** · Official solo review by Codex · 14 December 2026 · GIS 691 · Kyle’s standalone library
+**Exterior 9.1/10 · Interior 9.1/10** · Official solo review by Codex · 14 December 2026 · GIS 691 · Kyle’s linked library
 
 The garden photograph shows a patterned walk, black benches, lanterns and planted beds aligned with the entrance. This revision adds those features. It also brings the therapy pool down to deck level, adds drain grates, treadmill panels and harnesses, and rebuilds the conference seating, lighting and stair guards.
 
@@ -8,7 +8,7 @@ The garden planting is schematic. The rear openings, stair location and upper ro
 
 [Saved library](../../modular/buildings/purdue_brunner_small_animal_hospital.blend) · [Review and photo URLs](review.json) · [Reopen checks](check.json) · [Camera poses and lighting](cameras.json) · [Earlier review and renders](https://github.com/TobinPalmer/PurdueBlender/tree/4de56ff7/audit/purdue_brunner_small_animal_hospital)
 
-Blender 5.3.1 reopened `b0f151bcdb46f04ae2a3104c33ef5904f2786af3b0183dfb1f83055266870959` with scripts disabled. The foundation vertices match the previous library exactly. The placement remains separate from the campus master.
+Blender 5.3.1 reopened `b0f151bcdb46f04ae2a3104c33ef5904f2786af3b0183dfb1f83055266870959` with scripts disabled. The foundation vertices match the previous library exactly. The campus master instances this collection at the [recorded placement](placement.json). See the [master alignment audit](../master_above_9/README.md).
 
 | Side | Criterion | Points | Comparison with Purdue tour stops and rendered views |
 |---|---|---:|---|

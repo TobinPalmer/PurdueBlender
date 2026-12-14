@@ -1,6 +1,6 @@
 # Purdue Softball Clubhouse
 
-**Exterior 9.1/10 · Interior 9.1/10** · Official solo review by Codex · 14 December 2026 · GIS 863 · Kyle’s standalone library
+**Exterior 9.1/10 · Interior 9.1/10** · Official solo review by Codex · 14 December 2026 · GIS 863 · Kyle’s linked library
 
 The 2026 record book shows short high window groups and dark practice openings facing the field. The revised model separates that frontage from the parking side. CDFL’s Bittinger photographs establish the wood divider, lounge seating, striped carpet, illuminated ceiling feature, locker cabinetry and green netted training space.
 
@@ -8,7 +8,7 @@ The rear glazing and the passage to the dugout lack close coverage. Furniture an
 
 [Saved library](../../modular/buildings/purdue_softball_clubhouse.blend) · [Review and photo URLs](review.json) · [Reopen checks](check.json) · [Camera poses and lighting](cameras.json) · [Earlier review and renders](https://github.com/TobinPalmer/PurdueBlender/tree/4de56ff7/audit/purdue_softball_clubhouse)
 
-Blender 5.3.1 reopened `b13d3842a065f0cd2c4f5862b7bd07c03bc3760234cc0efe0d100b714263b3e4` with scripts disabled. The foundation vertices match the previous library exactly. The placement remains separate from the campus master.
+Blender 5.3.1 reopened `b13d3842a065f0cd2c4f5862b7bd07c03bc3760234cc0efe0d100b714263b3e4` with scripts disabled. The foundation vertices match the previous library exactly. The campus master instances this collection at the [recorded placement](placement.json). See the [master alignment audit](../master_above_9/README.md).
 
 | Side | Criterion | Points | Reference and rendered comparison |
 |---|---|---:|---|

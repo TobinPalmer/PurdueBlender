@@ -1,6 +1,6 @@
 # Purdue Baseball Clubhouse
 
-**Exterior 9.1/10 · Interior 9.1/10** · Official solo review by Codex · 14 December 2026 · GIS 814 · Kyle’s standalone library
+**Exterior 9.1/10 · Interior 9.1/10** · Official solo review by Codex · 14 December 2026 · GIS 814 · Kyle’s linked library
 
 The architect’s field view shows two short window groups, two clubhouse doors and five pale practice openings. The revised elevation follows that rhythm. The locker room and practice views now show a striped display wall, dark lounge seating, hanging rails, ceiling nets, red mats and white markings as shown by CDFL and Purdue’s 2017 guide.
 
@@ -8,7 +8,7 @@ The rear openings, dugout connection and treatment-room positions remain inferre
 
 [Saved library](../../modular/buildings/purdue_baseball_clubhouse.blend) · [Review and photo URLs](review.json) · [Reopen checks](check.json) · [Camera poses and lighting](cameras.json) · [Earlier review and renders](https://github.com/TobinPalmer/PurdueBlender/tree/4de56ff7/audit/purdue_baseball_clubhouse)
 
-Blender 5.3.1 reopened `93f84828eba36786aa83a0895f35d4b43868dfab5654d4a29464ef62f261630f` with scripts disabled. The foundation vertices match the previous library exactly. The placement remains separate from the campus master.
+Blender 5.3.1 reopened `93f84828eba36786aa83a0895f35d4b43868dfab5654d4a29464ef62f261630f` with scripts disabled. The foundation vertices match the previous library exactly. The campus master instances this collection at the [recorded placement](placement.json). See the [master alignment audit](../master_above_9/README.md).
 
 | Side | Criterion | Points | Reference and rendered comparison |
 |---|---|---:|---|

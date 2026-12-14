@@ -1,6 +1,6 @@
 # David and Bonnie Brunner Equine Hospital
 
-**Exterior 9.1/10 · Interior 9.1/10** · Official solo review by Codex · 14 December 2026 · GIS 689 · Kyle’s standalone library
+**Exterior 9.1/10 · Interior 9.1/10** · Official solo review by Codex · 14 December 2026 · GIS 689 · Kyle’s linked library
 
 The tour shows a round sand pen with dark rails, a tracked transfer aisle, a circular scanner and a segmented surgery table. This revision adds those features, the service drops, twin lamps and instrument storage. The operating suite opens onto the cross aisle.
 
@@ -8,7 +8,7 @@ The court position is inferred. The tour does not establish the entire clinical 
 
 [Saved library](../../modular/buildings/purdue_brunner_equine_hospital.blend) · [Review and photo URLs](review.json) · [Reopen checks](check.json) · [Camera poses and lighting](cameras.json) · [Earlier review and renders](https://github.com/TobinPalmer/PurdueBlender/tree/4de56ff7/audit/purdue_brunner_equine_hospital)
 
-Blender 5.3.1 reopened `799922dec10e74fdb1917a8e20634cd846cf5c31978b15d3af57c4081a590824` with scripts disabled. The foundation vertices match the previous library exactly. The placement remains separate from the campus master.
+Blender 5.3.1 reopened `799922dec10e74fdb1917a8e20634cd846cf5c31978b15d3af57c4081a590824` with scripts disabled. The foundation vertices match the previous library exactly. The campus master instances this collection at the [recorded placement](placement.json). See the [master alignment audit](../master_above_9/README.md).
 
 | Side | Criterion | Points | Comparison with Purdue tour stops and rendered views |
 |---|---|---:|---|

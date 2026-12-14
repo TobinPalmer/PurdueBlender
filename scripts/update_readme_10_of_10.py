@@ -343,7 +343,7 @@ def review_state(record: dict, digest: str) -> tuple[str, bool]:
 
 
 def update_standalone_reviews(text: str, seen: set[str], counts: dict) -> str:
-    """Count only unlinked libraries. Their GIS IDs are not master ranks."""
+    """Count GIS-indexed libraries once, regardless of master linkage."""
     marker = "standalone-reviews"
     start, end = f"<!-- {marker}:start -->", f"<!-- {marker}:end -->"
     if start not in text:

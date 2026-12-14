@@ -1,0 +1,6970 @@
+{
+  "master_sha256": "de6e1b5383751d1692effd2df372270f611f941256a28c6c3037a19a7d9483c7",
+  "scene": {
+    "blender": "5.3.1",
+    "libraries": 847,
+    "missing": [],
+    "ghost": false,
+    "markers": 117,
+    "missing_collections": [],
+    "nonrelative": []
+  },
+  "buildings": [
+    {
+      "key": 2,
+      "name": "Mechanical Engineering",
+      "asset": "modular/buildings/mechanical_engineering.blend",
+      "asset_sha256": "d6188e71b0992277bcc1291b4810f93c625bb46819946b5f61d48197bacea598",
+      "collection": "Asset_mechanical_engineering",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          66.30000305175781
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          86.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          11.1241,
+          129.085
+        ],
+        [
+          55.7278,
+          145.1004
+        ],
+        [
+          0.0,
+          23.3
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 949,
+      "reference": "Purdue GIS 796",
+      "nearest_boundary_samples": [
+        [
+          0.862,
+          796,
+          "ME",
+          0.13
+        ],
+        [
+          0.351,
+          109,
+          "ME",
+          2.92
+        ],
+        [
+          0.0,
+          293,
+          "BHEE",
+          46.68
+        ],
+        [
+          0.0,
+          111,
+          "RAIL",
+          4.25
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675224.9309779,4928237.447933754,-9674978.676724758,4928483.702186897&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_1.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 17.799,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 4,
+      "name": "R. B. Wetherill Laboratory of Chemistry",
+      "asset": "modular/buildings/wetherill_laboratory_of_chemistry.blend",
+      "asset_sha256": "744115ff56a901079f793d5ec81a0b15341d2207830398cc70a428584a363ed8",
+      "collection": "Asset_wetherill_laboratory_of_chemistry",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          51.040279388427734
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -103.14833068847656
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          11.7151,
+          90.4934
+        ],
+        [
+          -141.1953,
+          -71.3633
+        ],
+        [
+          -0.62,
+          22.3
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 208,
+      "reference": "Purdue GIS 257",
+      "nearest_boundary_samples": [
+        [
+          0.987,
+          257,
+          "WTHR",
+          0.01
+        ],
+        [
+          0.06,
+          247,
+          "BRWN",
+          56.98
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675204.624016078,4928028.0228451,-9675039.042461595,4928193.604399583&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_1.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 11.789,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 7,
+      "name": "Electrical Engineering",
+      "asset": "modular/buildings/electrical_engineering.blend",
+      "asset_sha256": "221a4315b179f82abe7cd500e284714f9b6a49d4ad21fd5b6301ac2531b0b9af",
+      "collection": "Asset_electrical_engineering",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          143.85000610351562
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          135.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          99.5442,
+          196.3691
+        ],
+        [
+          83.0108,
+          191.8676
+        ],
+        [
+          -0.18,
+          19.15
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 436,
+      "reference": "Purdue GIS 293",
+      "nearest_boundary_samples": [
+        [
+          0.99,
+          293,
+          "BHEE",
+          0.02
+        ],
+        [
+          0.349,
+          110,
+          "BHEE",
+          1.78
+        ],
+        [
+          0.13,
+          841,
+          " ",
+          8.71
+        ],
+        [
+          0.0,
+          796,
+          "ME",
+          50.79
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675114.415563472,4928310.048014932,-9674885.613204721,4928538.850373683&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_1.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 4.737,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 8,
+      "name": "Potter Engineering",
+      "asset": "modular/buildings/potter_engineering.blend",
+      "asset_sha256": "40252371158681260567f8b7ad8d6a4230a3c50a8af9de20d21d341dccbdb3e2",
+      "collection": "Asset_potter_engineering",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          77.4000015258789
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -10.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          77.76,
+          136.2
+        ],
+        [
+          -18.185,
+          49.3717
+        ],
+        [
+          0.0,
+          18.98
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 177,
+      "reference": "Purdue GIS 803",
+      "nearest_boundary_samples": [
+        [
+          0.754,
+          803,
+          "POTR",
+          0.3
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675114.968904318,4928200.632059413,-9674981.848455252,4928333.752508479&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_1.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 4.506,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 9,
+      "name": "Stanley Coulter Hall",
+      "asset": "modular/buildings/stanley_coulter_hall.blend",
+      "asset_sha256": "ad6c53efe074f17c8c40eb7eccafc5ac04f767a717a2c22cf49788e78a269d30",
+      "collection": "Asset_stanley_coulter_hall",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -57.5568962097168
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -99.14793395996094
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -86.7347,
+          -28.2659
+        ],
+        [
+          -125.0444,
+          -67.6133
+        ],
+        [
+          -0.2,
+          16.25
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 70,
+      "reference": "Purdue GIS 56",
+      "nearest_boundary_samples": [
+        [
+          1.0,
+          56,
+          "SC",
+          0.0
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675325.820947735,4928054.635181289,-9675202.92738502,4928177.5287440065&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_1.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 9.733,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 10,
+      "name": "Lambertus Hall",
+      "asset": "modular/buildings/lambertus_hall.blend",
+      "asset_sha256": "247ce87bbb7d7f54f3ab6a33d9a8fa78ae4a53cfd9efcea11125eea3a162ed2e",
+      "collection": "Asset_lambertus_hall",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          164.53257751464844
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          23.31839942932129
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          160.1613,
+          189.1826
+        ],
+        [
+          -10.8785,
+          59.1354
+        ],
+        [
+          -0.001,
+          22.8
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 926,
+      "reference": "Purdue GIS 685",
+      "nearest_boundary_samples": [
+        [
+          1.0,
+          685,
+          "LMBS",
+          0.01
+        ],
+        [
+          0.091,
+          683,
+          "DUDL",
+          32.77
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675048.209791224,4928202.023348105,-9674897.524503183,4928352.708636147&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_1.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": null,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 14,
+      "name": "Forney Hall of Chemical Engineering",
+      "asset": "modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend",
+      "asset_sha256": "155f34b32cd2380176ae682bd7dd805f67fad04ad25d136f42ca2468fab288d0",
+      "collection": "Asset_forney_hall_of_chemical_engineering_frny_d94ba3a",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -70.7331,
+          18.535
+        ],
+        [
+          191.8682,
+          279.1117
+        ],
+        [
+          0.0,
+          27.505
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 580,
+      "reference": "Purdue GIS 52",
+      "nearest_boundary_samples": [
+        [
+          0.977,
+          52,
+          "FRNY",
+          0.07
+        ],
+        [
+          0.0,
+          273,
+          "PHYS",
+          50.68
+        ],
+        [
+          0.0,
+          272,
+          "HAMP",
+          56.46
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675311.03505425,4928468.843643437,-9675135.132300572,4928644.7463971125&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_1.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 6.856,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 15,
+      "name": "Dudley Hall",
+      "asset": "modular/buildings/dudley_hall.blend",
+      "asset_sha256": "055770dc84c600ef16271f233c5fecb25ec327aa054796b18994efece559aea0",
+      "collection": "Asset_dudley_hall",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          159.0552,
+          256.555
+        ],
+        [
+          -42.9764,
+          -10.78
+        ],
+        [
+          0.0,
+          26.25
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 41,
+      "reference": "Purdue GIS 683",
+      "nearest_boundary_samples": [
+        [
+          0.845,
+          683,
+          "DUDL",
+          0.12
+        ],
+        [
+          0.101,
+          685,
+          "LMBS",
+          35.32
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675018.53491741,4928108.792659629,-9674813.603345815,4928313.7242312245&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_1.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": null,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 17,
+      "name": "Armory",
+      "asset": "modular/buildings/armory.blend",
+      "asset_sha256": "066fe8d29dede24db1303327c93906ee7cdb9cbbd7df14ed94fdf56ec7a32331",
+      "collection": "Asset_armory",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -208.77499389648438
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          68.3499984741211
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -245.4601,
+          -192.7762
+        ],
+        [
+          23.4627,
+          113.11
+        ],
+        [
+          0.0,
+          18.74
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 31,
+      "reference": "Purdue GIS 256",
+      "nearest_boundary_samples": [
+        [
+          0.992,
+          256,
+          "AR",
+          0.13
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675557.071127685,4928242.458489017,-9675368.64460683,4928430.885009871&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_1.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 2.808,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 20,
+      "name": "Knoy Hall",
+      "asset": "modular/buildings/knoy_hall.blend",
+      "asset_sha256": "53de42aeb24d08b69733722d0161b26b37d9ecfa1abe1f44157537b06974e3c8",
+      "collection": "Asset_knoy_hall",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          218.38949584960938
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          44.119998931884766
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          189.927,
+          246.852
+        ],
+        [
+          -8.461,
+          96.701
+        ],
+        [
+          -0.05,
+          28.56
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 216,
+      "reference": "Purdue GIS 243",
+      "nearest_boundary_samples": [
+        [
+          0.864,
+          243,
+          "KNOY",
+          0.15
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675012.694612259,4928194.2430307,-9674791.658159452,4928415.2794835055&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_1.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 17.992,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 21,
+      "name": "Hall of Data Science and AI",
+      "asset": "modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend",
+      "asset_sha256": "aa9c0a4112166f6e75c1d33958633e16d22e619cbb1dd2b09b6dc7864386efa2",
+      "collection": "Asset_hall_of_data_science_and_ai_dsai_c8a41cc",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -131.1525,
+          -64.6043
+        ],
+        [
+          138.366,
+          212.2318
+        ],
+        [
+          0.0,
+          17.64
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 120,
+      "reference": "Purdue GIS 197",
+      "nearest_boundary_samples": [
+        [
+          0.965,
+          197,
+          "DSAI",
+          0.07
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675390.075054828,4928404.746593032,-9675244.522526853,4928550.299121007&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_1.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 3.567,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 25,
+      "name": "Class Of 1950",
+      "asset": "modular/buildings/class_of_1950.blend",
+      "asset_sha256": "524b6898241656bd7992dfa19329fd0154831c5c74f7d4486cfe6903a67e3df8",
+      "collection": "Asset_class_of_1950",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -107.69000244140625
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -116.9949951171875
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -138.2125,
+          -94.4875
+        ],
+        [
+          -135.365,
+          -97.965
+        ],
+        [
+          0.0,
+          10.96
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 74,
+      "reference": "Purdue GIS 231",
+      "nearest_boundary_samples": [
+        [
+          0.725,
+          231,
+          "CL50",
+          0.04
+        ],
+        [
+          0.191,
+          217,
+          "PRCE",
+          12.96
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675387.522303157,4928047.034473253,-9675295.565656029,4928138.991120381&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_1.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": null,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 28,
+      "name": "Hicks Library",
+      "asset": "modular/buildings/hicks_library.blend",
+      "asset_sha256": "6e392804038c61d6d24a0ba44c7dc7baa0a0a6bf83dcceeb38c6d83e462bf14c",
+      "collection": "Asset_hicks_library",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          88.25
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -317.239990234375
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          14.0874,
+          143.2685
+        ],
+        [
+          -350.7607,
+          -300.6281
+        ],
+        [
+          -9.689,
+          4.808
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 1026,
+      "reference": "Purdue GIS 198",
+      "nearest_boundary_samples": [
+        [
+          0.401,
+          198,
+          "HIKS",
+          2.21
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675212.832631845,4927690.459237696,-9674958.28132838,4927945.010541161&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_1.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": null,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 30,
+      "name": "Math Sciences",
+      "asset": "modular/buildings/math_sciences.blend",
+      "asset_sha256": "8e162052be4e88b155f4cf32d7f042b3f8b70c635be08fcfeaddc91643951ac5",
+      "collection": "Asset_math_sciences",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -181.1199951171875
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -126.90499877929688
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -199.935,
+          -162.54
+        ],
+        [
+          -160.866,
+          -93.1
+        ],
+        [
+          0.0,
+          40.5
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 1202,
+      "reference": "Purdue GIS 228",
+      "nearest_boundary_samples": [
+        [
+          0.723,
+          228,
+          "MATH",
+          0.01
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675498.016941613,4928008.0691231275,-9675355.10076671,4928150.985298031&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_1.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 7.283,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 31,
+      "name": "Physics Building",
+      "asset": "modular/buildings/physics_building_phys_3bf42f3.blend",
+      "asset_sha256": "80f7301ec7c8c91bced31922f91ef05cd9734bd7c064179eae2c078459c55506",
+      "collection": "Asset_physics_building",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          20.732372283935547
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          300.3241271972656
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -33.4801,
+          74.9065
+        ],
+        [
+          239.1823,
+          361.5356
+        ],
+        [
+          -0.18,
+          19.91
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 467,
+      "reference": "Purdue GIS 273",
+      "nearest_boundary_samples": [
+        [
+          0.993,
+          273,
+          "PHYS",
+          0.01
+        ],
+        [
+          0.132,
+          839,
+          " ",
+          8.18
+        ],
+        [
+          0.0,
+          855,
+          "WANG",
+          63.47
+        ],
+        [
+          0.0,
+          501,
+          "MSEE",
+          54.05
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675290.199539084,4928513.597758741,-9675033.029178493,4928770.768119332&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_1.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 0.284,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 33,
+      "name": "Hampton Hall of Civil Engineering (HAMP)",
+      "asset": "modular/buildings/hampton_hall_of_civil_engineering_hamp_9715f0e.blend",
+      "asset_sha256": "7905e7a54f398457fb620f6898cadbc7bfff0ee5214950c5c273e567c21c37c3",
+      "collection": "Asset_hampton_hall_of_civil_engineering_hamp_9715f0e",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -142.3349,
+          -38.421
+        ],
+        [
+          259.9254,
+          370.5708
+        ],
+        [
+          0.0,
+          20.65
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 104,
+      "reference": "Purdue GIS 272",
+      "nearest_boundary_samples": [
+        [
+          0.988,
+          272,
+          "HAMP",
+          0.04
+        ],
+        [
+          0.0,
+          497,
+          "ARMS",
+          48.11
+        ],
+        [
+          0.0,
+          52,
+          "FRNY",
+          44.9
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675423.734810505,4928545.557340491,-9675191.173075948,4928778.119075046&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_2.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 6.687,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 35,
+      "name": "Wang Hall",
+      "asset": "modular/buildings/wang_hall_wang_0dac5ab.blend",
+      "asset_sha256": "2f972661e09f1baaf5cd0546154aef977e7cca36414f9ae640424f1e8a9c9cc0",
+      "collection": "Asset_wang_hall_wang_0dac5ab",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          98.29548645019531
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          339.91009521484375
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          51.6121,
+          144.8663
+        ],
+        [
+          289.9485,
+          389.9388
+        ],
+        [
+          0.0,
+          25.23
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 134,
+      "reference": "Purdue GIS 855",
+      "nearest_boundary_samples": [
+        [
+          0.331,
+          855,
+          "WANG",
+          1.61
+        ],
+        [
+          0.0,
+          405,
+          "PGNW",
+          87.4
+        ],
+        [
+          0.0,
+          273,
+          "PHYS",
+          68.84
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675164.890825741,4928589.235666911,-9674954.724513285,4928799.401979367&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_2.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 6.965,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 39,
+      "name": "University Lutheran Church",
+      "asset": "modular/buildings/university_lutheran_church_20903f1.blend",
+      "asset_sha256": "1d20bba4e6b9932a30b6e62ca26cb4296e27e3c23fa8c72b9bcf3a758191f19b",
+      "collection": "Asset_university_lutheran_church_20903f1",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          223.3721466064453
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          170.30206298828125
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          208.1778,
+          238.2436
+        ],
+        [
+          155.1589,
+          188.563
+        ],
+        [
+          -2.84,
+          13.94
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 40,
+      "reference": "Purdue GIS 794",
+      "nearest_boundary_samples": [
+        [
+          0.993,
+          794,
+          " ",
+          0.13
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9674941.61466291,4928424.963672093,-9674849.658015782,4928516.920319221&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_2.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 5.959,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 48,
+      "name": "Native American Educational and Cultural Center",
+      "asset": "modular/buildings/native_american_educational_and_cultural_center_nacc.blend",
+      "asset_sha256": "7bf314e1d359b0796682d29f6ad089c5bcba62ae998e19af9bec685e086bfd4f",
+      "collection": "Asset_native_american_educational_and_cultural_center_nacc",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -278.9280090332031
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          190.07699584960938
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -295.308,
+          -267.028
+        ],
+        [
+          183.1293,
+          201.762
+        ],
+        [
+          -2.35,
+          9.45
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 472,
+      "reference": "Purdue GIS 916",
+      "nearest_boundary_samples": [
+        [
+          0.773,
+          916,
+          "NACC",
+          0.12
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675600.916611006,4928451.007367113,-9675508.959963879,4928542.964014241&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_2.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 8.264,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 50,
+      "name": "Johnson Hall of Nursing (JNSN)",
+      "asset": "modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend",
+      "asset_sha256": "9b2278d4687efebab3ff0bc728eb2aeeba8d37e9eee85f4f9c1829db0b5ac947",
+      "collection": "Asset_massing_johnson_hall_of_nursing_jnsn_823fca7",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -179.6305,
+          -133.6564
+        ],
+        [
+          201.3965,
+          244.1645
+        ],
+        [
+          0.0,
+          9.1
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 1615,
+      "reference": "Purdue GIS 219",
+      "nearest_boundary_samples": [
+        [
+          0.926,
+          219,
+          "JNSN",
+          0.47
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675438.492514659,4928494.078707179,-9675346.53586753,4928586.035354307&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_2.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 0.552,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 53,
+      "name": "Shoemaker Cooperative",
+      "asset": "modular/buildings/shoemaker_cooperative_2159ea4.blend",
+      "asset_sha256": "cbae289d091c5b60ec40729c26ebc0631e6c51cd52b384d72d9441b4fbb04b96",
+      "collection": "Asset_shoemaker_cooperative_2159ea4",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          333.7766,
+          358.4864
+        ],
+        [
+          -60.6477,
+          -32.3026
+        ],
+        [
+          -2.34,
+          11.42
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 48,
+      "reference": "Purdue GIS 682",
+      "nearest_boundary_samples": [
+        [
+          1.0,
+          682,
+          "SOSH",
+          0.0
+        ],
+        [
+          0.0,
+          679,
+          "SODSF",
+          19.0
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9674780.484984912,4928139.3278575735,-9674688.528337784,4928231.284504701&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_2.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 1.063,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 56,
+      "name": "Purdue Lutheran Ministry",
+      "asset": "modular/buildings/massing_purdue_lutheran_ministry_5425b3c.blend",
+      "asset_sha256": "997d2de763d47a78f4d70dc2205fbade35dd346cc6a1da1cc4aa7b2d3c1d3f95",
+      "collection": "Asset_massing_purdue_lutheran_ministry_5425b3c",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          345.7685852050781
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          45.94279861450195
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          340.0686,
+          351.4686
+        ],
+        [
+          33.6473,
+          53.2588
+        ],
+        [
+          0.0,
+          10.0055
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 365,
+      "reference": "Esri aerial only",
+      "nearest_boundary_samples": [],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9674780.96128446,4928261.183528919,-9674689.004637333,4928353.140176047&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_2.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 1.328,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 59,
+      "name": "Lilly Hall of Life Sciences",
+      "asset": "modular/buildings/lilly_hall_e7fc13e.blend",
+      "asset_sha256": "dd9e5ab460cfe21138e99e0f35026f28647d1595f755bfb866384bdf901fd815",
+      "collection": "Asset_lilly_hall_e7fc13e",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -458.9187,
+          -319.0673
+        ],
+        [
+          -518.0823,
+          -402.6237
+        ],
+        [
+          -0.25,
+          20.35
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 217,
+      "reference": "Purdue GIS 436",
+      "nearest_boundary_samples": [
+        [
+          0.946,
+          436,
+          "LILY",
+          0.1
+        ],
+        [
+          0.032,
+          232,
+          "LSA",
+          30.77
+        ],
+        [
+          0.027,
+          900,
+          "LSPS",
+          19.08
+        ],
+        [
+          0.0,
+          899,
+          "AAPF",
+          47.68
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675846.380252305,4927493.428090662,-9675552.431362126,4927787.376980843&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_2.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 8.624,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 67,
+      "name": "Hawkins Hall",
+      "asset": "modular/buildings/hawkins_hall_282335f.blend",
+      "asset_sha256": "c871299abbc46394aa27c210b3387f5cd121bc01efea871c7846f661f1fd3936",
+      "collection": "Asset_hawkins_hall_282335f",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          150.1855,
+          200.9822
+        ],
+        [
+          -557.4219,
+          -461.2015
+        ],
+        [
+          0.0,
+          42.72
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 83,
+      "reference": "Purdue GIS 84",
+      "nearest_boundary_samples": [
+        [
+          0.776,
+          84,
+          "HAWK",
+          0.1
+        ],
+        [
+          0.0,
+          946,
+          "PARR",
+          35.02
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675053.162747722,4927481.128265558,-9674863.560489807,4927670.730523473&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_2.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 0.916,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 71,
+      "name": "Asian American and Asian Resource and Cultural Center",
+      "asset": "modular/buildings/asian_american_resource_and_cultural_center.blend",
+      "asset_sha256": "9368ac713d6ea71be33d515f267bf5e1c07479bacb1cbd20a64815ad9d998cc5",
+      "collection": "Asset_asian_american_resource_and_cultural_center",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -335.25091552734375
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          192.3804473876953
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -341.5748,
+          -328.918
+        ],
+        [
+          186.2871,
+          198.5444
+        ],
+        [
+          0.0,
+          10.06
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 20,
+      "reference": "Purdue GIS 915",
+      "nearest_boundary_samples": [
+        [
+          0.983,
+          915,
+          "AACC",
+          0.02
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675674.844120577,4928454.04102616,-9675582.88747345,4928545.997673288&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_2.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 7.746,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 72,
+      "name": "Kappa Sigma",
+      "asset": "modular/buildings/massing_kappa_sigma_c1b36ec.blend",
+      "asset_sha256": "b7fee44bed2447f5550ff5f892dccf10ee4a2b04803003fd7bd379ea8e117487",
+      "collection": "Asset_massing_kappa_sigma_c1b36ec",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          353.6812,
+          396.2854
+        ],
+        [
+          -155.2286,
+          -131.1518
+        ],
+        [
+          0.0,
+          15.73
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 2742,
+      "reference": "Purdue GIS 690",
+      "nearest_boundary_samples": [
+        [
+          0.951,
+          690,
+          "SOKS",
+          0.12
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9674743.53566737,4928012.926447969,-9674651.579020241,4928104.883095097&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_2.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 1.484,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 73,
+      "name": "Cary Quadrangle East (CQE)",
+      "asset": "modular/buildings/cary_quadrangle_east_cqe_230c813.blend",
+      "asset_sha256": "0421a6c2b483ba806e4ba4e3cdaf5444ebff23ecb44d815aed3038a8415bc408",
+      "collection": "Asset_cary_quadrangle_east_cqe_230c813",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -288.2127,
+          -267.5401
+        ],
+        [
+          508.6587,
+          596.5585
+        ],
+        [
+          -1.83,
+          18.45
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 109,
+      "reference": "Purdue GIS 494",
+      "nearest_boundary_samples": [
+        [
+          0.992,
+          494,
+          "CQE",
+          0.0
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675645.934787797,4928882.076919842,-9675461.181208888,4929066.83049875&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_2.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 7.627,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 77,
+      "name": "Mackey Arena",
+      "asset": "modular/buildings/mackey_arena.blend",
+      "asset_sha256": "42ac0153bd93f3a9b3eab155a360ecfa976320bf9099731adbc1afc4a5c184bc",
+      "collection": "Asset_mackey_arena",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -209.58999633789062
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          671.8375244140625
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -273.8309,
+          -143.5567
+        ],
+        [
+          597.9085,
+          811.3704
+        ],
+        [
+          0.0,
+          28.5269
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 111,
+      "reference": "Purdue GIS 812",
+      "nearest_boundary_samples": [
+        [
+          0.289,
+          812,
+          "MACK",
+          2.09
+        ],
+        [
+          0.0,
+          255,
+          "BRES",
+          26.83
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675688.261756627,4928907.1536872685,-9675239.5934664,4929355.821977494&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_2.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 0.095,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 79,
+      "name": "University Street Parking Garage",
+      "asset": "modular/buildings/university_street_parking_garage_pgu_be81bec.blend",
+      "asset_sha256": "64b53c572922208b39606809ede05e63ac7feaba0e8ac74df14e9909b248d674",
+      "collection": "Asset_university_street_parking_garage_pgu_be81bec",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -303.8658447265625
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -72.763427734375
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -346.3932,
+          -262.4438
+        ],
+        [
+          -122.6781,
+          -24.7626
+        ],
+        [
+          0.0,
+          20.87
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 111,
+      "reference": "Purdue GIS 260",
+      "nearest_boundary_samples": [
+        [
+          0.476,
+          260,
+          "PGU",
+          1.24
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675690.573444756,4928047.926650361,-9675484.768249733,4928253.7318453835&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_2.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 5.32,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 81,
+      "name": "Marc and Sharon Hagle Hall (HAGL)",
+      "asset": "modular/buildings/marc_and_sharon_hagle_hall_hagl_071ffd6.blend",
+      "asset_sha256": "aef0b93b31b9fcd87163cf441efe65dc9e2ce7a7b3b653fc36fc246bccc55bbc",
+      "collection": "Asset_marc_and_sharon_hagle_hall_hagl_071ffd6",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -451.0702,
+          -416.206
+        ],
+        [
+          -50.7057,
+          -19.8207
+        ],
+        [
+          -0.38,
+          19.34
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 55,
+      "reference": "Purdue GIS 678",
+      "nearest_boundary_samples": [
+        [
+          0.905,
+          678,
+          "HAGL",
+          0.11
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675803.983812723,4928154.237359594,-9675712.027165595,4928246.1940067215&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_2.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 4.924,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 83,
+      "name": "Alpha Gamma Rho",
+      "asset": "modular/buildings/house_301841253_f0b3be3.blend",
+      "asset_sha256": "0573dbf55286f4b75a7ed03a2574521704efbbfbe921786848f4b973976ccb63",
+      "collection": "Asset_house_301841253_f0b3be3",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -297.3516,
+          -267.6716
+        ],
+        [
+          326.1346,
+          366.0006
+        ],
+        [
+          -3.05,
+          13.35
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 52,
+      "reference": "Purdue GIS 668",
+      "nearest_boundary_samples": [
+        [
+          0.901,
+          668,
+          "SOAGR",
+          0.12
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675605.620321482,4928656.4501380725,-9675513.663674355,4928748.4067852&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_3.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 3.766,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 84,
+      "name": "Bechtel Innovation Design Center",
+      "asset": "modular/buildings/bechtel_innovation_design_center_bidc.blend",
+      "asset_sha256": "456780cc57e362a95e6024851ad4a99748aaf41add7f560f9ee69309b08ef78c",
+      "collection": "Asset_bechtel_innovation_design_center_bidc",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -431.4931335449219
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          14.837793350219727
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -454.9931,
+          -409.4931
+        ],
+        [
+          -7.5305,
+          36.6378
+        ],
+        [
+          -0.05,
+          12.35
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 28,
+      "reference": "Purdue GIS 891",
+      "nearest_boundary_samples": [
+        [
+          0.949,
+          891,
+          "BIDC",
+          0.03
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675801.168366112,4928220.218910322,-9675709.211718984,4928312.175557449&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_3.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 0.851,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 88,
+      "name": "Rawls Hall",
+      "asset": "modular/buildings/rawls_hall.blend",
+      "asset_sha256": "dc8ca841237c6061555fe0bbdc58d21a0f85ccd769533a1f68689ce32043180d",
+      "collection": "Asset_rawls_hall",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          323.6582336425781
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -409.6224365234375
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          275.504,
+          375.4497
+        ],
+        [
+          -436.9753,
+          -384.0671
+        ],
+        [
+          -0.04,
+          28.0
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 3924,
+      "reference": "Purdue GIS 70",
+      "nearest_boundary_samples": [
+        [
+          0.902,
+          70,
+          "RAWL",
+          0.15
+        ],
+        [
+          0.11,
+          837,
+          " ",
+          11.91
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9674871.240926683,4927599.972732634,-9674656.767594125,4927814.446065192&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_3.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 2.021,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 89,
+      "name": "Grant Street Parking Garage (PGG)",
+      "asset": "modular/buildings/grant_street_parking_garage_pgg_f46c894.blend",
+      "asset_sha256": "7cf110f979cd2088004e529fa37bfeccf08ca9ecb5faffbec165ee6137ab2779",
+      "collection": "Asset_grant_street_parking_garage_pgg_f46c894",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          295.1941,
+          372.4524
+        ],
+        [
+          -293.7538,
+          -189.5392
+        ],
+        [
+          -0.28,
+          20.31
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 144,
+      "reference": "Purdue GIS 264",
+      "nearest_boundary_samples": [
+        [
+          0.606,
+          264,
+          "PGG",
+          0.58
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9674860.184559962,4927818.896912931,-9674641.13947755,4928037.941995346&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_3.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 3.365,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 92,
+      "name": "Kappa Kappa Gamma",
+      "asset": "modular/buildings/massing_house_301840871_5d1bc06.blend",
+      "asset_sha256": "55c74664fd9b2f6af1c1e891691562a3c90d4d36395e410c3bb938c8330601ab",
+      "collection": "Asset_massing_house_301840871_5d1bc06",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -404.02,
+          -379.42
+        ],
+        [
+          43.48,
+          83.12
+        ],
+        [
+          -0.0217,
+          12.64
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 33,
+      "reference": "Purdue GIS 652",
+      "nearest_boundary_samples": [
+        [
+          0.959,
+          652,
+          "SOKKG",
+          0.03
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675749.028655654,4928284.04459674,-9675657.072008526,4928376.001243868&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_3.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 1.062,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 94,
+      "name": "Honors College and Residences South",
+      "asset": "modular/buildings/massing_honors_college_and_residences_south_c663781.blend",
+      "asset_sha256": "efd7bf531b945b0391a8ea2bbd6aabdf88bd3f1fb65330a0679d5e41f665aab5",
+      "collection": "Asset_massing_honors_college_and_residences_south_c663781",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -507.4125,
+          -470.2328
+        ],
+        [
+          -231.7989,
+          -126.5892
+        ],
+        [
+          -0.06,
+          28.42
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 32,
+      "reference": "Purdue GIS 877",
+      "nearest_boundary_samples": [
+        [
+          0.985,
+          877,
+          "HCRS",
+          0.05
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675928.04521734,4927912.354158229,-9675734.057152824,4928106.3422227455&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_3.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 4.182,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 95,
+      "name": "Baptist Student Foundation",
+      "asset": "modular/buildings/baptist_student_foundation_c3d8114.blend",
+      "asset_sha256": "b590898044b4985a352084bd994246c02dcece7a6928f6ad802ce71e8039893c",
+      "collection": "Asset_baptist_student_foundation_c3d8114",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -446.426,
+          -420.5464
+        ],
+        [
+          -113.3399,
+          -88.3483
+        ],
+        [
+          -1.85,
+          6.82
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 49,
+      "reference": "Purdue GIS 630",
+      "nearest_boundary_samples": [
+        [
+          0.983,
+          630,
+          "SOBSF",
+          0.32
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675803.784404382,4928067.869866757,-9675711.827757254,4928159.826513885&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_3.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 8.755,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 96,
+      "name": "Honors College and Residences North",
+      "asset": "modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend",
+      "asset_sha256": "d0fcada9c416dc5ff872aa22aea3f22d6186ab87783e4e55a3f0a4573bbcde66",
+      "collection": "Asset_massing_honors_college_and_residences_north_3de3b7c",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -552.5973,
+          -473.3224
+        ],
+        [
+          -120.0608,
+          -20.5924
+        ],
+        [
+          -0.04,
+          28.7563
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 48,
+      "reference": "Purdue GIS 942",
+      "nearest_boundary_samples": [
+        [
+          0.899,
+          942,
+          "LEES",
+          0.13
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675952.433761965,4928066.058012194,-9675774.054681465,4928244.437092694&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_3.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 9.922,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 101,
+      "name": "McDonald's",
+      "asset": "modular/buildings/mcdonald_s_ab77b70.blend",
+      "asset_sha256": "39de50bdd0aabace3087e688a30c979fcc5d88d4b18f44b49495fca535d22670",
+      "collection": "Asset_mcdonald_s_ab77b70",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          29.2146,
+          61.9478
+        ],
+        [
+          390.1869,
+          419.1607
+        ],
+        [
+          0.0,
+          6.89
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 35,
+      "reference": "Esri aerial only",
+      "nearest_boundary_samples": [],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675174.977000827,4928733.6368333325,-9675083.0203537,4928825.59348046&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_3.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 0.741,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 102,
+      "name": "Windsor Halls",
+      "asset": "modular/buildings/massing_windsor_halls_80aeb51.blend",
+      "asset_sha256": "0f69d2c98e3e8f85a464f9a776047222607abb20f202bf7d254e473f41a4f6d5",
+      "collection": "Asset_massing_windsor_halls_80aeb51",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -617.7999877929688
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -96.5999984741211
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -709.4572,
+          -562.1496
+        ],
+        [
+          -168.469,
+          -16.2628
+        ],
+        [
+          0.0,
+          20.6
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 317,
+      "reference": "Purdue GIS Windsor group and aerial",
+      "nearest_boundary_samples": [
+        [
+          0.739,
+          66,
+          "WDC",
+          0.42
+        ],
+        [
+          0.668,
+          63,
+          "WARN",
+          0.79
+        ],
+        [
+          0.556,
+          65,
+          "VAWT",
+          0.72
+        ],
+        [
+          0.413,
+          64,
+          "WOOD",
+          1.27
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676150.74517823,4927968.422357398,-9675848.714930587,4928270.452605042&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_3.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 4.975,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 105,
+      "name": "Horticulture Building",
+      "asset": "modular/buildings/horticulture_building.blend",
+      "asset_sha256": "791626273c04866eb506352af3f8195139494d0df62413da35d2ac2b24f18be1",
+      "collection": "Asset_horticulture_building",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -61.82494354248047
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -630.92333984375
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -95.0557,
+          -28.548
+        ],
+        [
+          -653.3361,
+          -602.5466
+        ],
+        [
+          0.0,
+          17.5
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 130,
+      "reference": "Purdue GIS 233",
+      "nearest_boundary_samples": [
+        [
+          1.0,
+          233,
+          "HORT",
+          0.01
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675339.87144401,4927345.887214805,-9675200.081079904,4927485.67757891&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_3.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 3.282,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 106,
+      "name": "Life Science Plant and Soils Laboratory",
+      "asset": "modular/buildings/life_science_plant_and_soils_laboratory.blend",
+      "asset_sha256": "df41375d97e677ae0d76e9fcc9de01039b2002ca7e4f8870f10672846f34764d",
+      "collection": "Asset_life_science_plant_and_soils_laboratory",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -426.8190002441406
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -466.39801025390625
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -461.6039,
+          -393.3736
+        ],
+        [
+          -484.3166,
+          -448.4512
+        ],
+        [
+          -3.63,
+          10.44
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 80,
+      "reference": "Purdue GIS 900",
+      "nearest_boundary_samples": [
+        [
+          1.0,
+          900,
+          "LSPS",
+          0.12
+        ],
+        [
+          0.012,
+          436,
+          "LILY",
+          43.39
+        ],
+        [
+          0.007,
+          897,
+          "LSR",
+          64.98
+        ],
+        [
+          0.005,
+          899,
+          "AAPF",
+          17.25
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675814.20884268,4927567.287984015,-9675683.901042767,4927697.595783928&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_3.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": null,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 109,
+      "name": "FarmHouse Fraternity, Purdue Chapter",
+      "asset": "modular/buildings/farmhouse_fraternity_purdue_chapter_0b8908b.blend",
+      "asset_sha256": "668e8fb8ef784c6755084aeec1ed0f9156094d6077a5beb7bda5472d1d33d699",
+      "collection": "Asset_farmhouse_fraternity_purdue_chapter_0b8908b",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -508.3884,
+          -476.8402
+        ],
+        [
+          -339.0478,
+          -299.7442
+        ],
+        [
+          -3.25,
+          16.36
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 84,
+      "reference": "Purdue GIS 646",
+      "nearest_boundary_samples": [
+        [
+          0.219,
+          646,
+          "SOFH",
+          1.91
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675881.393945625,4927780.051035046,-9675789.437298497,4927872.0076821735&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_3.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 11.148,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 110,
+      "name": "Winifred Parker Hall",
+      "asset": "modular/buildings/winifred_parker_hall.blend",
+      "asset_sha256": "def68494bbc08c3e60fd2bb2c8376d34e2120ddbc30377a0a023798bc5e8ff68",
+      "collection": "Asset_winifred_parker_hall",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -544.25
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          42.42499923706055
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -597.45,
+          -536.0
+        ],
+        [
+          2.4932,
+          95.1772
+        ],
+        [
+          -0.04,
+          21.26
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 146,
+      "reference": "Purdue GIS 822",
+      "nearest_boundary_samples": [
+        [
+          1.0,
+          822,
+          "PKRW",
+          0.08
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676024.007652413,4928219.654197539,-9675841.373869218,4928402.287980734&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_3.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 4.793,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 113,
+      "name": "Ernest C. Young Hall (YONG)",
+      "asset": "modular/buildings/young_hall_yong_cae1b95.blend",
+      "asset_sha256": "04b7fadc53b207bf2555100e377c4b075f500c9633959e42a5cae8830ea6c12e",
+      "collection": "Asset_young_hall_yong_cae1b95",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          241.6257,
+          274.3457
+        ],
+        [
+          -564.5966,
+          -442.4366
+        ],
+        [
+          0.0,
+          34.7
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 114,
+      "reference": "Purdue GIS 71",
+      "nearest_boundary_samples": [
+        [
+          0.894,
+          71,
+          "YONG",
+          0.09
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9674970.561890518,4927463.202752411,-9674729.845661664,4927703.918981267&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_3.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 1.128,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 116,
+      "name": "MRI Modular Facility (MRI1 / PMRI)",
+      "asset": "modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend",
+      "asset_sha256": "a58f2185dda82ccd6cb5e6e9417e57cf2090abd788f13dc6c0b1a2090dde0ec7",
+      "collection": "Asset_massing_mri_modular_facility_mri1_a93e22b",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -157.8508,
+          -136.6738
+        ],
+        [
+          -699.7443,
+          -682.0702
+        ],
+        [
+          0.0,
+          4.9635
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 236,
+      "reference": "Purdue GIS 902",
+      "nearest_boundary_samples": [
+        [
+          1.0,
+          902,
+          "PMRI",
+          0.0
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675428.096716253,4927290.765187593,-9675336.140069125,4927382.721834721&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_4.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 2.626,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 119,
+      "name": "Wiley Dining Court (WDCT)",
+      "asset": "modular/buildings/wiley_dining_court_wdct_8a6c669.blend",
+      "asset_sha256": "f789a03214a25805a0bc71a7f70bb69f474eb084b04722baf1ac1f074b29de72",
+      "collection": "Asset_wiley_dining_court_wdct_8a6c669",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -597.573974609375
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          124.80400085449219
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -638.244,
+          -556.434
+        ],
+        [
+          102.554,
+          149.254
+        ],
+        [
+          0.0,
+          10.81
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 62,
+      "reference": "Purdue GIS 504",
+      "nearest_boundary_samples": [
+        [
+          0.806,
+          504,
+          "WDCT",
+          0.08
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676059.158935543,4928325.044269649,-9675887.20526521,4928496.997939983&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_4.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 7.479,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 121,
+      "name": "FUSE",
+      "asset": "modular/buildings/fuse_39cf4b5.blend",
+      "asset_sha256": "8fef16334f6eb949bb4458f335a44336ef0517c87b2c4cac2ddb8f0d8652e0f1",
+      "collection": "Asset_fuse_39cf4b5",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -109.2951,
+          -22.1376
+        ],
+        [
+          558.9332,
+          644.2787
+        ],
+        [
+          -6.52,
+          24.65
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 142,
+      "reference": "Esri aerial only",
+      "nearest_boundary_samples": [],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675366.680693196,4928947.390191302,-9675183.487249473,4929130.583635025&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_4.jpg",
+      "notes": "Active direct link confirmed.",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 4.007,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 122,
+      "name": "Cary Quadrangle West (CQW)",
+      "asset": "modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend",
+      "asset_sha256": "dd6bd45e7e45c3474c4d7a334d3d9f43bfb5d3ebbc015e45a53e925f15088f5e",
+      "collection": "Asset_massing_cary_quadrangle_west_cqw_3d47a7d",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -456.482,
+          -438.377
+        ],
+        [
+          514.188,
+          601.45
+        ],
+        [
+          -1.88,
+          18.623
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 3032,
+      "reference": "Purdue GIS 60",
+      "nearest_boundary_samples": [
+        [
+          0.966,
+          60,
+          "CQW",
+          0.05
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675861.750584451,4928890.586463169,-9675682.810620746,4929069.526426875&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_4.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 8.309,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 123,
+      "name": "Wiley Hall",
+      "asset": "modular/buildings/wiley_hall.blend",
+      "asset_sha256": "46cbb0f3ba43567126b66cc2b12e2c10c1a82b1d1096facafa468baedec98d49",
+      "collection": "Asset_wiley_hall",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -447.58526611328125
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          234.07037353515625
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -642.7275,
+          -548.1973
+        ],
+        [
+          174.3739,
+          293.8431
+        ],
+        [
+          -1.15,
+          11.06
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 266,
+      "reference": "Purdue GIS 516",
+      "nearest_boundary_samples": [
+        [
+          0.974,
+          516,
+          "WILY",
+          0.04
+        ],
+        [
+          0.027,
+          517,
+          "TARK",
+          61.45
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676088.117490916,4928437.268626538,-9675852.703482335,4928672.68263512&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_4.jpg",
+      "notes": "Shared pavilion edge with Tarkington.",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 8.265,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 125,
+      "name": "Hi Vine",
+      "asset": "modular/buildings/hi_vine_dbdf0c5.blend",
+      "asset_sha256": "95ff8203b76a93126374c9e14f07bc254af2569eb2f758e6aea6fe34571f40eb",
+      "collection": "Asset_hi_vine_dbdf0c5",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          481.4929,
+          525.165
+        ],
+        [
+          -172.14,
+          -89.68
+        ],
+        [
+          0.0,
+          19.7
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 246,
+      "reference": "Esri aerial only",
+      "nearest_boundary_samples": [],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9674614.834603854,4927987.592885389,-9674441.51471727,4928160.912771973&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_4.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 0.313,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 127,
+      "name": "Phi Gamma Delta",
+      "asset": "modular/buildings/house_301837281_58ead22.blend",
+      "asset_sha256": "25494233a34fc5ace2938d3de9a5b02ac8be7c55657cbe0e5cd530bb6657e06f",
+      "collection": "Asset_house_301837281_58ead22",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -450.8522,
+          -415.7329
+        ],
+        [
+          380.786,
+          425.7222
+        ],
+        [
+          -3.27,
+          12.42
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 841,
+      "reference": "Purdue GIS 659",
+      "nearest_boundary_samples": [
+        [
+          0.919,
+          659,
+          "SOFGD",
+          0.08
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675802.897904731,4928730.520402766,-9675708.448113795,4928824.9701937&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_4.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 2.067,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 129,
+      "name": "Frances M. Shealy Residence Hall",
+      "asset": "modular/buildings/shealy_frances_m_residence_hall_a210e50.blend",
+      "asset_sha256": "f4d537db68a0c5f9ba9b3daed7510183bbaaa5a5dd642bd6ef11b0b94d515f8b",
+      "collection": "Asset_shealy_frances_m_residence_hall_a210e50",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -629.0541,
+          -561.5047
+        ],
+        [
+          -171.2023,
+          -128.1758
+        ],
+        [
+          -2.62,
+          19.66
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 152,
+      "reference": "Purdue GIS 277",
+      "nearest_boundary_samples": [
+        [
+          1.0,
+          277,
+          "SHLY",
+          0.02
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676041.160253426,4927978.531883018,-9675899.180370508,4928120.511765938&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_4.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 7.112,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 130,
+      "name": "Tarkington Hall",
+      "asset": "modular/buildings/tarkington_hall.blend",
+      "asset_sha256": "54f4691bedd30f2ed6301666e116e44560b6f526b2406a6acd09db6f3adc647e",
+      "collection": "Asset_tarkington_hall",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -591.6124877929688
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          348.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -643.912,
+          -545.073
+        ],
+        [
+          293.374,
+          412.49
+        ],
+        [
+          0.0,
+          12.35
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 1636,
+      "reference": "Purdue GIS 517",
+      "nearest_boundary_samples": [
+        [
+          1.0,
+          517,
+          "TARK",
+          0.03
+        ],
+        [
+          0.027,
+          516,
+          "WILY",
+          61.52
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676112.487859285,4928557.842862973,-9675818.226588475,4928852.104133785&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_4.jpg",
+      "notes": "Shared pavilion edge with Wiley.",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 9.242,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 131,
+      "name": "Latino Cultural Center (current, FID 925)",
+      "asset": "modular/buildings/latino_cultural_center_lcc_9cc71b3.blend",
+      "asset_sha256": "71017859af68282d7c6a1f882d7a14386000477190fdb368dc22d9ceff6bae6c",
+      "collection": "Asset_latino_cultural_center_lcc_9cc71b3",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -345.4527,
+          -324.2952
+        ],
+        [
+          172.7515,
+          185.72
+        ],
+        [
+          0.0,
+          8.06
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 22,
+      "reference": "Purdue GIS 914",
+      "nearest_boundary_samples": [
+        [
+          0.987,
+          914,
+          "LCCP",
+          0.08
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675674.349382846,4928436.729429366,-9675582.392735718,4928528.686076494&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_4.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": null,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 133,
+      "name": "Duhme (Ophelia) Residence Hall",
+      "asset": "modular/buildings/duhme_ophelia_residence_hall_1bb4e9c.blend",
+      "asset_sha256": "0230ccb51409c1fa70f17aef585d3054b2220b7b312b0a92a2fa81b893c72275",
+      "collection": "Asset_duhme_ophelia_residence_hall_1bb4e9c",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -629.1613,
+          -561.082
+        ],
+        [
+          -223.1895,
+          -183.7697
+        ],
+        [
+          -1.49,
+          18.72
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 171,
+      "reference": "Purdue GIS 278",
+      "nearest_boundary_samples": [
+        [
+          0.957,
+          278,
+          "DUHM",
+          0.09
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676041.510059267,4927907.135922571,-9675898.41638225,4928050.229599589&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_4.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 3.171,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 139,
+      "name": "Stewart Cooperative House",
+      "asset": "modular/buildings/house_1089875810_8c9b95d.blend",
+      "asset_sha256": "be981245f27a9e6003a6bb5f69c02ff00c896470de0a06dedb2e3a173ebcebee",
+      "collection": "Asset_house_1089875810_8c9b95d",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -109.6268,
+          -90.7265
+        ],
+        [
+          672.2426,
+          702.2074
+        ],
+        [
+          -2.38,
+          13.45
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 178,
+      "reference": "Purdue GIS 686",
+      "nearest_boundary_samples": [
+        [
+          0.968,
+          686,
+          "SOST",
+          0.11
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675366.293774938,4929105.776289924,-9675274.33712781,4929197.732937052&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_4.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 4.65,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 140,
+      "name": "Ross Ade",
+      "asset": "modular/buildings/ross_ade.blend",
+      "asset_sha256": "4704559d5ac509b18fcecb11482558110641c9dd9a2c686ccfc0941ae6a9b84b",
+      "collection": "Asset_ross_ade",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -403.20001220703125
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          805.2000122070312
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -516.5328,
+          -275.0178
+        ],
+        [
+          652.3569,
+          938.0262
+        ],
+        [
+          0.0,
+          46.54
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 77,
+      "reference": "Purdue GIS stadium complex and aerial",
+      "nearest_boundary_samples": [
+        [
+          0.339,
+          514,
+          "STDM3",
+          1.6
+        ],
+        [
+          0.279,
+          512,
+          "STDM1",
+          2.04
+        ],
+        [
+          0.269,
+          513,
+          "STDM4",
+          2.14
+        ],
+        [
+          0.143,
+          511,
+          "STDM2",
+          2.25
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676018.272795156,4929006.920703099,-9675417.83414337,4929607.359354884&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_4.jpg",
+      "notes": "Stadium bowl aligned. The east embankment projects into the road corridor. See ross_ade.jpg.",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 0.0,
+        "section_on_asphalt_m": 266.72
+      }
+    },
+    {
+      "key": 144,
+      "name": "Wood Street Parking Garage",
+      "asset": "modular/buildings/wood_street_garage_pgw_2fa056e.blend",
+      "asset_sha256": "95e60f78c2f0e63936202422c182dffb7e3cc84d8e2dd4165bd4dd2160c9e605",
+      "collection": "Asset_wood_street_garage_pgw_2fa056e",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          313.5306091308594
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -503.852294921875
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          288.6819,
+          332.9496
+        ],
+        [
+          -564.2992,
+          -443.3956
+        ],
+        [
+          0.0,
+          27.95
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 132,
+      "reference": "Purdue GIS 254",
+      "nearest_boundary_samples": [
+        [
+          0.561,
+          254,
+          "PGW",
+          0.68
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9674904.359030455,4927456.057188072,-9674650.235837728,4927710.180380798&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_4.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 0.203,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 145,
+      "name": "Campus Edge",
+      "asset": "modular/buildings/campus_edge_343e3d8.blend",
+      "asset_sha256": "3385cd9219638c15b139bb074134d5bc7ef9b9a501e05c81bd5093103759edde",
+      "collection": "Asset_campus_edge_343e3d8",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          387.8447,
+          434.7112
+        ],
+        [
+          -583.0446,
+          -485.5365
+        ],
+        [
+          -0.22,
+          38.8
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 411,
+      "reference": "Esri aerial only",
+      "nearest_boundary_samples": [],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9674751.47211721,4927440.560715874,-9674546.523162628,4927645.509670456&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_4.jpg",
+      "notes": "Active direct link confirmed.",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 0.022,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 149,
+      "name": "Owen Hall",
+      "asset": "modular/buildings/owen_hall.blend",
+      "asset_sha256": "fec734e61fe9cbce84376f982dbcfbf4d9492537c5b8631c90456ef5700b081d",
+      "collection": "Asset_owen_hall",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -591.1124877929688
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          537.5999755859375
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -642.3915,
+          -547.4464
+        ],
+        [
+          484.0726,
+          593.314
+        ],
+        [
+          -1.25,
+          11.0
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 525,
+      "reference": "Purdue GIS 80",
+      "nearest_boundary_samples": [
+        [
+          0.979,
+          80,
+          "OWEN",
+          0.12
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676079.506371083,4928839.880928794,-9675849.895510966,4929069.491788911&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_5.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": null,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 150,
+      "name": "Chauncey Cooperative",
+      "asset": "modular/buildings/chauncey_cooperative_fid805.blend",
+      "asset_sha256": "2433341495fd0de02326c1f82570b4436dd108e8ebd1986baf7f4be447df4678",
+      "collection": "Asset_chauncey_cooperative_fid805",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          476.0382995605469
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -651.3407592773438
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          463.8883,
+          488.4383
+        ],
+        [
+          -659.2607,
+          -647.0908
+        ],
+        [
+          0.0,
+          12.46
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 37,
+      "reference": "Purdue GIS 692",
+      "nearest_boundary_samples": [
+        [
+          0.323,
+          692,
+          "SOC",
+          2.05
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9674609.973727558,4927342.917194683,-9674518.01708043,4927434.873841811&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_5.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 3.353,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 158,
+      "name": "Unitarian Universalist Church of Tippecanoe County",
+      "asset": "modular/buildings/unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend",
+      "asset_sha256": "dccbf0b92ac4332353574cb4c04ffc78eb9eda54988b7a9ec02b82567fea90fb",
+      "collection": "Asset_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          358.165,
+          418.9047
+        ],
+        [
+          708.8118,
+          756.9557
+        ],
+        [
+          0.0,
+          10.385
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 64,
+      "reference": "Esri aerial only",
+      "nearest_boundary_samples": [],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9674742.682743108,4929148.058326021,-9674615.016050866,4929275.725018265&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_5.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 7.925,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 160,
+      "name": "Morgan J. Burke Boilermaker Aquatic Center",
+      "asset": "modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend",
+      "asset_sha256": "d520d881bd41362de24039f6cd81069981872110c2772d33f7f14f1f9e66c5c0",
+      "collection": "Asset_morgan_j_burke_boilermaker_aquatic_center",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -808.6829833984375
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          80.33699798583984
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -839.968,
+          -778.229
+        ],
+        [
+          28.7823,
+          134.059
+        ],
+        [
+          -5.0016,
+          12.39
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 1034,
+      "reference": "Purdue GIS 857",
+      "nearest_boundary_samples": [
+        [
+          1.0,
+          857,
+          "AQUA",
+          0.0
+        ],
+        [
+          0.045,
+          859,
+          "CREC",
+          65.22
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676358.895372968,4928243.839627225,-9676141.657696337,4928461.077303857&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_5.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 1.161,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 163,
+      "name": "First Street Towers, East (FSTE)",
+      "asset": "modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend",
+      "asset_sha256": "bb1e07f76502bf5f80f202546421fff9b954978048ee8d74d9e0c1d7216e0294",
+      "collection": "Asset_massing_first_street_towers_east_fste_c9b22d3",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -875.2369,
+          -837.7539
+        ],
+        [
+          -317.0293,
+          -242.4952
+        ],
+        [
+          -0.1,
+          23.996
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 216,
+      "reference": "Purdue GIS 506",
+      "nearest_boundary_samples": [
+        [
+          0.988,
+          506,
+          "FSTE",
+          0.03
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676392.580789477,4927799.477150887,-9676233.507770583,4927958.550169783&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_5.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 1.547,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 164,
+      "name": "Virginia C. Meredith Residence Hall",
+      "asset": "modular/buildings/meredith_hall_4bb4188.blend",
+      "asset_sha256": "e63f847f3f45cdd6dcf3a8b137f362b3a56f36f652f23e890bad6872e768b91c",
+      "collection": "Asset_meredith_hall_4bb4188",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -866.7998,
+          -766.1987
+        ],
+        [
+          -171.4676,
+          -70.508
+        ],
+        [
+          -0.2,
+          17.38
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 458,
+      "reference": "Purdue GIS 253",
+      "nearest_boundary_samples": [
+        [
+          0.966,
+          253,
+          "MRDH",
+          0.02
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676366.637664288,4927981.218091125,-9676154.43413461,4928193.421620801&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_5.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 5.113,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 165,
+      "name": "Earhart Hall",
+      "asset": "modular/buildings/massing_earhart_hall_0f14209.blend",
+      "asset_sha256": "98d0fe6e52a062db8b3e2aaaad3f35a01b8ff9471546828af474aeabd095ecda",
+      "collection": "Asset_massing_earhart_hall_0f14209",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -1001.0724,
+          -907.9324
+        ],
+        [
+          -213.958,
+          -135.791
+        ],
+        [
+          -0.14,
+          26.63
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 98,
+      "reference": "Purdue GIS 61",
+      "nearest_boundary_samples": [
+        [
+          0.935,
+          61,
+          "ERHT",
+          0.06
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676532.561711505,4927926.123673514,-9676350.784151431,4928107.90123359&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_5.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": null,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 166,
+      "name": "Birck Nanotechnology Center",
+      "asset": "modular/buildings/birck_nanotechnology_center.blend",
+      "asset_sha256": "d361c8bfd47fb98bc8044ac4dc477907cbbfc6e2dceb239d55b65976e0c08dc0",
+      "collection": "Asset_birck_nanotechnology_center",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -927.1539916992188
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -525.4299926757812
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -984.8276,
+          -869.9404
+        ],
+        [
+          -575.64,
+          -474.4843
+        ],
+        [
+          0.0,
+          16.2
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 155,
+      "reference": "Purdue GIS 459",
+      "nearest_boundary_samples": [
+        [
+          0.982,
+          459,
+          "BRK",
+          0.01
+        ],
+        [
+          0.06,
+          835,
+          " ",
+          17.68
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676526.62732964,4927433.853677368,-9676284.927683905,4927675.553323103&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_5.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 1.421,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 169,
+      "name": "Shreve Hall",
+      "asset": "modular/buildings/massing_shreve_hall_06d270a.blend",
+      "asset_sha256": "1cd5fb807a9f2c457c73c194dea6f3f3d2b37202abf079a7aa27854095e03ba9",
+      "collection": "Asset_massing_shreve_hall_06d270a",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -1000.9612,
+          -909.5074
+        ],
+        [
+          -107.5649,
+          -25.0611
+        ],
+        [
+          -0.06,
+          26.2
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 160,
+      "reference": "Purdue GIS 258",
+      "nearest_boundary_samples": [
+        [
+          0.925,
+          258,
+          "SHRV",
+          0.02
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676533.50772714,4928066.186441096,-9676351.98507479,4928247.709093446&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_5.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": null,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 174,
+      "name": "First Street Towers, Central (FSTC)",
+      "asset": "modular/buildings/first_street_towers_central_fstc_929924d.blend",
+      "asset_sha256": "55b9111fe54ed105ea9582d72b715f034c2b698124d5f7b67e94d1cf3e82e143",
+      "collection": "Asset_first_street_towers_central_fstc_929924d",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -958.5475,
+          -884.1044
+        ],
+        [
+          -289.8644,
+          -252.1722
+        ],
+        [
+          0.0,
+          24.68
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 323,
+      "reference": "Purdue GIS 519",
+      "nearest_boundary_samples": [
+        [
+          0.99,
+          519,
+          "FSTC",
+          0.06
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676476.362489495,4927811.504241656,-9676319.893148553,4927967.9735825965&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_5.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": null,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 175,
+      "name": "David and Bonnie Brunner Farm Animal Hospital",
+      "asset": "modular/buildings/david_and_bonnie_brunner_farm_animal_hospital.blend",
+      "asset_sha256": "02adb45cbbbbc46f05d9200c0734bfa3288987e904eae036b7cea8ac4a86ea1b",
+      "collection": "Asset_david_and_bonnie_brunner_farm_animal_hospital",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          220.99838256835938
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -1034.971923828125
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          188.2648,
+          253.4114
+        ],
+        [
+          -1062.7312,
+          -1005.5013
+        ],
+        [
+          -0.24,
+          8.711
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 87,
+      "reference": "Purdue GIS 625",
+      "nearest_boundary_samples": [
+        [
+          0.986,
+          625,
+          "BRFM",
+          0.0
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9674964.44552092,4926818.027148868,-9674833.058608694,4926949.414061095&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_5.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 4.756,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 185,
+      "name": "Hillenbrand Hall",
+      "asset": "modular/buildings/massing_hillenbrand_hall_a71e418.blend",
+      "asset_sha256": "08858f91fb51560044f8e85db9f58a8d0032e58bd06e36bef02983671def2fcd",
+      "collection": "Asset_massing_hillenbrand_hall_a71e418",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -1162.78,
+          -1040.0
+        ],
+        [
+          -143.4,
+          -16.5
+        ],
+        [
+          -0.014,
+          30.25
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 34,
+      "reference": "Purdue GIS 259",
+      "nearest_boundary_samples": [
+        [
+          0.981,
+          259,
+          "HILL",
+          0.14
+        ],
+        [
+          0.072,
+          887,
+          "SH",
+          33.55
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676759.46725059,4928019.780735063,-9676512.025858846,4928267.222126807&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_5.jpg",
+      "notes": "Shared landscape with South Hall. Wall sections clear.",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 0.61,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 188,
+      "name": "First Street Towers, West (FSTW)",
+      "asset": "modular/buildings/first_street_towers_west_fstw_b6c3bbe.blend",
+      "asset_sha256": "d2b1f0b11277f218c4240d0875d9acb4085e0a2e8f3b21ede20d3b45f8f950c3",
+      "collection": "Asset_first_street_towers_west_fstw_b6c3bbe",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -1005.0167,
+          -967.5346
+        ],
+        [
+          -316.8046,
+          -242.2706
+        ],
+        [
+          -0.1,
+          23.996
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 299,
+      "reference": "Purdue GIS 797",
+      "nearest_boundary_samples": [
+        [
+          0.99,
+          797,
+          "FSTW",
+          0.03
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676561.70880565,4927800.189433844,-9676405.048308805,4927956.8499306915&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_5.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 8.6,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 190,
+      "name": "Mccutcheon Hall",
+      "asset": "modular/buildings/mccutcheon_hall.blend",
+      "asset_sha256": "a42a30d71af21f6527db0615ec4add058b7867e4605e45a37c88346ac8326fd2",
+      "collection": "Asset_mccutcheon_hall",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1215.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -260.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -1252.7439,
+          -1181.3075
+        ],
+        [
+          -303.9101,
+          -217.3919
+        ],
+        [
+          -0.03,
+          25.95
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 98,
+      "reference": "Purdue GIS 57",
+      "nearest_boundary_samples": [
+        [
+          0.996,
+          57,
+          "MCUT",
+          0.02
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676874.519136867,4927813.324402058,-9676692.669454863,4927995.174084059&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_5.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": null,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 191,
+      "name": "South Hall",
+      "asset": "modular/buildings/south_hall.blend",
+      "asset_sha256": "7b552e958a583c60f2fa6365b44a412c8684fc19c54857249c86e4991ddde74c",
+      "collection": "Asset_south_hall",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1091.6500244140625
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -131.22500610351562
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -1165.1956,
+          -1037.3391
+        ],
+        [
+          -189.7617,
+          -107.5951
+        ],
+        [
+          -0.06,
+          27.7232
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 97,
+      "reference": "Purdue GIS 887",
+      "nearest_boundary_samples": [
+        [
+          1.0,
+          887,
+          "SH",
+          0.2
+        ],
+        [
+          0.044,
+          259,
+          "HILL",
+          43.58
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676760.283309335,4927924.882174949,-9676508.342129616,4928176.82335467&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_5.jpg",
+      "notes": "Shared landscape with Hillenbrand. Wall sections clear.",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 1.408,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 192,
+      "name": "SAMARA (John and Catherine Christian House)",
+      "asset": "modular/buildings/samara_f6b8e61.blend",
+      "asset_sha256": "3cc2b7c69b5cc5b1e8c275cd7be55f8452815219009518f1ef542d71dae23a82",
+      "collection": "Asset_samara_f6b8e61",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -261.9226,
+          -233.464
+        ],
+        [
+          1227.9502,
+          1254.8121
+        ],
+        [
+          0.0,
+          5.195
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.0198,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 24,
+      "reference": "Esri aerial only",
+      "nearest_boundary_samples": [],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675559.919014854,4929835.679180885,-9675467.962367726,4929927.635828013&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_6.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 12.971,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 193,
+      "name": "Benjamin Harrison Hall",
+      "asset": "modular/buildings/benjamin_harrison_hall.blend",
+      "asset_sha256": "4b1c1e6a1787e4cbd9a4d5714e137df5007648d95e9fcc1c01446bf2600cb41e",
+      "collection": "Asset_benjamin_harrison_hall",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1110.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -260.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -1148.5,
+          -1065.3597
+        ],
+        [
+          -309.5406,
+          -210.8194
+        ],
+        [
+          -0.06,
+          26.08
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 32,
+      "reference": "Purdue GIS 86",
+      "nearest_boundary_samples": [
+        [
+          0.957,
+          86,
+          "HARR",
+          0.1
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676824.43352512,4927725.590614351,-9676467.116267705,4928082.907871765&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_6.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": null,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 196,
+      "name": "Faith West Community Center",
+      "asset": "modular/buildings/faith_west_community_center_84aa829.blend",
+      "asset_sha256": "30b62d9e1053668f50f5a68226eda3dd1eb43f828c35a9499706daaf8c16cdf9",
+      "collection": "Asset_faith_west_community_center_84aa829",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -701.7141,
+          -634.425
+        ],
+        [
+          2139.6301,
+          2225.8584
+        ],
+        [
+          0.0,
+          15.88
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 136,
+      "reference": "Esri aerial only",
+      "nearest_boundary_samples": [],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676156.33231744,4931031.071362693,-9675975.091966456,4931212.311713679&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_6.jpg",
+      "notes": "Local terrain pad beyond the base terrain.",
+      "asphalt_check": {
+        "distance_to_asphalt_m": null,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 198,
+      "name": "Redeemer Lutheran Church",
+      "asset": "modular/buildings/redeemer_lutheran_church_2e5ce2f.blend",
+      "asset_sha256": "1e6d602efffcf818c9ae87fa31acad48f14c7a40db8dfa0f26b3b275d2641c97",
+      "collection": "Asset_redeemer_lutheran_church_2e5ce2f",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -25.9706,
+          7.2947
+        ],
+        [
+          2065.1077,
+          2112.9084
+        ],
+        [
+          -0.0247,
+          8.1759
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 26,
+      "reference": "Esri aerial only",
+      "nearest_boundary_samples": [],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675251.318970619,4930947.9728400195,-9675150.848293992,4931048.4435166465&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_6.jpg",
+      "notes": "Local terrain pad beyond the base terrain.",
+      "asphalt_check": {
+        "distance_to_asphalt_m": null,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 201,
+      "name": "3rd and West",
+      "asset": "modular/buildings/massing_3rd_and_west_ffa3d05.blend",
+      "asset_sha256": "d54faf4cd849ca0769303e12f7ad813bd6be285f69ca8b392aef47e9ede83521",
+      "collection": "Asset_massing_3rd_and_west_ffa3d05",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -1427.5,
+          -1297.5
+        ],
+        [
+          -113.5,
+          -3.5
+        ],
+        [
+          -0.18,
+          20.95
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.0199,
+        -0.02,
+        -0.02
+      ],
+      "objects": 30,
+      "reference": "Purdue GIS 945",
+      "nearest_boundary_samples": [
+        [
+          0.335,
+          945,
+          "3WST",
+          1.69
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9677092.459944196,4928054.838370996,-9676863.10277307,4928284.195542121&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_6.jpg",
+      "notes": "Imagery predates construction. Used the Purdue outline.",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 5.592,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 203,
+      "name": "Alpha Gamma Delta",
+      "asset": "modular/buildings/massing_house_301841608_d56a4c4.blend",
+      "asset_sha256": "ffcee6f674a36be9f1720c0ef33aa0ed96d9ff1b00c9958cf35a7f853e4ad643",
+      "collection": "Asset_massing_house_301841608_d56a4c4",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -920.5463,
+          -835.8131
+        ],
+        [
+          847.3315,
+          931.5226
+        ],
+        [
+          -0.07,
+          10.76
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 37,
+      "reference": "Purdue GIS 613",
+      "nearest_boundary_samples": [
+        [
+          0.96,
+          613,
+          "SOAGD",
+          0.0
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676424.978887528,4929334.59397702,-9676258.012152404,4929501.560712145&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_6.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 2.815,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 205,
+      "name": "Crosswalk Commons",
+      "asset": "modular/buildings/massing_crosswalk_commons_7c01ecd.blend",
+      "asset_sha256": "28856bb75d6a3314e7ceacde3b54891782778ffe93a4c63ce0bf160bb03a9996",
+      "collection": "Asset_massing_crosswalk_commons_7c01ecd",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -869.7668,
+          -790.0933
+        ],
+        [
+          776.4336,
+          836.3619
+        ],
+        [
+          -0.02,
+          14.35
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 39,
+      "reference": "Esri aerial only",
+      "nearest_boundary_samples": [],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676349.292823775,4929233.938155072,-9676211.368885828,4929371.86209302&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_6.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": null,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 208,
+      "name": "Convergence Center for Innovation and Collaboration",
+      "asset": "modular/buildings/convergence_center.blend",
+      "asset_sha256": "5fd681c7b63f6aa06d25603db4a827fd7b276d12f89fec9c9f1a3b988533eb25",
+      "collection": "Asset_convergence_center",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1131.6986083984375
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -405.5249938964844
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -1152.0986,
+          -1108.0486
+        ],
+        [
+          -457.025,
+          -361.125
+        ],
+        [
+          0.0,
+          23.45
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 89,
+      "reference": "Purdue GIS 935",
+      "nearest_boundary_samples": [
+        [
+          1.0,
+          935,
+          "CONV",
+          0.46
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676775.040178832,4927611.82080425,-9676573.471208327,4927813.389774756&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_6.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 3.904,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 214,
+      "name": "Alpha Omicron Pi",
+      "asset": "modular/buildings/house_970455277_a3fb72a.blend",
+      "asset_sha256": "4a56342281c7de5fcfee0eb1e83d4a2cd94fac2baa63ec5f2e0626680800efea",
+      "collection": "Asset_house_970455277_a3fb72a",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          307.5021057128906
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -753.3722534179688
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          294.2721,
+          324.7021
+        ],
+        [
+          -772.6722,
+          -735.9042
+        ],
+        [
+          -0.03,
+          15.57
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 71,
+      "reference": "Purdue GIS 919",
+      "nearest_boundary_samples": [
+        [
+          0.154,
+          919,
+          "PR88",
+          1.91
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9674831.188547458,4927208.557090627,-9674739.23190033,4927300.513737755&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_6.jpg",
+      "notes": "Chapter confirms 242 S Grant St.",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 1.284,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 215,
+      "name": "Delta Upsilon",
+      "asset": "modular/buildings/massing_house_301841256_1cc7641.blend",
+      "asset_sha256": "d466e8662f308261343a87ce862cdd99b2513b71dad6463e4dc336e1c043134a",
+      "collection": "Asset_massing_house_301841256_1cc7641",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1057.4217529296875
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          496.56353759765625
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -1085.4218,
+          -1029.103
+        ],
+        [
+          480.1635,
+          513.1635
+        ],
+        [
+          -0.0105,
+          14.73
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 46,
+      "reference": "Purdue GIS 606",
+      "nearest_boundary_samples": [
+        [
+          1.0,
+          606,
+          "SODU",
+          0.0
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676628.293839606,4928849.107406233,-9676525.23118711,4928952.170058726&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_6.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 4.671,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 218,
+      "name": "Phi Kappa Psi / Indiana Delta",
+      "asset": "modular/buildings/phi_kappa_psi_fid856.blend",
+      "asset_sha256": "3b0587d228503efdbf307832879c401865a8d3723de206ed929471640f3f2815",
+      "collection": "Asset_phi_kappa_psi_fid856",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1116.7529296875
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          605.2378540039062
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -1136.1248,
+          -1098.2085
+        ],
+        [
+          589.8576,
+          621.1397
+        ],
+        [
+          0.0,
+          17.69
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 35,
+      "reference": "Purdue GIS 795",
+      "nearest_boundary_samples": [
+        [
+          1.0,
+          795,
+          "SOFKT",
+          0.0
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676700.616852831,4928997.792119013,-9676608.660205703,4929089.748766141&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_6.jpg",
+      "notes": "Chapter confirms 1307 Tower Dr despite the old GIS tenant label.",
+      "asphalt_check": {
+        "distance_to_asphalt_m": null,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 863,
+      "name": "Purdue Softball Clubhouse",
+      "asset": "modular/buildings/purdue_softball_clubhouse.blend",
+      "asset_sha256": "b13d3842a065f0cd2c4f5862b7bd07c03bc3760234cc0efe0d100b714263b3e4",
+      "collection": "Asset_purdue_softball_clubhouse",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -2223.361083984375
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1020.63232421875
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -2256.3301,
+          -2190.3928
+        ],
+        [
+          1012.129,
+          1029.1542
+        ],
+        [
+          0.0,
+          8.715
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 49,
+      "reference": "Purdue GIS 863",
+      "nearest_boundary_samples": [
+        [
+          0.988,
+          863,
+          "SBCH",
+          0.05
+        ],
+        [
+          0.173,
+          865,
+          "SBPB",
+          28.6
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9678173.323221916,4929521.223663316,-9678036.224374125,4929658.322511108&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_6.jpg",
+      "notes": "Local terrain pad beyond the base terrain.",
+      "asphalt_check": {
+        "distance_to_asphalt_m": null,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 814,
+      "name": "Purdue Baseball Clubhouse",
+      "asset": "modular/buildings/purdue_baseball_clubhouse.blend",
+      "asset_sha256": "93f84828eba36786aa83a0895f35d4b43868dfab5654d4a29464ef62f261630f",
+      "collection": "Asset_purdue_baseball_clubhouse",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -2400.6435546875
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1185.5299072265625
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -2412.6638,
+          -2388.6213
+        ],
+        [
+          1150.9863,
+          1220.076
+        ],
+        [
+          0.0,
+          8.715
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 51,
+      "reference": "Purdue GIS 814",
+      "nearest_boundary_samples": [
+        [
+          0.972,
+          814,
+          "BBCH",
+          0.05
+        ],
+        [
+          0.033,
+          813,
+          "BBPB",
+          67.17
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9678412.37646067,4929738.764855132,-9678268.825100863,4929882.316214937&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_6.jpg",
+      "notes": "Local terrain pad beyond the base terrain.",
+      "asphalt_check": {
+        "distance_to_asphalt_m": null,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 691,
+      "name": "David and Bonnie Brunner Small Animal Hospital",
+      "asset": "modular/buildings/purdue_brunner_small_animal_hospital.blend",
+      "asset_sha256": "b0f151bcdb46f04ae2a3104c33ef5904f2786af3b0183dfb1f83055266870959",
+      "collection": "Asset_purdue_brunner_small_animal_hospital",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          21.35589027404785
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -872.32568359375
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          -22.2753,
+          64.9066
+        ],
+        [
+          -929.6276,
+          -815.2944
+        ],
+        [
+          0.0,
+          11.59
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 31,
+      "reference": "Purdue GIS 691",
+      "nearest_boundary_samples": [
+        [
+          0.854,
+          691,
+          "BRUN",
+          0.14
+        ],
+        [
+          0.129,
+          689,
+          "BREQ",
+          34.34
+        ],
+        [
+          0.011,
+          496,
+          "LYNN",
+          77.38
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675273.49552945,4926985.069074738,-9675048.20200672,4927210.36259747&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_6.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 2.176,
+        "section_on_asphalt_m": 0.0
+      }
+    },
+    {
+      "key": 689,
+      "name": "David and Bonnie Brunner Equine Hospital",
+      "asset": "modular/buildings/purdue_brunner_equine_hospital.blend",
+      "asset_sha256": "799922dec10e74fdb1917a8e20634cd846cf5c31978b15d3af57c4081a590824",
+      "collection": "Asset_purdue_brunner_equine_hospital",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          64.56742095947266
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -953.724853515625
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_bounds_m": [
+        [
+          2.282,
+          126.8575
+        ],
+        [
+          -999.2512,
+          -908.2386
+        ],
+        [
+          0.0,
+          9.47
+        ]
+      ],
+      "ground_z_samples_m": [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "objects": 27,
+      "reference": "Purdue GIS 689",
+      "nearest_boundary_samples": [
+        [
+          1.0,
+          689,
+          "BREQ",
+          0.13
+        ],
+        [
+          0.166,
+          691,
+          "BRUN",
+          31.42
+        ]
+      ],
+      "imagery_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675236.15874362,4926864.165801364,-9674976.520148735,4927123.804396248&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "overlay": "overlay_6.jpg",
+      "notes": "",
+      "asphalt_check": {
+        "distance_to_asphalt_m": 5.553,
+        "section_on_asphalt_m": 0.0
+      }
+    }
+  ]
+}

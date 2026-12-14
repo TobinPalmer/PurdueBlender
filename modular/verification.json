@@ -1,15 +1,14 @@
 {
   "status": "PASS",
-  "date": "2026-12-11",
-  "blender_version": "5.3.0",
-  "master_blend_sha256": "aee8445996f09f945210c3148e39f4960f0d59aee6d6b15a06d18dd95987ca5e",
-  "asset_count": 1994,
-  "building_count": 1993,
-  "detailed_asset_count": 113,
-  "master_placement_markers": 113,
-  "library_count": 856,
+  "date": "2026-12-14",
+  "blender_version": "5.3.1",
+  "master_blend_sha256": "de6e1b5383751d1692effd2df372270f611f941256a28c6c3037a19a7d9483c7",
+  "asset_count": 1998,
+  "building_count": 1997,
+  "detailed_asset_count": 117,
+  "master_placement_markers": 117,
+  "library_count": 847,
   "missing_library_count": 0,
-  "verified_10_of_10_integrated_count": 176,
   "site_realism_modules_linked": 18,
   "site_realism_collections": [
     "Site_00_Terrain_Wabash",
@@ -58,7 +57,7 @@
       "file": "site/roads/roads_parking_service.blend",
       "collection": "Roads_Parking_Service",
       "group_collection": "Site_01_Roads_Corridors",
-      "sha256": "3ac3de5469ecf0ed3b040b3490a4ecb086eb05837f32e5e5af11fc3eac8aa31a"
+      "sha256": "c234923cf26c47824ee609f3abd64fdefc9a397f28de3e63999e32444e0d6c0f"
     },
     {
       "module_id": "precinct_centennial_walc",
@@ -154,22 +153,11 @@
   },
   "errors": [],
   "positional_review": {
-    "status": "PASS",
-    "model": "GPT-6.1 Terra (medium)",
-    "building_count": 35,
-    "reviewed_building_count": 35,
-    "verified_building_count": 35,
-    "accuracy_scope": "Placement in the campus coordinate frame, checked against measured model geometry and available map sources.",
-    "independent_review_groups": [
-      "a",
-      "b",
-      "c",
-      "d",
-      "supplement-a",
-      "supplement-d",
-      "supplement-222",
-      "supplement-226"
-    ],
-    "integration_audit": "audit/master_integration_10_of_10_2026-12-11.json"
+    "scope": "Both official scores strictly above 9",
+    "building_count": 90,
+    "integration_audit": "audit/master_above_9/results.json",
+    "clearance_exceptions": [
+      "ross_ade: east embankment projects onto asphalt"
+    ]
   }
 }
