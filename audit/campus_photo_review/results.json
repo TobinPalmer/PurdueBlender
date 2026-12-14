@@ -2600,21 +2600,31 @@
   "modular/buildings/hi_vine_dbdf0c5.blend": {
     "rank": 125,
     "name": "Hi Vine",
-    "asset_sha256": "3e0a3c86d83a39499b892a9ea41a79213e115916628616fa8355255e2acdbecd",
-    "exterior": 8.6,
-    "interior": 7.3,
+    "asset_sha256": "95ff8203b76a93126374c9e14f07bc254af2569eb2f758e6aea6fe34571f40eb",
+    "exterior": 9.2,
+    "interior": 9.2,
     "status": "official",
-    "finding": "The corner glazing is less distinct than in street views. Sparse tables leave retail and living areas unresolved.",
+    "finding": "The Vine Street corner now carries slender capped mullions and transoms around both glazed faces. The close view shows the Java House fascia and 302 numerals beneath the tower. The west retail bays alternate with recessed balconies as in the street photos. The rear parking wall remains plain. The café now has point-of-sale screens and individual table settings. Views through the two residential levels show an open kitchen, furnished bedroom, study desk and lounge. The bottle shop has separate stocked aisles. The residential corridor has less finish variation. Weida documents multiple apartment types. Cabinet finishes, countertop items and café furniture arrangements are representative. The retail signs reflect the reference period.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/hi_vine_dbdf0c5/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/hi_vine_dbdf0c5/)",
     "views": [
-      "audit/campus_photo_review/views/125.jpg"
+      "audit/campus_photo_review/revisions/125/95ff8203b76a/views_1.jpg",
+      "audit/campus_photo_review/revisions/125/95ff8203b76a/views_2.jpg",
+      "audit/campus_photo_review/revisions/125/95ff8203b76a/views_3.jpg",
+      "audit/campus_photo_review/revisions/125/95ff8203b76a/views_4.jpg",
+      "audit/campus_photo_review/revisions/125/95ff8203b76a/section.jpg"
     ],
     "references": [
       "audit/hi_vine_dbdf0c5/second_pass/sources/weida_hivine_exterior_sign.jpg",
       "audit/hi_vine_dbdf0c5/second_pass/sources/weida_hivine_promo.png",
       "audit/hi_vine_dbdf0c5/second_pass/sources/sv_01_sw_corner.jpg",
-      "audit/hi_vine_dbdf0c5/sources/world_imagery_hi_vine_2026-10-26.jpg"
-    ]
+      "audit/hi_vine_dbdf0c5/sources/world_imagery_hi_vine_2026-10-26.jpg",
+      "audit/hi_vine_dbdf0c5/second_pass/sources/esri_z19_aerial_hivine.jpg",
+      "audit/hi_vine_dbdf0c5/second_pass/sources/sv_06_west_north_vine.jpg",
+      "audit/hi_vine_dbdf0c5/second_pass/sources/sv_07_nw_corner.jpg",
+      "https://www.weidaapartments.com/properties",
+      "https://www.weidaapartments.com/hi-vine-apartments"
+    ],
+    "report": "audit/campus_photo_review/revisions/125/95ff8203b76a/README.md"
   },
   "modular/buildings/massing_house_301840865_cbf7de2.blend": {
     "rank": 126,
@@ -3360,21 +3370,26 @@
   "modular/buildings/meredith_hall_4bb4188.blend": {
     "rank": 164,
     "name": "Virginia C. Meredith Residence Hall",
-    "asset_sha256": "fd7fdbe79dbe2ea626c4f0e79fb7637196bee78eecb4a044c18d1a65a2815177",
-    "exterior": 8.6,
-    "interior": 7.3,
+    "asset_sha256": "e63f847f3f45cdd6dcf3a8b137f362b3a56f36f652f23e890bad6872e768b91c",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Branching wings read clearly. Open seating areas do not establish the documented timber desks and bedroom storage.",
+    "finding": "The porch close-up resolves the lettering, glazed vestibule, chairs and limestone pier caps. The opposite wing views show the continuous pale floor bands and grouped window divisions. Roof vents and rear trim have less detail. The southwest double now shows two timber desks with raised shelves, display space and storage beside the beds. The double-loaded corridor, lobby mail slots, fireplace lounge and dining room are visible separately. Window treatments and closet fittings are simpler than the Purdue room photos. The sampled double places the beds on opposite walls. Purdue shows several arrangements, including side-by-side desks. The personal effects are illustrative and the photographs provide stronger evidence for bedrooms than for common rooms.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/meredith_hall_4bb4188/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/meredith_hall_4bb4188/)",
     "views": [
-      "audit/campus_photo_review/views/164.jpg"
+      "audit/campus_photo_review/revisions/164/e63f847f3f45/views_1.jpg",
+      "audit/campus_photo_review/revisions/164/e63f847f3f45/views_2.jpg",
+      "audit/campus_photo_review/revisions/164/e63f847f3f45/views_3.jpg",
+      "audit/campus_photo_review/revisions/164/e63f847f3f45/views_4.jpg",
+      "audit/campus_photo_review/revisions/164/e63f847f3f45/section.jpg"
     ],
     "references": [
       "https://www.housing.purdue.edu/images/_gallery/meredith-room-shots/ur-reshallrooms-meredith-summer2021-ks-4-640x360.jpg",
       "https://www.housing.purdue.edu/images/_gallery/meredith-room-shots/ur-reshallrooms-meredith-summer2021-ks-3-640x360.jpg",
       "https://www.housing.purdue.edu/images/_gallery/meredith-room-shots/ur-reshallrooms-meredith-summer2021-ks-2-640x360.jpg",
       "https://www.housing.purdue.edu/images/_gallery/meredith-room-shots/ur-reshallrooms-meredith-summer2021-ks-1-640x360.jpg"
-    ]
+    ],
+    "report": "audit/campus_photo_review/revisions/164/e63f847f3f45/README.md"
   },
   "modular/buildings/massing_earhart_hall_0f14209.blend": {
     "rank": 165,

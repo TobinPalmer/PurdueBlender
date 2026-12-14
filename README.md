@@ -29,14 +29,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**28 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
+**30 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
 
 | Owner | Buildings | Graded | Both > 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
-| Tobin | 143 | 143 | 14 | 129 |
+| Tobin | 143 | 143 | 15 | 128 |
 | Rossen | 41 | 41 | 9 | 32 |
-| Tobin Mac | 48 | 48 | 5 | 43 |
-| All buildings | 232 | 232 | 28 | 204 |
+| Tobin Mac | 48 | 48 | 6 | 42 |
+| All buildings | 232 | 232 | 30 | 202 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -168,7 +168,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 122 | [Cary Quadrangle West (CQW)](modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend) | Tobin | [9.1/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-122) · official |
 | 123 | [Wiley Hall](modular/buildings/wiley_hall.blend) | Tobin | [9.7/10 ext · 9.2/10 int](audit/campus_photo_review/README.md#rank-123) · official |
 | 124 | [Von’s Shops](modular/buildings/massing_von_s_d207e41.blend) | Tobin | [9.0/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-124) · official |
-| 125 | [Hi Vine](modular/buildings/hi_vine_dbdf0c5.blend) | Tobin | [8.6/10 ext · 7.3/10 int](audit/campus_photo_review/README.md#rank-125) · official |
+| 125 | [Hi Vine](modular/buildings/hi_vine_dbdf0c5.blend) | Tobin | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/125/95ff8203b76a/README.md) · official |
 | 126 | [Kappa Alpha Theta](modular/buildings/massing_house_301840865_cbf7de2.blend) | Tobin | [8.9/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-126) · official |
 | 127 | [Phi Gamma Delta](modular/buildings/house_301837281_58ead22.blend) | Tobin | [8.7/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-127) · official |
 | 128 | [Krach Leadership Center](modular/buildings/krach_leadership_center.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-128) · official |
@@ -207,7 +207,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 161 | [Animal Holding Facility](modular/buildings/massing_animal_holding_facility_4733f46.blend) | Tobin | [8.0/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-161) · official |
 | 162 | [Smalley Center](modular/buildings/smalley_center_1902608.blend) | Tobin Mac | [8.1/10 ext · 7.9/10 int](audit/campus_photo_review/README.md#rank-162) · official |
 | 163 | [First Street Towers, East (FSTE)](modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend) | Tobin | [9.0/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-163) · official |
-| 164 | [Virginia C. Meredith Residence Hall](modular/buildings/meredith_hall_4bb4188.blend) | Tobin Mac | [8.6/10 ext · 7.3/10 int](audit/campus_photo_review/README.md#rank-164) · official |
+| 164 | [Virginia C. Meredith Residence Hall](modular/buildings/meredith_hall_4bb4188.blend) | Tobin Mac | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/164/e63f847f3f45/README.md) · official |
 | 165 | [Earhart Hall](modular/buildings/massing_earhart_hall_0f14209.blend) | Tobin | [9.4/10 ext · 7.7/10 int](audit/campus_photo_review/README.md#rank-165) · official |
 | 166 | [Birck Nanotechnology Center](modular/buildings/birck_nanotechnology_center.blend) | Tobin Mac | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/166/d361c8bfd47f/README.md) · official |
 | 167 | [Turf Recreation Exercise Center (TREC)](modular/buildings/massing_turf_recreation_exercise_center_9622f45.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-167) · official |
@@ -288,7 +288,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.blend) is assigned solely to **Tobin** (232 / 232) to verify exact XY placement, heading/rotation, ground elevation (`Z = 0`), and clean clearance from adjacent roads and buildings. Placement metadata is sourced from [`modular/manifest.json`](modular/manifest.json). Mark each row `Verified` (with brief notes) once checked in `purdue_campus_master.blend`, then run `python3 scripts/update_readme_10_of_10.py`.
 
 <!-- alignment-progress:start -->
-**Last updated:** 2026-12-13 — **81 / 232 building positions verified in `purdue_campus_master.blend` (151 remaining; Tobin-only).**
+**Last updated:** 2026-12-14 — **81 / 232 building positions verified in `purdue_campus_master.blend` (151 remaining; Tobin-only).**
 
 | Scope | Total buildings | Position verified | Remaining to verify | Complete |
 | --- | ---: | ---: | ---: | ---: |

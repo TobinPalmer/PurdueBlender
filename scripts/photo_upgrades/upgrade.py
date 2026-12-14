@@ -1017,6 +1017,101 @@ elif rank == "130":
     journal(-7.57, -10.04, 2.15, "navy", 15)
     journal(-7.58, -10.03, 2.18, "gold", 8)
     journal(-6.34, -10.31, 2.15, "rust", -16)
+elif rank == "125":
+    # The corner glazing wraps around two unequal spans above Java House.
+    for level in range(5):
+        z=4.16+3.10*level
+        for x,y,length,rotation in [(488.38,-169.76,5.56,0),(488.12,-164.33,5.17,-90)]:
+            frame(x,y,rotation)
+            for j in range(1,5):
+                box(j*length/5,-.054,z+1.33,.046,.114,2.66,"coal")
+                box(j*length/5,-.116,z+1.33,.031,.014,2.66,"steel")
+            box(length/2,-.055,z+2.14,length,.115,.056,"steel")
+            box(length/2,-.071,z+.014,length,.16,.044,"steel")
+    frame()
+    def cup(x,y,z):
+        for dz,r,h,mat in ((.053,.041,.106,"paper"),(.054,.042,.043,"oak"),(.111,.046,.012,"coal")):
+            box(x,y,z+dz,2*r,2*r,h,mat,radius=.011)
+    for x in (489.6,492.4):
+        for y in (-165.4,-167.8):
+            cup(x-.178,y+.06,.82)
+            box(x+.194,y,.83,.105,.142,.02,"walnut",radius=.006)
+            box(x+.194,y,.917,.092,.008,.17,"cream")
+            for k in range(4):
+                box(x+.194,y-.005,.97-.017*k,.064,.004,.005,"rust")
+    for side in (-1,1):
+        x=491.5+side*1.08
+        box(x,-162.76,1.087,.255,.227,.034,"coal",radius=.015)
+        box(x,-162.73,1.18,.035,.061,.18,"steel")
+        box(x,-162.73,1.32,.338,.045,.212,"coal",radius=.011)
+        box(x,-162.755,1.32,.31,.008,.188,"teal")
+    # Outfit the apartment coffee tables, desk surfaces and stone worktops.
+    for o in collection.all_objects:
+        if o.name != "HV_Int_Apartments_SkyLounge":
+            continue
+        for f in o.data.polygons:
+            if f.normal.z<.99:
+                continue
+            x,y,z=o.matrix_world@f.center
+            mat=o.data.materials[f.material_index].name
+            if mat=="HV_Wood_Oak" and .70<f.area<.73:
+                journal(x+.19,y,z,"teal",-11)
+                cup(x-.27,y+.06,z)
+            if mat=="HV_Granite_Dark" and .42<f.area<.49:
+                box(x,y,z+.013,.33,.231,.026,"oak",radius=.012)
+                for j,col in enumerate(("cream","teal","navy")):
+                    box(x+.103*(j-1),y,z+.1,.088,.088,.148,col,radius=.014)
+                    box(x+.103*(j-1),y,z+.182,.094,.094,.016,"walnut",radius=.006)
+    journal(490.72,-166.85,4.55,"rust",19)
+    journal(490.71,-166.85,4.58,"navy",6)
+    cup(490.79,-166.18,4.55)
+elif rank == "164":
+    # Use the existing monitor feet to identify the back of each desk,
+    # including mirrored doubles on the four diagonal wings.
+    from mathutils.kdtree import KDTree
+    for o in collection.all_objects:
+        if not o.name.startswith("MRDH_Furnishings_F"):
+            continue
+        desks, feet = [], []
+        for f in o.data.polygons:
+            if f.normal.z < .99:
+                continue
+            mat=o.data.materials[f.material_index].name
+            if mat=="MRDH_Oak" and abs(f.area-.6048)<.001:
+                desks.append(o.matrix_world@f.center)
+            if mat=="MRDH_DarkBronze" and abs(f.area-.0216)<.0002:
+                feet.append(o.matrix_world@f.center)
+        if not feet:
+            continue
+        tree=KDTree(len(feet))
+        for j,p in enumerate(feet):
+            tree.insert(p,j)
+        tree.balance()
+        for j,p in enumerate(desks):
+            foot,_,distance=tree.find(p)
+            if not .097<distance<.106:
+                continue
+            z=p.z
+            frame(p.x,p.y,math.degrees(math.atan2(foot.y-p.y,foot.x-p.x))-90)
+            for x in (-.539,.539):
+                box(x,.112,z+.328,.03,.31,.656,"oak")
+            box(0,.241,z+.34,1.05,.025,.677,"oak")
+            box(0,.11,z+.494,1.06,.296,.028,"oak")
+            box(0,.215,z+.557,1.05,.025,.095,"walnut")
+            for k in range(3+j%4):
+                h=.18+.016*((k+j)%4)
+                box(-.476+.048*k,.078,z+.508+h/2,.045,.148,h,
+                    ("rust","teal","cream","navy")[(k+j)%4])
+            box(.286,.102,z+.628,.195,.045,.24,"walnut")
+            box(.286,.077,z+.628,.166,.009,.21,"cream")
+            box(.286,.071,z+.633,.142,.008,.169,"sky")
+    frame(-836.893,-121.121,.14)
+    for y in (-2.55,2.55):
+        for z in (.556,3.475):
+            box(0,y,z,.493,.493,.071,"cream",radius=.008)
+        for j in range(1,6):
+            box(0,y,.52+j*.505,.444,.444,.012,"steel")
+    box(-.645,0,3.664,.035,12.73,.036,"coal")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
