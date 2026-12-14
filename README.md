@@ -29,14 +29,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**67 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
+**68 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
 
 | Owner | Buildings | Graded | Both > 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
 | Tobin | 143 | 143 | 46 | 97 |
 | Rossen | 41 | 41 | 10 | 31 |
-| Tobin Mac | 48 | 48 | 11 | 37 |
-| All buildings | 232 | 232 | 67 | 165 |
+| Tobin Mac | 48 | 48 | 12 | 36 |
+| All buildings | 232 | 232 | 68 | 164 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -87,7 +87,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 41 | [Marriott Hall](modular/buildings/marriot_hall_7cd3eb5.blend) | Tobin | [8.8/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-41) · official |
 | 42 | [Purdue Graduate Student Center](modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend) | Rossen | [8.2/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-42) · official |
 | 43 | [Student Health Center (PUSH)](modular/buildings/student_health_center_push_1200c3b.blend) | Tobin | [8.7/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-43) · official |
-| 44 | [Ralph & Bettye Bailey Hall (BALY)](modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend) | Rossen | [8.6/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-44) · official |
+| 44 | [Ralph & Bettye Bailey Hall (BALY)](modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend) | Rossen | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/44/9931d8663f18/README.md) · official |
 | 45 | [Krannert Building](modular/buildings/krannert_building.blend) | Tobin | [9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/45/667f1c7a28fd/README.md) · official |
 | 46 | [Triangle](modular/buildings/massing_triangle_fraternity_8477ad9.blend) | Rossen | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-46) · official |
 | 47 | [St. Thomas Aquinas Center](modular/buildings/st_thomas_aquinas_5535390.blend) | Tobin | [8.9/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-47) · official |
@@ -101,12 +101,12 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 55 | [Phi Delta Theta](modular/buildings/phi_delta_theta_258cddd.blend) | Tobin | [8.9/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-55) · official |
 | 56 | [Purdue Lutheran Ministry](modular/buildings/massing_purdue_lutheran_ministry_5425b3c.blend) | Rossen | [9.0/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-56) · official |
 | 57 | [Delta Sigma Phi](modular/buildings/house_860826641_2c90f97.blend) | Tobin | [8.8/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-57) · official |
-| 58 | [The Church of Jesus Christ of Latter-day Saints Institute of Religion](modular/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451.blend) | Rossen | [8.4/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-58) · official |
+| 58 | [The Church of Jesus Christ of Latter-day Saints Institute of Religion](modular/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451.blend) | Rossen | [8.6/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/58/a5b34af5a56a/README.md) · official |
 | 59 | [Lilly Hall of Life Sciences](modular/buildings/lilly_hall_e7fc13e.blend) | Tobin | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/59/dd9e5ab460cf/README.md) · official |
 | 60 | [Twin Pines Cooperative](modular/buildings/massing_twin_pines_cooperative_8f606f9.blend) | Rossen | [8.8/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-60) · official |
 | 61 | [Hillel](modular/buildings/hillel_36d2ba1.blend) | Tobin | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/61/201209fed9cc/README.md) · official |
 | 62 | [Kappa Delta](modular/buildings/kappa_delta.blend) | Rossen | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/62/bd284c7e2f6b/README.md) · official |
-| 63 | [Telecommunications Building (TEL)](modular/buildings/telecommunications_building_tel_8dfaccf.blend) | Tobin | [8.4/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-63) · official |
+| 63 | [Telecommunications Building (TEL)](modular/buildings/telecommunications_building_tel_8dfaccf.blend) | Tobin | [9.1/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/63/e7eedc837991/README.md) · official |
 | 64 | [Glenwood Cooperative](modular/buildings/massing_house_301841249_f827941.blend) | Rossen | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-64) · official |
 | 65 | [Hansen Life Sciences](modular/buildings/hansen_life_sciences.blend) | Tobin | [9.3/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-65) · official |
 | 66 | [The Moosehead Lounge](modular/buildings/massing_the_moosehead_lounge_f81529e.blend) | Rossen | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/66/443ac8515f5f/README.md) · official |
@@ -119,7 +119,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 73 | [Cary Quadrangle East (CQE)](modular/buildings/cary_quadrangle_east_cqe_230c813.blend) | Tobin | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/73/0421a6c2b483/README.md) · official |
 | 74 | [Alpha Kappa Lambda](modular/buildings/massing_alpha_kappa_lambda_88dda6c.blend) | Rossen | [8.8/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-74) · official |
 | 75 | [Chi Omega](modular/buildings/chi_omega_a9eb08d.blend) | Tobin | [9.0/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-75) · official |
-| 76 | [Delta Gamma](modular/buildings/massing_house_301840872_582df9d.blend) | Rossen | [8.7/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-76) · official |
+| 76 | [Delta Gamma](modular/buildings/massing_house_301840872_582df9d.blend) | Rossen | [8.8/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/76/0b2b763bc84e/README.md) · official |
 | 77 | [Mackey Arena](modular/buildings/mackey_arena.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-77) · official |
 | 78 | [Roy L. Whistler Hall of Agricultural Research (WSLR)](modular/buildings/massing_whistler_hall_6f6bf8d.blend) | Tobin | [8.7/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-78) · official |
 | 79 | [University Street Parking Garage](modular/buildings/university_street_parking_garage_pgu_be81bec.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/79/64b53c572922/README.md) · official |
@@ -201,7 +201,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 155 | [Veterinary Animal Isolation Building 2 (VA2)](modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend) | Tobin | [8.4/10 ext · 8.3/10 int](audit/campus_photo_review/revisions/155/4749d3d0ab08/README.md) · official |
 | 156 | [Mann Hall](modular/buildings/massing_mann_hall_2b4ebda.blend) | Tobin Mac | [9.1/10 ext · 8.7/10 int](audit/campus_photo_review/README.md#rank-156) · official |
 | 157 | [Burton D. Morgan Center for Entrepreneurship](modular/buildings/burton_morgan_center.blend) | Tobin | [9.0/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-157) · official |
-| 158 | [Unitarian Universalist Church of Tippecanoe County](modular/buildings/unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend) | Tobin Mac | [8.3/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-158) · official |
+| 158 | [Unitarian Universalist Church of Tippecanoe County](modular/buildings/unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend) | Tobin Mac | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/158/dccbf0b92ac4/README.md) · official |
 | 159 | [Purdue Police Department (TERY)](modular/buildings/massing_purdue_police_department_19f467e.blend) | Tobin | [9.0/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-159) · official |
 | 160 | [Morgan J. Burke Boilermaker Aquatic Center](modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend) | Tobin Mac | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/160/d520d881bd41/README.md) · official |
 | 161 | [Animal Holding Facility](modular/buildings/massing_animal_holding_facility_4733f46.blend) | Tobin | [8.3/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/161/d18fdaea451e/README.md) · official |
@@ -227,7 +227,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 181 | [Bob & Trudy Hull “All-American” Marching Band Complex](modular/buildings/massing_hull_all_american_marching_band_complex_665bcb7.blend) | Tobin | [8.6/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-181) · official |
 | 182 | [Phi Kappa Sigma](modular/buildings/phi_kappa_sigma_fid829.blend) | Tobin Mac | [8.9/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/182/acf745d9fe59/README.md) · official |
 | 183 | [West Lafayette Junior-Senior High School](modular/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-183) · official |
-| 184 | [Utility Plant Office Facility](modular/buildings/utility_plant_office_facility_e219ef5.blend) | Tobin Mac | [8.1/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-184) · official |
+| 184 | [Utility Plant Office Facility](modular/buildings/utility_plant_office_facility_e219ef5.blend) | Tobin Mac | [8.3/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/184/c00568366e5d/README.md) · official |
 | 185 | [Hillenbrand Hall](modular/buildings/massing_hillenbrand_hall_a71e418.blend) | Tobin | [9.4/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/185/08858f91fb51/README.md) · official |
 | 186 | [Sigma Alpha Epsilon](modular/buildings/sigma_alpha_epsilon_fid849.blend) | Tobin Mac | [8.6/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-186) · official |
 | 187 | [Kappa Delta Rho](modular/buildings/massing_house_1089876362_14ecd2c.blend) | Tobin | [9.2/10 ext · 8.7/10 int](audit/campus_photo_review/README.md#rank-187) · official |

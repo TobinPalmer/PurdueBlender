@@ -1066,22 +1066,31 @@
   "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend": {
     "rank": 44,
     "name": "Ralph & Bettye Bailey Hall (BALY)",
-    "asset_sha256": "d0b680d34bd1cafe2567611241ba6b9094933fdfacd45ca1b40188297a4a87f5",
-    "exterior": 8.6,
-    "interior": 8.1,
+    "asset_sha256": "9931d8663f185eb5f2a19265ca5cb0c725d2c20cdb38432cfe19b144940e83d0",
+    "exterior": 9.1,
+    "interior": 8.9,
     "status": "official",
-    "finding": "Brick wings read better than the tall transparent connector. Foyer exhibits are present with limited room coverage.",
+    "finding": "The full-height glass connector, tall sign panel and contrasting brick volumes align with the north photographs. The canopy edge is plainer in the model. The tour shows the curved reception station and displays. The model also distinguishes the stepped rehearsal spaces, piano groups, handbell tables and history gallery. The cafe seating and reception backdrop remain sparse. A wider upper-level comparison is needed to confirm exhibit spacing and the rehearsal room finishes.",
     "previous": "[9.06/10 ext · 9.08/10 int (solo)](audit/grade9/44.md) · [Earlier review](audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/review_r05/result.json)",
     "views": [
-      "audit/campus_photo_review/views/44alt.jpg",
-      "audit/grade9/44.jpg"
+      "audit/campus_photo_review/revisions/44/9931d8663f18/views_1.jpg",
+      "audit/campus_photo_review/revisions/44/9931d8663f18/views_2.jpg",
+      "audit/campus_photo_review/revisions/44/9931d8663f18/views_3.jpg",
+      "audit/campus_photo_review/revisions/44/9931d8663f18/views_4.jpg",
+      "audit/campus_photo_review/revisions/44/9931d8663f18/section.jpg"
     ],
     "references": [
       "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P4_purdue_lib304_north_frontal.jpg",
       "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P11_pmo_north_curtainwall_glazing_interior_hero.jpg",
       "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/D2_homography_rectified_west_and_north_schedules.jpg",
-      "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P14_tour_2018_lobby_reception_and_hazleton_stair.jpg"
-    ]
+      "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P14_tour_2018_lobby_reception_and_hazleton_stair.jpg",
+      "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P15_tour_2018_stewart_lounge_and_corridor_displays.jpg",
+      "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P1_oep_west_south_2026.jpg",
+      "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P6_lhb_structural_west_nw.jpg",
+      "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P7_pmo_staff_2026_brick_letters_closeup.jpg",
+      "research/second_pass/buildings/massing_ralph_bettye_bailey_hall_406c4db/sources/baly_exterior_oep_2026-04-02.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/44/9931d8663f18/README.md"
   },
   "modular/buildings/krannert_building.blend": {
     "rank": 45,
@@ -1345,21 +1354,29 @@
   "modular/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451.blend": {
     "rank": 58,
     "name": "The Church of Jesus Christ of Latter-day Saints Institute of Religion",
-    "asset_sha256": "1f3e5cea6c1dace56652a2cd5c3dde8c1e0a63f19a96f8bc6da1c0e623432236",
-    "exterior": 8.4,
-    "interior": 8.1,
+    "asset_sha256": "a5b34af5a56a83234a45c3be3e2f6a15293b9058f6621cbc96976a6b415174aa",
+    "exterior": 8.6,
+    "interior": 8.5,
     "status": "official",
-    "finding": "Low brick hall and glazed entry read clearly. Repeated classroom seating dominates the limited interior sample.",
+    "finding": "The low pitched roof and glazed entrance behind the approach ramp agree with the road view. Trees obscure much of the side wall. Chapel seating, piano, lectern pages, office books and the foyer distinguish the rooms. The meeting room remains dark at the rear and the present upholstery is uncertain. Older congregation photographs have limited value for current room finishes and seating counts.",
     "previous": "[9.15/10 ext · 9.17/10 int (solo)](audit/grade9/58.md) · [Earlier review](audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/review_r01/result.json)",
     "views": [
-      "audit/grade9/58.jpg"
+      "audit/campus_photo_review/revisions/58/a5b34af5a56a/views_1.jpg",
+      "audit/campus_photo_review/revisions/58/a5b34af5a56a/views_2.jpg",
+      "audit/campus_photo_review/revisions/58/a5b34af5a56a/views_3.jpg",
+      "audit/campus_photo_review/revisions/58/a5b34af5a56a/section.jpg"
     ],
     "references": [
       "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref03_sv_2023_west_oblique_v1.jpg",
       "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref12_debris_1975_1978_institute_lounge_and_sign.jpg",
       "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref09_tbird_2019_certified_survey_lots6_7.jpg",
-      "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref06_sv_2023_southwest_corner_v3_yaw45.jpg"
-    ]
+      "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref06_sv_2023_southwest_corner_v3_yaw45.jpg",
+      "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref04_sv_2023_northeast_oblique_v2_yaw202.jpg",
+      "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref13_debris_1979_1980_1981_chapel_accordion_hall.jpg",
+      "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref14_through_glazing_west_north_east_inspection.jpg",
+      "research/second_pass/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/sources/streetview_YOHVhoh0qFKfbkmSxmYq2A_yaw0.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/58/a5b34af5a56a/README.md"
   },
   "modular/buildings/lilly_hall_e7fc13e.blend": {
     "rank": 59,
@@ -1480,21 +1497,30 @@
   "modular/buildings/telecommunications_building_tel_8dfaccf.blend": {
     "rank": 63,
     "name": "Telecommunications Building (TEL)",
-    "asset_sha256": "afaddef551b5397b3c94e109c7163f91e42b962a77acbc48c448685d36d43d12",
-    "exterior": 8.4,
-    "interior": 8.1,
+    "asset_sha256": "e7eedc8379912dbf2c0a4b77f9a018dce7e26a3bdb3b2495db37bdd13bc2e170",
+    "exterior": 9.1,
+    "interior": 8.6,
     "status": "official",
-    "finding": "Brick tower is legible but the long plain wall needs checking against the glazed corner. Desk groups repeat.",
+    "finding": "The corner stair glazing, rounded masonry return and high window band agree with the street images. The long pale side is less well covered. The lobby desk, stair structure and conference table are now visible in separate views. Place settings distinguish occupied seats, though the office and kitchenette finishes are still generic. Street photography establishes the shell better than the upper floor room arrangement.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/telecommunications_building_tel_8dfaccf/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/telecommunications_building_tel_8dfaccf/)",
     "views": [
-      "audit/campus_photo_review/views/63.jpg"
+      "audit/campus_photo_review/revisions/63/e7eedc837991/views_1.jpg",
+      "audit/campus_photo_review/revisions/63/e7eedc837991/views_2.jpg",
+      "audit/campus_photo_review/revisions/63/e7eedc837991/views_3.jpg",
+      "audit/campus_photo_review/revisions/63/e7eedc837991/views_4.jpg",
+      "audit/campus_photo_review/revisions/63/e7eedc837991/section.jpg"
     ],
     "references": [
       "audit/telecommunications_building_tel_8dfaccf/second_pass/sources/sv_01_east_entry_frontal.jpg",
       "audit/telecommunications_building_tel_8dfaccf/second_pass/sources/sv_02_east_stair_tower_ne.jpg",
       "research/second_pass/buildings/telecommunications_building_tel_8dfaccf/sources/streetview/181_university_pf3ue6qhCNHOtheywQ2qJw_yaw0.jpg",
-      "audit/telecommunications_building_tel_8dfaccf/second_pass/sources/sv_03_ne_corner_2026.jpg"
-    ]
+      "audit/telecommunications_building_tel_8dfaccf/second_pass/sources/sv_03_ne_corner_2026.jpg",
+      "audit/telecommunications_building_tel_8dfaccf/second_pass/sources/sv_07_nw_corner_oblique.jpg",
+      "audit/telecommunications_building_tel_8dfaccf/second_pass/sources/sv_14_south_far_se.jpg",
+      "research/second_pass/buildings/telecommunications_building_tel_8dfaccf/sources/streetview/947_2nd_qh-w_elYAdZhQWJxN375YQ_yaw0.jpg",
+      "research/second_pass/buildings/telecommunications_building_tel_8dfaccf/sources/streetview/947_2nd_qh-w_elYAdZhQWJxN375YQ_yaw180.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/63/e7eedc837991/README.md"
   },
   "modular/buildings/massing_house_301841249_f827941.blend": {
     "rank": 64,
@@ -1790,21 +1816,30 @@
   "modular/buildings/massing_house_301840872_582df9d.blend": {
     "rank": 76,
     "name": "Delta Gamma",
-    "asset_sha256": "331ca90cfc0fc109512e54c0485bde72b366c1334fde828c0c49b1cfe80c8005",
-    "exterior": 8.7,
-    "interior": 8.1,
+    "asset_sha256": "0b2b763bc84e08ab7c7276864b1a5538262cd9d78a4b8ee1092f6c79dcc4d8c0",
+    "exterior": 8.8,
+    "interior": 8.5,
     "status": "official",
-    "finding": "Cornice and side wing are clear. Dining hall and bedroom fittings look uniform against the room montage.",
+    "finding": "The gabled frontage, cornice and projecting lettered entry are legible in the new side view. The masonry behind some west frames prevents a convincing open window. The two corrected bedroom cameras now show paired beds, lamps, nightstands and contrasting throws. The dining tables and lounge read as separate spaces. West shades cover the interior face of the infilled windows. The stair is dark. The section still shows repeated dining layouts and the west windows need structural opening work. The room montage does not establish every floor.",
     "previous": "[9.19/10 ext · 9.08/10 int (solo)](audit/grade9/76.md)",
     "views": [
-      "audit/grade9/76.jpg"
+      "audit/campus_photo_review/revisions/76/0b2b763bc84e/views_1.jpg",
+      "audit/campus_photo_review/revisions/76/0b2b763bc84e/views_2.jpg",
+      "audit/campus_photo_review/revisions/76/0b2b763bc84e/views_3.jpg",
+      "audit/campus_photo_review/revisions/76/0b2b763bc84e/views_4.jpg",
+      "audit/campus_photo_review/revisions/76/0b2b763bc84e/section.jpg"
     ],
     "references": [
       "audit/massing_house_301840872_582df9d/second_pass/sources/s04_purdue_news_2020_elevated_se_hero.jpg",
       "audit/massing_house_301840872_582df9d/second_pass/sources/s14_interior_evidence_2018_overview.jpg",
       "audit/massing_house_301840872_582df9d/second_pass/sources/s02_igio_multiyear_2005_2023_context.jpg",
-      "audit/massing_house_301840872_582df9d/second_pass/sources/s19_basement_bum_lounge_and_binder_room_2018.jpg"
-    ]
+      "audit/massing_house_301840872_582df9d/second_pass/sources/s19_basement_bum_lounge_and_binder_room_2018.jpg",
+      "audit/massing_house_301840872_582df9d/second_pass/sources/s08_panhellenic_2026_entrance_and_porch.jpg",
+      "audit/massing_house_301840872_582df9d/second_pass/sources/s11_debris_1960_1977_original_ushaped_house.jpg",
+      "audit/massing_house_301840872_582df9d/second_pass/sources/s12_debris_1972_1990_1993_2000_evolution.jpg",
+      "audit/massing_house_301840872_582df9d/second_pass/sources/s22_archival_debris_and_panhellenic_interiors.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/76/0b2b763bc84e/README.md"
   },
   "modular/buildings/mackey_arena.blend": {
     "rank": 77,
@@ -3786,18 +3821,31 @@
   "modular/buildings/unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend": {
     "rank": 158,
     "name": "Unitarian Universalist Church of Tippecanoe County",
-    "asset_sha256": "8f2e4b5aaf5045089e830fe77fc6567acc2d6c47ce454c1310345dd4aadd1446",
-    "exterior": 8.3,
-    "interior": 8.1,
+    "asset_sha256": "dccbf0b92ac4332353574cb4c04ffc78eb9eda54988b7a9ec02b82567fea90fb",
+    "exterior": 9.1,
+    "interior": 9.2,
     "status": "official",
-    "finding": "Angular sanctuary and timber roof are clear. Chair rows dominate and only one exterior view supports the comparison.",
+    "finding": "The church entrance photograph supports the new paired arch, broad sidelights and striped banner over the doors. The stone gable, stained glazing and lower wing are clear. Individual glass colors and the door divisions differ. The gallery and pulpit photographs show wooden pews, a carpeted center aisle and repeated curved timber ribs. The rebuilt nave includes book racks and the piano is on the left when seen from the gallery. The stage wall, balcony and organ treatment remain simplified. The official photographs cover several years. The banner artwork, pew count and secondary room furniture remain approximate.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/unitarian_universalist_church_of_tippecanoe_county_2a6793d/)",
     "views": [
-      "audit/campus_photo_review/views/158.jpg"
+      "audit/campus_photo_review/revisions/158/dccbf0b92ac4/views_1.jpg",
+      "audit/campus_photo_review/revisions/158/dccbf0b92ac4/views_2.jpg",
+      "audit/campus_photo_review/revisions/158/dccbf0b92ac4/views_3.jpg",
+      "audit/campus_photo_review/revisions/158/dccbf0b92ac4/views_4.jpg",
+      "audit/campus_photo_review/revisions/158/dccbf0b92ac4/views_5.jpg",
+      "audit/campus_photo_review/revisions/158/dccbf0b92ac4/section.jpg"
     ],
     "references": [
-      "audit/unitarian_universalist_church_of_tippecanoe_county_2a6793d/sources/wedding_spot_church_photo.jpg"
-    ]
+      "audit/unitarian_universalist_church_of_tippecanoe_county_2a6793d/sources/wedding_spot_church_photo.jpg",
+      "https://uuctc.org/wp-content/uploads/2019/03/sanctuary_from_gallery.png",
+      "https://uuctc.org/wp-content/uploads/2017/09/sanctuary-back.jpeg",
+      "https://uuctc.org/wp-content/uploads/2013/08/sanct-dsc_2192.jpg",
+      "https://uuctc.org/wp-content/uploads/2013/08/sanct-dsc_2189.jpg",
+      "https://uuctc.org/wp-content/uploads/2017/09/IMG_4779-e1504657398538.jpg",
+      "https://uuctc.org/wp-content/uploads/2013/08/exter-dsc_2238.jpg",
+      "https://uuctc.org/wp-content/uploads/2013/08/kitch-3-dsc_2196.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/158/dccbf0b92ac4/README.md"
   },
   "modular/buildings/massing_purdue_police_department_19f467e.blend": {
     "rank": 159,
@@ -4375,19 +4423,24 @@
   "modular/buildings/utility_plant_office_facility_e219ef5.blend": {
     "rank": 184,
     "name": "Utility Plant Office Facility",
-    "asset_sha256": "7d6b85d212d5c04a87ea0e239129d95c3277d6fa8d3017e4e00596787db9b3f6",
-    "exterior": 8.1,
-    "interior": 8.2,
+    "asset_sha256": "c00568366e5d1d63f03e8f8e1172988d0cbe7ed811241f8855b4567c022bc5b8",
+    "exterior": 8.3,
+    "interior": 8.5,
     "status": "official",
-    "finding": "The box and entrance are readable with aerial support only. Furnished conference and reception spaces lack direct confirmation.",
+    "finding": "The aerials show the rectangular footprint and flat roof. The canopy and wall cladding are legible but have limited ground-level corroboration. The meeting room, reception and break room are individually furnished. The new cups, notebooks and countertop supplies bring scale to the public spaces. Several partitions and finishes are repetitive. There is little room photography to check the color scheme or precise workstation spacing.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/utility_plant_office_facility_e219ef5/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/utility_plant_office_facility_e219ef5/)",
     "views": [
-      "finished_buildings/utility_plant_office_facility_e219ef5/"
+      "audit/campus_photo_review/revisions/184/c00568366e5d/views_1.jpg",
+      "audit/campus_photo_review/revisions/184/c00568366e5d/views_2.jpg",
+      "audit/campus_photo_review/revisions/184/c00568366e5d/views_3.jpg",
+      "audit/campus_photo_review/revisions/184/c00568366e5d/views_4.jpg",
+      "audit/campus_photo_review/revisions/184/c00568366e5d/section.jpg"
     ],
     "references": [
       "audit/utility_plant_office_facility_e219ef5/second_pass/sources/esri_closeup_clean.png",
       "audit/utility_plant_office_facility_e219ef5/second_pass/sources/esri_world_imagery_z19.png"
-    ]
+    ],
+    "report": "audit/campus_photo_review/revisions/184/c00568366e5d/README.md"
   },
   "modular/buildings/massing_hillenbrand_hall_a71e418.blend": {
     "rank": 185,

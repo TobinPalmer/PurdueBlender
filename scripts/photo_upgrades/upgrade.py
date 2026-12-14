@@ -4013,6 +4013,186 @@ elif rank=="115":
                 box(x,y-side*.091,1.205-k*.024,.201-.02*k,.002,.009,"sky")
     journal(4.5,17.57,1.02,"navy",8)
     journal(4.5,17.57,1.052,"gold",-4)
+elif rank=="44":
+    frame()
+    # Curved transaction counter and cafe seating near the rehearsal rooms.
+    box(-4.53,7.83,1.82,.315,.061,.26,"navy",36,radius=.008)
+    box(-4.55,7.858,1.857,.23,.006,.029,"gold",36)
+    journal(-3.87,8.21,1.69,"rust",12)
+    for x,y in ((-10.41,14.36),(-7.43,17.43)):
+        journal(x-.12,y,1.413,"navy",5)
+        journal(x-.12,y,1.445,"gold",-5)
+    for x,y in ((7.8,3.24),(-6.8,-2.04),(-8.36,-13.04)):
+        journal(x+.32,y,1.749,"walnut",8)
+        journal(x+.32,y,1.781,"rust",4)
+elif rank=="58":
+    frame()
+    # Music books, open lectern pages, office and classroom desks.
+    for j in range(3):
+        journal(-329.03,-275.07,1.72+j*.032,"navy" if j!=1 else "teal",4*j)
+    for side in (-1,1):
+        box(-325.15+side*.116,-275.93,1.626,.22,.292,.032,"cream")
+        for j in range(9):
+            box(-325.15+side*.116,-276.04+.026*j,1.643,.156,.005,.002,"walnut")
+    for x,y in ((-334.91,-293.4),(-334.765,-299.4),(-334.63,-304.90)):
+        journal(x+.53,y,1.137,"teal",-4)
+        journal(x+.53,y,1.169,"navy",3)
+elif rank=="63":
+    frame(-297.172124,-162.42089,-.107668)
+    # Reception literature and conference room place settings.
+    journal(26.75,8.79,1.13,"navy",90)
+    journal(26.75,8.79,1.162,"teal",94)
+    for j in range(5):
+        x=18.14+j*1.08
+        side=1 if j%2 else -1
+        journal(x,4.5+side*.51,5.05,("teal","rust","navy")[j%3],side*6)
+        box(x+.28,4.5+side*.51,5.123,.085,.09,.146,"steel",radius=.022)
+        box(x+.28,4.5+side*.51,5.206,.087,.092,.02,"coal",radius=.006)
+elif rank=="76":
+    frame()
+    # Roller shades inside the west jambs. The old sash looks into brick.
+    palette.update(shadeDG="d7c9ae")
+    for level in range(2):
+        glass=collection.all_objects[f"Fitout {level} Sash Window glass"]
+        for f in glass.data.polygons:
+            p=glass.matrix_world@f.center
+            if p.x>-401.75 or f.area<2 or f.normal.x<.95:
+                continue
+            x,y,z=p
+            box(x+.052,y,z,.025,1.377,1.746,"shadeDG",-.85)
+            for j in range(27):
+                box(x+.069,y,z-.826+j*.063,.014,1.374,.012,"cream",-.85)
+            box(x+.09,y,z+.902,.096,1.536,.085,"cream",-.85)
+    # Vary the throws in alternate sleeping bays, keeping the textile edging.
+    throws=collection.all_objects["Fitout 1 Throw Slate upholstery"]
+    for color in ("teal","rust"):
+        finish_slot(color)
+        if throws.data.materials.find("Campus finish "+color)<0:
+            throws.data.materials.append(mesh.materials[slots[color]])
+    for f in throws.data.polygons:
+        p=throws.matrix_world@f.center
+        if p.x<-390:
+            color="teal" if p.y<21 else "rust"
+            f.material_index=throws.data.materials.find("Campus finish "+color)
+    journal(-396.48,10.3,1.087,"teal",6)
+    journal(-396.48,10.3,1.119,"navy",2)
+elif rank=="158":
+    frame(360.0464,713.0101,-.75)
+    for x,y in ((3.2,5.5),(3.2,11.4),(12.3,26.85),(14.9,28.85)):
+        journal(x+.44,y,.92,"teal",8)
+        journal(x-.44,y,.92,"rust",-7)
+    for j in range(3):
+        journal(25.28,27.32,.93+j*.032,("navy","gold","teal")[j],j*5)
+    for j in range(6):
+        box(12.42+.137*j,6.64,.983,.111,.123,.176,("rust","teal","gold")[j%3],radius=.02)
+    palette.update(pewOak="ad7340",ribOak="956039",aisle="88293b",seatWine="792739")
+    sanctuary=collection.all_objects["Int_Furniture_Sanctuary"]
+    if not sanctuary.get("fixed_pews"):
+        transform=pose.inverted() @ sanctuary.matrix_world
+        chairs=bmesh.new()
+        chairs.from_mesh(sanctuary.data)
+        # The removable gallery chairs and piano bench remain in their original places.
+        remove=[]
+        for vertex in chairs.verts:
+            x,y,z=transform@vertex.co
+            if 7.2<x<24.0 and z<1.55:
+                remove.append(vertex)
+        assert len(remove)>500
+        bmesh.ops.delete(chairs,geom=remove,context='VERTS')
+        chairs.to_mesh(sanctuary.data)
+        chairs.free()
+        sanctuary.data.update()
+        assert not sanctuary.data.validate()
+        sanctuary["fixed_pews"]=True
+    for n in range(14):
+        x=8.37+1.12*n
+        for side in (-1,1):
+            y=36.90+side*3.02
+            box(x,y,.554,.524,4.06,.08,"pewOak",radius=.018)
+            box(x+.015,y,.619,.464,3.97,.056,"seatWine",radius=.016)
+            box(x-.254,y,.85,.061,4.048,.651,"pewOak",tilt=-6)
+            box(x-.29,y,1.179,.091,4.056,.05,"pewOak",radius=.017)
+            for offset in (-2.024,2.024):
+                box(x,y+offset,.676,.586,.078,1.032,"pewOak",radius=.025)
+            box(x,y,.346,.358,.078,.356,"pewOak")
+            for k in range(3):
+                u=y+(k-1)*1.17
+                box(x-.365,u,.805,.155,.812,.05,"pewOak")
+                box(x-.436,u,.864,.024,.815,.105,"pewOak")
+                for j in range(3):
+                    box(x-.354,u-.21+j*.078,.931,.108,.066,.209,
+                        ("navy","teal","gold")[(j+k+n)%3])
+    box(16.31,36.9,.17,18.97,11.91,.019,"aisle")
+    box(28.51,36.9,.615,5.433,10.59,.01,"aisle")
+    for j in range(3):
+        box(25.05+.30*j,36.9,.315+.15*j,.298,5.4,.01,"aisle")
+    # Bent timber ribs run just inside the original roof beams.
+    for x in (11.4,15,18.6,22.2,25.8,29.4):
+        for side in (-1,1):
+            points=[]
+            for j in range(13):
+                t=j/12
+                points.append((36.9+side*5.67*(1-t*t),.16+9.25*t))
+            for (a,b),(c,e) in zip(points,points[1:]):
+                finish_slot("ribOak")
+                part=bmesh.ops.create_cube(bm,size=1)["verts"]
+                matrix=(pose @ Matrix.Translation((x,(a+c)*.5,(b+e)*.5))
+                        @ Matrix.Rotation(-math.atan2(c-a,e-b),4,'X')
+                        @ Matrix.Diagonal(Vector((.192,.231,math.hypot(c-a,e-b)+.039,1))))
+                for vertex in part:
+                    vertex.co=matrix@vertex.co
+                for face in {f for v in part for f in v.link_faces}:
+                    face.material_index=slots["ribOak"]
+    # Gallery photo places the piano on the left, facing the chancel.
+    if not sanctuary.get("chancel_orientation"):
+        transform=pose.inverted() @ sanctuary.matrix_world
+        geom=bmesh.new()
+        geom.from_mesh(sanctuary.data)
+        region={v for v in geom.verts if (transform@v.co).x>24.65}
+        assert all((e.verts[0] in region)==(e.verts[1] in region) for e in geom.edges)
+        reflect=transform.inverted() @ Matrix.Translation((0,73.8,0)) @ Matrix.Diagonal(Vector((1,-1,1,1))) @ transform
+        bmesh.ops.transform(geom,matrix=reflect,verts=list(region))
+        bmesh.ops.reverse_faces(geom,faces=[f for f in geom.faces if f.verts[0] in region])
+        geom.to_mesh(sanctuary.data)
+        geom.free()
+        sanctuary.data.update()
+        assert not sanctuary.data.validate()
+        sanctuary["chancel_orientation"]=True
+    # Paired arch at the Meridian Street entrance and the dark side lights.
+    palette.update(archStone="bda78d", facadeGlass="25343e")
+    for side in (-1,1):
+        y=36.89+side*2.95
+        for k in (-1,1):
+            box(2.264,y+k*.51,1.357,.052,.968,2.264,"facadeGlass")
+        for k in (-1,0,1):
+            box(2.225,y+k*1.02,1.357,.085,.055,2.346,"archStone")
+        box(2.226,y,2.52,.083,2.098,.069,"archStone")
+        for j in range(24):
+            def foot(t):
+                return Vector((2.116,36.89+side*4.76*(1-t*t),.08+9.44*t))
+            start,end=foot(j/24),foot((j+1)/24)
+            vector=end-start
+            part=bmesh.ops.create_cube(bm,size=1)["verts"]
+            matrix=pose @ Matrix.Translation((start+end)/2) @ Matrix.Rotation(
+                -math.atan2(vector.y,vector.z),4,"X") @ Matrix.Diagonal(Vector((.313,.248,vector.length+.023,1)))
+            for vertex in part:
+                vertex.co=matrix@vertex.co
+            for face in {f for v in part for f in v.link_faces}:
+                face.material_index=slots["archStone"]
+    for j,color in enumerate(("rust","gold","moss","teal","navy")):
+        box(1.103,36.89,2.807+.122*j,.032,3.7,.122,color)
+        box(1.083,36.89,2.807+.122*j,.008,1.35+j*.236,.026,"cream")
+elif rank=="184":
+    frame(95.6748,-1064.2407,.3147)
+    for x in (2.3,5.2):
+        journal(x-.24,8.83,.96,"teal",12)
+        box(x+.24,9.04,1.035,.104,.11,.15,"steel",radius=.02)
+        box(x+.24,9.04,1.121,.11,.115,.022,"navy",radius=.007)
+    journal(14.31,9.15,1.32,"teal",90)
+    journal(14.31,9.15,1.352,"navy",93)
+    for j in range(4):
+        box(4.26+.143*j,6.52,1.19,.121,.13,.18,"cream",radius=.017)
+        box(4.26+.143*j,6.52,1.295,.125,.134,.03,"teal",radius=.006)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
