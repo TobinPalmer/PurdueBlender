@@ -4519,21 +4519,41 @@
   "modular/buildings/first_street_towers_west_fstw_b6c3bbe.blend": {
     "rank": 188,
     "name": "First Street Towers, West (FSTW)",
-    "asset_sha256": "2abcd077ef781d17bf82e5c441f53f844764f1dc2aa0690e83fe7ed67b43d267",
-    "exterior": 9.0,
-    "interior": 8.1,
+    "asset_sha256": "d2b1f0b11277f218c4240d0875d9acb4085e0a2e8f3b21ede20d3b45f8f950c3",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Central glass bay and red wings agree. Lounge and sink area are developed, with room arrangement still uncertain.",
+    "finding": "The courtyard photographs show red brick wings, a light projecting central window bay and a broad arch at the entrance. All three read clearly from both approaches. The rear trim and planting are simpler. The new checked bedding, wood desk hutch and task lamp follow the Purdue single room gallery. The lounge has blue seating and the study room has a shared table and shelving. The photographed armchairs and patterned carpet differ from the lobby sofa and tile. The housing gallery covers the towers together. Room handedness, the distribution of furniture across floors and the exact upholstery remain uncertain.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/first_street_towers_west_fstw_b6c3bbe/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/first_street_towers_west_fstw_b6c3bbe/)",
     "views": [
-      "finished_buildings/first_street_towers_west_fstw_b6c3bbe/"
+      "audit/campus_photo_review/revisions/188/d2b1f0b11277/views_1.jpg",
+      "audit/campus_photo_review/revisions/188/d2b1f0b11277/views_2.jpg",
+      "audit/campus_photo_review/revisions/188/d2b1f0b11277/views_3.jpg",
+      "audit/campus_photo_review/revisions/188/d2b1f0b11277/views_4.jpg",
+      "audit/campus_photo_review/revisions/188/d2b1f0b11277/section.jpg"
     ],
     "references": [
       "https://www.housing.purdue.edu/images/_gallery/first-street-rooms/first-street-bathroom2-640x360.jpg",
       "https://www.housing.purdue.edu/images/_gallery/first-street-rooms/ur-first-street-towers-showroom-spring2021-mi-resize-2-640x360.jpg",
       "audit/first_street_towers_west_fstw_b6c3bbe/second_pass/sources/purdue_fst_hero_exterior.jpg",
-      "audit/first_street_towers_west_fstw_b6c3bbe/sources/purdue_first_street_towers_interior_lounge_fall2022.jpg"
-    ]
+      "audit/first_street_towers_west_fstw_b6c3bbe/sources/purdue_first_street_towers_interior_lounge_fall2022.jpg",
+      "audit/first_street_towers_west_fstw_b6c3bbe/second_pass/sources/purdue_brill_desk.jpg",
+      "audit/first_street_towers_west_fstw_b6c3bbe/second_pass/sources/purdue_fst_2009_uns_ext.jpg",
+      "audit/first_street_towers_west_fstw_b6c3bbe/second_pass/sources/purdue_fst_2009_uns_open.jpg",
+      "audit/first_street_towers_west_fstw_b6c3bbe/second_pass/sources/purdue_fst_hero_exterior_640x360.jpg",
+      "audit/first_street_towers_west_fstw_b6c3bbe/sources/purdue_first_street_towers_exterior_BrianTedeschi2_2019.jpg",
+      "audit/first_street_towers_west_fstw_b6c3bbe/sources/purdue_first_street_towers_exterior_hero_undated.jpg",
+      "audit/first_street_towers_west_fstw_b6c3bbe/sources/purdue_first_street_towers_exterior_official.jpg",
+      "https://housing.purdue.edu/images/_gallery/first-street-rooms/first-street-bathroom2-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/first-street-rooms/ur-first-street-towers-showroom-spring2021-mi-resize-2-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/first-street-rooms/ur-first-street-towers-showroom-spring2021-mi-resize-3-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/first-street-rooms/ur-first-street-towers-showroom-spring2021-mi-resize-4-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/first-street-towers-gallery/frst-common-areas2-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/first-street-towers-gallery/frst-common-areas-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/first-street-towers-gallery/frst-floor-common-lounge-640x360.jpg",
+      "https://housing.purdue.edu/images/_gallery/first-street-towers-gallery/frst-rec-room-lobby-640x360.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/188/d2b1f0b11277/README.md"
   },
   "modular/buildings/massing_purdue_village_administration_building_3faae6c.blend": {
     "rank": 189,
@@ -4813,21 +4833,34 @@
   "modular/buildings/massing_3rd_and_west_ffa3d05.blend": {
     "rank": 201,
     "name": "3rd and West",
-    "asset_sha256": "63cd44a088391a869c416c2cd03d6d3c388709ec1de6616ce867d34ea2afd8e3",
-    "exterior": 9.0,
-    "interior": 8.1,
+    "asset_sha256": "d54faf4cd849ca0769303e12f7ad813bd6be285f69ca8b392aef47e9ede83521",
+    "exterior": 9.2,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Regular wings and glass corner are convincing. Shared lounge matches more closely than the unconfirmed loft arrangements.",
+    "finding": "The long bands of dark glazing, light horizontal panels and glazed street corner agree with the developer views. The courtyard and return wings are clear from above. Street trees and the wall sign are simplified. The lobby mat, tiered pendant, arches and glass partitions follow the public room photographs. The revised apartment has contrasting cabinet finishes, a dark countertop and warmer upholstery. Wall art and curtains are sparse. The apartment photos cover a sample of units. Bunk arrangements, cabinetry color and window treatments vary in confidence.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_3rd_and_west_ffa3d05/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_3rd_and_west_ffa3d05/)",
     "views": [
-      "finished_buildings/massing_3rd_and_west_ffa3d05/"
+      "audit/campus_photo_review/revisions/201/d54faf4cd849/views_1.jpg",
+      "audit/campus_photo_review/revisions/201/d54faf4cd849/views_2.jpg",
+      "audit/campus_photo_review/revisions/201/d54faf4cd849/views_3.jpg",
+      "audit/campus_photo_review/revisions/201/d54faf4cd849/views_4.jpg",
+      "audit/campus_photo_review/revisions/201/d54faf4cd849/views_5.jpg",
+      "audit/campus_photo_review/revisions/201/d54faf4cd849/section.jpg"
     ],
     "references": [
       "https://www.housing.purdue.edu/images/_gallery/3rd-and-west-rooms/double-w-bunk-bed-640x360.jpg",
       "https://www.housing.purdue.edu/images/_gallery/3rd-and-west-rooms/double-with-bunk-2-640x360.jpg",
       "audit/massing_3rd_and_west_ffa3d05/second_pass/sources/dpd_ext_exterior.jpg",
-      "audit/massing_3rd_and_west_ffa3d05/second_pass/sources/dpd_int_lobby1.jpg"
-    ]
+      "audit/massing_3rd_and_west_ffa3d05/second_pass/sources/dpd_int_lobby1.jpg",
+      "audit/massing_3rd_and_west_ffa3d05/second_pass/sources/dpd_drone_01_0034.jpg",
+      "audit/massing_3rd_and_west_ffa3d05/second_pass/sources/dpd_ext_north_elev.jpg",
+      "audit/massing_3rd_and_west_ffa3d05/second_pass/sources/dpd_int_amenity_bar.jpg",
+      "audit/massing_3rd_and_west_ffa3d05/second_pass/sources/dpd_int_study.jpg",
+      "audit/massing_3rd_and_west_ffa3d05/second_pass/sources/dpd_int_unit_kitchen.jpg",
+      "audit/massing_3rd_and_west_ffa3d05/second_pass/sources/purdue_3rd_west_exterior.png",
+      "audit/massing_3rd_and_west_ffa3d05/sources/purdue_3rd_west_exterior.png"
+    ],
+    "report": "audit/campus_photo_review/revisions/201/d54faf4cd849/README.md"
   },
   "modular/buildings/alpha_chi_omega_fid765.blend": {
     "rank": 202,

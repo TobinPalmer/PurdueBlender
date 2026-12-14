@@ -4193,6 +4193,62 @@ elif rank=="184":
     for j in range(4):
         box(4.26+.143*j,6.52,1.19,.121,.13,.18,"cream",radius=.017)
         box(4.26+.143*j,6.52,1.295,.125,.134,.03,"teal",radius=.006)
+elif rank=="188":
+    frame(-990.226,-279.525)
+    lounge=collection.all_objects["FSTW_F1_Furnishings"]
+    palette.update(loungeFSTW="284468")
+    finish_slot("loungeFSTW")
+    lounge.data.materials[lounge.data.materials.find("FSTW_Fab_Charcoal")]=mesh.materials[slots["loungeFSTW"]]
+    # Checked coverlets and desk hutches in the north wing single rooms.
+    palette.update(checkFSTW="42454b",hutchFSTW="ad7147")
+    for x,y in ((13.337,20.721),(17.452,20.713),(9.222,20.729)):
+        for row in range(7):
+            for col in range(10):
+                u=x+(col-4.5)*.094
+                v=y+(row-3)*.084
+                box(u,v,4.481,.094,.084,.006,
+                    ("checkFSTW" if col%2 else "paper") if (row+col)%2==0 else "steel")
+        dx=x-3.024
+        dy=y+.313
+        for side in (-1,1):
+            box(dx-.151,dy+side*.574,5.028,.273,.032,.852,"hutchFSTW")
+        box(dx-.15,dy,5.454,.28,1.18,.037,"hutchFSTW")
+        for j in range(5):
+            box(dx-.144,dy+.063*j-.31,5.591,.173,.053,.237,
+                ("teal","rust","gold","navy","teal")[j])
+        journal(dx+.108,dy-.368,4.602,"navy",8)
+        lamp(dx+.1,dy+.407,4.602)
+    for j in range(4):
+        journal(3.344+(-1)**j*.28,9.37+j*.74,4.608,("teal","gold","navy","rust")[j],j*7)
+    for y in (2.2,4.66):
+        journal(-1.13,y,1.23,"navy",8)
+elif rank=="201":
+    frame()
+    # Two-tone cabinetry, darker counter and cognac upholstery in the model unit.
+    palette.update(kitchenW3="534f4b",leatherW3="a05e31",oakW3="946844")
+    suite=collection.all_objects["W3_Int_F2_Furn"]
+    for src,col in (("W3_QuartzCharcoal","kitchenW3"),("W3_CognacLeather","leatherW3"),
+                    ("W3_OakWeathered","oakW3")):
+        finish_slot(col)
+        slot=suite.data.materials.find(src)
+        if slot>=0:
+            suite.data.materials[slot]=mesh.materials[slots[col]]
+    for z in (4.94,5.94):
+        box(-1335.035,-52.2,z+.025,1.05,.927,.05,"cream",radius=.024)
+        box(-1335.329,-52.2,z+.068,.38,.925,.036,"navy",radius=.014)
+        for k in range(3):
+            box(-1335.45+.048*k,-52.2,z+.089,.018,.923,.007,"gold")
+    journal(-1333.35,-52.19,4.98,"teal",7)
+    journal(-1324.62,-53.39,4.698,"navy",5)
+    journal(-1324.62,-53.39,4.73,"rust",-8)
+    # Small lobby stands and planters beside the concierge counter.
+    for y in (-60.24,-55.09):
+        box(-1322.27,y,1.072,.31,.32,.064,"walnut",radius=.014)
+        box(-1322.27,y,1.205,.234,.244,.228,"cream",radius=.035)
+        for j in range(7):
+            a=math.tau*j/7
+            box(-1322.27+.066*math.cos(a),y+.066*math.sin(a),1.38,
+                .052,.069,.197,"moss",j*51,radius=.021,tilt=24)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
