@@ -834,6 +834,189 @@ elif rank == "32":
         box(27.035,y,.705,.58,.19,.46,"cream",radius=.08)
         for dx in (-.18,.18):
             box(27.035+dx,y,.712,.052,.201,.41,"gold",radius=.009)
+elif rank == "10":
+    frame()
+    # Aluminum return, panel seams and drip along the north entry box.
+    for x in (-2.31, 8.37):
+        for j in range(1,10):
+            box(x,35.737,j*.89,.24,.018,.018,"steel")
+        box(x,35.74,4.45,.039,.034,8.87,"steel")
+    for j in range(1,12):
+        box(-2.31+j*.89,35.739,8.63,.017,.023,.52,"steel")
+    box(3.03,35.752,8.38,10.67,.095,.042,"steel")
+    for x in (3.18,4.05,4.92,5.79,6.66):
+        box(x,35.42,3.46,.155,.155,.05,"paper",radius=.012)
+    # Painted stair returns terminate against the existing landing edges.
+    for j in range(4):
+        box(20.012,29.07,2.02+4.05*j,.032,5.91,3.94,"gold")
+        box(19.985,29.07,.135+4.05*j,.038,5.91,.154,"steel")
+        box(18.33,32.262,2.0+4.05*j,3.32,.033,3.94,"gold")
+    # Instrument racks on the six north-south pairs of epoxy worktops.
+    for x,y in ((-1.386,3.556),(-1.386,7.23),(3.997,3.556),(3.997,7.23),
+                (9.38,3.556),(8.48,7.23)):
+        for sign in (-1,1):
+            v=y+sign*.393
+            for off in (-1.08,1.08):
+                u=x+off
+                box(u,v,17.255,.472,.35,.31,"steel",radius=.018)
+                box(u,v+sign*.179,17.268,.421,.016,.236,"coal")
+                box(u-.054,v+sign*.19,17.27,.267,.009,.158,"teal")
+                for a in range(3):
+                    box(u+.111+a*.035,v+sign*.194,17.258,.021,.015,.095,"cream")
+                box(u,y+sign*.59,17.114,.31,.105,.027,"coal",radius=.006)
+        for off in (-1.58,0,1.58):
+            box(x+off,y,17.49,.035,.038,.78,"steel")
+        box(x,y,17.857,3.36,.09,.07,"steel")
+elif rank == "2":
+    # Gatewood exhibition cabinets follow the diagonal atrium wall.
+    for cx,cy in ((-13.707,-.363),(-11.013,-3.65),(-8.47,-6.751)):
+        frame(cx,cy,39.35)
+        for level in range(4):
+            z=.565+level*.432
+            box(0,0,z,.625,.92,.021,"steel")
+            for j in range(2):
+                y=-.214+.428*j
+                box(0,y,z+.032,.33,.324,.048,"walnut",radius=.012)
+                box(0,y,z+.117,.164,.116,.135,"steel",radius=.022)
+                for k in range(12):
+                    a=k*math.tau/12
+                    box(-.092,y+.093*math.cos(a),z+.197+.093*math.sin(a),
+                        .036,.043,.046,("gold","rust","teal","navy")[level])
+                box(-.22,y,z+.068,.03,.191,.094,"cream")
+    frame(-49.394,-3.26,39.35)
+    for x in (-1.41,1.41):
+        for z in (1.15,1.47,4.92):
+            box(x,0,z,.16,.64,.08,"cream",radius=.009)
+    for j in range(11):
+        box(-1.25+j*.25,0,4.945,.034,.68,.025,"steel")
+elif rank == "7":
+    frame(0,0,-50.8)
+    for x in (-22,-14,-6,2):
+        for y in (-18,-14.5,-10.8):
+            for j in (-1,1):
+                u=y+j*.396
+                box(x,u,4.452,3.13,.18,.065,"coal")
+                for k in range(9):
+                    box(x+.34*(k-4),u,4.494,.13,.11,.023,"cream")
+                    for s in (-1,1):
+                        box(x+.34*(k-4),u+s*.022,4.507,.042,.012,.006,"coal")
+                for k in (-1,1):
+                    v=x+k*.82
+                    box(v,y+j*.55,4.44,.56,.24,.04,"teal",radius=.006)
+                    for q in range(4):
+                        box(v-.18+q*.12,y+j*.55,4.481,.073,.156,.05,"coal")
+                        for r in (-1,1):
+                            box(v-.18+q*.12,y+j*.55+r*.093,4.47,.076,.028,.036,"steel")
+elif rank == "20":
+    frame()
+    # Use each furniture object's top surface as the station datum.
+    for o in collection.all_objects:
+        if not o.name.startswith("KNOY2_LabBench_L3_"):
+            continue
+        for f in o.data.polygons:
+            if "EpoxyTop" not in o.data.materials[f.material_index].name or f.normal.z < .99 or f.area<1:
+                continue
+            x,y,z=o.matrix_world@f.center
+            for side in (-1,1):
+                u=x+.729*side
+                box(u,y+.13,z+.022,.39,.247,.042,"coal",radius=.012)
+                box(u,y+.17,z+.21,.056,.05,.4,"steel")
+                box(u,y+.14,z+.41,.681,.078,.407,"coal",radius=.019)
+                box(u,y+.095,z+.41,.635,.015,.362,"navy")
+                for k in range(9):
+                    box(u-.251+k*.061,y+.083,z+.41+.077*math.sin(k*.8),.063,.007,.016,"teal",tilt=-34*math.cos(k*.8))
+                box(u,y-.198,z+.019,.466,.167,.035,"coal",radius=.009)
+                for k in range(4):
+                    box(u,y-.256+.039*k,z+.041,.409,.024,.011,"steel")
+                box(u+.35,y-.2,z+.034,.085,.127,.064,"coal",radius=.03)
+    for j in range(15):
+        box(8.59,-12.03+.35*j,3.31,2.79,.038,.064,"steel")
+    for y in (-11.55,-9.83,-8.11):
+        box(8.57,y,3.265,.33,.33,.056,"coal")
+        box(8.57,y,3.223,.27,.27,.03,"paper")
+elif rank == "28":
+    frame(.025,-.60,.38)
+    for x in (-13.10,13.10):
+        for k in range(9):
+            box(x,-6.72+k*1.68,4.78,.115,.026,.055,"steel")
+    for y in (-6.94,6.94):
+        for k in range(15):
+            box(-12.72+k*1.81,y,4.783,.026,.183,.05,"steel")
+        box(0,y,4.739,26.18,.118,.052,"coal")
+    frame(0,0,.38)
+    # Match the underground workstation grid and repeated suspended strips.
+    for y in (-7.47,-12.39,-17.31):
+        for x in (-13.77,-8.61,-3.45,2.55,8.79):
+            for dx in (-.647,.647):
+                for side in (-1,1):
+                    u=x+dx
+                    v=y+side*.439
+                    box(u,v,-4.549,.386,.136,.041,"coal",radius=.008)
+                    for k in range(4):
+                        box(u,v+(k-1.5)*.031,-4.523,.351,.018,.011,"steel")
+                    box(u+.31*side,v,-4.539,.074,.114,.058,"coal",radius=.026)
+            box(x,y,-4.532,2.53,.054,.072,"steel")
+    for x in (-16,-10.7,-5.4,-.1,5.2,10.5,15.8):
+        box(x,-11.3,-2.437,.245,16.1,.09,"steel")
+        for j in range(10):
+            box(x,-18.54+j*1.61,-2.493,.207,1.55,.035,"paper")
+        for y in (-17.55,-12.75,-7.95,-3.15):
+            box(x,y,-2.312,.047,.05,.18,"coal")
+elif rank == "25":
+    frame()
+    # Stone collars at the eight individually surveyed column centers.
+    for x,y in ((-29.572,-12.833),(-26.32,-14.281),(-19.423,-16.453),
+                (-12.276,-17.552),(-5.044,-17.552),(2.103,-16.453),
+                (9,-14.281),(12.252,-12.833)):
+        for j in range(32):
+            a=math.tau*j/32
+            for z in (1.146,8.233):
+                box(x+.628*math.cos(a),y+.628*math.sin(a),z,.045,.125,.069,
+                    "cream",math.degrees(a))
+    for x in (-12.26,-5.06):
+        box(x,13.68,6.52,5.45,.221,.165,"coal",radius=.021)
+        box(x,13.718,3.562,5.25,.092,.05,"steel")
+    for x in (-18.8,-17.25,-.07,1.48):
+        for j in range(10):
+            box(x+.074*j,13.76,4.37,.037,.095,5.55,"oak")
+    for j in range(8):
+        x=-15.66+2*j
+        box(x,13.777,1.092,1.98,.19,.055,"steel")
+        box(x,13.70,1.158,.232,.091,.071,"coal",radius=.012)
+    for x in (-14.1,-10.5,-6.9,-3.3):
+        box(x,13.71,7.19,.134,.47,.123,"steel")
+        box(x,13.45,7.07,.334,.263,.249,"coal",radius=.025)
+        box(x,13.45,6.939,.263,.211,.026,"paper")
+elif rank == "17":
+    # Headhouse classroom, writing surfaces facing the east wall.
+    for row, x in enumerate((-32.835, -30.685, -28.535)):
+        for col, y in enumerate((-41.617, -39.217, -36.817)):
+            journal(x+.04, y+.46, 1.76, ("navy", "rust", "moss")[(row+col)%3], -83+3*col)
+            if row != col:
+                box(x, y, 1.765, .29, .42, .01, "cream")
+                for side in (-.104, .104):
+                    box(x, y+side, 1.775, .282, .201, .012, "paper")
+                    for line in range(9):
+                        box(x+.09-.016*line, y+side, 1.782, .002, .149, .002, "steel")
+            box(x, y-.276, 1.765, .179, .009, .01, "gold", 8)
+    journal(-25.011, -38.967, 2.12, "walnut", 90)
+    box(-24.085, -39.017, 2.04, .13, 4.6, .04, "oak")
+    box(-24.09, -38.76, 2.086, .078, .16, .052, "coal", radius=.009)
+    for y in (-39.15, -39.31):
+        box(-24.093, y, 2.067, .014, .105, .014, "paper", 5)
+elif rank == "130":
+    # Mirrored second-floor bunks, leave the ladder end accessible.
+    for x, y, sign, cloth in [(-41.746, 3.305, -1, "navy"), (36.016, 3.145, 1, "teal")]:
+        for dx in (.05, .73, 1.41):
+            box(x+sign*dx, y-.013, 6.301, .044, .046, .448, "oak", radius=.005)
+        for z in (6.35, 6.478):
+            box(x+sign*.73, y-.042, z, 1.411, .035, .069, "oak", radius=.008)
+        box(x+sign*1.664, y+.468, 6.301, .483, .935, .058, cloth, radius=.024)
+        for dx in (1.475, 1.516):
+            box(x+sign*dx, y+.468, 6.331, .018, .91, .003, "cream")
+    journal(-7.57, -10.04, 2.15, "navy", 15)
+    journal(-7.58, -10.03, 2.18, "gold", 8)
+    journal(-6.34, -10.31, 2.15, "rust", -16)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

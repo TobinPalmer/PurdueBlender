@@ -29,14 +29,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**20 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
+**28 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
 
 | Owner | Buildings | Graded | Both > 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
-| Tobin | 143 | 143 | 10 | 133 |
-| Rossen | 41 | 41 | 5 | 36 |
+| Tobin | 143 | 143 | 14 | 129 |
+| Rossen | 41 | 41 | 9 | 32 |
 | Tobin Mac | 48 | 48 | 5 | 43 |
-| All buildings | 232 | 232 | 20 | 212 |
+| All buildings | 232 | 232 | 28 | 204 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -45,33 +45,33 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | Rank | Building / asset | Owner | Exterior and interior scores |
 | ---: | --- | --- | --- |
 | 1 | [Walc](modular/buildings/walc.blend) | Tobin | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/1/ab6d6ecfda2b/README.md) · official |
-| 2 | [Mechanical Engineering](modular/buildings/mechanical_engineering.blend) | Rossen | [8.7/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-2) · official |
+| 2 | [Mechanical Engineering](modular/buildings/mechanical_engineering.blend) | Rossen | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/2/d6188e71b099/README.md) · official |
 | 3 | [Bell Tower](modular/buildings/bell_tower.blend) | Tobin | [9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/3/b0969519282d/README.md) · official |
 | 4 | [R. B. Wetherill Laboratory of Chemistry](modular/buildings/wetherill_laboratory_of_chemistry.blend) | Rossen | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-4) · official |
 | 5 | [University Hall](modular/buildings/university_hall.blend) | Tobin | [9.3/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/5/043e0574fa28/README.md) · official |
 | 6 | [Hovde Hall](modular/buildings/hovde_hall.blend) | Rossen | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/6/8b47c5bdae5f/README.md) · official |
-| 7 | [Electrical Engineering](modular/buildings/electrical_engineering.blend) | Tobin | [9.4/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-7) · official |
+| 7 | [Electrical Engineering](modular/buildings/electrical_engineering.blend) | Tobin | [9.4/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/7/221a4315b179/README.md) · official |
 | 8 | [Potter Engineering](modular/buildings/potter_engineering.blend) | Rossen | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/8/402523711586/README.md) · official |
 | 9 | [Stanley Coulter Hall](modular/buildings/stanley_coulter_hall.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/9/ad6c53efe074/README.md) · official |
-| 10 | [Lambertus Hall](modular/buildings/lambertus_hall.blend) | Rossen | [8.9/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-10) · official |
+| 10 | [Lambertus Hall](modular/buildings/lambertus_hall.blend) | Rossen | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/10/247ce87bbb7d/README.md) · official |
 | 11 | [Beering Hall](modular/buildings/beering_hall.blend) | Tobin | [9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/11/765eb9b7684d/README.md) · official |
 | 12 | [Materials Science and Electrical Engineering](modular/buildings/materials_science_and_electrical_engineering_msee.blend) | Rossen | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-12) · official |
 | 13 | [Purdue Memorial Union](modular/buildings/purdue_memorial_union.blend) | Tobin | [9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/13/af83a897873c/README.md) · official |
 | 14 | [Forney Hall of Chemical Engineering](modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend) | Rossen | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/14/155f34b32cd2/README.md) · official |
-| 15 | [Dudley Hall](modular/buildings/dudley_hall.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-15) · official |
+| 15 | [Dudley Hall](modular/buildings/dudley_hall.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/15/055770dc84c6/README.md) · official |
 | 16 | [Stewart Center](modular/buildings/stewart_center.blend) | Rossen | [9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/16/67fc8054a1fc/README.md) · official |
-| 17 | [Armory](modular/buildings/armory.blend) | Tobin | [9.1/10 ext · 8.8/10 int](audit/campus_photo_review/README.md#rank-17) · official |
+| 17 | [Armory](modular/buildings/armory.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/17/066fe8d29ded/README.md) · official |
 | 18 | [Neil Armstrong Hall](modular/buildings/neil_armstrong_hall.blend) | Rossen | [9.0/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/18/bf6a94d78b4a/README.md) · official |
 | 19 | [Stone Hall (STON)](modular/buildings/stone_hall_ston_d3f479a.blend) | Tobin | [8.6/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-19) · official |
-| 20 | [Knoy Hall](modular/buildings/knoy_hall.blend) | Rossen | [8.8/10 ext · 7.6/10 int](audit/campus_photo_review/README.md#rank-20) · official |
+| 20 | [Knoy Hall](modular/buildings/knoy_hall.blend) | Rossen | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/20/53de42aeb24d/README.md) · official |
 | 21 | [Hall of Data Science and AI](modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend) | Tobin | [8.9/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-21) · official |
 | 22 | [American Railway Building](modular/buildings/american_railway_building.blend) | Rossen | [9.0/10 ext · 8.8/10 int](audit/campus_photo_review/README.md#rank-22) · official |
 | 23 | [Brown Laboratory of Chemistry](modular/buildings/brown_laboratory_of_chemistry.blend) | Tobin | [9.1/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-23) · official |
 | 24 | [Psychological Sciences Building](modular/buildings/psychological_sciences.blend) | Rossen | [8.7/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-24) · official |
-| 25 | [Class Of 1950](modular/buildings/class_of_1950.blend) | Tobin | [8.8/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-25) · official |
+| 25 | [Class Of 1950](modular/buildings/class_of_1950.blend) | Tobin | [9.3/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/25/524b68982416/README.md) · official |
 | 26 | [Lawson Hall](modular/buildings/lawson_hall.blend) | Rossen | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/26/6eab77face32/README.md) · official |
 | 27 | [Grissom Hall](modular/buildings/grissom_hall_01fd0e0.blend) | Tobin | [8.8/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-27) · official |
-| 28 | [Hicks Library](modular/buildings/hicks_library.blend) | Rossen | [8.6/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-28) · official |
+| 28 | [Hicks Library](modular/buildings/hicks_library.blend) | Rossen | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/28/6e392804038c/README.md) · official |
 | 29 | [Helen B. Schleman Hall](modular/buildings/schleman_hall_schm_ad4b05b.blend) | Tobin | [8.7/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-29) · official |
 | 30 | [Math Sciences](modular/buildings/math_sciences.blend) | Rossen | [9.3/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-30) · official |
 | 31 | [Physics Building](modular/buildings/physics_building_phys_3bf42f3.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/31/80f7301ec7c8/README.md) · official |
@@ -173,7 +173,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 127 | [Phi Gamma Delta](modular/buildings/house_301837281_58ead22.blend) | Tobin | [8.7/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-127) · official |
 | 128 | [Krach Leadership Center](modular/buildings/krach_leadership_center.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-128) · official |
 | 129 | [Frances M. Shealy Residence Hall](modular/buildings/shealy_frances_m_residence_hall_a210e50.blend) | Tobin | [9.0/10 ext · 7.9/10 int](audit/campus_photo_review/README.md#rank-129) · official |
-| 130 | [Tarkington Hall](modular/buildings/tarkington_hall.blend) | Tobin | [9.1/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-130) · official |
+| 130 | [Tarkington Hall](modular/buildings/tarkington_hall.blend) | Tobin | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/130/54f4691bedd3/README.md) · official |
 | 131 | [Latino Cultural Center (current, FID 925)](modular/buildings/latino_cultural_center_lcc_9cc71b3.blend) | Tobin | [8.8/10 ext · 7.8/10 int](audit/campus_photo_review/README.md#rank-131) · official |
 | 132 | [Purdue Drug Discovery Facility](modular/buildings/purdue_drug_discovery_facility_fc72a4a.blend) | Tobin Mac | [8.6/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-132) · official |
 | 133 | [Duhme (Ophelia) Residence Hall](modular/buildings/duhme_ophelia_residence_hall_1bb4e9c.blend) | Tobin | [9.1/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-133) · official |

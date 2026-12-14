@@ -30,21 +30,33 @@
   "modular/buildings/mechanical_engineering.blend": {
     "rank": 2,
     "name": "Mechanical Engineering",
-    "asset_sha256": "da42f62d0f9f3ff747def635bb8f229768ffa6302a06defe216c2b30ae5ef099",
-    "exterior": 8.7,
-    "interior": 8.1,
+    "asset_sha256": "d6188e71b0992277bcc1291b4810f93c625bb46819946b5f61d48197bacea598",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Stepped wings and red roofs read well. Teaching rooms and lab benches are sparse and the display cases need closer checking.",
+    "finding": "The limestone archivolt, keystone, inset door and brick piers resolve in the portal view. The stepped roof and long window rows agree across opposite approaches. Roof equipment remains simplified. The gallery overlooks the double-height atrium and connects to the return stair. Four shelves of colored exhibits with labels fill the glass cabinets seen in the reference. The lecture furniture has simpler finishes. The repeated mechanisms represent the exhibit collection. Individual artifacts and label text have not been identified.",
     "previous": "[9.08/10 ext · 9.15/10 int (solo)](audit/grade9/2.md) · [Earlier review](audit/mechanical_engineering/second_pass/review_r09/result.json)",
     "views": [
-      "audit/grade9/2.jpg"
+      "audit/campus_photo_review/revisions/2/d6188e71b099/views_1.jpg",
+      "audit/campus_photo_review/revisions/2/d6188e71b099/views_2.jpg",
+      "audit/campus_photo_review/revisions/2/d6188e71b099/views_3.jpg",
+      "audit/campus_photo_review/revisions/2/d6188e71b099/section.jpg"
     ],
     "references": [
       "audit/mechanical_engineering/second_pass/sources/commons/commons_2012_dd19_overcast.jpg",
       "audit/mechanical_engineering/second_pass/sources/commons/commons_me_postcard_77514.jpg",
       "audit/mechanical_engineering/second_pass/sources/commons/commons_purdue_me_toys.jpg",
-      "audit/mechanical_engineering/second_pass/sources/interior/gallery_01.jpg"
-    ]
+      "audit/mechanical_engineering/second_pass/sources/interior/gallery_01.jpg",
+      "audit/mechanical_engineering/second_pass/r03/interior/cut_plan_z02_6.png",
+      "audit/mechanical_engineering/second_pass/r03/interior/cut_sec_atrium_v30.png",
+      "audit/mechanical_engineering/second_pass/r03/interior/cut_sec_bar_v9_8.png",
+      "audit/mechanical_engineering/second_pass/r03/interior/int_portal_hall.png",
+      "audit/mechanical_engineering/second_pass/r05/interior/int_1929_g_corridor.png",
+      "audit/mechanical_engineering/second_pass/r05/interior/int_1929_pod_1034.png",
+      "audit/mechanical_engineering/second_pass/r05/interior/match_m11_old_portal.png",
+      "https://engineering.purdue.edu/ME/News/2025/purdues-mechanical-engineering-building-represents-more-than-a-century-of-history/gatewood-atrium.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/2/d6188e71b099/README.md"
   },
   "modular/buildings/bell_tower.blend": {
     "rank": 3,
@@ -146,16 +158,29 @@
   "modular/buildings/electrical_engineering.blend": {
     "rank": 7,
     "name": "Electrical Engineering",
-    "asset_sha256": "aa51e3aa841b9be068c12322dcb428af154daa4a41a488cafb6f346e64d9dd1f",
+    "asset_sha256": "221a4315b179f82abe7cd500e284714f9b6a49d4ad21fd5b6301ac2531b0b9af",
     "exterior": 9.4,
-    "interior": 8.3,
+    "interior": 9.2,
     "status": "official",
-    "finding": "See the linked same-file review for the photographic comparison and limitations.",
+    "finding": "The pale portal and deep window recesses remain distinct across the courtyard wings. The elevation set preserves the change in bay rhythm around the corners. Minor roof details are simplified. The gold ceiling, teal lounge walls and lecture seating distinguish the public rooms. Instrument shelves and socket strips now sit on the lab benches. The exposed test boards are simpler than the photographed apparatus. Equipment types and outlet spacing are illustrative. The lounge references cover the renovated areas more closely than the service rooms.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r06)](audit/electrical_engineering/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/electrical_engineering/) · Photo regrade [9.4/10 ext · 8.3/10 int (solo)](audit/visual_scores/photo_review_2026_12_13/4.md)",
     "views": [
-      "audit/visual_scores/photo_review_2026_12_13/4.md"
+      "audit/campus_photo_review/revisions/7/221a4315b179/views_1.jpg",
+      "audit/campus_photo_review/revisions/7/221a4315b179/views_2.jpg",
+      "audit/campus_photo_review/revisions/7/221a4315b179/views_3.jpg",
+      "audit/campus_photo_review/revisions/7/221a4315b179/section.jpg"
     ],
-    "references": []
+    "references": [
+      "audit/electrical_engineering/second_pass/sources/msktd/msktd_2019_01.jpg",
+      "audit/electrical_engineering/second_pass/sources/study_extracts/p062_img05.jpg",
+      "audit/electrical_engineering/second_pass/sources/study_extracts/p062_img06.jpg",
+      "research/second_pass/buildings/electrical_engineering/sources/msktd_2019_hero.jpg",
+      "research/second_pass/buildings/electrical_engineering/sources/streetview_northeast_front_2025.png",
+      "research/second_pass/buildings/electrical_engineering/sources/streetview_northwest_corner_2025.png",
+      "research/second_pass/buildings/electrical_engineering/sources/streetview_south_service_2017.png",
+      "research/second_pass/buildings/electrical_engineering/sources/streetview_southeast_entry_gap_2025.png"
+    ],
+    "report": "audit/campus_photo_review/revisions/7/221a4315b179/README.md"
   },
   "modular/buildings/potter_engineering.blend": {
     "rank": 8,
@@ -217,21 +242,33 @@
   "modular/buildings/lambertus_hall.blend": {
     "rank": 10,
     "name": "Lambertus Hall",
-    "asset_sha256": "8c3b8f7881eca128f21276283f41798addf49d4089a83924a2cb325ab62e7e61",
-    "exterior": 8.9,
-    "interior": 8.0,
+    "asset_sha256": "247ce87bbb7d7f54f3ab6a33d9a8fa78ae4a53cfd9efcea11125eea3a162ed2e",
+    "exterior": 9.2,
+    "interior": 9.1,
     "status": "official",
-    "finding": "The tall window bands give the block identity. Lab benches read better than the distinctive colored circulation routes.",
+    "finding": "The entrance close-up shows the deep light surround, fine panel seams, soffit lights and glazed transom. The oblique confirms the tall recessed bays and alternating brick piers. Rear trim is plainer. The glazed overlook connects the seating and high bay. The bench close-up now resolves instrument faces and shelves. Ochre stair walls carry the circulation color through the landing. The high bay is darker than the daylit photo. Some gateway photos span both halls. The exact division of colored finishes and the individual bench instruments are inferred.",
     "previous": "[9.17/10 ext · 9.05/10 int (solo)](audit/five/10.md) · [Earlier review](audit/lambertus_hall/second_pass/review_r08/result.json)",
     "views": [
-      "audit/campus_photo_review/views/10.jpg"
+      "audit/campus_photo_review/revisions/10/247ce87bbb7d/views_1.jpg",
+      "audit/campus_photo_review/revisions/10/247ce87bbb7d/views_2.jpg",
+      "audit/campus_photo_review/revisions/10/247ce87bbb7d/views_3.jpg",
+      "audit/campus_photo_review/revisions/10/247ce87bbb7d/section.jpg"
     ],
     "references": [
       "audit/lambertus_hall/second_pass/sources/bsa_n283.jpg",
       "audit/lambertus_hall/second_pass/sources/bsa_n284.jpg",
       "audit/lambertus_hall/sources/bsa_exterior_n288.webp",
-      "audit/lambertus_hall/second_pass/sources/ennead_int0028_lobby_scale.jpg"
-    ]
+      "audit/lambertus_hall/second_pass/sources/ennead_int0028_lobby_scale.jpg",
+      "audit/lambertus_hall/second_pass/r01/extra/interior/contact_interior.jpg",
+      "audit/lambertus_hall/second_pass/r01/extra/interior/int_highbay_catwalk.jpg",
+      "audit/lambertus_hall/second_pass/r01/extra/interior/int_highbay_south_end.jpg",
+      "audit/lambertus_hall/second_pass/r03/extra/interior/int_l3_classroom.jpg",
+      "audit/lambertus_hall/second_pass/r03/extra/interior/int_l3_lounge_strip.jpg",
+      "audit/lambertus_hall/sources/ennead_exterior_1922_dsc_4872.jpg",
+      "research/second_pass/buildings/lambertus_hall/sources/ennead_4872.jpg",
+      "research/second_pass/buildings/lambertus_hall/sources/ennead_exterior_0007.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/10/247ce87bbb7d/README.md"
   },
   "modular/buildings/beering_hall.blend": {
     "rank": 11,
@@ -345,17 +382,21 @@
     "exterior": 9.1,
     "interior": 9.1,
     "status": "official",
-    "finding": "Vertical glazing and timber accents align well with the lounge, including its slatted ceiling. Rear coverage is weaker.",
+    "finding": "The long glass frontage has the repeated projecting verticals and visible floor lines in the campus views. The rear service bays and roof equipment are less distinct. The open yellow stair, timber slats, suspended strips and blue lounge seating match the strongest reference cues. The floor-five casework is less detailed than the lounge. Fresh inspection of the unchanged library. Rear service details and equipment placement have limited photographic coverage.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/dudley_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/dudley_hall/)",
     "views": [
-      "finished_buildings/dudley_hall/"
+      "audit/campus_photo_review/revisions/15/055770dc84c6/views_1.jpg",
+      "audit/campus_photo_review/revisions/15/055770dc84c6/views_2.jpg",
+      "audit/campus_photo_review/revisions/15/055770dc84c6/views_3.jpg",
+      "audit/campus_photo_review/revisions/15/055770dc84c6/section.jpg"
     ],
     "references": [
       "audit/dudley_hall/sources/ennead_dudley_lambertus_exterior_0007.jpg",
       "audit/dudley_hall/second_pass/sources/brickworks_0.jpeg",
       "audit/dudley_hall/second_pass/sources/bsa_N299.jpg",
       "audit/dudley_hall/second_pass/sources/bsa_N307.jpg"
-    ]
+    ],
+    "report": "audit/campus_photo_review/revisions/15/055770dc84c6/README.md"
   },
   "modular/buildings/stewart_center.blend": {
     "rank": 16,
@@ -387,21 +428,30 @@
   "modular/buildings/armory.blend": {
     "rank": 17,
     "name": "Armory",
-    "asset_sha256": "eab5f5e2bb66b349f2036042a278af8e4f63213aff472d96a21cd59f5f820e9e",
+    "asset_sha256": "066fe8d29dede24db1303327c93906ee7cdb9cbbd7df14ed94fdf56ec7a32331",
     "exterior": 9.1,
-    "interior": 8.8,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Long gabled drill hall and exposed trusses are distinct. Ancillary classrooms look generic.",
+    "finding": "The two obliques show the ornate headhouse, the arched end light and the long gable. Brick trim on the flanks has less relief than at the entrance. The exposed truss spacing, large clear floor and pendant lights match the historic hall views. The entry cases lead into the teaching wing. The headhouse classroom now includes reading materials and a fitted board tray. The conference room remains spare. Historical photographs establish the hall volume. Current classroom accessories and furniture positions are inferred.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r06)](audit/armory/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/armory/)",
     "views": [
-      "finished_buildings/armory/"
+      "audit/campus_photo_review/revisions/17/066fe8d29ded/views_1.jpg",
+      "audit/campus_photo_review/revisions/17/066fe8d29ded/views_2.jpg",
+      "audit/campus_photo_review/revisions/17/066fe8d29ded/views_3.jpg",
+      "audit/campus_photo_review/revisions/17/066fe8d29ded/section.jpg"
     ],
     "references": [
       "audit/armory/second_pass/sources/gsv_ne_oblique.jpg",
       "audit/armory/second_pass/sources/gsv_east_mid.jpg",
       "audit/armory/second_pass/sources/gsv_south_center.jpg",
-      "audit/armory/second_pass/sources/gsv_west_2026_yaw130.jpg"
-    ]
+      "audit/armory/second_pass/sources/gsv_west_2026_yaw130.jpg",
+      "audit/armory/second_pass/sources/earchives_138_ext.jpg",
+      "audit/armory/second_pass/sources/earchives_2400_int_1954.jpg",
+      "audit/armory/second_pass/sources/gsv_se_oblique.jpg",
+      "audit/armory/second_pass/sources/gsv_west_2026_yaw55.jpg",
+      "https://www.purdue.edu/uns/images/2018/pt-from-the-archives-3-12.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/17/066fe8d29ded/README.md"
   },
   "modular/buildings/neil_armstrong_hall.blend": {
     "rank": 18,
@@ -451,22 +501,32 @@
   "modular/buildings/knoy_hall.blend": {
     "rank": 20,
     "name": "Knoy Hall",
-    "asset_sha256": "aabd52525c5fa9fc619c0b339d6036d9f297a9d254d90383f479388743bde7de",
-    "exterior": 8.8,
-    "interior": 7.6,
+    "asset_sha256": "53de42aeb24d08b69733722d0161b26b37d9ecfa1abe1f44157537b06974e3c8",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Stepped wings and strip windows are clear. Simulation equipment reads sparsely against the room montage.",
+    "finding": "The stepped brick returns and continuous bands meet the recessed entrance at the angle visible in the approach photos. The new lights follow the canopy ribs above the ramp. The west service door has less trim. Blue handrails and lockers connect the brick lobby to the stair. The ground-floor mechanics benches retain clear space around the presses. Separate upper lab stations now have monitors, keyboards and mice. Trainer bays remain sparse. The photographs constrain the entry better than the upper workstations. Screen content and trainer fittings are representative.",
     "previous": "[9.08/10 ext · 9.32/10 int (r05)](audit/knoy_hall/second_pass/review_r05/result.json)",
     "views": [
-      "audit/campus_photo_review/views/20.jpg"
+      "audit/campus_photo_review/revisions/20/53de42aeb24d/views_1.jpg",
+      "audit/campus_photo_review/revisions/20/53de42aeb24d/views_2.jpg",
+      "audit/campus_photo_review/revisions/20/53de42aeb24d/views_3.jpg",
+      "audit/campus_photo_review/revisions/20/53de42aeb24d/section.jpg"
     ],
     "references": [
       "audit/knoy_hall/second_pass/sources/psd4198_knoy_hallway_2009.jpg",
       "audit/knoy_hall/second_pass/sources/flickr_69087768_knoy_west_nw_entrance.jpg",
       "audit/knoy_hall/second_pass/sources/gateway2018_p38_knoy_hall_1984_entrance.jpg",
       "audit/knoy_hall/second_pass/sources/archives_pbuildings_cdm4_interior_construction.jpg",
-      "audit/knoy_hall/second_pass/sources/polytechnic_knoy_interior_labs_sheet.jpg"
-    ]
+      "audit/knoy_hall/second_pass/sources/polytechnic_knoy_interior_labs_sheet.jpg",
+      "audit/knoy_hall/second_pass/r02/exterior/e.jpg",
+      "audit/knoy_hall/second_pass/r04/exterior/n.jpg",
+      "audit/knoy_hall/second_pass/r04/exterior/ne.jpg",
+      "audit/knoy_hall/second_pass/sources/hist152_2018_knoy_main_entrance.jpg",
+      "https://polytechnic.purdue.edu/sites/default/files/styles/featured_image/public/article-images/Knoy-featured.jpg?itok=wcvG00BW",
+      "https://hist152purdue.wordpress.com/wp-content/uploads/2018/08/knoy-hall.jpg?w=1200"
+    ],
+    "report": "audit/campus_photo_review/revisions/20/53de42aeb24d/README.md"
   },
   "modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend": {
     "rank": 21,
@@ -547,21 +607,26 @@
   "modular/buildings/class_of_1950.blend": {
     "rank": 25,
     "name": "Class Of 1950",
-    "asset_sha256": "403cb8a75e7c9eee3f6d71eadc683fc25f0f3bcd570fc136d8a1440ebb2ed75b",
-    "exterior": 8.8,
-    "interior": 8.6,
+    "asset_sha256": "524b6898241656bd7992dfa19329fd0154831c5c74f7d4486cfe6903a67e3df8",
+    "exterior": 9.3,
+    "interior": 9.3,
     "status": "official",
-    "finding": "Portico, plaque and tiered seats identify the lecture hall. Stage lighting and wall relief remain simplified.",
+    "finding": "The curved glass front follows the colonnade. Pale stone collars, roundels and benches align with the entrance imagery. The rear brick returns are less detailed. The two views of room 224 confirm the steep seating rake, twin screens, green boards, lecterns and lighting. The curved concourse retains the sculpture and plaque. The seminar room has simpler furniture. Projector housings and the spacing of the acoustic battens are approximations. The sculpture represents the composition without portrait detail.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/class_of_1950/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/class_of_1950/)",
     "views": [
-      "finished_buildings/class_of_1950/"
+      "audit/campus_photo_review/revisions/25/524b68982416/views_1.jpg",
+      "audit/campus_photo_review/revisions/25/524b68982416/views_2.jpg",
+      "audit/campus_photo_review/revisions/25/524b68982416/views_3.jpg",
+      "audit/campus_photo_review/revisions/25/524b68982416/section.jpg"
     ],
     "references": [
       "audit/class_of_1950/second_pass/sources/slideshare_slide1.jpg",
       "audit/class_of_1950/second_pass/sources/slideshare_slide4.webp",
       "audit/class_of_1950/second_pass/sources/slideshare_slide5.webp",
-      "audit/class_of_1950/second_pass/sources/aerial_cl50_crop.png"
-    ]
+      "audit/class_of_1950/second_pass/sources/aerial_cl50_crop.png",
+      "research/second_pass/buildings/class_of_1950/sources/aerial_world_imagery.png"
+    ],
+    "report": "audit/campus_photo_review/revisions/25/524b68982416/README.md"
   },
   "modular/buildings/lawson_hall.blend": {
     "rank": 26,
@@ -612,21 +677,34 @@
   "modular/buildings/hicks_library.blend": {
     "rank": 28,
     "name": "Hicks Library",
-    "asset_sha256": "60d20cb331f355a8c65ce6c07aaaa4946a0444ae73828cf7a4b7b27009b129fc",
-    "exterior": 8.6,
-    "interior": 8.1,
+    "asset_sha256": "6e392804038c61d6d24a0ba44c7dc7baa0a0a6bf83dcceeb38c6d83e462bf14c",
+    "exterior": 9.1,
+    "interior": 9.2,
     "status": "official",
-    "finding": "Sunken entrance and service counters read clearly. The open workstations and ceiling services are simplified against the library photos.",
+    "finding": "The low brick pavilion sits between sloping planted banks with inset glass doors. The new coping joints and shadow line articulate the otherwise plain roof edge. The aerial shows limited surface variation. The timber-capped stair rails frame the descent to the open reading floor. Light strips, keyboard stations and grouped study tables reproduce the long sight lines in the library images. The lower stair is darker than the reference. The photographs span different furniture layouts. Stack contents and exact workstation counts are inferred.",
     "previous": "[9.59/10 ext · 9.03/10 int (solo)](audit/grade9/28.md) · [Earlier review](audit/hicks_library/second_pass/review_r07/result.json)",
     "views": [
-      "audit/grade9/28.jpg"
+      "audit/campus_photo_review/revisions/28/6e392804038c/views_1.jpg",
+      "audit/campus_photo_review/revisions/28/6e392804038c/views_2.jpg",
+      "audit/campus_photo_review/revisions/28/6e392804038c/views_3.jpg",
+      "audit/campus_photo_review/revisions/28/6e392804038c/section.jpg"
     ],
     "references": [
       "audit/hicks_library/second_pass/sources/flickr05_east_frontal_64952903.jpg",
       "audit/hicks_library/second_pass/sources/purdue_lib25_ground_commons.jpg",
       "audit/hicks_library/second_pass/sources/earchives_pulibraries_158_202_ground_desk_lobby.jpg",
-      "audit/hicks_library/second_pass/sources/earchives_pulibraries_146.jpg"
-    ]
+      "audit/hicks_library/second_pass/sources/earchives_pulibraries_146.jpg",
+      "audit/hicks_library/second_pass/r05/exterior/east.png",
+      "audit/hicks_library/second_pass/r05/exterior/east_storefront.png",
+      "audit/hicks_library/second_pass/r05/interior/bridge.png",
+      "audit/hicks_library/second_pass/r05/interior/east_stair_from_g.png",
+      "audit/hicks_library/second_pass/r05/interior/west_stair_from_1f.png",
+      "audit/hicks_library/second_pass/research/aerial/az_east.jpg",
+      "audit/hicks_library/second_pass/research/aerial/az_west.jpg",
+      "https://i0.wp.com/blogs.lib.purdue.edu/news/files/2018/01/Hicks-service-desk.jpg?ssl=1&w=1590",
+      "https://i1.wp.com/blogs.lib.purdue.edu/news/files/2018/01/Hicks-Contemporary-literature.jpg?fit=1590%2C1090&ssl=1"
+    ],
+    "report": "audit/campus_photo_review/revisions/28/6e392804038c/README.md"
   },
   "modular/buildings/schleman_hall_schm_ad4b05b.blend": {
     "rank": 29,
@@ -2618,21 +2696,26 @@
   "modular/buildings/tarkington_hall.blend": {
     "rank": 130,
     "name": "Tarkington Hall",
-    "asset_sha256": "22276da6d9926a374c547af5476e4dce1de110495991a556a92534c7e2b1a69a",
+    "asset_sha256": "54f4691bedd30f2ed6301666e116e44560b6f526b2406a6acd09db6f3adc647e",
     "exterior": 9.1,
-    "interior": 8.0,
+    "interior": 9.2,
     "status": "official",
-    "finding": "Long linked ranges and lounge groups are recognizable. Sampled views do not confirm the bunks and tall storage in room photos.",
+    "finding": "The parallel brick ranges, repeated pale sill lines and low central link read consistently in both obliques and the section. The receiving opening is visible but its trim is approximate. Opposite wing views confirm the bunk, desk, storage and entry relationship visible in housing photos. Mirrored rails leave the ladder ends open. Folded covers distinguish the rooms. The numbered corridor and seating groups establish the route to the common area. The earlier sample omitted the furnished rooms. This review covers two second-floor examples. Dock dimensions, courtyard details and other room variants remain uncertain.",
     "previous": "[9.72/10 ext · 9.58/10 int (solo)](audit/tarkington_hall/second_pass/solo_r06/README.md)",
     "views": [
-      "audit/campus_photo_review/views/130.jpg"
+      "audit/campus_photo_review/revisions/130/54f4691bedd3/views_1.jpg",
+      "audit/campus_photo_review/revisions/130/54f4691bedd3/views_2.jpg",
+      "audit/campus_photo_review/revisions/130/54f4691bedd3/views_3.jpg",
+      "audit/campus_photo_review/revisions/130/54f4691bedd3/section.jpg"
     ],
     "references": [
       "https://www.housing.purdue.edu/images/_gallery/tarkington-all-hall-room-photos/ur-tarkington-triple-summer-2021-resize-1-640x360.jpg",
       "https://www.housing.purdue.edu/images/_gallery/tarkington-all-hall-room-photos/ur-tarkington-triple-summer-2021-resize-5-640x360.jpg",
       "audit/tarkington_hall/second_pass/sources/src_01_purdue_housing_tarkington_hero.jpg",
-      "audit/tarkington_hall/second_pass/sources/src_02_earchives_1380_north_full_elevation.jpg"
-    ]
+      "audit/tarkington_hall/second_pass/sources/src_02_earchives_1380_north_full_elevation.jpg",
+      "audit/tarkington_hall/second_pass/sources/src_08_earchives_puhistphot_218_1965_north_lawn.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/130/54f4691bedd3/README.md"
   },
   "modular/buildings/latino_cultural_center_lcc_9cc71b3.blend": {
     "rank": 131,
