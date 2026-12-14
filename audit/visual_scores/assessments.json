@@ -246,6 +246,13 @@
     "previous_review": "audit/massing_windsor_halls_80aeb51/second_pass/review_r06/result.json",
     "sha256": "156f578bdb31fae9452478fcf26acf20cd6e877d33392e2f1a0670754fbc1e70"
   },
+  "massing_yue_kong_pao_hall_a3cb766": {
+    "evidence": "audit/grade9/40.md",
+    "exterior_score": 9.36,
+    "interior_score": 9.02,
+    "previous_review": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/review_r04/result.json",
+    "sha256": "f0eb3f2c571be7f0f473738339fb4a75eeeb794501aef29af84ee506b8ca17ee"
+  },
   "math_sciences": {
     "evidence": "audit/grade9/30.md",
     "exterior_score": 9.12,
