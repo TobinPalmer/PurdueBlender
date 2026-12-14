@@ -1,0 +1,55 @@
+{
+  "asset_id": "wiley_hall",
+  "asset_sha256": "46cbb0f3ba43567126b66cc2b12e2c10c1a82b1d1096facafa468baedec98d49",
+  "scene_name": "Building_wiley_hall",
+  "collection_present": true,
+  "root_present": true,
+  "total_objects": 266,
+  "mesh_objects": 115,
+  "light_objects": 150,
+  "leaked_objects": [],
+  "cameras": [],
+  "bad_visible_lights": [],
+  "materials_count": 67,
+  "packed_images": [
+    "wiley_bulletin_board.png",
+    "wiley_directory.png",
+    "wiley_lobby_sign.png",
+    "wiley_pot_n_derby_sign.png",
+    "wiley_purdue_art.png",
+    "wiley_welcome_transom.png"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "total_verts": 1936948,
+  "total_faces": 614660,
+  "bounds_min": [
+    -195.1422,
+    -59.6964,
+    -1.15
+  ],
+  "bounds_max": [
+    -100.612,
+    59.7727,
+    11.06
+  ],
+  "sat_5mm_diff_count": 0,
+  "sat_5mm_same_count": 0,
+  "sat_6mm_diff_count": 0,
+  "sat_6mm_same_count": 0,
+  "sat_6mm_diff_samples": [],
+  "sat_6mm_same_samples": [],
+  "glazing_panes_checked": 2219,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "glass_shaders_nodes": {
+    "WILY_Glass": [
+      "BSDF_GLOSSY",
+      "BSDF_TRANSPARENT",
+      "LIGHT_PATH",
+      "MIX_SHADER",
+      "OUTPUT_MATERIAL"
+    ]
+  }
+}

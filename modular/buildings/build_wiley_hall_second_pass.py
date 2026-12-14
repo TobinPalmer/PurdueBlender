@@ -1,4 +1,4 @@
-"""Second-Pass 10.0/10.0 Builder for Rank 123: Harvey W. Wiley Residence Hall (WILY).
+"""Second-Pass r03 Builder for Rank 123: Harvey W. Wiley Residence Hall (WILY).
 
 Address: 500 N. Martin Jischke Drive, West Lafayette, IN 47906 (Built 1958)
 GIS Feature: Purdue Campus GIS Layer 0, OBJECTID 290 (72 vertices, ABBR=WILY)
@@ -138,6 +138,7 @@ class Builder:
         self.mats = mats
         self.root_obj = root_obj
         self.bufs = {}
+        self.closets = []
 
     def get(self, grp, mat):
         key = (grp, mat)
@@ -539,6 +540,10 @@ def make_packed_image_mat(name, img_filename, rough=0.45):
 
 def build_materials():
     return {
+        "WILY_Shade": make_emissive_mat("WILY_Shade", (1,.78,.49),strength=3),
+        "WILY_Drape": make_pbr_mat("WILY_Drape", (.54,.398,.269), rough=.96, noise_scale=90, var=.13),
+        "WILY_Acoustic": make_pbr_mat("WILY_Acoustic", (.58,.535,.47), rough=.93, noise_scale=125, var=.08),
+        "WILY_Woven": make_tile_floor_mat("WILY_Woven", (.112,.071,.046), (.167,.107,.062), (.23,.17,.104), scale=2.1, row_h=.32, brick_w=.32, rough=.95, offset=.5),
         # Iconic 1958 Wiley Hall Exterior Palette (Brick + Coral-Salmon Porcelain Enamel + Buff Limestone + Anodized Aluminum!)
         "WILY_Brick": make_brick_mat("WILY_Brick"),
         "WILY_Limestone": make_ashlar_limestone_mat("WILY_Limestone"),
@@ -701,7 +706,12 @@ def add_wiley_window(B, axis, outer_c, normal_sign, sa, sb, za, zb, ops_list, co
     g_za, g_zb = za + 0.016 + ft, zb - 0.016 - ft
     g_sa, g_sb = sa + 0.016 + ft, sb - 0.016 - ft
     n_p = max(2, louvers)
-    bar_h = 0.022
+    bar_h = .042 if outer_c == U_NW_OUT else .032
+    # Projecting awning lips and sill flashing cast narrow shadow lines.
+    def lip(height, depth):
+        ca,cb = sorted((c_fr + normal_sign*.052, c_fr + normal_sign*depth))
+        bx("ExtTrim","WILY_Aluminum",g_sa,g_sb,ca,cb,height-.011,height+.011)
+    lip(za+.035,.159)
     step = (g_zb - g_za) / n_p
     for k in range(n_p):
         pa = g_za + k * step + (0.5 * bar_h + 0.008 if k > 0 else 0.0)
@@ -709,6 +719,7 @@ def add_wiley_window(B, axis, outer_c, normal_sign, sa, sb, za, zb, ops_list, co
         bx("ExtGlass", "WILY_Glass", g_sa, g_sb, c_fr - 0.002, c_fr + 0.002, pa, pb)
         if k < n_p - 1:
             zm = g_za + (k + 1) * step
+            lip(zm,.096)
             bx("ExtTrim", "WILY_Aluminum", g_sa, g_sb, c_fr - 0.024, c_fr + 0.024, zm - 0.5 * bar_h, zm + 0.5 * bar_h)
 
     # Finished 4-sided interior white plaster window reveal liner (ZERO raw brick indoors!)
@@ -823,6 +834,7 @@ def add_stairwell_tower_ext_and_stairs(B, outer_c, normal_sign, vc, ops_wall, in
             B.box("ExtTrim", "WILY_Concrete", su0, su1, st_w_a, st_w_b, 0.00, (Z_F1 - 0.03) * (n_ext_st - sk) / (n_ext_st + 1))
         ru_top, ru_bot = p_out + land_d - 0.12, p_out + land_d + n_ext_st * step_d - 0.12
     for rv in (st_w_a + 0.10, st_w_b - 0.10):
+        entrance_rails(B,ru_top,ru_bot,rv)
         B.rod("ExtTrim", "WILY_Stainless", (ru_top, rv, Z_F1 + 0.88), (ru_bot, rv, 0.92), 0.020, 0.020, segs=10)
         B.cyl("ExtTrim", "WILY_Stainless", ru_top, rv, Z_F1 - 0.02, Z_F1 + 0.88, 0.018, segs=10)
         B.cyl("ExtTrim", "WILY_Stainless", ru_bot, rv, 0.008, 0.92, 0.018, segs=10)
@@ -1095,62 +1107,193 @@ def add_bookcase(B, cu, cv, zf, length=2.40, height=2.10, yaw_deg=0.0, wood="WIL
             cur_x += bw; kb += 1
 
 
-def add_dorm_double_room(B, u0, u1, v0, v1, zf, zc, side="west", detailed=True):
-    """Authentic Wiley Hall 1958 traditional double dorm room (layered bedding, slatted headboards, desks w/ lamps & laptops, mini-fridge, wardrobes, rug & Purdue art!)."""
-    um = 0.5 * (u0 + u1)
-    vm = 0.5 * (v0 + v1)
-    # Twin beds cleanly against North & South interior partition walls (100% clear of exterior window wall & baseboards!)
-    u_bed0 = (u0 + 0.36) if side == "west" else (u1 - 2.36)
-    u_bed1 = u_bed0 + 2.00
-    for idx_b, (bv0, bv1, lmat, throw_m) in enumerate((
-        (v0 + 0.12, v0 + 1.06, "WILY_UphNavy", "WILY_UphGold"),
-        (v1 - 1.06, v1 - 0.12, "WILY_UphGold", "WILY_UphNavy"),
-    )):
-        B.box("IntFurn", "WILY_Oak", u_bed0, u_bed1, bv0, bv1, zf + 0.34, zf + 0.42)
-        for lu in (u_bed0 + 0.05, u_bed1 - 0.05):
-            for lv in (bv0 + 0.05, bv1 - 0.05):
-                B.box("IntFurn", "WILY_Oak", lu - 0.03, lu + 0.03, lv - 0.03, lv + 0.03, zf + 0.016, zf + 0.332)
-        # Slatted mid-century oak headboard (2 posts + top rail + 2 horizontal slats!)
-        hb_u = u_bed1 - 0.04 if side == "west" else u_bed0
-        B.box("IntFurn", "WILY_Oak", hb_u, hb_u + 0.04, bv0, bv0 + 0.05, zf + 0.428, zf + 0.96)
-        B.box("IntFurn", "WILY_Oak", hb_u, hb_u + 0.04, bv1 - 0.05, bv1, zf + 0.428, zf + 0.96)
-        B.box("IntFurn", "WILY_Oak", hb_u, hb_u + 0.04, bv0 + 0.058, bv1 - 0.058, zf + 0.88, zf + 0.95)
-        B.box("IntFurn", "WILY_Oak", hb_u, hb_u + 0.04, bv0 + 0.058, bv1 - 0.058, zf + 0.64, zf + 0.72)
-        # Soft white mattress + layered folded duvet + contrasting foot throw blanket + plump rounded twin pillow!
-        B.box("IntFurn", "WILY_Pillow", u_bed0 + 0.05, u_bed1 - 0.05, bv0 + 0.04, bv1 - 0.04, zf + 0.428, zf + 0.57)
-        duv_u0 = (u_bed0 + 0.04) if side == "west" else (u_bed0 + 0.54)
-        duv_u1 = (u_bed1 - 0.54) if side == "west" else (u_bed1 - 0.04)
-        B.box("IntFurn", lmat, duv_u0, duv_u1, bv0 + 0.025, bv1 - 0.025, zf + 0.578, zf + 0.635)
-        # Contrasting folded throw blanket across foot of bed!
-        thr_u0 = (u_bed0 + 0.05) if side == "west" else (u_bed1 - 0.48)
-        thr_u1 = (u_bed0 + 0.48) if side == "west" else (u_bed1 - 0.05)
-        B.box("IntFurn", throw_m, thr_u0, thr_u1, bv0 + 0.03, bv1 - 0.03, zf + 0.643, zf + 0.675)
-        # Plump silky-smooth ellipsoid pillow at headboard end!
-        pu_c = (u_bed1 - 0.28) if side == "west" else (u_bed0 + 0.28)
-        B.ellipsoid("IntFurn", "WILY_Pillow", pu_c, 0.5 * (bv0 + bv1), zf + 0.65, 0.17, 0.30, 0.075, u_segs=14, v_rings=8, ruffle=0.015, seed=idx_b)
-    # Warm dorm floor rug + twin oak study desks w/ chairs, desk lamps, open laptops, corner wardrobe, mini-fridge & framed Purdue wall art!
-    B.box("IntFurn", "WILY_RugTeal", um - 0.70, um + 0.70, vm - 0.62, vm + 0.62, zf + 0.008, zf + 0.016)
-    u_dsk = (u1 - 1.38) if side == "west" else (u0 + 1.38)
-    for dv, yaw_d in ((v0 + 0.42, 0.0), (v1 - 0.42, 180.0)):
-        B.box("IntFurn", "WILY_Oak", u_dsk - 0.54, u_dsk + 0.54, dv - 0.28, dv + 0.28, zf + 0.72, zf + 0.76)
-        B.box("IntFurn", "WILY_Oak", u_dsk - 0.50, u_dsk - 0.20, dv - 0.24, dv + 0.24, zf + 0.016, zf + 0.712)
-        B.box("IntFurn", "WILY_Oak", u_dsk + 0.44, u_dsk + 0.50, dv - 0.24, dv + 0.24, zf + 0.016, zf + 0.712)
-        # Open laptop + brass/green desk lamp on desk!
-        B.box("IntFurn", "WILY_Stainless", u_dsk - 0.16, u_dsk + 0.16, dv - 0.10, dv + 0.12, zf + 0.768, zf + 0.784)
-        B.box("IntFurn", "WILY_MonitorScreen", u_dsk - 0.15, u_dsk + 0.15, dv + 0.09, dv + 0.11, zf + 0.790, zf + 0.99)
-        if detailed:
-            add_curved_bankers_lamp(B, u_dsk - 0.36, dv, zf + 0.76, yaw_deg=yaw_d)
-        add_chair(B, u_dsk + 0.10, dv + (0.56 if dv < vm else -0.56), zf, yaw_deg=180.0 if dv < vm else 0.0, pad="WILY_UphGold")
-    # Built-in 2-door walnut/oak wardrobe in NORTH corridor corner + compact black dorm mini-fridge in SOUTH corridor corner (100% open doorway sightline!)
-    uw0 = (u1 - 0.60) if side == "west" else (u0 + 0.08)
-    B.box("IntFurn", "WILY_Walnut", uw0, uw0 + 0.52, v1 - 1.02, v1 - 0.12, zf + 0.024, zf + 1.98)
-    B.box("IntFurn", "WILY_Oak", uw0 - 0.018 if side == "west" else uw0 + 0.528,
-          uw0 - 0.010 if side == "west" else uw0 + 0.536, v1 - 0.98, v1 - 0.59, zf + 0.08, zf + 1.92)
-    B.box("IntFurn", "WILY_Oak", uw0 - 0.018 if side == "west" else uw0 + 0.528,
-          uw0 - 0.010 if side == "west" else uw0 + 0.536, v1 - 0.55, v1 - 0.16, zf + 0.08, zf + 1.92)
-    # Compact black dorm mini-fridge in South corridor corner (low 0.86m height keeps doorway completely airy!)
-    B.box("IntFurn", "WILY_Charcoal", uw0 + 0.02, uw0 + 0.50, v0 + 0.14, v0 + 0.64, zf + 0.024, zf + 0.86)
-    B.box("IntFurn", "WILY_Stainless", uw0 + 0.04, uw0 + 0.48, v0 + 0.16, v0 + 0.62, zf + 0.868, zf + 0.89)
+def fit_lounge(B):
+    """Recessed light bands, acoustic grid and millwork from the lounge study."""
+    z = Z_C1_CC
+    # Suspended field inside the perimeter light trough.
+    for i in range(27):
+        for j in range(12):
+            x, y = -16.26+1.22*i, -27.82+1.22*j
+            B.box("Acoustic","WILY_Acoustic",x,x+1.205,y,y+1.205,z-.123,z-.025)
+    for y in (-28.20,-12.84):
+        B.box("Acoustic","WILY_WarmGlow",-16.61,17.04,y-.16,y+.16,z-.165,z-.13)
+        B.box("Acoustic","WILY_Walnut",-16.61,17.04,y-.188,y-.172,z-.19,z-.024)
+    for x in (-16.65,17.06):
+        B.box("Acoustic","WILY_WarmGlow",x-.15,x+.15,-28.01,-13.05,z-.165,z-.13)
+    for x in (-15.6,-12.5,-9.4,-6.3,-3.2,-.1,3,6.1,9.2,12.3,15.4):
+        for y in (-26.6,-21.73,-15.62):
+            B.cyl("Acoustic","WILY_Charcoal",x,y,z-.151,z-.131,.115,segs=16)
+            B.cyl("Acoustic","WILY_WarmGlow",x,y,z-.172,z-.16,.09,segs=16)
+    # South lounge window wall. Fabric gathers, boxed valances and the
+    # low convector grille follow each opening, leaving the glass clear.
+    for k in range(9):
+        x = -15.45 + 3.88*k
+        B.box("Joinery","WILY_Walnut",x-1.72,x+1.72,-28.97,-28.80,4.69,5.15)
+        B.box("Joinery","WILY_Walnut",x-1.55,x+1.55,-28.96,-28.70,1.76,2.27)
+        B.box("Joinery","WILY_DarkWood",x-1.58,x+1.58,-28.98,-28.66,2.28,2.33)
+        for j in range(5):
+            h = 1.855+j*.065
+            B.box("Joinery","WILY_Charcoal",x-1.43,x+1.43,-28.691,-28.68,h,h+.022)
+        for side in (-1,1):
+            mid = x+side*1.62
+            B.box("Joinery","WILY_Walnut",mid-.055,mid+.055,-28.98,-28.82,1.68,4.68)
+            a, b = [], []
+            for j in range(25):
+                u = x + side*(1.50-.017*j)
+                ripple = .033*math.cos(j*math.pi/3)
+                a.append(uvz(u,-28.90+ripple,2.42+ripple))
+                b.append(uvz(u,-28.90+ripple*.7,4.68))
+            B.get("Joinery","WILY_Drape").add_smooth_ring_strip(a,b,closed=False)
+    # Window reading groups with drum shades and walnut side tables.
+    for x in (-11.35,.10,11.55):
+        for offset in (-1.14,1.14):
+            add_midcentury_sofa(B,x+offset,-26.67,Z_F1,length=1.09,uph="WILY_UphRust")
+        B.cyl("Joinery","WILY_Walnut",x,-26.68,1.67,2.15,.26,segs=24)
+        B.cyl("Joinery","WILY_DarkWood",x,-26.68,2.16,2.21,.42,segs=32)
+        B.cyl("Joinery","WILY_Brass",x,-26.68,2.22,2.25,.15,segs=20)
+        B.cyl("Joinery","WILY_Brass",x,-26.68,2.26,2.66,.023,segs=12)
+        B.cyl("Joinery","WILY_Shade",x,-26.68,2.67,2.96,.219,segs=32)
+    for x in (-13.2,-3.45,6.32,13.63):
+        for y in (-24.76,-16.22):
+            B.box("Acoustic","WILY_Aluminum",x-.34,x+.34,y-.34,y+.34,z-.155,z-.133)
+            for j in range(9):
+                v = y-.28+.063*j
+                B.box("Acoustic","WILY_Charcoal",x-.294,x+.294,v,v+.043,z-.174,z-.163)
+    # Wall panel reveals continue above and below the sign.
+    for k in range(17):
+        x = -4.75 + k*.616
+        spans = [(1.7,5.15)] if x < -3.24 or x > 3.64 else [(1.7,3.56),(4.65,5.15)]
+        for a,b in spans:
+            B.box("Joinery","WILY_DarkWood",x,x+.022,3.885,3.908,a,b)
+    for x in (-4.12,4.52):
+        B.box("Joinery","WILY_Brass",x-.24,x+.24,3.805,3.87,3.68,4.49)
+        B.box("Joinery","WILY_WarmGlow",x-.14,x+.14,3.72,3.795,3.78,4.39)
+    for k in range(9):
+        x = -3.41+k*.806
+        B.box("Joinery","WILY_Walnut",x,x+.78,-.494,-.476,1.84,2.60)
+        B.box("Joinery","WILY_Oak",x+.035,x+.745,-.507,-.502,1.895,2.55)
+
+
+def entrance_rails(B, start, end, cross, south=False):
+    """Pickets and lower rails following the rake of the stair."""
+    def point(t,h):
+        x = start + (end-start)*t
+        z = Z_F1 + .88 - (Z_F1-.04)*t + h
+        return (cross,x,z) if south else (x,cross,z)
+    for h in (-.33,-.65):
+        B.rod("ExtTrim","WILY_Stainless",point(.013,h),point(.987,h),.017,.017)
+    for t in (.33,.67):
+        B.rod("ExtTrim","WILY_Stainless",point(t,-.85),point(t,-.021),.021,.021)
+
+
+def add_dorm_double_room(B, u0, u1, v0, v1, zf, zc, side, bay_center):
+    # The partition grid follows the measured facade bays. Keep the center
+    # aisle free even at the shorter end bays and on the stair returns.
+    um, vm = (u0 + u1) / 2, (v0 + v1) / 2
+    sign = 1 if side == "west" else -1
+    win = u0 if sign == 1 else u1
+    door = u1 if sign == 1 else u0
+    def furniture(material, a, b, c, d, low, high):
+        B.box("Residence", "WILY_" + material, min(a,b), max(a,b),
+              min(c,d), max(c,d), zf+low, zf+high)
+
+    # Split drapery on a continuous track. Folded fabric sits outside the
+    # clear center of the sash. Vary the gathered width between rooms.
+    track = win + sign * 0.14
+    B.rod("Residence", "WILY_Aluminum", (track,vm-1.22,zc-0.065),
+          (track,vm+1.22,zc-0.065), 0.014, 0.014, segs=8)
+    for i, (edge, inward) in enumerate(((v0,1),(v1,-1))):
+        gather = 0.32 + (int(abs(vm)*10 + zf + i) % 4)*0.035
+        folds = []
+        for j in range(25):
+            t = j/24
+            v = vm - inward*(1.18 - gather*t)
+            offset = math.cos(10*math.pi*t)
+            folds.append(((track+sign*0.034*offset,v,zf+0.30+0.012*offset),
+                          (track+sign*0.022*offset,v,zc-0.082)))
+        cloth = B.get("Residence","WILY_Drape")
+        for (l,h),(l2,h2) in zip(folds, folds[1:]):
+            cloth.add_quad(uvz(*l),uvz(*l2),uvz(*h2),uvz(*h),smooth=True)
+
+        # Housing's 4 ft closets, 24 and 20 inches deep. The narrower
+        # end bays trade width for door clearance, never depth.
+        width = min(1.2192, abs(edge-bay_center) - .50)
+        depth = (0.6096,0.508)[i]
+        assert width > .60 and (u1-u0) > 4.21
+        B.closets.append(width)
+        def closet(m,x,y,a,b,z,h):
+            furniture(m,door-sign*x,door-sign*y,edge+inward*a,edge+inward*b,z,h)
+        closet("Walnut",.03,.03+depth,.025,.025+width,.02,2.33)
+        for leaf in range(2):
+            a = .042 + leaf*width/2
+            closet("Oak",depth+.038,depth+.061,a,a+width/2-.032,.105,1.906)
+            closet("Oak",depth+.038,depth+.061,a,a+width/2-.032,1.925,2.30)
+            handle = .025 + width/2 + (leaf-.5)*.115
+            closet("Brass",depth+.07,depth+.10,handle-.009,handle+.009,.91,1.09)
+
+        # Raised twin, 77 x 36 inch mattress. Three-drawer unit under
+        # each bed uses the published 36 x 24 1/8 inch dresser footprint.
+        def bed(m,x,y,a,b,z,h):
+            furniture(m,win+sign*x,win+sign*y,edge+inward*a,edge+inward*b,z,h)
+        for x in (.245,2.282):
+            for v in (.07,.99):
+                bed("Oak",x,x+.05,v,v+.05,.018,1.39)
+            for h in (.24,.51,.78,1.18,1.31):
+                bed("Oak",x+.008,x+.042,.128,.982,h,h+.055)
+        bed("Oak",.305,2.272,.08,1.03,.78,.841)
+        bed("Pillow",.31,2.266,.098,1.012,.85,1.026)
+        bed(("UphNavy","UphGold")[i],.86,2.267,.084,1.026,1.036,1.105)
+        bed("Pillow",.88,1.04,.078,1.032,1.115,1.136)
+        # The folded runner drapes over the room-facing edge of the mattress.
+        fabric = B.get("Residence",("WILY_UphGold","WILY_UphNavy")[i])
+        strips = []
+        for t in range(11):
+            x = win+sign*(1.84+.041*t)
+            ripple = .007*math.sin(1.8*t+i)
+            line = [uvz(x,edge+inward*y,zf+h+ripple) for y,h in
+                    ((.074,1.12),(.13,1.146),(.61,1.153),(.97,1.147),
+                     (1.038,1.125),(1.061,1.085),(1.067,.91),(1.075,.80))]
+            if strips:
+                fabric.add_smooth_ring_strip(strips[-1],line,closed=False)
+            strips.append(line)
+        B.ellipsoid("Residence","WILY_Pillow",win+sign*.56,edge+inward*.55,
+                    zf+1.126,.205,.365,.092,u_segs=16,v_rings=8,ruffle=.025,seed=i)
+        bed("Walnut",.58,1.494,.34,.953,.02,.747)
+        for row in range(3):
+            z = .06 + row*.223
+            bed("Oak",.598,1.476,.961,.986,z,z+.206)
+            bed("DarkWood",.94,1.134,.994,1.02,z+.12,z+.145)
+
+        # Matching workstations with a hutch, desk light and drawer pulls.
+        center = door-sign*1.315
+        def desk(m,x,y,a,b,z,h):
+            furniture(m,center+x,center+y,edge+inward*a,edge+inward*b,z,h)
+        desk("Oak",-.55,.55,.06,.68,.72,.76)
+        desk("Walnut",-.527,-.202,.085,.647,.02,.711)
+        desk("Oak",.48,.519,.085,.647,.02,.711)
+        for row in range(3):
+            z = .06 + row*.21
+            desk("Oak",-.517,-.212,.655,.674,z,z+.192)
+            desk("Brass",-.429,-.305,.683,.706,z+.103,z+.123)
+        for x in (-.537,.51):
+            desk("Oak",x,x+.027,.068,.326,.77,1.465)
+        desk("Walnut",-.501,.501,.068,.086,.77,1.459)
+        for h in (1.16,1.434):
+            desk("Oak",-.501,.501,.095,.326,h,h+.032)
+        for k,mat in enumerate(("UphNavy","UphRust","Pillow","UphGold","Walnut")):
+            x = -.459+.053*k
+            desk(mat,x,x+.043,.114,.289,1.201,1.383+.014*((k+i)%3))
+        desk("Stainless",-.148,.204,.346,.58,.77,.79)
+        desk("Charcoal",-.148,.204,.347,.367,.8,1.042)
+        desk("MonitorScreen",-.135,.191,.375,.38,.815,1.029)
+        add_curved_bankers_lamp(B,center-.351,edge+inward*.47,zf+.76,
+                                yaw_deg=180*i)
+        add_chair(B,center+.09,edge+inward*.994,zf,
+                  yaw_deg=180*(1-i),pad="WILY_UphGold")
+    rug_half = min(.38,(v1-v0)/2-1.25)
+    furniture("RugTeal",um-.64,um+.64,vm-rug_half,vm+rug_half,.006,.013)
+    # Framed print over the bed, clear of the adjacent desk hutch.
+    um = win+sign*1.425
     # Framed Purdue Dorm Art Print on South partition wall above bed!
     B.box("IntFurn", "WILY_Walnut", um - 0.52, um + 0.52, v0 + 0.02, v0 + 0.052, zf + 1.28, zf + 1.96)
     B.uv_panel("IntFurn", "WILY_PurdueArt",
@@ -1474,12 +1617,20 @@ def build_exterior(B):
         B.box("ExtTrim", "WILY_WhiteDoor", cw_nw - 0.025, cw_nw + 0.025, la, la + 0.08, Z_F1 + 0.568, Z_F1 + 2.032)
         B.box("ExtTrim", "WILY_WhiteDoor", cw_nw - 0.025, cw_nw + 0.025, lb - 0.08, lb, Z_F1 + 0.568, Z_F1 + 2.032)
         B.box("ExtGlass", "WILY_Glass", cw_nw - 0.002, cw_nw + 0.002, la + 0.088, lb - 0.088, Z_F1 + 0.576, Z_F1 + 2.024)
+    for v in (53.55,53.65):
+        B.cyl("ExtTrim","WILY_DarkBronze",cw_nw-.111,v,2.45,2.99,.017,segs=12)
+        for z in (2.477,2.963):
+            B.rod("ExtTrim","WILY_DarkBronze",(cw_nw-.109,v,z),(cw_nw-.026,v,z),.012,.012)
     # Wide concrete entry steps + twin tubular stainless handrails into NW Tarkington Pavilion (sv_01!)
     B.box("ExtTrim", "WILY_Concrete", U_NW_OUT - 0.85, U_NW_OUT - 0.012, 51.40, 55.80, 0.00, Z_F1 - 0.03)
     for sk in range(6):
         su1 = U_NW_OUT - 0.85 - sk * 0.28 - 0.008
         B.box("ExtTrim", "WILY_Concrete", su1 - 0.27, su1, 51.40, 55.80, 0.00, (Z_F1 - 0.03) * (6 - sk) / 7.0)
+    for a in (51.135, 55.81):
+        B.box("ExtTrim","WILY_Limestone",U_NW_OUT-2.65,U_NW_OUT-.025,a,a+.255,0,1.607)
+        B.box("ExtTrim","WILY_Concrete",U_NW_OUT-2.69,U_NW_OUT-.014,a-.009,a+.264,1.615,1.703)
     for rv_nw in (51.52, 55.68):
+        entrance_rails(B,U_NW_OUT-.72,U_NW_OUT-2.42,rv_nw)
         B.rod("ExtTrim", "WILY_Stainless", (U_NW_OUT - 0.72, rv_nw, Z_F1 + 0.88), (U_NW_OUT - 2.42, rv_nw, 0.92), 0.020, 0.020, segs=10)
         B.cyl("ExtTrim", "WILY_Stainless", U_NW_OUT - 0.72, rv_nw, Z_F1 - 0.02, Z_F1 + 0.88, 0.018, segs=10)
         B.cyl("ExtTrim", "WILY_Stainless", U_NW_OUT - 2.42, rv_nw, 0.008, 0.92, 0.018, segs=10)
@@ -1527,8 +1678,10 @@ def build_exterior(B):
     B.box("ExtTrim", "WILY_LimestoneTrim", U_CC_W - 0.04, U_CC_E + 0.04, V_CC_N - 0.34, V_CC_N + 0.24, Z_ROOF_CC - 0.28, Z_ROOF_CC + 0.02)
     # North Service / Receiving Entry Bumpout (Z = 0.00..4.14 m, hollow furnished Receiving & Package Room matching LiDAR 4.14 m!)
     nb_u0, nb_u1, nb_v0, nb_v1 = -4.00, 10.35, V_CC_N + 0.012, 22.63
+    service_pairs = ((-2.40,-.40),(2.20,4.20),(6.40,8.40))
+    service_openings = [(a+.06,b-.06,0,2.32) for a,b in service_pairs]
     nb_bands = ((0.02, 3.68),)
-    add_punched_ext_wall(B, "U", nb_v1, nb_u0 + EXT_T + 0.008, nb_u1 - EXT_T - 0.008, 0.00, Z_ROOF_NBUMP - 0.14, +1, [], floor_bands=nb_bands, pl_lo=0.12, pl_hi=0.12)
+    add_punched_ext_wall(B, "U", nb_v1, nb_u0 + EXT_T + 0.008, nb_u1 - EXT_T - 0.008, 0.00, Z_ROOF_NBUMP - 0.14, +1, service_openings, floor_bands=nb_bands, pl_lo=0.12, pl_hi=0.12)
     add_punched_ext_wall(B, "V", nb_u0, nb_v0, nb_v1, 0.00, Z_ROOF_NBUMP - 0.14, -1, [], floor_bands=nb_bands, pl_lo=0.04, pl_hi=0.40)
     add_punched_ext_wall(B, "V", nb_u1, nb_v0, nb_v1, 0.00, Z_ROOF_NBUMP - 0.14, +1, [], floor_bands=nb_bands, pl_lo=0.04, pl_hi=0.40)
     B.box("ExtTrim", "WILY_LimestoneTrim", nb_u0 - 0.06, nb_u1 + 0.06, nb_v0, nb_v1 + 0.06, Z_ROOF_NBUMP - 0.13, Z_ROOF_NBUMP + 0.02)
@@ -1553,7 +1706,10 @@ def build_exterior(B):
     add_ceiling_fixture(B, -0.50, 20.70, 3.68, style="troffer")
     add_ceiling_fixture(B,  6.20, 20.70, 3.68, style="troffer")
     # Articulated double service doors w/ limestone lintels, center stiles, vision lites & stainless push bars on North Bumpout face!
-    for du0, du1 in ((-2.40, -0.40), (2.20, 4.20), (6.40, 8.40)):
+    for du0, du1 in service_pairs:
+        for x in (du0+.066,du1-.091):
+            B.box("ExtTrim","WILY_Aluminum",x,x+.025,nb_v1-WALL_T+.009,nb_v1-.010,.04,2.31)
+        B.box("ExtTrim","WILY_Aluminum",du0+.10,du1-.10,nb_v1-WALL_T+.009,nb_v1-.010,2.281,2.307)
         dm = 0.5 * (du0 + du1)
         B.box("ExtTrim", "WILY_LimestoneTrim", du0 - 0.10, du1 + 0.10, nb_v1 + 0.008, nb_v1 + 0.08, 2.39, 2.54)
         B.box("ExtTrim", "WILY_Aluminum", du0, du0 + 0.06, nb_v1 + 0.008, nb_v1 + 0.065, 0.02, 2.38)
@@ -1635,6 +1791,7 @@ def build_exterior(B):
                     sv1 = V_LKS_0 - 0.90 - sk * 0.30 - 0.008
                     B.box("ExtTrim", "WILY_Concrete", um_l - 2.60, um_l + 2.60, sv1 - 0.29, sv1, 0.00, (Z_F1 - 0.03) * (6 - sk) / 7.0)
                 for ru_r in (um_l - 2.48, um_l + 2.48):
+                    entrance_rails(B,V_LKS_0-.78,V_LKS_0-2.58,ru_r, south=True)
                     B.rod("ExtTrim", "WILY_Stainless", (ru_r, V_LKS_0 - 0.78, Z_F1 + 0.88), (ru_r, V_LKS_0 - 2.58, 0.92), 0.020, 0.020, segs=10)
                     B.cyl("ExtTrim", "WILY_Stainless", ru_r, V_LKS_0 - 0.78, Z_F1 - 0.02, Z_F1 + 0.88, 0.018, segs=10)
                     B.cyl("ExtTrim", "WILY_Stainless", ru_r, V_LKS_0 - 2.58, 0.008, 0.92, 0.018, segs=10)
@@ -1645,7 +1802,7 @@ def build_exterior(B):
                     for ks in range(n_sh):
                         su_c = bu0 + (ks + 0.5) * ((bu1 - bu0) / n_sh)
                         sv_c = V_LKS_0 - 0.84 + (0.08 if ks % 2 == 0 else -0.08)
-                        h_var = 0.36 + 0.06 * ((ks * 3) % 3)
+                        h_var = 0.36 + 0.042 * ((ks * 2) % 3)
                         B.ellipsoid("ExtTrim", "WILY_ShrubBoxwood", su_c, sv_c, 0.34 + 0.04 * (ks % 2), 0.40, 0.42, h_var, u_segs=16, v_rings=10, ruffle=0.11, seed=ks * 3 + 1)
                         B.ellipsoid("ExtTrim", "WILY_Foliage", su_c + 0.12, sv_c - 0.14, 0.42 + 0.03 * (ks % 2), 0.28, 0.28, 0.26, u_segs=14, v_rings=8, ruffle=0.12, seed=ks * 5 + 2)
                         B.ellipsoid("ExtTrim", "WILY_ShrubBoxwood", su_c - 0.14, sv_c + 0.12, 0.38, 0.27, 0.26, 0.24, u_segs=14, v_rings=8, ruffle=0.11, seed=ks * 7 + 3)
@@ -1793,12 +1950,11 @@ def build_interior(B):
                 # Furnish 100% of ALL residential dorm bays on BOTH outer & inner sides of corridor across 1F, 2F, 3F!
                 for k_bay, bv in enumerate(bays):
                     va_r, vb_r = room_v_bounds(bv)
-                    is_det = (fl_i == 2)
                     if not any(abs(bv - vc) < 2.8 for vc in v_sts):
-                        add_dorm_double_room(B, u_p_out0 + 0.02, u_p_out1 - 0.02, va_r, vb_r, zf, zc, side=side, detailed=is_det)
+                        add_dorm_double_room(B, u_p_out0 + 0.02, u_p_out1 - 0.02, va_r, vb_r, zf, zc, side=side, bay_center=bv)
                     in_lk_inner = (fl_i <= 1) and ((V_LKS_0 - 0.8 <= bv <= V_LKS_1 + 0.8) or (V_LKN_0 - 0.8 <= bv <= V_LKN_1 + 0.8))
                     if not (v_bath_s <= bv <= v_bath_n) and not in_lk_inner:
-                        add_dorm_double_room(B, u_p_in0 + 0.02, u_p_in1 - 0.02, va_r, vb_r, zf, zc, side=("east" if side == "west" else "west"), detailed=is_det)
+                        add_dorm_double_room(B, u_p_in0 + 0.02, u_p_in1 - 0.02, va_r, vb_r, zf, zc, side=("east" if side == "west" else "west"), bay_center=bv)
             else:
                 # Lower Level (fl_i == 0): Furnish 100% of ALL West & East wing bays (Study, Music Practice, Storage, RA Office, Mechanical)!
                 for k_bay, bv in enumerate(bays):
@@ -1825,7 +1981,7 @@ def build_interior(B):
             B.box("IntWall", "WILY_Plaster", sa_n, sb_n, V_WN + 0.014, V_WN + 0.048, zf + 0.012, zc - 0.010)
             B.box("IntTrim", "WILY_DarkWood", sa_n + 0.02, sb_n - 0.02, V_WN + 0.056, V_WN + 0.064, zf + 0.014, zf + 0.115)
         # Plaster wrap covering the West Wing NW limestone corner step at U=U_WW_OUT (-42.65) -> ZERO exposed ashlar limestone indoors!
-        B.box("IntWall", "WILY_Plaster", U_WW_OUT - 0.055, U_WW_OUT + 0.032, V_WN + 0.014, V_WN + WALL_T + 0.04, zf + 0.012, zc - 0.010)
+        B.box("IntWall", "WILY_Plaster", U_WW_OUT - 0.055, U_WW_OUT + 0.032, V_WN + 0.010, V_WN + WALL_T + 0.04, zf + 0.012, zc - 0.010)
         B.box("IntTrim", "WILY_DarkWood", U_WW_OUT - 0.065, U_WW_OUT - 0.058, V_WN + 0.03, V_WN + WALL_T + 0.03, zf + 0.014, zf + 0.115)
         B.box("IntWall", "WILY_Plaster", -37.66, -35.44, V_WN + 0.014, V_WN + 0.048, zc - 0.12 if fl_i == 0 else Z_C1 - 0.08, zc - 0.010)
         # DarkWood cased portal jambs around corridor opening into West Wing!
@@ -1927,7 +2083,9 @@ def build_interior(B):
     cc_v0, cc_v1 = V_CC_S + WALL_T, V_CC_N - WALL_T
     # Main 1F Structural Slab (punched cleanly at open central Lobby->Pot N' Derby stair cutout U=-11.20..-7.20, V=-1.75..+2.95!)
     # Emit clean non-overlapping floor slabs around the internal staircase opening!
-    B.box("IntFloor", "WILY_Terrazzo", cc_u0, cc_u1, cc_v0, -1.77, Z_F1 - 0.11, Z_F1)       # South Grand Lounge & Lobby South
+    fit_lounge(B)
+    B.box("IntFloor", "WILY_Woven", cc_u0, cc_u1, cc_v0, -12.5, Z_F1 - .11, Z_F1)
+    B.box("IntFloor", "WILY_Terrazzo", cc_u0, cc_u1, -12.497, -1.77, Z_F1 - .11, Z_F1)
     B.box("IntFloor", "WILY_Terrazzo", cc_u0, -11.22, -1.75, 2.97, Z_F1 - 0.11, Z_F1)       # West of internal stair
     B.box("IntFloor", "WILY_Terrazzo", -7.18, cc_u1, -1.75, 2.97, Z_F1 - 0.11, Z_F1)        # East of internal stair (Main Front Desk!)
     B.box("IntFloor", "WILY_Terrazzo", cc_u0, cc_u1, 2.99, 3.82, Z_F1 - 0.11, Z_F1)         # North walkway behind stair (1.15m clear!)
@@ -2037,9 +2195,9 @@ def build_interior(B):
             B.box("IntFurn", "WILY_Brass", mu0 + 0.22, mu0 + 0.27, 3.30, 3.314, mz0 + 0.08, mz0 + 0.12)
 
     # --- 2b. GRAND SOUTH COMMONS LOUNGE (U = -17.9..+18.4, V = -29.0..-10.0, overlooking Wiley Dining Court!) ---
-    # 3 Mid-Century Seating Clusters on Woven Area Rugs (Teal, Gold & Rust Upholstery + Smooth Round Tables + Potted Plants!)
-    for cu_cl, rmat, umat in ((-11.20, "WILY_RugTeal", "WILY_UphGold"), (0.20, "WILY_RugGold", "WILY_UphTeal"), (11.60, "WILY_RugTeal", "WILY_UphRust")):
-        B.box("IntFurn", rmat, cu_cl - 3.20, cu_cl + 3.20, -23.60, -17.40, Z_F1 + 0.008, Z_F1 + 0.016)
+    # Three seating groups on the continuous patterned carpet.
+    for cu_cl, umat in ((-11.20, "WILY_UphGold"), (0.20, "WILY_UphTeal"), (11.60, "WILY_UphRust")):
+
         add_midcentury_sofa(B, cu_cl, -22.60, Z_F1, yaw_deg=0.0, length=2.15, uph=umat)
         add_midcentury_sofa(B, cu_cl, -18.40, Z_F1, yaw_deg=180.0, length=2.15, uph=umat)
         add_midcentury_sofa(B, cu_cl - 2.35, -20.50, Z_F1, yaw_deg=-90.0, length=1.05, uph="WILY_UphNavy")
@@ -2068,7 +2226,7 @@ def build_interior(B):
     for pu_p, pv_p in ((-16.2, -26.8), (-5.5, -26.8), (6.0, -26.8), (16.4, -26.8), (-4.5, -4.0), (5.0, -4.0)):
         add_potted_plant(B, pu_p, pv_p, Z_F1, scale=1.15)
     for lu_g in (-11.2, 0.2, 11.6):
-        for lv_g in (-20.5, -7.5, 0.5):
+        for lv_g in (-7.5, 0.5):
             add_ceiling_fixture(B, lu_g, lv_g, Z_C1_CC, style="globe")
 
     # --- 2c. ACADEMIC SUCCESS CENTER & STUDY LOUNGE (U = -17.9..+4.3, V = +4.2..+18.2) ---
@@ -2426,6 +2584,9 @@ def main():
     B.commit_all()
     add_native_lights(coll, root)
 
+    coll["double_rooms"] = len(B.closets)//2
+    coll["full_width_closets"] = B.closets.count(1.2192)
+    print("Doubles / 4 ft closets / shortest width",len(B.closets)//2,B.closets.count(1.2192),min(B.closets))
     # Preserve exact manifest metadata contract!
     coll["building_id"] = ASSET_ID
     coll["asset_id"] = ASSET_ID
@@ -2435,7 +2596,7 @@ def main():
     coll["local_coordinates"] = True
     coll["placement_origin_xy_m"] = PLACEMENT_ORIGIN_XY
     coll["coordinate_frame"] = "local; master placement marker supplies XY origin"
-    coll["second_pass_revision"] = "r02"
+    coll["second_pass_revision"] = "r03"
 
     bpy.ops.outliner.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
     bpy.ops.file.pack_all()
