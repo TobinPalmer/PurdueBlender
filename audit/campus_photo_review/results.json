@@ -2180,21 +2180,32 @@
   "modular/buildings/baptist_student_foundation_c3d8114.blend": {
     "rank": 95,
     "name": "Baptist Student Foundation",
-    "asset_sha256": "0fb322a3b73d85d8a0f3bb82fa16145641cb2011e6764697904e1402b99a5d01",
-    "exterior": 8.7,
-    "interior": 8.0,
+    "asset_sha256": "b590898044b4985a352084bd994246c02dcece7a6928f6ad802ce71e8039893c",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Low roof and brick volumes are convincing. Chapel benches are clearer than the photo-lined gathering space.",
+    "finding": "Russell and Second Street images support the staggered roof planes, repeated vertical brick piers, entry glazing and projecting blade sign. Rear photograph confirms the chimney, service wall and bins. Window recesses, roof edge depth and courtyard planting remain approximate. The coffeehouse photo shows dark channel upholstery, black tables, blue block walls and staggered prints. The reverse view now resolves the tilted frames and cushioned booth backs. Sanctuary aisle, stair, lounge, fellowship tables and basement recreation read distinctly. The images within frames are schematic and seating spacing differs. The coffeehouse is the strongest direct interior comparison. Less evidence establishes the exact office furnishings, service spaces and placement of movable bins.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/baptist_student_foundation_c3d8114/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/baptist_student_foundation_c3d8114/)",
     "views": [
-      "audit/campus_photo_review/views/95.jpg"
+      "audit/campus_photo_review/revisions/95/b590898044b4/views_1.jpg",
+      "audit/campus_photo_review/revisions/95/b590898044b4/views_2.jpg",
+      "audit/campus_photo_review/revisions/95/b590898044b4/views_3.jpg",
+      "audit/campus_photo_review/revisions/95/b590898044b4/views_4.jpg",
+      "audit/campus_photo_review/revisions/95/b590898044b4/views_5.jpg",
+      "audit/campus_photo_review/revisions/95/b590898044b4/views_6.jpg",
+      "audit/campus_photo_review/revisions/95/b590898044b4/section.jpg"
     ],
     "references": [
       "audit/baptist_student_foundation_c3d8114/second_pass/sources/sv_01_west_russell_front.jpg",
       "audit/baptist_student_foundation_c3d8114/second_pass/sources/official_int_basement_lounge.jpg",
       "audit/baptist_student_foundation_c3d8114/second_pass/sources/official_ne_rear.jpg",
-      "audit/baptist_student_foundation_c3d8114/second_pass/sources/sv_05_sw_corner_sign.jpg"
-    ]
+      "audit/baptist_student_foundation_c3d8114/second_pass/sources/sv_05_sw_corner_sign.jpg",
+      "audit/baptist_student_foundation_c3d8114/second_pass/sources/sv_03_nw_russell_oblique.jpg",
+      "audit/baptist_student_foundation_c3d8114/second_pass/sources/sv_04_sw_russell_oblique.jpg",
+      "audit/baptist_student_foundation_c3d8114/second_pass/sources/sv_09_east_alley_south.jpg",
+      "audit/baptist_student_foundation_c3d8114/second_pass/sources/sv_10_east_alley_north.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/95/b590898044b4/README.md"
   },
   "modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend": {
     "rank": 96,

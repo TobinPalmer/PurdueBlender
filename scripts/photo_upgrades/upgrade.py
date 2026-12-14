@@ -3039,6 +3039,59 @@ elif rank == "71":
         bsdf=next(n for n in mat.node_tree.nodes if n.type=="BSDF_PRINCIPLED")
         if not bsdf.inputs["Base Color"].is_linked:
             bsdf.inputs["Base Color"].default_value=shade
+elif rank == "95":
+    frame(-445.138961,-113.036819,1.651927)
+    # Tilt the packed photo prints and their complete frames together.
+    centers=[(5.1,-.17,5),(6.07,-.09,-7),(7.03,-.22,8),(8.02,-.11,-3),
+             (9.03,-.19,6),(5.435,-.78,-5),(6.42,-.75,9),(7.43,-.8,-6),(8.52,-.76,4)]
+    for name in ("Int_Signage","Int_WoodTrim"):
+        ob=bpy.data.objects[name]
+        local=pose.inverted() @ ob.matrix_world
+        inv=local.inverted()
+        changed = set()
+        for f in ob.data.polygons:
+            p=local @ f.center
+            if not (4.48<p.x<4.55 and 4.5<p.y<9.6 and -1.14<p.z<.41):
+                continue
+            y,z,roll=min(centers,key=lambda k: (k[0]-p.y)**2+(k[1]-p.z)**2)
+            if math.hypot(y-p.y,z-p.z)>.07:
+                continue
+            axis=Vector((0,y,z))
+            for j in f.vertices:
+                v=ob.data.vertices[j]
+                if v.index in changed:
+                    continue
+                v.co=inv @ (axis + Matrix.Rotation(math.radians(roll),3,"X") @ (local @ v.co-axis))
+                changed.add(j)
+        ob.data.update()
+    palette.update(oxblood="592229",merlot="742d30")
+    booth=bpy.data.materials["BSF_Booth_Oxblood"]
+    booth.diffuse_color=(.105,.016,.022,1)
+    shader=next(n for n in booth.node_tree.nodes if n.type=="BSDF_PRINCIPLED")
+    shader.inputs["Base Color"].default_value=booth.diffuse_color
+    shader.inputs["Roughness"].default_value=.31
+    for x in (6.2,14.8):
+        for y in (2.2,5.2,8.2):
+            for side in (-1,1):
+                for j in range(3):
+                    box(x,y+side*.825,-1.174+j*.169,1.124,.13,.157,
+                        "oxblood",radius=.034)
+                for dx in (-.578,.578):
+                    box(x+dx,y+side*.858,-1.259,.038,.119,1.005,"walnut")
+                box(x,y+side*.86,-.762,1.192,.129,.044,"walnut")
+            journal(x-.27,y+.063,-.98,"navy",7)
+    journal(2.92,16.77,1.82,"gold",-6)
+    journal(3.34,16.92,1.82,"navy",4)
+    # The rear photograph shows bins and dark vertical downpipes.
+    for x in (13.23,13.94,14.65):
+        box(x,23.46,.52,.558,.593,.925,"coal",radius=.038)
+        box(x,23.46,1.012,.634,.649,.083,"coal",radius=.027)
+        for dx in (-.247,.247):
+            box(x+dx,23.26,.11,.084,.175,.22,"coal",radius=.035)
+    for x in (17.3,23.74):
+        box(x,23.089,1.928,.106,.105,3.845,"walnut")
+        for z in (.46,2.024,3.58):
+            box(x,23.088,z,.143,.144,.046,"steel")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
