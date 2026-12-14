@@ -6450,6 +6450,73 @@ elif rank=="211":
                 box(x-.343+.342*k,-8.659,1.43+.422*n,.265,.019,.337,"paper",tilt=4*k-5)
                 for l in range(4):
                     box(x-.343+.342*k,-8.673,1.492+.422*n-l*.043,.196-l*.012,.01,.014,"rust" if l==0 else "steel")
+elif rank=="215":
+    # The March 2023 chapter portrait places the marker west of the risers.
+    palette.update(du="193488",yellow="eabe32",amber="95521f",bed="654634",leaf="4e6537")
+    if not already_revised:
+        site=bpy.data.objects["DU_Ext_Site"].data
+        for v in site.vertices:
+            x,y,z=v.co
+            if -2.1<x<4.99 and -13.9<y<-11.05 and z<2.24:
+                v.co.x-=10.1
+                v.co.y+=2
+        site.update()
+    frame()
+    box(0,-7.4,.006,49.28,14.4,.012,"leaf")
+    box(-8.6,-10.35,.033,4.5,1.76,.067,"bed",radius=.03)
+    for j in range(14):
+        box(-10.61+.31*j,-10.991,.163,.35,.354,.266+.027*(j%4),"leaf",j*32,radius=.112)
+    frame(2.6363,-5.9539,math.degrees(math.atan2(.4685,3.9759)))
+    for j in range(6):
+        box(2,-2.55-1.38*j,.086,2.356,.021,.006,"coal")
+    frame(5.897,-1.5432,math.degrees(math.atan2(-6.5438,13.6041)))
+    # Scholarship dinner photographs show slatted oak chairs and flush rectangular lights.
+    if not already_revised:
+        furn=bpy.data.objects["DU_Int_F1_Furn"].data
+        edit=bmesh.new()
+        edit.from_mesh(furn)
+        inv=pose.inverted()
+        remove=[]
+        for v in edit.verts:
+            x,y,z=inv@v.co
+            if 2.9<x<11.1 and 1.52<y<9.39 and .575<z<.987 and any(abs(abs(y-t)-.985)<.03 for t in (2.55,5.45,8.35)):
+                remove.append(v)
+            elif 2.74<z<3.45 and abs(y-5.45)<.48 and any(abs(x-s)<.48 for s in (3.6,7.2,10.8)):
+                remove.append(v)
+        bmesh.ops.delete(edit,geom=remove,context='VERTS')
+        edit.to_mesh(furn)
+        edit.free()
+        furn.update()
+    for y in (2.55,5.45,8.35):
+        for x in (3.6,7.2,10.8):
+            box(x,y,3.405,1.26,.658,.076,"steel")
+            box(x,y,3.362,1.19,.592,.017,"paper")
+        for j in range(6):
+            x=3.25+j*1.46
+            for side in (-1,1):
+                back=y+side*.985
+                box(x,back,.974,.46,.052,.083,"oak")
+                for k in range(-2,3):
+                    box(x+.092*k,back,.757,.036,.039,.369,"oak")
+                box(x+.236*side,y+side*.334,.864,.118,.237,.007,"paper")
+                box(x+.236*side,y+side*.334,.871,.023,.186,.007,"steel")
+                for dx,dy,z,a,b,h,color in [(0,.333,.876,.109,.137,.032,"cream"),(-.209,.208,.928,.031,.043,.136,"amber")]:
+                    vs=bmesh.ops.create_cone(bm,segments=24,cap_ends=True,cap_tris=False,
+                        radius1=a,radius2=b,depth=h,matrix=pose@Matrix.Translation((x+dx*side,y+dy*side,z)))["verts"]
+                    for v in vs:
+                        for f in v.link_faces:f.material_index=finish_slot(color)
+    # Oak-backed chapter display at the west end of the center table.
+    box(.542,5.1,1.76,.165,2.33,3.36,"oak")
+    box(.64,5.1,.574,.041,2.27,.965,"navy")
+    box(.65,5.1,2.046,.065,2.219,1.568,"cream")
+    box(.69,5.1,2.046,.029,2.087,1.423,"du")
+    box(.709,5.1,2.046,.014,.714,1.423,"yellow")
+    for k in (-1,1):
+        box(.722,5.1+.118*k,2.049,.016,.047,.595,"du",tilt=0)
+        for j in range(24):
+            a=j*math.pi/12
+            box(.728,5.1+.119*k+.108*math.cos(a),2.245+.127*math.sin(a),.025,.058,.056,"du")
+    box(.727,5.1,1.789,.027,.409,.053,"du")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

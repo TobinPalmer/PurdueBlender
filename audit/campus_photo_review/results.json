@@ -5612,21 +5612,37 @@
   "modular/buildings/massing_house_301841256_1cc7641.blend": {
     "rank": 215,
     "name": "Delta Upsilon",
-    "asset_sha256": "843fba87bb0f64fe1e0800b512f586e22610e7fdb9899262cb22cb86132ff10c",
-    "exterior": 9.0,
-    "interior": 8.3,
+    "asset_sha256": "d466e8662f308261343a87ce862cdd99b2513b71dad6463e4dc336e1c043134a",
+    "exterior": 9.2,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Brick gables and arched entry are convincing. Library and lounge are more detailed than the spare hall.",
+    "finding": "The Stadium Avenue approach now puts the limestone sign to the left of the blue bleachers as in the March 2023 portrait. The two angled brick wings, gabled entrance, repeated paired sashes and chimney read consistently from the corners. The lawn is flatter and less heavily wooded than in street photography. Compared the chapter gallery scholarship dinner and induction views against the center aisle and side aisle. Replaced the chandeliers and solid chair backs with rectangular lights and oak slats. Added the framed blue and yellow display, tumblers, plates and napkins. The emblem is simplified and the ceiling lacks the photographed tile joints. The stairs, bedrooms, parlor, kitchen and billiards room remain distinct across views. The historic chapter photos support dining room details but do not establish current table spacing or the floor assignment. The upper room layout and rear grounds remain less certain.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_house_301841256_1cc7641/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841256_1cc7641/)",
     "views": [
-      "finished_buildings/massing_house_301841256_1cc7641/"
+      "audit/campus_photo_review/revisions/215/d466e8662f30/views_1.jpg",
+      "audit/campus_photo_review/revisions/215/d466e8662f30/views_2.jpg",
+      "audit/campus_photo_review/revisions/215/d466e8662f30/views_3.jpg",
+      "audit/campus_photo_review/revisions/215/d466e8662f30/views_4.jpg",
+      "audit/campus_photo_review/revisions/215/d466e8662f30/views_5.jpg",
+      "audit/campus_photo_review/revisions/215/d466e8662f30/views_6.jpg",
+      "audit/campus_photo_review/revisions/215/d466e8662f30/views_7.jpg",
+      "audit/campus_photo_review/revisions/215/d466e8662f30/section.jpg"
     ],
     "references": [
       "audit/massing_house_301841256_1cc7641/second_pass/sources/gsv_01_stadium_s_center_2023-07_wide.jpg",
       "audit/massing_house_301841256_1cc7641/second_pass/sources/ndhm_du_heatmap.png",
       "audit/massing_house_301841256_1cc7641/second_pass/sources/gsv_02_stadium_se_near_2023-07_wide.jpg",
-      "audit/massing_house_301841256_1cc7641/second_pass/sources/official_du_house_2023.jpg"
-    ]
+      "audit/massing_house_301841256_1cc7641/second_pass/sources/official_du_house_2023.jpg",
+      "audit/massing_house_301841256_1cc7641/second_pass/sources/esri_z19_du_aerial.jpg",
+      "audit/massing_house_301841256_1cc7641/second_pass/sources/gsv_03_stadium_sw_near_2023-07_zoom.jpg",
+      "audit/massing_house_301841256_1cc7641/second_pass/sources/gsv_04_stadium_se_far_2023-07_wide.jpg",
+      "audit/massing_house_301841256_1cc7641/second_pass/sources/gsv_05_stadium_sw_far_2023-07_wide.jpg",
+      "https://web.ics.purdue.edu/~du/gallery.php",
+      "https://web.ics.purdue.edu/~du/photos/schDin08/4.jpg",
+      "https://web.ics.purdue.edu/~du/photos/PledgeInduction/7.jpg",
+      "https://cdn.zephyrcms.com/935cf2de-407c-427f-9927-8ba9e6343818/-/inline/yes/141.2_Interactive.pdf#page=9"
+    ],
+    "report": "audit/campus_photo_review/revisions/215/d466e8662f30/README.md"
   },
   "modular/buildings/house_301841610_b6ad6ed.blend": {
     "rank": 216,
