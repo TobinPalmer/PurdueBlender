@@ -336,6 +336,14 @@
     "interior_score": 9.58,
     "sha256": "22276da6d9926a374c547af5476e4dce1de110495991a556a92534c7e2b1a69a"
   },
+  "wiley_hall": {
+    "evidence": "audit/wiley_hall/second_pass/revision_r03/README.md",
+    "exterior_score": 9.7,
+    "interior_score": 9.2,
+    "previous_review": "audit/wiley_hall/second_pass/review_r02/result.json",
+    "previous_sha256": "49510d139c27a1e6724294cd79fe29734bfdfe470fff515824af99754405c732",
+    "sha256": "46cbb0f3ba43567126b66cc2b12e2c10c1a82b1d1096facafa468baedec98d49"
+  },
   "winifred_parker_hall": {
     "evidence": "audit/grade9/110.md",
     "exterior_score": 9.05,

@@ -376,7 +376,19 @@ def update_upgrades_section(
         assessment = None
         if stem in assessments:
             assessment = matching_assessment(stem, assessments[stem], latest_reviews.get(bid))
-        if bid and bid in verified:
+        # A verified score belongs to the reviewed file. A documented rebuild
+        # can supersede that file while retaining the old review as evidence.
+        record = assessments.get(stem, {})
+        previous_hash = record.get("previous_sha256")
+        if (
+            assessment
+            and previous_hash
+            and previous_hash != record["sha256"]
+            and (bid not in verified or verified[bid]["review_path"] == record.get("previous_review"))
+        ):
+            graded_in_progress[owner] += 1
+            status_cell = assessment
+        elif bid and bid in verified:
             info = verified[bid]
             dones[owner] += 1
             status_cell = f"**[10.0/10 ext · 10.0/10 int ({info['revision']})]({info['review_path']})**"

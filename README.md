@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-13 — **176 / 232 buildings verified 10/10 (56 remaining).** Tobin: **128 / 143** (15 remaining, incl. user-handled R1 WALC). Tobin Mac: **44 / 48** (4 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-13 — **175 / 232 buildings verified 10/10 (57 remaining).** Tobin: **127 / 143** (16 remaining, incl. user-handled R1 WALC). Tobin Mac: **44 / 48** (4 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **128** | **15** | 89.5% |
+| **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **127** | **16** | 88.8% |
 | **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **44** | **4** | 91.7% |
 | **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
-| **All campus buildings** | **232** | **176** | **56** | **75.9%** |
+| **All campus buildings** | **232** | **175** | **57** | **75.4%** |
 <!-- 10-of-10-progress:end -->
 
 Each row shows **exterior** and **interior** scores out of 10. Bold scores link to 10/10 reviews. Scores marked **solo** are provisional visual assessments. See the [8-point visual reviews](audit/grade8/README.md), [building upgrades](audit/grade7/README.md), [grading notes and renders](audit/visual_scores/README.md) and [earlier solo assessments](audit/solo_pass7/README.md). Reviews apply to the revisions shown. [Ross-Ade’s west approach changed after its review](audit/alignment_10_of_10/placement_repairs_20261213/README.md).
@@ -164,7 +164,7 @@ Each row shows **exterior** and **interior** scores out of 10. Bold scores link 
 | 120 | [Life Science Ranges Greenhouse & Service Building (LSR)](modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend) | Tobin | [9.29/10 ext · 9.14/10 int (solo)](audit/grade9/120.md) |
 | 121 | [FUSE](modular/buildings/fuse_39cf4b5.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r02)](audit/fuse_39cf4b5/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/fuse_39cf4b5/) |
 | 122 | [Cary Quadrangle West (CQW)](modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend) | Tobin | [9.35/10 ext · 9.13/10 int (solo)](audit/grade9/122.md) |
-| 123 | [Wiley Hall](modular/buildings/wiley_hall.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r02)](audit/wiley_hall/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/wiley_hall/) |
+| 123 | [Wiley Hall](modular/buildings/wiley_hall.blend) | Tobin | [9.7/10 ext · 9.2/10 int (solo)](audit/wiley_hall/second_pass/revision_r03/README.md) · [Earlier review](audit/wiley_hall/second_pass/review_r02/result.json) |
 | 124 | [Von’s Shops](modular/buildings/massing_von_s_d207e41.blend) | Tobin | [9.19/10 ext · 9.08/10 int (solo)](audit/grade9/124.md) |
 | 125 | [Hi Vine](modular/buildings/hi_vine_dbdf0c5.blend) | Tobin | **[10.0/10 ext · 10.0/10 int (r02)](audit/hi_vine_dbdf0c5/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/hi_vine_dbdf0c5/) |
 | 126 | [Kappa Alpha Theta](modular/buildings/massing_house_301840865_cbf7de2.blend) | Tobin | [9.25/10 ext · 9.06/10 int (solo)](audit/grade9/126.md) |
