@@ -4639,6 +4639,62 @@ elif rank=="19":
             for face in vert.link_faces:
                 face.material_index=slot
         journal(34.974,y,2.092,"teal",5)
+elif rank=="43":
+    frame(-205.407503,330.613891,-50.656995)
+    palette.update(hedgePUSH="314f26",tipsPUSH="53813a",darkPUSH="193317",pavingPUSH="c6bda8")
+    # Entry planting, paving joints and bent-tube racks from the Purdue plaza view.
+    for i in range(7):
+        for j in range(3):
+            box(14.25+3*i,18.31+2.25*j,.031,2.993,2.243,.062,"pavingPUSH")
+    import random
+    rng=random.Random(43)
+    for x0,n in ((28.98,13),(16.98,3)):
+        box(x0+.205*(n-1),15.36,.072,n*.41,1.27,.144,"walnut")
+        for i in range(n):
+            for k in range(12):
+                x=x0+.41*i+rng.uniform(-.21,.21)
+                y=15.36+rng.uniform(-.37,.37)
+                z=rng.uniform(.285,.622)
+                slot=finish_slot(rng.choice(("hedgePUSH","darkPUSH","tipsPUSH")))
+                tr=pose @ Matrix.Translation((x,y,z)) @ Matrix.Diagonal((.337,.321,.29,1))
+                for v in bmesh.ops.create_icosphere(bm,subdivisions=1,radius=1,matrix=tr)["verts"]:
+                    for f in v.link_faces:
+                        f.material_index=slot
+    for x in (16.26,17.29,18.32,19.35,20.38,27.1,28.13,29.16,30.19,31.22):
+        for sign in (-1,1):
+            box(x,21.2+.292*sign,.388,.052,.052,.652,"coal",radius=.018)
+            box(x,21.2+.292*sign,.075,.13,.135,.026,"coal")
+        for j in range(16):
+            a=(j+.5)*math.pi/16
+            box(x,21.2+.292*math.cos(a),.714+.292*math.sin(a),.052,.052,.061,
+                "coal",90,tilt=-math.degrees(a))
+    for x in (29.44,31.58):
+        box(x,8.935,1.697,.346,.235,.034,"coal",radius=.012)
+        box(x,8.935,1.84,.053,.045,.284,"steel")
+        box(x,8.935,2.016,.52,.06,.327,"coal",radius=.015)
+        box(x,8.902,2.016,.481,.012,.283,"navy")
+    journal(28.88,10.52,1.68,"teal",-6)
+    for x in (-3.985,5.415):
+        box(x+.722,6.57,2.437,.226,.178,.226,"cream",radius=.014)
+        box(x+.722,6.57,2.518,.23,.181,.039,"teal")
+        for j in range(3):
+            box(x-.73+j*.185,6.58,2.381,.161,.239,.114,("navy","teal","sky")[j],radius=.012)
+            box(x-.73+j*.185,6.58,2.442,.107,.049,.009,"paper")
+    # 2024 staff photo: paired aluminum doors below a broad divided transom.
+    palette.update(pullPUSH="858c90")
+    for x in (22.068,24.432,23.25):
+        box(x,14.047,1.674,.087,.148,2.214,"pullPUSH")
+    for z in (.659,2.746):
+        box(23.25,14.047,z,2.351,.144,.137,"pullPUSH")
+    for side in (-1,1):
+        x=23.25+side*.578
+        box(x,14.064,1.538,1.056,.077,.069,"pullPUSH")
+        box(x,14.115,1.94,.302,.014,.162,"paper")
+        box(x,14.124,1.97,.209,.007,.031,"navy")
+        box(x,14.124,1.911,.137,.007,.023,"coal")
+        for z in (1.357,1.713):
+            box(23.25+.133*side,14.156,z,.044,.149,.041,"coal")
+        box(23.25+.133*side,14.23,1.535,.041,.046,.397,"coal",radius=.015)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

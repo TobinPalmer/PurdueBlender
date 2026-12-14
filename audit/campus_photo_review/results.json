@@ -1079,21 +1079,35 @@
   "modular/buildings/student_health_center_push_1200c3b.blend": {
     "rank": 43,
     "name": "Student Health Center (PUSH)",
-    "asset_sha256": "4312c98534222d06e25a9d27bfe19c184802e674c88355f477bd86cb76a5c3ad",
-    "exterior": 8.7,
-    "interior": 8.2,
+    "asset_sha256": "839d87f374a15cf6b271075c5962168f4f4752cc173abb0dffefeb3c983080ff",
+    "exterior": 9.1,
+    "interior": 8.6,
     "status": "official",
-    "finding": "Long main range and clinic fittings read clearly. Reception surfaces appear unusually uniform.",
+    "finding": "The Purdue exterior and staff group show a low three-bay glass entrance with paired metal doors, a planting bed and steps below the main block. The revised model includes the door hardware, signs, hedges and two rows of bicycle racks. Mature shade trees and street furniture are missing. The main-floor desk now has two check-in stations. Purdue identifies the welcome desk as the check-in point. The waiting room, exam counters, lab, X-ray room and upper meeting room have distinct equipment, but the repeated exam layout and pale finishes are not well supported by photographs. The staff image confirms the doorway, not the internal room arrangement. Counter dimensions, seating, equipment and rack spacing remain estimates.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r06)](audit/student_health_center_push_1200c3b/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/student_health_center_push_1200c3b/)",
     "views": [
-      "audit/campus_photo_review/views/43.jpg"
+      "audit/campus_photo_review/revisions/43/839d87f374a1/views_1.jpg",
+      "audit/campus_photo_review/revisions/43/839d87f374a1/views_2.jpg",
+      "audit/campus_photo_review/revisions/43/839d87f374a1/views_3.jpg",
+      "audit/campus_photo_review/revisions/43/839d87f374a1/views_4.jpg",
+      "audit/campus_photo_review/revisions/43/839d87f374a1/views_5.jpg",
+      "audit/campus_photo_review/revisions/43/839d87f374a1/section.jpg"
     ],
     "references": [
       "audit/student_health_center_push_1200c3b/second_pass/sources/purdue_push_exterior_2020.jpg",
       "audit/student_health_center_push_1200c3b/second_pass/sources/gsv_ne_nw_end.jpg",
       "research/second_pass/buildings/student_health_center_push_1200c3b/sources/purdue_push_exterior_2020.jpg",
-      "audit/student_health_center_push_1200c3b/second_pass/sources/gsv_sw_se_end.jpg"
-    ]
+      "audit/student_health_center_push_1200c3b/second_pass/sources/gsv_sw_se_end.jpg",
+      "audit/student_health_center_push_1200c3b/second_pass/sources/esri_aerial_push_zoom.png",
+      "audit/student_health_center_push_1200c3b/second_pass/sources/gsv_sw_univ_mid.jpg",
+      "audit/student_health_center_push_1200c3b/second_pass/sources/indiana_2023_push_orthophoto.jpg",
+      "audit/student_health_center_push_1200c3b/sources/indiana_2023_push_orthophoto.jpg",
+      "audit/student_health_center_push_1200c3b/sources/purdue_push_exterior_2020.jpg",
+      "research/second_pass/buildings/student_health_center_push_1200c3b/sources/indiana_2023_push_orthophoto.jpg",
+      "https://www.purdue.edu/push/images/_hero/push-staff-centered-2024-640x360.jpg",
+      "https://www.purdue.edu/push/appointments/"
+    ],
+    "report": "audit/campus_photo_review/revisions/43/839d87f374a1/README.md"
   },
   "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend": {
     "rank": 44,
