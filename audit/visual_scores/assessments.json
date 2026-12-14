@@ -323,6 +323,13 @@
     "previous_review": "audit/psychological_sciences/second_pass/review_r04/result.json",
     "sha256": "b86cf1132e3648b249077fafb7ec797107fb9a59903444defae3e734c4bae5ed"
   },
+  "stewart_center": {
+    "evidence": "audit/grade9/16.md",
+    "exterior_score": 9.18,
+    "interior_score": 9.11,
+    "previous_review": "audit/stewart_center/second_pass/review_r06/result.json",
+    "sha256": "8716e6e330bbdaafeb54a50dee5ca57336a6b901634bb29131df1e7c8ec098b5"
+  },
   "tarkington_hall": {
     "evidence": "audit/tarkington_hall/second_pass/solo_r06/README.md",
     "exterior_score": 9.72,

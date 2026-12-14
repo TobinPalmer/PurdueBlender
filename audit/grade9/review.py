@@ -20,7 +20,7 @@ assert not bad and not check['libraries'] and not check['unpacked']
 def obj(data):
  o=bpy.data.objects.new(data.name,data);s.collection.objects.link(o);return o
 for o in s.objects:
- if o.type=="LIGHT" and path.stem not in ("v46","v106") and not o.name.startswith("Pendant diffuser"):o.hide_render=True
+ if o.type=="LIGHT" and path.stem not in ("v46","v106","v16") and not o.name.startswith("Pendant diffuser"):o.hide_render=True
 cam=obj(bpy.data.cameras.new('Grade'));s.camera=cam
 s.render.engine='CYCLES';s.cycles.samples=10;s.render.use_persistent_data=True;s.cycles.max_bounces=5;s.cycles.use_denoising=True;s.cycles.device='CPU'
 if '--optix' in sys.argv:
