@@ -2389,6 +2389,78 @@ elif rank == "185":
             box(.29,.25,1.386,.005,.197,.108,"paper")
             for dz in (0,.028):
                 box(.294,.25,1.385+dz,.004,.135,.008,"walnut")
+elif rank == "212":
+    frame(0,0,24.4188)
+    # Delta Iota's current address monument and light masonry behind it.
+    brick = bpy.data.materials["Mat_Ext_DarkBrick"]
+    brick.diffuse_color = (.79,.68,.60,1)
+    shader = brick.node_tree.nodes["Brick Texture"]
+    for key, color in zip(("Color1","Color2","Mortar"),
+                          ((.78,.66,.58,1),(.68,.57,.5,1),(.58,.48,.42,1))):
+        shader.inputs[key].default_value = color
+    for key in ("BronzeRib","BronzeSteel"):
+        mat = bpy.data.materials["Mat_Ext_"+key]
+        ramp = mat.node_tree.nodes["Color Ramp"].color_ramp
+        for stop, color in zip(ramp.elements,((.21,.107,.068,1),(.38,.21,.14,1))):
+            stop.color = color
+        mat.diffuse_color = (.32,.16,.1,1)
+    box(6.05,19.92,.175,2.35,.64,.35,"cream",radius=.025)
+    box(6.05,19.92,.98,2.25,.46,1.26,"cream",radius=.016)
+    box(6.05,19.92,1.63,2.34,.54,.065,"paper",radius=.016)
+    box(6.05,20.155,.704,1.78,.012,.009,"walnut")
+    for j,(label,z,h) in enumerate((("GAMMA PHI BETA",1.21,.161),("DELTA IOTA CHAPTER",.976,.090),
+                                     ("810 DAVID ROSS ROAD",.515,.104))):
+        key = "Delta Iota monument "+str(j)
+        if key in collection.objects:
+            bpy.data.objects.remove(collection.objects[key],do_unlink=True)
+        font = bpy.data.curves.new(key,"FONT")
+        font.body, font.size, font.align_x, font.extrude = label,h,'CENTER',.006
+        font.space_character = 1.15
+        finish_slot("coal")
+        font.materials.append(bpy.data.materials["Campus finish coal"])
+        sign = bpy.data.objects.new(key,font)
+        collection.objects.link(sign)
+        sign.matrix_world = (pose @ Matrix.Translation((6.05,20.16,z)) @
+                             Matrix.Rotation(math.pi,4,'Z') @ Matrix.Rotation(math.pi/2,4,'X'))
+    for x in (4.54,7.58,8.33,9.04):
+        for k in range(21):
+            a = k*2.4
+            box(x+.135*math.cos(a),20+.135*math.sin(a),.205,.048,.032,
+                .45+.045*(k%4),"gold" if k%3==0 else "moss",math.degrees(a),tilt=24+k%5*7)
+    for x in (-6.8,-4.8):
+        journal(x,12.48,.86,"navy",7)
+        journal(x,13.35,.86,"rust",-14)
+    for level in (0,3.48):
+        for x in (-8.17,8.17):
+            for y in (-15.503,-10.42,-9.58,-5.42,5.42,9.58,10.42,15.507):
+                journal(x-.22,y,4.32+level,"teal" if y>0 else "navy",8)
+                journal(x-.24,y,4.35+level,"gold",-4)
+                box(x+.08,y,4.355+level,.095,.09,.07,"rust",radius=.012)
+    # Low returns, dark planting bed and trimmed shrubs flanking the limestone.
+    box(6.45,19.93,.033,5.32,1.31,.066,"walnut")
+    for x,w in ((4.39,1.08),(8.06,1.68)):
+        box(x,19.75,.32,w,.27,.64,"cream")
+        box(x,19.75,.66,w+.04,.32,.045,"paper")
+    palette.update(leaf="476039",shade="304525",sage="647c4c")
+    for x in (4.37,7.64,8.48):
+        for k in range(25):
+            a = k*2.4
+            r = .31*math.sqrt(k/25)
+            center = Vector((x+r*math.cos(a),20.26+r*math.sin(a),.24+.29*math.sqrt(1-(r/.31)**2)))
+            slot = finish_slot(("leaf","shade","sage")[k%3])
+            vertices = bmesh.ops.create_icosphere(bm,subdivisions=1,radius=.17,
+                       matrix=pose @ Matrix.Translation(center))["verts"]
+            for v in vertices:
+                for f in v.link_faces:
+                    f.material_index = slot
+    for z in (3.57,7.05):
+        for x in (-5.22,5.22):
+            for y in (-12.96,-7.5,7.5,12.96):
+                for k in (-1,1):
+                    for offset,width,c in ((.9,.038,"navy"),(.83,.023,"gold")):
+                        box(x,y+k*offset,z+.003,3.76,width,.006,c)
+                for i in range(-4,5):
+                    box(x+i*.38,y,z+.003,.126,.126,.006,"gold",angle=45)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

@@ -4627,21 +4627,29 @@
   "modular/buildings/gamma_phi_beta.blend": {
     "rank": 212,
     "name": "Gamma Phi Beta",
-    "asset_sha256": "b9e3accb8cf3daf3a82139863117dfee8b8a202f549ad2c6af15b3ae45a7df94",
-    "exterior": 8.6,
-    "interior": 7.8,
+    "asset_sha256": "9419df82fbc0e227f5c39405093ed98b142f3a1595d9b27bfbd226380ef32c40",
+    "exterior": 9.1,
+    "interior": 8.6,
     "status": "official",
-    "finding": "Rectangular facade and lettering agree with archival material. Pale rooms lack smaller fittings and current reference views.",
+    "finding": "The chapter photograph identifies 810 David Ross Road and shows a pale base with dark frames, warm ribbed upper panels and a freestanding lettered monument with low returns. Replaced the dark historical treatment and compared the approach with the archival tower, entrance and aerial roof outline. Secondary elevations and planting distances remain approximate. The section and route show the entry, fireplace lounge, piano, library, dining tables, service kitchen and paired stair towers. Upper levels have furnished doubles, study desks, patterned runners and a shared vanity. The rooms are visually coherent but the repeated bedroom arrangements and pale finishes have limited photographic confirmation. The chapter image resolves the street-facing materials and sign. The historical exterior and group portraits cannot establish current private room layouts. Keep interior coverage open for a dated house tour.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/gamma_phi_beta/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/gamma_phi_beta/)",
     "views": [
-      "finished_buildings/gamma_phi_beta/"
+      "audit/campus_photo_review/revisions/212/9419df82fbc0/views_1.jpg",
+      "audit/campus_photo_review/revisions/212/9419df82fbc0/views_2.jpg",
+      "audit/campus_photo_review/revisions/212/9419df82fbc0/views_3.jpg",
+      "audit/campus_photo_review/revisions/212/9419df82fbc0/views_4.jpg",
+      "audit/campus_photo_review/revisions/212/9419df82fbc0/views_5.jpg",
+      "audit/campus_photo_review/revisions/212/9419df82fbc0/section.jpg"
     ],
     "references": [
       "audit/gamma_phi_beta/second_pass/sources/crescent_fall_1979_p3-03.png",
       "audit/gamma_phi_beta/second_pass/sources/panhellenic_gpb_2026.png",
       "audit/gamma_phi_beta/second_pass/sources/official_delta_iota_house_fall_1979.jpg",
-      "audit/gamma_phi_beta/second_pass/sources/bing_z19_aerial.png"
-    ]
+      "audit/gamma_phi_beta/second_pass/sources/bing_z19_aerial.png",
+      "audit/gamma_phi_beta/second_pass/sources/esri_z20_aerial.png",
+      "https://static.wixstatic.com/media/a19828_93fd3e3817c14f729061d60a8db11597~mv2.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/212/9419df82fbc0/README.md"
   },
   "modular/buildings/massing_phi_kappa_tau_139b9d7.blend": {
     "rank": 213,
