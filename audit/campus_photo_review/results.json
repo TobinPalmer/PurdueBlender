@@ -849,21 +849,28 @@
   "modular/buildings/wang_hall_wang_0dac5ab.blend": {
     "rank": 35,
     "name": "Wang Hall",
-    "asset_sha256": "2c8c3429b82112d6e63c1ea0000050d28e1a9db5a2014f23610dfef63c70151d",
-    "exterior": 8.2,
-    "interior": 7.4,
+    "asset_sha256": "2f972661e09f1baaf5cd0546154aef977e7cca36414f9ae640424f1e8a9c9cc0",
+    "exterior": 9.2,
+    "interior": 9.2,
     "status": "official",
-    "finding": "Long glazing bands are present. Plain counters and empty teaching areas do not establish the furnished classroom seen in photos.",
+    "finding": "The approach views show the pale base, repeated brick piers, projecting glazed entrance and narrow stair strip beside the rooftop radome. Finer joints articulate the canopy edge. Rear details remain less distinct. The seminar view confirms four rows of long white tables with dark task chairs and suspended displays, consistent with the classroom photograph. New desk joints and power modules break up the continuous tops. The reception counter now has terminals. The wood plaque, striped kitchen and maker benches provide separate checks on the other levels. The seminar table subdivisions and loose devices are inferred. The photographs establish teaching and circulation spaces more directly than the power lab.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/wang_hall_wang_0dac5ab/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/wang_hall_wang_0dac5ab/)",
     "views": [
-      "audit/campus_photo_review/views/35.jpg"
+      "audit/campus_photo_review/revisions/35/2f972661e09f/views_1.jpg",
+      "audit/campus_photo_review/revisions/35/2f972661e09f/views_2.jpg",
+      "audit/campus_photo_review/revisions/35/2f972661e09f/views_3.jpg",
+      "audit/campus_photo_review/revisions/35/2f972661e09f/views_4.jpg",
+      "audit/campus_photo_review/revisions/35/2f972661e09f/section.jpg"
     ],
     "references": [
       "audit/wang_hall_wang_0dac5ab/second_pass/sources/purdue_wang_ribbon_atrium_2014.jpg",
       "audit/wang_hall_wang_0dac5ab/second_pass/sources/cso_wang_photo_01.jpg",
       "audit/wang_hall_wang_0dac5ab/second_pass/sources/cso_wang_photo_06.jpg",
-      "audit/wang_hall_wang_0dac5ab/second_pass/sources/cso_wang_photo_07.jpg"
-    ]
+      "audit/wang_hall_wang_0dac5ab/second_pass/sources/cso_wang_photo_07.jpg",
+      "audit/wang_hall_wang_0dac5ab/second_pass/sources/Wang_plans12.jpg",
+      "audit/wang_hall_wang_0dac5ab/second_pass/sources/Wang_plans4.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/35/2f972661e09f/README.md"
   },
   "modular/buildings/massing_matthews_hall_mthw_9326885.blend": {
     "rank": 36,
@@ -1896,21 +1903,30 @@
   "modular/buildings/grant_street_parking_garage_pgg_f46c894.blend": {
     "rank": 89,
     "name": "Grant Street Parking Garage (PGG)",
-    "asset_sha256": "85086e0bbd77cc49ab92f978a014b63ad1b9cdb2c96bcf2cfbb85ef0000c9a7a",
+    "asset_sha256": "7cf110f979cd2088004e529fa37bfeccf08ca9ecb5faffbec165ee6137ab2779",
     "exterior": 9.1,
-    "interior": 7.4,
+    "interior": 9.2,
     "status": "official",
-    "finding": "Corner towers and exposed bands align. The dark ramp views give little evidence of stall organization or wayfinding.",
+    "finding": "The pedestrian tower shows its divided glass stair, brick reveals and pale pediment. Opposing street views preserve the rhythm of open decks and curved spandrels. The blank face of the back tower is less well documented. The second-floor and sloped-lane views show opposing arrows and double center lines following the measured ramps. The stall close-up shows wheel stops between the stripes. The gate, elevator lobby and open roof are legible as distinct stages of the route. Stair landings are harder to read in the close views. The marks follow the geometry of each inclined face. Exact pavement markings, wheel-stop placement and current signs have limited photo coverage.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/grant_street_parking_garage_pgg_f46c894/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/grant_street_parking_garage_pgg_f46c894/)",
     "views": [
-      "audit/campus_photo_review/views/89.jpg"
+      "audit/campus_photo_review/revisions/89/7cf110f979cd/views_1.jpg",
+      "audit/campus_photo_review/revisions/89/7cf110f979cd/views_2.jpg",
+      "audit/campus_photo_review/revisions/89/7cf110f979cd/views_3.jpg",
+      "audit/campus_photo_review/revisions/89/7cf110f979cd/views_4.jpg",
+      "audit/campus_photo_review/revisions/89/7cf110f979cd/section.jpg"
     ],
     "references": [
       "audit/grant_street_parking_garage_pgg_f46c894/second_pass/sources/sv_01_sw_corner_hero.jpg",
       "audit/grant_street_parking_garage_pgg_f46c894/sources/arsee_grant_street_garage.jpg",
       "audit/grant_street_parking_garage_pgg_f46c894/second_pass/sources/sv_02_west_grant_south.jpg",
-      "audit/grant_street_parking_garage_pgg_f46c894/second_pass/sources/sv_08_south_entry_main.jpg"
-    ]
+      "audit/grant_street_parking_garage_pgg_f46c894/second_pass/sources/sv_08_south_entry_main.jpg",
+      "audit/grant_street_parking_garage_pgg_f46c894/second_pass/sources/esri_z19_aerial_pgg.jpg",
+      "audit/grant_street_parking_garage_pgg_f46c894/second_pass/sources/sv_04_nw_corner_tower.jpg",
+      "audit/grant_street_parking_garage_pgg_f46c894/second_pass/sources/sv_07_ne_corner.jpg",
+      "audit/grant_street_parking_garage_pgg_f46c894/second_pass/sources/sv_10_east_facade_s.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/89/7cf110f979cd/README.md"
   },
   "modular/buildings/massing_house_301841254_29ab02d.blend": {
     "rank": 90,

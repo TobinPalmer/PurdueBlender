@@ -1407,6 +1407,72 @@ elif rank == "160":
             for part in range(5):
                 box(x,y,2.988-part*.076,.39-.077*part,.021,.077,
                     ("gold","coal")[k%2])
+elif rank == "35":
+    # Project the review's architectural grid into library coordinates.
+    angle=math.degrees(math.atan2(-.770834,.637036))
+    frame(-52.833*.637036-19.067*.770834,52.833*.770834-19.067*.637036,angle)
+    for row in range(4):
+        y=4.8+row*2.8
+        for j in range(10):
+            x=4.4+j*1.4
+            box(x,y-.252,5.265,.283,.097,.012,"steel")
+            for dx in (-.08,.08):
+                box(x+dx,y-.251,5.272,.054,.05,.004,"coal")
+            if (j+row)%3==0:
+                journal(x+.173,y+.044,5.26,"navy" if row%2 else "rust",8)
+            elif (j+2*row)%5==0:
+                box(x,y,5.274,.342,.216,.028,"steel")
+                box(x,y-.1,5.395,.343,.018,.24,"coal")
+                box(x,y-.089,5.395,.314,.007,.215,"navy")
+                box(x,y+.014,5.29,.296,.099,.005,"coal")
+        for j in range(1,10):
+            box(3.7+1.4*j,y,5.261,.011,.657,.004,"steel")
+    # Visitor check-in and the canopy edge above the southwest curtain wall.
+    for x in (54.55,55.85):
+        box(x,13.5,1.28,.344,.223,.04,"coal")
+        box(x,13.5,1.44,.056,.052,.29,"steel")
+        box(x,13.5,1.623,.547,.054,.31,"coal")
+        box(x,13.47,1.623,.508,.009,.274,"navy")
+    for j in range(11):
+        box(41.5+2.1*j,-.102,4.586,.035,.49,.034,"steel")
+elif rank == "89":
+    # Find the sloped faces directly. The two ramps point in opposite
+    # directions and the ground storey has a different rise.
+    ramp=bpy.data.objects["PGG_Int_deck_ramp"]
+    for f in ramp.data.polygons:
+        if abs(f.normal.z)<.7 or f.area<50:
+            continue
+        points=sorted([ramp.matrix_world@ramp.data.vertices[j].co for j in f.vertices],
+                      key=lambda p:p.z)
+        low=(points[0]+points[1])/2
+        high=(points[2]+points[3])/2
+        run=high-low
+        angle=math.degrees(math.atan2(run.y,run.x))
+        slope=math.degrees(math.atan2(run.z,run.xy.length))
+        frame(low.x,low.y,angle)
+        def mark(x,y,w,d,color,h=.012):
+            box(x,y,low.z+x*run.z/run.xy.length+.013+h/2,
+                w/math.cos(math.radians(slope)),d,h,color,tilt=-slope)
+        for side in (-1,1):
+            mark(14,side*3.86,27.93,.134,"paper")
+            mark(14,side*.107,27.93,.079,"gold")
+            for j in range(12):
+                mark(1.2+j*2.32,side*3.98,.248,.103,"gold",.029)
+            for x in (6,19):
+                mark(x,-side*1.97,2.14,.171,"paper")
+                verts=[]
+                for dx,dy in ((.64,-.58),(1.58,0),(.64,.58)):
+                    u=x+side*dx
+                    verts.append(bm.verts.new(pose@Vector((u,side*(dy-1.97),
+                        low.z+u*run.z/run.xy.length+.024))))
+                bm.faces.new(verts).material_index=slots["paper"]
+    frame()
+    for z in (0,3.6,6.75,9.9,13.05):
+        for k in range(18):
+            y=-265.175+k*2.85
+            box(301.634,y,z+.089,.21,1.76,.135,"steel")
+            for dy in (-.62,.62):
+                box(301.634,y+dy,z+.161,.204,.208,.011,"gold")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
