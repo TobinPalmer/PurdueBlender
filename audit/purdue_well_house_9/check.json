@@ -1,32 +1,48 @@
 {
-  "sha256": "0ddc615bebc054c014c05b54a84aa872434f44c46d4defddffcf68e03904dd8a",
+  "sha256": "340e394bd509f206939529940a87efc0b5e80ff2ebf0332207f70968cd7438b0",
   "blender": "5.3.1",
-  "objects": 4,
-  "vertices": 3264,
+  "objects": 6,
+  "vertices": 4248,
+  "slabs_identical_to_previous": true,
+  "slabs": [
+    [
+      [
+        -6.101132392883301,
+        -4.557059288024902,
+        0.0
+      ],
+      [
+        -6.084780216217041,
+        4.5829267501831055,
+        0.0
+      ],
+      [
+        6.0888471603393555,
+        -4.578868389129639,
+        0.0
+      ],
+      [
+        6.105199813842773,
+        4.561118125915527,
+        0.0
+      ]
+    ]
+  ],
+  "collection": "Asset_purdue_well_house_9",
   "bounds": [
     [
-      -6.2794,
-      -5.0063,
+      -13.4193,
+      -15.2642,
       0.0
     ],
     [
-      6.2835,
-      4.7829,
+      6.9986,
+      5.581,
       5.36
     ]
   ],
   "external_libraries": 0,
-  "collection": "Asset_purdue_well_house_9",
   "mesh_validation": "passed",
   "official_grade": null,
-  "slab_iou_percent": 100.0,
-  "grid_m": 0.02,
-  "photographic_review": {
-    "exterior": null,
-    "interior": null,
-    "status": "incomplete",
-    "reviewer": "Codex",
-    "method": "photo-v1",
-    "accepted": false
-  }
+  "slab_iou_percent": 100.0
 }

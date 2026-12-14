@@ -1,0 +1,35 @@
+{
+  "method": "photo-v1",
+  "date": "2026-12-14",
+  "asset_sha256": "340e394bd509f206939529940a87efc0b5e80ff2ebf0332207f70968cd7438b0",
+  "revision_hashes": [
+    "0ddc615bebc054c014c05b54a84aa872434f44c46d4defddffcf68e03904dd8a",
+    "340e394bd509f206939529940a87efc0b5e80ff2ebf0332207f70968cd7438b0"
+  ],
+  "sources": [
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676531.606628217,4928579.3566784635,-9676441.606628217,4928669.3566784635&bboxSR=3857&imageSR=3857&size=500,500&format=jpg&f=image",
+    "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D807&outFields=*&outSR=4326&f=json",
+    "https://www.purdue.edu/treasurer/finance/wp-content/uploads/2023/03/Space-Report_1.13.1HE_Buiding_List_Oct2021.pdf#page=11"
+  ],
+  "changes": "The aerial and roof view agree on a compact gray rectangle with an offset raised panel. The revised approach shows the west apron and a short section of the south walk. The work-area and return views now show a lined service room with supported light fixtures and the existing illustrative equipment.",
+  "limitations": "Purdue’s inventory identifies WH-9 but does not show its walls or rooms. No matched ground-level or interior image was found. The wall finish, door, vents, equipment and room arrangement remain unverified. Obtain dated elevation and room imagery before scoring.",
+  "status": "incomplete",
+  "reviewer": "Codex, solo",
+  "previous_sha256": "0ddc615bebc054c014c05b54a84aa872434f44c46d4defddffcf68e03904dd8a",
+  "exterior": null,
+  "interior": null,
+  "accepted": false,
+  "views": [
+    "current/views_1.jpg",
+    "current/views_2.jpg",
+    "current/views_3.jpg",
+    "current/north.jpg",
+    "current/south.jpg",
+    "current/east.jpg",
+    "current/west.jpg",
+    "current/section.jpg"
+  ],
+  "photos": [
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676531.606628217,4928579.3566784635,-9676441.606628217,4928669.3566784635&bboxSR=3857&imageSR=3857&size=500,500&format=jpg&f=image"
+  ]
+}

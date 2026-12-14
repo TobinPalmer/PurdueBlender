@@ -131,6 +131,29 @@ for x in [1,2.1,9.9,11]:
     box(x+.29,8.04,1.24,.057,.07,.3,2)
 
 
+
+# Aerial reference distinguishes the west paved apron, south walk and roof panel.
+group='Exterior | apron, path and coping'
+box(6.09,-1.37,.065,14.02,2.41,.12,9)
+box(6.19,-6.63,.065,1.26,8.13,.12,9)
+box(-3.79,6.96,.064,7.07,6.33,.118,9)
+for j in range(6):
+    box(.37+j*2.23,-1.37,.126,.017,2.39,.005,8)
+for j in range(5):
+    box(6.19,-3.01-j*1.61,.126,1.25,.018,.006,8)
+for x in (-.11,12.3):box(x,4.57,4.995,.091,9.5,.165,2)
+for y in (-.14,9.28):box(6.095,y,4.995,12.46,.09,.165,2)
+box(6.64,5.66,5.115,.35,.35,.109,9)
+group='Service room | wall lining and suspended lighting'
+for x in (.23,11.96):
+    box(x,4.57,2.49,.059,8.82,4.61,7)
+    box(x,4.57,.35,.112,8.82,.38,8)
+box(6.095,8.975,2.49,11.72,.034,4.61,7)
+for y in (2,4.5,7):
+    box(6.095,y,4.73,11.78,.105,.12,9)
+    for x in (3.2,8.99):
+        for a in (-.53,.53):cylinder(x+a,y,4.52,.014,.19,9)
+
 for name,(verts,faces,indices) in parts.items():
     mesh=bpy.data.meshes.new(name)
     mesh.from_pydata(verts,[],faces)
