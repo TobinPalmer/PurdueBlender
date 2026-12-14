@@ -1,6 +1,6 @@
 # Purdue Softball Clubhouse
 
-**Exterior 9.1/10 · Interior 9.1/10** · Official solo review by Codex · GIS 863 · Kyle’s standalone library
+**Exterior 9.1/10 · Interior 9.1/10** · Official solo review by Codex · 14 December 2026 · GIS 863 · Kyle’s standalone library
 
 The 2026 record book shows short high window groups and dark practice openings facing the field. The revised model separates that frontage from the parking side. CDFL’s Bittinger photographs establish the wood divider, lounge seating, striped carpet, illuminated ceiling feature, locker cabinetry and green netted training space.
 
@@ -53,6 +53,6 @@ The contact sheets follow camera order from left to right, then top to bottom.
 
 The Bittinger Stadium team suite and enclosed practice hall connect through a glazed passage. GIS gives a 35.95 × 12.80 m west block and a 24.37 × 16.26 m east block. The model simplifies one 1.83 m recess. Training lanes, lounge, locker bays, meeting seating and treatment tables represent the published program.
 
-[Purdue Athletics](https://purduesports.com/facilities/bittinger-stadium) documents the connected practice hall and team spaces. [Trevor Mahlmann’s aerial gallery](https://photos.tmahlmann.com/Places/Purdue/Bittinger-Stadium) provides stadium context, without surveyed elevations. Sources consulted 14 December 2026. Photo capture dates are unconfirmed. Reference links and published descriptions support a draft only.
+[Purdue Athletics](https://purduesports.com/facilities/bittinger-stadium) documents the connected practice hall and team spaces. [Trevor Mahlmann’s aerial gallery](https://photos.tmahlmann.com/Places/Purdue/Bittinger-Stadium) provides stadium context, without surveyed elevations. Sources consulted 14 December 2026. Photo capture dates are unconfirmed.
 
 [Previous assessment and views](https://github.com/TobinPalmer/PurdueBlender/tree/d1c19cd/audit/purdue_softball_clubhouse)

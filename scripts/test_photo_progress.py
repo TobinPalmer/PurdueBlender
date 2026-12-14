@@ -14,6 +14,33 @@ class PhotoProgressTests(unittest.TestCase):
         self.digest = hashlib.sha256(b"BLENDER").hexdigest()
         self.entry = dict(exterior=9.1, interior=9.2, asset_sha256=self.digest)
 
+    def test_standalone_counts_and_stale_assets(self):
+        text = """<!-- standalone-reviews:start -->
+| GIS ID | Library | Owner | Overlap | Grade |
+| --- | --- | --- | --- | --- |
+| 800 | [Hall](modular/buildings/hall.blend) | Kyle | 99% | old |
+<!-- standalone-reviews:end -->"""
+        with tempfile.TemporaryDirectory() as tmp, patch.object(progress, "ROOT", Path(tmp)):
+            path = Path(tmp) / "modular/buildings/hall.blend"
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b"BLENDER")
+            report = Path(tmp) / "audit/hall/review.json"
+            report.parent.mkdir(parents=True)
+            report.write_text(json.dumps(self.entry))
+            counts = {"All buildings": [2, 1, 2]}
+            updated = progress.update_standalone_reviews(text, set(), counts)
+            self.assertIn("9.1 ext · 9.2 int · official", updated)
+            self.assertEqual(counts, {"Kyle": [1, 1, 1], "All buildings": [3, 2, 3]})
+            self.assertEqual(progress.update_standalone_reviews(updated, set(), {}), updated)
+            with self.assertRaises(ValueError):
+                progress.update_standalone_reviews(text, {"modular/buildings/hall.blend"}, {})
+            path.write_bytes(b"changed")
+            counts = {}
+            self.assertIn("Stale", progress.update_standalone_reviews(updated, set(), counts))
+            self.assertEqual(counts["Kyle"], [1, 0, 0])
+            report.unlink()
+            self.assertIn("Incomplete", progress.update_standalone_reviews(text, set(), {}))
+
     def test_strict_individual_threshold(self):
         for side in ("exterior", "interior"):
             for score in (0, 8.99, 9.0, None, True, 10.1, float("nan")):

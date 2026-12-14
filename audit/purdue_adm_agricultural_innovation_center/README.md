@@ -1,6 +1,6 @@
 # ADM Agricultural Innovation Center
 
-**Exterior 8.1/10 · Interior 8.5/10** · Official solo review by Codex · GIS 808 · Kyle’s standalone library
+**Exterior 8.1/10 · Interior 8.5/10** · Official solo review by Codex · 14 December 2026 · GIS 808 · Kyle’s standalone library
 
 Purdue’s dedication film shows the display wall at 0m58s, Reynolds seating at 1m25s and high bay at 1m40s. WBAA’s January 2012 photographs independently show those rooms. The revised model replaces the generic tables with classroom seating, paired displays, a framed writing surface, green conference chairs, exposed trusses and machining stations. The freestanding sign follows the Purdue ABE photograph.
 

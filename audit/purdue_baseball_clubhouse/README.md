@@ -1,6 +1,6 @@
 # Purdue Baseball Clubhouse
 
-**Exterior 9.1/10 · Interior 9.1/10** · Official solo review by Codex · GIS 814 · Kyle’s standalone library
+**Exterior 9.1/10 · Interior 9.1/10** · Official solo review by Codex · 14 December 2026 · GIS 814 · Kyle’s standalone library
 
 The architect’s field view shows two short window groups, two clubhouse doors and five pale practice openings. The revised elevation follows that rhythm. The locker room and practice views now show a striped display wall, dark lounge seating, hanging rails, ceiling nets, red mats and white markings as shown by CDFL and Purdue’s 2017 guide.
 
@@ -51,6 +51,6 @@ The contact sheets follow camera order from left to right, then top to bottom.
 
 The Alexander Field clubhouse follows the tilted long axis of the GIS polygon. A 36.07 × 12.90 m team block connects to a 28.15 × 16.35 m training hall. The model simplifies two 1.83 m recesses. Lockers, meeting seating, treatment tables and three netted hitting lanes illustrate the room program.
 
-[CDFL](https://cdfl.com/purdue-university-alexander-field) identifies the clubhouse functions. [Purdue baseball notes, page 13](https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/purduesports.com/documents/2018/5/23/PSUnotes.pdf#page=13) provide context for the wood lockers and divided practice lanes. Sources consulted 14 December 2026. Photo capture dates are unconfirmed. Reference links and published descriptions support a draft only.
+[CDFL](https://cdfl.com/purdue-university-alexander-field) identifies the clubhouse functions. [Purdue baseball notes, page 13](https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/purduesports.com/documents/2018/5/23/PSUnotes.pdf#page=13) provide context for the wood lockers and divided practice lanes. Sources consulted 14 December 2026. Photo capture dates are unconfirmed.
 
 [Previous assessment and views](https://github.com/TobinPalmer/PurdueBlender/tree/d1c19cd/audit/purdue_baseball_clubhouse)

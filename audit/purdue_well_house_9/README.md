@@ -1,6 +1,6 @@
 # Well House No. 9
 
-**Exterior incomplete · Interior incomplete** · Solo review by Codex · GIS 807 · Kyle’s standalone library
+**Exterior incomplete · Interior incomplete** · Solo review by Codex · 14 December 2026 · GIS 807 · Kyle’s standalone library
 
 The aerial and roof view agree on a compact gray rectangle with an offset raised panel. The revised approach shows the west apron and a short section of the south walk. The work-area and return views now show a lined service room with supported light fixtures and the existing illustrative equipment.
 

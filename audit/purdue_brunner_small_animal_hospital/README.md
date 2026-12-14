@@ -1,6 +1,6 @@
 # David and Bonnie Brunner Small Animal Hospital
 
-**Exterior 9.1/10 · Interior 9.1/10** · Official solo review by Codex · GIS 691 · Kyle’s standalone library
+**Exterior 9.1/10 · Interior 9.1/10** · Official solo review by Codex · 14 December 2026 · GIS 691 · Kyle’s standalone library
 
 The garden photograph shows a patterned walk, black benches, lanterns and planted beds aligned with the entrance. This revision adds those features. It also brings the therapy pool down to deck level, adds drain grates, treadmill panels and harnesses, and rebuilds the conference seating, lighting and stair guards.
 

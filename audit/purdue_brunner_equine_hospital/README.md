@@ -1,6 +1,6 @@
 # David and Bonnie Brunner Equine Hospital
 
-**Exterior 9.1/10 · Interior 9.1/10** · Official solo review by Codex · GIS 689 · Kyle’s standalone library
+**Exterior 9.1/10 · Interior 9.1/10** · Official solo review by Codex · 14 December 2026 · GIS 689 · Kyle’s standalone library
 
 The tour shows a round sand pen with dark rails, a tracked transfer aisle, a circular scanner and a segmented surgery table. This revision adds those features, the service drops, twin lamps and instrument storage. The operating suite opens onto the cross aisle.
 

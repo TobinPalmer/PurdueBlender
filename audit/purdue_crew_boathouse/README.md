@@ -1,6 +1,6 @@
 # Purdue Crew Boathouse
 
-**Exterior 8.7/10 · Interior 8.9/10** · Official solo review by Codex · GIS 811 · Kyle’s standalone library
+**Exterior 8.7/10 · Interior 8.9/10** · Official solo review by Codex · 14 December 2026 · GIS 811 · Kyle’s standalone library
 
 The West Lafayette parks plan shows a pale upper wall, ribbed doors and two personnel doors beside the community bay. The north elevation now reflects that arrangement. Purdue Crew photographs show flywheel rowers, a lower cycling room, a framed history display and exposed roof framing. The revision adds each and clears a light from the stair opening.
 
@@ -53,6 +53,6 @@ The contact sheets follow camera order from left to right, then top to bottom.
 
 Five doors follow the five approximately 4.87 m recesses on the north edge. The 41.43 × 36.88 m main rectangle simplifies the small perimeter offsets and south projections up to 2.13 m. Four storage bays contain racing shells, with workbenches in the fifth bay. The upper floor has two exercise areas. The GIS level count is one, but the archives explicitly describe two stories. The model follows the archives. Restrooms and foyer details remain unresolved.
 
-[Purdue Archives](https://archives.lib.purdue.edu/agents/corporate_entities/720) describes the levels and five bays. [Purdue Crew](https://www.purduecrew.com/interested-athletes) provides training-room context. [West Lafayette](https://www.westlafayette.in.gov/Home/Components/FacilityDirectory/FacilityDirectory/10/450) identifies the community bay and entrance. Sources consulted 14 December 2026. Photo capture dates are unconfirmed. Reference links and published descriptions support a draft only.
+[Purdue Archives](https://archives.lib.purdue.edu/agents/corporate_entities/720) describes the levels and five bays. [Purdue Crew](https://www.purduecrew.com/interested-athletes) provides training-room context. [West Lafayette](https://www.westlafayette.in.gov/Home/Components/FacilityDirectory/FacilityDirectory/10/450) identifies the community bay and entrance. Sources consulted 14 December 2026. Photo capture dates are unconfirmed.
 
 [Previous assessment and views](https://github.com/TobinPalmer/PurdueBlender/tree/d1c19cd/audit/purdue_crew_boathouse)

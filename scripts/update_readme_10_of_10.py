@@ -342,6 +342,40 @@ def review_state(record: dict, digest: str) -> tuple[str, bool]:
     return "official", above
 
 
+def update_standalone_reviews(text: str, seen: set[str], counts: dict) -> str:
+    """Count only unlinked libraries. Their GIS IDs are not master ranks."""
+    marker = "standalone-reviews"
+    start, end = f"<!-- {marker}:start -->", f"<!-- {marker}:end -->"
+    if start not in text:
+        return text
+    rows = text.split(start, 1)[1].split(end, 1)[0].strip().splitlines()
+    output = [start, *rows[:2]]
+    for row in rows[2:]:
+        gis, cell, owner, overlap, _ = (s.strip() for s in row.strip("|").split("|"))
+        asset = re.search(r"\]\((modular/buildings/[^)]+\.blend)\)", cell)[1]
+        if asset in seen:
+            raise ValueError(f"Duplicate building {asset}")
+        seen.add(asset)
+        path = ROOT / asset
+        folder = Path("audit") / path.stem
+        report = ROOT / folder / "review.json"
+        record = json.loads(report.read_text(encoding="utf-8")) if report.is_file() else {}
+        digest = asset_hash(path) if path.is_file() else ""
+        status, above = review_state(record, digest) if record else ("incomplete", False)
+        graded = status in ("official", "verified")
+        if graded:
+            label = f"{record['exterior']} ext · {record['interior']} int · {status}"
+        else:
+            label = "Stale · review required" if status == "stale" else "Incomplete · views and gaps"
+        output.append(f"| {gis} | {cell} | {owner} | {overlap} | [{label}]({folder.as_posix()}/README.md) |")
+        for group in (owner, "All buildings"):
+            totals = counts.setdefault(group, [0, 0, 0])
+            totals[0] += 1
+            totals[1] += above
+            totals[2] += graded
+    return replace_marker_block(text, marker, "\n".join([*output, end]))
+
+
 def update_photo_progress(text: str, git_files: set[str], git_dirs: set[str]) -> tuple[str, dict]:
     records = json.loads((PHOTO_DIR / "results.json").read_text(encoding="utf-8"))
     name = "building-upgrades-table"
@@ -380,6 +414,7 @@ def update_photo_progress(text: str, git_files: set[str], git_dirs: set[str]) ->
             totals[1] += above
             totals[2] += graded
     text = replace_marker_block(text, name, "\n".join([*output, end]))
+    text = update_standalone_reviews(text, seen, counts)
     total, above, graded = counts["All buildings"]
     block = [
         "<!-- 10-of-10-progress:start -->",

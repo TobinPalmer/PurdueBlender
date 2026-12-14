@@ -6,20 +6,22 @@
 
 ## Kyle’s new building libraries
 
-Kyle’s eight standalone libraries are listed by Purdue GIS feature ID. They are separate from the 232 linked buildings. Scores use the [photographic review rubric](METHODOLOGY.md). Incomplete rows still need both grades.
+Kyle’s eight standalone libraries are listed by Purdue GIS feature ID. They count toward the grading goal and remain separate from the 232 linked buildings. Scores use the [photographic review rubric](METHODOLOGY.md). Incomplete rows still need both grades.
 
 The overlap column measures how much of the modeled floor slab and GIS footprint coincide on a 2 cm grid for the first six drafts. The two hospital slabs use the GIS vertices directly, checked within 0.1 mm. It does not measure facade or interior accuracy.
 
+<!-- standalone-reviews:start -->
 | GIS ID | Building library | Contributor | Slab overlap | Photographic grades |
 | ---: | --- | --- | ---: | --- |
 | 863 | [Purdue Softball Clubhouse](modular/buildings/purdue_softball_clubhouse.blend) | Kyle | 99.54% | [9.1 ext · 9.1 int · official](audit/purdue_softball_clubhouse/README.md) |
 | 814 | [Purdue Baseball Clubhouse](modular/buildings/purdue_baseball_clubhouse.blend) | Kyle | 99.25% | [9.1 ext · 9.1 int · official](audit/purdue_baseball_clubhouse/README.md) |
 | 811 | [Purdue Crew Boathouse](modular/buildings/purdue_crew_boathouse.blend) | Kyle | 97.94% | [8.7 ext · 8.9 int · official](audit/purdue_crew_boathouse/README.md) |
-| 810 | [Transportation Service Wash Facility](modular/buildings/purdue_transportation_service_wash.blend) | Kyle | 99.87% | [Incomplete · refreshed views and gaps](audit/purdue_transportation_service_wash/README.md) |
+| 810 | [Transportation Service Wash Facility](modular/buildings/purdue_transportation_service_wash.blend) | Kyle | 99.87% | [Incomplete · views and gaps](audit/purdue_transportation_service_wash/README.md) |
 | 808 | [ADM Agricultural Innovation Center](modular/buildings/purdue_adm_agricultural_innovation_center.blend) | Kyle | 99.97% | [8.1 ext · 8.5 int · official](audit/purdue_adm_agricultural_innovation_center/README.md) |
-| 807 | [Well House No. 9](modular/buildings/purdue_well_house_9.blend) | Kyle | 100.00% | [Incomplete · refreshed views and gaps](audit/purdue_well_house_9/README.md) |
+| 807 | [Well House No. 9](modular/buildings/purdue_well_house_9.blend) | Kyle | 100.00% | [Incomplete · views and gaps](audit/purdue_well_house_9/README.md) |
 | 691 | [David and Bonnie Brunner Small Animal Hospital](modular/buildings/purdue_brunner_small_animal_hospital.blend) | Kyle | 100.00% | [9.1 ext · 9.1 int · official](audit/purdue_brunner_small_animal_hospital/README.md) |
 | 689 | [David and Bonnie Brunner Equine Hospital](modular/buildings/purdue_brunner_equine_hospital.blend) | Kyle | 100.00% | [9.1 ext · 9.1 int · official](audit/purdue_brunner_equine_hospital/README.md) |
+<!-- standalone-reviews:end -->
 
 ## Quick-Start Prompts
 
@@ -43,17 +45,18 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 <a id="second-pass-exterior-ranking"></a>
 ## 1. Building upgrades — exterior and interior above 9/10
 
-All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
+The totals include [Kyle’s standalone libraries](#kyles-new-building-libraries). The **232** linked campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**85 of 232** currently score above 9 on both sides. **232 of 232** have current official grades.
+**89 of 240** currently score above 9 on both sides. **238 of 240** have current official grades.
 
 | Owner | Buildings | Graded | Both > 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
 | Tobin | 143 | 143 | 58 | 85 |
 | Rossen | 41 | 41 | 12 | 29 |
 | Tobin Mac | 48 | 48 | 15 | 33 |
-| All buildings | 232 | 232 | 85 | 147 |
+| Kyle | 8 | 6 | 4 | 4 |
+| All buildings | 240 | 238 | 89 | 151 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.

@@ -1,6 +1,6 @@
 # Transportation Service Wash Facility
 
-**Exterior incomplete · Interior incomplete** · Solo review by Codex · GIS 810 · Kyle’s standalone library
+**Exterior incomplete · Interior incomplete** · Solo review by Codex · 14 December 2026 · GIS 810 · Kyle’s standalone library
 
 The roof view and aerial agree on the narrow brown span, longitudinal ridge and two roof features. The revision adds a west paved strip, threshold aprons, interior wall panels and light supports. Forward and reverse views show an uninterrupted wash lane with a central grate.
 
