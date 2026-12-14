@@ -1932,22 +1932,42 @@
   "modular/buildings/massing_house_301836568_0fbca0e.blend": {
     "rank": 86,
     "name": "Sigma Pi",
-    "asset_sha256": "2354ef130bc63a68ce20bada4ddb346e0cf346a76518ca901465044ee026e5c0",
-    "exterior": 7.8,
-    "interior": 8.2,
+    "asset_sha256": "cb2271b291a67c6253931817d3f24ee82582ac17c4d3fa24529da358bf97e129",
+    "exterior": 8.9,
+    "interior": 9.1,
     "status": "official",
-    "finding": "The upper facade lacks the strong dark timber pattern in the 2006 views. Check the renovation date before changing it. Lounge has basic furnishings.",
+    "finding": "The Russell Street images show dark bands, narrow vertical timbers and diagonal bracing below the west windows. These now read in the gable view. The historic photograph has steeper cross gables and a different entry silhouette, and recent street coverage does not settle the full roof transition. The chapter photographs support the stone fireplace, timber beams, billiard room, long dining tables and separate serving area. Upstairs study spaces and dormers are visible. The lounge upholstery is lighter than the historic leather seating. Confirm the roof and porch revision date against an unobstructed contemporary west view. The original and renovated rooms are not identical.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_house_301836568_0fbca0e/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301836568_0fbca0e/)",
     "views": [
-      "finished_buildings/massing_house_301836568_0fbca0e/"
+      "audit/campus_photo_review/revisions/86/cb2271b291a6/views_1.jpg",
+      "audit/campus_photo_review/revisions/86/cb2271b291a6/views_2.jpg",
+      "audit/campus_photo_review/revisions/86/cb2271b291a6/views_3.jpg",
+      "audit/campus_photo_review/revisions/86/cb2271b291a6/views_4.jpg",
+      "audit/campus_photo_review/revisions/86/cb2271b291a6/views_5.jpg",
+      "audit/campus_photo_review/revisions/86/cb2271b291a6/section.jpg"
     ],
     "references": [
       "audit/massing_house_301836568_0fbca0e/second_pass/sources/B93-2006_west_frontal_gables_stair.jpg",
       "audit/massing_house_301836568_0fbca0e/second_pass/sources/BANNER-2006_monument_plaque_details_1440.jpg",
       "audit/massing_house_301836568_0fbca0e/second_pass/sources/BNW-2006_nw_leafoff_corner_oblique.jpg",
       "audit/massing_house_301836568_0fbca0e/second_pass/sources/INT-BILLIARDS_hc2004_16_26_pool_room_west_bays_1580.jpg",
-      "audit/massing_house_301836568_0fbca0e/second_pass/sources/gsv_01_west_russell_mid_2023-07.jpg"
-    ]
+      "audit/massing_house_301836568_0fbca0e/second_pass/sources/gsv_01_west_russell_mid_2023-07.jpg",
+      "audit/massing_house_301836568_0fbca0e/second_pass/sources/HC-2004-14_west_terrace_entry_hood_1600.jpg",
+      "audit/massing_house_301836568_0fbca0e/second_pass/sources/INT-BASEMENT-SCHOLARSHIP_dan_stillson_oneill_1560.jpg",
+      "audit/massing_house_301836568_0fbca0e/second_pass/sources/INT-KITCHEN-SERVING_hc20_23_carlos_westerkamp_1560.jpg",
+      "audit/massing_house_301836568_0fbca0e/second_pass/sources/gsv_06_west_russell_nw_2023-07.jpg",
+      "audit/massing_house_301836568_0fbca0e/second_pass/sources/INT-1912-STAIR-FORMAL_staircase_and_alcove_1560.jpg",
+      "audit/massing_house_301836568_0fbca0e/second_pass/sources/INT-DINING-HALL_hc2004_01_21_banquet_and_south_exit_1580.jpg",
+      "audit/massing_house_301836568_0fbca0e/second_pass/sources/INT-FORMAL-ALCOVE_hc2004_12_bay_windows_1600.jpg",
+      "audit/massing_house_301836568_0fbca0e/second_pass/sources/INT-FORMAL-HEARTH_hc2004_11_copper_hood_fireplace_1600.jpg",
+      "audit/massing_house_301836568_0fbca0e/second_pass/sources/INT-FORMAL-PORTAL_hc2004_04_french_doors_to_billiards_1600.jpg",
+      "audit/massing_house_301836568_0fbca0e/second_pass/sources/INT-SW-LOBBY_hc2004_06_1989_stair_and_purple_foyer_1600.jpg",
+      "audit/massing_house_301836568_0fbca0e/second_pass/sources/INT-UPPER-DECKS_corridors_stairs_doors_1560.jpg",
+      "audit/massing_house_301836568_0fbca0e/second_pass/sources/gsv_02_north_4th_w_2019-08.jpg",
+      "audit/massing_house_301836568_0fbca0e/second_pass/sources/gsv_03_west_russell_sw_2023-07.jpg",
+      "audit/massing_house_301836568_0fbca0e/second_pass/sources/gsv_04_east_alley_n_2019-08.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/86/cb2271b291a6/README.md"
   },
   "modular/buildings/islamic_societyof_greater_lafayette_0130012.blend": {
     "rank": 87,
@@ -2056,21 +2076,38 @@
   "modular/buildings/massing_house_301840871_5d1bc06.blend": {
     "rank": 92,
     "name": "Kappa Kappa Gamma",
-    "asset_sha256": "ca9c713ad2a8eb857635302b95ed5877eacb7722a481f2ccf2eb803ae6da3d14",
-    "exterior": 8.8,
-    "interior": 7.8,
+    "asset_sha256": "55c74664fd9b2f6af1c1e891691562a3c90d4d36395e410c3bb938c8330601ab",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Courtyard wings and dormers are legible. Finished lounge contrasts with a largely bare side room.",
+    "finding": "The court opening, pale masonry, blue shutters and grouped dormers agree with the yard photos and zoning diagram. The corner returns and rear window depths remain simplified. The Kappapedia dining photo and historic spreads support long communal tables and separate lounge seating. The close view shows the snack trays between lights. A new upper route establishes desks, beds, recruitment seating and the dormer study space. Bedrooms are less personalized than in the photographs. The evidence diagram indicates broad room zones. Confirm the current placement of private rooms and third floor furnishings.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/massing_house_301840871_5d1bc06/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_house_301840871_5d1bc06/)",
     "views": [
-      "finished_buildings/massing_house_301840871_5d1bc06/"
+      "audit/campus_photo_review/revisions/92/55c74664fd9b/views_1.jpg",
+      "audit/campus_photo_review/revisions/92/55c74664fd9b/views_2.jpg",
+      "audit/campus_photo_review/revisions/92/55c74664fd9b/views_3.jpg",
+      "audit/campus_photo_review/revisions/92/55c74664fd9b/views_4.jpg",
+      "audit/campus_photo_review/revisions/92/55c74664fd9b/views_5.jpg",
+      "audit/campus_photo_review/revisions/92/55c74664fd9b/section.jpg"
     ],
     "references": [
       "audit/massing_house_301840871_5d1bc06/second_pass/sources/kappapedia_2021_portal_and_nw_loggia.jpg",
       "audit/massing_house_301840871_5d1bc06/second_pass/sources/evidence_interior_zoning_and_section_calibrated.jpg",
       "audit/massing_house_301840871_5d1bc06/second_pass/sources/evidence_material_swatches_calibrated.jpg",
-      "audit/massing_house_301840871_5d1bc06/second_pass/sources/kappapedia_2020_dining_room_interior.jpg"
-    ]
+      "audit/massing_house_301840871_5d1bc06/second_pass/sources/kappapedia_2020_dining_room_interior.jpg",
+      "audit/massing_house_301840871_5d1bc06/second_pass/sources/esri_z19_kkg_aerial.png",
+      "audit/massing_house_301840871_5d1bc06/second_pass/sources/purdue_debris_1962_1986_1992_interior_evidence.jpg",
+      "audit/massing_house_301840871_5d1bc06/second_pass/sources/purdue_flickr_2017_courtyard_east.jpg",
+      "audit/massing_house_301840871_5d1bc06/second_pass/sources/purdue_student_life_2017.jpg",
+      "audit/massing_house_301840871_5d1bc06/second_pass/sources/indiana_gio_2013_ortho_3in_west_wall.jpg",
+      "audit/massing_house_301840871_5d1bc06/second_pass/sources/kappapedia_2020_bedrooms_and_2014_ac_splits.jpg",
+      "audit/massing_house_301840871_5d1bc06/second_pass/sources/kappapedia_2020_elevated_courtyard.jpg",
+      "audit/massing_house_301840871_5d1bc06/second_pass/sources/kappapedia_2020_sunlit_windows_closeup.jpg",
+      "audit/massing_house_301840871_5d1bc06/second_pass/sources/kappapedia_2021_rostone_ashlar_detail.jpg",
+      "audit/massing_house_301840871_5d1bc06/second_pass/sources/kappapedia_southeast_full_courtyard.jpg",
+      "audit/massing_house_301840871_5d1bc06/second_pass/sources/the_key_1959_interior_dining_and_lounge_crops.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/92/55c74664fd9b/README.md"
   },
   "modular/buildings/lambert_fieldhouse.blend": {
     "rank": 93,
@@ -2357,21 +2394,37 @@
   "modular/buildings/life_science_plant_and_soils_laboratory.blend": {
     "rank": 106,
     "name": "Life Science Plant and Soils Laboratory",
-    "asset_sha256": "6ace6b3ec030619d9a576b17ee5f8cdebfee50aed97153935a2fee8ec9d563bf",
-    "exterior": 8.6,
-    "interior": 7.8,
+    "asset_sha256": "df41375d97e677ae0d76e9fcc9de01039b2002ca7e4f8870f10672846f34764d",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Low wings and service doors are clear. A display corridor gives little evidence of laboratory equipment.",
+    "finding": "The Russell views establish the narrow entry, pale vertical accents and connection to the longer wing. The roof and loading approach read correctly in oblique views. Fine window hardware and utility cabinet lettering remain simplified. The Purdue interior shows a computer beside the optical equipment. The lower and upper counter views now show these work positions, cabinetry and task lighting. The linked corridor and dedicated equipment rooms are distinguishable. The eastern workroom remains darker and less varied. The reference establishes one work area. Screen content and individual equipment placement upstairs are inferred. Check the service side against a dated facilities photo.",
     "previous": "[9.65/10 ext · 9.15/10 int (solo)](audit/grade9/106.md) · [Earlier review](audit/life_science_plant_and_soils_laboratory/second_pass/review_r01/result.json)",
     "views": [
-      "audit/campus_photo_review/views/106alt.jpg",
-      "audit/grade9/106.jpg"
+      "audit/campus_photo_review/revisions/106/df41375d97e6/views_1.jpg",
+      "audit/campus_photo_review/revisions/106/df41375d97e6/views_2.jpg",
+      "audit/campus_photo_review/revisions/106/df41375d97e6/views_3.jpg",
+      "audit/campus_photo_review/revisions/106/df41375d97e6/views_4.jpg",
+      "audit/campus_photo_review/revisions/106/df41375d97e6/section.jpg"
     ],
     "references": [
       "audit/life_science_plant_and_soils_laboratory/second_pass/sources/ndhm_lsps_heatmap.png",
       "audit/life_science_plant_and_soils_laboratory/second_pass/sources/sv_01_west_russell_north_wide.jpg",
-      "audit/life_science_plant_and_soils_laboratory/second_pass/sources/sv_04_nw_russell_bridge_wide.jpg"
-    ]
+      "audit/life_science_plant_and_soils_laboratory/second_pass/sources/sv_04_nw_russell_bridge_wide.jpg",
+      "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s01_ppdl_east_entrance_and_window_closeup.jpg",
+      "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s14_erdy_mchenry_site_photogrammetry_context.jpg",
+      "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s15_repo_lilly_dossier_lot47_west_and_ramp_context.jpg",
+      "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s17_glazing_diagnostics_east_vestibule_room116_and_west.jpg",
+      "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s18_purdue_ppdl_interior_diagnostic_lab_lsps116.jpg",
+      "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s05_ecn_cam92_2026_mjis_to_lsps_west_nw.jpg",
+      "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s07_iggio_2013_3inch_ortho_lsps_and_west_oblique.jpg",
+      "audit/life_science_plant_and_soils_laboratory/second_pass/sources/sv_01_west_russell_north_zoom.jpg",
+      "audit/life_science_plant_and_soils_laboratory/second_pass/sources/sv_02_west_russell_mid_wide.jpg",
+      "audit/life_science_plant_and_soils_laboratory/second_pass/sources/sv_02_west_russell_mid_zoom.jpg",
+      "audit/life_science_plant_and_soils_laboratory/second_pass/sources/sv_03_west_russell_south_wide.jpg",
+      "audit/life_science_plant_and_soils_laboratory/second_pass/sources/sv_03_west_russell_south_zoom.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/106/df41375d97e6/README.md"
   },
   "modular/buildings/alpha_chi_rho_0cb591a.blend": {
     "rank": 107,
@@ -2870,21 +2923,39 @@
   "modular/buildings/latino_cultural_center_lcc_9cc71b3.blend": {
     "rank": 131,
     "name": "Latino Cultural Center (current, FID 925)",
-    "asset_sha256": "1bad0da3204ee5ed2b1e2b82cf4d6d695a45c090c574918fcba59e97a0abde50",
-    "exterior": 8.8,
-    "interior": 7.8,
+    "asset_sha256": "71017859af68282d7c6a1f882d7a14386000477190fdb368dc22d9ceff6bae6c",
+    "exterior": 9.2,
+    "interior": 9.3,
     "status": "official",
-    "finding": "Porch and roof profile are clear. Pale meeting room and office finishes differ from the red room in the reference.",
+    "finding": "The cyan porch, contrasting door and yellow surrounds correspond to the newer front image. The reverse garden view now includes the flower beds flanking the steps. Plant density and rear siding wear are simplified. The Purdue gathering-room image shows a dark floor, red walls, a round collage table and French doors into a navy room. The paired room views now preserve those contrasts. Chair types and the window arrangement differ locally. The older pale porch photograph represents a different finish. The garden is seasonal and the office decoration is approximate.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/latino_cultural_center_lcc_9cc71b3/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/latino_cultural_center_lcc_9cc71b3/)",
     "views": [
-      "audit/campus_photo_review/views/131.jpg"
+      "audit/campus_photo_review/revisions/131/71017859af68/views_1.jpg",
+      "audit/campus_photo_review/revisions/131/71017859af68/views_2.jpg",
+      "audit/campus_photo_review/revisions/131/71017859af68/views_3.jpg",
+      "audit/campus_photo_review/revisions/131/71017859af68/views_4.jpg",
+      "audit/campus_photo_review/revisions/131/71017859af68/views_5.jpg",
+      "audit/campus_photo_review/revisions/131/71017859af68/section.jpg"
     ],
     "references": [
       "audit/latino_cultural_center_lcc_9cc71b3/second_pass/sources/gsv_west_front_center.jpg",
       "audit/latino_cultural_center_lcc_9cc71b3/second_pass/sources/purdue_lcc_gathering_room.jpg",
       "audit/latino_cultural_center_lcc_9cc71b3/second_pass/sources/purdue_lcc_garden_2023.jpg",
-      "audit/latino_cultural_center_lcc_9cc71b3/second_pass/sources/gsv_east_alley_n.jpg"
-    ]
+      "audit/latino_cultural_center_lcc_9cc71b3/second_pass/sources/gsv_east_alley_n.jpg",
+      "audit/latino_cultural_center_lcc_9cc71b3/second_pass/sources/gsv_north_5th_w.jpg",
+      "audit/latino_cultural_center_lcc_9cc71b3/second_pass/sources/purdue_lcc_house_hero_1200x600.png",
+      "audit/latino_cultural_center_lcc_9cc71b3/sources/purdue_lcc_garden_2023.jpg",
+      "audit/latino_cultural_center_lcc_9cc71b3/sources/purdue_lcc_gathering_room.jpg",
+      "audit/latino_cultural_center_lcc_9cc71b3/sources/purdue_lcc_house_hero_1200x600.png",
+      "audit/latino_cultural_center_lcc_9cc71b3/second_pass/sources/gsv_east_alley_s.jpg",
+      "audit/latino_cultural_center_lcc_9cc71b3/second_pass/sources/gsv_north_5th_e.jpg",
+      "audit/latino_cultural_center_lcc_9cc71b3/second_pass/sources/gsv_west_far_south.jpg",
+      "audit/latino_cultural_center_lcc_9cc71b3/second_pass/sources/gsv_west_nw_oblique.jpg",
+      "audit/latino_cultural_center_lcc_9cc71b3/second_pass/sources/gsv_west_sw_oblique.jpg",
+      "audit/latino_cultural_center_lcc_9cc71b3/second_pass/sources/purdue_lcc_2021_exterior.jpg",
+      "audit/latino_cultural_center_lcc_9cc71b3/sources/purdue_lcc_2021_exterior.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/131/71017859af68/README.md"
   },
   "modular/buildings/purdue_drug_discovery_facility_fc72a4a.blend": {
     "rank": 132,
@@ -3257,21 +3328,35 @@
   "modular/buildings/owen_hall.blend": {
     "rank": 149,
     "name": "Owen Hall",
-    "asset_sha256": "100313f1d1ef1aa3e57631ccccdbf7465557b0c9ecee824bab7c001f9dbaa944",
-    "exterior": 8.9,
-    "interior": 7.8,
+    "asset_sha256": "fec734e61fe9cbce84376f982dbcfbf4d9492537c5b8631c90456ef5700b081d",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Paired wings and central link are clear. Room furniture is less dense than the documented loft and storage arrangements.",
+    "finding": "The west stair photographs and long approach support the paired wings, glazed landings and low connecting lobby. Repetitive masonry and the roof edges have limited weathering. The two new room views establish separate study configurations in the east and west wings. The shelf backs, lamps and under-bed storage give the room the vertical layering seen in the housing photos. The piano, study lounge, laundry, washrooms and stair also read clearly. The photographed loft option and curtains are not present in the two low-bed examples. Confirm which rooms use the higher configuration.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/owen_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/owen_hall/)",
     "views": [
-      "finished_buildings/owen_hall/"
+      "audit/campus_photo_review/revisions/149/fec734e61fe9/views_1.jpg",
+      "audit/campus_photo_review/revisions/149/fec734e61fe9/views_2.jpg",
+      "audit/campus_photo_review/revisions/149/fec734e61fe9/views_3.jpg",
+      "audit/campus_photo_review/revisions/149/fec734e61fe9/views_4.jpg",
+      "audit/campus_photo_review/revisions/149/fec734e61fe9/views_5.jpg",
+      "audit/campus_photo_review/revisions/149/fec734e61fe9/section.jpg"
     ],
     "references": [
       "https://www.housing.purdue.edu/images/_gallery/owen-hall-showroom/show-room-1-640x360.jpg",
       "https://www.housing.purdue.edu/images/_gallery/owen-hall-showroom/owen-showroom-02-640x360.jpg",
       "audit/owen_hall/second_pass/sources/official_owen_exterior_purdue.jpg",
-      "audit/owen_hall/second_pass/sources/sv_12_west_stair_closeup.jpg"
-    ]
+      "audit/owen_hall/second_pass/sources/sv_12_west_stair_closeup.jpg",
+      "audit/owen_hall/second_pass/sources/esri_z19_aerial_clean.png",
+      "audit/owen_hall/second_pass/sources/sv_03_se_oblique_stadium.jpg",
+      "audit/owen_hall/second_pass/sources/sv_04_west_south_jischke.jpg",
+      "audit/owen_hall/second_pass/sources/sv_05_west_center_jischke.jpg",
+      "audit/owen_hall/second_pass/sources/sv_09_ne_corner_tower.jpg",
+      "audit/owen_hall/second_pass/sources/sv_10_east_ford_walk_south.jpg",
+      "audit/owen_hall/second_pass/sources/official_owen_ground_plan_purdue.png",
+      "audit/owen_hall/second_pass/sources/sv_06_west_north_jischke.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/149/fec734e61fe9/README.md"
   },
   "modular/buildings/chauncey_cooperative_fid805.blend": {
     "rank": 150,

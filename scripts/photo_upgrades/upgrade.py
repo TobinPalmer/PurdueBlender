@@ -2120,6 +2120,124 @@ elif rank == "200":
     for x in (2.04,2.65,3.25):
         for h in range(5):
             box(x,18.163,1.612+.025*h,.276,.263,.024,"cream",radius=.01)
+elif rank == "86":
+    frame(-429.3981,-163.1224,.2708)
+    slots["timber"]=len(mesh.materials)
+    mesh.materials.append(bpy.data.materials["SP_Timber_Espresso"])
+    # West Russell elevation. Leave openings and brick gable clear.
+    for y in (-6.75,-5.65,-4.55,-3.48,-1.22,-.04,1.12,3.38,4.52,6.78,7.72,9.98,11.01,11.93,14.28,15.36,16.46):
+        box(-9.773,y,6.707,.085,.145,5.205,"timber")
+    for z in (4.12,6.76,9.3):
+        box(-9.784,4.70,z,.084,23.742,.144,"timber")
+    for y in (-2.35,2.25,5.65,8.85,13.1):
+        for sign in (-1,1):
+            box(-9.794,y+sign*.436,4.55,.066,.089,1.246,"timber",angle=90,tilt=sign*47)
+    for x in (3.24,5.21):
+        for j in range(5):
+            box(x,8.617,2.144+j*.027,.316,.318,.026,"cream",radius=.012)
+
+elif rank == "92":
+    # Historic long dining tables and the chapter's photographed snack service.
+    for x in (-399.5,-394.2,-388.9):
+        for y in (48.76,50.04):
+            box(x,y,1.38,.376,.741,.04,"walnut")
+            for k in range(3):
+                for j in range(4):
+                    box(x-.109+.109*k,y-.242+.163*j,1.43,.094,.125,.06,
+                        ("gold","cream","rust")[(k+j)%3],radius=.014)
+    for y in (59.35,60.59):
+        box(-399.17,y,1.524,.81,.58,.048,"oak")
+        box(-399.18,y,1.554,.39,.374,.012,"cream")
+    for x,y in [(-395.22,78.425),(-401,75.75),(-393.35,75.75),(-380.67,78.425),
+                (-386.35,75.75),(-394.67,48.975),(-402.35,44.8),(-392.1,58.15),(-392.1,64.85)]:
+        journal(x+.093,y+.116,4.85,"teal",-6)
+    for dx in (-1,.95):
+        journal(-396.8+dx,77.52,1.36,"navy",9)
+
+elif rank == "131":
+    # The red gathering room opens through French doors to a much darker blue lounge.
+    for mat, rgb in (("LCC_Wall_CoralRed",(.39,.04,.024,1)),("LCC_Wall_CobaltNavy",(.012,.037,.082,1)),
+                     ("LCC_Walnut_Hardwood",(.14,.053,.023,1))):
+        m=bpy.data.materials[mat]
+        m.diffuse_color=rgb
+        if m.use_nodes:
+            for n in m.node_tree.nodes:
+                if n.type=='BSDF_PRINCIPLED' and not n.inputs["Base Color"].is_linked:
+                    n.inputs["Base Color"].default_value=rgb
+    for x,y,z in [(-337.7,181,1.49),(-332.63,180.52,1.79)]:
+        journal(x,y,z,"teal",6)
+        journal(x-.048,y-.024,z+.03,"rust",-5)
+    # Flower clusters on the garden edge in Purdue's summer garden image.
+    palette.update(marigold="f89016",leaf="33843d")
+    for cx in (-331.61,-327.39):
+        box(cx,183.87,.042,2.62,.718,.084,"walnut")
+    for j in range(32):
+        x=(-332.79 if j<16 else -328.57)+(j%16)*.157
+        y=183.78+math.sin(j*1.7)*.176
+        h=.46+.18*math.sin(j*.78)
+        box(x,y,h*.5,.019,.022,h,"leaf")
+        for k in range(4):
+            t=k*math.pi/2
+            box(x+.063*math.cos(t),y+.063*math.sin(t),h*.61,.171,.068,.031,"leaf",90*k,tilt=-32)
+            box(x+.034*math.cos(t),y+.034*math.sin(t),h,.064,.057,.046,"marigold" if j%3 else "gold",90*k)
+        box(x,y,h+.021,.048,.048,.04,"walnut")
+elif rank == "106":
+    # Workstations on the long upper floor counters, with articulated displays.
+    furniture=bpy.data.objects["LSPS_Int_Furn"]
+    for f in furniture.data.polygons:
+        if f.normal.z<.99 or f.area<7 or furniture.data.materials[f.material_index].name!="LSPS_Lab_Epoxy":
+            continue
+        x,y,z=furniture.matrix_world @ f.center
+        if abs(z-4.71)>.01:
+            continue
+        frame(x,y,-.773)
+        for s in (-1,1):
+            dx=1.49*s
+            box(dx,-.324,z+.015,.283,.193,.03,"coal")
+            box(dx,-.324,z+.162,.042,.048,.306,"steel")
+            box(dx,-.371,z+.33,.534,.044,.323,"coal")
+            box(dx,-.396,z+.33,.507,.009,.296,"sky")
+            box(dx,-.402,z+.33,.33,.004,.22,"paper")
+            box(dx,-.573,z+.016,.42,.16,.032,"coal")
+            journal(dx+.507,-.469,z,"teal",4)
+    slots["fixture"]=len(mesh.materials)
+    mesh.materials.append(bpy.data.materials["LSPS_LED_Cool"])
+    for x in (18.1,22.4):
+        frame(x,-9.13,-.773)
+        for y in (-1.65,1.65):
+            box(0,y,7.345,1.17,.466,.065,"steel")
+            box(0,y,7.301,1.04,.39,.024,"fixture")
+    frame(-19.218,-8.592,-.773)
+    for dx in (-2.3,1.21):
+        box(dx,-.355,.926,.352,.18,.032,"coal")
+        box(dx,-.344,1.061,.048,.045,.271,"steel")
+        box(dx,-.376,1.262,.52,.046,.322,"coal")
+        box(dx,-.403,1.262,.493,.01,.293,"sky")
+        box(dx,-.563,.925,.39,.174,.03,"coal")
+
+elif rank == "149":
+    desks=bpy.data.objects["OWEN_Wing_Dorm_Furnishings"]
+    slots["oak"]=len(mesh.materials)
+    mesh.materials.append(bpy.data.materials["OWEN_Warm_Oak"])
+    count=0
+    for f in desks.data.polygons:
+        if f.normal.z<.99 or desks.data.materials[f.material_index].name!="OWEN_Warm_Oak":
+            continue
+        if min(abs(f.area-.56*w) for w in (.84,1.02))>.0001:
+            continue
+        p=desks.matrix_world @ f.center
+        if min(abs(p.z-z) for z in (-.3,2.4,5.2,8))>.001:
+            continue
+        count+=1
+        frame(p.x,p.y,(-90 if p.x<(-39 if p.x<0 else 34) else 90)-.157)
+        w=.81 if p.x>0 else .992
+        for side in (-1,1):
+            box(side*(w-.025)/2,-.164,p.z+.322,.025,.211,.644,"oak")
+        box(0,-.261,p.z+.321,w,.017,.64,"oak")
+        box(0,-.159,p.z+.439,w,.221,.026,"oak")
+        for k,c in enumerate(("navy","rust","moss","gold")):
+            box(.057+.046*k,-.163,p.z+.537,.044,.145,.169,c)
+    assert count==720, count
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
