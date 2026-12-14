@@ -775,6 +775,65 @@ elif rank == "11":
         box(-6.49,y,8.76,.19,3.55,.14,"coal",radius=.024)
         box(-6.59 if y < -20 else -6.54,y,6.12,.09,3.36,.05,"steel",.29)
     box(-6.44,-17.53,5.56,.24,5.98,.04,"steel")
+elif rank == "97":
+    frame(-362.1071,501.3711,-1.399474)
+    # Derive the folds and piping from the actual coverlets on all three floors.
+    suites = collection.all_objects["CQS_Int_Suites_Furniture"]
+    local = pose.inverted() @ suites.matrix_world
+    for face in suites.data.polygons:
+        material = suites.data.materials[face.material_index]
+        if material.name != "CQS_Fabric_Navy" or face.normal.z < .99:
+            continue
+        pts = [local @ suites.data.vertices[k].co for k in face.vertices]
+        w,d = [max(p[k] for p in pts)-min(p[k] for p in pts) for k in range(2)]
+        if abs(max(w,d)-1.39) > .04 or abs(min(w,d)-1.03) > .04:
+            continue
+        x,y,z = local @ face.center
+        for side in (-1,1):
+            if w>d:
+                box(x,y+side*.50,z+.006,1.38,.021,.012,"cream")
+                box(x+side*.57,y,z+.008,.047,.99,.016,"gold")
+            else:
+                box(x+side*.50,y,z+.006,.021,1.38,.012,"cream")
+                box(x,y+side*.57,z+.008,.99,.047,.016,"gold")
+    # Heritage lounge panel returns, hearth trim and upholstery.
+    for y in (15.08,15.70,16.32):
+        box(-23.27,y,1.305,.205,.586,.46,"navy",radius=.062,tilt=-9)
+        box(-23.38,y,1.30,.028,.036,.036,"gold",radius=.009)
+    for y in (14.94,16.48):
+        box(-28.55,y,1.38,.21,.135,1.43,"cream",radius=.023)
+    box(-28.54,15.71,2.105,.32,1.83,.122,"walnut",radius=.022)
+    for y in (11.6,19.82):
+        for j in range(6):
+            box(-28.92,y+.43*(j-2.5),1.245,.07,.033,1.12,"walnut")
+        box(-28.92,y,1.82,.09,2.29,.06,"oak")
+elif rank == "32":
+    frame(235.802,-284.826)
+    # Tailored headboard panels and runner on each of the three bay beds.
+    for z in (.64,4.24,7.44):
+        for j in range(7):
+            x=27.705+(j-3)*.246
+            box(x,46.992,z+.31,.235,.091,.65,"walnut",radius=.034)
+        for y in (45.455,45.79):
+            box(27.705,y,z+.077,1.738,.021,.014,"gold")
+        for x in (27.38,28.03):
+            box(x,46.403,z+.177,.48,.181,.319,"cream",radius=.072)
+            box(x,46.307,z+.17,.062,.016,.282,"gold")
+    # Lounge back cushions with piped seams and button tufts.
+    for k in range(5):
+        x=25.57+.695*k
+        box(x+.208,25.58,.714,.673,.227,.477,"oak",radius=.058)
+        for dx in (-.144,.144):
+            box(x+.208+dx,25.46,.71,.029,.023,.029,"walnut",radius=.01)
+        box(x+.208,25.456,.878,.578,.018,.015,"gold")
+    for y in (43.93,44.58,45.23):
+        box(29.76,y,.732,.165,.62,.464,"oak",radius=.046)
+        for j in (-1,1):
+            box(29.665,y+j*.155,.73,.022,.033,.033,"walnut",radius=.01)
+    for y in (20.1,22.4):
+        box(27.035,y,.705,.58,.19,.46,"cream",radius=.08)
+        for dx in (-.18,.18):
+            box(27.035+dx,y,.712,.052,.201,.41,"gold",radius=.009)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

@@ -20,3 +20,9 @@ Evidence · [1](../../../../../audit/lawson_hall/second_pass/sources/cs_2006_mov
 Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 725 meshes and 53,168 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
 
 SHA-256 `6eab77face3234afb08e1276851b64efac65d73032a40f41a4f991b1ce1b4b51`
+
+## Orthographic inspection
+
+[Four elevations and horizontal section](section.jpg) · [Camera poses and clipping plane](sections.json)
+
+The dark outlines trace the section cut. Workbench colors distinguish materials. Use the perspective views to judge finishes.

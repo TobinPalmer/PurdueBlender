@@ -20,3 +20,9 @@ Evidence · [1](../../../../../audit/purdue_memorial_union/second_pass/sources/p
 Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 126 meshes and 170,457 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
 
 SHA-256 `af83a897873cbf490a830b55ebd5ef90319077f1fa7af101d3142944c8ae4b12`
+
+## Orthographic inspection
+
+[Four elevations and horizontal section](section.jpg) · [Camera poses and clipping plane](sections.json)
+
+The dark outlines trace the section cut. Workbench colors distinguish materials. Use the perspective views to judge finishes.

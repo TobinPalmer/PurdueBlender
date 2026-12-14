@@ -20,3 +20,9 @@ Evidence · [1](../../../../../audit/krannert_building/second_pass/sources/photo
 Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 523 meshes and 223,424 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
 
 SHA-256 `667f1c7a28fdbfffde799555037cc759a5a319bb0c4e2b9152382d0910f4cdec`
+
+## Orthographic inspection
+
+[Four elevations and horizontal section](section.jpg) · [Camera poses and clipping plane](sections.json)
+
+The dark outlines trace the section cut. Workbench colors distinguish materials. Use the perspective views to judge finishes.

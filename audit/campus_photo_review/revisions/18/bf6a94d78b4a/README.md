@@ -20,3 +20,9 @@ Evidence · [1](../../../../../audit/neil_armstrong_hall/second_pass/sources/Nei
 Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 2356 meshes and 125,079 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
 
 SHA-256 `bf6a94d78b4a1e0ce001bbd8c55e990d8d4d90a82fd95bd7423e721dd0abf326`
+
+## Orthographic inspection
+
+[Four elevations and horizontal section](section.jpg) · [Camera poses and clipping plane](sections.json)
+
+The dark outlines trace the section cut. Workbench colors distinguish materials. Use the perspective views to judge finishes.

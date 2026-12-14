@@ -20,3 +20,9 @@ Evidence · [1](../../../../../research/second_pass/buildings/beering_hall/sourc
 Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 19 meshes and 202,467 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
 
 SHA-256 `765eb9b7684d132e7f728a7641e05e0030a48216074ebb4c07e8bfbf96a832dc`
+
+## Orthographic inspection
+
+[Four elevations and horizontal section](section.jpg) · [Camera poses and clipping plane](sections.json)
+
+The dark outlines trace the section cut. Workbench colors distinguish materials. Use the perspective views to judge finishes.

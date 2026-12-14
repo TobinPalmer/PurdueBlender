@@ -20,3 +20,9 @@ Evidence · [1](../../../../../audit/stewart_center/second_pass/sources/conv_loe
 Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 1693 meshes and 117,938 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
 
 SHA-256 `67fc8054a1fc8109d97295c4ffac98f52594d6d6fc658a126e07ea25a2086b22`
+
+## Orthographic inspection
+
+[Four elevations and horizontal section](section.jpg) · [Camera poses and clipping plane](sections.json)
+
+The dark outlines trace the section cut. Workbench colors distinguish materials. Use the perspective views to judge finishes.

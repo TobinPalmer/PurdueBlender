@@ -20,3 +20,9 @@ Evidence · [1](../../../../../research/second_pass/buildings/university_hall/so
 Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 55 meshes and 95,804 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
 
 SHA-256 `043e0574fa286ab47ca20801b04cf5eeae65004dea7ddc7461e9e84ef6b7a8b1`
+
+## Orthographic inspection
+
+[Four elevations and horizontal section](section.jpg) · [Camera poses and clipping plane](sections.json)
+
+The dark outlines trace the section cut. Workbench colors distinguish materials. Use the perspective views to judge finishes.

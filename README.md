@@ -75,7 +75,7 @@ Each row links to the current assessment, evidence and earlier grades. **Provisi
 | 29 | [Helen B. Schleman Hall](modular/buildings/schleman_hall_schm_ad4b05b.blend) | Tobin | [8.7/10 ext · 8.1/10 int](audit/campus_photo_review/README.md#rank-29) · provisional |
 | 30 | [Math Sciences](modular/buildings/math_sciences.blend) | Rossen | [9.3/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-30) · provisional |
 | 31 | [Physics Building](modular/buildings/physics_building_phys_3bf42f3.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/31/80f7301ec7c8/README.md) · provisional |
-| 32 | [Union Club Hotel](modular/buildings/massing_union_club_hotel_0d22460.blend) | Rossen | [9.2/10 ext · 8.7/10 int](audit/campus_photo_review/README.md#rank-32) · provisional |
+| 32 | [Union Club Hotel](modular/buildings/massing_union_club_hotel_0d22460.blend) | Rossen | [9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/32/6d38e739c1f2/README.md) · provisional |
 | 33 | [Hampton Hall of Civil Engineering (HAMP)](modular/buildings/hampton_hall_of_civil_engineering_hamp_9715f0e.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/33/7905e7a54f39/README.md) · provisional |
 | 34 | [Peirce Hall](modular/buildings/peirce_hall.blend) | Rossen | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-34) · provisional |
 | 35 | [Wang Hall](modular/buildings/wang_hall_wang_0dac5ab.blend) | Tobin | [8.2/10 ext · 7.4/10 int](audit/campus_photo_review/README.md#rank-35) · provisional |
@@ -140,7 +140,7 @@ Each row links to the current assessment, evidence and earlier grades. **Provisi
 | 94 | [Honors College and Residences South](modular/buildings/massing_honors_college_and_residences_south_c663781.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/94/efd7bf531b94/README.md) · provisional |
 | 95 | [Baptist Student Foundation](modular/buildings/baptist_student_foundation_c3d8114.blend) | Tobin | [8.7/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-95) · provisional |
 | 96 | [Honors College and Residences North](modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend) | Tobin | [9.2/10 ext · 7.8/10 int](audit/campus_photo_review/README.md#rank-96) · provisional |
-| 97 | [Cary Quadrangle South (CQS)](modular/buildings/cary_quadrangle_south_cqs_7ee2283.blend) | Tobin | [9.0/10 ext · 7.5/10 int](audit/campus_photo_review/README.md#rank-97) · provisional |
+| 97 | [Cary Quadrangle South (CQS)](modular/buildings/cary_quadrangle_south_cqs_7ee2283.blend) | Tobin | [9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/97/6579c5e8eaac/README.md) · provisional |
 | 98 | [Acacia](modular/buildings/massing_house_301841251_8a9a05b.blend) | Tobin | [8.2/10 ext · 8.4/10 int](audit/campus_photo_review/README.md#rank-98) · provisional |
 | 99 | [Pi Beta Phi](modular/buildings/house_301838781_891384f.blend) | Tobin | [9.0/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-99) · provisional |
 | 100 | [Our Saviour Lutheran Church](modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend) | Tobin | [9.4/10 ext · 8.8/10 int](audit/campus_photo_review/README.md#rank-100) · provisional |

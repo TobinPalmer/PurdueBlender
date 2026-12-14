@@ -20,3 +20,9 @@ Evidence · [1](../../../../../research/second_pass/buildings/bell_tower/sources
 Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 1177 meshes and 34,247 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
 
 SHA-256 `b0969519282d72e9a8386ab6d37c490146d056a0f3547d3ca8fca8347d6facad`
+
+## Orthographic inspection
+
+[Four elevations and horizontal section](section.jpg) · [Camera poses and clipping plane](sections.json)
+
+The dark outlines trace the section cut. Workbench colors distinguish materials. Use the perspective views to judge finishes.

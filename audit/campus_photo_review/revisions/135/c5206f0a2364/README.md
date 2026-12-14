@@ -20,3 +20,9 @@ Evidence · [1](../../../../../audit/france_a_c_rdova_recreational_sports_center
 Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 29 meshes and 50,588 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
 
 SHA-256 `c5206f0a2364bb0263ccd1109d227808291e774473be4e4a8c6d88edca66640f`
+
+## Orthographic inspection
+
+[Four elevations and horizontal section](section.jpg) · [Camera poses and clipping plane](sections.json)
+
+The dark outlines trace the section cut. Workbench colors distinguish materials. Use the perspective views to judge finishes.

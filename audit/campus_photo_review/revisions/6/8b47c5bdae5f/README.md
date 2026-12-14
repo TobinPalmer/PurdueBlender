@@ -20,3 +20,9 @@ Evidence · [1](../../../../../research/second_pass/buildings/hovde_hall/sources
 Reopened in Blender 5.3.1 with scripts disabled. The exported collection contains 402 meshes and 83,229 faces. Mesh validation on copies reported no repairs. No unpacked file images or linked libraries were found. The inspection covers selected views and does not establish independent acceptance.
 
 SHA-256 `8b47c5bdae5f99ab2f7ad0d05ef91f175b41a87483947421d07dba29c2708430`
+
+## Orthographic inspection
+
+[Four elevations and horizontal section](section.jpg) · [Camera poses and clipping plane](sections.json)
+
+The dark outlines trace the section cut. Workbench colors distinguish materials. Use the perspective views to judge finishes.
