@@ -56,7 +56,7 @@ Each row links to the current assessment, evidence and earlier grades. **Provisi
 | 10 | [Lambertus Hall](modular/buildings/lambertus_hall.blend) | Rossen | [8.9/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-10) · provisional |
 | 11 | [Beering Hall](modular/buildings/beering_hall.blend) | Tobin | [9.2/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-11) · provisional |
 | 12 | [Materials Science and Electrical Engineering](modular/buildings/materials_science_and_electrical_engineering_msee.blend) | Rossen | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-12) · provisional |
-| 13 | [Purdue Memorial Union](modular/buildings/purdue_memorial_union.blend) | Tobin | [8.8/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-13) · provisional |
+| 13 | [Purdue Memorial Union](modular/buildings/purdue_memorial_union.blend) | Tobin | [9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/13/af83a897873c/README.md) · provisional |
 | 14 | [Forney Hall of Chemical Engineering](modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend) | Rossen | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/14/155f34b32cd2/README.md) · provisional |
 | 15 | [Dudley Hall](modular/buildings/dudley_hall.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-15) · provisional |
 | 16 | [Stewart Center](modular/buildings/stewart_center.blend) | Rossen | [8.6/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-16) · provisional |

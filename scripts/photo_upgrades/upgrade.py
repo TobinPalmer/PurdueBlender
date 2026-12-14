@@ -36,7 +36,7 @@ def frame(x=0, y=0, angle=0):
     pose = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(math.radians(angle), 4, 'Z')
 
 
-def box(x, y, z, w, d, h, color, angle=0, radius=0):
+def box(x, y, z, w, d, h, color, angle=0, radius=0, tilt=0):
     if color not in slots:
         key = "Campus finish " + color
         m = bpy.data.materials.get(key) or bpy.data.materials.new(key)
@@ -50,6 +50,8 @@ def box(x, y, z, w, d, h, color, angle=0, radius=0):
         slots[color] = len(mesh.materials)
         mesh.materials.append(m)
     matrix = pose @ Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(angle), 4, 'Z')
+    if tilt:
+        matrix @= Matrix.Rotation(math.radians(tilt), 4, "Y")
     verts = bmesh.ops.create_cube(bm, size=1, matrix=matrix @ Matrix.Diagonal((w, d, h, 1)))["verts"]
     for v in verts:
         for f in v.link_faces:
@@ -561,6 +563,42 @@ elif rank == "3":
         box(-2.47,-.21,z,.114,.43,.045,"steel",39.35)
         for j in (-1,1):
             box(-2.47-.116*j,-.21+.14*j,z,.12,.026,.084,"coal",39.35)
+elif rank == "13":
+    frame()
+    # Limestone drip edges and panel reveals at the twin entrance piers.
+    for x in (10.5,17.8):
+        for z,w in ((9.36,1.99),(12.9,1.96),(13.01,1.84)):
+            box(x,-43.992,z,w,.18,.092,"cream",radius=.018)
+        for dx in (-.54,.54):
+            box(x+dx,-43.79,10.84,.085,.08,2.85,"cream",radius=.015)
+    # Leaded fanlight. Fit each small lozenge inside the elliptical opening.
+    palette.update(cobalt="244891",ruby="9c253b",jade="247673")
+    for j in range(-15,16):
+        for k in range(8):
+            x=j*.128
+            z=2.28+k*.136
+            if (abs(x)+.064)**2/2.08**2 + ((z-2.17+.07)/1.21)**2>1:
+                continue
+            for y,side in ((-20.342,-1),(-20.258,1)):
+                box(14.15+x,y,z,.084,.011,.084,"coal",tilt=45)
+                tone=("cobalt","ruby","gold","jade","cobalt")[(abs(j)+k*2)%5]
+                box(14.15+x,y+.008*side,z,.061,.009,.061,tone)
+    for x in (-19.75,-12.75,-6.25,.25):
+        box(x,-18.6,7.69,1.08,.86,.23,"walnut",radius=.035)
+        box(x,-18.6,7.55,.97,.76,.09,"paper")
+        for j in (-1,0,1):
+            box(x+.24*j,-18.6,7.498,.014,.78,.018,"steel")
+        for sign in (-1,1):
+            y=-18.6+sign*2.44
+            box(x,y,5.42,5.66,.24,3.06,"oak",radius=.026)
+            for z in (4.05,4.81,6.53,6.91):
+                box(x,y-.13*sign,z,5.72,.14,.105,"walnut",radius=.018)
+            for j in range(-2,3):
+                a=x+j*1.08
+                box(a,y-.13*sign,5.67,1.01,.04,1.54,"navy")
+                for n in range(3):
+                    box(a+.27*(n-1),y-.16*sign,5.74,.19,.025,.27,("paper","gold","cream")[(n+j)%3])
+                box(a,y-.16*sign,6.22,.57,.025,.055,"gold")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

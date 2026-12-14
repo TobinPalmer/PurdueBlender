@@ -248,21 +248,28 @@
   "modular/buildings/purdue_memorial_union.blend": {
     "rank": 13,
     "name": "Purdue Memorial Union",
-    "asset_sha256": "f70e762d74659e10b90cb9e8cd413b1abb50e18377ddd315211859da9cd70861",
-    "exterior": 8.8,
-    "interior": 8.2,
+    "asset_sha256": "af83a897873cbf490a830b55ebd5ef90319077f1fa7af101d3142944c8ae4b12",
+    "exterior": 9.0,
+    "interior": 9.0,
     "status": "provisional",
-    "finding": "Complex roof and arched hall read well. Stained glass and the vaulted passage need closer matching.",
+    "finding": "The south entrance now has projecting drip courses and vertical reveals at both piers. The frontal comparison captures the stone arch, recessed glazing and parapet grid. The north view checks repeated arched ballroom windows. Added oak cases, inset display fields and boxed ceiling lights along the vaulted route. The fanlight now has two-sided leaded lozenges in blue, green, red and gold. The hall view also shows the chandeliers, flags, model case and gallery. The fanlight uses an interpreted motif. It does not reproduce the narrative scenes in the historic photographed windows. Display contents and lounge furnishings are simplified.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/purdue_memorial_union/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/purdue_memorial_union/)",
     "views": [
-      "finished_buildings/purdue_memorial_union/"
+      "audit/campus_photo_review/revisions/13/af83a897873c/views_1.jpg",
+      "audit/campus_photo_review/revisions/13/af83a897873c/views_2.jpg"
     ],
     "references": [
       "audit/purdue_memorial_union/second_pass/sources/purdue_visit-hero.jpg",
       "audit/purdue_memorial_union/second_pass/sources/commons_purdue_memorial_hall_stained_glass.jpg",
       "audit/purdue_memorial_union/second_pass/sources/purdue_20230425_WorkshopPurdue_38.jpg",
-      "audit/purdue_memorial_union/second_pass/sources/commons_purdue_university_west_lafayette_indiana_estados_unidos_2012-10-15_dd_04.jpg"
-    ]
+      "audit/purdue_memorial_union/second_pass/sources/commons_purdue_university_west_lafayette_indiana_estados_unidos_2012-10-15_dd_04.jpg",
+      "audit/purdue_memorial_union/second_pass/sources/commons_purdue_university_west_lafayette_indiana_estados_unidos_2012-10-15_dd_03.jpg",
+      "audit/purdue_memorial_union/second_pass/sources/workshop_workshoppurdue_24.jpg",
+      "audit/purdue_memorial_union/second_pass/sources/workshop_workshoppurdue_30-scaled-e1661792201753.jpg",
+      "research/second_pass/buildings/purdue_memorial_union/sources/rocktour_entrance.jpg",
+      "research/second_pass/buildings/purdue_memorial_union/sources/workshop_front.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/13/af83a897873c/README.md"
   },
   "modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend": {
     "rank": 14,
