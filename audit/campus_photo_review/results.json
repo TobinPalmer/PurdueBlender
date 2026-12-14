@@ -4615,19 +4615,48 @@
   "modular/buildings/beta_theta_pi_fid826.blend": {
     "rank": 178,
     "name": "Beta Theta Pi",
-    "asset_sha256": "d69c4a27a62e6e1a95b2817221bdbeeba80f64eb2ed2c9c4c0f25bbed7223551",
-    "exterior": 8.4,
-    "interior": 8.3,
+    "asset_sha256": "b4cbbddc0ea8e845b90b897af6ce7343445106cf321d8d07404860df93f893b7",
+    "exterior": 8.8,
+    "interior": 9.0,
     "status": "official",
-    "finding": "Aerial roof comparison supports the mass. Portal detailing and lounge finishes need direct street and room evidence.",
+    "finding": "Chapter House 15 shows the gabled brick frontage, a pale stair bay with staggered lights and a dark arched entrance. The new west view shows the narrow strips beside the existing stair glazing, a low hedge, and revised window divisions. The tower is still too regular, the main gable has an arched instead of a rectangular attic opening, and the masonry bands are more prominent than in the photo. Chapter House 17 and 4 show the balcony, paired levels of arches and chandeliers. The revised hall opens the upper floor, adds railings and restores a view across both levels. Chapter House 10 and 3 support round dining tables, dark chairs and a tiled border. The upper gallery is straight instead of angled and the fireplace remains on the side wall. The extent of the gallery is inferred from the photographs. The added narrow stair lights use dark surface panels. Chapter House 14 shows a strapped door but the location of that opening relative to the main portal is uncertain. Bedroom locations beyond the gallery need plan evidence.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/beta_theta_pi_fid826/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/beta_theta_pi_fid826/)",
     "views": [
-      "finished_buildings/beta_theta_pi_fid826/"
+      "audit/campus_photo_review/revisions/178/b4cbbddc0ea8/views_1.jpg",
+      "audit/campus_photo_review/revisions/178/b4cbbddc0ea8/views_2.jpg",
+      "audit/campus_photo_review/revisions/178/b4cbbddc0ea8/views_3.jpg",
+      "audit/campus_photo_review/revisions/178/b4cbbddc0ea8/views_4.jpg",
+      "audit/campus_photo_review/revisions/178/b4cbbddc0ea8/views_5.jpg",
+      "audit/campus_photo_review/revisions/178/b4cbbddc0ea8/views_6.jpg",
+      "audit/campus_photo_review/revisions/178/b4cbbddc0ea8/views_7.jpg",
+      "audit/campus_photo_review/revisions/178/b4cbbddc0ea8/section.jpg"
     ],
     "references": [
       "audit/beta_theta_pi_fid826/second_pass/sources/aerial_vs_r03_comparison.png",
-      "audit/beta_theta_pi_fid826/second_pass/sources/esri_world_imagery_z20_aerial.png"
-    ]
+      "audit/beta_theta_pi_fid826/second_pass/sources/esri_world_imagery_z20_aerial.png",
+      "https://purduebeta.com/",
+      "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-20.jpg",
+      "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-19.jpg",
+      "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-18.jpg",
+      "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-17.jpg",
+      "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-16.jpg",
+      "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-15.jpg",
+      "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-14.jpg",
+      "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-13.jpg",
+      "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-12.jpg",
+      "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-11.jpg",
+      "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-10.jpg",
+      "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-9.jpg",
+      "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-8.jpg",
+      "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-7.jpg",
+      "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-6.jpg",
+      "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-5.jpg",
+      "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-4.jpg",
+      "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-3.jpg",
+      "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-2.jpg",
+      "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-1.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/178/b4cbbddc0ea8/README.md"
   },
   "modular/buildings/massing_purdue_football_performance_complex_f106c29.blend": {
     "rank": 179,

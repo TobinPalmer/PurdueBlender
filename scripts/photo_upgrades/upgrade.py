@@ -5998,6 +5998,147 @@ elif rank=="150":
         box(5.104,y,4.787,.045,.048,1.591,"oak")
     for j in range(5):
         box(5.113,-4.376,4.203+.287*j,.055,.49,.044,"oak")
+elif rank=="178":
+    frame(808.0693,-414.8311,-19.3596)
+    palette.update(railing="432a23",honey="985629",plaster="e3c798",bronze="493629",satin="faf2d2")
+    # Replace the enclosed room over the front half of the great room with
+    # an open gallery. Preserve the two rooms behind it and the stair hall.
+    if not already_revised:
+        for key in ("Int_Structure","Int_Furnishings"):
+            ob=bpy.data.objects[key]
+            edit=bmesh.new()
+            edit.from_mesh(ob.data)
+            inv=pose.inverted()@ob.matrix_world
+            gone=[]
+            pool=set(edit.verts)
+            while pool:
+                part=[pool.pop()]
+                for u in part:
+                    for edge in u.link_edges:
+                        a=edge.other_vert(u)
+                        if a in pool:
+                            pool.remove(a)
+                            part.append(a)
+                pts=[inv@v.co for v in part]
+                x,y,z=sum(pts,Vector())/len(pts)
+                lo=min(p.y for p in pts)
+                hi=max(p.y for p in pts)
+                if key=="Int_Structure":
+                    remove=(3.419<z<3.721 and lo<1 and hi>9) or (3.72<z<6.48 and 4.66<y<4.83)
+                else:
+                    remove=(.1<x<7.82 and 0<y<4.855 and 3.713<z<6.48)
+                    remove|=0<x<8 and 0<y<4.17 and 3.25<z<3.42
+                    remove|=3.31<x<4.6 and 2.36<y<3.54 and 2.63<z<3.42
+                    remove|=.44<x<6.15 and 13.25<y<22.66 and .436<z<2.38
+                    if .46<z<1.28 and 3.51<y<6.18:
+                        dx=-.692 if 1.99<x<3.053 else (-.615 if 3.99<x<5.462 else 0)
+                        if dx:
+                            shift=inv.inverted().to_3x3()@Vector((dx,0,0))
+                            for v in part:v.co+=shift
+                if remove:gone.extend(part)
+            bmesh.ops.delete(edit,geom=gone,context="VERTS")
+            edit.to_mesh(ob.data)
+            edit.free()
+    # Gallery floor, three plaster arcade openings and turned rail.
+    box(4.067,7.846,3.57,7.281,6.308,.3,"cream")
+    box(4.067,4.434,3.57,7.281,.517,.3,"oak")
+    for j in range(4):
+        x=.527+2.35*j
+        if j<3:
+            box(x,4.586,1.932,.311,.444,2.976,"plaster")
+            box(x,4.586,.596,.393,.499,.305,"railing")
+        else:
+            box(x,4.586,3.071,.311,.444,.698,"plaster")
+        box(x,4.586,2.791,.403,.509,.142,"cream")
+        box(x,4.62,5.1,.272,.357,2.76,"plaster")
+    for j in range(3):
+        x=1.702+j*2.35
+        for k in range(43):
+            t=(k-21)/21
+            h=.127+.517*(1-math.sqrt(max(0,1-t*t)))
+            for z in (3.424,6.479):
+                box(x+t*1.027,4.587,z-h/2,.05,.407,h,"plaster")
+        for k in range(10):
+            xx=x-.989+.219*k
+            box(xx,4.213,4.177,.043,.051,.879,"railing")
+            for z in (3.957,4.382):
+                box(xx,4.213,z,.082,.081,.121,"honey",radius=.023)
+    for z in (3.426,3.717,4.648):
+        box(4.06,4.213,z,7.308,.134,.092,"railing")
+    for j in range(4):
+        box(.527+j*2.35,4.213,4.222,.135,.134,1.036,"railing")
+    # Panelled ceiling, pendant fixtures and warm plaster above the hearth.
+    for j in range(5):
+        box(.837+j*1.597,2.485,6.429,.083,4.061,.094,"cream")
+    for y in (.821,2.413,4.024):
+        box(4.056,y,6.429,7.161,.079,.094,"cream")
+    for x in (2.084,5.931):
+        box(x,2.397,5.693,.039,.039,1.597,"bronze")
+        box(x,2.397,4.9,.195,.195,.394,"gold",radius=.073)
+        for j in range(8):
+            a=math.pi*j/4
+            u,v=math.cos(a),math.sin(a)
+            box(x+.24*u,2.397+.24*v,4.856,.505,.044,.048,"bronze",j*45)
+            box(x+.462*u,2.397+.462*v,4.951,.065,.065,.219,"gold")
+            box(x+.462*u,2.397+.462*v,5.117,.099,.099,.183,"satin",radius=.049)
+    wax=mesh.materials[slots["satin"]].node_tree.nodes.get("Principled BSDF")
+    wax.inputs["Emission Color"].default_value=(1,.681,.348,1)
+    wax.inputs["Emission Strength"].default_value=6.3
+    # Narrow oak planks and pairs of iron straps in the stone entry.
+    for j in range(14):
+        y=9.713+j*.128
+        box(.235+(y-10.54)*.0127,y,1.283,.016,.124,1.681,"honey")
+    for side in (-1,1):
+        for z in (.89,1.834):
+            box(.21,10.544+side*.517,z,.042,.708,.064,"bronze")
+            for j in range(5):
+                box(.181,10.544+side*(.238+.14*j),z,.029,.031,.031,"gold")
+        box(.172,10.544+side*.102,1.394,.046,.039,.265,"bronze")
+        for z in (1.284,1.504):
+            box(.207,10.544+side*.102,z,.071,.037,.037,"bronze")
+    # Round tables, dark stacking chairs and a checkerboard tile border.
+    for i in range(12):
+        for j in range(18):
+            box(.574+i*.493,13.624+j*.493,.443,.491,.491,.012,
+                "bronze" if (i+j)%2 and (i in (0,11) or j in (0,17)) else "cream")
+    for x in (1.813,4.786):
+        for y in (14.934,17.811,20.688):
+            for z,r,h,c in ((1.18,.792,.077,"oak"),(1.123,.794,.041,"coal"),(.784,.068,.669,"coal"),(.471,.347,.044,"coal")):
+                verts=bmesh.ops.create_cone(bm,cap_ends=True,cap_tris=False,segments=36,radius1=r,radius2=r,depth=h,matrix=pose@Matrix.Translation((x,y,z)))['verts']
+                for v in verts:
+                    for f in v.link_faces:f.material_index=finish_slot(c)
+            for k in range(6):
+                a=k*60
+                u,v=math.cos(math.radians(a)),math.sin(math.radians(a))
+                box(x+u,y+v,.902,.449,.474,.078,"coal",a,radius=.033)
+                box(x+1.211*u,y+1.211*v,1.176,.066,.465,.393,"coal",a,radius=.031)
+                for side in (-1,1):
+                    for r in (.828,1.181):
+                        box(x+r*u-side*.18*v,y+r*v+side*.18*u,.664,.031,.031,.438,"steel",a)
+                    box(x+1.201*u-side*.18*v,y+1.201*v+side*.18*u,.962,.036,.034,.173,"steel",a)
+    # The pale stair bay has narrow outer lights staggered either side
+    # of the center openings. Keep the existing center glazing clear.
+    palette.update(lead="404342",putty="e7ddc4",leaf="42593a")
+    for side in (-1,1):
+        y=16.10+side*1.048
+        for base in (1.51,4.082,6.654):
+            box(-5.473,y,base+1.07,.057,.519,2.14,"lead")
+            for s in (-1,1):
+                box(-5.532,y+s*.292,base+1.07,.107,.068,2.268,"putty")
+            for j in range(7):
+                box(-5.517,y,base+.357*j,.048,.534,.035,"putty")
+            box(-5.518,y,base+1.07,.045,.024,2.139,"putty")
+        box(-5.574,y,1.421,.274,.737,.131,"plaster")
+    for base,h in ((1.11,2.011),(4.41,1.873),(7.411,1.71)):
+        for side in (-1,1):
+            box(-5.405,16.1+side*.196,base+h*.424,.042,.041,h*.848,"putty")
+    for j in range(8):
+        box(-6.052,14.758+j*.381,.524,.802,.513,1.026,"leaf",4*j,radius=.165)
+    for y,x in ((19.441,-8.124),(21.787,-7.987)):
+        for z,h in ((2.02,1.506),(5.25,1.35),(8.18,1.192)):
+            if z<3 and y>21:continue
+            for dy in (-.424,-.215,.215,.424):
+                box(x,y+dy,z,.042,.025,h,"putty")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
