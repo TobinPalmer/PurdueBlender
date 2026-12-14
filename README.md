@@ -79,7 +79,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 16 | [Stewart Center](modular/buildings/stewart_center.blend) | Rossen | [9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/16/67fc8054a1fc/README.md) · official |
 | 17 | [Armory](modular/buildings/armory.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/17/066fe8d29ded/README.md) · official |
 | 18 | [Neil Armstrong Hall](modular/buildings/neil_armstrong_hall.blend) | Rossen | [9.0/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/18/bf6a94d78b4a/README.md) · official |
-| 19 | [Stone Hall (STON)](modular/buildings/stone_hall_ston_d3f479a.blend) | Tobin | [8.6/10 ext · 8.2/10 int](audit/campus_photo_review/README.md#rank-19) · official |
+| 19 | [Stone Hall (STON)](modular/buildings/stone_hall_ston_d3f479a.blend) | Tobin | [9.1/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/19/d91d1dca00d0/README.md) · official |
 | 20 | [Knoy Hall](modular/buildings/knoy_hall.blend) | Rossen | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/20/53de42aeb24d/README.md) · official |
 | 21 | [Hall of Data Science and AI](modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend) | Tobin | [8.9/10 ext · 8.3/10 int](audit/campus_photo_review/README.md#rank-21) · official |
 | 22 | [American Railway Building](modular/buildings/american_railway_building.blend) | Rossen | [9.0/10 ext · 8.8/10 int](audit/campus_photo_review/README.md#rank-22) · official |

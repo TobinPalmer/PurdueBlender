@@ -4595,6 +4595,50 @@ elif rank=="199":
     links.new(coords.outputs["Object"],noise.inputs["Vector"])
     links.new(noise.outputs["Fac"],ramp.inputs[0])
     links.new(ramp.outputs[0],nodes.get("Principled BSDF").inputs["Base Color"])
+elif rank=="19":
+    frame(-170.251278,-332.801721,1.2455)
+    # Double pull bars and kick plates at the south portal.
+    for side in (-1,1):
+        x=36.2+side*.51
+        box(x,.153,2.064,.943,.062,.071,"steel",radius=.012)
+        box(x,.153,1.262,.97,.061,.216,"steel")
+        for dx in (-.372,.372):
+            box(x+dx,.102,2.064,.034,.106,.034,"coal")
+        box(x,.044,2.064,.79,.033,.035,"steel",radius=.013)
+    # Display rack and book stacks near the long reading-room window wall.
+    for x in (14.2,23.4):
+        journal(x-.53,3.18,1.892,"navy",11)
+        journal(x-.53,3.18,1.924,"teal",-4)
+        journal(x+.67,2.86,1.892,"rust",-6)
+    for x in (16.23,21.78,25.44):
+        for j in range(5):
+            box(x+j*.063,.61,1.985,.057,.201,.266,
+                ("teal","rust","gold","navy","moss")[j])
+            box(x+j*.063,.714,1.916,.047,.009,.035,"paper")
+    box(27.64,5.6,2.139,.812,.366,.394,"walnut")
+    for j in range(3):
+        for k in range(4):
+            box(27.334+k*.201,5.791+j*.027,2.237-j*.087,.187,.016,.181,
+                ("rust","navy","gold","teal")[(j+k)%4])
+            box(27.334+k*.201,5.802+j*.027,2.302-j*.087,.133,.006,.023,"paper")
+    # PCRC equipment inventory: compact food scales and mixers on stainless islands.
+    for y in (29.8,33.6):
+        box(31.42,y,2.141,.39,.42,.098,"coal",radius=.02)
+        box(31.42,y-.048,2.202,.345,.061,.028,"steel")
+        box(31.42,y+.022,2.223,.323,.313,.045,"steel",radius=.012)
+        box(31.42,y-.166,2.194,.157,.049,.013,"sky")
+        for k in range(3):
+            box(31.534+k*.028,y-.166,2.195,.019,.025,.013,"cream")
+        box(32.38,y,2.13,.327,.417,.076,"navy",radius=.026)
+        box(32.38,y+.139,2.326,.182,.123,.349,"navy",radius=.046)
+        box(32.38,y,2.519,.22,.445,.13,"navy",radius=.043)
+        box(32.38,y-.072,2.381,.023,.023,.152,"steel")
+        slot=finish_slot("steel")
+        for vert in bmesh.ops.create_cone(bm,cap_ends=False,segments=36,radius1=.084,radius2=.144,
+                    depth=.171,matrix=pose @ Matrix.Translation((32.38,y-.074,2.254)))["verts"]:
+            for face in vert.link_faces:
+                face.material_index=slot
+        journal(34.974,y,2.092,"teal",5)
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)
