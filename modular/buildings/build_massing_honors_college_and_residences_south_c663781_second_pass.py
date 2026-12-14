@@ -10,7 +10,7 @@ STRICT MANIFEST CONTRACT:
 import os, sys
 import bpy
 
-ROOT_WIN = r"C:\Users\Tobin\Documents\Blender\PurdueMap"
+ROOT_WIN = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 SCRIPTS_DIR = os.path.join(ROOT_WIN, "audit", "massing_honors_college_and_residences_south_c663781", "second_pass", "scripts")
 OUT_BLEND = os.path.join(ROOT_WIN, "modular", "buildings", "massing_honors_college_and_residences_south_c663781.blend")
 if SCRIPTS_DIR not in sys.path:
@@ -85,15 +85,15 @@ def main():
         ("HCRS_Light_L1_LobbyS",     -2.0,  34.5, 3.85, 6.0, 4.0, 520, (1.0, 0.96, 0.89)),
         ("HCRS_Light_L1_ReadingW",   -7.5,  24.5, 3.85, 5.5, 5.5, 580, (1.0, 0.92, 0.80)),
         ("HCRS_Light_L1_ReadingE",    3.2,  24.5, 3.85, 5.5, 5.5, 520, (1.0, 0.95, 0.88)),
-        ("HCRS_Light_L1_ForumS",      0.0,   6.5, 3.85, 6.0, 4.5, 460, (0.98, 0.98, 1.0)),
-        ("HCRS_Light_L1_ForumN",      0.0,  13.2, 3.85, 6.0, 4.5, 460, (0.98, 0.98, 1.0)),
+        ("HCRS_Light_L1_StudyS",      0.0,   6.5, 3.85, 6.0, 4.5, 460, (0.98, 0.98, 1.0)),
+        ("HCRS_Light_L1_StudyN",      0.0,  13.2, 3.85, 6.0, 4.5, 460, (0.98, 0.98, 1.0)),
         ("HCRS_Light_L1_Restroom",    9.8,   4.8, 3.85, 3.2, 4.2, 360, (0.98, 0.99, 1.0)),
         ("HCRS_Light_L1_Seminar",    -2.8,  -8.8, 3.85, 5.5, 7.5, 520, (0.99, 0.98, 0.95)),
         ("HCRS_Light_L1_Collab",      6.8,  -7.5, 3.85, 5.0, 7.5, 520, (0.98, 0.98, 1.0)),
         ("HCRS_Light_L1_STEAM",      -2.8, -24.5, 3.85, 5.5, 6.5, 480, (0.98, 0.98, 1.0)),
         ("HCRS_Light_L1_Faculty",     7.2, -24.5, 3.85, 5.5, 6.5, 460, (1.0, 0.96, 0.90)),
-        ("HCRS_Light_L1_GreatHallS",  2.4, -40.0, 3.85, 6.5, 5.5, 580, (1.0, 0.95, 0.88)),
-        ("HCRS_Light_L1_GreatHallN",  2.4, -34.2, 3.85, 6.5, 4.5, 540, (1.0, 0.95, 0.88)),
+        ("HCRS_Light_L1_ClassroomS",  2.4, -40.0, 3.85, 6.5, 5.5, 580, (1.0, 0.95, 0.88)),
+        ("HCRS_Light_L1_ClassroomN",  2.4, -34.2, 3.85, 6.5, 4.5, 540, (1.0, 0.95, 0.88)),
         # Floor 2 Showcase Residential Pods & Glazed Lounges
         ("HCRS_Light_L2_MWLounge",   -4.5,  -2.0, 7.25, 5.5, 4.5, 480, (1.0, 0.96, 0.90)),
         ("HCRS_Light_L2_SWLounge",   -4.5, -29.2, 7.25, 5.5, 4.5, 420, (1.0, 0.96, 0.90)),

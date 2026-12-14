@@ -2,7 +2,7 @@
 import os, math
 import bpy, bmesh
 
-ROOT_WIN = r"C:\Users\Tobin\Documents\Blender\PurdueMap"
+ROOT_WIN = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 TEX_DIR = os.path.join(ROOT_WIN, "audit", "massing_honors_college_and_residences_south_c663781", "second_pass", "textures")
 
 # Authoritative HCRS WORLD campus frame (exact GIS FID 905 center & 0.346 deg CCW building azimuth!)

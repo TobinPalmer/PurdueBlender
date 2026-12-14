@@ -137,7 +137,7 @@ Each row links to the current assessment, evidence and earlier grades. **Provisi
 | 91 | [Black Cultural Center](modular/buildings/black_cultural_center.blend) | Tobin | [9.2/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-91) · provisional |
 | 92 | [Kappa Kappa Gamma](modular/buildings/massing_house_301840871_5d1bc06.blend) | Tobin | [8.8/10 ext · 7.8/10 int](audit/campus_photo_review/README.md#rank-92) · provisional |
 | 93 | [Ward L. Lambert Fieldhouse and Gymnasium](modular/buildings/lambert_fieldhouse.blend) | Tobin | [8.8/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-93) · provisional |
-| 94 | [Honors College and Residences South](modular/buildings/massing_honors_college_and_residences_south_c663781.blend) | Tobin | [8.9/10 ext · 6.5/10 int](audit/campus_photo_review/README.md#rank-94) · provisional |
+| 94 | [Honors College and Residences South](modular/buildings/massing_honors_college_and_residences_south_c663781.blend) | Tobin | [9.0/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/94/494bc0eb80b2/README.md) · provisional |
 | 95 | [Baptist Student Foundation](modular/buildings/baptist_student_foundation_c3d8114.blend) | Tobin | [8.7/10 ext · 8.0/10 int](audit/campus_photo_review/README.md#rank-95) · provisional |
 | 96 | [Honors College and Residences North](modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend) | Tobin | [9.2/10 ext · 7.8/10 int](audit/campus_photo_review/README.md#rank-96) · provisional |
 | 97 | [Cary Quadrangle South (CQS)](modular/buildings/cary_quadrangle_south_cqs_7ee2283.blend) | Tobin | [9.0/10 ext · 7.5/10 int](audit/campus_photo_review/README.md#rank-97) · provisional |

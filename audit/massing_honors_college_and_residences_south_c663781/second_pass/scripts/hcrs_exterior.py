@@ -1,4 +1,4 @@
-"""Ground-truth 1:1 6-story brick/limestone exterior shell, 3 stacked glass towers, double-stepped pitched slate gable roofs, 18 dormers & parcel-safe site for HCRS (Rank 94)."""
+"""Modeled 6-story brick/limestone exterior shell, 3 stacked glass towers, double-stepped pitched slate gable roofs, 18 dormers & parcel-safe site for HCRS (Rank 94)."""
 import math
 from hcrs_core import (
     Z_L1, Z_L1_C, Z_L2, Z_L3, Z_L4, Z_L5, Z_EAVE, Z_L6, Z_DORMER, Z_NOSE_PK, Z_RIDGE,
@@ -166,7 +166,7 @@ def _add_stacked_glass_tower(mb, u_base, u_proj, va, vb, z_start=0.0, z_top=17.9
         _spandrel_ring(0.0, 0.14)
         mb.add_box(cu0, cu1, va, va + 0.18, 0.145, 3.72, "HCRS_Limestone")
         mb.add_box(cu0, cu1, vb - 0.18, vb, 0.145, 3.72, "HCRS_Limestone")
-        _add_win_u(mb, u_proj, u_proj - out_dir * 0.16, va + 0.185, vb - 0.185, 0.145, 3.72, out_dir, nx=3, nz=2, limestone_trim=False, wrap_in=False)
+        _add_win_u(mb, u_proj, u_proj - out_dir * 0.16, va + 0.185, vb - 0.185, 0.145, 3.72, out_dir, nx=4, nz=2, limestone_trim=False, wrap_in=False)
         _add_win_v(mb, va, va + 0.16, su0, su1, 0.145, 3.72, -1, nx=1, nz=2, limestone_trim=False, wrap_in=False)
         _add_win_v(mb, vb, vb - 0.16, su0, su1, 0.145, 3.72, +1, nx=1, nz=2, limestone_trim=False, wrap_in=False)
         _spandrel_ring(3.725, 4.395)
@@ -180,7 +180,7 @@ def _add_stacked_glass_tower(mb, u_base, u_proj, va, vb, z_start=0.0, z_top=17.9
         zb = zf + 2.74
         mb.add_box(cu0, cu1, va, va + 0.18, zf, zb, "HCRS_Limestone")
         mb.add_box(cu0, cu1, vb - 0.18, vb, zf, zb, "HCRS_Limestone")
-        _add_win_u(mb, u_proj, u_proj - out_dir * 0.16, va + 0.185, vb - 0.185, zf, zb, out_dir, nx=3, nz=2, limestone_trim=False, wrap_in=False)
+        _add_win_u(mb, u_proj, u_proj - out_dir * 0.16, va + 0.185, vb - 0.185, zf, zb, out_dir, nx=4, nz=2, limestone_trim=False, wrap_in=False)
         _add_win_v(mb, va, va + 0.16, su0, su1, zf, zb, -1, nx=1, nz=2, limestone_trim=False, wrap_in=False)
         _add_win_v(mb, vb, vb - 0.16, su0, su1, zf, zb, +1, nx=1, nz=2, limestone_trim=False, wrap_in=False)
         _spandrel_ring(zb + 0.004, zf + 3.315)
