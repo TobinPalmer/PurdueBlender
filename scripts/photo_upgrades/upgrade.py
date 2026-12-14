@@ -3763,6 +3763,61 @@ elif rank=="161":
     for j in range(6):
         box(-58.5+j*.062,-989.54,.921,.054,.222,.282,("teal","navy","rust")[j%3])
         box(-58.5+j*.062,-989.428,.948,.04,.003,.07,"paper")
+elif rank == "230":
+    frame(-618.6960713,2011.708571,29.959974)
+    shell = collection.all_objects["VBS_Exterior_Shell_And_Roof"]
+    # Store 24 has a second display strip in front of the insulated room.
+    # Split the blank brick bay, keeping its lining and interior backing.
+    if not shell.get("northwestern_display"):
+        local = pose.inverted() @ shell.matrix_world
+        back = local.inverted()
+        wall = bmesh.new()
+        wall.from_mesh(shell.data)
+        wall.faces.ensure_lookup_table()
+        block = [wall.faces[i] for i in range(108,114)]
+        assert all(shell.data.materials[f.material_index].name == "VBS_Brick_RedBrown" for f in block)
+        verts = {v for f in block for v in f.verts}
+        assert len(verts) == 8 and all(len(v.link_faces)==3 for v in verts)
+        copy = bmesh.ops.duplicate(wall, geom=list(verts)+block+list({e for f in block for e in f.edges}))
+        for group,lo,hi in ((verts,17.3,19.12),([v for v in copy["geom"] if isinstance(v,bmesh.types.BMVert)],24.88,26.892)):
+            for v in group:
+                p=local@v.co
+                p.x=lo if p.x<22 else hi
+                v.co=back@p
+        for v in wall.verts:
+            p=local@v.co
+            if 12.8<p.x<18.6 and p.y>15.49 and 4.38<p.z<5.6:
+                p.z += (p.z-4.38)*.84
+                v.co=back@p
+        wall.to_mesh(shell.data)
+        wall.free()
+        shell.data.update()
+        assert not shell.data.validate()
+        shell["northwestern_display"]=True
+    for key in ("Tan_SplitFace_CMU","Brick_Soldier_Sill","Clear_Storefront_Glass","DarkBronze_Aluminum","Brick_RedBrown"):
+        slots[key]=len(mesh.materials)
+        mesh.materials.append(bpy.data.materials["VBS_"+key])
+    box(22,17.446,.67,5.76,.28,1.06,"Tan_SplitFace_CMU")
+    box(22,17.453,1.29,5.76,.295,.18,"Brick_Soldier_Sill")
+    box(22,17.446,3.585,5.76,.28,.13,"Brick_RedBrown")
+    box(22,17.318,2.45,5.76,.02,2.14,"coal")
+    for k in range(5):
+        box(19.15+1.425*k,17.49,2.45,.06,.106,2.14,"DarkBronze_Aluminum")
+    for z in (1.41,2.78,3.49):
+        box(22,17.49,z,5.76,.106,.06,"DarkBronze_Aluminum")
+    for k in range(4):
+        x=19.8625+1.425*k
+        for z,h in ((2.095,1.31),(3.135,.65)):
+            box(x,17.465,z,1.365,.018,h,"Clear_Storefront_Glass")
+        box(x,17.38,2.12,1.03,.03,.58,("navy","rust","teal","navy")[k])
+        for j in range(3):
+            box(x,17.398,2.21-.09*j,.72-.11*j,.005,.036,"cream")
+    # Red vending cabinet on the sidewalk return.
+    box(25.54,18.06,1.1,1.01,.88,1.92,"rust",radius=.041)
+    box(25.54,18.51,1.05,.79,.038,1.56,"coal")
+    for k in range(6):
+        box(25.44,18.54,.66+.166*k,.45,.034,.117,("rust","sky","gold")[k%3])
+    box(25.54,18.54,1.746,.64,.03,.103,"paper")
 else:
     raise ValueError(rank)
 bm.to_mesh(mesh)

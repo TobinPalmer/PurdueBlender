@@ -5301,19 +5301,27 @@
   "modular/buildings/massing_village_bottle_shoppe_6a17e23.blend": {
     "rank": 230,
     "name": "Village Bottle Shoppe",
-    "asset_sha256": "41c535032640fbe2f6c2c4722a72b9e2a8095fc54e2f6fb8b355a4589c173529",
-    "exterior": 8.0,
-    "interior": 8.3,
+    "asset_sha256": "cc7512471af8f80feee5728da6a61356f449828faac8cc34f2562cd88430f89a",
+    "exterior": 9.2,
+    "interior": 8.6,
     "status": "official",
-    "finding": "Roof footprint has aerial support. Retail shelves and display counters are developed but shelf layout lacks direct evidence.",
+    "finding": "The operator identifies Store 24 as the Northwestern Avenue branch. The revised front has its second window bank, a taller pediment, the red vending cabinet and the broad signed brick panel. The left glazing is backed by an insulated room. The photographed sill sits higher and the model retains planters. The checkout, narrow stocked aisles, cooler fronts and manager desk read distinctly. The new display backing preserves separation from the cold room. The stockroom racks remain sparsely furnished. The branch photograph establishes the frontage. The interior fixture order and service side are less certain.",
     "previous": "[9.24/10 ext · 9.11/10 int (solo)](audit/grade9/230.md)",
     "views": [
-      "audit/grade9/230.jpg"
+      "audit/campus_photo_review/revisions/230/cc7512471af8/views_1.jpg",
+      "audit/campus_photo_review/revisions/230/cc7512471af8/views_2.jpg",
+      "audit/campus_photo_review/revisions/230/cc7512471af8/views_3.jpg",
+      "audit/campus_photo_review/revisions/230/cc7512471af8/views_4.jpg",
+      "audit/campus_photo_review/revisions/230/cc7512471af8/views_5.jpg",
+      "audit/campus_photo_review/revisions/230/cc7512471af8/section.jpg"
     ],
     "references": [
       "audit/massing_village_bottle_shoppe_6a17e23/second_pass/sources/S01_esri_aerial_z19.png",
-      "audit/massing_village_bottle_shoppe_6a17e23/second_pass/sources/S04_bing_aerial_z20_closeup.png"
-    ]
+      "audit/massing_village_bottle_shoppe_6a17e23/second_pass/sources/S04_bing_aerial_z20_closeup.png",
+      "https://villagebottleshoppe.com/",
+      "https://villagebottleshoppe.com/wp-content/uploads/2025/04/Village-Bottle-Shoppe-Store-24.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/230/cc7512471af8/README.md"
   },
   "modular/buildings/massing_horizon_bank_debc8f2.blend": {
     "rank": 231,
