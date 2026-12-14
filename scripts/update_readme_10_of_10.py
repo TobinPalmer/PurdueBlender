@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""Update the 10/10 building upgrade and master position-verification tables in README.md.
-
-Scans `finished_buildings/<building_id>/` and `audit/<building_id>/second_pass/review_r*/result.json`
-to update:
-  1. `<!-- 10-of-10-progress:start -->` summary table (Tobin / Tobin Mac / Rossen / Total)
-     and the 232-row Building Upgrades table (`<!-- building-upgrades-table:start -->`).
-  2. `<!-- alignment-progress:start -->` summary table (Tobin-only across all 232 buildings)
-     computed live from the `Position status` column of `<!-- alignment-table:start -->`.
-"""
+"""Refresh hash-bound photographic grades and the separate alignment summary."""
 from __future__ import annotations
 
 import argparse
@@ -312,180 +304,97 @@ def replace_marker_block(text: str, marker_name: str, new_block: str) -> str:
     return pattern.sub(new_block, text, count=1)
 
 
-def normalize_owner(owner: str) -> str:
-    o = owner.strip()
-    if o == "Tobin Mac":
-        return "Tobin Mac"
-    if o == "Tobin":
-        return "Tobin"
-    return "Rossen"
+PHOTO_DIR = ROOT / "audit" / "campus_photo_review"
 
 
-def update_upgrades_section(
-    text: str,
-    verified: dict[str, dict],
-    latest_reviews: dict[str, dict] | None = None,
-    git_files: set[str] | None = None,
-    git_dirs: set[str] | None = None,
-) -> tuple[str, dict]:
-    if latest_reviews is None:
-        latest_reviews = find_latest_reviews()
-    if git_files is None or git_dirs is None:
-        git_files, git_dirs = _repo_index()
+def asset_hash(path: Path) -> str:
+    """Read either the checkout's Git LFS pointer or the actual Blender file."""
+    with path.open("rb") as stream:
+        head = stream.read(1024)
+        if head.startswith(b"version https://git-lfs.github.com/spec/v1"):
+            match = re.search(rb"^oid sha256:([a-f0-9]{64})\r?$", head, re.M)
+            return match[1].decode() if match else ""
+        digest = hashlib.sha256(head)
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+        return digest.hexdigest()
 
-    m = re.search(
-        r"<!-- building-upgrades-table:start -->\s*(.*?)\s*<!-- building-upgrades-table:end -->",
-        text,
-        re.S,
-    )
-    if not m:
-        raise RuntimeError("Could not find <!-- building-upgrades-table:start/end --> in README.md")
 
-    table_lines = m.group(1).splitlines()
-    header = "| Rank | Building / asset | Owner | Exterior and interior scores |"
-    index = ROOT / "audit" / "visual_scores" / "assessments.json"
-    assessments = json.loads(index.read_text(encoding="utf-8")) if index.exists() else {}
-    sep = table_lines[1]
-    data_lines = table_lines[2:]
+def review_state(record: dict, digest: str) -> tuple[str, bool]:
+    if not digest or digest != record.get("asset_sha256"):
+        return "stale", False
+    scores = [record.get(key) for key in ("exterior", "interior")]
+    if not all(type(n) in (float, int) and 0 <= n <= 10 for n in scores):
+        return "incomplete", False
+    above = min(scores) > 9
+    if record.get("status") == "independent" and record.get("review"):
+        path = ROOT / record["review"]
+        if path.is_file():
+            review = json.loads(path.read_text(encoding="utf-8"))
+            gates = review.get("gates", {})
+            if (review.get("asset_sha256") == digest and review.get("reviewer")
+                    and review.get("method") == "photo-v1"
+                    and [review.get("exterior_score"), review.get("interior_score")] == scores
+                    and all(gates.get(k) is True for k in
+                            ("identity", "coverage", "reopen", "portability", "discrepancies"))
+                    and review.get("accepted") is True and above):
+                return "verified", True
+    return "provisional", above
 
-    totals = {"Tobin": 0, "Tobin Mac": 0, "Rossen": 0}
-    dones = {"Tobin": 0, "Tobin Mac": 0, "Rossen": 0}
-    graded_in_progress = {"Tobin": 0, "Tobin Mac": 0, "Rossen": 0}
-    updated_rows = []
 
-    for line in data_lines:
-        if not line.startswith("|"):
-            updated_rows.append(line)
-            continue
-        parts = [p.strip() for p in line.strip("|").split("|")]
-        if len(parts) < 4 or not parts[0].isdigit():
-            updated_rows.append(line)
-            continue
-
-        rank_str, asset_cell, owner_raw = parts[0], parts[1], parts[2]
-        prev_status = parts[3] if len(parts) > 3 else ""
-        asset_cell = _resolve_renamed_massing_links(asset_cell, git_files, git_dirs)
-        prev_status = _resolve_renamed_massing_links(prev_status, git_files, git_dirs)
-        owner = normalize_owner(owner_raw)
-        bm = re.search(r"modular/buildings/([^)`]+)\.blend", asset_cell)
-        stem = bm.group(1) if bm else None
-        bid = FILE_STEM_TO_ID.get(stem, stem) if stem else None
-
-        totals[owner] += 1
-
-        assessment = None
-        if stem in assessments:
-            assessment = matching_assessment(stem, assessments[stem], latest_reviews.get(bid))
-        # A verified score belongs to the reviewed file. A documented rebuild
-        # can supersede that file while retaining the old review as evidence.
-        record = assessments.get(stem, {})
-        previous_hash = record.get("previous_sha256")
-        if (
-            assessment
-            and previous_hash
-            and previous_hash != record["sha256"]
-            and (bid not in verified or verified[bid]["review_path"] == record.get("previous_review"))
-        ):
-            graded_in_progress[owner] += 1
-            status_cell = assessment
-        elif bid and bid in verified:
-            info = verified[bid]
-            dones[owner] += 1
-            status_cell = f"**[10.0/10 ext · 10.0/10 int ({info['revision']})]({info['review_path']})**"
-            if info.get("gallery_dir"):
-                status_cell += f" · [Gallery]({info['gallery_dir']})"
-        elif prev_status.startswith("**[10.0/10"):
-            # Preserve an already-verified 10/10 row from origin/master if not materialized locally
-            dones[owner] += 1
-            status_cell = prev_status.split(" · Photo regrade ", 1)[0].replace(
-                "**[10.0/10 (", "**[10.0/10 ext · 10.0/10 int ("
-            )
-        elif assessment:
-            graded_in_progress[owner] += 1
-            status_cell = assessment
-        elif bid == "walc":
-            status_cell = "User-handled (remaining)"
-        elif bid and bid in latest_reviews:
-            graded_in_progress[owner] += 1
-            review = latest_reviews[bid]
-            status_cell = format_latest_review_cell(review)
-            gallery = f"finished_buildings/{bid}"
-            if (gallery in git_dirs or (ROOT / gallery).is_dir()) and all(
-                (review.get(key) or 0) >= 7.0 for key in ("exterior_score", "interior_score")
-            ):
-                status_cell += f" · [Gallery]({gallery}/)"
-        elif stem in assessments and "(solo" in prev_status:
-            status_cell = "Updated asset awaiting review"
-        elif "/10 ext" in prev_status and "/10 int" in prev_status:
-            graded_in_progress[owner] += 1
-            status_cell = prev_status
-        elif bid and detect_in_progress(bid):
-            status_cell = "In progress"
-        elif prev_status == "In progress" or (prev_status.startswith("[") and "](" in prev_status):
-            # Preserve existing graded or in-progress status from partial-clone rows not checked out locally
-            status_cell = prev_status
-        else:
-            status_cell = "Remaining"
-
-        # Keep independent acceptance visible on an unchanged file. Retire
-        # the companion grade when a new independent review replaces it.
-        if (
-            assessment and record.get("photo_regrade")
-            and previous_hash == record["sha256"]
-            and status_cell.startswith("**[10.0/10")
-            and f"]({record['previous_review']})" in status_cell
-        ):
-            status_cell += " · Photo regrade " + assessment.split(" · [Earlier review]", 1)[0]
-
-        updated_rows.append(f"| {rank_str} | {asset_cell} | {owner} | {status_cell} |")
-
-    total_buildings = sum(totals.values())
-    total_done = sum(dones.values())
-    total_rem = total_buildings - total_done
-
-    def pct(d: int, t: int) -> str:
-        return f"{(100.0 * d / t):.1f}%" if t else "0.0%"
-
-    summary_block = "\n".join([
+def update_photo_progress(text: str, git_files: set[str], git_dirs: set[str]) -> tuple[str, dict]:
+    records = json.loads((PHOTO_DIR / "results.json").read_text(encoding="utf-8"))
+    name = "building-upgrades-table"
+    start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+    rows = text.split(start, 1)[1].split(end, 1)[0].strip().splitlines()
+    output = [start, *rows[:2]]
+    counts = {}
+    seen = set()
+    for row in rows[2:]:
+        rank, cell, owner, _ = (s.strip() for s in row.strip("|").split("|"))
+        cell = _resolve_renamed_massing_links(cell, git_files, git_dirs)
+        asset = re.search(r"\]\((modular/buildings/[^)]+\.blend)\)", cell)[1]
+        if asset in seen:
+            raise ValueError(f"Duplicate building {asset}")
+        seen.add(asset)
+        record = records.get(asset)
+        label = "Pending photographic review"
+        above = verified = False
+        if record:
+            path = ROOT / asset
+            digest = asset_hash(path) if path.is_file() else ""
+            status, above = review_state(record, digest)
+            verified = status == "verified"
+            link = record.get("report", f"audit/campus_photo_review/README.md#rank-{record['rank']}")
+            if status in ("stale", "incomplete"):
+                label = f"Pending ({status}) · [Earlier scores]({link})"
+            else:
+                ext, interior = record["exterior"], record["interior"]
+                label = f"[{ext}/10 ext · {interior}/10 int]({link}) · {status}"
+                if verified:
+                    label += f" · [Review]({record['review']})"
+        output.append(f"| {rank} | {cell} | {owner} | {label} |")
+        for group in (owner, "All buildings"):
+            totals = counts.setdefault(group, [0, 0, 0])
+            totals[0] += 1
+            totals[1] += above
+            totals[2] += verified
+    text = replace_marker_block(text, name, "\n".join([*output, end]))
+    total, above, verified = counts["All buildings"]
+    block = [
         "<!-- 10-of-10-progress:start -->",
-        f"**Last updated:** {date.today().isoformat()} — **{total_done} / {total_buildings} buildings verified 10/10 ({total_rem} remaining).** "
-        f"Tobin: **{dones['Tobin']} / {totals['Tobin']}** ({totals['Tobin'] - dones['Tobin']} remaining, incl. user-handled R1 WALC). "
-        f"Tobin Mac: **{dones['Tobin Mac']} / {totals['Tobin Mac']}** ({totals['Tobin Mac'] - dones['Tobin Mac']} remaining). "
-        f"Rossen: **{dones['Rossen']} / {totals['Rossen']}** ({totals['Rossen'] - dones['Rossen']} remaining). "
-        f"Curated galleries: [`finished_buildings/`](finished_buildings/README.md).",
+        f"**{above} of {total}** currently score above 9 on both sides. "
+        f"**{verified} of {total}** have independent acceptance under the photographic method.",
         "",
-        "| Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |",
+        "| Owner | Buildings | Both > 9 | Verified above 9 | Still to verify or improve |",
         "| --- | ---: | ---: | ---: | ---: |",
-        f"| **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | {totals['Tobin']} | **{dones['Tobin']}** | **{totals['Tobin'] - dones['Tobin']}** | {pct(dones['Tobin'], totals['Tobin'])} |",
-        f"| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | {totals['Tobin Mac']} | **{dones['Tobin Mac']}** | **{totals['Tobin Mac'] - dones['Tobin Mac']}** | {pct(dones['Tobin Mac'], totals['Tobin Mac'])} |",
-        f"| **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | {totals['Rossen']} | **{dones['Rossen']}** | **{totals['Rossen'] - dones['Rossen']}** | {pct(dones['Rossen'], totals['Rossen'])} |",
-        f"| **All campus buildings** | **{total_buildings}** | **{total_done}** | **{total_rem}** | **{pct(total_done, total_buildings)}** |",
-        "<!-- 10-of-10-progress:end -->",
-    ])
-
-    new_table_block = "\n".join([
-        "<!-- building-upgrades-table:start -->",
-        header,
-        sep,
-        *updated_rows,
-        "<!-- building-upgrades-table:end -->",
-    ])
-
-    text = replace_marker_block(text, "10-of-10-progress", summary_block)
-    text = replace_marker_block(text, "building-upgrades-table", new_table_block)
-    stats = {
-        "total_buildings": total_buildings,
-        "total_verified_10_of_10": total_done,
-        "total_remaining": total_rem,
-        "tobin_total": totals["Tobin"],
-        "tobin_verified_10_of_10": dones["Tobin"],
-        "tobin_mac_total": totals["Tobin Mac"],
-        "tobin_mac_verified_10_of_10": dones["Tobin Mac"],
-        "rossen_total": totals["Rossen"],
-        "rossen_verified_10_of_10": dones["Rossen"],
-        "graded_in_progress": graded_in_progress,
+    ]
+    for owner, (n, passed, signed) in sorted(counts.items(), key=lambda x: x[0] == "All buildings"):
+        block.append(f"| {owner} | {n} | {passed} | {signed} | {n - signed} |")
+    block.append("<!-- 10-of-10-progress:end -->")
+    return replace_marker_block(text, "10-of-10-progress", "\n".join(block)), {
+        "buildings": total, "both_above_9": above, "verified_above_9": verified,
     }
-    return text, stats
 
 
 def update_alignment_summary(
@@ -556,15 +465,13 @@ def update_alignment_summary(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Update README.md 10/10 and latest-grade building tables.")
+    parser = argparse.ArgumentParser(description="Refresh photographic review progress and alignment tables.")
     parser.add_argument("--dry-run", action="store_true", help="Compute stats and preview changed rows without writing README.md.")
     args = parser.parse_args()
 
     orig_text = README_PATH.read_text(encoding="utf-8")
     git_files, git_dirs = _repo_index()
-    verified = find_verified_10_of_10()
-    latest_reviews = find_latest_reviews()
-    text, upgrade_stats = update_upgrades_section(orig_text, verified, latest_reviews, git_files, git_dirs)
+    text, upgrade_stats = update_photo_progress(orig_text, git_files, git_dirs)
     text, align_stats = update_alignment_summary(text, git_files, git_dirs)
     if args.dry_run:
         orig_lines = orig_text.splitlines()
@@ -573,7 +480,7 @@ def main() -> None:
             if a != b:
                 print(f"- {a}\n+ {b}")
     else:
-        README_PATH.write_text(text, encoding="utf-8")
+        README_PATH.write_bytes(text.encode("utf-8"))
     print(json.dumps({**upgrade_stats, **align_stats}, indent=2))
 
 
