@@ -17,12 +17,12 @@ From a checkout with LFS assets hydrated, run the following with Blender 5.3. Th
 ```sh
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/game/catalog.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/game/check_export.py
-for hall in purdue_memorial_union walc; do
+for hall in purdue_memorial_union walc krannert_building; do
   blender -b --factory-startup --disable-autoexec modular/buildings/$hall.blend --python-exit-code 1 -P scripts/game/check_doors.py
 done
 ```
 
-The Union south entrance and WALC east entrance each have four hinged leaves. The test samples the base mesh against nearby static meshes and the other leaves every two degrees through 80°, then casts three threshold rays per leaf in both end states. It does not simulate a player capsule, evaluated bevels or clearance beyond the immediate doorway.
+The Union south entrance and WALC east entrance each have four hinged leaves. The Krannert north entrance has two. The test samples the base mesh against nearby static meshes and the other leaves every two degrees through 80°, then casts three threshold rays per leaf in both end states. It does not simulate a player capsule, evaluated bevels or clearance beyond the immediate doorway.
 
 ## Basketball
 
@@ -49,3 +49,7 @@ blender -b --factory-startup --disable-autoexec modular/buildings/beering_hall.b
 ## Lawson Hall directories
 
 The two Kurz lobby screens have the `directory` action. Use the tagged display bounds to open a campus map. The screen graphics are placeholders for an in-game UI.
+
+## Krannert lab
+
+The 24 keyboards are individual `use_terminal` targets. Use each ID to launch an in-game computer UI. The chart graphics are static.
