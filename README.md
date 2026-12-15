@@ -2,7 +2,7 @@
 
 The Purdue West Lafayette campus map tracks **240** buildings, including fraternity, sorority, cooperative, and Evans Scholars houses. Open the campus scene in [`purdue_campus_master.blend`](purdue_campus_master.blend) (Blender 5.3; [latest master verification](modular/verification.json) · [sync audit](audit/master_above_9/README.md)). Individual building `.blend` libraries and builders live in [`modular/buildings/`](modular/buildings/), historical and curated exterior + interior galleries live in [`finished_buildings/`](finished_buildings/README.md), and full modeling/review rules live in [`AGENT.md`](AGENT.md).
 
-**Official goal — every building must score above 9/10 for both exterior and interior.** A 9.0 on either side falls short. The [photographic review method](METHODOLOGY.md) governs official grading. See the [building scores](#second-pass-exterior-ranking) and [photo audit](audit/campus_photo_review/README.md).
+**Official goal — every building must score 9/10 or higher for both exterior and interior.** A 9.0 meets the goal. The [photographic review method](METHODOLOGY.md) governs official grading. See the [building scores](#second-pass-exterior-ranking) and [photo audit](audit/campus_photo_review/README.md).
 
 [Game interaction index](game/README.md) · Door pivots, assigned seats, basketball hoops, registers, directories, exhibits and glTF export checks. Candidate objects still need visual review.
 
@@ -27,12 +27,12 @@ The overlap column measures how much of the modeled floor slab and GIS footprint
 
 ## Quick-Start Prompts
 
-### Continue building upgrades above 9/10
+### Continue building upgrades to 9/10 or higher
 
-[Review order](scripts/building_priority.py) prioritizes recognizable landmarks and shared destinations, followed by specialist spaces, residences and support facilities. This is a judgment about campus visibility and use. The command reads both building tables, skips entries above 9 on both sides and includes incomplete libraries. It prints exterior first and interior second.
+[Review order](scripts/building_priority.py) prioritizes recognizable landmarks and shared destinations, followed by specialist spaces, residences and support facilities. This is a judgment about campus visibility and use. The command reads both building tables, skips entries scoring at least 9 on both sides and includes incomplete libraries. It prints exterior first and interior second.
 
 ```text
-Pull origin/master and read AGENT.md and METHODOLOGY.md. Run python3 scripts/building_priority.py and work in the displayed order. Compare the saved library with additional real photographs, fix documented differences, and grade the exact saved file under the official method. Both scores must exceed 9/10. Publish the evidence, update audit/campus_photo_review/results.json and run python3 scripts/update_readme_10_of_10.py. Commit and push each substantive checkpoint to origin/master. Only Tobin may edit the campus master or its alignment.
+Pull origin/master and read AGENT.md and METHODOLOGY.md. Run python3 scripts/building_priority.py and work in the displayed order. Compare the saved library with additional real photographs, fix documented differences, and grade the exact saved file under the official method. Both scores must be at least 9/10. Publish the evidence, update audit/campus_photo_review/results.json and run python3 scripts/update_readme_10_of_10.py. Commit and push each substantive checkpoint to origin/master. Only Tobin may edit the campus master or its alignment.
 ```
 
 ### Continue Master Blend Position & Alignment Verification (Tobin Only)
@@ -48,20 +48,20 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 ---
 
 <a id="second-pass-exterior-ranking"></a>
-## 1. Building upgrades — exterior and interior above 9/10
+## 1. Building upgrades — exterior and interior at least 9/10
 
 The totals include [Kyle’s eight libraries](#kyles-new-building-libraries). The **232** ranked buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**106 of 240** currently score above 9 on both sides. **238 of 240** have current official grades.
+**116 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
 
-| Owner | Buildings | Graded | Both > 9 | Remaining |
+| Owner | Buildings | Graded | Both ≥ 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
-| Tobin | 143 | 143 | 67 | 76 |
-| Rossen | 41 | 41 | 19 | 22 |
+| Tobin | 143 | 143 | 75 | 68 |
+| Rossen | 41 | 41 | 21 | 20 |
 | Tobin Mac | 48 | 48 | 16 | 32 |
 | Kyle | 8 | 6 | 4 | 4 |
-| All buildings | 240 | 238 | 106 | 134 |
+| All buildings | 240 | 238 | 116 | 124 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.

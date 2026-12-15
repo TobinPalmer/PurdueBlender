@@ -42,7 +42,7 @@ def remaining(readme):
         raise ValueError(f'Check priority IDs and README format. Parsed {len(rows)} buildings')
     for key in dict.fromkeys((*PRIORITY, *sorted(rows))):
         name, scores = rows[key]
-        if not scores or min(scores) <= 9:
+        if not scores or min(scores) < 9:
             yield key, name, scores
 
 

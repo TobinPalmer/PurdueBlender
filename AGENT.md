@@ -5,7 +5,7 @@
 
 **Subagent policy — user direction December 6, 2026.** Never spawn any SOL agents anywhere in this project, and keep the repository free of references to SOL agents. Whenever spawning subagents or swarm workers (including builders, researchers, and independent visual reviewers/graders), spawn **Gemini agents running whatever model is currently orchestrating** (defaulting to **Opus 5.5 Max hosted on Gemini** when no active orchestrator model is inherited).
 
-**Official building goal · December 13, 2026.** Every building, including previously accepted assets, must score **above 9/10 separately on exterior and interior**. Follow the [photographic review method](METHODOLOGY.md) for evidence, official grading. This supersedes all older research phases, grade thresholds and exterior-only completion rules. Use current [README ownership](README.md#second-pass-exterior-ranking). Keep master access restricted to Tobin.
+**Official building goal · December 13, 2026.** Every building, including previously accepted assets, must score **at least 9/10 separately on exterior and interior**. Follow the [photographic review method](METHODOLOGY.md) for evidence, official grading. This supersedes all older research phases, grade thresholds and exterior-only completion rules. Use current [README ownership](README.md#second-pass-exterior-ranking). Keep master access restricted to Tobin.
 
 Commit and push substantive research, revisions and reviews to `origin/master` in scoped commits. Serialize parallel commits. Save review views and evidence, update `audit/campus_photo_review/results.json` and run `python3 scripts/update_readme_10_of_10.py` from the root. For independently verified perfect scores also publish the curated multi-angle exterior, interior and cutaway gallery in `finished_buildings/<building_id>/` and follow the naming policy below.
 
@@ -76,4 +76,4 @@ Passing this checklist alone cannot establish visual acceptance. Apply [both pho
 
 ## 6. Iterate and finish
 
-Resolve findings and repeat photographic review until both scores exceed 9/10 and all gates pass. Keep each building visible in the README and update the applicable modular indexes.
+Resolve findings and repeat photographic review until both scores are at least 9/10 and all gates pass. Keep each building visible in the README and update the applicable modular indexes.

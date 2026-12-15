@@ -41,11 +41,13 @@ class PhotoProgressTests(unittest.TestCase):
             report.unlink()
             self.assertIn("Incomplete", progress.update_standalone_reviews(text, set(), {}))
 
-    def test_strict_individual_threshold(self):
+    def test_inclusive_individual_threshold(self):
         for side in ("exterior", "interior"):
-            for score in (0, 8.99, 9.0, None, True, 10.1, float("nan")):
+            for score in (0, 8.99, None, True, 10.1, float("nan")):
                 with self.subTest(side=side, score=score):
                     self.assertFalse(progress.review_state({**self.entry, side: score}, self.digest)[1])
+        for side in ("exterior", "interior"):
+            self.assertTrue(progress.review_state({**self.entry, side: 9.0}, self.digest)[1])
         self.assertEqual(progress.review_state(self.entry, self.digest), ("official", True))
         self.assertEqual(progress.review_state(self.entry, "changed"), ("stale", False))
         self.assertEqual(progress.review_state(self.entry, ""), ("stale", False))

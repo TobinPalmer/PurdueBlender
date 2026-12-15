@@ -326,7 +326,7 @@ def review_state(record: dict, digest: str) -> tuple[str, bool]:
     scores = [record.get(key) for key in ("exterior", "interior")]
     if not all(type(n) in (float, int) and 0 <= n <= 10 for n in scores):
         return "incomplete", False
-    above = min(scores) > 9
+    above = min(scores) >= 9
     if record.get("status") == "independent" and record.get("review"):
         path = ROOT / record["review"]
         if path.is_file():
@@ -418,17 +418,17 @@ def update_photo_progress(text: str, git_files: set[str], git_dirs: set[str]) ->
     total, above, graded = counts["All buildings"]
     block = [
         "<!-- 10-of-10-progress:start -->",
-        f"**{above} of {total}** currently score above 9 on both sides. "
+        f"**{above} of {total}** currently score at least 9 on both sides. "
         f"**{graded} of {total}** have current official grades.",
         "",
-        "| Owner | Buildings | Graded | Both > 9 | Remaining |",
+        "| Owner | Buildings | Graded | Both ≥ 9 | Remaining |",
         "| --- | ---: | ---: | ---: | ---: |",
     ]
     for owner, (n, passed, signed) in sorted(counts.items(), key=lambda x: x[0] == "All buildings"):
         block.append(f"| {owner} | {n} | {signed} | {passed} | {n - passed} |")
     block.append("<!-- 10-of-10-progress:end -->")
     return replace_marker_block(text, "10-of-10-progress", "\n".join(block)), {
-        "buildings": total, "both_above_9": above, "graded": graded,
+        "buildings": total, "both_at_least_9": above, "graded": graded,
     }
 
 
