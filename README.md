@@ -53,15 +53,15 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 The totals include [Kyle’s eight libraries](#kyles-new-building-libraries). The **232** ranked buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**140 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
+**141 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
 
 | Owner | Buildings | Graded | Both ≥ 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
-| Tobin | 143 | 143 | 87 | 56 |
+| Tobin | 143 | 143 | 88 | 55 |
 | Rossen | 41 | 41 | 29 | 12 |
 | Tobin Mac | 48 | 48 | 20 | 28 |
 | Kyle | 8 | 6 | 4 | 4 |
-| All buildings | 240 | 238 | 140 | 100 |
+| All buildings | 240 | 238 | 141 | 99 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -115,7 +115,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 44 | [Ralph & Bettye Bailey Hall (BALY)](modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend) | Rossen | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/44/reception/README.md) · official |
 | 45 | [Krannert Building](modular/buildings/krannert_building.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/45/57539a671a14/README.md) · official |
 | 46 | [Triangle](modular/buildings/massing_triangle_fraternity_8477ad9.blend) | Rossen | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/46/lounge/README.md) · official |
-| 47 | [St. Thomas Aquinas Center](modular/buildings/st_thomas_aquinas_5535390.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/47/glazing/README.md) · official |
+| 47 | [St. Thomas Aquinas Center](modular/buildings/st_thomas_aquinas_5535390.blend) | Tobin | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/47/nave/README.md) · official |
 | 48 | [Native American Educational and Cultural Center](modular/buildings/native_american_educational_and_cultural_center_nacc.blend) | Rossen | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/48/7bf314e1d359/README.md) · official |
 | 49 | [Pi Kappa Phi (Omega)](modular/buildings/pi_kappa_phi_50e4645.blend) | Tobin | [9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/49/lounge/README.md) · official |
 | 50 | [Johnson Hall of Nursing (JNSN)](modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend) | Rossen | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/50/9b2278d4687e/README.md) · official |

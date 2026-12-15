@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "751e8578e16f4661084cd1eb8c8cf9e262583b24a38fece443b4d09749f64d9a",
+  "version": "5.3.1",
+  "collection": "Asset_st_thomas_aquinas_5535390",
+  "objects": 67,
+  "libraries": 0,
+  "bounds": [
+    [
+      -19.84,
+      -34.825,
+      0.0
+    ],
+    [
+      22.9,
+      32.3387,
+      20.1
+    ]
+  ],
+  "invalid_meshes": 0
+}

@@ -42587,8 +42587,27 @@
       "objects": []
     },
     "modular/buildings/st_thomas_aquinas_5535390.blend": {
-      "sha256": "bf63b2662b8b2874622a445a7ce1cb77cee0071dd29cd7f13200b23a9d233459",
+      "sha256": "751e8578e16f4661084cd1eb8c8cf9e262583b24a38fece443b4d09749f64d9a",
       "objects": [
+        {
+          "object": "ST Choir manuals and bench supports",
+          "bounds": [
+            -13.4275,
+            17.48,
+            0.34,
+            -12.8395,
+            18.72,
+            1.562
+          ],
+          "id": "st_thomas_aquinas_5535390/choir/console",
+          "role": "equipment",
+          "action": "inspect",
+          "pivot": [
+            -13.3,
+            18.1,
+            1.1
+          ]
+        },
         {
           "object": "ST_Ext_Mary_Statue_Marble",
           "bounds": [
