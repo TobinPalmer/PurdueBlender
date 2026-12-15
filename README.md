@@ -176,7 +176,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 105 | [Horticulture Building](modular/buildings/horticulture_building.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/105/791626273c04/README.md) · official |
 | 106 | [Life Science Plant and Soils Laboratory](modular/buildings/life_science_plant_and_soils_laboratory.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/106/df41375d97e6/README.md) · official |
 | 107 | [Alpha Chi Rho](modular/buildings/alpha_chi_rho_0cb591a.blend) | Tobin | [9.1/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/107/dining/README.md) · official |
-| 108 | [Pi Kappa Alpha (Pike)](modular/buildings/massing_house_301841252_e4f8f05.blend) | Tobin | [9.1/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/108/2b7ea1bad604/README.md) · official |
+| 108 | [Pi Kappa Alpha (Pike)](modular/buildings/massing_house_301841252_e4f8f05.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/108/foyer/README.md) · official |
 | 109 | [FarmHouse Fraternity, Purdue Chapter](modular/buildings/farmhouse_fraternity_purdue_chapter_0b8908b.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/109/668e8fb8ef78/README.md) · official |
 | 110 | [Winifred Parker Hall](modular/buildings/winifred_parker_hall.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/110/def68494bbc0/README.md) · official |
 | 111 | [Lyles-Porter Hall](modular/buildings/lyles_porter_hall.blend) | Tobin | [9.2/10 ext · 8.7/10 int](audit/campus_photo_review/README.md#rank-111) · official |

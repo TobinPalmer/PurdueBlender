@@ -3797,18 +3797,33 @@
   "modular/buildings/massing_house_301841252_e4f8f05.blend": {
     "rank": 108,
     "name": "Pi Kappa Alpha (Pike)",
-    "asset_sha256": "2b7ea1bad604eda35ae7c04ba92ce521a8e045aef97e8fe1ec1c87f5d89fbcb0",
+    "asset_sha256": "c5613d87e78c417398cd65cfec87a4a496226634dd612f74c9a36181080f1512",
     "exterior": 9.1,
-    "interior": 8.6,
+    "interior": 8.9,
     "status": "official",
-    "finding": "The wider east view now shows the full shuttered frontage. The chapter photograph agrees on the three levels, pediment and four tall columns. The exterior brick and landscaping appear lighter. The foyer and lounge have distinct floor treatments. The service trays and covered work surface give the kitchen scale beside the dining room. The library and upper bedroom remain lightly furnished. The exterior has stronger coverage than the private rooms. The washroom render has low contrast.",
+    "finding": "Chapter photos support the new two-sided foyer divider, wood flooring, trophy case and billiard details. The private rooms remain sparse and the gallery length is inferred.",
     "previous": "[9.35/10 ext · 9.5/10 int (r02)](audit/massing_house_301841252_e4f8f05/second_pass/review_r02/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/108/2b7ea1bad604/views_1.jpg",
-      "audit/campus_photo_review/revisions/108/2b7ea1bad604/views_2.jpg",
-      "audit/campus_photo_review/revisions/108/2b7ea1bad604/views_3.jpg",
-      "audit/campus_photo_review/revisions/108/2b7ea1bad604/views_4.jpg",
-      "audit/campus_photo_review/revisions/108/2b7ea1bad604/section.jpg"
+      "audit/campus_photo_review/revisions/108/foyer/east_front.jpg",
+      "audit/campus_photo_review/revisions/108/foyer/ext_02_se_university_oblique.jpg",
+      "audit/campus_photo_review/revisions/108/foyer/ext_03_ne_stadium_university.jpg",
+      "audit/campus_photo_review/revisions/108/foyer/ext_09_high_se_aerial.jpg",
+      "audit/campus_photo_review/revisions/108/foyer/ext_10_portico_closeup.jpg",
+      "audit/campus_photo_review/revisions/108/foyer/in_board.jpg",
+      "audit/campus_photo_review/revisions/108/foyer/in_crest.jpg",
+      "audit/campus_photo_review/revisions/108/foyer/in_gallery.jpg",
+      "audit/campus_photo_review/revisions/108/foyer/in_int_01_f1_marble_foyer_stair.jpg",
+      "audit/campus_photo_review/revisions/108/foyer/in_int_02_f1_brotherhood_great_room.jpg",
+      "audit/campus_photo_review/revisions/108/foyer/in_int_03_f1_chapter_library.jpg",
+      "audit/campus_photo_review/revisions/108/foyer/in_int_04_f1_chapter_dining_hall.jpg",
+      "audit/campus_photo_review/revisions/108/foyer/in_int_05_f1_commercial_kitchen.jpg",
+      "audit/campus_photo_review/revisions/108/foyer/in_int_06_f1_ada_restroom.jpg",
+      "audit/campus_photo_review/revisions/108/foyer/in_int_07_f2_billiards_rec_lounge.jpg",
+      "audit/campus_photo_review/revisions/108/foyer/in_int_08_f2_chapter_corridor.jpg",
+      "audit/campus_photo_review/revisions/108/foyer/in_int_09_f2_brother_suite.jpg",
+      "audit/campus_photo_review/revisions/108/foyer/in_rec.jpg",
+      "audit/campus_photo_review/revisions/108/foyer/in_screen.jpg",
+      "audit/campus_photo_review/revisions/108/foyer/section.jpg"
     ],
     "references": [
       "audit/massing_house_301841252_e4f8f05/second_pass/sources/pike_chapter_house_2023.jpg",
@@ -3819,9 +3834,11 @@
       "audit/massing_house_301841252_e4f8f05/second_pass/sources/s10_west_south_north_offnadir_elevation_strips.jpg",
       "audit/massing_house_301841252_e4f8f05/second_pass/sources/s12_archival_1964_completion_and_drawing.jpg",
       "audit/massing_house_301841252_e4f8f05/second_pass/sources/s14_interior_evidence_2023_renovations_overview.jpg",
-      "audit/massing_house_301841252_e4f8f05/sources/pike_chapter_house_2023.jpg"
+      "audit/massing_house_301841252_e4f8f05/sources/pike_chapter_house_2023.jpg",
+      "https://pikapurdue.org/wp-content/uploads/2026/02/PKA-Purdue-F14-FINAL.pdf#page=2",
+      "https://pikapurdue.org/wp-content/uploads/2023/09/Fall-2009.pdf#page=2"
     ],
-    "report": "audit/campus_photo_review/revisions/108/2b7ea1bad604/README.md"
+    "report": "audit/campus_photo_review/revisions/108/foyer/README.md"
   },
   "modular/buildings/farmhouse_fraternity_purdue_chapter_0b8908b.blend": {
     "rank": 109,
