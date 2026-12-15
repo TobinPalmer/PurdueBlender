@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "1d006a8a1722b722e015669f52eb1613c1306a5b1a57d8aa9fb889c73e552da8",
+  "version": "5.3.1",
+  "collection": "Asset_brees_student_athletic_academic_center",
+  "objects": 78,
+  "libraries": 0,
+  "bounds": [
+    [
+      -39.7547,
+      -38.7456,
+      0.0
+    ],
+    [
+      40.1407,
+      41.0004,
+      16.8
+    ]
+  ],
+  "invalid_meshes": 0
+}
