@@ -5579,20 +5579,30 @@
   "modular/buildings/massing_purdue_police_department_19f467e.blend": {
     "rank": 159,
     "name": "Purdue Police Department (TERY)",
-    "asset_sha256": "3de1861fb6b3862b11f883c7ce37a6f0b490ca80c9e5ba5299a518fea5e80ba1",
+    "asset_sha256": "8ae66cfbac6c3d210b92a83cc5d040550881328b545a1fc875a7e525e365d6f8",
     "exterior": 9.0,
-    "interior": 8.4,
+    "interior": 8.6,
     "status": "official",
-    "finding": "The low red canopy and glass bands agree with the frontage. Shared office and waiting areas lack direct room comparisons.",
+    "finding": "The low canopy and long glazed bands remain recognizable. The visitor chairs, book tables and elevation relief improve the waiting area, whose layout and finishes remain inferred.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_purdue_police_department_19f467e/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_purdue_police_department_19f467e/)",
     "views": [
-      "finished_buildings/massing_purdue_police_department_19f467e/"
+      "audit/campus_photo_review/revisions/159/public_lobby/east.jpg",
+      "audit/campus_photo_review/revisions/159/public_lobby/front.jpg",
+      "audit/campus_photo_review/revisions/159/public_lobby/in_lounge.jpg",
+      "audit/campus_photo_review/revisions/159/public_lobby/in_table.jpg",
+      "audit/campus_photo_review/revisions/159/public_lobby/in_visitor.jpg",
+      "audit/campus_photo_review/revisions/159/public_lobby/in_waiting.jpg",
+      "audit/campus_photo_review/revisions/159/public_lobby/section.jpg",
+      "audit/campus_photo_review/revisions/159/public_lobby/south.jpg"
     ],
     "references": [
       "audit/massing_purdue_police_department_19f467e/second_pass/sources/purdue_terry_house_photo.jpg",
       "audit/massing_purdue_police_department_19f467e/sources/purdue_terry_house_photo.jpg",
-      "audit/massing_purdue_police_department_19f467e/sources/world_imagery_tery_area.jpg"
-    ]
+      "audit/massing_purdue_police_department_19f467e/sources/world_imagery_tery_area.jpg",
+      "https://events.purdue.edu/oliver_perkins_terry_house",
+      "https://localist-images.azureedge.net/photos/40247401605898/huge/83c4266291b35848e25658c6be6dd50d266b910a.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/159/public_lobby/README.md"
   },
   "modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend": {
     "rank": 160,

@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "8ae66cfbac6c3d210b92a83cc5d040550881328b545a1fc875a7e525e365d6f8",
+  "version": "5.3.1",
+  "collection": "Asset_massing_purdue_police_department_19f467e",
+  "objects": 58,
+  "libraries": 0,
+  "bounds": [
+    [
+      -745.2299,
+      -603.8441,
+      -3.18
+    ],
+    [
+      -700.4604,
+      -536.4174,
+      5.495
+    ]
+  ],
+  "invalid_meshes": 0
+}

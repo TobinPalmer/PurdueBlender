@@ -20769,8 +20769,85 @@
       ]
     },
     "modular/buildings/massing_purdue_police_department_19f467e.blend": {
-      "sha256": "3de1861fb6b3862b11f883c7ce37a6f0b490ca80c9e5ba5299a518fea5e80ba1",
-      "objects": []
+      "sha256": "8ae66cfbac6c3d210b92a83cc5d040550881328b545a1fc875a7e525e365d6f8",
+      "objects": [
+        {
+          "object": "TERY armchair-1",
+          "bounds": [
+            -718.3613,
+            -575.3943,
+            0.0558,
+            -717.5887,
+            -574.6144,
+            1.0125
+          ],
+          "id": "tery/visitor/armchair-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -717.97504,
+            -575.00439,
+            0.058
+          ]
+        },
+        {
+          "object": "TERY armchair-2",
+          "bounds": [
+            -716.3613,
+            -575.3868,
+            0.0558,
+            -715.5887,
+            -574.6069,
+            1.0125
+          ],
+          "id": "tery/visitor/armchair-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -715.97504,
+            -574.99683,
+            0.058
+          ]
+        },
+        {
+          "object": "TERY armchair-3",
+          "bounds": [
+            -714.3613,
+            -575.3793,
+            0.0558,
+            -713.5887,
+            -574.5994,
+            1.0125
+          ],
+          "id": "tery/visitor/armchair-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -713.97504,
+            -574.98932,
+            0.058
+          ]
+        },
+        {
+          "object": "TERY armchair-4",
+          "bounds": [
+            -712.3614,
+            -575.3718,
+            0.0558,
+            -711.5888,
+            -574.5919,
+            1.0125
+          ],
+          "id": "tery/visitor/armchair-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -711.9751,
+            -574.98181,
+            0.058
+          ]
+        }
+      ]
     },
     "modular/buildings/massing_purdue_village_administration_building_3faae6c.blend": {
       "sha256": "484ce5e4f33f46655467917aef6a18441cc6e6118d77972ef8d55d7fb1d3d5db",
