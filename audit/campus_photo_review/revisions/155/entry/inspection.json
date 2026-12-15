@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "d39d3d91f606dcaa871b97e306aacb693c3c462f0a1b3ed2fac4e2b48a182bc0",
+  "version": "5.3.1",
+  "collection": "Asset_massing_veterinary_animal_isolation_building_2_ebb4142",
+  "objects": 73,
+  "libraries": 0,
+  "bounds": [
+    [
+      -8.5147,
+      -21.4395,
+      -0.22
+    ],
+    [
+      9.3145,
+      21.4219,
+      6.902
+    ]
+  ],
+  "invalid_meshes": 0
+}

@@ -5444,23 +5444,33 @@
   "modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend": {
     "rank": 155,
     "name": "Veterinary Animal Isolation Building 2 (VA2)",
-    "asset_sha256": "4749d3d0ab08977a81c6c9f236727881604d6bec78ca2f99f907ef8282ae17d6",
-    "exterior": 8.4,
-    "interior": 8.3,
+    "asset_sha256": "d39d3d91f606dcaa871b97e306aacb693c3c462f0a1b3ed2fac4e2b48a182bc0",
+    "exterior": 8.5,
+    "interior": 8.5,
     "status": "official",
-    "finding": "The overhead reference supports a long rectangular footprint. The revised obliques show the full exterior and planting at the four previously empty stone beds. Window placement, materials and landscaping lack street-level confirmation. The vestibule now shows slatted bench seating and individual locker markers. Lighting, trim and floors read consistently across views. The room finishes and furniture layout have no matching photographs. Aerial evidence alone cannot establish the elevations or room finishes. The added details are design estimates.",
+    "finding": "Canopy posts now meet the fascia and the lockers open with their original hardware. Only the footprint has photographic support. Elevations and room finishes remain inferred.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_veterinary_animal_isolation_building_2_ebb4142/)",
     "views": [
-      "audit/campus_photo_review/revisions/155/4749d3d0ab08/views_1.jpg",
-      "audit/campus_photo_review/revisions/155/4749d3d0ab08/views_2.jpg",
-      "audit/campus_photo_review/revisions/155/4749d3d0ab08/views_3.jpg",
-      "audit/campus_photo_review/revisions/155/4749d3d0ab08/views_4.jpg",
-      "audit/campus_photo_review/revisions/155/4749d3d0ab08/section.jpg"
+      "audit/campus_photo_review/revisions/155/entry/ext_09_east_entry_plaque_close.jpg",
+      "audit/campus_photo_review/revisions/155/entry/in_detail.jpg",
+      "audit/campus_photo_review/revisions/155/entry/in_int_01_corridor_biosecurity.jpg",
+      "audit/campus_photo_review/revisions/155/entry/in_int_02_south_vestibule_gowning.jpg",
+      "audit/campus_photo_review/revisions/155/entry/in_int_03_shelter_restroom.jpg",
+      "audit/campus_photo_review/revisions/155/entry/in_lockers.jpg",
+      "audit/campus_photo_review/revisions/155/entry/in_open.jpg",
+      "audit/campus_photo_review/revisions/155/entry/north.jpg",
+      "audit/campus_photo_review/revisions/155/entry/northwest.jpg",
+      "audit/campus_photo_review/revisions/155/entry/roof.jpg",
+      "audit/campus_photo_review/revisions/155/entry/section.jpg",
+      "audit/campus_photo_review/revisions/155/entry/south.jpg",
+      "audit/campus_photo_review/revisions/155/entry/southeast.jpg",
+      "audit/campus_photo_review/revisions/155/entry/southwest.jpg"
     ],
     "references": [
-      "audit/veterinary_animal_isolation_building_2/sources/esri_world_imagery_va2_2026-10-26.jpg"
+      "audit/veterinary_animal_isolation_building_2/sources/esri_world_imagery_va2_2026-10-26.jpg",
+      "https://www.purdue.edu/operations/emergency-preparedness/va2/"
     ],
-    "report": "audit/campus_photo_review/revisions/155/4749d3d0ab08/README.md"
+    "report": "audit/campus_photo_review/revisions/155/entry/README.md"
   },
   "modular/buildings/massing_mann_hall_2b4ebda.blend": {
     "rank": 156,

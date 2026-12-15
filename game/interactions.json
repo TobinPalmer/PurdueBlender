@@ -33901,8 +33901,114 @@
       ]
     },
     "modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend": {
-      "sha256": "4749d3d0ab08977a81c6c9f236727881604d6bec78ca2f99f907ef8282ae17d6",
-      "objects": []
+      "sha256": "d39d3d91f606dcaa871b97e306aacb693c3c462f0a1b3ed2fac4e2b48a182bc0",
+      "objects": [
+        {
+          "object": "VA2 locker-1",
+          "bounds": [
+            -5.9818,
+            -17.3702,
+            0.11,
+            -5.4354,
+            -17.2871,
+            1.972
+          ],
+          "id": "va2/vestibule/locker-1",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -5.97226,
+            -17.33232,
+            0.04
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "VA2 locker-2",
+          "bounds": [
+            -5.362,
+            -17.3838,
+            0.11,
+            -4.8155,
+            -17.3008,
+            1.972
+          ],
+          "id": "va2/vestibule/locker-2",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -5.35241,
+            -17.34602,
+            0.04
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "VA2 locker-3",
+          "bounds": [
+            -4.7421,
+            -17.3975,
+            0.11,
+            -4.1957,
+            -17.3145,
+            1.972
+          ],
+          "id": "va2/vestibule/locker-3",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -4.73256,
+            -17.35971,
+            0.04
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "VA2 locker-4",
+          "bounds": [
+            -4.1223,
+            -17.4112,
+            0.11,
+            -3.5758,
+            -17.3282,
+            1.972
+          ],
+          "id": "va2/vestibule/locker-4",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -4.11271,
+            -17.3734,
+            0.04
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "VA2 locker-5",
+          "bounds": [
+            -3.5024,
+            -17.4249,
+            0.11,
+            -2.956,
+            -17.3419,
+            1.972
+          ],
+          "id": "va2/vestibule/locker-5",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -3.49286,
+            -17.3871,
+            0.04
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        }
+      ]
     },
     "modular/buildings/massing_village_bottle_shoppe_6a17e23.blend": {
       "sha256": "cc7512471af8f80feee5728da6a61356f449828faac8cc34f2562cd88430f89a",
