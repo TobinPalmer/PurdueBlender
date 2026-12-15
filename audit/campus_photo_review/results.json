@@ -3631,18 +3631,35 @@
   "modular/buildings/massing_house_301840870_c45a5f4.blend": {
     "rank": 104,
     "name": "Alpha Tau Omega",
-    "asset_sha256": "5953a35ed6005da5a59f46f60ef749ac23b170d206560e8a3d8c71041096aa52",
+    "asset_sha256": "7ece32773900d8cb4482934fb8ea9a11587fabfb7f6a9782aca04ecdbf7b05d5",
     "exterior": 8.6,
-    "interior": 8.5,
+    "interior": 8.8,
     "status": "official",
-    "finding": "The gabled entrance section and recessed door agree with the historic front. The wider corner views reveal a taller return wing whose window count has less support in the older photos. The lounge rug, fireplace, reading tables and billiards room are now furnished at different scales. The new views show the paired cues and study materials. The washroom and stair return remain visually sparse. The available room photograph predates the current furniture. The wing junction warrants a contemporary oblique comparison.",
+    "finding": "Restored flagstone, turned oak balusters and continuous stair landings. Removed former bedroom geometry intersecting the new stairs. The addition window rhythm and current room allocations remain uncertain.",
     "previous": "[9.08/10 ext · 9.05/10 int (solo)](audit/grade9/104.md) · [Earlier review](audit/massing_house_301840870_c45a5f4/second_pass/review_r06/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/104/5953a35ed600/views_1.jpg",
-      "audit/campus_photo_review/revisions/104/5953a35ed600/views_2.jpg",
-      "audit/campus_photo_review/revisions/104/5953a35ed600/views_3.jpg",
-      "audit/campus_photo_review/revisions/104/5953a35ed600/views_4.jpg",
-      "audit/campus_photo_review/revisions/104/5953a35ed600/section.jpg"
+      "audit/campus_photo_review/revisions/104/return/01_ext_hero_west_russell.jpg",
+      "audit/campus_photo_review/revisions/104/return/02_ext_nw_tower_dormers_gsv.jpg",
+      "audit/campus_photo_review/revisions/104/return/03_ext_sw_tower_1963_gsv.jpg",
+      "audit/campus_photo_review/revisions/104/return/09_ext_closeup_gothic_tower.jpg",
+      "audit/campus_photo_review/revisions/104/return/10_ext_closeup_nw_monument.jpg",
+      "audit/campus_photo_review/revisions/104/return/in_11_int_f1_foyer_flagstone_stair.jpg",
+      "audit/campus_photo_review/revisions/104/return/in_12_int_f1_living_inglenook.jpg",
+      "audit/campus_photo_review/revisions/104/return/in_13_int_f1_billiards_lounge.jpg",
+      "audit/campus_photo_review/revisions/104/return/in_18_int_f2_oriel_study_lounge.jpg",
+      "audit/campus_photo_review/revisions/104/return/in_19_int_f2_chapter_suite_nw.jpg",
+      "audit/campus_photo_review/revisions/104/return/in_addition.jpg",
+      "audit/campus_photo_review/revisions/104/return/in_down.jpg",
+      "audit/campus_photo_review/revisions/104/return/in_flagstone.jpg",
+      "audit/campus_photo_review/revisions/104/return/in_kitchen_cabinetry.jpg",
+      "audit/campus_photo_review/revisions/104/return/in_landing.jpg",
+      "audit/campus_photo_review/revisions/104/return/in_newel.jpg",
+      "audit/campus_photo_review/revisions/104/return/in_rail.jpg",
+      "audit/campus_photo_review/revisions/104/return/in_south_return.jpg",
+      "audit/campus_photo_review/revisions/104/return/in_stair_return.jpg",
+      "audit/campus_photo_review/revisions/104/return/in_study_nook.jpg",
+      "audit/campus_photo_review/revisions/104/return/in_washroom_partitions.jpg",
+      "audit/campus_photo_review/revisions/104/return/section.jpg"
     ],
     "references": [
       "audit/massing_house_301840870_c45a5f4/second_pass/sources/gsv_01_north_4th_w_2023-07.jpg",
@@ -3652,9 +3669,12 @@
       "audit/massing_house_301840870_c45a5f4/second_pass/sources/BIL-2023_front_walk_and_reuse_context.jpg",
       "audit/massing_house_301840870_c45a5f4/second_pass/sources/COMMONS-2009_glazing_interior_visibility_1600.jpg",
       "audit/massing_house_301840870_c45a5f4/second_pass/sources/IND-ORT-2005_and_2018_comparison_1520.jpg",
-      "audit/massing_house_301840870_c45a5f4/second_pass/sources/NPS-2000-P11_north_elevation_4th_st_1480.jpg"
+      "audit/massing_house_301840870_c45a5f4/second_pass/sources/NPS-2000-P11_north_elevation_4th_st_1480.jpg",
+      "https://www.purdueato.org/history",
+      "https://d3n9y02raazwpg.cloudfront.net/westlafayette/36f23a6b-6e51-4baf-8570-898afd9ac898-5fd149e8-d309-4736-aa96-e0f287e9c718-1677000287.pdf#page=67",
+      "https://www.evergreencampusrentals.com/revive"
     ],
-    "report": "audit/campus_photo_review/revisions/104/5953a35ed600/README.md"
+    "report": "audit/campus_photo_review/revisions/104/return/README.md"
   },
   "modular/buildings/horticulture_building.blend": {
     "rank": 105,

@@ -172,7 +172,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 101 | [McDonald's](modular/buildings/mcdonald_s_ab77b70.blend) | Tobin | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/101/39de50bdd0aa/README.md) · official |
 | 102 | [Windsor Halls](modular/buildings/massing_windsor_halls_80aeb51.blend) | Tobin | [9.3/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/102/0f69d2c98e3e/README.md) · official |
 | 103 | [Frieda Parker Hall](modular/buildings/frieda_parker_hall.blend) | Tobin | [9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/103/716c45fe345b/README.md) · official |
-| 104 | [Alpha Tau Omega](modular/buildings/massing_house_301840870_c45a5f4.blend) | Tobin | [8.6/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/104/5953a35ed600/README.md) · official |
+| 104 | [Alpha Tau Omega](modular/buildings/massing_house_301840870_c45a5f4.blend) | Tobin | [8.6/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/104/return/README.md) · official |
 | 105 | [Horticulture Building](modular/buildings/horticulture_building.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/105/791626273c04/README.md) · official |
 | 106 | [Life Science Plant and Soils Laboratory](modular/buildings/life_science_plant_and_soils_laboratory.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/106/df41375d97e6/README.md) · official |
 | 107 | [Alpha Chi Rho](modular/buildings/alpha_chi_rho_0cb591a.blend) | Tobin | [9.1/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/107/07b3a4667290/README.md) · official |

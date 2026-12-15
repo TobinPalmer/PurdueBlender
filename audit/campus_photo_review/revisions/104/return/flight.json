@@ -1,0 +1,9 @@
+{
+  "sha256": "7ece32773900d8cb4482934fb8ea9a11587fabfb7f6a9782aca04ecdbf7b05d5",
+  "samples": 10611,
+  "manor_samples": 3969,
+  "manor_rise_m": 0.1823529411764706,
+  "clearance_m": 2.1,
+  "misses": 0,
+  "obstructions": 0
+}
