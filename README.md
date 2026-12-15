@@ -106,7 +106,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 35 | [Wang Hall](modular/buildings/wang_hall_wang_0dac5ab.blend) | Tobin | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/35/2f972661e09f/README.md) · official |
 | 36 | [Matthews Hall (MTHW)](modular/buildings/massing_matthews_hall_mthw_9326885.blend) | Rossen | [9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/36/center/README.md) · official |
 | 37 | [Heine Pharmacy](modular/buildings/heine_pharmacy.blend) | Tobin | [9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/37/hall/README.md) · official |
-| 38 | [Agricultural Administration Building](modular/buildings/agricultural_administration_building.blend) | Rossen | [9.3/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/38/gallery/README.md) · official |
+| 38 | [Agricultural Administration Building](modular/buildings/agricultural_administration_building.blend) | Rossen | [9.3/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/38/hageman/README.md) · official |
 | 39 | [University Lutheran Church](modular/buildings/university_lutheran_church_20903f1.blend) | Tobin | [9.2/10 ext · 9.4/10 int](audit/campus_photo_review/revisions/39/1d20bba4e6b9/README.md) · official |
 | 40 | [Yue-Kong Pao Hall](modular/buildings/massing_yue_kong_pao_hall_a3cb766.blend) | Rossen | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/40/bc97ebbaa8c7/README.md) · official |
 | 41 | [Marriott Hall](modular/buildings/marriot_hall_7cd3eb5.blend) | Tobin | [9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/41/cafe/README.md) · official |
