@@ -12230,8 +12230,46 @@
       "objects": []
     },
     "modular/buildings/schleman_hall_schm_ad4b05b.blend": {
-      "sha256": "1e0dcc0bf6c38b2993188dd3c594c7ba8611cad3a7f8820570c15b98fa516c29",
+      "sha256": "4ff6a9af17243393a45a69c4da0e01df3dde2191706cef3f916f5e66fcc2c248",
       "objects": [
+        {
+          "object": "SCHM_207_Hall_Sign",
+          "bounds": [
+            -126.2265,
+            -175.2196,
+            5.8,
+            -126.177,
+            -174.6789,
+            6.12
+          ],
+          "id": "schleman_hall_schm_ad4b05b/207/plaque",
+          "role": "information",
+          "action": "inspect",
+          "pivot": [
+            -126.19952,
+            -174.94922,
+            5.96
+          ]
+        },
+        {
+          "object": "SCHM_207_Student_Legal_Services",
+          "bounds": [
+            -125.2876,
+            -175.2314,
+            4.464,
+            -124.3304,
+            -174.6849,
+            6.5895
+          ],
+          "id": "schleman_hall_schm_ad4b05b/207/sls",
+          "role": "information",
+          "action": "inspect",
+          "pivot": [
+            -124.80898,
+            -174.95819,
+            4.464
+          ]
+        },
         {
           "object": "SCHM_Directory_N",
           "bounds": [

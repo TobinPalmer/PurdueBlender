@@ -885,18 +885,34 @@
   "modular/buildings/schleman_hall_schm_ad4b05b.blend": {
     "rank": 29,
     "name": "Helen B. Schleman Hall",
-    "asset_sha256": "1e0dcc0bf6c38b2993188dd3c594c7ba8611cad3a7f8820570c15b98fa516c29",
+    "asset_sha256": "4ff6a9af17243393a45a69c4da0e01df3dde2191706cef3f916f5e66fcc2c248",
     "exterior": 9.0,
-    "interior": 8.7,
+    "interior": 8.8,
     "status": "official",
-    "finding": "The paired stone columns and inscribed lintel frame the recessed entrance. The long wings and arched stair window agree with the former Recitation building. The pale brick and shallow portal shadows remain less distinct. The second floor reception counter, library desks and conference table now carry different fittings. The arched stair window is visible from inside and out. Classrooms still repeat similar desk groups. The review uses the building on Oval Drive. Images of the former student services building elsewhere on campus do not establish its room finishes.",
+    "finding": "Suite 207 now identifies Student Legal Services and the Dean’s office. The planter follows the Oval Drive entrance photo. The banner placement and classroom layouts lack room-specific confirmation.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r05)](audit/schleman_hall_schm_ad4b05b/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/schleman_hall_schm_ad4b05b/)",
     "views": [
-      "audit/campus_photo_review/revisions/29/1e0dcc0bf6c3/views_1.jpg",
-      "audit/campus_photo_review/revisions/29/1e0dcc0bf6c3/views_2.jpg",
-      "audit/campus_photo_review/revisions/29/1e0dcc0bf6c3/views_3.jpg",
-      "audit/campus_photo_review/revisions/29/1e0dcc0bf6c3/views_4.jpg",
-      "audit/campus_photo_review/revisions/29/1e0dcc0bf6c3/section.jpg"
+      "audit/campus_photo_review/revisions/29/suite/ext_01_se_oval_hero.jpg",
+      "audit/campus_photo_review/revisions/29/suite/ext_02_east_portal_detail.jpg",
+      "audit/campus_photo_review/revisions/29/suite/ext_03_south_end.jpg",
+      "audit/campus_photo_review/revisions/29/suite/ext_04_west_founders_hero.jpg",
+      "audit/campus_photo_review/revisions/29/suite/ext_05_sw_arch_detail.jpg",
+      "audit/campus_photo_review/revisions/29/suite/ext_06_ne_north_oblique.jpg",
+      "audit/campus_photo_review/revisions/29/suite/in_hall.jpg",
+      "audit/campus_photo_review/revisions/29/suite/in_int_01_f1_east_vestibule.jpg",
+      "audit/campus_photo_review/revisions/29/suite/in_int_02_f1_corridor.jpg",
+      "audit/campus_photo_review/revisions/29/suite/in_int_03_f1_classroom_112.jpg",
+      "audit/campus_photo_review/revisions/29/suite/in_int_04_f1_sw_lounge_108.jpg",
+      "audit/campus_photo_review/revisions/29/suite/in_int_05_west_arched_stairwell.jpg",
+      "audit/campus_photo_review/revisions/29/suite/in_int_06_f2_odos_207.jpg",
+      "audit/campus_photo_review/revisions/29/suite/in_int_07_f2_osrr_216.jpg",
+      "audit/campus_photo_review/revisions/29/suite/in_int_08_f2_sls_library.jpg",
+      "audit/campus_photo_review/revisions/29/suite/in_int_09_f3_classroom_and_hub.jpg",
+      "audit/campus_photo_review/revisions/29/suite/in_int_10_f3_corridor_and_hub.jpg",
+      "audit/campus_photo_review/revisions/29/suite/in_sls.jpg",
+      "audit/campus_photo_review/revisions/29/suite/planter.jpg",
+      "audit/campus_photo_review/revisions/29/suite/roof.jpg",
+      "audit/campus_photo_review/revisions/29/suite/section.jpg"
     ],
     "references": [
       "audit/schleman_hall_schm_ad4b05b/second_pass/sources/Recitation_accessible_entrances_2019.jpg",
@@ -908,9 +924,12 @@
       "research/second_pass/buildings/schleman_hall_schm_ad4b05b/sources/DSAI_exterior_DSC_7263.jpg",
       "research/second_pass/buildings/schleman_hall_schm_ad4b05b/sources/Recitation_accessible_entrances_2019.jpg",
       "research/second_pass/buildings/schleman_hall_schm_ad4b05b/sources/Schleman_Hall_portico_current_unknown_date.jpg",
-      "research/second_pass/buildings/schleman_hall_schm_ad4b05b/sources/Schleman_north_green_roof_2019_original.jpg"
+      "research/second_pass/buildings/schleman_hall_schm_ad4b05b/sources/Schleman_north_green_roof_2019_original.jpg",
+      "https://www.purdue.edu/odos/about/index.php",
+      "https://www.purdue.edu/odos/sls/faqs/index.php",
+      "https://www.purdue.edu/odos/sls/images/_hero/sls-10-year-anniversary-hero.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/29/1e0dcc0bf6c3/README.md"
+    "report": "audit/campus_photo_review/revisions/29/suite/README.md"
   },
   "modular/buildings/math_sciences.blend": {
     "rank": 30,
