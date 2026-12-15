@@ -149447,9 +149447,36 @@
         "WALC_SP_Interior_acoustic",
         "WALC_SP_Interior_curtain",
         "WALC_SP_Interior_books",
-        "WALC_SP_Name_Letters"
+        "WALC_SP_Name_Letters",
+        "WALC_ReadingRoom_Furnishings",
+        "WALC_Light_Pool_00",
+        "WALC_Light_Pool_01",
+        "WALC_Light_Pool_02",
+        "WALC_Light_Pool_03",
+        "WALC_Light_Pool_04",
+        "WALC_Light_Pool_05",
+        "WALC_Light_Pool_06",
+        "WALC_Light_Pool_07",
+        "WALC_Light_Pool_08",
+        "WALC_Light_Pool_09",
+        "WALC_Light_Pool_10",
+        "WALC_Light_Pool_11",
+        "WALC_Light_Pool_12",
+        "WALC_Light_Pool_13",
+        "WALC_Light_Pool_14",
+        "WALC_Light_Pool_15",
+        "WALC_Light_Pool_16",
+        "WALC_Light_Pool_17",
+        "WALC_Light_Pool_18",
+        "WALC_Light_Pool_19",
+        "WALC_Light_Pool_20",
+        "WALC_Light_Pool_21",
+        "WALC_East_Door_1",
+        "WALC_East_Door_2",
+        "WALC_East_Door_3",
+        "WALC_East_Door_4"
       ],
-      "object_count": 68,
+      "object_count": 95,
       "bounds_world_m": [
         [
           10.090003967285156,
@@ -149515,7 +149542,7 @@
       "local_coordinates": true,
       "independent_grade_file": "../audit/walc_refine/independent_grade_r5.md",
       "evidence_file": "../audit/walc_refine/independent_grade_r5_reopen.json",
-      "asset_sha256": "71dd7f551168b9940db616c2bdde548f4df0835a8bf496037e8100e3f0f6cd5e"
+      "asset_sha256": "777e526b3c8ccf66fede7f658604b82d81d13efbe2fb573e7afdc34ed240641d"
     },
     {
       "id": "wiley_hall",

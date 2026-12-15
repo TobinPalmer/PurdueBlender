@@ -1,0 +1,69 @@
+{
+  "outside": [
+    2.75,
+    2.35,
+    1.8,
+    1.35,
+    0.85
+  ],
+  "inside": [
+    2.8,
+    2.35,
+    1.85,
+    1.3,
+    0.9
+  ],
+  "exterior": 9.1,
+  "interior": 9.2,
+  "limits": "The reading room still has fewer loose chairs and wall decorations than the occupied photographs. Lighting levels and laptop placement are illustrative. Four interactive leaves were fitted to the east bays. The in-game opening angle is not a measurement of installed hardware.",
+  "photos": [
+    [
+      "Purdue Stories · reading-room gallery",
+      "https://stories.purdue.edu/app/uploads/2022/03/WALC_DSC0035.jpg"
+    ],
+    [
+      "Purdue Libraries · study furniture and trusses",
+      "https://blogs.lib.purdue.edu/news/files/2025/12/walc-1-scaled.jpg"
+    ],
+    [
+      "Repository · east entrance",
+      "audit/walc/second_pass/sources/user_provided_east_entrance.jpg"
+    ]
+  ],
+  "new_objects": [
+    "WALC_ReadingRoom_Furnishings",
+    "WALC_Light_Pool_00",
+    "WALC_Light_Pool_01",
+    "WALC_Light_Pool_02",
+    "WALC_Light_Pool_03",
+    "WALC_Light_Pool_04",
+    "WALC_Light_Pool_05",
+    "WALC_Light_Pool_06",
+    "WALC_Light_Pool_07",
+    "WALC_Light_Pool_08",
+    "WALC_Light_Pool_09",
+    "WALC_Light_Pool_10",
+    "WALC_Light_Pool_11",
+    "WALC_Light_Pool_12",
+    "WALC_Light_Pool_13",
+    "WALC_Light_Pool_14",
+    "WALC_Light_Pool_15",
+    "WALC_Light_Pool_16",
+    "WALC_Light_Pool_17",
+    "WALC_Light_Pool_18",
+    "WALC_Light_Pool_19",
+    "WALC_Light_Pool_20",
+    "WALC_Light_Pool_21",
+    "WALC_East_Door_1",
+    "WALC_East_Door_2",
+    "WALC_East_Door_3",
+    "WALC_East_Door_4"
+  ],
+  "asset_sha256": "777e526b3c8ccf66fede7f658604b82d81d13efbe2fb573e7afdc34ed240641d",
+  "previous_sha256": "ab6d6ecfda2bea66dc104e9af7d9c306c426e69a11e9aeb7fa72e3a0071cf747",
+  "previous_report": "audit/campus_photo_review/revisions/1/ab6d6ecfda2b/README.md",
+  "author": "Codex (solo)",
+  "date": "2026-12-14",
+  "capture_dates": "Unknown unless indicated by the publisher",
+  "status": "official"
+}

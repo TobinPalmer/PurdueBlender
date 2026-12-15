@@ -1,4 +1,4 @@
-"""Blender 5.3 background test. Open the standalone PMU file before running."""
+"""Blender 5.3 background test. Open the standalone PMU or WALC file before running."""
 import bpy
 import math
 from mathutils import Vector
@@ -21,6 +21,9 @@ def surface(obj):
 
 static = []
 bounds = [(10.9, 17.4), (-44.26, -42.45), (2.85, 5.13)]
+walc = doors[0]["campus_id"].startswith("walc/")
+if walc:
+    bounds = [(41.76, 43.01), (-12.3, -8.2), (.01, 2.45)]
 for obj in scene.objects:
     if obj.type != 'MESH' or obj in doors:
         continue
@@ -41,13 +44,15 @@ try:
         if degrees in (0, 80):
             graph = bpy.context.evaluated_depsgraph_get()
             for door in doors:
-                x = door.location.x - math.copysign(door.dimensions.x / 2, door['campus_open_deg'])
-                for z in (3.1, 3.8, 4.62):
-                    ray = scene.ray_cast(graph, (x, -44.29, z), (0, 1, 0), distance=4.5)
+                center = door.location + sum((Vector(b) for b in door.bound_box), Vector()) / 8
+                direction = (-1, 0, 0) if walc else (0, 1, 0)
+                for z in ((.35, 1.035, 1.85) if walc else (3.1, 3.8, 4.62)):
+                    origin = (43.4, center.y, z) if walc else (center.x, -44.29, z)
+                    ray = scene.ray_cast(graph, origin, direction, distance=4.5)
                     if degrees == 0:
-                        assert ray[4] == door, (x, z, ray[4])
+                        assert ray[4] == door, (origin, ray[4])
                     else:
-                        assert not ray[0], (x, z, ray[4])
+                        assert not ray[0], (origin, ray[4])
 finally:
     for door in doors:
         door.rotation_euler.z = 0

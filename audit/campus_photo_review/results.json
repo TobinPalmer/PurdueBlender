@@ -2,17 +2,15 @@
   "modular/buildings/walc.blend": {
     "rank": 1,
     "name": "Walc",
-    "asset_sha256": "ab6d6ecfda2bea66dc104e9af7d9c306c426e69a11e9aeb7fa72e3a0071cf747",
+    "asset_sha256": "777e526b3c8ccf66fede7f658604b82d81d13efbe2fb573e7afdc34ed240641d",
     "exterior": 9.1,
-    "interior": 9.0,
+    "interior": 9.2,
     "status": "official",
-    "finding": "The west approach, roof and opposed corners preserve the tall central window grouping and projecting brick bays seen in the reference set. Fitted the pair of projection screens and acoustic slats visible in the Hiler photograph. The new view shows their clearance above the stage and sightline from the rear seating. Also checked the task-lit reading room, commons, opposite atrium views, pods and stacks. The reading room and lower commons render darker than the occupied building. Projection content, seat upholstery and loose equipment are simplified.",
+    "finding": "The approach views, roof and west elevation show the long central window bank and brick wings. The new east entry view verifies two pairs of separate glazed leaves, pulls, metal stiles, kick plates and a transom under the existing canopy. Minor parapet and service details remain generic. Purdue's reading-room photographs show long shared tables under trusses, power strips, task lighting and a framed painting. The gallery and desk views now show framed art, fitted outlets, books and study equipment. Light pools reveal the commons carpet and columns. Checked the stair and opposing atrium, stacks, pods and the twin screens in Hiler on the saved revision. The reading room still has fewer loose chairs and wall decorations than the occupied photographs. Lighting levels and laptop placement are illustrative. Four interactive leaves were fitted to the east bays. The in-game opening angle is not a measurement of installed hardware.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/walc/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/walc/)",
     "views": [
-      "audit/campus_photo_review/revisions/1/ab6d6ecfda2b/views_1.jpg",
-      "audit/campus_photo_review/revisions/1/ab6d6ecfda2b/views_2.jpg",
-      "audit/campus_photo_review/revisions/1/ab6d6ecfda2b/views_3.jpg",
-      "audit/campus_photo_review/revisions/1/ab6d6ecfda2b/section.jpg"
+      "audit/campus_photo_review/revisions/1/777e526b3c8c/views.jpg",
+      "audit/campus_photo_review/revisions/1/777e526b3c8c/section.jpg"
     ],
     "references": [
       "audit/walc/second_pass/sources/user_provided_east_entrance.jpg",
@@ -23,9 +21,11 @@
       "audit/walc/second_pass/sources/user_provided_brick_closeup.png",
       "audit/walc/second_pass/sources/user_provided_east_corner.jpg",
       "audit/walc/second_pass/sources/walc_classroom_floorplans_p3.png",
-      "research/second_pass/buildings/walc/sources/purdue_2018_facade.jpg"
+      "research/second_pass/buildings/walc/sources/purdue_2018_facade.jpg",
+      "https://stories.purdue.edu/app/uploads/2022/03/WALC_DSC0035.jpg",
+      "https://blogs.lib.purdue.edu/news/files/2025/12/walc-1-scaled.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/1/ab6d6ecfda2b/README.md"
+    "report": "audit/campus_photo_review/revisions/1/777e526b3c8c/README.md"
   },
   "modular/buildings/mechanical_engineering.blend": {
     "rank": 2,
