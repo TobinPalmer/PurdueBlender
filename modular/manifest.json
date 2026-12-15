@@ -16138,9 +16138,10 @@
         "HOVD2_Lamp_SecStair_SE",
         "HOVD2_Lamp_SecStair_NW",
         "HOVD2_Lamp_Reception_1",
-        "HOVD2_Lamp_Reception_2"
+        "HOVD2_Lamp_Reception_2",
+        "HOVD_Conference_Pads_and_Cards"
       ],
-      "object_count": 416,
+      "object_count": 417,
       "bounds_world_m": [
         [
           -93.3470311164856,
