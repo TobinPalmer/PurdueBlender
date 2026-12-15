@@ -61,3 +61,11 @@ The grand piano has 88 `play_note` targets. Use the integer `campus_midi_note` i
 ```sh
 blender -b --factory-startup --disable-autoexec modular/buildings/slayter_center_for_performing_arts_f45259b.blend --python-exit-code 1 -P scripts/game/check_piano.py
 ```
+
+## Union Club Hotel
+
+The 185 bedside shades have individual `toggle_light` IDs. Use an instance-specific emissive material or light per target. Editing a shared material globally would affect other rooms. The Carrara reception desk is a `check_in` target. The game supplies state, lighting behavior and dialogue. Identifiers are asset IDs, not actual room numbers.
+
+```sh
+blender -b --factory-startup --disable-autoexec modular/buildings/massing_union_club_hotel_0d22460.blend --python-exit-code 1 -P scripts/game/check_lamps.py
+```

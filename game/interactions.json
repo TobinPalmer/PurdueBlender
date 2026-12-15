@@ -5781,8 +5781,103 @@
       ]
     },
     "modular/buildings/massing_union_club_hotel_0d22460.blend": {
-      "sha256": "6d38e739c1f2567b06c8c67ff311729c40d41eb08878f6d9108f2bc1513d1779",
+      "sha256": "5e1cfbc254d8083978f5bd14e4fef27d4d882cb2bb3459d29829ab8aef7d0549",
       "objects": [
+        {
+          "object": "Guest bedside light",
+          "bounds": [
+            238.4405,
+            -202.2725,
+            0.81,
+            238.6835,
+            -201.9995,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/01",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -202.136,
+            0.905
+          ]
+        },
+        {
+          "object": "Guest bedside light.001",
+          "bounds": [
+            238.4405,
+            -202.2725,
+            4.41,
+            238.6835,
+            -201.9995,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/01",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -202.136,
+            4.505
+          ]
+        },
+        {
+          "object": "Guest bedside light.002",
+          "bounds": [
+            238.4405,
+            -202.2725,
+            7.61,
+            238.6835,
+            -201.9995,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/01",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -202.136,
+            7.705
+          ]
+        },
+        {
+          "object": "Guest bedside light.003",
+          "bounds": [
+            238.4405,
+            -202.2725,
+            10.71,
+            238.6835,
+            -201.9995,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/01",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -202.136,
+            10.805
+          ]
+        },
+        {
+          "object": "Guest bedside light.004",
+          "bounds": [
+            238.4405,
+            -202.2725,
+            13.81,
+            238.6835,
+            -201.9995,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/01",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -202.136,
+            13.905
+          ]
+        },
         {
           "object": "North elevator pair of doors",
           "bounds": [
@@ -5842,6 +5937,25 @@
             15.16
           ],
           "candidate": "elevator_door"
+        },
+        {
+          "object": "Reception Carrara desk",
+          "bounds": [
+            252.702,
+            -266.856,
+            0.055,
+            256.142,
+            -266.106,
+            0.92
+          ],
+          "id": "union_club_hotel/reception",
+          "role": "reception",
+          "action": "check_in",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         {
           "object": "Revolving door bronze stiles",
@@ -5914,6 +6028,3426 @@
             2.51
           ],
           "candidate": "door"
+        },
+        {
+          "object": "UCH_Lamp_1_02",
+          "bounds": [
+            238.4405,
+            -199.3125,
+            0.81,
+            238.6835,
+            -199.0395,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/02",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -199.17599,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_03",
+          "bounds": [
+            238.4405,
+            -195.7075,
+            0.81,
+            238.6835,
+            -195.4345,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/03",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -195.571,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_04",
+          "bounds": [
+            238.4405,
+            -192.0925,
+            0.81,
+            238.6835,
+            -191.8195,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/04",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -191.95599,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_05",
+          "bounds": [
+            238.4405,
+            -188.4925,
+            0.81,
+            238.6835,
+            -188.2195,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/05",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -188.356,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_06",
+          "bounds": [
+            238.4405,
+            -184.8875,
+            0.81,
+            238.6835,
+            -184.6145,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/06",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -184.75101,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_07",
+          "bounds": [
+            238.4405,
+            -180.8325,
+            0.81,
+            238.6835,
+            -180.5595,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/07",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -180.696,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_08",
+          "bounds": [
+            238.4405,
+            -175.2025,
+            0.81,
+            238.6835,
+            -174.9295,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/08",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -175.06599,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_09",
+          "bounds": [
+            238.4405,
+            -171.6375,
+            0.81,
+            238.6835,
+            -171.3645,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/09",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -171.50101,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_10",
+          "bounds": [
+            245.9505,
+            -168.7275,
+            0.81,
+            246.2235,
+            -168.4845,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/10",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            246.08701,
+            -168.606,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_11",
+          "bounds": [
+            247.3855,
+            -201.5275,
+            0.81,
+            247.6285,
+            -201.2545,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/11",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -201.39101,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_12",
+          "bounds": [
+            247.3855,
+            -198.4775,
+            0.81,
+            247.6285,
+            -198.2045,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/12",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -198.341,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_13",
+          "bounds": [
+            247.3855,
+            -194.8475,
+            0.81,
+            247.6285,
+            -194.5745,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/13",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -194.711,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_14",
+          "bounds": [
+            247.3855,
+            -191.2425,
+            0.81,
+            247.6285,
+            -190.9695,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/14",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -191.106,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_15",
+          "bounds": [
+            247.3855,
+            -187.6225,
+            0.81,
+            247.6285,
+            -187.3495,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/15",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -187.48599,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_16",
+          "bounds": [
+            247.3855,
+            -184.0075,
+            0.81,
+            247.6285,
+            -183.7345,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/16",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -183.871,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_17",
+          "bounds": [
+            249.1255,
+            -168.7275,
+            0.81,
+            249.3985,
+            -168.4845,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/17",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            249.26199,
+            -168.606,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_18",
+          "bounds": [
+            251.7005,
+            -177.6325,
+            0.81,
+            251.9735,
+            -177.3895,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/18",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            251.83701,
+            -177.511,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_19",
+          "bounds": [
+            251.8555,
+            -168.7275,
+            0.81,
+            252.1285,
+            -168.4845,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/19",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            251.992,
+            -168.606,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_20",
+          "bounds": [
+            253.0355,
+            -237.1525,
+            0.81,
+            253.2785,
+            -236.8795,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/20",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.157,
+            -237.01601,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_21",
+          "bounds": [
+            253.0355,
+            -231.9375,
+            0.81,
+            253.2785,
+            -231.6645,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/21",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.157,
+            -231.80099,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_22",
+          "bounds": [
+            253.0355,
+            -225.9125,
+            0.81,
+            253.2785,
+            -225.6395,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/22",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.157,
+            -225.776,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_23",
+          "bounds": [
+            253.0355,
+            -219.7875,
+            0.81,
+            253.2785,
+            -219.5145,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/23",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.157,
+            -219.651,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_24",
+          "bounds": [
+            253.0355,
+            -214.0375,
+            0.81,
+            253.2785,
+            -213.7645,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/24",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.157,
+            -213.901,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_25",
+          "bounds": [
+            253.0355,
+            -208.7575,
+            0.81,
+            253.2785,
+            -208.4845,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/25",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.157,
+            -208.621,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_26",
+          "bounds": [
+            253.4155,
+            -258.0575,
+            0.81,
+            253.6585,
+            -257.7845,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/26",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.537,
+            -257.92099,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_27",
+          "bounds": [
+            253.4155,
+            -253.2475,
+            0.81,
+            253.6585,
+            -252.9745,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/27",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.537,
+            -253.11099,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_28",
+          "bounds": [
+            253.4155,
+            -247.9025,
+            0.81,
+            253.6585,
+            -247.6295,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/28",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.537,
+            -247.76601,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_29",
+          "bounds": [
+            253.6255,
+            -177.6325,
+            0.81,
+            253.8985,
+            -177.3895,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/29",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.76199,
+            -177.511,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_30",
+          "bounds": [
+            254.5855,
+            -168.7275,
+            0.81,
+            254.8585,
+            -168.4845,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/30",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            254.722,
+            -168.606,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_31",
+          "bounds": [
+            257.6805,
+            -177.6325,
+            0.81,
+            257.9535,
+            -177.3895,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/31",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            257.81699,
+            -177.511,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_32",
+          "bounds": [
+            257.7205,
+            -168.7275,
+            0.81,
+            257.9935,
+            -168.4845,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/32",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            257.85699,
+            -168.606,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_33",
+          "bounds": [
+            262.4555,
+            -168.7275,
+            0.81,
+            262.7285,
+            -168.4845,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/33",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            262.59201,
+            -168.606,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_34",
+          "bounds": [
+            262.5605,
+            -237.1775,
+            0.81,
+            262.8035,
+            -236.9045,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/34",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            262.68201,
+            -237.041,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_35",
+          "bounds": [
+            262.5605,
+            -230.9075,
+            0.81,
+            262.8035,
+            -230.6345,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/35",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            262.68201,
+            -230.771,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_36",
+          "bounds": [
+            262.5605,
+            -224.8475,
+            0.81,
+            262.8035,
+            -224.5745,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/36",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            262.68201,
+            -224.711,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_37",
+          "bounds": [
+            262.5605,
+            -218.8025,
+            0.81,
+            262.8035,
+            -218.5295,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/37",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            262.68201,
+            -218.666,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_38",
+          "bounds": [
+            262.5605,
+            -213.0525,
+            0.81,
+            262.8035,
+            -212.7795,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/38",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            262.68201,
+            -212.916,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_39",
+          "bounds": [
+            263.3255,
+            -177.6325,
+            0.81,
+            263.5985,
+            -177.3895,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/39",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            263.46201,
+            -177.511,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_1_40",
+          "bounds": [
+            267.2305,
+            -168.7275,
+            0.81,
+            267.5035,
+            -168.4845,
+            1.011
+          ],
+          "id": "union_club_hotel/lights/1/40",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            267.367,
+            -168.606,
+            0.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_02",
+          "bounds": [
+            238.4405,
+            -199.3125,
+            4.41,
+            238.6835,
+            -199.0395,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/02",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -199.17599,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_03",
+          "bounds": [
+            238.4405,
+            -195.7075,
+            4.41,
+            238.6835,
+            -195.4345,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/03",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -195.571,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_04",
+          "bounds": [
+            238.4405,
+            -192.0925,
+            4.41,
+            238.6835,
+            -191.8195,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/04",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -191.95599,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_05",
+          "bounds": [
+            238.4405,
+            -188.4925,
+            4.41,
+            238.6835,
+            -188.2195,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/05",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -188.356,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_06",
+          "bounds": [
+            238.4405,
+            -184.8875,
+            4.41,
+            238.6835,
+            -184.6145,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/06",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -184.75101,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_07",
+          "bounds": [
+            238.4405,
+            -180.8325,
+            4.41,
+            238.6835,
+            -180.5595,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/07",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -180.696,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_08",
+          "bounds": [
+            238.4405,
+            -175.2025,
+            4.41,
+            238.6835,
+            -174.9295,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/08",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -175.06599,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_09",
+          "bounds": [
+            238.4405,
+            -171.6375,
+            4.41,
+            238.6835,
+            -171.3645,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/09",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -171.50101,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_10",
+          "bounds": [
+            244.0405,
+            -260.4275,
+            4.41,
+            244.2835,
+            -260.1545,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/10",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            244.162,
+            -260.29099,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_11",
+          "bounds": [
+            244.0405,
+            -254.3025,
+            4.41,
+            244.2835,
+            -254.0295,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/11",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            244.162,
+            -254.166,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_12",
+          "bounds": [
+            244.0405,
+            -248.9475,
+            4.41,
+            244.2835,
+            -248.6745,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/12",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            244.162,
+            -248.811,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_13",
+          "bounds": [
+            244.0405,
+            -244.0275,
+            4.41,
+            244.2835,
+            -243.7545,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/13",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            244.162,
+            -243.89101,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_14",
+          "bounds": [
+            245.9505,
+            -168.7275,
+            4.41,
+            246.2235,
+            -168.4845,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/14",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            246.08701,
+            -168.606,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_15",
+          "bounds": [
+            247.3855,
+            -201.5275,
+            4.41,
+            247.6285,
+            -201.2545,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/15",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -201.39101,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_16",
+          "bounds": [
+            247.3855,
+            -198.4775,
+            4.41,
+            247.6285,
+            -198.2045,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/16",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -198.341,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_17",
+          "bounds": [
+            247.3855,
+            -194.8475,
+            4.41,
+            247.6285,
+            -194.5745,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/17",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -194.711,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_18",
+          "bounds": [
+            247.3855,
+            -191.2425,
+            4.41,
+            247.6285,
+            -190.9695,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/18",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -191.106,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_19",
+          "bounds": [
+            247.3855,
+            -187.6225,
+            4.41,
+            247.6285,
+            -187.3495,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/19",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -187.48599,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_20",
+          "bounds": [
+            247.3855,
+            -184.0075,
+            4.41,
+            247.6285,
+            -183.7345,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/20",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -183.871,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_21",
+          "bounds": [
+            249.1255,
+            -168.7275,
+            4.41,
+            249.3985,
+            -168.4845,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/21",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            249.26199,
+            -168.606,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_22",
+          "bounds": [
+            251.7005,
+            -177.6325,
+            4.41,
+            251.9735,
+            -177.3895,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/22",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            251.83701,
+            -177.511,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_23",
+          "bounds": [
+            251.8555,
+            -168.7275,
+            4.41,
+            252.1285,
+            -168.4845,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/23",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            251.992,
+            -168.606,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_24",
+          "bounds": [
+            253.0355,
+            -237.1525,
+            4.41,
+            253.2785,
+            -236.8795,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/24",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.157,
+            -237.01601,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_25",
+          "bounds": [
+            253.0355,
+            -231.9375,
+            4.41,
+            253.2785,
+            -231.6645,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/25",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.157,
+            -231.80099,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_26",
+          "bounds": [
+            253.0355,
+            -225.9125,
+            4.41,
+            253.2785,
+            -225.6395,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/26",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.157,
+            -225.776,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_27",
+          "bounds": [
+            253.0355,
+            -219.7875,
+            4.41,
+            253.2785,
+            -219.5145,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/27",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.157,
+            -219.651,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_28",
+          "bounds": [
+            253.0355,
+            -214.0375,
+            4.41,
+            253.2785,
+            -213.7645,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/28",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.157,
+            -213.901,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_29",
+          "bounds": [
+            253.0355,
+            -208.7575,
+            4.41,
+            253.2785,
+            -208.4845,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/29",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.157,
+            -208.621,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_30",
+          "bounds": [
+            253.4155,
+            -264.1975,
+            4.41,
+            253.6585,
+            -263.9245,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/30",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.537,
+            -264.061,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_31",
+          "bounds": [
+            253.4155,
+            -259.3225,
+            4.41,
+            253.6585,
+            -259.0495,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/31",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.537,
+            -259.186,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_32",
+          "bounds": [
+            253.4155,
+            -253.2475,
+            4.41,
+            253.6585,
+            -252.9745,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/32",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.537,
+            -253.11099,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_33",
+          "bounds": [
+            253.4155,
+            -247.9025,
+            4.41,
+            253.6585,
+            -247.6295,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/33",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.537,
+            -247.76601,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_34",
+          "bounds": [
+            253.6255,
+            -177.6325,
+            4.41,
+            253.8985,
+            -177.3895,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/34",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.76199,
+            -177.511,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_35",
+          "bounds": [
+            254.5855,
+            -168.7275,
+            4.41,
+            254.8585,
+            -168.4845,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/35",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            254.722,
+            -168.606,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_36",
+          "bounds": [
+            257.6805,
+            -177.6325,
+            4.41,
+            257.9535,
+            -177.3895,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/36",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            257.81699,
+            -177.511,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_37",
+          "bounds": [
+            257.7205,
+            -168.7275,
+            4.41,
+            257.9935,
+            -168.4845,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/37",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            257.85699,
+            -168.606,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_38",
+          "bounds": [
+            262.4555,
+            -168.7275,
+            4.41,
+            262.7285,
+            -168.4845,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/38",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            262.59201,
+            -168.606,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_39",
+          "bounds": [
+            262.5605,
+            -237.1775,
+            4.41,
+            262.8035,
+            -236.9045,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/39",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            262.68201,
+            -237.041,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_40",
+          "bounds": [
+            262.5605,
+            -230.9075,
+            4.41,
+            262.8035,
+            -230.6345,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/40",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            262.68201,
+            -230.771,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_41",
+          "bounds": [
+            262.5605,
+            -224.8475,
+            4.41,
+            262.8035,
+            -224.5745,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/41",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            262.68201,
+            -224.711,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_42",
+          "bounds": [
+            262.5605,
+            -218.8025,
+            4.41,
+            262.8035,
+            -218.5295,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/42",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            262.68201,
+            -218.666,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_43",
+          "bounds": [
+            262.5605,
+            -213.0525,
+            4.41,
+            262.8035,
+            -212.7795,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/43",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            262.68201,
+            -212.916,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_44",
+          "bounds": [
+            263.3255,
+            -177.6325,
+            4.41,
+            263.5985,
+            -177.3895,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/44",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            263.46201,
+            -177.511,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_2_45",
+          "bounds": [
+            267.2305,
+            -168.7275,
+            4.41,
+            267.5035,
+            -168.4845,
+            4.611
+          ],
+          "id": "union_club_hotel/lights/2/45",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            267.367,
+            -168.606,
+            4.505
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_02",
+          "bounds": [
+            238.4405,
+            -199.3125,
+            7.61,
+            238.6835,
+            -199.0395,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/02",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -199.17599,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_03",
+          "bounds": [
+            238.4405,
+            -195.7075,
+            7.61,
+            238.6835,
+            -195.4345,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/03",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -195.571,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_04",
+          "bounds": [
+            238.4405,
+            -192.0925,
+            7.61,
+            238.6835,
+            -191.8195,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/04",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -191.95599,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_05",
+          "bounds": [
+            238.4405,
+            -188.4925,
+            7.61,
+            238.6835,
+            -188.2195,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/05",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -188.356,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_06",
+          "bounds": [
+            238.4405,
+            -184.8875,
+            7.61,
+            238.6835,
+            -184.6145,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/06",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -184.75101,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_07",
+          "bounds": [
+            238.4405,
+            -180.8325,
+            7.61,
+            238.6835,
+            -180.5595,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/07",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -180.696,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_08",
+          "bounds": [
+            238.4405,
+            -175.2025,
+            7.61,
+            238.6835,
+            -174.9295,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/08",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -175.06599,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_09",
+          "bounds": [
+            238.4405,
+            -171.6375,
+            7.61,
+            238.6835,
+            -171.3645,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/09",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -171.50101,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_10",
+          "bounds": [
+            244.0405,
+            -272.4525,
+            7.61,
+            244.2835,
+            -272.1795,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/10",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            244.162,
+            -272.31601,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_11",
+          "bounds": [
+            244.0405,
+            -266.6875,
+            7.61,
+            244.2835,
+            -266.4145,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/11",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            244.162,
+            -266.55099,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_12",
+          "bounds": [
+            244.0405,
+            -260.4275,
+            7.61,
+            244.2835,
+            -260.1545,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/12",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            244.162,
+            -260.29099,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_13",
+          "bounds": [
+            244.0405,
+            -254.3025,
+            7.61,
+            244.2835,
+            -254.0295,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/13",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            244.162,
+            -254.166,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_14",
+          "bounds": [
+            244.0405,
+            -248.9475,
+            7.61,
+            244.2835,
+            -248.6745,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/14",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            244.162,
+            -248.811,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_15",
+          "bounds": [
+            244.0405,
+            -244.0275,
+            7.61,
+            244.2835,
+            -243.7545,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/15",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            244.162,
+            -243.89101,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_16",
+          "bounds": [
+            245.9505,
+            -168.7275,
+            7.61,
+            246.2235,
+            -168.4845,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/16",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            246.08701,
+            -168.606,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_17",
+          "bounds": [
+            247.3855,
+            -201.5275,
+            7.61,
+            247.6285,
+            -201.2545,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/17",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -201.39101,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_18",
+          "bounds": [
+            247.3855,
+            -198.4775,
+            7.61,
+            247.6285,
+            -198.2045,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/18",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -198.341,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_19",
+          "bounds": [
+            247.3855,
+            -194.8475,
+            7.61,
+            247.6285,
+            -194.5745,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/19",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -194.711,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_20",
+          "bounds": [
+            247.3855,
+            -191.2425,
+            7.61,
+            247.6285,
+            -190.9695,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/20",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -191.106,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_21",
+          "bounds": [
+            247.3855,
+            -187.6225,
+            7.61,
+            247.6285,
+            -187.3495,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/21",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -187.48599,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_22",
+          "bounds": [
+            247.3855,
+            -184.0075,
+            7.61,
+            247.6285,
+            -183.7345,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/22",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -183.871,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_23",
+          "bounds": [
+            249.1255,
+            -168.7275,
+            7.61,
+            249.3985,
+            -168.4845,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/23",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            249.26199,
+            -168.606,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_24",
+          "bounds": [
+            251.7005,
+            -177.6325,
+            7.61,
+            251.9735,
+            -177.3895,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/24",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            251.83701,
+            -177.511,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_25",
+          "bounds": [
+            251.8555,
+            -168.7275,
+            7.61,
+            252.1285,
+            -168.4845,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/25",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            251.992,
+            -168.606,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_26",
+          "bounds": [
+            253.0355,
+            -237.1525,
+            7.61,
+            253.2785,
+            -236.8795,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/26",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.157,
+            -237.01601,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_27",
+          "bounds": [
+            253.0355,
+            -231.9375,
+            7.61,
+            253.2785,
+            -231.6645,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/27",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.157,
+            -231.80099,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_28",
+          "bounds": [
+            253.0355,
+            -225.9125,
+            7.61,
+            253.2785,
+            -225.6395,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/28",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.157,
+            -225.776,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_29",
+          "bounds": [
+            253.0355,
+            -219.7875,
+            7.61,
+            253.2785,
+            -219.5145,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/29",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.157,
+            -219.651,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_30",
+          "bounds": [
+            253.0355,
+            -214.0375,
+            7.61,
+            253.2785,
+            -213.7645,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/30",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.157,
+            -213.901,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_31",
+          "bounds": [
+            253.0355,
+            -208.7575,
+            7.61,
+            253.2785,
+            -208.4845,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/31",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.157,
+            -208.621,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_32",
+          "bounds": [
+            253.4155,
+            -275.3275,
+            7.61,
+            253.6585,
+            -275.0545,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/32",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.537,
+            -275.19101,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_33",
+          "bounds": [
+            253.4155,
+            -265.5925,
+            7.61,
+            253.6585,
+            -265.3195,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/33",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.537,
+            -265.45599,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_34",
+          "bounds": [
+            253.4155,
+            -259.3225,
+            7.61,
+            253.6585,
+            -259.0495,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/34",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.537,
+            -259.186,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_35",
+          "bounds": [
+            253.4155,
+            -253.2475,
+            7.61,
+            253.6585,
+            -252.9745,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/35",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.537,
+            -253.11099,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_36",
+          "bounds": [
+            253.4155,
+            -247.9025,
+            7.61,
+            253.6585,
+            -247.6295,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/36",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.537,
+            -247.76601,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_37",
+          "bounds": [
+            253.6255,
+            -177.6325,
+            7.61,
+            253.8985,
+            -177.3895,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/37",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.76199,
+            -177.511,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_38",
+          "bounds": [
+            254.5855,
+            -168.7275,
+            7.61,
+            254.8585,
+            -168.4845,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/38",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            254.722,
+            -168.606,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_39",
+          "bounds": [
+            257.6805,
+            -177.6325,
+            7.61,
+            257.9535,
+            -177.3895,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/39",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            257.81699,
+            -177.511,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_40",
+          "bounds": [
+            257.7205,
+            -168.7275,
+            7.61,
+            257.9935,
+            -168.4845,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/40",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            257.85699,
+            -168.606,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_41",
+          "bounds": [
+            262.4555,
+            -168.7275,
+            7.61,
+            262.7285,
+            -168.4845,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/41",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            262.59201,
+            -168.606,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_42",
+          "bounds": [
+            262.5605,
+            -237.1775,
+            7.61,
+            262.8035,
+            -236.9045,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/42",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            262.68201,
+            -237.041,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_43",
+          "bounds": [
+            262.5605,
+            -230.9075,
+            7.61,
+            262.8035,
+            -230.6345,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/43",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            262.68201,
+            -230.771,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_44",
+          "bounds": [
+            262.5605,
+            -224.8475,
+            7.61,
+            262.8035,
+            -224.5745,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/44",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            262.68201,
+            -224.711,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_45",
+          "bounds": [
+            262.5605,
+            -218.8025,
+            7.61,
+            262.8035,
+            -218.5295,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/45",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            262.68201,
+            -218.666,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_46",
+          "bounds": [
+            262.5605,
+            -213.0525,
+            7.61,
+            262.8035,
+            -212.7795,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/46",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            262.68201,
+            -212.916,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_47",
+          "bounds": [
+            263.3255,
+            -177.6325,
+            7.61,
+            263.5985,
+            -177.3895,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/47",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            263.46201,
+            -177.511,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_3_48",
+          "bounds": [
+            267.2305,
+            -168.7275,
+            7.61,
+            267.5035,
+            -168.4845,
+            7.811
+          ],
+          "id": "union_club_hotel/lights/3/48",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            267.367,
+            -168.606,
+            7.705
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_02",
+          "bounds": [
+            238.4405,
+            -199.3125,
+            10.71,
+            238.6835,
+            -199.0395,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/02",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -199.17599,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_03",
+          "bounds": [
+            238.4405,
+            -195.7075,
+            10.71,
+            238.6835,
+            -195.4345,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/03",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -195.571,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_04",
+          "bounds": [
+            238.4405,
+            -192.0925,
+            10.71,
+            238.6835,
+            -191.8195,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/04",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -191.95599,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_05",
+          "bounds": [
+            238.4405,
+            -188.4925,
+            10.71,
+            238.6835,
+            -188.2195,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/05",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -188.356,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_06",
+          "bounds": [
+            238.4405,
+            -184.8875,
+            10.71,
+            238.6835,
+            -184.6145,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/06",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -184.75101,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_07",
+          "bounds": [
+            238.4405,
+            -180.8325,
+            10.71,
+            238.6835,
+            -180.5595,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/07",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -180.696,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_08",
+          "bounds": [
+            238.4405,
+            -175.2025,
+            10.71,
+            238.6835,
+            -174.9295,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/08",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -175.06599,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_09",
+          "bounds": [
+            238.4405,
+            -171.6375,
+            10.71,
+            238.6835,
+            -171.3645,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/09",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -171.50101,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_10",
+          "bounds": [
+            245.9505,
+            -168.7275,
+            10.71,
+            246.2235,
+            -168.4845,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/10",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            246.08701,
+            -168.606,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_11",
+          "bounds": [
+            247.3855,
+            -201.5275,
+            10.71,
+            247.6285,
+            -201.2545,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/11",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -201.39101,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_12",
+          "bounds": [
+            247.3855,
+            -198.4775,
+            10.71,
+            247.6285,
+            -198.2045,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/12",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -198.341,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_13",
+          "bounds": [
+            247.3855,
+            -194.8475,
+            10.71,
+            247.6285,
+            -194.5745,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/13",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -194.711,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_14",
+          "bounds": [
+            247.3855,
+            -191.2425,
+            10.71,
+            247.6285,
+            -190.9695,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/14",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -191.106,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_15",
+          "bounds": [
+            247.3855,
+            -187.6225,
+            10.71,
+            247.6285,
+            -187.3495,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/15",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -187.48599,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_16",
+          "bounds": [
+            247.3855,
+            -184.0075,
+            10.71,
+            247.6285,
+            -183.7345,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/16",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -183.871,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_17",
+          "bounds": [
+            249.1255,
+            -168.7275,
+            10.71,
+            249.3985,
+            -168.4845,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/17",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            249.26199,
+            -168.606,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_18",
+          "bounds": [
+            251.7005,
+            -177.6325,
+            10.71,
+            251.9735,
+            -177.3895,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/18",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            251.83701,
+            -177.511,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_19",
+          "bounds": [
+            251.8555,
+            -168.7275,
+            10.71,
+            252.1285,
+            -168.4845,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/19",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            251.992,
+            -168.606,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_20",
+          "bounds": [
+            253.6255,
+            -177.6325,
+            10.71,
+            253.8985,
+            -177.3895,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/20",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.76199,
+            -177.511,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_21",
+          "bounds": [
+            254.5855,
+            -168.7275,
+            10.71,
+            254.8585,
+            -168.4845,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/21",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            254.722,
+            -168.606,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_22",
+          "bounds": [
+            257.6805,
+            -177.6325,
+            10.71,
+            257.9535,
+            -177.3895,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/22",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            257.81699,
+            -177.511,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_23",
+          "bounds": [
+            257.7205,
+            -168.7275,
+            10.71,
+            257.9935,
+            -168.4845,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/23",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            257.85699,
+            -168.606,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_24",
+          "bounds": [
+            262.4555,
+            -168.7275,
+            10.71,
+            262.7285,
+            -168.4845,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/24",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            262.59201,
+            -168.606,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_25",
+          "bounds": [
+            263.3255,
+            -177.6325,
+            10.71,
+            263.5985,
+            -177.3895,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/25",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            263.46201,
+            -177.511,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_4_26",
+          "bounds": [
+            267.2305,
+            -168.7275,
+            10.71,
+            267.5035,
+            -168.4845,
+            10.911
+          ],
+          "id": "union_club_hotel/lights/4/26",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            267.367,
+            -168.606,
+            10.805
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_02",
+          "bounds": [
+            238.4405,
+            -199.3125,
+            13.81,
+            238.6835,
+            -199.0395,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/02",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -199.17599,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_03",
+          "bounds": [
+            238.4405,
+            -195.7075,
+            13.81,
+            238.6835,
+            -195.4345,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/03",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -195.571,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_04",
+          "bounds": [
+            238.4405,
+            -192.0925,
+            13.81,
+            238.6835,
+            -191.8195,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/04",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -191.95599,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_05",
+          "bounds": [
+            238.4405,
+            -188.4925,
+            13.81,
+            238.6835,
+            -188.2195,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/05",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -188.356,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_06",
+          "bounds": [
+            238.4405,
+            -184.8875,
+            13.81,
+            238.6835,
+            -184.6145,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/06",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -184.75101,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_07",
+          "bounds": [
+            238.4405,
+            -180.8325,
+            13.81,
+            238.6835,
+            -180.5595,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/07",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -180.696,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_08",
+          "bounds": [
+            238.4405,
+            -175.2025,
+            13.81,
+            238.6835,
+            -174.9295,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/08",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -175.06599,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_09",
+          "bounds": [
+            238.4405,
+            -171.6375,
+            13.81,
+            238.6835,
+            -171.3645,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/09",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            238.562,
+            -171.50101,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_10",
+          "bounds": [
+            245.9505,
+            -168.7275,
+            13.81,
+            246.2235,
+            -168.4845,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/10",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            246.08701,
+            -168.606,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_11",
+          "bounds": [
+            247.3855,
+            -201.5275,
+            13.81,
+            247.6285,
+            -201.2545,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/11",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -201.39101,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_12",
+          "bounds": [
+            247.3855,
+            -198.4775,
+            13.81,
+            247.6285,
+            -198.2045,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/12",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -198.341,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_13",
+          "bounds": [
+            247.3855,
+            -194.8475,
+            13.81,
+            247.6285,
+            -194.5745,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/13",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -194.711,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_14",
+          "bounds": [
+            247.3855,
+            -191.2425,
+            13.81,
+            247.6285,
+            -190.9695,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/14",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -191.106,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_15",
+          "bounds": [
+            247.3855,
+            -187.6225,
+            13.81,
+            247.6285,
+            -187.3495,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/15",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -187.48599,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_16",
+          "bounds": [
+            247.3855,
+            -184.0075,
+            13.81,
+            247.6285,
+            -183.7345,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/16",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            247.507,
+            -183.871,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_17",
+          "bounds": [
+            249.1255,
+            -168.7275,
+            13.81,
+            249.3985,
+            -168.4845,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/17",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            249.26199,
+            -168.606,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_18",
+          "bounds": [
+            251.7005,
+            -177.6325,
+            13.81,
+            251.9735,
+            -177.3895,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/18",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            251.83701,
+            -177.511,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_19",
+          "bounds": [
+            251.8555,
+            -168.7275,
+            13.81,
+            252.1285,
+            -168.4845,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/19",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            251.992,
+            -168.606,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_20",
+          "bounds": [
+            253.6255,
+            -177.6325,
+            13.81,
+            253.8985,
+            -177.3895,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/20",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            253.76199,
+            -177.511,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_21",
+          "bounds": [
+            254.5855,
+            -168.7275,
+            13.81,
+            254.8585,
+            -168.4845,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/21",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            254.722,
+            -168.606,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_22",
+          "bounds": [
+            257.6805,
+            -177.6325,
+            13.81,
+            257.9535,
+            -177.3895,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/22",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            257.81699,
+            -177.511,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_23",
+          "bounds": [
+            257.7205,
+            -168.7275,
+            13.81,
+            257.9935,
+            -168.4845,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/23",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            257.85699,
+            -168.606,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_24",
+          "bounds": [
+            262.4555,
+            -168.7275,
+            13.81,
+            262.7285,
+            -168.4845,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/24",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            262.59201,
+            -168.606,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_25",
+          "bounds": [
+            263.3255,
+            -177.6325,
+            13.81,
+            263.5985,
+            -177.3895,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/25",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            263.46201,
+            -177.511,
+            13.905
+          ]
+        },
+        {
+          "object": "UCH_Lamp_5_26",
+          "bounds": [
+            267.2305,
+            -168.7275,
+            13.81,
+            267.5035,
+            -168.4845,
+            14.011
+          ],
+          "id": "union_club_hotel/lights/5/26",
+          "role": "bedside_lamp",
+          "action": "toggle_light",
+          "pivot": [
+            267.367,
+            -168.606,
+            13.905
+          ]
         }
       ]
     },
