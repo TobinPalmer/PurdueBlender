@@ -1134,21 +1134,39 @@
   "modular/buildings/heine_pharmacy.blend": {
     "rank": 37,
     "name": "Heine Pharmacy",
-    "asset_sha256": "463070cb24efdfb6413862273356e4ae5cbe758129b8508151dea910c20bc0f6",
+    "asset_sha256": "d44756531a6712ba9dc22b125c9db5f3fbdeec8dcca30d5fab85bedf9e04f36d",
     "exterior": 9.2,
-    "interior": 8.7,
+    "interior": 9.0,
     "status": "official",
-    "finding": "Arched base and vertical bays match. Turquoise seating is present, with weaker branding along the hall.",
+    "finding": "The Commons now has a stacked wordmark, pharmacy emblem and molecular panels. Vertical welcome lettering is on the lounge edge instead of the opposite corridor return.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r05)](audit/heine_pharmacy/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/heine_pharmacy/)",
     "views": [
-      "finished_buildings/heine_pharmacy/"
+      "audit/campus_photo_review/revisions/37/hall/ext_entry.jpg",
+      "audit/campus_photo_review/revisions/37/hall/ext_ne_facade.jpg",
+      "audit/campus_photo_review/revisions/37/hall/ext_roof_full.jpg",
+      "audit/campus_photo_review/revisions/37/hall/ext_se_mall.jpg",
+      "audit/campus_photo_review/revisions/37/hall/ext_sw_auditorium.jpg",
+      "audit/campus_photo_review/revisions/37/hall/ext_west_wing.jpg",
+      "audit/campus_photo_review/revisions/37/hall/probe_01_commons_atrium.jpg",
+      "audit/campus_photo_review/revisions/37/hall/probe_02_commons_branding.jpg",
+      "audit/campus_photo_review/revisions/37/hall/probe_02_commons_front.jpg",
+      "audit/campus_photo_review/revisions/37/hall/probe_03_f2_classroom.jpg",
+      "audit/campus_photo_review/revisions/37/hall/probe_04_f1_lobby.jpg",
+      "audit/campus_photo_review/revisions/37/hall/probe_05_f1_pharmacy_118.jpg",
+      "audit/campus_photo_review/revisions/37/hall/probe_06_f1_auditorium_172.jpg",
+      "audit/campus_photo_review/revisions/37/hall/probe_07_f1_lecture_164.jpg",
+      "audit/campus_photo_review/revisions/37/hall/probe_08_f4_chem_lab.jpg",
+      "audit/campus_photo_review/revisions/37/hall/probe_09_stairwell_1s03.jpg",
+      "audit/campus_photo_review/revisions/37/hall/section.jpg"
     ],
     "references": [
       "audit/heine_pharmacy/second_pass/sources/dc_interior_00.jpg",
       "research/second_pass/buildings/heine_pharmacy/sources/purdue_events_heine.jpg",
       "audit/heine_pharmacy/second_pass/sources/dc_interior_05.jpg",
-      "audit/heine_pharmacy/second_pass/sources/dc_interior_06.jpg"
-    ]
+      "audit/heine_pharmacy/second_pass/sources/dc_interior_06.jpg",
+      "https://designcollaborative.com/dc-project/purdue-university-robert-e-heine-pharmacy-building/"
+    ],
+    "report": "audit/campus_photo_review/revisions/37/hall/README.md"
   },
   "modular/buildings/agricultural_administration_building.blend": {
     "rank": 38,

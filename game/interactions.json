@@ -4273,8 +4273,27 @@
       ]
     },
     "modular/buildings/heine_pharmacy.blend": {
-      "sha256": "463070cb24efdfb6413862273356e4ae5cbe758129b8508151dea910c20bc0f6",
+      "sha256": "d44756531a6712ba9dc22b125c9db5f3fbdeec8dcca30d5fab85bedf9e04f36d",
       "objects": [
+        {
+          "object": "Heine | Student Commons | Pharmacy wall",
+          "bounds": [
+            -8.5,
+            1.459,
+            3.8091,
+            -2.5,
+            1.477,
+            7.0411
+          ],
+          "id": "heine_pharmacy/commons/graphic",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            -5.5,
+            1.477,
+            3.84
+          ]
+        },
         {
           "object": "RHPH_Lobby_DirectoryHeader.001",
           "bounds": [

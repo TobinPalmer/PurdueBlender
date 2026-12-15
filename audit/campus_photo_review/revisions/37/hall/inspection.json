@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "d44756531a6712ba9dc22b125c9db5f3fbdeec8dcca30d5fab85bedf9e04f36d",
+  "version": "5.3.1",
+  "collection": "Asset_heine_pharmacy",
+  "objects": 16,
+  "libraries": 0,
+  "bounds": [
+    [
+      -36.45,
+      -34.1456,
+      -0.25
+    ],
+    [
+      36.2955,
+      34.1176,
+      23.35
+    ]
+  ],
+  "invalid_meshes": 0
+}
