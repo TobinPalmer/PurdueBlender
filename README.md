@@ -50,15 +50,15 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 The totals include [Kyle’s eight libraries](#kyles-new-building-libraries). The **232** ranked buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**99 of 240** currently score above 9 on both sides. **238 of 240** have current official grades.
+**100 of 240** currently score above 9 on both sides. **238 of 240** have current official grades.
 
 | Owner | Buildings | Graded | Both > 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
 | Tobin | 143 | 143 | 64 | 79 |
-| Rossen | 41 | 41 | 15 | 26 |
+| Rossen | 41 | 41 | 16 | 25 |
 | Tobin Mac | 48 | 48 | 16 | 32 |
 | Kyle | 8 | 6 | 4 | 4 |
-| All buildings | 240 | 238 | 99 | 141 |
+| All buildings | 240 | 238 | 100 | 140 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -133,7 +133,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 65 | [Hansen Life Sciences](modular/buildings/hansen_life_sciences.blend) | Tobin | [9.3/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-65) · official |
 | 66 | [The Moosehead Lounge](modular/buildings/massing_the_moosehead_lounge_f81529e.blend) | Rossen | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/66/443ac8515f5f/README.md) · official |
 | 67 | [Hawkins Hall](modular/buildings/hawkins_hall_282335f.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/67/c871299abbc4/README.md) · official |
-| 68 | [University Book Store](modular/buildings/massing_university_book_store_717bf2c.blend) | Rossen | [9.1/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-68) · official |
+| 68 | [University Book Store](modular/buildings/massing_university_book_store_717bf2c.blend) | Rossen | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/68/2a5685b86032/README.md) · official |
 | 69 | [Alpha Xi Delta](modular/buildings/house_301841248_fe939c7.blend) | Tobin | [9.2/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/69/488767b05c63/README.md) · official |
 | 70 | [Smith Hall](modular/buildings/massing_smith_hall_4c2018f.blend) | Rossen | [8.7/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-70) · official |
 | 71 | [Asian American and Asian Resource and Cultural Center](modular/buildings/asian_american_resource_and_cultural_center.blend) | Tobin | [9.1/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/71/9368ac713d6e/README.md) · official |

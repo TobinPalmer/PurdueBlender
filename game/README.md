@@ -33,3 +33,7 @@ Run this geometry check with Blender. It samples 32 directions per rim and downw
 ```sh
 blender -b --factory-startup --disable-autoexec modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend --python-exit-code 1 -P scripts/game/check_hoops.py
 ```
+
+## Store checkout
+
+The University Book Store has three register screens with the `checkout` action. Use the screen bounds for targeting and the ID to open a shop UI. Inventory, prices and checkout logic belong in the game. Each drinkware rack is one inspectable object.

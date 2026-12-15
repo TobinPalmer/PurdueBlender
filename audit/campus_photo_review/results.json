@@ -1780,21 +1780,26 @@
   "modular/buildings/massing_university_book_store_717bf2c.blend": {
     "rank": 68,
     "name": "University Book Store",
-    "asset_sha256": "6b4a49ab4ad40d48aa9a58c7249e54ff284d7d019f6c50c5a8184fa4d8db4586",
+    "asset_sha256": "2a5685b8603247a6fc9d5b7cf6425572f62fc8c92bc6211c084d6369af172531",
     "exterior": 9.1,
-    "interior": 8.6,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Storefront lettering and facade bands are close. Retail shelving reads well but display density and focal merchandise need attention.",
+    "finding": "The turret, awning rhythm, brick base, storefront lettering and display windows are clear on the two main approaches. Roof and reverse views show the annex junction and service volumes. Rear finish and fine roof details are less certain. The earlier review flagged repetitive merchandise. Two freestanding racks now hold 112 individually modeled bottles with contrasting caps, bands and labels. The separate knitwear close-up resolves necklines, folded edges, labels and irregular stack heights. The register view shows three checkout positions. Also checked the textbook aisles, hanging shirts, annex, stairs and retail ceiling. Merchandise colors and placement are representative. Some boxed displays remain repetitive. The stock and upper spaces have weaker coverage. The two racks and three register screens have game IDs. Checkout flow and aisle navigation have not been simulated.",
     "previous": "[9.05/10 ext · 9.12/10 int (solo)](audit/grade9/68.md) · [Earlier review](audit/massing_university_book_store_717bf2c/second_pass/review_r02/result.json)",
     "views": [
-      "audit/grade9/68.jpg"
+      "audit/campus_photo_review/revisions/68/2a5685b86032/views.jpg",
+      "audit/campus_photo_review/revisions/68/2a5685b86032/section.jpg"
     ],
     "references": [
       "audit/massing_university_book_store_717bf2c/second_pass/sources/s02_loc8_west_south_turret_frontal.jpg",
       "audit/massing_university_book_store_717bf2c/second_pass/sources/s10_commons_happy_hollow_state_st_context_2018.jpg",
       "audit/massing_university_book_store_717bf2c/second_pass/sources/s01_flickr_55031235923_west_full_2025.jpg",
-      "audit/massing_university_book_store_717bf2c/second_pass/sources/s26_loc8_sw_turret_interior_totem_soffit.jpg"
-    ]
+      "audit/massing_university_book_store_717bf2c/second_pass/sources/s26_loc8_sw_turret_interior_totem_soffit.jpg",
+      "audit/massing_university_book_store_717bf2c/second_pass/sources/s22_loc8_wide_retail_hall_pillars_vct.jpg",
+      "audit/massing_university_book_store_717bf2c/second_pass/sources/s25_loc8_checkout_queue_and_soffit.jpg",
+      "audit/massing_university_book_store_717bf2c/second_pass/sources/s27_loc8_display_fixtures_details_4panel.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/68/2a5685b86032/README.md"
   },
   "modular/buildings/house_301841248_fe939c7.blend": {
     "rank": 69,

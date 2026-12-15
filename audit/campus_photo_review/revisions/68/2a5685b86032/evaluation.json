@@ -1,0 +1,45 @@
+{
+  "outside": [
+    2.75,
+    2.35,
+    1.85,
+    1.25,
+    0.9
+  ],
+  "inside": [
+    2.7,
+    2.35,
+    1.9,
+    1.3,
+    0.85
+  ],
+  "exterior": 9.1,
+  "interior": 9.1,
+  "limits": "Merchandise colors and placement are representative. Some boxed displays remain repetitive. The stock and upper spaces have weaker coverage. The two racks and three register screens have game IDs. Checkout flow and aisle navigation have not been simulated.",
+  "photos": [
+    [
+      "Retail floor and round bottle stand",
+      "audit/massing_university_book_store_717bf2c/second_pass/sources/s22_loc8_wide_retail_hall_pillars_vct.jpg"
+    ],
+    [
+      "Checkout and queue",
+      "audit/massing_university_book_store_717bf2c/second_pass/sources/s25_loc8_checkout_queue_and_soffit.jpg"
+    ],
+    [
+      "Apparel and fixture details",
+      "audit/massing_university_book_store_717bf2c/second_pass/sources/s27_loc8_display_fixtures_details_4panel.jpg"
+    ]
+  ],
+  "new_objects": [
+    "UBS_Drinkware_01",
+    "UBS_Drinkware_02",
+    "UBS_Folded_Knits"
+  ],
+  "asset_sha256": "2a5685b8603247a6fc9d5b7cf6425572f62fc8c92bc6211c084d6369af172531",
+  "previous_sha256": "6b4a49ab4ad40d48aa9a58c7249e54ff284d7d019f6c50c5a8184fa4d8db4586",
+  "previous_report": "audit/campus_photo_review/README.md#rank-68",
+  "author": "Codex (solo)",
+  "date": "2026-12-14",
+  "capture_dates": "Unknown unless indicated by the publisher",
+  "status": "official"
+}

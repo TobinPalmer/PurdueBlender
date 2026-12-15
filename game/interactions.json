@@ -2849,8 +2849,104 @@
       ]
     },
     "modular/buildings/massing_university_book_store_717bf2c.blend": {
-      "sha256": "6b4a49ab4ad40d48aa9a58c7249e54ff284d7d019f6c50c5a8184fa4d8db4586",
-      "objects": []
+      "sha256": "2a5685b8603247a6fc9d5b7cf6425572f62fc8c92bc6211c084d6369af172531",
+      "objects": [
+        {
+          "object": "UBS_Drinkware_01",
+          "bounds": [
+            -8.936,
+            -10.596,
+            0.085,
+            -8.224,
+            -9.884,
+            1.661
+          ],
+          "id": "university_book_store/drinkware/1",
+          "role": "merchandise",
+          "action": "inspect",
+          "pivot": [
+            -8.58,
+            -10.24,
+            0.085
+          ]
+        },
+        {
+          "object": "UBS_Drinkware_02",
+          "bounds": [
+            -6.356,
+            -6.276,
+            0.085,
+            -5.644,
+            -5.564,
+            1.661
+          ],
+          "id": "university_book_store/drinkware/2",
+          "role": "merchandise",
+          "action": "inspect",
+          "pivot": [
+            -6.0,
+            -5.92,
+            0.085
+          ]
+        },
+        {
+          "object": "r03 register screen",
+          "bounds": [
+            -7.715,
+            -7.93,
+            1.295,
+            -7.285,
+            -7.83,
+            1.625
+          ],
+          "id": "university_book_store/checkout/1",
+          "role": "register",
+          "action": "checkout",
+          "pivot": [
+            -7.5,
+            -7.88,
+            1.46
+          ]
+        },
+        {
+          "object": "r03 register screen.001",
+          "bounds": [
+            -6.515,
+            -7.93,
+            1.295,
+            -6.085,
+            -7.83,
+            1.625
+          ],
+          "id": "university_book_store/checkout/2",
+          "role": "register",
+          "action": "checkout",
+          "pivot": [
+            -6.3,
+            -7.88,
+            1.46
+          ]
+        },
+        {
+          "object": "r03 register screen.002",
+          "bounds": [
+            -5.315,
+            -7.93,
+            1.295,
+            -4.885,
+            -7.83,
+            1.625
+          ],
+          "id": "university_book_store/checkout/3",
+          "role": "register",
+          "action": "checkout",
+          "pivot": [
+            -5.1,
+            -7.88,
+            1.46
+          ]
+        }
+      ]
     },
     "modular/buildings/massing_university_church_84b2a1b.blend": {
       "sha256": "5f3e581710655c24377d687a6fc815c519ced2896abd44ed746354544d64865a",

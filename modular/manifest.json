@@ -136232,9 +136232,12 @@
         "Interior | low merchandise display",
         "Interior | display top",
         "Interior | low merchandise display.001",
-        "Interior | display top.001"
+        "Interior | display top.001",
+        "UBS_Drinkware_01",
+        "UBS_Drinkware_02",
+        "UBS_Folded_Knits"
       ],
-      "object_count": 538,
+      "object_count": 541,
       "bounds_world_m": [
         [
           290.77919429229604,
