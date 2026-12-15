@@ -479,8 +479,28 @@
       "objects": []
     },
     "modular/buildings/alpha_chi_omega_fid765.blend": {
-      "sha256": "409a6c9da2448c77ea2bb5dfbaf0f8b898a8e6233bbe082c901c22e386d98c23",
-      "objects": []
+      "sha256": "8b20ccb5f868a1ad55209a04f44e08d4e47e967b8b2c61c4449e92257441910e",
+      "objects": [
+        {
+          "object": "ALPHA CHI OMEGA | music",
+          "bounds": [
+            -1.2547,
+            -3.5276,
+            1.457,
+            -0.2058,
+            -2.4344,
+            2.347
+          ],
+          "id": "alpha_chi_omega_fid765/wall/music",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -0.71037,
+            -3.0,
+            1.902
+          ]
+        }
+      ]
     },
     "modular/buildings/alpha_chi_rho_0cb591a.blend": {
       "sha256": "e5cd0833088080a121e8b00e1c6a06f1e0abc9428781ae4f778c068a122cdb17",
@@ -830,8 +850,28 @@
       ]
     },
     "modular/buildings/alpha_epsilon_pi.blend": {
-      "sha256": "af0c0c7cd980b1c03f07cb15fec16ce0ef6a78a88b76d48e7011e0c2fd63c424",
-      "objects": []
+      "sha256": "a0df6212bb5730cfa784a99d442e861294f12c347463922c06906494e2b73df1",
+      "objects": [
+        {
+          "object": "ALPHA EPSILON PI | gable",
+          "bounds": [
+            4.5365,
+            -2.5633,
+            1.79,
+            5.7421,
+            -1.7564,
+            2.47
+          ],
+          "id": "alpha_epsilon_pi/wall/gable",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            5.15585,
+            -2.18547,
+            2.13
+          ]
+        }
+      ]
     },
     "modular/buildings/american_railway_building.blend": {
       "sha256": "02b7bb8900a72deb954ca093e56b3bd318003e881a37072002cf937f9c5ec6be",
@@ -8237,8 +8277,28 @@
       ]
     },
     "modular/buildings/chi_psi.blend": {
-      "sha256": "6d79fe5039b01d45b8ec5302fca46b99ff0b9a49c47c2d130641d956df29ba4a",
-      "objects": []
+      "sha256": "e8bd7c8def9b5f90268ba0d8cc06d36e3346f3d95b9b59c27a7cc5cff5182190",
+      "objects": [
+        {
+          "object": "CHI PSI | menu",
+          "bounds": [
+            7.9571,
+            -4.6004,
+            1.55,
+            8.7653,
+            -3.3679,
+            2.49
+          ],
+          "id": "chi_psi/wall/menu",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            8.38631,
+            -4.0,
+            2.02
+          ]
+        }
+      ]
     },
     "modular/buildings/class_of_1950.blend": {
       "sha256": "ba2e2cb8325e21122c8e1f29715aa7a75086a2f53e59d638b629aabb7a42f0af",
@@ -8396,8 +8456,28 @@
       "objects": []
     },
     "modular/buildings/fairway_cooperative_2101b77.blend": {
-      "sha256": "2621ec1b20a182c3e4fb20045491a297598ebf6d742305c4de91704ae7198dfc",
-      "objects": []
+      "sha256": "7a7f6b0a461c9c02df78cd1b179c4ec6e6591a1f14edce527fc66d46ea9fad89",
+      "objects": [
+        {
+          "object": "FAIRWAY | rota",
+          "bounds": [
+            -1136.827,
+            511.6343,
+            1.22,
+            -1135.548,
+            512.4685,
+            2.16
+          ],
+          "id": "fairway_cooperative_2101b77/wall/rota",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -1136.15662,
+            512.0,
+            1.69
+          ]
+        }
+      ]
     },
     "modular/buildings/faith_west_community_center_84aa829.blend": {
       "sha256": "a89171429b5025566fc6e93515b04163c699e5343daa5e95a1b038086611fa82",
@@ -8842,8 +8922,28 @@
       "objects": []
     },
     "modular/buildings/gamma_phi_beta.blend": {
-      "sha256": "9419df82fbc0e227f5c39405093ed98b142f3a1595d9b27bfbd226380ef32c40",
-      "objects": []
+      "sha256": "b12a3fe79a2f0da3d995eb2152da14bdf35574720c058ddb6b39c8d52cb82d9a",
+      "objects": [
+        {
+          "object": "Gamma Phi Beta | art",
+          "bounds": [
+            0.9364,
+            0.3393,
+            1.28,
+            1.5696,
+            1.6351,
+            1.96
+          ],
+          "id": "gamma_phi_beta/wall/art",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            1.2812,
+            1.0,
+            1.62
+          ]
+        }
+      ]
     },
     "modular/buildings/grant_street_parking_garage_pgg_f46c894.blend": {
       "sha256": "7cf110f979cd2088004e529fa37bfeccf08ca9ecb5faffbec165ee6137ab2779",
@@ -11087,16 +11187,76 @@
       "objects": []
     },
     "modular/buildings/house_301841331_735e92f.blend": {
-      "sha256": "6c18740781a977b0ec08deb4431620a9c05c5403b53bfca94ba5c01398ad94d9",
-      "objects": []
+      "sha256": "ec31fbfe2345881c7e25b5f2fcbd9c6ee038525daed60e1b1abfa7db492c9af4",
+      "objects": [
+        {
+          "object": "ALPHA PHI | pennant",
+          "bounds": [
+            -1113.6895,
+            768.1193,
+            4.645,
+            -1112.5447,
+            769.0122,
+            5.49
+          ],
+          "id": "house_301841331_735e92f/wall/pennant",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -1113.09766,
+            768.59119,
+            5.03
+          ]
+        }
+      ]
     },
     "modular/buildings/house_301841333_affe21e.blend": {
-      "sha256": "27f40c0f9480127a633cf6474b309898076216eb0c40930b2628f1c0db4dabf9",
-      "objects": []
+      "sha256": "6eeaf27bb57f7dc95dfcebcdc5e377ade8bf034090966422160e150a30db7b21",
+      "objects": [
+        {
+          "object": "Delta Delta Delta | art",
+          "bounds": [
+            3.1455,
+            -4.6868,
+            1.56,
+            3.3284,
+            -3.2917,
+            2.24
+          ],
+          "id": "house_301841333_affe21e/wall/art",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            3.20604,
+            -3.98655,
+            1.9
+          ]
+        }
+      ]
     },
     "modular/buildings/house_301841610_b6ad6ed.blend": {
-      "sha256": "64effe45a9436192af1429c2add50a955b6d3a2f2dc7c3f7dc69ab24d96f29b3",
-      "objects": []
+      "sha256": "038a416c714f4a5768706227e90456ad8d97a5cd029b2c78c8e71816b0b32cf3",
+      "objects": [
+        {
+          "object": "EVANS SCHOLARS | board",
+          "bounds": [
+            -6.2301,
+            0.0798,
+            4.71,
+            -4.8671,
+            0.7186,
+            5.65
+          ],
+          "id": "house_301841610_b6ad6ed/wall/board",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -5.57092,
+            0.34352,
+            5.18
+          ]
+        }
+      ]
     },
     "modular/buildings/house_860826641_2c90f97.blend": {
       "sha256": "427c1623b5b4a969e5d67d930fac7c9a2642ed5c950ec57deeb5379eaa979502",
@@ -13828,8 +13988,28 @@
       ]
     },
     "modular/buildings/massing_animal_holding_facility_4733f46.blend": {
-      "sha256": "d18fdaea451e218c3048bf480000ea83d7d1f31885c0904c04f371f912a8f608",
-      "objects": []
+      "sha256": "c0aabe5ea8583f59686e9f0f3072a9bcc5d43d3e85bb4f5f45ee4af087697e2c",
+      "objects": [
+        {
+          "object": "Reception | files",
+          "bounds": [
+            -45.0863,
+            -989.2308,
+            1.155,
+            -43.8932,
+            -989.0519,
+            2.005
+          ],
+          "id": "massing_animal_holding_facility_4733f46/wall/files",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -44.49145,
+            -989.21741,
+            1.58
+          ]
+        }
+      ]
     },
     "modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend": {
       "sha256": "dd6bd45e7e45c3474c4d7a334d3d9f43bfb5d3ebbc015e45a53e925f15088f5e",
@@ -13844,16 +14024,56 @@
       "objects": []
     },
     "modular/buildings/massing_family_express_a07e1fb.blend": {
-      "sha256": "d994188d6075ded2ddd3b4cb3380138b9edbfd8ac3d9d997d257b67336227606",
-      "objects": []
+      "sha256": "9eb13705409f4a75e83ed33a167b94a28dd390166fab1a9490f274c242bea52d",
+      "objects": [
+        {
+          "object": "FAMILY EXPRESS | menu",
+          "bounds": [
+            -576.3616,
+            2008.2535,
+            1.204,
+            -575.5873,
+            2009.5057,
+            2.144
+          ],
+          "id": "massing_family_express_a07e1fb/wall/menu",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -576.0,
+            2008.8645,
+            1.674
+          ]
+        }
+      ]
     },
     "modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend": {
       "sha256": "bb1e07f76502bf5f80f202546421fff9b954978048ee8d74d9e0c1d7216e0294",
       "objects": []
     },
     "modular/buildings/massing_gemini_cooperative_fid825.blend": {
-      "sha256": "12aa4660c85ee8c9c719dd58701a2d72f3fb70eec28b89c0d80f27f813719b52",
-      "objects": []
+      "sha256": "b0cabca8a40d0c3937f00094b0efcae05f86fc8258f7e200afad63d0ff238573",
+      "objects": [
+        {
+          "object": "GEMINI | rota",
+          "bounds": [
+            4.2928,
+            -0.9958,
+            1.75,
+            5.6653,
+            -0.3877,
+            2.69
+          ],
+          "id": "massing_gemini_cooperative_fid825/wall/rota",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            5.0,
+            -0.63553,
+            2.22
+          ]
+        }
+      ]
     },
     "modular/buildings/massing_hillenbrand_hall_a71e418.blend": {
       "sha256": "08858f91fb51560044f8e85db9f58a8d0032e58bd06e36bef02983671def2fcd",
@@ -13868,12 +14088,52 @@
       "objects": []
     },
     "modular/buildings/massing_horizon_bank_debc8f2.blend": {
-      "sha256": "cd31f0c8f9ca8c466abcefbcdca3d6d31d377412675c2008731e4131e46e491c",
-      "objects": []
+      "sha256": "d8b00bf0ddacced954340ac8bbe1c310a2fcb503f02beb6ac9d3f680a199b383",
+      "objects": [
+        {
+          "object": "Horizon Bank | files",
+          "bounds": [
+            -735.5971,
+            2263.5266,
+            1.195,
+            -734.405,
+            2263.6953,
+            2.045
+          ],
+          "id": "massing_horizon_bank_debc8f2/wall/files",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -735.0,
+            2263.68701,
+            1.62
+          ]
+        }
+      ]
     },
     "modular/buildings/massing_house_1089876362_14ecd2c.blend": {
-      "sha256": "172bc7431fbd6016a8682f9e26d7ca9df5bd390a0f80a620f858892b9c601fb7",
-      "objects": []
+      "sha256": "eebc3fbc0f75c172e6f6d88dc20ecbc19265161984ab1b13f5440bb5cd7a929e",
+      "objects": [
+        {
+          "object": "KAPPA DELTA RHO | gable",
+          "bounds": [
+            -93.6997,
+            1015.3744,
+            1.29,
+            -92.3034,
+            1015.5049,
+            1.97
+          ],
+          "id": "massing_house_1089876362_14ecd2c/wall/gable",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -93.0,
+            1015.40918,
+            1.63
+          ]
+        }
+      ]
     },
     "modular/buildings/massing_house_301836568_0fbca0e.blend": {
       "sha256": "ef87c9ee455ea4ea4e143497ceecf1f130c80cd28423328e7b8583c7b413b599",
@@ -15961,20 +16221,80 @@
       "objects": []
     },
     "modular/buildings/massing_house_301841328_39f169f.blend": {
-      "sha256": "308e9193be8768dc67c227b241c514aa5fe0e542ee5f2ea054e13057ae103825",
-      "objects": []
+      "sha256": "0c616515d93c5987835c38936dd29d1d47d483e66039d5d0ada432da1b147514",
+      "objects": [
+        {
+          "object": "THETA CHI | pennant",
+          "bounds": [
+            -1079.7406,
+            679.3158,
+            1.255,
+            -1079.4332,
+            680.6954,
+            2.1
+          ],
+          "id": "massing_house_301841328_39f169f/wall/pennant",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -1079.55542,
+            680.0,
+            1.64
+          ]
+        }
+      ]
     },
     "modular/buildings/massing_house_301841330_f58ae87.blend": {
       "sha256": "a0f247d16f3ac16a29702587f0349d3aeba5cde4b03085b45410c22bb392b100",
       "objects": []
     },
     "modular/buildings/massing_house_301841332_9b3bd1f.blend": {
-      "sha256": "17d02d22c622443f2f067a44f744d170622b36bde0647bc038561c472798f0eb",
-      "objects": []
+      "sha256": "86687fda1a8e33c0e1c85e9ad5acae721b7638c82b3c18531ca296ed99950107",
+      "objects": [
+        {
+          "object": "ZETA BETA TAU | mail",
+          "bounds": [
+            -983.175,
+            730.5208,
+            4.224,
+            -982.1348,
+            731.5681,
+            5.084
+          ],
+          "id": "massing_house_301841332_9b3bd1f/wall/mail",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -982.73877,
+            731.12744,
+            4.654
+          ]
+        }
+      ]
     },
     "modular/buildings/massing_house_301841601_7ae6159.blend": {
-      "sha256": "8a154183fc810ae5f470c731bc17c7ae89ae2866318565c8f3ce8c29610ad52f",
-      "objects": []
+      "sha256": "13e65381bca4584e8f9ed1683e6206e30eb54a8abe3adb04ec1b250e7d8f0f38",
+      "objects": [
+        {
+          "object": "Delta Zeta | art",
+          "bounds": [
+            -836.0549,
+            739.3234,
+            1.22,
+            -835.6554,
+            740.6917,
+            1.9
+          ],
+          "id": "massing_house_301841601_7ae6159/wall/art",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -835.82507,
+            740.0,
+            1.56
+          ]
+        }
+      ]
     },
     "modular/buildings/massing_house_301841603_654031c.blend": {
       "sha256": "2b1501419016eba0f24e5d502a51339fed2d2802ed37e2f267f0e6502b7225c3",
@@ -16344,8 +16664,28 @@
       ]
     },
     "modular/buildings/massing_marwood_cooperative_fid827.blend": {
-      "sha256": "18a8b66470ec81a11faa7b3477c6ff2e4529dca102ba2a366a223db553927a27",
-      "objects": []
+      "sha256": "ca9c504664af7838cf342a4b4eb87a59e26655ab9a044b1ab64f536c46727e21",
+      "objects": [
+        {
+          "object": "MARWOOD | mail",
+          "bounds": [
+            801.5452,
+            -442.469,
+            2.01,
+            802.7734,
+            -441.7464,
+            2.87
+          ],
+          "id": "massing_marwood_cooperative_fid827/wall/mail",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            802.20758,
+            -442.0,
+            2.44
+          ]
+        }
+      ]
     },
     "modular/buildings/massing_matthews_hall_mthw_9326885.blend": {
       "sha256": "2f294bec3fbb1f2cbc899fc73ad38cbfd33645b6f1057c1364dd54eb73e999c0",
@@ -22892,16 +23232,76 @@
       ]
     },
     "modular/buildings/massing_phi_kappa_tau_139b9d7.blend": {
-      "sha256": "498aca3b5a57e339946a665c61072eee1bd7ff9c7f1d83150a0f62808874c4f5",
-      "objects": []
+      "sha256": "3b41ff21b80716d0990929ac13cbd025cbf1b95d97b21483eb3fbba0329bb30b",
+      "objects": [
+        {
+          "object": "PHI KAPPA TAU | pennant",
+          "bounds": [
+            591.805,
+            96.726,
+            2.455,
+            593.195,
+            96.79,
+            3.3
+          ],
+          "id": "massing_phi_kappa_tau_139b9d7/wall/pennant",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            592.5,
+            96.79,
+            2.84
+          ]
+        }
+      ]
     },
     "modular/buildings/massing_provenance_apartments_005_960f6b0.blend": {
-      "sha256": "a580a1638ca87a81960db9f261de6ed8ef6a4fa01f61c33adb104caafb291f90",
-      "objects": []
+      "sha256": "871dcbd7bd0bcad41b92cf9ea9692c0809970b0c6e5c309e3010e6beb8e09f30",
+      "objects": [
+        {
+          "object": "Provenance | art",
+          "bounds": [
+            -1546.0275,
+            -450.6975,
+            1.36,
+            -1545.963,
+            -449.3024,
+            2.04
+          ],
+          "id": "massing_provenance_apartments_005_960f6b0/wall/art",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -1545.96423,
+            -450.0,
+            1.7
+          ]
+        }
+      ]
     },
     "modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend": {
-      "sha256": "85e52df38152969aefceb5f59803c85f8f8052ab969c66a23166baf14dace944",
-      "objects": []
+      "sha256": "88b389a77c472bb114880121d78db765eb041e916eddf0cf2760707e866910a2",
+      "objects": [
+        {
+          "object": "Regional Development | files",
+          "bounds": [
+            7.9652,
+            -7.6111,
+            1.365,
+            8.5159,
+            -6.441,
+            2.215
+          ],
+          "id": "massing_purdue_center_for_regional_development_scho_a2375c9/wall/files",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            8.31199,
+            -7.0,
+            1.79
+          ]
+        }
+      ]
     },
     "modular/buildings/massing_purdue_fire_department_520430b.blend": {
       "sha256": "8414c8f443cdc7cac0f996379d13e5fb3c9b9b1676d62e2a828a684863c7635c",
@@ -23229,8 +23629,28 @@
       ]
     },
     "modular/buildings/massing_purdue_village_administration_building_3faae6c.blend": {
-      "sha256": "484ce5e4f33f46655467917aef6a18441cc6e6118d77972ef8d55d7fb1d3d5db",
-      "objects": []
+      "sha256": "b61269d44e6f70340ce33b9f0e4823fc32f04cecde3699b5418651e5be4ef95d",
+      "objects": [
+        {
+          "object": "Purdue Village | files",
+          "bounds": [
+            -887.4186,
+            -783.8994,
+            1.197,
+            -886.4733,
+            -782.9466,
+            2.047
+          ],
+          "id": "massing_purdue_village_administration_building_3faae6c/wall/files",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -887.0,
+            -783.36945,
+            1.622
+          ]
+        }
+      ]
     },
     "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend": {
       "sha256": "2276b8842df23c5f796db69009a4add173c4d7b8c872d18fc7b1cc959ce7b226",
@@ -23445,7 +23865,7 @@
       ]
     },
     "modular/buildings/massing_riverside_covenannt_church_3a60684.blend": {
-      "sha256": "24b484a22ba2d5df3f6b72e6c57ff9d578abe6ba5cd3bb8eeb25a0f91d5a61d0",
+      "sha256": "872e0da2d194ae86924ac2e4e0a7d41bedc93be61428ba27fe7debfda6f320a9",
       "objects": [
         {
           "object": "Int_Lining_E_DoorHead",
@@ -23458,6 +23878,25 @@
             4.6
           ],
           "candidate": "door"
+        },
+        {
+          "object": "Riverside Covenant | files",
+          "bounds": [
+            -137.5968,
+            2008.1901,
+            1.175,
+            -136.405,
+            2008.3564,
+            2.025
+          ],
+          "id": "massing_riverside_covenannt_church_3a60684/wall/files",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -137.0,
+            2008.34937,
+            1.6
+          ]
         }
       ]
     },
@@ -36754,8 +37193,28 @@
       ]
     },
     "modular/buildings/massing_village_bottle_shoppe_6a17e23.blend": {
-      "sha256": "cc7512471af8f80feee5728da6a61356f449828faac8cc34f2562cd88430f89a",
-      "objects": []
+      "sha256": "18484eda0ff3063139c57938dedced3bf944ef84dc6447d0763f0c12401fcc2c",
+      "objects": [
+        {
+          "object": "VILLAGE BOTTLE SHOPPE | rack",
+          "bounds": [
+            -611.8515,
+            2028.153,
+            1.264,
+            -610.6633,
+            2028.9697,
+            2.124
+          ],
+          "id": "massing_village_bottle_shoppe_6a17e23/wall/rack",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -611.31433,
+            2028.66016,
+            1.694
+          ]
+        }
+      ]
     },
     "modular/buildings/massing_von_s_d207e41.blend": {
       "sha256": "21edd488b116eab593ac22ae426fadaa9a3a75497108f1029386931a3f2ef54d",
@@ -39986,12 +40445,52 @@
       ]
     },
     "modular/buildings/niswonger_aviation_tech.blend": {
-      "sha256": "0a92afcb151c8c47a9d5cf95927f776a8246ace4b34f037740c6173688686a1b",
-      "objects": []
+      "sha256": "50d47ddd59322271a42499eeb2cb84d4104d22dd08d1233f21e801e343dc97ec",
+      "objects": [
+        {
+          "object": "AVIATION TECHNOLOGY | wing",
+          "bounds": [
+            -15.73,
+            16.0081,
+            1.175,
+            -14.27,
+            16.0871,
+            2.065
+          ],
+          "id": "niswonger_aviation_tech/wall/wing",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -15.0,
+            16.00815,
+            1.62
+          ]
+        }
+      ]
     },
     "modular/buildings/northwest_chiller_plant.blend": {
-      "sha256": "8233742395e05a08963b2a1ab6c1d57b11b29e55aa0efb28e4f87d66569b13dd",
-      "objects": []
+      "sha256": "bb11f087583482966720bd5e35319c60f1b04cb4c0c0f45309e379e9feadd598",
+      "objects": [
+        {
+          "object": "NWCP | board",
+          "bounds": [
+            -7.5,
+            11.29,
+            1.15,
+            -7.38,
+            12.71,
+            2.09
+          ],
+          "id": "northwest_chiller_plant/wall/board",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -7.38,
+            12.0,
+            1.62
+          ]
+        }
+      ]
     },
     "modular/buildings/owen_hall.blend": {
       "sha256": "fec734e61fe9cbce84376f982dbcfbf4d9492537c5b8631c90456ef5700b081d",
@@ -40139,8 +40638,28 @@
       "objects": []
     },
     "modular/buildings/phi_kappa_sigma_fid829.blend": {
-      "sha256": "acf745d9fe59dce2e296eef91348e841661acc10c0cb17d740f2f43a9f9bfcbf",
-      "objects": []
+      "sha256": "aa89d2bffaf453a50c16f41f37668984ab9373b8f03250d9db165762c45e6675",
+      "objects": [
+        {
+          "object": "PHI KAPPA SIGMA | pennant",
+          "bounds": [
+            897.3113,
+            -200.0426,
+            1.475,
+            897.8914,
+            -198.7299,
+            2.32
+          ],
+          "id": "phi_kappa_sigma_fid829/wall/pennant",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            897.63104,
+            -199.39822,
+            1.86
+          ]
+        }
+      ]
     },
     "modular/buildings/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend": {
       "sha256": "9c2f46535c64b324976f82bf8602ab0176250c75519cc614147c3fa289e5f13c",
@@ -44125,8 +44644,28 @@
       ]
     },
     "modular/buildings/purdue_adm_agricultural_innovation_center.blend": {
-      "sha256": "bd3cec49c32f7e57b241ed595a6127b5caac828371dd12e1d051a9721602ac51",
-      "objects": []
+      "sha256": "d5045e10606434fb3a687465f15e2fedd82ac1459e8382ac0135dd3d168f7c30",
+      "objects": [
+        {
+          "object": "ADM | board",
+          "bounds": [
+            31.1598,
+            -10.1402,
+            1.25,
+            31.2824,
+            -8.72,
+            2.19
+          ],
+          "id": "purdue_adm_agricultural_innovation_center/wall/board",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            31.28109,
+            -9.43021,
+            1.72
+          ]
+        }
+      ]
     },
     "modular/buildings/purdue_baseball_clubhouse.blend": {
       "sha256": "93f84828eba36786aa83a0895f35d4b43868dfab5654d4a29464ef62f261630f",
@@ -44141,8 +44680,28 @@
       "objects": []
     },
     "modular/buildings/purdue_crew_boathouse.blend": {
-      "sha256": "441581ae3fdf5a26f4abd4132e1af9d894f1cbab26174b4f1db451221405bd02",
-      "objects": []
+      "sha256": "40a8d41bbba3fb145194309a6de207e5f3a5bc549400d1af7f5830bc7b7b0914",
+      "objects": [
+        {
+          "object": "PURDUE CREW | oars",
+          "bounds": [
+            20.5806,
+            -8.3356,
+            5.777,
+            20.711,
+            -6.8749,
+            6.667
+          ],
+          "id": "purdue_crew_boathouse/wall/oars",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            20.70682,
+            -7.60559,
+            6.222
+          ]
+        }
+      ]
     },
     "modular/buildings/purdue_drug_discovery_facility_fc72a4a.blend": {
       "sha256": "a76f465de491d8688e1fd20a211e7af14c994d552a730f27baea55fea19c591a",
@@ -44264,16 +44823,76 @@
       "objects": []
     },
     "modular/buildings/purdue_transportation_service_wash.blend": {
-      "sha256": "5bc3d94867d0dcffd71c59bcb4cef5203ff6099380e9b8c5df4b4787fccc6711",
-      "objects": []
+      "sha256": "3d4eda1940008ba259b51e96dc35faab8f224712aafd2f4ef7c833bd7c89b78c",
+      "objects": [
+        {
+          "object": "TSWF | rack",
+          "bounds": [
+            -3.5041,
+            0.378,
+            1.27,
+            -3.265,
+            1.62,
+            2.13
+          ],
+          "id": "purdue_transportation_service_wash/wall/rack",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -3.49854,
+            1.0,
+            1.7
+          ]
+        }
+      ]
     },
     "modular/buildings/purdue_university_daniel_turf_center_e69b7da.blend": {
-      "sha256": "d2e9a15236ea2b16f02ec8ac64ee8433ad4964fc88f84e3dc7eb2405acb5e9a0",
-      "objects": []
+      "sha256": "7e1a54395686e8813e91606de286c7edae675ec191700951cd7dfd20fbababd4",
+      "objects": [
+        {
+          "object": "DANIEL TURF CENTER | grass",
+          "bounds": [
+            -1391.73,
+            1619.52,
+            1.195,
+            -1390.27,
+            1619.595,
+            2.085
+          ],
+          "id": "purdue_university_daniel_turf_center_e69b7da/wall/grass",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -1391.0,
+            1619.52002,
+            1.64
+          ]
+        }
+      ]
     },
     "modular/buildings/purdue_well_house_9.blend": {
-      "sha256": "340e394bd509f206939529940a87efc0b5e80ff2ebf0332207f70968cd7438b0",
-      "objects": []
+      "sha256": "af9332e2b83f9c6800dc070382a01fa8933b22f8203579cc5bf8d7ed2ec79177",
+      "objects": [
+        {
+          "object": "WH-9 | cabinet",
+          "bounds": [
+            -5.8405,
+            -3.9083,
+            1.27,
+            -5.5563,
+            -2.6678,
+            2.13
+          ],
+          "id": "purdue_well_house_9/wall/cabinet",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -5.83936,
+            -3.28779,
+            1.7
+          ]
+        }
+      ]
     },
     "modular/buildings/rawls_hall.blend": {
       "sha256": "dc8ca841237c6061555fe0bbdc58d21a0f85ccd769533a1f68689ce32043180d",
@@ -44824,8 +45443,28 @@
       "objects": []
     },
     "modular/buildings/sigma_chi_fid828.blend": {
-      "sha256": "61821294d9118f21dd6f862e7b23a6c29fdfa311000055770ace345a6504faba",
-      "objects": []
+      "sha256": "bfccd3fde3fd944e842260c72e8a7aac5b537c4b2d2d379c167a4da2271f0225",
+      "objects": [
+        {
+          "object": "SIGMA CHI | gable",
+          "bounds": [
+            879.0604,
+            -262.5032,
+            1.768,
+            879.73,
+            -261.2241,
+            2.448
+          ],
+          "id": "sigma_chi_fid828/wall/gable",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            879.3678,
+            -261.85022,
+            2.108
+          ]
+        }
+      ]
     },
     "modular/buildings/slayter_center_for_performing_arts_f45259b.blend": {
       "sha256": "46aafc67c1bd918587149727cf158e25da3871b8deaa14648e27efb44222c9c5",
@@ -46593,8 +47232,28 @@
       ]
     },
     "modular/buildings/smalley_center_1902608.blend": {
-      "sha256": "f78d3440ce44349d7f838341fc09db148f9ea87c5c0e2dac0fceb01e981a7d29",
-      "objects": []
+      "sha256": "e3d302dab68e0a0f85045360d60e698ebd2a489ef77d2fa353086587e9d621b7",
+      "objects": [
+        {
+          "object": "SMALLEY CENTER | directory",
+          "bounds": [
+            -803.0447,
+            -32.1349,
+            1.23,
+            -802.9465,
+            -30.7139,
+            2.17
+          ],
+          "id": "smalley_center_1902608/wall/directory",
+          "role": "directory",
+          "action": "directory",
+          "pivot": [
+            -802.96594,
+            -31.42521,
+            1.7
+          ]
+        }
+      ]
     },
     "modular/buildings/south_hall.blend": {
       "sha256": "7b552e958a583c60f2fa6365b44a412c8684fc19c54857249c86e4991ddde74c",
@@ -47351,8 +48010,28 @@
       ]
     },
     "modular/buildings/the_caretaker_s_cottage_6b24af9.blend": {
-      "sha256": "f8a93617fd99f916712644931b0f7dcc82d430ab7cddccb2575261c5f8bd84ae",
-      "objects": []
+      "sha256": "d6f61a323624fb244c0159006a550a6b39b8073f731f7ed14b5f7ed5da0be818",
+      "objects": [
+        {
+          "object": "Caretaker's Cottage | exhibit",
+          "bounds": [
+            396.4038,
+            1470.8408,
+            1.71,
+            397.5598,
+            1471.722,
+            2.49
+          ],
+          "id": "the_caretaker_s_cottage_6b24af9/wall/exhibit",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            397.0,
+            1471.25696,
+            2.1
+          ]
+        }
+      ]
     },
     "modular/buildings/unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend": {
       "sha256": "dccbf0b92ac4332353574cb4c04ffc78eb9eda54988b7a9ec02b82567fea90fb",
@@ -47549,12 +48228,52 @@
       "objects": []
     },
     "modular/buildings/utility_plant_office_facility_e219ef5.blend": {
-      "sha256": "c00568366e5d1d63f03e8f8e1172988d0cbe7ed811241f8855b4567c022bc5b8",
-      "objects": []
+      "sha256": "859e7af8c476ceb1c32d108bbfe29cd52cd683f3f78ec31156538e5743c66ea2",
+      "objects": [
+        {
+          "object": "UPOF | directory",
+          "bounds": [
+            106.5086,
+            -1051.0397,
+            1.27,
+            107.9289,
+            -1050.9725,
+            2.21
+          ],
+          "id": "utility_plant_office_facility_e219ef5/wall/directory",
+          "role": "directory",
+          "action": "directory",
+          "pivot": [
+            107.21861,
+            -1050.97644,
+            1.74
+          ]
+        }
+      ]
     },
     "modular/buildings/veterinary_medicine_isolation_facility_66d1305.blend": {
-      "sha256": "4e19a4c79166333e1317c316cbbfcdaec1643458c5eac64e9c296b88bc2b2b35",
-      "objects": []
+      "sha256": "bf5f228d157a2de70808c7c9b508d61febd68e87cc8e90198956e31b9f8b6b0b",
+      "objects": [
+        {
+          "object": "Office | files",
+          "bounds": [
+            -137.608,
+            -1036.198,
+            1.265,
+            -136.4151,
+            -1036.0215,
+            2.115
+          ],
+          "id": "veterinary_medicine_isolation_facility_66d1305/wall/files",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -137.00999,
+            -1036.03369,
+            1.69
+          ]
+        }
+      ]
     },
     "modular/buildings/veterinary_pathology_building_48b5a5b.blend": {
       "sha256": "f1e39a86fe6179361b7fac44db82cfff882d5d6b85377cebc87368b76bea7e5d",
@@ -48402,8 +49121,28 @@
       ]
     },
     "modular/buildings/zundo_family_dentistry.blend": {
-      "sha256": "5ea2e2b3db7ebe2aec7ee76ac4bfbea39e8adb41baf26b37407b4346bb62ca03",
-      "objects": []
+      "sha256": "f9b94708ea081eacc2aa19eb0dee6a34b372991a8f6b6d19dec00664302ee71e",
+      "objects": [
+        {
+          "object": "Zundo Family Dentistry | files",
+          "bounds": [
+            -6.06,
+            0.1133,
+            1.357,
+            -5.9291,
+            0.8868,
+            2.003
+          ],
+          "id": "zundo_family_dentistry/wall/files",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -6.06,
+            0.5,
+            1.68
+          ]
+        }
+      ]
     }
   }
 }

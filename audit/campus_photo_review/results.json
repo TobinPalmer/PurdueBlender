@@ -5696,47 +5696,40 @@
   "modular/buildings/massing_animal_holding_facility_4733f46.blend": {
     "rank": 161,
     "name": "Animal Holding Facility",
-    "asset_sha256": "d18fdaea451e218c3048bf480000ea83d7d1f31885c0904c04f371f912a8f608",
+    "asset_sha256": "c0aabe5ea8583f59686e9f0f3072a9bcc5d43d3e85bb4f5f45ee4af087697e2c",
     "exterior": 8.3,
     "interior": 8.5,
     "status": "official",
-    "finding": "The wider roof view shows the offset yard and stepped roof outline visible from above. The brick base and high window strip remain inferred. Reception shelving, meeting table, locker benches and the contrasting floor margins separate the main rooms. New desk lighting and stationery bring scale to the offices. Aerials provide no direct check of interior finishes or window heights.",
+    "finding": "The stepped roof and recessed yard agree with the aerial. The three-pocket reception file holder gives the long blank wall a purpose, but the image cannot establish the high glazing, room finishes or equipment.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_animal_holding_facility_4733f46/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_animal_holding_facility_4733f46/)",
     "views": [
-      "audit/campus_photo_review/revisions/161/d18fdaea451e/views_1.jpg",
-      "audit/campus_photo_review/revisions/161/d18fdaea451e/views_2.jpg",
-      "audit/campus_photo_review/revisions/161/d18fdaea451e/views_3.jpg",
-      "audit/campus_photo_review/revisions/161/d18fdaea451e/views_4.jpg",
-      "audit/campus_photo_review/revisions/161/d18fdaea451e/section.jpg"
+      "audit/campus_photo_review/revisions/161/sweep8/views.jpg"
     ],
     "references": [
       "audit/massing_animal_holding_facility_4733f46/second_pass/sources/esri_aerial_ahf_context.jpg",
-      "audit/massing_animal_holding_facility_4733f46/second_pass/sources/esri_aerial_ahf_roof_zoom.jpg"
+      "audit/massing_animal_holding_facility_4733f46/second_pass/sources/esri_aerial_ahf_roof_zoom.jpg",
+      "https://www.purdue.edu/campus-map/graphics/campusmap.pdf#page=1"
     ],
-    "report": "audit/campus_photo_review/revisions/161/d18fdaea451e/README.md"
+    "report": "audit/campus_photo_review/revisions/161/sweep8/README.md"
   },
   "modular/buildings/smalley_center_1902608.blend": {
     "rank": 162,
     "name": "Smalley Center",
-    "asset_sha256": "f78d3440ce44349d7f838341fc09db148f9ea87c5c0e2dac0fceb01e981a7d29",
+    "asset_sha256": "e3d302dab68e0a0f85045360d60e698ebd2a489ef77d2fa353086587e9d621b7",
     "exterior": 8.7,
-    "interior": 8.4,
+    "interior": 8.5,
     "status": "official",
-    "finding": "WRTV shows a two-post sign with gold bands identifying University Residences and Dining & Culinary beside a walk and planting. The new west approach matches the panel hierarchy, though the face lettering and shape of the mulch bed differ. Repeated window banks and roof enclosures read consistently but lack matching elevation photographs. The desk now carries housing information and workstations. The stair connects the reception route to furnished huddle and training spaces. Shared work tables, kitchen and larger conference lights are distinct. The repeated office fit-out and blank corridor runs still read generic. Only the sign and its immediate context have strong photographic support. Placement along the west approach is inferred. Seek matching elevations and an interior walkthrough before acceptance.",
+    "finding": "The gold header and two department names carry the photographed Smalley sign hierarchy into the entry directory. It is easier to identify the reception route. Corridor finishes and office furniture still repeat, and the WRTV exterior view cannot confirm the indoor sign position.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/smalley_center_1902608/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/smalley_center_1902608/)",
     "views": [
-      "audit/campus_photo_review/revisions/162/f78d3440ce44/views_1.jpg",
-      "audit/campus_photo_review/revisions/162/f78d3440ce44/views_2.jpg",
-      "audit/campus_photo_review/revisions/162/f78d3440ce44/views_3.jpg",
-      "audit/campus_photo_review/revisions/162/f78d3440ce44/views_4.jpg",
-      "audit/campus_photo_review/revisions/162/f78d3440ce44/views_5.jpg",
-      "audit/campus_photo_review/revisions/162/f78d3440ce44/section.jpg"
+      "audit/campus_photo_review/revisions/162/sweep8/views.jpg"
     ],
     "references": [
       "https://www.wrtv.com/news/local-news/purdue-students-frustrated-over-last-minute-housing-changes",
-      "https://ewscripps.brightspotcdn.com/dims4/default/153a408/2147483647/strip/true/crop/1444x812%2B0%2B40/resize/1280x720%21/quality/90/?url=http%3A%2F%2Fewscripps-brightspot.s3.amazonaws.com%2Feb%2F19%2Fabcb9dd3473e89a04a8544288885%2Fpurdue-housing2.jpg"
+      "https://ewscripps.brightspotcdn.com/dims4/default/153a408/2147483647/strip/true/crop/1444x812%2B0%2B40/resize/1280x720%21/quality/90/?url=http%3A%2F%2Fewscripps-brightspot.s3.amazonaws.com%2Feb%2F19%2Fabcb9dd3473e89a04a8544288885%2Fpurdue-housing2.jpg",
+      "https://housing.purdue.edu/connect/directory/index.html"
     ],
-    "report": "audit/campus_photo_review/revisions/162/f78d3440ce44/README.md"
+    "report": "audit/campus_photo_review/revisions/162/sweep8/README.md"
   },
   "modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend": {
     "rank": 163,
@@ -5927,17 +5920,14 @@
   "modular/buildings/veterinary_medicine_isolation_facility_66d1305.blend": {
     "rank": 170,
     "name": "Veterinary Medicine Isolation Facility",
-    "asset_sha256": "4e19a4c79166333e1317c316cbbfcdaec1643458c5eac64e9c296b88bc2b2b35",
-    "exterior": 8.6,
+    "asset_sha256": "bf5f228d157a2de70808c7c9b508d61febd68e87cc8e90198956e31b9f8b6b0b",
+    "exterior": 8.7,
     "interior": 9.1,
     "status": "official",
-    "finding": "The two roof projections and long wing match the aerial view. The structure is separate as described by Purdue Archives. The building height and contrasting masonry remain estimates. The section shows the eight main stalls documented by Purdue. A closer camera found the existing wheeled monitor in the pictured room. Removed a duplicate from a different bay. Added ribbed gray cabinet fronts, handles and a cream bezel to match the archive photograph. Exterior material, window rhythm and the entrance sign lack an eye-level reference. The interior finishes are based on an older photograph and the archival description.",
+    "finding": "Formed sills with turned ends and head flashing give the west pair and north trio a clearer edge against the masonry. The roof projections agree with aerials. Heights and cladding remain inferred. The office file pockets leave the documented stall layout and the older reference room intact.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/veterinary_medicine_isolation_facility_66d1305/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/veterinary_medicine_isolation_facility_66d1305/)",
     "views": [
-      "audit/campus_photo_review/revisions/170/4e19a4c79166/views_1.jpg",
-      "audit/campus_photo_review/revisions/170/4e19a4c79166/views_2.jpg",
-      "audit/campus_photo_review/revisions/170/4e19a4c79166/views_3.jpg",
-      "audit/campus_photo_review/revisions/170/4e19a4c79166/section.jpg"
+      "audit/campus_photo_review/revisions/170/sweep8/views.jpg"
     ],
     "references": [
       "audit/veterinary_medicine_isolation_facility_66d1305/second_pass/sources/vet_isolation_2005_interior.jpg",
@@ -5945,26 +5935,28 @@
       "audit/veterinary_medicine_isolation_facility_66d1305/second_pass/sources/esri_z19_197686_135565.jpg",
       "https://archives.lib.purdue.edu/agents/corporate_entities/973"
     ],
-    "report": "audit/campus_photo_review/revisions/170/4e19a4c79166/README.md"
+    "report": "audit/campus_photo_review/revisions/170/sweep8/README.md"
   },
   "modular/buildings/massing_gemini_cooperative_fid825.blend": {
     "rank": 171,
     "name": "Gemini Cooperative",
-    "asset_sha256": "12aa4660c85ee8c9c719dd58701a2d72f3fb70eec28b89c0d80f27f813719b52",
+    "asset_sha256": "b0cabca8a40d0c3937f00094b0efcae05f86fc8258f7e200afad63d0ff238573",
     "exterior": 8.8,
-    "interior": 8.4,
+    "interior": 8.5,
     "status": "official",
-    "finding": "Porch, sign and gables align. Timber stair and lounge are detailed but the event images give partial room coverage.",
+    "finding": "The porch and low gables retain the official house profile. A shared duty board with a marker ledge and pinned shifts breaks up the plain wall beside the common tables. The gallery covers gatherings better than room finishes.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_gemini_cooperative_fid825/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_gemini_cooperative_fid825/)",
     "views": [
-      "finished_buildings/massing_gemini_cooperative_fid825/"
+      "audit/campus_photo_review/revisions/171/sweep8/views.jpg"
     ],
     "references": [
       "audit/massing_gemini_cooperative_fid825/second_pass/sources/official_home_exterior.jpg",
       "audit/massing_gemini_cooperative_fid825/second_pass/sources/gallery_1.jpeg",
       "audit/massing_gemini_cooperative_fid825/second_pass/sources/gallery_4.jpeg",
-      "audit/massing_gemini_cooperative_fid825/second_pass/sources/gallery_3.jpeg"
-    ]
+      "audit/massing_gemini_cooperative_fid825/second_pass/sources/gallery_3.jpeg",
+      "https://geminicooperative.wixsite.com/geminicooperative/about"
+    ],
+    "report": "audit/campus_photo_review/revisions/171/sweep8/README.md"
   },
   "modular/buildings/bindley_bioscience_center.blend": {
     "rank": 172,
@@ -6074,20 +6066,14 @@
   "modular/buildings/sigma_chi_fid828.blend": {
     "rank": 176,
     "name": "Sigma Chi",
-    "asset_sha256": "61821294d9118f21dd6f862e7b23a6c29fdfa311000055770ace345a6504faba",
-    "exterior": 8.7,
+    "asset_sha256": "bfccd3fde3fd944e842260c72e8a7aac5b537c4b2d2d379c167a4da2271f0225",
+    "exterior": 8.8,
     "interior": 8.9,
     "status": "official",
-    "finding": "The Delta Delta overhead and entry photos show pale masonry, a red tiled roof with dominant paired gables, a wood porch, dark window trim and a low balcony. These supersede the incompatible columned house in the FSCL header. Revised the center roof, marker and casements. The court footprint, secondary gable depth, upper arch shapes and dormers still differ. Chapter Great Hall photos support the stone arch, checker hearth, wall lights, wood panels and red upholstery. Dining images show the dark grid now visible beyond the tables. Room proportions, arched glazing, long rows of dining chairs and upper bedroom details are less resolved. Use the chapter overhead for another pass on the roof and courtyard wings. Great Hall height and full dining seating layout remain important discrepancies. The chapter marker identifies 202 Littleton.",
+    "finding": "The projecting stone sills and paired supports deepen the dark window reveals on the Littleton face. The chapter overhead and balcony views support the pale, red-roofed composition. Three framed gable studies echo the house silhouette. Courtyard roof geometry, hall height and dining capacity remain approximate.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/sigma_chi_fid828/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/sigma_chi_fid828/)",
     "views": [
-      "audit/campus_photo_review/revisions/176/61821294d911/views_1.jpg",
-      "audit/campus_photo_review/revisions/176/61821294d911/views_2.jpg",
-      "audit/campus_photo_review/revisions/176/61821294d911/views_3.jpg",
-      "audit/campus_photo_review/revisions/176/61821294d911/views_4.jpg",
-      "audit/campus_photo_review/revisions/176/61821294d911/views_5.jpg",
-      "audit/campus_photo_review/revisions/176/61821294d911/views_6.jpg",
-      "audit/campus_photo_review/revisions/176/61821294d911/section.jpg"
+      "audit/campus_photo_review/revisions/176/sweep8/views.jpg"
     ],
     "references": [
       "https://www.purdue.edu/fscl/images/_hero/sigma-chi-1280x720.jpg",
@@ -6103,28 +6089,30 @@
       "https://thesighouse.com/wp-content/uploads/2020/08/Delta-Delta-Chapter-House-2020-x612.jpg",
       "https://thesighouse.com/wp-content/uploads/2026/01/BF-2025-Dining-room-x-2000.jpg",
       "https://thesighouse.com/wp-content/uploads/2018/09/Dining-room-2018-x1288.jpg",
-      "https://thesighouse.com/wp-content/uploads/2018/09/Dining-room-2018-2-x1288.jpg"
+      "https://thesighouse.com/wp-content/uploads/2018/09/Dining-room-2018-2-x1288.jpg",
+      "https://thesighouse.com/our-heritage/chapter-house/"
     ],
-    "report": "audit/campus_photo_review/revisions/176/61821294d911/README.md"
+    "report": "audit/campus_photo_review/revisions/176/sweep8/README.md"
   },
   "modular/buildings/massing_marwood_cooperative_fid827.blend": {
     "rank": 177,
     "name": "Marwood Cooperative",
-    "asset_sha256": "18a8b66470ec81a11faa7b3477c6ff2e4529dca102ba2a366a223db553927a27",
+    "asset_sha256": "ca9c504664af7838cf342a4b4eb87a59e26655ab9a044b1ab64f536c46727e21",
     "exterior": 9.3,
     "interior": 8.6,
     "status": "official",
-    "finding": "The central gable, trim and sign are close. Fireplace and game room read well with limited present-day room evidence.",
+    "finding": "Marwood’s central gable and timber trim read well against the house portrait. Numbered oak cubbies and inset envelopes add storage above a study desk. The historical entrance photograph does not verify the present work area or its furnishings.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_marwood_cooperative_fid827/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_marwood_cooperative_fid827/)",
     "views": [
-      "finished_buildings/massing_marwood_cooperative_fid827/"
+      "audit/campus_photo_review/revisions/177/sweep8/views.jpg"
     ],
     "references": [
       "audit/massing_marwood_cooperative_fid827/second_pass/sources/official_house_front_photo.jpg",
       "audit/massing_marwood_cooperative_fid827/second_pass/sources/gallery_01.jpg",
       "audit/massing_marwood_cooperative_fid827/second_pass/sources/gallery_04.jpg",
       "audit/massing_marwood_cooperative_fid827/second_pass/sources/gallery_06.jpeg"
-    ]
+    ],
+    "report": "audit/campus_photo_review/revisions/177/sweep8/README.md"
   },
   "modular/buildings/beta_theta_pi_fid826.blend": {
     "rank": 178,
@@ -6278,19 +6266,14 @@
   "modular/buildings/phi_kappa_sigma_fid829.blend": {
     "rank": 182,
     "name": "Phi Kappa Sigma",
-    "asset_sha256": "acf745d9fe59dce2e296eef91348e841661acc10c0cb17d740f2f43a9f9bfcbf",
+    "asset_sha256": "aa89d2bffaf453a50c16f41f37668984ab9373b8f03250d9db165762c45e6675",
     "exterior": 8.9,
     "interior": 8.7,
     "status": "official",
-    "finding": "The shutter rhythm, white masonry, dark door and projecting entry agree with the historic street photograph. The new full roof view resolves the returning wing. The tiled foyer, sunporch game table, library and upper billiard room read as distinct spaces. The modern chapter photograph shows a large mural whose position remains unresolved. Current wall graphics and bedroom finishes need dated room photographs.",
+    "finding": "The historic street view supports the shuttered front. The dark and gold hanging panels give the corridor a chapter identity. The photographed mural has a different graphic and its location remains unknown, so the panels cannot count as a match for it.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/phi_kappa_sigma_fid829/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/phi_kappa_sigma_fid829/)",
     "views": [
-      "audit/campus_photo_review/revisions/182/acf745d9fe59/views_1.jpg",
-      "audit/campus_photo_review/revisions/182/acf745d9fe59/views_2.jpg",
-      "audit/campus_photo_review/revisions/182/acf745d9fe59/views_3.jpg",
-      "audit/campus_photo_review/revisions/182/acf745d9fe59/views_4.jpg",
-      "audit/campus_photo_review/revisions/182/acf745d9fe59/views_5.jpg",
-      "audit/campus_photo_review/revisions/182/acf745d9fe59/section.jpg"
+      "audit/campus_photo_review/revisions/182/sweep8/views.jpg"
     ],
     "references": [
       "audit/phi_kappa_sigma_fid829/second_pass/sources/A7400306.jpg",
@@ -6298,7 +6281,7 @@
       "audit/phi_kappa_sigma_fid829/second_pass/sources/A7405666.jpg",
       "audit/phi_kappa_sigma_fid829/second_pass/sources/ortho_esri_z19.png"
     ],
-    "report": "audit/campus_photo_review/revisions/182/acf745d9fe59/README.md"
+    "report": "audit/campus_photo_review/revisions/182/sweep8/README.md"
   },
   "modular/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend": {
     "rank": 183,
@@ -6322,24 +6305,21 @@
   "modular/buildings/utility_plant_office_facility_e219ef5.blend": {
     "rank": 184,
     "name": "Utility Plant Office Facility",
-    "asset_sha256": "c00568366e5d1d63f03e8f8e1172988d0cbe7ed811241f8855b4567c022bc5b8",
+    "asset_sha256": "859e7af8c476ceb1c32d108bbfe29cd52cd683f3f78ec31156538e5743c66ea2",
     "exterior": 8.3,
     "interior": 8.5,
     "status": "official",
-    "finding": "The aerials show the rectangular footprint and flat roof. The canopy and wall cladding are legible but have limited ground-level corroboration. The meeting room, reception and break room are individually furnished. The new cups, notebooks and countertop supplies bring scale to the public spaces. Several partitions and finishes are repetitive. There is little room photography to check the color scheme or precise workstation spacing.",
+    "finding": "The aerial establishes a rectangular roof. The directory beside the lobby opening distinguishes reception and meeting spaces. Repeated partitions and the canopy finish lack a matched ground view.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/utility_plant_office_facility_e219ef5/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/utility_plant_office_facility_e219ef5/)",
     "views": [
-      "audit/campus_photo_review/revisions/184/c00568366e5d/views_1.jpg",
-      "audit/campus_photo_review/revisions/184/c00568366e5d/views_2.jpg",
-      "audit/campus_photo_review/revisions/184/c00568366e5d/views_3.jpg",
-      "audit/campus_photo_review/revisions/184/c00568366e5d/views_4.jpg",
-      "audit/campus_photo_review/revisions/184/c00568366e5d/section.jpg"
+      "audit/campus_photo_review/revisions/184/sweep8/views.jpg"
     ],
     "references": [
       "audit/utility_plant_office_facility_e219ef5/second_pass/sources/esri_closeup_clean.png",
-      "audit/utility_plant_office_facility_e219ef5/second_pass/sources/esri_world_imagery_z19.png"
+      "audit/utility_plant_office_facility_e219ef5/second_pass/sources/esri_world_imagery_z19.png",
+      "https://www.purdue.edu/operations/emergency-preparedness/upof/"
     ],
-    "report": "audit/campus_photo_review/revisions/184/c00568366e5d/README.md"
+    "report": "audit/campus_photo_review/revisions/184/sweep8/README.md"
   },
   "modular/buildings/massing_hillenbrand_hall_a71e418.blend": {
     "rank": 185,
@@ -6409,21 +6389,23 @@
   "modular/buildings/massing_house_1089876362_14ecd2c.blend": {
     "rank": 187,
     "name": "Kappa Delta Rho",
-    "asset_sha256": "172bc7431fbd6016a8682f9e26d7ca9df5bd390a0f80a620f858892b9c601fb7",
+    "asset_sha256": "eebc3fbc0f75c172e6f6d88dc20ecbc19265161984ab1b13f5440bb5cd7a929e",
     "exterior": 9.2,
     "interior": 8.7,
     "status": "official",
-    "finding": "Dark timber rhythm and projecting entrance match. Bunk and lounge views are coherent with modest finish detail.",
+    "finding": "The timber facade and pronounced entrance match the street oblique. Framed gable sketches now break up the approach to the checkered floor. Evidence for bunk-room and lounge finishes remains limited.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_house_1089876362_14ecd2c/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_1089876362_14ecd2c/)",
     "views": [
-      "finished_buildings/massing_house_1089876362_14ecd2c/"
+      "audit/campus_photo_review/revisions/187/sweep8/views.jpg"
     ],
     "references": [
       "audit/massing_house_1089876362_14ecd2c/second_pass/sources/gsv_01_west_front_full_2023-07.jpg",
       "audit/massing_house_1089876362_14ecd2c/second_pass/sources/nps_photo37_caption.png",
       "audit/massing_house_1089876362_14ecd2c/second_pass/sources/gsv_05_ssw_south_wing_2023-07.jpg",
-      "audit/massing_house_1089876362_14ecd2c/second_pass/sources/gsv_04_sw_entry_turret_2023-07.jpg"
-    ]
+      "audit/massing_house_1089876362_14ecd2c/second_pass/sources/gsv_04_sw_entry_turret_2023-07.jpg",
+      "https://purdue.edu/fscl/councils/ifc/chapters.php"
+    ],
+    "report": "audit/campus_photo_review/revisions/187/sweep8/README.md"
   },
   "modular/buildings/first_street_towers_west_fstw_b6c3bbe.blend": {
     "rank": 188,
@@ -6467,18 +6449,14 @@
   "modular/buildings/massing_purdue_village_administration_building_3faae6c.blend": {
     "rank": 189,
     "name": "Purdue Village Administration Building",
-    "asset_sha256": "484ce5e4f33f46655467917aef6a18441cc6e6118d77972ef8d55d7fb1d3d5db",
+    "asset_sha256": "b61269d44e6f70340ce33b9f0e4823fc32f04cecde3699b5418651e5be4ef95d",
     "exterior": 8.4,
     "interior": 8.6,
     "status": "official",
-    "finding": "The aerial supports a low warehouse with an offset office and the service view shows a covered loading area. The entry glazing, sign and service openings remain difficult to confirm from the tree-lined road. Purdue Archives identifies administrative offices, maintenance equipment and paint storage. The new paint bench, reception documents and meeting materials distinguish these areas. The storage aisles and forklift read clearly but the office partitions are inferred. The archive description establishes use. It gives no room dimensions or views of the counters, equipment positions or finishes.",
+    "finding": "The low office and warehouse retain their aerial footprint. Housing and mail pockets give the counter approach a specific use. Trees obscure the photographed facade and no view establishes the historic office fittings.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r01)](audit/massing_purdue_village_administration_building_3faae6c/second_pass/review_r01/result.json)** · [Gallery](finished_buildings/massing_purdue_village_administration_building_3faae6c/)",
     "views": [
-      "audit/campus_photo_review/revisions/189/484ce5e4f33f/views_1.jpg",
-      "audit/campus_photo_review/revisions/189/484ce5e4f33f/views_2.jpg",
-      "audit/campus_photo_review/revisions/189/484ce5e4f33f/views_3.jpg",
-      "audit/campus_photo_review/revisions/189/484ce5e4f33f/views_4.jpg",
-      "audit/campus_photo_review/revisions/189/484ce5e4f33f/section.jpg"
+      "audit/campus_photo_review/revisions/189/sweep8/views.jpg"
     ],
     "references": [
       "audit/massing_purdue_village_administration_building_3faae6c/second_pass/sources/ndhm_2018_pvab_heightmap.png",
@@ -6489,7 +6467,7 @@
       "audit/massing_purdue_village_administration_building_3faae6c/second_pass/sources/sv_05_ne_harrison_zoom.jpg",
       "https://archives.lib.purdue.edu/agents/corporate_entities/900"
     ],
-    "report": "audit/campus_photo_review/revisions/189/484ce5e4f33f/README.md"
+    "report": "audit/campus_photo_review/revisions/189/sweep8/README.md"
   },
   "modular/buildings/mccutcheon_hall.blend": {
     "rank": 190,
@@ -6618,19 +6596,14 @@
   "modular/buildings/house_301841333_affe21e.blend": {
     "rank": 194,
     "name": "Delta Delta Delta",
-    "asset_sha256": "27f40c0f9480127a633cf6474b309898076216eb0c40930b2628f1c0db4dabf9",
+    "asset_sha256": "6eeaf27bb57f7dc95dfcebcdc5e377ade8bf034090966422160e150a30db7b21",
     "exterior": 8.5,
     "interior": 8.4,
     "status": "official",
-    "finding": "The overhead views support the paired wings, recessed center and curved entry canopy. The pale facade finish and precise shutter spacing remain uncertain. The foyer opens to a stair and furnished lounges. Study tables now show paired workstations, and the rear lounge view separates the sofa group from circulation. Service rooms remain sparse. The aerials establish the roof outline but the available chapter photograph gives little information about furniture or interior finishes.",
+    "finding": "The repeated wings and recessed entry follow the aerial. Three blue and ochre prints frame the seating group near the arched window. The chapter photograph establishes the arched opening but gives little evidence for the furniture or wall treatment.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/house_301841333_affe21e/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301841333_affe21e/)",
     "views": [
-      "audit/campus_photo_review/revisions/194/27f40c0f9480/views_1.jpg",
-      "audit/campus_photo_review/revisions/194/27f40c0f9480/views_2.jpg",
-      "audit/campus_photo_review/revisions/194/27f40c0f9480/views_3.jpg",
-      "audit/campus_photo_review/revisions/194/27f40c0f9480/views_4.jpg",
-      "audit/campus_photo_review/revisions/194/27f40c0f9480/views_5.jpg",
-      "audit/campus_photo_review/revisions/194/27f40c0f9480/section.jpg"
+      "audit/campus_photo_review/revisions/194/sweep8/views.jpg"
     ],
     "references": [
       "audit/house_301841333_affe21e/second_pass/sources/panhellenic_ddd_exterior_arched_windows.jpg",
@@ -6639,26 +6612,27 @@
       "audit/house_301841333_affe21e/second_pass/sources/bing_birdseye_z21_east_closeup.jpg",
       "audit/house_301841333_affe21e/second_pass/sources/esri_z19_aerial.png"
     ],
-    "report": "audit/campus_photo_review/revisions/194/27f40c0f9480/README.md"
+    "report": "audit/campus_photo_review/revisions/194/sweep8/README.md"
   },
   "modular/buildings/massing_house_301841601_7ae6159.blend": {
     "rank": 195,
     "name": "Delta Zeta",
-    "asset_sha256": "8a154183fc810ae5f470c731bc17c7ae89ae2866318565c8f3ce8c29610ad52f",
+    "asset_sha256": "13e65381bca4584e8f9ed1683e6206e30eb54a8abe3adb04ec1b250e7d8f0f38",
     "exterior": 9.0,
     "interior": 8.4,
     "status": "official",
-    "finding": "Arched portal and stone frontage agree. Stair and pink seating add identity with limited modern room evidence.",
+    "finding": "The pale central arch and raised front remain recognizable in the street comparison. The new rose-toned triptych softens the dining wall. The historical group portrait cannot verify current dining furniture.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_house_301841601_7ae6159/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841601_7ae6159/)",
     "views": [
-      "finished_buildings/massing_house_301841601_7ae6159/"
+      "audit/campus_photo_review/revisions/195/sweep8/views.jpg"
     ],
     "references": [
       "audit/massing_house_301841601_7ae6159/second_pass/sources/sv_01_south_hilltop_center.jpg",
       "audit/massing_house_301841601_7ae6159/second_pass/sources/dz_chapter_photo_dzxiomega_ho_03.jpg",
       "audit/massing_house_301841601_7ae6159/second_pass/sources/sv_04_east_drive_south.jpg",
       "audit/massing_house_301841601_7ae6159/second_pass/sources/sv_08_se_entry_full_roof.jpg"
-    ]
+    ],
+    "report": "audit/campus_photo_review/revisions/195/sweep8/README.md"
   },
   "modular/buildings/faith_west_community_center_84aa829.blend": {
     "rank": 196,
@@ -6710,21 +6684,22 @@
   "modular/buildings/niswonger_aviation_tech.blend": {
     "rank": 197,
     "name": "Niswonger Aviation Tech",
-    "asset_sha256": "0a92afcb151c8c47a9d5cf95927f776a8246ace4b34f037740c6173688686a1b",
+    "asset_sha256": "50d47ddd59322271a42499eeb2cb84d4104d22dd08d1233f21e801e343dc97ec",
     "exterior": 9.1,
     "interior": 8.6,
     "status": "official",
-    "finding": "Projecting glazed wedge and brick wings align. Hall graphics are convincing but classroom furniture is simplified.",
+    "finding": "The roof wedge and red wings read against the architect photographs. Two relief wing profiles add a teaching display beside the hangar trim. The photographed tiered classroom has more varied seat and tablet detail than the model.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/niswonger_aviation_tech/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/niswonger_aviation_tech/)",
     "views": [
-      "finished_buildings/niswonger_aviation_tech/"
+      "audit/campus_photo_review/revisions/197/sweep8/views.jpg"
     ],
     "references": [
       "audit/niswonger_aviation_tech/second_pass/sources/msktd_contact_sheet.jpg",
       "audit/niswonger_aviation_tech/second_pass/sources/msktd_images/msktd_04_a52b7514.jpg",
       "audit/niswonger_aviation_tech/second_pass/sources/msktd_images/msktd_03_4d2b35c2.jpg",
       "audit/niswonger_aviation_tech/second_pass/sources/esri_z19_nisw_aerial.jpg"
-    ]
+    ],
+    "report": "audit/campus_photo_review/revisions/197/sweep8/README.md"
   },
   "modular/buildings/redeemer_lutheran_church_2e5ce2f.blend": {
     "rank": 198,
@@ -6779,19 +6754,14 @@
   "modular/buildings/house_301841331_735e92f.blend": {
     "rank": 200,
     "name": "Alpha Phi",
-    "asset_sha256": "6c18740781a977b0ec08deb4431620a9c05c5403b53bfca94ba5c01398ad94d9",
+    "asset_sha256": "ec31fbfe2345881c7e25b5f2fcbd9c6ee038525daed60e1b1abfa7db492c9af4",
     "exterior": 8.5,
-    "interior": 8.4,
+    "interior": 8.5,
     "status": "official",
-    "finding": "The architect view supports the terrace, tall pale window bays and corner lettering. The oblique photos establish the two wings but do not resolve the rear openings or confirm all details of the illustrated exterior. The kitchen and service alcove now show preparation surfaces, shelf storage and equipment beside the dining route. The stair, piano room and boardroom are distinct. Bedroom and bathroom finishes remain generic. The HP Legacy presentation image is design evidence. Obtain current built elevations and an interior tour before relying on the modeled room assignments.",
+    "finding": "The lettered corner and terrace follow the design image. Bordeaux hanging panels now carry the chapter name down the upper hall near the railing. A build photograph and room survey are still needed to confirm the terrace and interior divisions.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/house_301841331_735e92f/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301841331_735e92f/)",
     "views": [
-      "audit/campus_photo_review/revisions/200/6c18740781a9/views_1.jpg",
-      "audit/campus_photo_review/revisions/200/6c18740781a9/views_2.jpg",
-      "audit/campus_photo_review/revisions/200/6c18740781a9/views_3.jpg",
-      "audit/campus_photo_review/revisions/200/6c18740781a9/views_4.jpg",
-      "audit/campus_photo_review/revisions/200/6c18740781a9/views_5.jpg",
-      "audit/campus_photo_review/revisions/200/6c18740781a9/section.jpg"
+      "audit/campus_photo_review/revisions/200/sweep8/views.jpg"
     ],
     "references": [
       "audit/house_301841331_735e92f/second_pass/sources/hplegacy_alpha_phi_exterior.png",
@@ -6800,7 +6770,7 @@
       "audit/house_301841331_735e92f/second_pass/sources/bing_birdseye_z21_east_looking_west.jpg",
       "audit/house_301841331_735e92f/second_pass/sources/bing_z19_aerial.png"
     ],
-    "report": "audit/campus_photo_review/revisions/200/6c18740781a9/README.md"
+    "report": "audit/campus_photo_review/revisions/200/sweep8/README.md"
   },
   "modular/buildings/massing_3rd_and_west_ffa3d05.blend": {
     "rank": 201,
@@ -6837,21 +6807,22 @@
   "modular/buildings/alpha_chi_omega_fid765.blend": {
     "rank": 202,
     "name": "Alpha Chi Omega",
-    "asset_sha256": "409a6c9da2448c77ea2bb5dfbaf0f8b898a8e6233bbe082c901c22e386d98c23",
+    "asset_sha256": "8b20ccb5f868a1ad55209a04f44e08d4e47e967b8b2c61c4449e92257441910e",
     "exterior": 8.9,
-    "interior": 8.4,
+    "interior": 8.5,
     "status": "official",
-    "finding": "Front arches and dormers agree with the newsletter. Piano and staircase are distinctive with limited room comparisons.",
+    "finding": "A raised music staff and notes beside the stair tie the corridor to the piano room. The newsletter supports the arches and dormers. The sequence and finishes of the private rooms remain uncertain.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/alpha_chi_omega_fid765/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/alpha_chi_omega_fid765/)",
     "views": [
-      "finished_buildings/alpha_chi_omega_fid765/"
+      "audit/campus_photo_review/revisions/202/sweep8/views.jpg"
     ],
     "references": [
       "audit/alpha_chi_omega_fid765/second_pass/sources/newsletter_fall2015_page2.jpg",
       "audit/alpha_chi_omega_fid765/sources/newsletter_spring2016_page0.jpg",
       "audit/alpha_chi_omega_fid765/sources/newsletter_fall2015_page3.jpg",
       "audit/alpha_chi_omega_fid765/second_pass/sources/axo_2015_ext_crop.png"
-    ]
+    ],
+    "report": "audit/campus_photo_review/revisions/202/sweep8/README.md"
   },
   "modular/buildings/massing_house_301841608_d56a4c4.blend": {
     "rank": 203,
@@ -6885,21 +6856,23 @@
   "modular/buildings/chi_psi.blend": {
     "rank": 204,
     "name": "Chi Psi",
-    "asset_sha256": "6d79fe5039b01d45b8ec5302fca46b99ff0b9a49c47c2d130641d956df29ba4a",
+    "asset_sha256": "e8bd7c8def9b5f90268ba0d8cc06d36e3346f3d95b9b59c27a7cc5cff5182190",
     "exterior": 9.0,
-    "interior": 8.5,
+    "interior": 8.6,
     "status": "official",
-    "finding": "Paired brick gables and centered entry match. Dining and sitting spaces have limited evidence for finishes.",
+    "finding": "The paired gables and centered entry remain recognizable. The framed meal board now anchors the purple-runner tables between two windows. The house gallery leaves the precise table spacing and finish palette uncertain.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/chi_psi/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/chi_psi/)",
     "views": [
-      "finished_buildings/chi_psi/"
+      "audit/campus_photo_review/revisions/204/sweep8/views.jpg"
     ],
     "references": [
       "audit/chi_psi/second_pass/sources/chipsi_lodge_front_2024_native.jpg",
       "audit/chi_psi/second_pass/sources/chipsi_newsletter_p3_preview.png",
       "audit/chi_psi/sources/chipsi_newsletter_p3_preview.png",
-      "audit/chi_psi/second_pass/sources/bing_z19_aerial.png"
-    ]
+      "audit/chi_psi/second_pass/sources/bing_z19_aerial.png",
+      "https://purduechipsi.com/gallery"
+    ],
+    "report": "audit/campus_photo_review/revisions/204/sweep8/README.md"
   },
   "modular/buildings/massing_crosswalk_commons_7c01ecd.blend": {
     "rank": 205,
@@ -6955,40 +6928,43 @@
   "modular/buildings/fairway_cooperative_2101b77.blend": {
     "rank": 206,
     "name": "Fairway Cooperative",
-    "asset_sha256": "2621ec1b20a182c3e4fb20045491a297598ebf6d742305c4de91704ae7198dfc",
+    "asset_sha256": "7a7f6b0a461c9c02df78cd1b179c4ec6e6591a1f14edce527fc66d46ea9fad89",
     "exterior": 9.0,
-    "interior": 8.4,
+    "interior": 8.5,
     "status": "official",
-    "finding": "Broad porch and roof dormers match. Kitchen island and fireplace are clear but furnishings are sparse.",
+    "finding": "The porch and dormers agree with the broad outline in the obliques. A weekly cooperative duty board gives the corridor an identifiable use, while the common rooms remain sparsely furnished. Construction imagery is weak evidence for current finishes.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/fairway_cooperative_2101b77/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/fairway_cooperative_2101b77/)",
     "views": [
-      "finished_buildings/fairway_cooperative_2101b77/"
+      "audit/campus_photo_review/revisions/206/sweep8/views.jpg"
     ],
     "references": [
       "audit/fairway_cooperative_2101b77/second_pass/sources/purduebyx_drawfront.png",
       "audit/fairway_cooperative_2101b77/second_pass/sources/purduebyx_birdseye.jpeg",
       "audit/fairway_cooperative_2101b77/second_pass/sources/purduebyx_current700.jpg",
-      "audit/fairway_cooperative_2101b77/second_pass/sources/purduebyx_fairway1.jpeg"
-    ]
+      "audit/fairway_cooperative_2101b77/second_pass/sources/purduebyx_fairway1.jpeg",
+      "https://www.purdue.edu/fscl/councils/cooperatives/houses.php"
+    ],
+    "report": "audit/campus_photo_review/revisions/206/sweep8/README.md"
   },
   "modular/buildings/northwest_chiller_plant.blend": {
     "rank": 207,
     "name": "Northwest Chiller Plant",
-    "asset_sha256": "8233742395e05a08963b2a1ab6c1d57b11b29e55aa0efb28e4f87d66569b13dd",
+    "asset_sha256": "bb11f087583482966720bd5e35319c60f1b04cb4c0c0f45309e379e9feadd598",
     "exterior": 9.0,
     "interior": 8.5,
     "status": "official",
-    "finding": "Long brick plant and service doors align. Mechanical units are present but pipe routes need confirmation.",
+    "finding": "The long plant wall and service opening agree with the approach photo. A magnetic office calendar fills the gap between the monitor and break counter. The service spaces still lack a reliable interior comparison.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/northwest_chiller_plant/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/northwest_chiller_plant/)",
     "views": [
-      "finished_buildings/northwest_chiller_plant/"
+      "audit/campus_photo_review/revisions/207/sweep8/views.jpg"
     ],
     "references": [
       "audit/northwest_chiller_plant/second_pass/sources/ndhm_nwcp_heatmap.png",
       "audit/northwest_chiller_plant/second_pass/sources/sv_01_south_3rd_mid.jpg",
       "audit/northwest_chiller_plant/second_pass/sources/sv_06_west_mccormick_nw.jpg",
       "audit/northwest_chiller_plant/second_pass/sources/sv_07_east_drive_s.jpg"
-    ]
+    ],
+    "report": "audit/campus_photo_review/revisions/207/sweep8/README.md"
   },
   "modular/buildings/convergence_center.blend": {
     "rank": 208,
@@ -7050,26 +7026,24 @@
   "modular/buildings/alpha_epsilon_pi.blend": {
     "rank": 210,
     "name": "Alpha Epsilon Pi",
-    "asset_sha256": "af0c0c7cd980b1c03f07cb15fec16ce0ef6a78a88b76d48e7011e0c2fd63c424",
+    "asset_sha256": "a0df6212bb5730cfa784a99d442e861294f12c347463922c06906494e2b73df1",
     "exterior": 9.1,
     "interior": 8.5,
     "status": "official",
-    "finding": "The matching low approach now shows the muted brown brick, solid screened wings, vertical lower boards, staggered letters and gray-brown shingled top from the 2009 image. Window cooling units and panel seams read individually. The second and third floors have paired beds, bedside fixtures and individual drawer units. The lounge, stair, study and dining spaces read from separate views. The room arrangements remain conjectural. Purdue lists the chapter at 1051 David Ross Road. The historic image is the only direct frontage comparison. No matching interior photograph or current plan establishes the upstairs layout and finishes.",
+    "finding": "The old chapter image supports the deep lower screens and contrasting letters. The framed triptych fits between the existing wall rails at the tables. It gives little additional evidence for the upstairs plan.",
     "previous": "[9.11/10 ext · 9.02/10 int (solo)](audit/grade9/210.md) · [Earlier review](audit/alpha_epsilon_pi/second_pass/review_r01/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/210/af0c0c7cd980/views_1.jpg",
-      "audit/campus_photo_review/revisions/210/af0c0c7cd980/views_2.jpg",
-      "audit/campus_photo_review/revisions/210/af0c0c7cd980/views_3.jpg",
-      "audit/campus_photo_review/revisions/210/af0c0c7cd980/section.jpg"
+      "audit/campus_photo_review/revisions/210/sweep8/views.jpg"
     ],
     "references": [
       "research/second_pass/buildings/alpha_epsilon_pi/purdue_aepi_2009.jpg",
       "audit/alpha_epsilon_pi/fid821_tiles/tile_z19_y197667_x135576.jpg",
       "audit/alpha_epsilon_pi/tiles/tile_z19_y197652_x135549.jpg",
       "https://boilerlink.purdue.edu/organization/aepi",
-      "https://commons.wikimedia.org/wiki/File:PurdueAEPIhouse.jpg"
+      "https://commons.wikimedia.org/wiki/File:PurdueAEPIhouse.jpg",
+      "https://commons.wikimedia.org/wiki/File%3APurdueAEPIhouse.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/210/af0c0c7cd980/README.md"
+    "report": "audit/campus_photo_review/revisions/210/sweep8/README.md"
   },
   "modular/buildings/massing_house_301841609_c6c9ac4.blend": {
     "rank": 211,
@@ -7104,19 +7078,14 @@
   "modular/buildings/gamma_phi_beta.blend": {
     "rank": 212,
     "name": "Gamma Phi Beta",
-    "asset_sha256": "9419df82fbc0e227f5c39405093ed98b142f3a1595d9b27bfbd226380ef32c40",
+    "asset_sha256": "b12a3fe79a2f0da3d995eb2152da14bdf35574720c058ddb6b39c8d52cb82d9a",
     "exterior": 9.1,
-    "interior": 8.6,
+    "interior": 8.7,
     "status": "official",
-    "finding": "The chapter photograph identifies 810 David Ross Road and shows a pale base with dark frames, warm ribbed upper panels and a freestanding lettered monument with low returns. Replaced the dark historical treatment and compared the approach with the archival tower, entrance and aerial roof outline. Secondary elevations and planting distances remain approximate. The section and route show the entry, fireplace lounge, piano, library, dining tables, service kitchen and paired stair towers. Upper levels have furnished doubles, study desks, patterned runners and a shared vanity. The rooms are visually coherent but the repeated bedroom arrangements and pale finishes have limited photographic confirmation. The chapter image resolves the street-facing materials and sign. The historical exterior and group portraits cannot establish current private room layouts. Keep interior coverage open for a dated house tour.",
+    "finding": "A set of crescent prints between the wall lights adds a chapter-specific motif to the public corridor. The chapter photograph supports the address monument, dark frames and warm wall panels. Private-room arrangements remain uncertain.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/gamma_phi_beta/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/gamma_phi_beta/)",
     "views": [
-      "audit/campus_photo_review/revisions/212/9419df82fbc0/views_1.jpg",
-      "audit/campus_photo_review/revisions/212/9419df82fbc0/views_2.jpg",
-      "audit/campus_photo_review/revisions/212/9419df82fbc0/views_3.jpg",
-      "audit/campus_photo_review/revisions/212/9419df82fbc0/views_4.jpg",
-      "audit/campus_photo_review/revisions/212/9419df82fbc0/views_5.jpg",
-      "audit/campus_photo_review/revisions/212/9419df82fbc0/section.jpg"
+      "audit/campus_photo_review/revisions/212/sweep8/views.jpg"
     ],
     "references": [
       "audit/gamma_phi_beta/second_pass/sources/crescent_fall_1979_p3-03.png",
@@ -7124,28 +7093,30 @@
       "audit/gamma_phi_beta/second_pass/sources/official_delta_iota_house_fall_1979.jpg",
       "audit/gamma_phi_beta/second_pass/sources/bing_z19_aerial.png",
       "audit/gamma_phi_beta/second_pass/sources/esri_z20_aerial.png",
-      "https://static.wixstatic.com/media/a19828_93fd3e3817c14f729061d60a8db11597~mv2.jpg"
+      "https://static.wixstatic.com/media/a19828_93fd3e3817c14f729061d60a8db11597~mv2.jpg",
+      "https://www.gpbarchives.org/wp-content/uploads/2017/08/1979_Fall.pdf#page=3"
     ],
-    "report": "audit/campus_photo_review/revisions/212/9419df82fbc0/README.md"
+    "report": "audit/campus_photo_review/revisions/212/sweep8/README.md"
   },
   "modular/buildings/massing_phi_kappa_tau_139b9d7.blend": {
     "rank": 213,
     "name": "Phi Kappa Tau",
-    "asset_sha256": "498aca3b5a57e339946a665c61072eee1bd7ff9c7f1d83150a0f62808874c4f5",
+    "asset_sha256": "3b41ff21b80716d0990929ac13cbd025cbf1b95d97b21483eb3fbba0329bb30b",
     "exterior": 9.2,
-    "interior": 8.6,
+    "interior": 8.7,
     "status": "official",
-    "finding": "Gabled portico and letter placement match closely. Fireplace, banners and lounge groups read well with limited room evidence.",
+    "finding": "The red center panel and gold rail echo the chapter banner in the entry photograph. They identify the landing beside the timber stair. The portico matches the approach, while the household room finishes are less certain.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_phi_kappa_tau_139b9d7/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_phi_kappa_tau_139b9d7/)",
     "views": [
-      "finished_buildings/massing_phi_kappa_tau_139b9d7/"
+      "audit/campus_photo_review/revisions/213/sweep8/views.jpg"
     ],
     "references": [
       "audit/massing_phi_kappa_tau_139b9d7/second_pass/sources/gsv_02_west_front_2023-07.jpg",
       "audit/massing_phi_kappa_tau_139b9d7/second_pass/sources/new_letters_at_416_chauncey.jpg",
       "audit/massing_phi_kappa_tau_139b9d7/second_pass/sources/gsv_01_north_st_2026-03.jpg",
       "audit/massing_phi_kappa_tau_139b9d7/second_pass/sources/pkt_house_416_chauncey.png"
-    ]
+    ],
+    "report": "audit/campus_photo_review/revisions/213/sweep8/README.md"
   },
   "modular/buildings/house_970455277_a3fb72a.blend": {
     "rank": 214,
@@ -7209,19 +7180,14 @@
   "modular/buildings/house_301841610_b6ad6ed.blend": {
     "rank": 216,
     "name": "Evans Scholars House",
-    "asset_sha256": "64effe45a9436192af1429c2add50a955b6d3a2f2dc7c3f7dc69ab24d96f29b3",
+    "asset_sha256": "038a416c714f4a5768706227e90456ad8d97a5cd029b2c78c8e71816b0b32cf3",
     "exterior": 8.9,
     "interior": 8.6,
     "status": "official",
-    "finding": "The four aerial closeups support the opposing wings, cupola, long roof, side parking and split walk. I added the walk around the east steps. The shutters and crest detail are visible in the renders but cannot be checked closely from overhead. I corrected camera rotation and inspected the checkerboard foyer, great room, dining room, reading tables, bedroom, upper hall and service rooms. Added study materials and individual workstations. The second floor hall is plain and the chapter finishes lack direct room photos. These are overhead references. The interior layout and the portico details still need ground-level comparison before awarding higher scores.",
+    "finding": "The opposing roof wings remain consistent with the overhead evidence. A study-group planner with a tray and pinned cards breaks up the upper corridor. The aerial does not verify this placement or the room layout.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/house_301841610_b6ad6ed/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301841610_b6ad6ed/)",
     "views": [
-      "audit/campus_photo_review/revisions/216/64effe45a943/views_1.jpg",
-      "audit/campus_photo_review/revisions/216/64effe45a943/views_2.jpg",
-      "audit/campus_photo_review/revisions/216/64effe45a943/views_3.jpg",
-      "audit/campus_photo_review/revisions/216/64effe45a943/views_4.jpg",
-      "audit/campus_photo_review/revisions/216/64effe45a943/views_5.jpg",
-      "audit/campus_photo_review/revisions/216/64effe45a943/section.jpg"
+      "audit/campus_photo_review/revisions/216/sweep8/views.jpg"
     ],
     "references": [
       "audit/house_301841610_b6ad6ed/second_pass/sources/closeup_south_parking_facade.jpg",
@@ -7230,9 +7196,10 @@
       "audit/house_301841610_b6ad6ed/second_pass/sources/bing_birdseye_z21_west_looking_east.jpg",
       "audit/house_301841610_b6ad6ed/second_pass/sources/esri_z19_aerial.png",
       "audit/house_301841610_b6ad6ed/second_pass/sources/closeup_north_golf_rear.jpg",
-      "audit/house_301841610_b6ad6ed/second_pass/sources/closeup_west_wing_hip.jpg"
+      "audit/house_301841610_b6ad6ed/second_pass/sources/closeup_west_wing_hip.jpg",
+      "https://purdueevansscholars.weebly.com/gallery.html"
     ],
-    "report": "audit/campus_photo_review/revisions/216/64effe45a943/README.md"
+    "report": "audit/campus_photo_review/revisions/216/sweep8/README.md"
   },
   "modular/buildings/massing_the_pete_dye_clubhouse_a3a9641.blend": {
     "rank": 217,
@@ -7281,58 +7248,55 @@
   "modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend": {
     "rank": 219,
     "name": "Purdue Center for Regional Development (Schowe House)",
-    "asset_sha256": "85e52df38152969aefceb5f59803c85f8f8052ab969c66a23166baf14dace944",
+    "asset_sha256": "88b389a77c472bb114880121d78db765eb041e916eddf0cf2760707e866910a2",
     "exterior": 8.8,
-    "interior": 8.5,
+    "interior": 8.6,
     "status": "official",
-    "finding": "Steep gables and hillside frontage are recognizable. Furnished offices have modest variation and limited direct support.",
+    "finding": "The tall gables and house scale read against the wooded approach. Report, map and guide pockets beside the meeting table give the office a clearer regional development function. Window proportions and room uses need closer references.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_purdue_center_for_regional_development_scho_a2375c9/)",
     "views": [
-      "finished_buildings/massing_purdue_center_for_regional_development_scho_a2375c9/"
+      "audit/campus_photo_review/revisions/219/sweep8/views.jpg"
     ],
     "references": [
       "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/sources/pcrd_official_photo_2025.png",
       "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/sources/gsv_01_east_northwestern_drive_2023-09.jpg",
       "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/sources/gsv_05_ne_northwestern_north_2023-09.jpg",
       "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/sources/gsv_04_south_cherry_east_2023-09.jpg"
-    ]
+    ],
+    "report": "audit/campus_photo_review/revisions/219/sweep8/README.md"
   },
   "modular/buildings/massing_house_301841328_39f169f.blend": {
     "rank": 220,
     "name": "Theta Chi",
-    "asset_sha256": "308e9193be8768dc67c227b241c514aa5fe0e542ee5f2ea054e13057ae103825",
+    "asset_sha256": "0c616515d93c5987835c38936dd29d1d47d483e66039d5d0ada432da1b147514",
     "exterior": 8.9,
-    "interior": 8.4,
+    "interior": 8.5,
     "status": "official",
-    "finding": "Arched opening and contrasting trim align. Fireplace and hall graphics help but event imagery only partly constrains the room.",
+    "finding": "The event picture shows a chapter graphic in the hall. The new red banner and two flanking panels add that identity, although the reference has a larger painted crest and a different mounting. The arched facade is retained.",
     "previous": "[9.18/10 ext · 9.1/10 int (solo)](audit/grade9/220.md) · [Earlier review](audit/massing_house_301841328_39f169f/second_pass/review_r01/result.json)",
     "views": [
-      "audit/grade9/220.jpg"
+      "audit/campus_photo_review/revisions/220/sweep8/views.jpg"
     ],
     "references": [
       "audit/massing_house_301841328_39f169f/second_pass/sources/about_img1.jpg",
       "audit/massing_house_301841328_39f169f/second_pass/sources/housing_IMG_5047_2022.jpg",
       "audit/massing_house_301841328_39f169f/second_pass/sources/housing_IMG_0426_2021.jpg",
-      "audit/massing_house_301841328_39f169f/second_pass/sources/esri_aerial_fid760.jpg"
-    ]
+      "audit/massing_house_301841328_39f169f/second_pass/sources/esri_aerial_fid760.jpg",
+      "https://web.ics.purdue.edu/~thetachi/index_files/Page1616.htm"
+    ],
+    "report": "audit/campus_photo_review/revisions/220/sweep8/README.md"
   },
   "modular/buildings/massing_house_301841332_9b3bd1f.blend": {
     "rank": 221,
     "name": "Zeta Beta Tau",
-    "asset_sha256": "17d02d22c622443f2f067a44f744d170622b36bde0647bc038561c472798f0eb",
+    "asset_sha256": "86687fda1a8e33c0e1c85e9ad5acae721b7638c82b3c18531ca296ed99950107",
     "exterior": 9.1,
     "interior": 8.7,
     "status": "official",
-    "finding": "The opening frame of the chapter drone video places AA toward the parking lot and ZBT toward the link. The rebuilt lettering now reads in that order. The dark deck rails, blue name on stacked timber and pavilion window grid follow the chapter photos. The retaining wall position, site slope and gazebo shape remain approximate. The awards photo shows pale lettering high on a blue wall. The new backdrop follows that composition. The trophy case, billiards room and dining hall are legible in separate views. The photo does not establish the backdrop location or verify dorm and kitchen finishes. The aerial confirms the pavilion and dorm relationship. The street monument and garden sign are separate features. The precise deck supports and upper-room arrangements need closer views.",
+    "finding": "The blue lettering, horizontal deck rails and glazed pavilion follow the chapter views. Numbered mail slots sit clear of the corridor opening. The gallery does not locate mail storage or resolve the upper-room divisions.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_house_301841332_9b3bd1f/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841332_9b3bd1f/)",
     "views": [
-      "audit/campus_photo_review/revisions/221/17d02d22c622/views_1.jpg",
-      "audit/campus_photo_review/revisions/221/17d02d22c622/views_2.jpg",
-      "audit/campus_photo_review/revisions/221/17d02d22c622/views_3.jpg",
-      "audit/campus_photo_review/revisions/221/17d02d22c622/views_4.jpg",
-      "audit/campus_photo_review/revisions/221/17d02d22c622/views_5.jpg",
-      "audit/campus_photo_review/revisions/221/17d02d22c622/views_6.jpg",
-      "audit/campus_photo_review/revisions/221/17d02d22c622/section.jpg"
+      "audit/campus_photo_review/revisions/221/sweep8/views.jpg"
     ],
     "references": [
       "audit/massing_house_301841332_9b3bd1f/second_pass/sources/ndhm_zbt_heatmap.png",
@@ -7348,27 +7312,28 @@
       "https://zbtpurdue.com/wp-content/uploads/2024/08/ZBT-2-scaled.jpeg",
       "https://zbtpurdue.com/wp-content/uploads/2024/08/ZBT-1.png"
     ],
-    "report": "audit/campus_photo_review/revisions/221/17d02d22c622/README.md"
+    "report": "audit/campus_photo_review/revisions/221/sweep8/README.md"
   },
   "modular/buildings/purdue_university_daniel_turf_center_e69b7da.blend": {
     "rank": 222,
     "name": "Purdue University Daniel Turf Center",
-    "asset_sha256": "d2e9a15236ea2b16f02ec8ac64ee8433ad4964fc88f84e3dc7eb2405acb5e9a0",
+    "asset_sha256": "7e1a54395686e8813e91606de286c7edae675ec191700951cd7dfd20fbababd4",
     "exterior": 9.0,
-    "interior": 8.6,
+    "interior": 8.7,
     "status": "official",
-    "finding": "Long low shed and central entry agree. Mowers and storage identify the program but workshop finishes lack specific evidence.",
+    "finding": "The low horizontal building matches the Daniel Center overview. Three raised grass and root profiles distinguish the teaching wall from generic workshop partitions. The photographed exterior does not establish the exact workbench layout.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/purdue_university_daniel_turf_center_e69b7da/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/purdue_university_daniel_turf_center_e69b7da/)",
     "views": [
-      "audit/campus_photo_review/views/222.jpg",
-      "finished_buildings/purdue_university_daniel_turf_center_e69b7da/"
+      "audit/campus_photo_review/revisions/222/sweep8/views.jpg"
     ],
     "references": [
       "audit/purdue_university_daniel_turf_center_e69b7da/sources/daniel_center_exterior_2011_janddturf.jpg",
       "audit/purdue_university_daniel_turf_center_e69b7da/sources/purdue_expansion_concept.png",
       "audit/purdue_university_daniel_turf_center_e69b7da/sources/synthesis_feasibility_image_2.png",
-      "audit/purdue_university_daniel_turf_center_e69b7da/sources/synthesis_feasibility_image_3.png"
-    ]
+      "audit/purdue_university_daniel_turf_center_e69b7da/sources/synthesis_feasibility_image_3.png",
+      "https://mrtf.org/daniel-turf-center/"
+    ],
+    "report": "audit/campus_photo_review/revisions/222/sweep8/README.md"
   },
   "modular/buildings/massing_joyful_journeys_abaf5c3.blend": {
     "rank": 223,
@@ -7410,103 +7375,105 @@
   "modular/buildings/zundo_family_dentistry.blend": {
     "rank": 224,
     "name": "Zundo Family Dentistry",
-    "asset_sha256": "5ea2e2b3db7ebe2aec7ee76ac4bfbea39e8adb41baf26b37407b4346bb62ca03",
+    "asset_sha256": "f9b94708ea081eacc2aa19eb0dee6a34b372991a8f6b6d19dec00664302ee71e",
     "exterior": 8.5,
     "interior": 8.5,
     "status": "official",
-    "finding": "The top view confirms the projecting cross gable and offset rear roof seen in aerials. The sign and porch finishes are inferred. The reception counter, child table, upholstered seating and refreshment alcove form a coherent waiting area. The revised game and reading materials are visible from opposing views. The consultation rooms have repetitive finishes. No direct room photograph establishes the current seating arrangement or exact cabinet colors.",
+    "finding": "The cross-gabled roof agrees with the aerial. A compact three-pocket patient information rack fits between the clinic partition and window. Reception seating and porch finishes still lack a matched view.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/zundo_family_dentistry/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/zundo_family_dentistry/)",
     "views": [
-      "audit/campus_photo_review/revisions/224/5ea2e2b3db7e/views_1.jpg",
-      "audit/campus_photo_review/revisions/224/5ea2e2b3db7e/views_2.jpg",
-      "audit/campus_photo_review/revisions/224/5ea2e2b3db7e/views_3.jpg",
-      "audit/campus_photo_review/revisions/224/5ea2e2b3db7e/views_4.jpg",
-      "audit/campus_photo_review/revisions/224/5ea2e2b3db7e/views_5.jpg",
-      "audit/campus_photo_review/revisions/224/5ea2e2b3db7e/section.jpg"
+      "audit/campus_photo_review/revisions/224/sweep8/views.jpg"
     ],
     "references": [
       "audit/zundo_family_dentistry/second_pass/sources/S03_wayback_16453.png",
       "audit/zundo_family_dentistry/second_pass/sources/S01_esri_aerial_z19.png",
       "audit/zundo_family_dentistry/second_pass/sources/S05_bing_aerial_z20.png",
-      "audit/zundo_family_dentistry/second_pass/sources/S02_esri_aerial_z20_closeup.png"
+      "audit/zundo_family_dentistry/second_pass/sources/S02_esri_aerial_z20_closeup.png",
+      "https://www.zundodental.com/office-location"
     ],
-    "report": "audit/campus_photo_review/revisions/224/5ea2e2b3db7e/README.md"
+    "report": "audit/campus_photo_review/revisions/224/sweep8/README.md"
   },
   "modular/buildings/massing_riverside_covenannt_church_3a60684.blend": {
     "rank": 225,
     "name": "Riverside Covenant Church",
-    "asset_sha256": "24b484a22ba2d5df3f6b72e6c57ff9d578abe6ba5cd3bb8eeb25a0f91d5a61d0",
+    "asset_sha256": "872e0da2d194ae86924ac2e4e0a7d41bedc93be61428ba27fe7debfda6f320a9",
     "exterior": 8.9,
-    "interior": 8.5,
+    "interior": 8.6,
     "status": "official",
-    "finding": "Plain brick nave and gable align. Timber sanctuary and stage are coherent with less detail in side rooms.",
+    "finding": "The brick nave and lower side wing match the road view. Welcome, events and group materials now distinguish a meeting room from the sanctuary. The location of the information rack is inferred.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_riverside_covenannt_church_3a60684/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_riverside_covenannt_church_3a60684/)",
     "views": [
-      "finished_buildings/massing_riverside_covenannt_church_3a60684/"
+      "audit/campus_photo_review/revisions/225/sweep8/views.jpg"
     ],
     "references": [
       "audit/massing_riverside_covenannt_church_3a60684/second_pass/sources/ndhm_rcc_heatmap.png",
       "audit/massing_riverside_covenannt_church_3a60684/second_pass/sources/gsv_01_north_road_2019-08_wide.jpg",
       "audit/massing_riverside_covenannt_church_3a60684/second_pass/sources/gsv_05_nw_road_2023-09_wide.jpg",
-      "audit/massing_riverside_covenannt_church_3a60684/second_pass/sources/gsv_06_south_road_2009-06_wide.jpg"
-    ]
+      "audit/massing_riverside_covenannt_church_3a60684/second_pass/sources/gsv_06_south_road_2009-06_wide.jpg",
+      "https://www.rcovenant.org/"
+    ],
+    "report": "audit/campus_photo_review/revisions/225/sweep8/README.md"
   },
   "modular/buildings/the_caretaker_s_cottage_6b24af9.blend": {
     "rank": 226,
     "name": "The Caretaker’s Cottage",
-    "asset_sha256": "f8a93617fd99f916712644931b0f7dcc82d430ab7cddccb2575261c5f8bd84ae",
+    "asset_sha256": "d6f61a323624fb244c0159006a550a6b39b8073f731f7ed14b5f7ed5da0be818",
     "exterior": 8.5,
     "interior": 8.8,
     "status": "official",
-    "finding": "Roof and porch lack a comparable ground view. Rug, shelving and exhibition panels align with the documented room.",
+    "finding": "Three framed architectural studies continue the cottage exhibition into the adjacent passage. The reference shows more varied photographs and captions. The stone and terracotta exterior still lacks a clear ground-level comparison.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/the_caretaker_s_cottage_6b24af9/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/the_caretaker_s_cottage_6b24af9/)",
     "views": [
-      "audit/campus_photo_review/views/226.jpg",
-      "finished_buildings/the_caretaker_s_cottage_6b24af9/"
+      "audit/campus_photo_review/revisions/226/sweep8/views.jpg"
     ],
     "references": [
       "audit/the_caretaker_s_cottage_6b24af9/second_pass/sources/S10_int_exhibit_wide.jpg",
       "audit/the_caretaker_s_cottage_6b24af9/second_pass/sources/S05_restored_2024_flw_exhibit.jpg",
       "audit/the_caretaker_s_cottage_6b24af9/second_pass/sources/S14_int_samara_exhibit.jpg",
-      "audit/the_caretaker_s_cottage_6b24af9/second_pass/sources/S09_ext_porch_2024.jpg"
-    ]
+      "audit/the_caretaker_s_cottage_6b24af9/second_pass/sources/S09_ext_porch_2024.jpg",
+      "https://wlaf.lib.in.us/caretakerscottage/"
+    ],
+    "report": "audit/campus_photo_review/revisions/226/sweep8/README.md"
   },
   "modular/buildings/massing_provenance_apartments_005_960f6b0.blend": {
     "rank": 227,
     "name": "Provenance Apartments 005",
-    "asset_sha256": "a580a1638ca87a81960db9f261de6ed8ef6a4fa01f61c33adb104caafb291f90",
+    "asset_sha256": "871dcbd7bd0bcad41b92cf9ea9692c0809970b0c6e5c309e3010e6beb8e09f30",
     "exterior": 8.5,
     "interior": 8.7,
     "status": "official",
-    "finding": "Repeating townhome bays need street verification. Gray seating and island align, with fewer accent pieces than in the photos.",
+    "finding": "A group of orange, gold and green prints above the desk brings the warm accents of the gallery into the apartment. The photographed lounge has richer cushions and table dressing. The repeated street elevations remain unverified.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_provenance_apartments_005_960f6b0/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_provenance_apartments_005_960f6b0/)",
     "views": [
-      "finished_buildings/massing_provenance_apartments_005_960f6b0/"
+      "audit/campus_photo_review/revisions/227/sweep8/views.jpg"
     ],
     "references": [
       "audit/massing_provenance_apartments_005_960f6b0/second_pass/sources/official_gallery/prov_web_01.jpg",
       "audit/massing_provenance_apartments_005_960f6b0/second_pass/sources/official_gallery/prov_web_14.jpg",
       "audit/massing_provenance_apartments_005_960f6b0/second_pass/sources/official_gallery/prov_web_13.jpg",
-      "audit/massing_provenance_apartments_005_960f6b0/second_pass/sources/county_plan_sheet_C1_4_apartment_cluster.png"
-    ]
+      "audit/massing_provenance_apartments_005_960f6b0/second_pass/sources/county_plan_sheet_C1_4_apartment_cluster.png",
+      "https://www.housing.purdue.edu/my-housing/options/apartments/provenance.html"
+    ],
+    "report": "audit/campus_photo_review/revisions/227/sweep8/README.md"
   },
   "modular/buildings/massing_family_express_a07e1fb.blend": {
     "rank": 228,
     "name": "Family Express",
-    "asset_sha256": "d994188d6075ded2ddd3b4cb3380138b9edbfd8ac3d9d997d257b67336227606",
+    "asset_sha256": "9eb13705409f4a75e83ed33a167b94a28dd390166fab1a9490f274c242bea52d",
     "exterior": 8.9,
-    "interior": 8.6,
+    "interior": 8.7,
     "status": "official",
-    "finding": "Canopy and pump branding match. Stocked aisle and counters read well, with limited direct shop imagery.",
+    "finding": "The station image supports the long canopy. The coffee menu breaks up the wall next to the glazed storefront and points to a distinct retail use. It is a reconstruction, and product placement remains uncertain.",
     "previous": "[9.17/10 ext · 9.12/10 int (solo)](audit/grade9/228.md) · [Earlier review](audit/massing_family_express_a07e1fb/second_pass/review_r01/result.json)",
     "views": [
-      "audit/grade9/228.jpg"
+      "audit/campus_photo_review/revisions/228/sweep8/views.jpg"
     ],
     "references": [
       "audit/massing_family_express_a07e1fb/second_pass/sources/S09_mapquest_1812_northwestern_ext.jpg",
       "audit/massing_family_express_a07e1fb/second_pass/sources/S01_esri_aerial_z19.png",
       "audit/massing_family_express_a07e1fb/second_pass/sources/S03_bing_aerial_z19.png"
-    ]
+    ],
+    "report": "audit/campus_photo_review/revisions/228/sweep8/README.md"
   },
   "modular/buildings/massing_west_lafayette_intermediate_school_d72f0fa.blend": {
     "rank": 229,
@@ -7530,19 +7497,14 @@
   "modular/buildings/massing_village_bottle_shoppe_6a17e23.blend": {
     "rank": 230,
     "name": "Village Bottle Shoppe",
-    "asset_sha256": "cc7512471af8f80feee5728da6a61356f449828faac8cc34f2562cd88430f89a",
+    "asset_sha256": "18484eda0ff3063139c57938dedced3bf944ef84dc6447d0763f0c12401fcc2c",
     "exterior": 9.2,
-    "interior": 8.6,
+    "interior": 8.7,
     "status": "official",
-    "finding": "The operator identifies Store 24 as the Northwestern Avenue branch. The revised front has its second window bank, a taller pediment, the red vending cabinet and the broad signed brick panel. The left glazing is backed by an insulated room. The photographed sill sits higher and the model retains planters. The checkout, narrow stocked aisles, cooler fronts and manager desk read distinctly. The new display backing preserves separation from the cold room. The stockroom racks remain sparsely furnished. The branch photograph establishes the frontage. The interior fixture order and service side are less certain.",
+    "finding": "A two-tier wall rack gives individual containers caps, shoulders and contrasting labels beside the aisle. The photographed long red frontage and shallow pediment remain recognizable. The shop image cannot confirm the assortment or the shelf sequence.",
     "previous": "[9.24/10 ext · 9.11/10 int (solo)](audit/grade9/230.md)",
     "views": [
-      "audit/campus_photo_review/revisions/230/cc7512471af8/views_1.jpg",
-      "audit/campus_photo_review/revisions/230/cc7512471af8/views_2.jpg",
-      "audit/campus_photo_review/revisions/230/cc7512471af8/views_3.jpg",
-      "audit/campus_photo_review/revisions/230/cc7512471af8/views_4.jpg",
-      "audit/campus_photo_review/revisions/230/cc7512471af8/views_5.jpg",
-      "audit/campus_photo_review/revisions/230/cc7512471af8/section.jpg"
+      "audit/campus_photo_review/revisions/230/sweep8/views.jpg"
     ],
     "references": [
       "audit/massing_village_bottle_shoppe_6a17e23/second_pass/sources/S01_esri_aerial_z19.png",
@@ -7550,26 +7512,28 @@
       "https://villagebottleshoppe.com/",
       "https://villagebottleshoppe.com/wp-content/uploads/2025/04/Village-Bottle-Shoppe-Store-24.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/230/cc7512471af8/README.md"
+    "report": "audit/campus_photo_review/revisions/230/sweep8/README.md"
   },
   "modular/buildings/massing_horizon_bank_debc8f2.blend": {
     "rank": 231,
     "name": "Horizon Bank",
-    "asset_sha256": "cd31f0c8f9ca8c466abcefbcdca3d6d31d377412675c2008731e4131e46e491c",
+    "asset_sha256": "d8b00bf0ddacced954340ac8bbe1c310a2fcb503f02beb6ac9d3f680a199b383",
     "exterior": 9.0,
-    "interior": 8.4,
+    "interior": 8.5,
     "status": "official",
-    "finding": "Hipped roof and brick entrance agree. Service desks and waiting chairs are legible with sparse signage.",
+    "finding": "The low roof and brick portal retain their street proportions. Labeled literature pockets now identify banking services from the counter approach. Desk spacing and the branch’s actual signage are weakly documented.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_horizon_bank_debc8f2/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_horizon_bank_debc8f2/)",
     "views": [
-      "finished_buildings/massing_horizon_bank_debc8f2/"
+      "audit/campus_photo_review/revisions/231/sweep8/views.jpg"
     ],
     "references": [
       "audit/massing_horizon_bank_debc8f2/second_pass/sources/gsv_01_nw_front_hero.jpg",
       "audit/massing_horizon_bank_debc8f2/second_pass/sources/gsv_01_north_road_2026-04.jpg",
       "audit/massing_horizon_bank_debc8f2/second_pass/sources/gsv_05_nw_corner_2019-08.jpg",
-      "audit/massing_horizon_bank_debc8f2/second_pass/sources/gsv_04_sw_nw_ave_2023-07.jpg"
-    ]
+      "audit/massing_horizon_bank_debc8f2/second_pass/sources/gsv_04_sw_nw_ave_2023-07.jpg",
+      "https://www.horizonbank.com/locations/west-lafayette"
+    ],
+    "report": "audit/campus_photo_review/revisions/231/sweep8/README.md"
   },
   "modular/buildings/felix_haas_hall.blend": {
     "rank": 232,

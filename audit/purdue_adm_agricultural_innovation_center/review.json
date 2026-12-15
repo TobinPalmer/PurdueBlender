@@ -1,10 +1,11 @@
 {
   "method": "photo-v1",
-  "date": "2026-12-14",
-  "asset_sha256": "bd3cec49c32f7e57b241ed595a6127b5caac828371dd12e1d051a9721602ac51",
+  "date": "2026-12-15",
+  "asset_sha256": "d5045e10606434fb3a687465f15e2fedd82ac1459e8382ac0135dd3d168f7c30",
   "revision_hashes": [
     "9ee89103a7f7f29bd73e00896ae67bd6e1b8c4bc66af24ac2dcaa00cf297aadd",
-    "bd3cec49c32f7e57b241ed595a6127b5caac828371dd12e1d051a9721602ac51"
+    "bd3cec49c32f7e57b241ed595a6127b5caac828371dd12e1d051a9721602ac51",
+    "d5045e10606434fb3a687465f15e2fedd82ac1459e8382ac0135dd3d168f7c30"
   ],
   "criteria": {
     "Exterior": {
@@ -70,26 +71,16 @@
     "https://engineering.purdue.edu/ABE/photos/Archive/ADMAIC/pic%20027.jpg",
     "https://engineering.purdue.edu/ABE/photos/2012ADM_Dedication"
   ],
-  "changes": "Purdue’s dedication film shows the display wall at 0m58s, Reynolds seating at 1m25s and high bay at 1m40s. WBAA’s January 2012 photographs independently show those rooms. The revised model replaces the generic tables with classroom seating, paired displays, a framed writing surface, green conference chairs, exposed trusses and machining stations. The freestanding sign follows the Purdue ABE photograph.",
+  "changes": "The front teaching range and high bay retain their broad proportions. The framed magnetic planner adds detail beside a display. The dedication photographs show more specific classroom boards, varied chairs and furnishings. The long facades still lack an elevation match.",
   "limitations": "The sign image does not establish the rest of the facade. The long walls, loading doors, colors and exact room divisions need ground-level photographs or elevations. The dedication documents 2012 fittings and does not establish the current machine inventory. Recheck the openings and shop layout before accepting the building.",
   "status": "official",
   "reviewer": "Codex, solo",
-  "previous_sha256": "9ee89103a7f7f29bd73e00896ae67bd6e1b8c4bc66af24ac2dcaa00cf297aadd",
+  "previous_sha256": "bd3cec49c32f7e57b241ed595a6127b5caac828371dd12e1d051a9721602ac51",
   "exterior": 8.1,
   "interior": 8.5,
   "accepted": false,
   "views": [
-    "current/views_1.jpg",
-    "current/views_2.jpg",
-    "current/views_3.jpg",
-    "current/views_4.jpg",
-    "current/views_5.jpg",
-    "current/views_6.jpg",
-    "current/north.jpg",
-    "current/south.jpg",
-    "current/east.jpg",
-    "current/west.jpg",
-    "current/section.jpg"
+    "../campus_photo_review/revisions/808/sweep8/views.jpg"
   ],
   "photos": [
     "https://npr.brightspotcdn.com/dims4/default/2963fc7/2147483647/strip/true/crop/608x374+0+53/resize/880x542!/quality/90/?url=https%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Flegacy%2Fsites%2Fwbaa%2Ffiles%2F201201%2FADM_bldg_teaching_lab.JPG",

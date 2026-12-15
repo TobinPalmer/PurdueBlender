@@ -1,0 +1,15 @@
+# ADM Agricultural Innovation Center · 808
+
+**Exterior 8.1 · Interior 8.5 · Official**
+
+In [rubric order](../../../../../METHODOLOGY.md), exterior 2.1 + 2.2 + 1.9 + 1.1 + 0.8 = 8.1. Interior 2.4 + 2.3 + 1.7 + 1.3 + 0.8 = 8.5.
+
+The front teaching range and high bay retain their broad proportions. The framed magnetic planner adds detail beside a display. The dedication photographs show more specific classroom boards, varied chairs and furnishings. The long facades still lack an elevation match.
+
+[Comparison sheet](views.jpg) · [Picking, clearance and poses](test.json) · [Cycles settings](lighting.json) · [Previous review](https://github.com/TobinPalmer/PurdueBlender/tree/b3aefbfa/audit/purdue_adm_agricultural_innovation_center)
+
+The wall fixture is an inferred game prop. Its wording, position and colors are illustrative. The comparison sheet pairs the input wall with the new view at the same camera. Workbench uses material swatches and may omit texture detail. Use the Cycles views for finish comparisons. The [sweep record](../../../sweep8.md) describes the common test limits.
+
+Solo review by Codex, 15 December 2026. Blender 5.3.1 reopened [this library](../../../../../modular/buildings/purdue_adm_agricultural_innovation_center.blend) with automatic scripts disabled. SHA-256 `d5045e10606434fb3a687465f15e2fedd82ac1459e8382ac0135dd3d168f7c30`. All nine picking rays reached `purdue_adm_agricultural_innovation_center/wall/board`. All 54 local samples had support and headroom.
+
+Evidence and context consulted on 15 December 2026 · [1](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675935.004153356,4926549.811670238,-9675783.004153356,4926701.811670238&bboxSR=3857&imageSR=3857&size=500,500&format=jpg&f=image) · [2](https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D808&outFields=*&outSR=4326&f=json) · [3](https://engineering.purdue.edu/ABE/research/facilities) · [4](https://www.wbaa.org/education/2012-01-18/purdue-dedicates-new-adm-agricultural-innovation-center) · [5](https://engineering.purdue.edu/ABE/photos/Archive/ADMAIC/pic%20027.jpg) · [6](https://engineering.purdue.edu/ABE/photos/2012ADM_Dedication) · [7](https://npr.brightspotcdn.com/dims4/default/2963fc7/2147483647/strip/true/crop/608x374+0+53/resize/880x542!/quality/90/?url=https%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Flegacy%2Fsites%2Fwbaa%2Ffiles%2F201201%2FADM_bldg_teaching_lab.JPG) · [8](https://npr.brightspotcdn.com/dims4/default/a59c83a/2147483647/strip/true/crop/640x394+0+43/resize/880x542!/quality/90/?url=https%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Flegacy%2Fsites%2Fwbaa%2Ffiles%2F201201%2FADM_bldg_conf_rm.JPG) · [9](https://npr.brightspotcdn.com/dims4/default/c2e4f32/2147483647/strip/true/crop/640x394+0+43/resize/880x542!/quality/90/?url=https%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Flegacy%2Fsites%2Fwbaa%2Ffiles%2F201201%2FADM_bldg_machine_shop.JPG) · [10](https://engineering.purdue.edu/ABE/photos)

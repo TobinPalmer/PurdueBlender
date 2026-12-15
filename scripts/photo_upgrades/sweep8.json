@@ -1,0 +1,890 @@
+{
+  "161": {
+    "asset": "modular/buildings/massing_animal_holding_facility_4733f46.blend",
+    "sha256": "d18fdaea451e218c3048bf480000ea83d7d1f31885c0904c04f371f912a8f608",
+    "anchor": [
+      -44.49144744873047,
+      -989.2174072265625,
+      1.5800000429153442
+    ],
+    "normal": [
+      0.02245595119893551,
+      0.9997478723526001,
+      0.0
+    ],
+    "material": "AHF_Int_NorthCore AHF_Wall_ClinicalFRP",
+    "eye": [
+      -44.4914436340332,
+      -985.0363159179688,
+      1.5800000429153442
+    ],
+    "kind": "files",
+    "title": "Reception",
+    "subtitle": "FORMS / RECORDS / RETURNS",
+    "accent": "246973"
+  },
+  "162": {
+    "asset": "modular/buildings/smalley_center_1902608.blend",
+    "sha256": "f78d3440ce44349d7f838341fc09db148f9ea87c5c0e2dac0fceb01e981a7d29",
+    "anchor": [
+      -802.9659423828125,
+      -31.425212860107422,
+      1.6999999284744263
+    ],
+    "normal": [
+      -0.9996234774589539,
+      0.027441024780273438,
+      0.0
+    ],
+    "material": "SM_InteriorStructure SM_Drywall",
+    "eye": [
+      -807.4976806640625,
+      -31.425212860107422,
+      1.6999999284744263
+    ],
+    "kind": "directory",
+    "title": "SMALLEY CENTER",
+    "subtitle": "University Residences / Dining & Culinary",
+    "accent": "af8541"
+  },
+  "170": {
+    "asset": "modular/buildings/veterinary_medicine_isolation_facility_66d1305.blend",
+    "sha256": "4e19a4c79166333e1317c316cbbfcdaec1643458c5eac64e9c296b88bc2b2b35",
+    "anchor": [
+      -137.00999450683594,
+      -1036.03369140625,
+      1.690000057220459
+    ],
+    "normal": [
+      -0.020483054220676422,
+      -0.9997902512550354,
+      -0.0
+    ],
+    "material": "VMIF_ExteriorShell VM_IntCMU",
+    "eye": [
+      -137.00999450683594,
+      -1039.06005859375,
+      1.690000057220459
+    ],
+    "kind": "files",
+    "title": "Office",
+    "subtitle": "IN / OUT / FILES",
+    "accent": "3d8183"
+  },
+  "171": {
+    "asset": "modular/buildings/massing_gemini_cooperative_fid825.blend",
+    "sha256": "12aa4660c85ee8c9c719dd58701a2d72f3fb70eec28b89c0d80f27f813719b52",
+    "anchor": [
+      5.000001907348633,
+      -0.6355295181274414,
+      2.2200000286102295
+    ],
+    "normal": [
+      -0.3491085469722748,
+      -0.9370822906494141,
+      -0.0
+    ],
+    "material": "GEM_Int_GEM_WallCream GEM_WallCream",
+    "eye": [
+      5.0,
+      -6.0,
+      2.2200000286102295
+    ],
+    "kind": "rota",
+    "title": "GEMINI",
+    "subtitle": "House duties",
+    "accent": "287766"
+  },
+  "176": {
+    "asset": "modular/buildings/sigma_chi_fid828.blend",
+    "sha256": "61821294d9118f21dd6f862e7b23a6c29fdfa311000055770ace345a6504faba",
+    "anchor": [
+      879.3677978515625,
+      -261.8502197265625,
+      2.107999801635742
+    ],
+    "normal": [
+      0.8976337313652039,
+      -0.44074222445487976,
+      0.0
+    ],
+    "material": "Int_Structure SC_PlasterWall",
+    "eye": [
+      881.6627197265625,
+      -261.8502197265625,
+      2.107999801635742
+    ],
+    "kind": "gable",
+    "title": "SIGMA CHI",
+    "subtitle": "Delta Delta",
+    "accent": "33477d"
+  },
+  "177": {
+    "asset": "modular/buildings/massing_marwood_cooperative_fid827.blend",
+    "sha256": "18a8b66470ec81a11faa7b3477c6ff2e4529dca102ba2a366a223db553927a27",
+    "anchor": [
+      802.2075805664062,
+      -442.0,
+      2.440000057220459
+    ],
+    "normal": [
+      -0.40897101163864136,
+      -0.9125473499298096,
+      -0.0
+    ],
+    "material": "Marwood_Interior_Architecture_And_Furnishings MRW_PlasterInt",
+    "eye": [
+      797.5,
+      -442.0,
+      2.440000057220459
+    ],
+    "kind": "mail",
+    "title": "MARWOOD",
+    "subtitle": "House mail",
+    "accent": "883c34"
+  },
+  "182": {
+    "asset": "modular/buildings/phi_kappa_sigma_fid829.blend",
+    "sha256": "acf745d9fe59dce2e296eef91348e841661acc10c0cb17d740f2f43a9f9bfcbf",
+    "anchor": [
+      897.6310424804688,
+      -199.39822387695312,
+      1.8600000143051147
+    ],
+    "normal": [
+      -0.9271714091300964,
+      0.3746374845504761,
+      0.0
+    ],
+    "material": "PKS_InteriorStructure PKS_PlasterWall",
+    "eye": [
+      897.6310424804688,
+      -197.52969360351562,
+      1.8600000143051147
+    ],
+    "kind": "pennant",
+    "title": "PHI KAPPA SIGMA",
+    "subtitle": "Purdue",
+    "accent": "292623"
+  },
+  "184": {
+    "asset": "modular/buildings/utility_plant_office_facility_e219ef5.blend",
+    "sha256": "c00568366e5d1d63f03e8f8e1172988d0cbe7ed811241f8855b4567c022bc5b8",
+    "anchor": [
+      107.2186050415039,
+      -1050.9764404296875,
+      1.7400000095367432
+    ],
+    "normal": [
+      0.005484033841639757,
+      -0.9999849796295166,
+      0.0
+    ],
+    "material": "UPOF_Interior_Partitions Int_Drywall",
+    "eye": [
+      107.2186050415039,
+      -1053.9771728515625,
+      1.7400000095367432
+    ],
+    "kind": "directory",
+    "title": "UPOF",
+    "subtitle": "Reception / Meeting rooms",
+    "accent": "365570"
+  },
+  "187": {
+    "asset": "modular/buildings/massing_house_1089876362_14ecd2c.blend",
+    "sha256": "172bc7431fbd6016a8682f9e26d7ca9df5bd390a0f80a620f858892b9c601fb7",
+    "anchor": [
+      -93.0,
+      1015.4091796875,
+      1.6299998760223389
+    ],
+    "normal": [
+      -0.04989831522107124,
+      0.9987543225288391,
+      0.0
+    ],
+    "material": "KDR_Int_F1_Arch KDR_Int_Plaster",
+    "eye": [
+      -93.0,
+      1018.0,
+      1.6299998760223389
+    ],
+    "kind": "gable",
+    "title": "KAPPA DELTA RHO",
+    "subtitle": "Purdue",
+    "accent": "944a23"
+  },
+  "189": {
+    "asset": "modular/buildings/massing_purdue_village_administration_building_3faae6c.blend",
+    "sha256": "484ce5e4f33f46655467917aef6a18441cc6e6118d77972ef8d55d7fb1d3d5db",
+    "anchor": [
+      -887.0,
+      -783.3694458007812,
+      1.621999979019165
+    ],
+    "normal": [
+      0.7107179164886475,
+      -0.7034770846366882,
+      0.0
+    ],
+    "material": "PVAB_Int_Office_Arch PVAB_Drywall",
+    "eye": [
+      -887.0,
+      -785.0,
+      1.621999979019165
+    ],
+    "kind": "files",
+    "title": "Purdue Village",
+    "subtitle": "HOUSING / FORMS / MAIL",
+    "accent": "356081"
+  },
+  "194": {
+    "asset": "modular/buildings/house_301841333_affe21e.blend",
+    "sha256": "27f40c0f9480127a633cf6474b309898076216eb0c40930b2628f1c0db4dabf9",
+    "anchor": [
+      3.206037998199463,
+      -3.9865500926971436,
+      1.899999976158142
+    ],
+    "normal": [
+      0.9962250590324402,
+      -0.08680803328752518,
+      0.0
+    ],
+    "material": "DDD_InteriorStructure DDD_PlasterWall",
+    "eye": [
+      8.887484550476074,
+      -3.986553907394409,
+      1.899999976158142
+    ],
+    "kind": "art",
+    "title": "Delta Delta Delta",
+    "subtitle": "Three arches",
+    "accent": "749ab9"
+  },
+  "195": {
+    "asset": "modular/buildings/massing_house_301841601_7ae6159.blend",
+    "sha256": "8a154183fc810ae5f470c731bc17c7ae89ae2866318565c8f3ce8c29610ad52f",
+    "anchor": [
+      -835.8250732421875,
+      740.0,
+      1.559999704360962
+    ],
+    "normal": [
+      -0.9699636101722717,
+      0.24325025081634521,
+      0.0
+    ],
+    "material": "DZ_Int_L1_FloorsWallsCeil DZ_Drywall_Cream",
+    "eye": [
+      -841.0,
+      740.0,
+      1.559999704360962
+    ],
+    "kind": "art",
+    "title": "Delta Zeta",
+    "subtitle": "Rose window",
+    "accent": "ce7c91"
+  },
+  "197": {
+    "asset": "modular/buildings/niswonger_aviation_tech.blend",
+    "sha256": "0a92afcb151c8c47a9d5cf95927f776a8246ace4b34f037740c6173688686a1b",
+    "anchor": [
+      -15.000001907348633,
+      16.008146286010742,
+      1.6200001239776611
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "material": "NISW_Interior_Furnishings NISW_Drywall_WarmWhite",
+    "eye": [
+      -15.0,
+      18.0,
+      1.6200001239776611
+    ],
+    "kind": "wing",
+    "title": "AVIATION TECHNOLOGY",
+    "subtitle": "Wing sections",
+    "accent": "9c4425"
+  },
+  "200": {
+    "asset": "modular/buildings/house_301841331_735e92f.blend",
+    "sha256": "6c18740781a977b0ec08deb4431620a9c05c5403b53bfca94ba5c01398ad94d9",
+    "anchor": [
+      -1113.09765625,
+      768.5911865234375,
+      5.029999732971191
+    ],
+    "normal": [
+      -0.60574871301651,
+      -0.7956560254096985,
+      0.0
+    ],
+    "material": "Int_Partitions Mat_Plaster_WarmTaupe",
+    "eye": [
+      -1115.9537353515625,
+      768.5911865234375,
+      5.029999732971191
+    ],
+    "kind": "pennant",
+    "title": "ALPHA PHI",
+    "subtitle": "Purdue",
+    "accent": "8b2942"
+  },
+  "202": {
+    "asset": "modular/buildings/alpha_chi_omega_fid765.blend",
+    "sha256": "409a6c9da2448c77ea2bb5dfbaf0f8b898a8e6233bbe082c901c22e386d98c23",
+    "anchor": [
+      -0.7103719711303711,
+      -3.0,
+      1.9019999504089355
+    ],
+    "normal": [
+      -0.7227259874343872,
+      0.6911347508430481,
+      0.0
+    ],
+    "material": "AXO_F1_Structure AXO_Int_CreamPlaster",
+    "eye": [
+      -6.0,
+      -3.0,
+      1.9019999504089355
+    ],
+    "kind": "music",
+    "title": "ALPHA CHI OMEGA",
+    "subtitle": "Lyre",
+    "accent": "8f3049"
+  },
+  "204": {
+    "asset": "modular/buildings/chi_psi.blend",
+    "sha256": "6d79fe5039b01d45b8ec5302fca46b99ff0b9a49c47c2d130641d956df29ba4a",
+    "anchor": [
+      8.386305809020996,
+      -4.0,
+      2.0199999809265137
+    ],
+    "normal": [
+      -0.8456366062164307,
+      0.5337590575218201,
+      0.0
+    ],
+    "material": "ChiPsi_Exterior_Brick_Walls ChiPsi_Warm_Drywall",
+    "eye": [
+      3.0,
+      -4.0,
+      2.0199999809265137
+    ],
+    "kind": "menu",
+    "title": "CHI PSI",
+    "subtitle": "Dining room",
+    "accent": "583675"
+  },
+  "206": {
+    "asset": "modular/buildings/fairway_cooperative_2101b77.blend",
+    "sha256": "2621ec1b20a182c3e4fb20045491a297598ebf6d742305c4de91704ae7198dfc",
+    "anchor": [
+      -1136.1566162109375,
+      512.0,
+      1.6899999380111694
+    ],
+    "normal": [
+      -0.5150009393692017,
+      0.8571896553039551,
+      0.0
+    ],
+    "material": "FCH_Interior_Partitions Int_Drywall_Light",
+    "eye": [
+      -1140.0,
+      512.0,
+      1.6899999380111694
+    ],
+    "kind": "rota",
+    "title": "FAIRWAY",
+    "subtitle": "House duties",
+    "accent": "47684a"
+  },
+  "207": {
+    "asset": "modular/buildings/northwest_chiller_plant.blend",
+    "sha256": "8233742395e05a08963b2a1ab6c1d57b11b29e55aa0efb28e4f87d66569b13dd",
+    "anchor": [
+      -7.380000114440918,
+      12.0,
+      1.6200002431869507
+    ],
+    "normal": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "material": "NWCP_Interior_Main NWCP_Drywall",
+    "eye": [
+      -13.0,
+      12.0,
+      1.6200002431869507
+    ],
+    "kind": "board",
+    "title": "NWCP",
+    "subtitle": "Office",
+    "accent": "475464"
+  },
+  "210": {
+    "asset": "modular/buildings/alpha_epsilon_pi.blend",
+    "sha256": "af0c0c7cd980b1c03f07cb15fec16ce0ef6a78a88b76d48e7011e0c2fd63c424",
+    "anchor": [
+      5.155846118927002,
+      -2.1854732036590576,
+      2.130000114440918
+    ],
+    "normal": [
+      -0.54170823097229,
+      0.8405665755271912,
+      0.0
+    ],
+    "material": "L1 Partitions Interior walls Interior walls",
+    "eye": [
+      1.4084413051605225,
+      -2.1854732036590576,
+      2.130000114440918
+    ],
+    "kind": "gable",
+    "title": "ALPHA EPSILON PI",
+    "subtitle": "Purdue",
+    "accent": "224879"
+  },
+  "212": {
+    "asset": "modular/buildings/gamma_phi_beta.blend",
+    "sha256": "9419df82fbc0e227f5c39405093ed98b142f3a1595d9b27bfbd226380ef32c40",
+    "anchor": [
+      1.281202793121338,
+      1.0,
+      1.619999885559082
+    ],
+    "normal": [
+      -0.9105480909347534,
+      -0.4134032428264618,
+      0.0
+    ],
+    "material": "GPB_Int_WallsSlabs Mat_Int_PlasterCream",
+    "eye": [
+      -2.0,
+      1.0,
+      1.619999885559082
+    ],
+    "kind": "art",
+    "title": "Gamma Phi Beta",
+    "subtitle": "Crescent",
+    "accent": "a56a5b"
+  },
+  "213": {
+    "asset": "modular/buildings/massing_phi_kappa_tau_139b9d7.blend",
+    "sha256": "498aca3b5a57e339946a665c61072eee1bd7ff9c7f1d83150a0f62808874c4f5",
+    "anchor": [
+      592.5,
+      96.79000091552734,
+      2.8399996757507324
+    ],
+    "normal": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "material": "PKT_Int_F1_Arch pkt_plaster_warm",
+    "eye": [
+      592.5,
+      91.0,
+      2.8399996757507324
+    ],
+    "kind": "pennant",
+    "title": "PHI KAPPA TAU",
+    "subtitle": "Purdue",
+    "accent": "9b2734"
+  },
+  "216": {
+    "asset": "modular/buildings/house_301841610_b6ad6ed.blend",
+    "sha256": "64effe45a9436192af1429c2add50a955b6d3a2f2dc7c3f7dc69ab24d96f29b3",
+    "anchor": [
+      -5.570916652679443,
+      0.3435225486755371,
+      5.180000305175781
+    ],
+    "normal": [
+      0.37138479948043823,
+      0.9284790754318237,
+      0.0
+    ],
+    "material": "ES_InteriorShell ES_PlasterWall",
+    "eye": [
+      -5.5709147453308105,
+      2.2282071113586426,
+      5.180000305175781
+    ],
+    "kind": "board",
+    "title": "EVANS SCHOLARS",
+    "subtitle": "Study groups",
+    "accent": "215342"
+  },
+  "219": {
+    "asset": "modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend",
+    "sha256": "85e52df38152969aefceb5f59803c85f8f8052ab969c66a23166baf14dace944",
+    "anchor": [
+      8.311994552612305,
+      -7.0,
+      1.7899999618530273
+    ],
+    "normal": [
+      -0.9394535422325134,
+      -0.3426763415336609,
+      -0.0
+    ],
+    "material": "SCHO_Interior_F1 SCHO_Plaster_Warm",
+    "eye": [
+      3.0,
+      -7.0,
+      1.7899999618530273
+    ],
+    "kind": "files",
+    "title": "Regional Development",
+    "subtitle": "REPORTS / MAPS / GUIDES",
+    "accent": "92663d"
+  },
+  "220": {
+    "asset": "modular/buildings/massing_house_301841328_39f169f.blend",
+    "sha256": "308e9193be8768dc67c227b241c514aa5fe0e542ee5f2ea054e13057ae103825",
+    "anchor": [
+      -1079.555419921875,
+      680.0,
+      1.6399998664855957
+    ],
+    "normal": [
+      -0.9844362735748291,
+      0.17574189603328705,
+      0.0
+    ],
+    "material": "TC_Int_Walls TC_Wall_Cream",
+    "eye": [
+      -1085.0,
+      680.0,
+      1.6399998664855957
+    ],
+    "kind": "pennant",
+    "title": "THETA CHI",
+    "subtitle": "Purdue",
+    "accent": "a82d30"
+  },
+  "221": {
+    "asset": "modular/buildings/massing_house_301841332_9b3bd1f.blend",
+    "sha256": "17d02d22c622443f2f067a44f744d170622b36bde0647bc038561c472798f0eb",
+    "anchor": [
+      -982.73876953125,
+      731.12744140625,
+      4.654000282287598
+    ],
+    "normal": [
+      0.7106379270553589,
+      -0.7035579085350037,
+      0.0
+    ],
+    "material": "ZBT_Int_Dorm_Walls ZBT_Drywall_Warm",
+    "eye": [
+      -979.09423828125,
+      731.12744140625,
+      4.654000282287598
+    ],
+    "kind": "mail",
+    "title": "ZETA BETA TAU",
+    "subtitle": "House mail",
+    "accent": "285398"
+  },
+  "222": {
+    "asset": "modular/buildings/purdue_university_daniel_turf_center_e69b7da.blend",
+    "sha256": "d2e9a15236ea2b16f02ec8ac64ee8433ad4964fc88f84e3dc7eb2405acb5e9a0",
+    "anchor": [
+      -1391.0,
+      1619.52001953125,
+      1.6399999856948853
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "material": "DANL_Finished_Interior drywall_ivory",
+    "eye": [
+      -1391.0,
+      1622.0,
+      1.6399999856948853
+    ],
+    "kind": "grass",
+    "title": "DANIEL TURF CENTER",
+    "subtitle": "Turf profiles",
+    "accent": "476732"
+  },
+  "224": {
+    "asset": "modular/buildings/zundo_family_dentistry.blend",
+    "sha256": "5ea2e2b3db7ebe2aec7ee76ac4bfbea39e8adb41baf26b37407b4346bb62ca03",
+    "anchor": [
+      -6.059999942779541,
+      0.5000010132789612,
+      1.679999828338623
+    ],
+    "normal": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "material": "Zundo_Exterior_Walls_And_Gables Zundo_Wall_Clinic_White",
+    "eye": [
+      -4.5,
+      0.5,
+      1.679999828338623
+    ],
+    "kind": "files",
+    "title": "Zundo Family Dentistry",
+    "subtitle": "FORMS / VISITS / CARE",
+    "accent": "367572"
+  },
+  "225": {
+    "asset": "modular/buildings/massing_riverside_covenannt_church_3a60684.blend",
+    "sha256": "24b484a22ba2d5df3f6b72e6c57ff9d578abe6ba5cd3bb8eeb25a0f91d5a61d0",
+    "anchor": [
+      -137.0,
+      2008.349365234375,
+      1.600000023841858
+    ],
+    "normal": [
+      -0.011986319907009602,
+      -0.9999281764030457,
+      0.0
+    ],
+    "material": "Int_LowHall_N1 Mat_RCC_WallCream",
+    "eye": [
+      -137.0,
+      2006.0,
+      1.600000023841858
+    ],
+    "kind": "files",
+    "title": "Riverside Covenant",
+    "subtitle": "WELCOME / EVENTS / GROUPS",
+    "accent": "597b70"
+  },
+  "226": {
+    "asset": "modular/buildings/the_caretaker_s_cottage_6b24af9.blend",
+    "sha256": "f8a93617fd99f916712644931b0f7dcc82d430ab7cddccb2575261c5f8bd84ae",
+    "anchor": [
+      397.0,
+      1471.2569580078125,
+      2.0999999046325684
+    ],
+    "normal": [
+      -0.5966225266456604,
+      0.8025220632553101,
+      0.0
+    ],
+    "material": "COTT_Interior_Floors_Walls_Ceilings COTT_Museum_WarmPlaster",
+    "eye": [
+      397.0,
+      1473.0,
+      2.0999999046325684
+    ],
+    "kind": "exhibit",
+    "title": "Caretaker's Cottage",
+    "subtitle": "Architecture",
+    "accent": "705940"
+  },
+  "227": {
+    "asset": "modular/buildings/massing_provenance_apartments_005_960f6b0.blend",
+    "sha256": "a580a1638ca87a81960db9f261de6ed8ef6a4fa01f61c33adb104caafb291f90",
+    "anchor": [
+      -1545.9642333984375,
+      -450.0,
+      1.6999999284744263
+    ],
+    "normal": [
+      -0.9999985694885254,
+      0.0017096245428547263,
+      0.0
+    ],
+    "material": "P05_Interior_L1_Structure P05_Wall_White",
+    "eye": [
+      -1551.0,
+      -450.0,
+      1.6999999284744263
+    ],
+    "kind": "art",
+    "title": "Provenance",
+    "subtitle": "Sunset",
+    "accent": "d87840"
+  },
+  "228": {
+    "asset": "modular/buildings/massing_family_express_a07e1fb.blend",
+    "sha256": "d994188d6075ded2ddd3b4cb3380138b9edbfd8ac3d9d997d257b67336227606",
+    "anchor": [
+      -576.0,
+      2008.864501953125,
+      1.6740000247955322
+    ],
+    "normal": [
+      0.8605533242225647,
+      0.5093604326248169,
+      0.0
+    ],
+    "material": "FEXP_Interior_SlabsCeilingsPartitions Mat_Int_Drywall",
+    "eye": [
+      -576.0,
+      2011.0,
+      1.6740000247955322
+    ],
+    "kind": "menu",
+    "title": "FAMILY EXPRESS",
+    "subtitle": "Coffee",
+    "accent": "ba362a"
+  },
+  "230": {
+    "asset": "modular/buildings/massing_village_bottle_shoppe_6a17e23.blend",
+    "sha256": "cc7512471af8f80feee5728da6a61356f449828faac8cc34f2562cd88430f89a",
+    "anchor": [
+      -611.3143310546875,
+      2028.66015625,
+      1.6939998865127563
+    ],
+    "normal": [
+      0.499393492937088,
+      -0.8663753271102905,
+      0.0
+    ],
+    "material": "VBS_Retail_Fixtures_Stock_And_BOH VBS_Accent_Burgundy_Wall",
+    "eye": [
+      -608.2105102539062,
+      2028.66015625,
+      1.6939998865127563
+    ],
+    "kind": "rack",
+    "title": "VILLAGE BOTTLE SHOPPE",
+    "subtitle": "Store 24",
+    "accent": "792739"
+  },
+  "231": {
+    "asset": "modular/buildings/massing_horizon_bank_debc8f2.blend",
+    "sha256": "cd31f0c8f9ca8c466abcefbcdca3d6d31d377412675c2008731e4131e46e491c",
+    "anchor": [
+      -735.0,
+      2263.68701171875,
+      1.6200001239776611
+    ],
+    "normal": [
+      -0.014060423709452152,
+      -0.9999011754989624,
+      0.0
+    ],
+    "material": "HB_Interior_Main HB_Plaster_Warm",
+    "eye": [
+      -735.0,
+      2262.0,
+      1.6200001239776611
+    ],
+    "kind": "files",
+    "title": "Horizon Bank",
+    "subtitle": "PERSONAL / BUSINESS / HOME",
+    "accent": "1e698b"
+  },
+  "808": {
+    "asset": "modular/buildings/purdue_adm_agricultural_innovation_center.blend",
+    "sha256": "bd3cec49c32f7e57b241ed595a6127b5caac828371dd12e1d051a9721602ac51",
+    "anchor": [
+      31.28108787536621,
+      -9.430206298828125,
+      1.720000147819519
+    ],
+    "normal": [
+      -0.9999982714653015,
+      0.0018535982817411423,
+      0.0
+    ],
+    "material": "Front range | classroom and conference suite purdue_adm_agricultural_innovation_center | Brick",
+    "eye": [
+      28.956087112426758,
+      -9.430206298828125,
+      1.720000147819519
+    ],
+    "kind": "board",
+    "title": "ADM",
+    "subtitle": "Agricultural Innovation Center",
+    "accent": "aa803d"
+  },
+  "811": {
+    "asset": "modular/buildings/purdue_crew_boathouse.blend",
+    "sha256": "441581ae3fdf5a26f4abd4132e1af9d894f1cbab26174b4f1db451221405bd02",
+    "anchor": [
+      20.706823348999023,
+      -7.605591773986816,
+      6.2220001220703125
+    ],
+    "normal": [
+      -0.9999833106994629,
+      0.005781624466180801,
+      0.0
+    ],
+    "material": "Upper level | training rooms purdue_crew_boathouse | Limestone",
+    "eye": [
+      17.22176742553711,
+      -7.605591773986816,
+      6.2220001220703125
+    ],
+    "kind": "oars",
+    "title": "PURDUE CREW",
+    "subtitle": "West Lafayette",
+    "accent": "b8914f"
+  },
+  "807": {
+    "asset": "modular/buildings/purdue_well_house_9.blend",
+    "sha256": "340e394bd509f206939529940a87efc0b5e80ff2ebf0332207f70968cd7438b0",
+    "anchor": [
+      -5.839361190795898,
+      -3.2877919673919678,
+      1.6999999284744263
+    ],
+    "normal": [
+      0.9999983906745911,
+      -0.0017891128081828356,
+      0.0
+    ],
+    "material": "Service room | wall lining and suspended lighting purdue_well_house_9 | Porcelain",
+    "eye": [
+      -0.09885163605213165,
+      -3.2877957820892334,
+      1.6999999284744263
+    ],
+    "kind": "cabinet",
+    "title": "WH-9",
+    "subtitle": "Storage",
+    "accent": "556e79"
+  },
+  "810": {
+    "asset": "modular/buildings/purdue_transportation_service_wash.blend",
+    "sha256": "5bc3d94867d0dcffd71c59bcb4cef5203ff6099380e9b8c5df4b4787fccc6711",
+    "anchor": [
+      -3.4985404014587402,
+      1.0000016689300537,
+      1.7000000476837158
+    ],
+    "normal": [
+      0.9999597072601318,
+      -0.008977056480944157,
+      0.0
+    ],
+    "material": "Wash lane | light wall lining and ceiling rails purdue_transportation_service_wash | Porcelain",
+    "eye": [
+      -1.0,
+      1.0,
+      1.7000000476837158
+    ],
+    "kind": "rack",
+    "title": "TSWF",
+    "subtitle": "Wash supplies",
+    "accent": "3e657e"
+  }
+}
