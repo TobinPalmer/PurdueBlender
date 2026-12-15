@@ -16476,8 +16476,1377 @@
       ]
     },
     "modular/buildings/pi_kappa_phi_50e4645.blend": {
-      "sha256": "f265c16953c90ca8d519aac89cb31f5f776375a09480422d11e299ec09360247",
-      "objects": []
+      "sha256": "977670a82e7082f1b7c1e79089109373b502cd4326b2d770b74e000f4e1ae867",
+      "objects": [
+        {
+          "object": "Omega dining chair 11-1",
+          "bounds": [
+            304.7129,
+            -83.7052,
+            -2.6606,
+            305.1571,
+            -83.1935,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-11-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            304.93503,
+            -83.41557,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 11-2",
+          "bounds": [
+            305.4029,
+            -83.6985,
+            -2.6606,
+            305.8471,
+            -83.1868,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-11-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            305.625,
+            -83.40891,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 11-3",
+          "bounds": [
+            306.0929,
+            -83.6919,
+            -2.6606,
+            306.5371,
+            -83.1801,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-11-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            306.31497,
+            -83.40225,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 11-4",
+          "bounds": [
+            306.7828,
+            -83.6852,
+            -2.6606,
+            307.227,
+            -83.1735,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-11-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            307.00491,
+            -83.3956,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 11-5",
+          "bounds": [
+            304.6979,
+            -82.0778,
+            -2.6606,
+            305.1421,
+            -81.566,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-11-5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            304.91998,
+            -81.85564,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 11-6",
+          "bounds": [
+            305.3878,
+            -82.0711,
+            -2.6606,
+            305.8321,
+            -81.5594,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-11-6",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            305.60995,
+            -81.84898,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 11-7",
+          "bounds": [
+            306.0778,
+            -82.0644,
+            -2.6606,
+            306.522,
+            -81.5527,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-11-7",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            306.29993,
+            -81.84232,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 11-8",
+          "bounds": [
+            306.7678,
+            -82.0578,
+            -2.6606,
+            307.212,
+            -81.5461,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-11-8",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            306.98987,
+            -81.83567,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 12-1",
+          "bounds": [
+            308.6827,
+            -83.6669,
+            -2.6606,
+            309.127,
+            -83.1552,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-12-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            308.90485,
+            -83.37727,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 12-2",
+          "bounds": [
+            309.3727,
+            -83.6602,
+            -2.6606,
+            309.8169,
+            -83.1485,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-12-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            309.59482,
+            -83.37061,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 12-3",
+          "bounds": [
+            310.0627,
+            -83.6536,
+            -2.6606,
+            310.5069,
+            -83.1418,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-12-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            310.28476,
+            -83.36396,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 12-4",
+          "bounds": [
+            310.7526,
+            -83.6469,
+            -2.6606,
+            311.1968,
+            -83.1352,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-12-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            310.97473,
+            -83.35731,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 12-5",
+          "bounds": [
+            308.6677,
+            -82.0395,
+            -2.6606,
+            309.1119,
+            -81.5277,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-12-5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            308.8898,
+            -81.81734,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 12-6",
+          "bounds": [
+            309.3577,
+            -82.0328,
+            -2.6606,
+            309.8019,
+            -81.5211,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-12-6",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            309.57977,
+            -81.81069,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 12-7",
+          "bounds": [
+            310.0476,
+            -82.0261,
+            -2.6606,
+            310.4918,
+            -81.5144,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-12-7",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            310.26971,
+            -81.80403,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 12-8",
+          "bounds": [
+            310.7376,
+            -82.0195,
+            -2.6606,
+            311.1818,
+            -81.5078,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-12-8",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            310.95969,
+            -81.79738,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 13-1",
+          "bounds": [
+            312.6526,
+            -83.6286,
+            -2.6606,
+            313.0968,
+            -83.1169,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-13-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            312.87466,
+            -83.33898,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 13-2",
+          "bounds": [
+            313.3425,
+            -83.6219,
+            -2.6606,
+            313.7867,
+            -83.1102,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-13-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            313.56461,
+            -83.33233,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 13-3",
+          "bounds": [
+            314.0325,
+            -83.6153,
+            -2.6606,
+            314.4767,
+            -83.1036,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-13-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            314.25458,
+            -83.32567,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 13-4",
+          "bounds": [
+            314.7224,
+            -83.6086,
+            -2.6606,
+            315.1667,
+            -83.0969,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-13-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            314.94455,
+            -83.31902,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 13-5",
+          "bounds": [
+            312.6375,
+            -82.0012,
+            -2.6606,
+            313.0817,
+            -81.4894,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-13-5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            312.85962,
+            -81.77905,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 13-6",
+          "bounds": [
+            313.3275,
+            -81.9945,
+            -2.6606,
+            313.7717,
+            -81.4828,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-13-6",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            313.54956,
+            -81.7724,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 13-7",
+          "bounds": [
+            314.0174,
+            -81.9879,
+            -2.6606,
+            314.4616,
+            -81.4761,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-13-7",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            314.23953,
+            -81.76575,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 13-8",
+          "bounds": [
+            314.7074,
+            -81.9812,
+            -2.6606,
+            315.1516,
+            -81.4695,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-13-8",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            314.9295,
+            -81.75909,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 21-1",
+          "bounds": [
+            304.6539,
+            -77.5855,
+            -2.6606,
+            305.0981,
+            -77.0737,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-21-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            304.87601,
+            -77.29585,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 21-2",
+          "bounds": [
+            305.3439,
+            -77.5788,
+            -2.6606,
+            305.7881,
+            -77.0671,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-21-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            305.56598,
+            -77.28919,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 21-3",
+          "bounds": [
+            306.0338,
+            -77.5722,
+            -2.6606,
+            306.478,
+            -77.0604,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-21-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            306.25592,
+            -77.28254,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 21-4",
+          "bounds": [
+            306.7238,
+            -77.5655,
+            -2.6606,
+            307.168,
+            -77.0538,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-21-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            306.94589,
+            -77.27589,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 21-5",
+          "bounds": [
+            304.6389,
+            -75.958,
+            -2.6606,
+            305.0831,
+            -75.4463,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-21-5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            304.86096,
+            -75.73592,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 21-6",
+          "bounds": [
+            305.3288,
+            -75.9514,
+            -2.6606,
+            305.773,
+            -75.4397,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-21-6",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            305.5509,
+            -75.72927,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 21-7",
+          "bounds": [
+            306.0188,
+            -75.9447,
+            -2.6606,
+            306.463,
+            -75.433,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-21-7",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            306.24088,
+            -75.72261,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 21-8",
+          "bounds": [
+            306.7087,
+            -75.9381,
+            -2.6606,
+            307.153,
+            -75.4263,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-21-8",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            306.93085,
+            -75.71596,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 22-1",
+          "bounds": [
+            308.6237,
+            -77.5472,
+            -2.6606,
+            309.0679,
+            -77.0354,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-22-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            308.84579,
+            -77.25756,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 22-2",
+          "bounds": [
+            309.3137,
+            -77.5405,
+            -2.6606,
+            309.7579,
+            -77.0288,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-22-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            309.53577,
+            -77.25091,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 22-3",
+          "bounds": [
+            310.0036,
+            -77.5339,
+            -2.6606,
+            310.4478,
+            -77.0221,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-22-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            310.22574,
+            -77.24425,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 22-4",
+          "bounds": [
+            310.6936,
+            -77.5272,
+            -2.6606,
+            311.1378,
+            -77.0155,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-22-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            310.91571,
+            -77.23759,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 22-5",
+          "bounds": [
+            308.6086,
+            -75.9197,
+            -2.6606,
+            309.0529,
+            -75.408,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-22-5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            308.83075,
+            -75.69763,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 22-6",
+          "bounds": [
+            309.2986,
+            -75.9131,
+            -2.6606,
+            309.7428,
+            -75.4014,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-22-6",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            309.52072,
+            -75.69098,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 22-7",
+          "bounds": [
+            309.9886,
+            -75.9064,
+            -2.6606,
+            310.4328,
+            -75.3947,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-22-7",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            310.21069,
+            -75.68433,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 22-8",
+          "bounds": [
+            310.6786,
+            -75.8998,
+            -2.6606,
+            311.1228,
+            -75.388,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-22-8",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            310.90067,
+            -75.67767,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 23-1",
+          "bounds": [
+            312.5935,
+            -77.5089,
+            -2.6606,
+            313.0377,
+            -76.9972,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-23-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            312.81561,
+            -77.21927,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 23-2",
+          "bounds": [
+            313.2835,
+            -77.5022,
+            -2.6606,
+            313.7277,
+            -76.9905,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-23-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            313.50558,
+            -77.21262,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 23-3",
+          "bounds": [
+            313.9734,
+            -77.4956,
+            -2.6606,
+            314.4177,
+            -76.9838,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-23-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            314.19556,
+            -77.20596,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 23-4",
+          "bounds": [
+            314.6634,
+            -77.4889,
+            -2.6606,
+            315.1076,
+            -76.9772,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-23-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            314.88553,
+            -77.1993,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 23-5",
+          "bounds": [
+            312.5785,
+            -75.8815,
+            -2.6606,
+            313.0227,
+            -75.3697,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-23-5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            312.80057,
+            -75.65934,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 23-6",
+          "bounds": [
+            313.2684,
+            -75.8748,
+            -2.6606,
+            313.7126,
+            -75.3631,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-23-6",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            313.49054,
+            -75.65269,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 23-7",
+          "bounds": [
+            313.9584,
+            -75.8681,
+            -2.6606,
+            314.4026,
+            -75.3564,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-23-7",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            314.18051,
+            -75.64603,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 23-8",
+          "bounds": [
+            314.6484,
+            -75.8615,
+            -2.6606,
+            315.0926,
+            -75.3498,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-23-8",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            314.87048,
+            -75.63937,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 31-1",
+          "bounds": [
+            304.6168,
+            -73.7356,
+            -2.6606,
+            305.061,
+            -73.2239,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-31-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            304.83887,
+            -73.44603,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 31-2",
+          "bounds": [
+            305.3067,
+            -73.729,
+            -2.6606,
+            305.7509,
+            -73.2173,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-31-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            305.52884,
+            -73.43938,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 31-3",
+          "bounds": [
+            305.9967,
+            -73.7223,
+            -2.6606,
+            306.4409,
+            -73.2106,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-31-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            306.21881,
+            -73.43272,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 31-4",
+          "bounds": [
+            306.6866,
+            -73.7157,
+            -2.6606,
+            307.1309,
+            -73.2039,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-31-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            306.90875,
+            -73.42606,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 31-5",
+          "bounds": [
+            304.6017,
+            -72.1082,
+            -2.6606,
+            305.0459,
+            -71.5965,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-31-5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            304.82382,
+            -71.8861,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 31-6",
+          "bounds": [
+            305.2917,
+            -72.1016,
+            -2.6606,
+            305.7359,
+            -71.5898,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-31-6",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            305.51379,
+            -71.87945,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 31-7",
+          "bounds": [
+            305.9817,
+            -72.0949,
+            -2.6606,
+            306.4259,
+            -71.5832,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-31-7",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            306.20377,
+            -71.8728,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 31-8",
+          "bounds": [
+            306.6716,
+            -72.0883,
+            -2.6606,
+            307.1158,
+            -71.5765,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-31-8",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            306.89371,
+            -71.86614,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 32-1",
+          "bounds": [
+            308.5866,
+            -73.6974,
+            -2.6606,
+            309.0308,
+            -73.1856,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-32-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            308.80869,
+            -73.40774,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 32-2",
+          "bounds": [
+            309.2766,
+            -73.6907,
+            -2.6606,
+            309.7208,
+            -73.179,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-32-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            309.49866,
+            -73.40108,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 32-3",
+          "bounds": [
+            309.9665,
+            -73.6841,
+            -2.6606,
+            310.4107,
+            -73.1723,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-32-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            310.1886,
+            -73.39443,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 32-4",
+          "bounds": [
+            310.6565,
+            -73.6774,
+            -2.6606,
+            311.1007,
+            -73.1657,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-32-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            310.87857,
+            -73.38777,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 32-5",
+          "bounds": [
+            308.5715,
+            -72.0699,
+            -2.6606,
+            309.0157,
+            -71.5582,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-32-5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            308.79364,
+            -71.84782,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 32-6",
+          "bounds": [
+            309.2615,
+            -72.0633,
+            -2.6606,
+            309.7057,
+            -71.5515,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-32-6",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            309.48361,
+            -71.84116,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 32-7",
+          "bounds": [
+            309.9514,
+            -72.0566,
+            -2.6606,
+            310.3957,
+            -71.5449,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-32-7",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            310.17355,
+            -71.8345,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 32-8",
+          "bounds": [
+            310.6414,
+            -72.05,
+            -2.6606,
+            311.0856,
+            -71.5382,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-32-8",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            310.86353,
+            -71.82785,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 33-1",
+          "bounds": [
+            312.5564,
+            -73.6591,
+            -2.6606,
+            313.0006,
+            -73.1473,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-33-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            312.7785,
+            -73.36945,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 33-2",
+          "bounds": [
+            313.2463,
+            -73.6524,
+            -2.6606,
+            313.6906,
+            -73.1407,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-33-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            313.46844,
+            -73.36279,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 33-3",
+          "bounds": [
+            313.9363,
+            -73.6458,
+            -2.6606,
+            314.3805,
+            -73.134,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-33-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            314.15842,
+            -73.35614,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 33-4",
+          "bounds": [
+            314.6263,
+            -73.6391,
+            -2.6606,
+            315.0705,
+            -73.1274,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-33-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            314.84839,
+            -73.34949,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 33-5",
+          "bounds": [
+            312.5414,
+            -72.0316,
+            -2.6606,
+            312.9856,
+            -71.5199,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-33-5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            312.76346,
+            -71.80952,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 33-6",
+          "bounds": [
+            313.2313,
+            -72.025,
+            -2.6606,
+            313.6755,
+            -71.5132,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-33-6",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            313.4534,
+            -71.80286,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 33-7",
+          "bounds": [
+            313.9213,
+            -72.0183,
+            -2.6606,
+            314.3655,
+            -71.5066,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-33-7",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            314.14337,
+            -71.79621,
+            -2.66
+          ]
+        },
+        {
+          "object": "Omega dining chair 33-8",
+          "bounds": [
+            314.6112,
+            -72.0117,
+            -2.6606,
+            315.0555,
+            -71.4999,
+            -1.7852
+          ],
+          "id": "omega/dining/chair-33-8",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            314.83334,
+            -71.78956,
+            -2.66
+          ]
+        }
+      ]
     },
     "modular/buildings/potter_engineering.blend": {
       "sha256": "40252371158681260567f8b7ad8d6a4230a3c50a8af9de20d21d341dccbdb3e2",

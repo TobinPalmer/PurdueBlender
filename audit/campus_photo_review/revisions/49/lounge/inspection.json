@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "977670a82e7082f1b7c1e79089109373b502cd4326b2d770b74e000f4e1ae867",
+  "version": "5.3.1",
+  "collection": "Asset_pi_kappa_phi_50e4645",
+  "objects": 203,
+  "libraries": 0,
+  "bounds": [
+    [
+      300.0027,
+      -89.3995,
+      -2.79
+    ],
+    [
+      318.5401,
+      -65.5544,
+      10.55
+    ]
+  ],
+  "invalid_meshes": 0
+}
