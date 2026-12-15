@@ -155,7 +155,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 84 | [Bechtel Innovation Design Center](modular/buildings/bechtel_innovation_design_center_bidc.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/84/456780cc57e3/README.md) · official |
 | 85 | [Phi Mu](modular/buildings/house_301836574_fff1661.blend) | Tobin | [9.2/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/85/house/README.md) · official |
 | 86 | [Sigma Pi](modular/buildings/massing_house_301836568_0fbca0e.blend) | Tobin | [9.0/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/86/house/README.md) · official |
-| 87 | [Islamic Society of Greater Lafayette (ISGL)](modular/buildings/islamic_societyof_greater_lafayette_0130012.blend) | Tobin | [8.5/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-87) · official |
+| 87 | [Islamic Society of Greater Lafayette (ISGL)](modular/buildings/islamic_societyof_greater_lafayette_0130012.blend) | Tobin | [8.7/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/87/mosque/README.md) · official |
 | 88 | [Rawls Hall](modular/buildings/rawls_hall.blend) | Tobin | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/88/dc8ca841237c/README.md) · official |
 | 89 | [Grant Street Parking Garage (PGG)](modular/buildings/grant_street_parking_garage_pgg_f46c894.blend) | Tobin | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/89/7cf110f979cd/README.md) · official |
 | 90 | [Beta Sigma Psi](modular/buildings/massing_house_301841254_29ab02d.blend) | Tobin | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/90/1c2966b0972f/README.md) · official |

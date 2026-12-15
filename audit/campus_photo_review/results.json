@@ -2989,21 +2989,46 @@
   "modular/buildings/islamic_societyof_greater_lafayette_0130012.blend": {
     "rank": 87,
     "name": "Islamic Society of Greater Lafayette (ISGL)",
-    "asset_sha256": "0bbe3baeb67ada5c0b81cd0325a064978546fa589953295ee5cf43567099d626",
-    "exterior": 8.5,
-    "interior": 8.5,
+    "asset_sha256": "3d5cecf95a95f17fba52467e564be9e5ad87129c5435edbdc89ee1d54ddecda1",
+    "exterior": 8.7,
+    "interior": 8.6,
     "status": "official",
-    "finding": "The roof and corner tower are plausible. Carpet rows and lighting convey worship use but repeat across views.",
+    "finding": "First Street now has its notice board, racks and recessed paired doors. The solid shoe cabinet is open shelving. Prayer spaces still repeat and the full boundary and planting are incomplete.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/islamic_societyof_greater_lafayette_0130012/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/islamic_societyof_greater_lafayette_0130012/)",
     "views": [
-      "audit/campus_photo_review/views/87.jpg"
+      "audit/campus_photo_review/revisions/87/mosque/corner.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/in_int_L1_annex_iftar_kitchen.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/in_int_L1_foyer_shoe_stair.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/in_int_L1_foyer_sw_corner.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/in_int_L1_main_prayer_hall.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/in_int_L1_prayer_sw_beams.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/in_int_L1_restroom.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/in_int_L1_wudu_room.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/in_int_L2_classroom.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/in_int_L2_imam_office.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/in_int_L2_library_imam.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/in_int_L2_mashrabiya_niche.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/in_int_L2_womens_gallery.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/in_rack.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/loggia.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/matched_nw_oblique.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/matched_roof_aerial.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/matched_se_oblique.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/matched_south_front.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/matched_sw_gazebo.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/matched_west_russell.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/northeast.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/open.jpg",
+      "audit/campus_photo_review/revisions/87/mosque/section.jpg"
     ],
     "references": [
       "audit/islamic_societyof_greater_lafayette_0130012/second_pass/sources/isgl_exterior_homeofpurdue.jpg",
       "audit/islamic_societyof_greater_lafayette_0130012/second_pass/sources/indiana_current_imagery_isgl.jpg",
       "audit/islamic_societyof_greater_lafayette_0130012/second_pass/sources/sv_east_far_first_st.jpg",
-      "audit/islamic_societyof_greater_lafayette_0130012/second_pass/sources/sv_south_front_first_st.jpg"
-    ]
+      "audit/islamic_societyof_greater_lafayette_0130012/second_pass/sources/sv_south_front_first_st.jpg",
+      "https://www.masjidisgl.org/"
+    ],
+    "report": "audit/campus_photo_review/revisions/87/mosque/README.md"
   },
   "modular/buildings/rawls_hall.blend": {
     "rank": 88,

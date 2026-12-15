@@ -1,0 +1,11 @@
+# Islamic Society of Greater Lafayette · First Street
+
+Official solo review by Codex · 2026-12-15 · **Exterior 8.7 · Interior 8.6**
+
+The [society](https://www.masjidisgl.org/) identifies the corner of First and Russell. Compare the [southwest photograph](../../../../../audit/islamic_societyof_greater_lafayette_0130012/second_pass/sources/sv_sw_corner_gazebo.jpg) with the [approach](corner.jpg). The framed outdoor board, bicycle stands, wall lights and graded pavement now give the domed pavilion and stepped buff entrance their street context. The notices are schematic. The [west view](matched_west_russell.jpg) includes a short timber boundary run visible in the [street photo](../../../../../audit/islamic_societyof_greater_lafayette_0130012/second_pass/sources/sv_west_russell_st.jpg). The full enclosure, planting and changes of grade are incomplete. Tower trim is less certain than the [First Street gable](matched_south_front.jpg). Openings, entrance, massing, finishes and consistency score 2.6 + 2.3 + 1.8 + 1.2 + 0.8 = 8.7.
+
+The single fixed panel in the builder's double doorway is now a pair of independently operable [glazed bronze leaves](loggia.jpg). The [open threshold](open.jpg) leads to [four usable rows of storage](in_rack.jpg). Retained the three oak shelves, removed the solid walnut infill and added back, sides, dividers and paired shoes. This fit-out is inferred from the previously modeled foyer. No direct photo verified the count or style. [Lower prayer hall](in_int_L1_main_prayer_hall.jpg) and [upper gallery](in_int_L2_womens_gallery.jpg) still repeat similar carpet and fittings. The [annex](in_int_L1_annex_iftar_kitchen.jpg) and [classroom](in_int_L2_classroom.jpg) remain generic. Circulation, distinctive rooms, equipment, finishes and consistency score 2.7 + 2.2 + 1.7 + 1.2 + 0.8 = 8.6.
+
+[Blender 5.3.1 inspection](inspection.json) · [Camera poses](poses.json) · [Section](section.jpg) · [Builder](../../../../../scripts/photo_upgrades/isgl.py). Both leaves cleared the [38 independent swing positions](swing.json). [462 rays](passage.json) cleared the central metre of the open doorway. The bench beyond this sample requires a turn.
+
+SHA-256 `3d5cecf95a95f17fba52467e564be9e5ad87129c5435edbdc89ee1d54ddecda1`

@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "3d5cecf95a95f17fba52467e564be9e5ad87129c5435edbdc89ee1d54ddecda1",
+  "version": "5.3.1",
+  "collection": "Asset_islamic_societyof_greater_lafayette_0130012",
+  "objects": 99,
+  "libraries": 0,
+  "bounds": [
+    [
+      -444.9937,
+      -227.5128,
+      0.0
+    ],
+    [
+      -418.6686,
+      -202.6094,
+      9.65
+    ]
+  ],
+  "invalid_meshes": 0
+}
