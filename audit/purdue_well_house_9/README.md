@@ -31,3 +31,9 @@ The contact sheets follow camera order from left to right, then top to bottom.
 [Esri World Imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676531.606628217,4928579.3566784635,-9676441.606628217,4928669.3566784635&bboxSR=3857&imageSR=3857&size=500,500&format=jpg&f=image) supports the overhead comparison. [Purdue GIS](https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D807&outFields=*&outSR=4326&f=json) supplies the [WGS84 feature](feature.json). The aerial is not a ground-level view. Sources consulted 14 December 2026. Capture dates and survey dates are unknown.
 
 [Purdue building inventory](https://www.purdue.edu/treasurer/finance/wp-content/uploads/2023/03/Space-Report_1.13.1HE_Buiding_List_Oct2021.pdf#page=11) lists WH-9.
+
+## Evidence follow-up · 15 December 2026
+
+The [Purdue building list](https://www.purdue.edu/treasurer/finance/wp-content/uploads/2023/03/Space-Report_1.13.1HE_Buiding_List_Oct2021.pdf#page=11) identifies WH-9, building 1659, at 550 Service Drive. Searches by name, abbreviation and address found no matched street-level or indoor photograph. The [elevations](current/views_1.jpg), [roof and approach](current/views_2.jpg) and [interior views](current/views_3.jpg) are renders. Direct comparison is still needed for the service entrance, the two side openings and the room finishes.
+
+A fresh Blender 5.3.1 factory session with automatic scripts disabled reopened the unchanged library. Its SHA-256 before and after inspection matched the Git LFS pointer, camera record, section metadata and review above. Mesh validation on copies found no errors or linked libraries. The existing views therefore cover this exact file. Both grades remain incomplete.
