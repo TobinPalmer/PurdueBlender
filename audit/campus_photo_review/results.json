@@ -4076,18 +4076,31 @@
   "modular/buildings/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend": {
     "rank": 115,
     "name": "Philip E. Nelson Hall of Food Science (NLSN)",
-    "asset_sha256": "f5c25fc51b741ff9f2091054783f96ac10f03994e07d3f34a69b684bb0b097b1",
+    "asset_sha256": "6f06e6fadc3eb4d8c924c44bd85a853cb78d0e64b647d415348653b731821095",
     "exterior": 9.0,
-    "interior": 8.6,
+    "interior": 8.8,
     "status": "official",
-    "finding": "The complete north view shows the central bay and horizontal pale bands between the brick levels. The stepped side roof and service entrance agree with the street views. The facade is more uniform than in the photos. The open stair, reception area and tiered lecture seating are visible from separate angles. The seminar room now has laptops and notebooks at staggered seats. Other teaching areas still repeat similar white finishes. The public exterior photographs provide little information about upper-floor room finishes.",
+    "finding": "The operator deck now has a stair and clear landing. Overhead racks and pendants recall Purdue’s pilot plant, but the teaching spaces remain sparse.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/)",
     "views": [
-      "audit/campus_photo_review/revisions/115/f5c25fc51b74/views_1.jpg",
-      "audit/campus_photo_review/revisions/115/f5c25fc51b74/views_2.jpg",
-      "audit/campus_photo_review/revisions/115/f5c25fc51b74/views_3.jpg",
-      "audit/campus_photo_review/revisions/115/f5c25fc51b74/views_4.jpg",
-      "audit/campus_photo_review/revisions/115/f5c25fc51b74/section.jpg"
+      "audit/campus_photo_review/revisions/115/teaching/ext_02_nw_oblique.jpg",
+      "audit/campus_photo_review/revisions/115/teaching/ext_03_ne_oblique.jpg",
+      "audit/campus_photo_review/revisions/115/teaching/in_drops.jpg",
+      "audit/campus_photo_review/revisions/115/teaching/in_int_01_atrium_lobby.jpg",
+      "audit/campus_photo_review/revisions/115/teaching/in_int_02_atrium_plaque_stair.jpg",
+      "audit/campus_photo_review/revisions/115/teaching/in_int_03_pilot_plant_wide.jpg",
+      "audit/campus_photo_review/revisions/115/teaching/in_int_04_pilot_plant_equipment.jpg",
+      "audit/campus_photo_review/revisions/115/teaching/in_int_05_skidmore_lab.jpg",
+      "audit/campus_photo_review/revisions/115/teaching/in_int_06_room1215_lecture.jpg",
+      "audit/campus_photo_review/revisions/115/teaching/in_int_07_room1195_seminar.jpg",
+      "audit/campus_photo_review/revisions/115/teaching/in_int_08_f2_sensory_lab.jpg",
+      "audit/campus_photo_review/revisions/115/teaching/in_int_09_f2_microbiology_lab.jpg",
+      "audit/campus_photo_review/revisions/115/teaching/in_landing.jpg",
+      "audit/campus_photo_review/revisions/115/teaching/in_west_stair.jpg",
+      "audit/campus_photo_review/revisions/115/teaching/north_front.jpg",
+      "audit/campus_photo_review/revisions/115/teaching/probe_ext_03_se_loading_dock_louver.jpg",
+      "audit/campus_photo_review/revisions/115/teaching/probe_ext_04_west_pavilion_sw_skirt.jpg",
+      "audit/campus_photo_review/revisions/115/teaching/section.jpg"
     ],
     "references": [
       "audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/second_pass/sources/gsv_north_center.jpg",
@@ -4097,9 +4110,11 @@
       "audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/second_pass/sources/gsv_south_west_oblique.jpg",
       "audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/second_pass/sources/gsv_west_mid.jpg",
       "audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/sources/events_photo_2.jpg",
-      "audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/sources/history_portrait.jpg"
+      "audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/sources/history_portrait.jpg",
+      "https://ag.purdue.edu/department/foodsci/facilities.html",
+      "https://ag.purdue.edu/department/agecon/_docs/fpsg/20230711_foodentrepreneurshipandmanufacturinginstitute.pdf#page=29"
     ],
-    "report": "audit/campus_photo_review/revisions/115/f5c25fc51b74/README.md"
+    "report": "audit/campus_photo_review/revisions/115/teaching/README.md"
   },
   "modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend": {
     "rank": 116,

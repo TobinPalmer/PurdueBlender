@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "6f06e6fadc3eb4d8c924c44bd85a853cb78d0e64b647d415348653b731821095",
+  "version": "5.3.1",
+  "collection": "Asset_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b",
+  "objects": 73,
+  "libraries": 0,
+  "bounds": [
+    [
+      -181.9044,
+      -681.878,
+      0.0
+    ],
+    [
+      -121.7224,
+      -611.2724,
+      20.92
+    ]
+  ],
+  "invalid_meshes": 0
+}
