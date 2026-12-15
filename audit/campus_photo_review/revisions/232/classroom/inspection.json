@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "ecfb53569abfb24ba5f4b4484109bb1540509eb14667e4426c892f30f1a8f9de",
+  "version": "5.3.1",
+  "collection": "Asset_felix_haas_hall",
+  "objects": 1994,
+  "libraries": 0,
+  "bounds": [
+    [
+      -31.2306,
+      -26.7162,
+      -0.12
+    ],
+    [
+      18.725,
+      27.4964,
+      14.3
+    ]
+  ],
+  "invalid_meshes": 0
+}

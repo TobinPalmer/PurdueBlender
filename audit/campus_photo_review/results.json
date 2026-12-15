@@ -7574,20 +7574,41 @@
   "modular/buildings/felix_haas_hall.blend": {
     "rank": 232,
     "name": "Felix Haas Hall",
-    "asset_sha256": "d97035ef11f5e7ac7a24f2caab11a54a1de52bf8c5c0bc09f221159f80904cb2",
+    "asset_sha256": "ecfb53569abfb24ba5f4b4484109bb1540509eb14667e4426c892f30f1a8f9de",
     "exterior": 8.9,
-    "interior": 8.5,
+    "interior": 8.6,
     "status": "official",
-    "finding": "Entrance and roof mass are plausible behind the trees. Teaching room and hall have detail but little photographic corroboration.",
+    "finding": "The planted east stairs and keyed brick strips read clearly. West grading is simplified, and the furnished computer lab lacks a verified room match.",
     "previous": "[9.14/10 ext · 9.09/10 int (solo)](audit/grade9/232.md) · [Earlier review](audit/felix_haas_hall/second_pass/review_r05/result.json)",
     "views": [
-      "audit/grade9/232.jpg"
+      "audit/campus_photo_review/revisions/232/classroom/east.jpg",
+      "audit/campus_photo_review/revisions/232/classroom/entry.jpg",
+      "audit/campus_photo_review/revisions/232/classroom/front.jpg",
+      "audit/campus_photo_review/revisions/232/classroom/in_ground.jpg",
+      "audit/campus_photo_review/revisions/232/classroom/in_hall.jpg",
+      "audit/campus_photo_review/revisions/232/classroom/in_keyboard.jpg",
+      "audit/campus_photo_review/revisions/232/classroom/in_lab.jpg",
+      "audit/campus_photo_review/revisions/232/classroom/in_lab2.jpg",
+      "audit/campus_photo_review/revisions/232/classroom/in_lower.jpg",
+      "audit/campus_photo_review/revisions/232/classroom/in_reception.jpg",
+      "audit/campus_photo_review/revisions/232/classroom/in_stair.jpg",
+      "audit/campus_photo_review/revisions/232/classroom/north.jpg",
+      "audit/campus_photo_review/revisions/232/classroom/north_elevation.jpg",
+      "audit/campus_photo_review/revisions/232/classroom/pots.jpg",
+      "audit/campus_photo_review/revisions/232/classroom/roof.jpg",
+      "audit/campus_photo_review/revisions/232/classroom/section.jpg",
+      "audit/campus_photo_review/revisions/232/classroom/south.jpg",
+      "audit/campus_photo_review/revisions/232/classroom/southwest.jpg",
+      "audit/campus_photo_review/revisions/232/classroom/west.jpg"
     ],
     "references": [
       "audit/felix_haas_hall/second_pass/sources/maps_front_mike_a_2016.png",
       "audit/felix_haas_hall/second_pass/sources/haas_hall_today_2017.jpg",
       "audit/felix_haas_hall/second_pass/sources/streetview_north_aug2019.png",
-      "audit/felix_haas_hall/second_pass/sources/streetview_university_entry_apr2026.png"
-    ]
+      "audit/felix_haas_hall/second_pass/sources/streetview_university_entry_apr2026.png",
+      "https://www.cs.purdue.edu/resources/docs/HAAS_second.pdf",
+      "https://www.cs.purdue.edu/resources/facilities/labs.html"
+    ],
+    "report": "audit/campus_photo_review/revisions/232/classroom/README.md"
   }
 }
