@@ -53,15 +53,15 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 The totals include [Kyle’s eight libraries](#kyles-new-building-libraries). The **232** ranked buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**130 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
+**131 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
 
 | Owner | Buildings | Graded | Both ≥ 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
-| Tobin | 143 | 143 | 83 | 60 |
+| Tobin | 143 | 143 | 84 | 59 |
 | Rossen | 41 | 41 | 27 | 14 |
 | Tobin Mac | 48 | 48 | 16 | 32 |
 | Kyle | 8 | 6 | 4 | 4 |
-| All buildings | 240 | 238 | 130 | 110 |
+| All buildings | 240 | 238 | 131 | 109 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -185,7 +185,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 114 | [Dauch Alumni Center](modular/buildings/dauch_alumni_center.blend) | Tobin | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/114/8cecb4734283/README.md) · official |
 | 115 | [Philip E. Nelson Hall of Food Science (NLSN)](modular/buildings/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend) | Tobin | [9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/115/teaching/README.md) · official |
 | 116 | [MRI Modular Facility (MRI1 / PMRI)](modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend) | Tobin | [9.3/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/116/a58f2185dda8/README.md) · official |
-| 117 | [Sigma Kappa](modular/buildings/house_301840869_1b80ace.blend) | Tobin | [9.1/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/117/74ea4c2d3020/README.md) · official |
+| 117 | [Sigma Kappa](modular/buildings/house_301840869_1b80ace.blend) | Tobin | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/117/chapter/README.md) · official |
 | 118 | [Delta Chi](modular/buildings/delta_chi.blend) | Tobin | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/118/937f48c473ef/README.md) · official |
 | 119 | [Wiley Dining Court (WDCT)](modular/buildings/wiley_dining_court_wdct_8a6c669.blend) | Tobin | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/119/f789a03214a2/README.md) · official |
 | 120 | [Life Science Ranges Greenhouse & Service Building (LSR)](modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend) | Tobin | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-120) · official |

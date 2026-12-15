@@ -4146,18 +4146,32 @@
   "modular/buildings/house_301840869_1b80ace.blend": {
     "rank": 117,
     "name": "Sigma Kappa",
-    "asset_sha256": "74ea4c2d30201f5dd943f7b3ff45e2a12b03fcd02ddfacb2a477417d27b5ed94",
+    "asset_sha256": "1e09d7e5b1177dcf5261e9b8214a4caf3e2a5e0a0a75d9281ee3f14f2c20197e",
     "exterior": 9.1,
-    "interior": 8.8,
+    "interior": 9.0,
     "status": "official",
-    "finding": "The center and oblique Russell Street images support the four columns, dormers, white shutters and chimney with Greek letters. The new step and return rails are visible from the southeast. The hedge line, front walk and door canopy are simpler than the photographs. Page five of the 2023 chapter newsletter shows a dark stair, wood floor, red wall and heavy door casings. Those replace the checkerboard and white trim. Lamps, place settings and study materials now distinguish the formal rooms. The informal lounge and bedroom furnishings have weaker support. The fall 2021 plan shows an intended renovation. It does not establish the final room arrangement. The anniversary images confirm selected common areas only.",
+    "finding": "The completed renovation photo now anchors the informal lounge with gilt letters, roll arms, patterned rug, stitched ottoman and cabinet. Exact placement and bedroom finishes remain inferred.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/house_301840869_1b80ace/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/house_301840869_1b80ace/)",
     "views": [
-      "audit/campus_photo_review/revisions/117/74ea4c2d3020/views_1.jpg",
-      "audit/campus_photo_review/revisions/117/74ea4c2d3020/views_2.jpg",
-      "audit/campus_photo_review/revisions/117/74ea4c2d3020/views_3.jpg",
-      "audit/campus_photo_review/revisions/117/74ea4c2d3020/views_4.jpg",
-      "audit/campus_photo_review/revisions/117/74ea4c2d3020/section.jpg"
+      "audit/campus_photo_review/revisions/117/chapter/ext_01_east_front_hero.jpg",
+      "audit/campus_photo_review/revisions/117/chapter/ext_02_east_portico_close.jpg",
+      "audit/campus_photo_review/revisions/117/chapter/ext_03_se_oblique.jpg",
+      "audit/campus_photo_review/revisions/117/chapter/front_steps.jpg",
+      "audit/campus_photo_review/revisions/117/chapter/in_entry.jpg",
+      "audit/campus_photo_review/revisions/117/chapter/in_int_01_f1_grand_foyer.jpg",
+      "audit/campus_photo_review/revisions/117/chapter/in_int_02_f1_formal_parlor.jpg",
+      "audit/campus_photo_review/revisions/117/chapter/in_int_03_f1_dining_hall.jpg",
+      "audit/campus_photo_review/revisions/117/chapter/in_int_04_f1_commercial_kitchen.jpg",
+      "audit/campus_photo_review/revisions/117/chapter/in_int_05_f1_study_room.jpg",
+      "audit/campus_photo_review/revisions/117/chapter/in_int_06_f2_sister_suite.jpg",
+      "audit/campus_photo_review/revisions/117/chapter/in_int_07_f2_community_bath.jpg",
+      "audit/campus_photo_review/revisions/117/chapter/in_int_08_f2_sundeck_lounge.jpg",
+      "audit/campus_photo_review/revisions/117/chapter/in_int_09_f3_dormer_dormitory.jpg",
+      "audit/campus_photo_review/revisions/117/chapter/in_lounge.jpg",
+      "audit/campus_photo_review/revisions/117/chapter/in_seating.jpg",
+      "audit/campus_photo_review/revisions/117/chapter/probe_ext_03_south_stair_bay_shed_dormer.jpg",
+      "audit/campus_photo_review/revisions/117/chapter/probe_ext_04_west_sundeck_rear_close.jpg",
+      "audit/campus_photo_review/revisions/117/chapter/section.jpg"
     ],
     "references": [
       "audit/house_301840869_1b80ace/second_pass/sources/sv_01_e_front_center.jpg",
@@ -4167,9 +4181,10 @@
       "audit/house_301840869_1b80ace/second_pass/sources/esri_z20_stitched.jpg",
       "audit/house_301840869_1b80ace/second_pass/sources/sv_05_se_oblique.jpg",
       "https://www.epageflip.net/i/1435866-fall-2021-newsletter/2",
-      "https://www.epageflip.net/i/1502402-spring-2023-newsletter/4"
+      "https://www.epageflip.net/i/1502402-spring-2023-newsletter/4",
+      "https://www.epageflip.net/i/1490292-winter-2023-newsletter/1"
     ],
-    "report": "audit/campus_photo_review/revisions/117/74ea4c2d3020/README.md"
+    "report": "audit/campus_photo_review/revisions/117/chapter/README.md"
   },
   "modular/buildings/delta_chi.blend": {
     "rank": 118,
