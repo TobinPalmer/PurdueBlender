@@ -46,8 +46,351 @@
       "objects": []
     },
     "modular/buildings/alpha_chi_rho_0cb591a.blend": {
-      "sha256": "07b3a4667290b788088c53d101aef836e527f717a2de834037c031191186eeb3",
-      "objects": []
+      "sha256": "e5cd0833088080a121e8b00e1c6a06f1e0abc9428781ae4f778c068a122cdb17",
+      "objects": [
+        {
+          "object": "AXP dining table-1/place-1",
+          "bounds": [
+            -484.6077,
+            -274.0068,
+            0.672,
+            -484.1846,
+            -273.558,
+            1.5522
+          ],
+          "id": "axp/dining/table-1/place-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -484.39603,
+            -273.75952,
+            1.14
+          ]
+        },
+        {
+          "object": "AXP dining table-1/place-2",
+          "bounds": [
+            -484.5946,
+            -272.121,
+            0.672,
+            -484.1715,
+            -271.6722,
+            1.5522
+          ],
+          "id": "axp/dining/table-1/place-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -484.38318,
+            -271.91956,
+            1.14
+          ]
+        },
+        {
+          "object": "AXP dining table-1/place-3",
+          "bounds": [
+            -483.6078,
+            -274.0138,
+            0.672,
+            -483.1847,
+            -273.565,
+            1.5522
+          ],
+          "id": "axp/dining/table-1/place-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -483.39606,
+            -273.76651,
+            1.14
+          ]
+        },
+        {
+          "object": "AXP dining table-1/place-4",
+          "bounds": [
+            -483.5946,
+            -272.128,
+            0.672,
+            -483.1715,
+            -271.6792,
+            1.5522
+          ],
+          "id": "axp/dining/table-1/place-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -483.38321,
+            -271.92654,
+            1.14
+          ]
+        },
+        {
+          "object": "AXP dining table-1/place-5",
+          "bounds": [
+            -482.6078,
+            -274.0208,
+            0.672,
+            -482.1847,
+            -273.572,
+            1.5522
+          ],
+          "id": "axp/dining/table-1/place-5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -482.39609,
+            -273.7735,
+            1.14
+          ]
+        },
+        {
+          "object": "AXP dining table-1/place-6",
+          "bounds": [
+            -482.5946,
+            -272.135,
+            0.672,
+            -482.1715,
+            -271.6862,
+            1.5522
+          ],
+          "id": "axp/dining/table-1/place-6",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -482.38324,
+            -271.93353,
+            1.14
+          ]
+        },
+        {
+          "object": "AXP dining table-2/place-1",
+          "bounds": [
+            -484.5798,
+            -270.0069,
+            0.672,
+            -484.1567,
+            -269.5581,
+            1.5522
+          ],
+          "id": "axp/dining/table-2/place-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -484.36807,
+            -269.75961,
+            1.14
+          ]
+        },
+        {
+          "object": "AXP dining table-2/place-2",
+          "bounds": [
+            -484.5666,
+            -268.1211,
+            0.672,
+            -484.1435,
+            -267.6723,
+            1.5522
+          ],
+          "id": "axp/dining/table-2/place-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -484.35522,
+            -267.91965,
+            1.14
+          ]
+        },
+        {
+          "object": "AXP dining table-2/place-3",
+          "bounds": [
+            -483.5798,
+            -270.0139,
+            0.672,
+            -483.1567,
+            -269.5651,
+            1.5522
+          ],
+          "id": "axp/dining/table-2/place-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -483.3681,
+            -269.7666,
+            1.14
+          ]
+        },
+        {
+          "object": "AXP dining table-2/place-4",
+          "bounds": [
+            -483.5667,
+            -268.1281,
+            0.672,
+            -483.1436,
+            -267.6793,
+            1.5522
+          ],
+          "id": "axp/dining/table-2/place-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -483.35526,
+            -267.92664,
+            1.14
+          ]
+        },
+        {
+          "object": "AXP dining table-2/place-5",
+          "bounds": [
+            -482.5798,
+            -270.0209,
+            0.672,
+            -482.1567,
+            -269.5721,
+            1.5522
+          ],
+          "id": "axp/dining/table-2/place-5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -482.36813,
+            -269.77359,
+            1.14
+          ]
+        },
+        {
+          "object": "AXP dining table-2/place-6",
+          "bounds": [
+            -482.5667,
+            -268.1351,
+            0.672,
+            -482.1436,
+            -267.6863,
+            1.5522
+          ],
+          "id": "axp/dining/table-2/place-6",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -482.35526,
+            -267.93362,
+            1.14
+          ]
+        },
+        {
+          "object": "AXP dining table-3/place-1",
+          "bounds": [
+            -484.5518,
+            -266.007,
+            0.672,
+            -484.1287,
+            -265.5582,
+            1.5522
+          ],
+          "id": "axp/dining/table-3/place-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -484.34012,
+            -265.7597,
+            1.14
+          ]
+        },
+        {
+          "object": "AXP dining table-3/place-2",
+          "bounds": [
+            -484.5387,
+            -264.1212,
+            0.672,
+            -484.1156,
+            -263.6724,
+            1.5522
+          ],
+          "id": "axp/dining/table-3/place-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -484.32727,
+            -263.91974,
+            1.14
+          ]
+        },
+        {
+          "object": "AXP dining table-3/place-3",
+          "bounds": [
+            -483.5518,
+            -266.014,
+            0.672,
+            -483.1288,
+            -265.5652,
+            1.5522
+          ],
+          "id": "axp/dining/table-3/place-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -483.34015,
+            -265.76669,
+            1.14
+          ]
+        },
+        {
+          "object": "AXP dining table-3/place-4",
+          "bounds": [
+            -483.5387,
+            -264.1282,
+            0.672,
+            -483.1156,
+            -263.6794,
+            1.5522
+          ],
+          "id": "axp/dining/table-3/place-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -483.32727,
+            -263.92673,
+            1.14
+          ]
+        },
+        {
+          "object": "AXP dining table-3/place-5",
+          "bounds": [
+            -482.5519,
+            -266.021,
+            0.672,
+            -482.1288,
+            -265.5722,
+            1.5522
+          ],
+          "id": "axp/dining/table-3/place-5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -482.34018,
+            -265.77368,
+            1.14
+          ]
+        },
+        {
+          "object": "AXP dining table-3/place-6",
+          "bounds": [
+            -482.5387,
+            -264.1352,
+            0.672,
+            -482.1156,
+            -263.6864,
+            1.5522
+          ],
+          "id": "axp/dining/table-3/place-6",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -482.3273,
+            -263.93372,
+            1.14
+          ]
+        }
+      ]
     },
     "modular/buildings/alpha_epsilon_pi.blend": {
       "sha256": "af0c0c7cd980b1c03f07cb15fec16ce0ef6a78a88b76d48e7011e0c2fd63c424",

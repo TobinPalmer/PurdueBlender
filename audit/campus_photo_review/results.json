@@ -3755,18 +3755,33 @@
   "modular/buildings/alpha_chi_rho_0cb591a.blend": {
     "rank": 107,
     "name": "Alpha Chi Rho",
-    "asset_sha256": "07b3a4667290b788088c53d101aef836e527f717a2de834037c031191186eeb3",
+    "asset_sha256": "e5cd0833088080a121e8b00e1c6a06f1e0abc9428781ae4f778c068a122cdb17",
     "exterior": 9.1,
-    "interior": 8.7,
+    "interior": 8.8,
     "status": "official",
-    "finding": "The south and east street photographs support the shuttered white facade, projecting pediment, large letters above the entrance and red brick tower. The roof view resolves the offset wing. Shrub volumes and siding contrast are still understated. The landing now has a framed chapter display and the lounge tables have reading material and lights. The stair guard, red runner and white spindles remain visible from the upper landing. The study and dorm views show usable furniture arrangements but the wall graphics are interpretive. The street photos establish the exterior far better than the public room decor. Direct photographs of the stair hall and dorm are still needed.",
+    "finding": "The dining room has framed chairs and full settings for chapter dinners. Furniture layout, upper sleeping rooms and stair hall lack matching photographs.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/alpha_chi_rho_0cb591a/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/alpha_chi_rho_0cb591a/)",
     "views": [
-      "audit/campus_photo_review/revisions/107/07b3a4667290/views_1.jpg",
-      "audit/campus_photo_review/revisions/107/07b3a4667290/views_2.jpg",
-      "audit/campus_photo_review/revisions/107/07b3a4667290/views_3.jpg",
-      "audit/campus_photo_review/revisions/107/07b3a4667290/views_4.jpg",
-      "audit/campus_photo_review/revisions/107/07b3a4667290/section.jpg"
+      "audit/campus_photo_review/revisions/107/dining/ext_01_east_front_match.jpg",
+      "audit/campus_photo_review/revisions/107/dining/ext_02_east_portico_close.jpg",
+      "audit/campus_photo_review/revisions/107/dining/ext_03_ne_corner_match.jpg",
+      "audit/campus_photo_review/revisions/107/dining/ext_11_north_detail_probe.jpg",
+      "audit/campus_photo_review/revisions/107/dining/ext_12_west_balconies_probe.jpg",
+      "audit/campus_photo_review/revisions/107/dining/in_chair.jpg",
+      "audit/campus_photo_review/revisions/107/dining/in_dinner.jpg",
+      "audit/campus_photo_review/revisions/107/dining/in_int_01_f1_grand_foyer.jpg",
+      "audit/campus_photo_review/revisions/107/dining/in_int_02_f1_formal_parlor.jpg",
+      "audit/campus_photo_review/revisions/107/dining/in_int_03_f1_dining_hall.jpg",
+      "audit/campus_photo_review/revisions/107/dining/in_int_04_f1_commercial_kitchen.jpg",
+      "audit/campus_photo_review/revisions/107/dining/in_int_05_f2_study_lounge.jpg",
+      "audit/campus_photo_review/revisions/107/dining/in_int_06_f2_community_bath.jpg",
+      "audit/campus_photo_review/revisions/107/dining/in_int_07_f2_chapter_suite.jpg",
+      "audit/campus_photo_review/revisions/107/dining/in_int_08_f3_cold_air_dorm.jpg",
+      "audit/campus_photo_review/revisions/107/dining/in_int_09_f3_stair_landing.jpg",
+      "audit/campus_photo_review/revisions/107/dining/in_setting.jpg",
+      "audit/campus_photo_review/revisions/107/dining/roof.jpg",
+      "audit/campus_photo_review/revisions/107/dining/section.jpg",
+      "audit/campus_photo_review/revisions/107/dining/southwest.jpg"
     ],
     "references": [
       "audit/alpha_chi_rho_0cb591a/second_pass/sources/sv_01_east_front_russell.jpg",
@@ -3774,9 +3789,10 @@
       "audit/alpha_chi_rho_0cb591a/second_pass/sources/sv_06_se_oblique_russell.jpg",
       "audit/alpha_chi_rho_0cb591a/second_pass/sources/sv_07_south_east_russell.jpg",
       "audit/alpha_chi_rho_0cb591a/second_pass/sources/esri_z20_axp_aerial.jpg",
-      "audit/alpha_chi_rho_0cb591a/second_pass/sources/sv_05_nw_corner_first_st.jpg"
+      "audit/alpha_chi_rho_0cb591a/second_pass/sources/sv_05_nw_corner_first_st.jpg",
+      "https://www.alphachirho.org/event/alpha-phi-homecoming-2026/"
     ],
-    "report": "audit/campus_photo_review/revisions/107/07b3a4667290/README.md"
+    "report": "audit/campus_photo_review/revisions/107/dining/README.md"
   },
   "modular/buildings/massing_house_301841252_e4f8f05.blend": {
     "rank": 108,
