@@ -1,0 +1,34 @@
+{
+  "sha256": "331676ee470d0300d231d9a2dfb2f0779005a55534047be94801b86dd2a66d62",
+  "blender_version": "5.3.1",
+  "objects": 612,
+  "types": {
+    "EMPTY": 1,
+    "MESH": 525,
+    "FONT": 13,
+    "LIGHT": 73
+  },
+  "bounds_min": [
+    -301.5574,
+    -236.1362,
+    0.0
+  ],
+  "bounds_max": [
+    -264.1135,
+    -203.4872,
+    11.45
+  ],
+  "root_identity": true,
+  "orphaned_members": [],
+  "unmaterialled_meshes": [],
+  "external_libraries": [],
+  "external_images": [],
+  "hidden_members": [],
+  "non_manifold_edges_in_four_shells": {
+    "SouthWest": 0,
+    "North": 0,
+    "EntryHyphen": 0,
+    "WorkshopGarage": 0
+  },
+  "interior_east_envelope_outliers_m": {}
+}

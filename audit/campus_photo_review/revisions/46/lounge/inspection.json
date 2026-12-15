@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "331676ee470d0300d231d9a2dfb2f0779005a55534047be94801b86dd2a66d62",
+  "version": "5.3.1",
+  "collection": "Asset_massing_triangle_fraternity_8477ad9",
+  "objects": 612,
+  "libraries": 0,
+  "bounds": [
+    [
+      -301.5574,
+      -236.1362,
+      0.0
+    ],
+    [
+      -264.1135,
+      -203.4872,
+      11.45
+    ]
+  ],
+  "invalid_meshes": 0
+}

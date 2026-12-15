@@ -11144,8 +11144,85 @@
       "objects": []
     },
     "modular/buildings/massing_triangle_fraternity_8477ad9.blend": {
-      "sha256": "f836ddfb32b56cdd44b1374e6c8da8a8fc4899a6cc71680121ff029a4d7d2742",
-      "objects": []
+      "sha256": "331676ee470d0300d231d9a2dfb2f0779005a55534047be94801b86dd2a66d62",
+      "objects": [
+        {
+          "object": "Triangle | Lounge print 1",
+          "bounds": [
+            -294.7032,
+            -232.1676,
+            2.7625,
+            -293.5975,
+            -232.1337,
+            3.7675
+          ],
+          "id": "triangle/lounge/print-1",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            -294.15042,
+            -232.15578,
+            3.265
+          ]
+        },
+        {
+          "object": "Triangle | Lounge print 2",
+          "bounds": [
+            -292.8238,
+            -232.2184,
+            2.7625,
+            -291.6982,
+            -232.1841,
+            3.7675
+          ],
+          "id": "triangle/lounge/print-2",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            -292.26111,
+            -232.2063,
+            3.265
+          ]
+        },
+        {
+          "object": "Triangle | Lounge print 3",
+          "bounds": [
+            -290.9545,
+            -232.2654,
+            2.7625,
+            -289.9388,
+            -232.2336,
+            3.7675
+          ],
+          "id": "triangle/lounge/print-3",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            -290.44675,
+            -232.25482,
+            3.265
+          ]
+        },
+        {
+          "object": "Triangle | South wall loveseat",
+          "bounds": [
+            -294.1298,
+            -232.0797,
+            1.2195,
+            -291.9128,
+            -231.2059,
+            2.207
+          ],
+          "id": "triangle/lounge/loveseat",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -293.0213,
+            -231.64278,
+            1.7
+          ]
+        }
+      ]
     },
     "modular/buildings/massing_turf_recreation_exercise_center_9622f45.blend": {
       "sha256": "bbc979bfc245c6ae6ad45921f92890084e7e32604ca252bff563255e7213a9c3",
