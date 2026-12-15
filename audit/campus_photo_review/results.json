@@ -2109,18 +2109,29 @@
   "modular/buildings/telecommunications_building_tel_8dfaccf.blend": {
     "rank": 63,
     "name": "Telecommunications Building (TEL)",
-    "asset_sha256": "e7eedc8379912dbf2c0a4b77f9a018dce7e26a3bdb3b2495db37bdd13bc2e170",
+    "asset_sha256": "39bb56f6fe2972164f9a40b13923ce5d09ae78d1343d1b85b284cc263c770df4",
     "exterior": 9.1,
-    "interior": 8.6,
+    "interior": 8.7,
     "status": "official",
-    "finding": "The corner stair glazing, rounded masonry return and high window band agree with the street images. The long pale side is less well covered. The lobby desk, stair structure and conference table are now visible in separate views. Place settings distinguish occupied seats, though the office and kitchenette finishes are still generic. Street photography establishes the shell better than the upper floor room arrangement.",
+    "finding": "The corner stair remains convincing. Hinged gallery cabinets, recessed basin and visible coffee carafe improve equipment fidelity. Secondary room layouts lack photo confirmation.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/telecommunications_building_tel_8dfaccf/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/telecommunications_building_tel_8dfaccf/)",
     "views": [
-      "audit/campus_photo_review/revisions/63/e7eedc837991/views_1.jpg",
-      "audit/campus_photo_review/revisions/63/e7eedc837991/views_2.jpg",
-      "audit/campus_photo_review/revisions/63/e7eedc837991/views_3.jpg",
-      "audit/campus_photo_review/revisions/63/e7eedc837991/views_4.jpg",
-      "audit/campus_photo_review/revisions/63/e7eedc837991/section.jpg"
+      "audit/campus_photo_review/revisions/63/office/ext_01_east_ne_hero.jpg",
+      "audit/campus_photo_review/revisions/63/office/ext_02_east_entry_closeup.jpg",
+      "audit/campus_photo_review/revisions/63/office/ext_03_north_ribbon.jpg",
+      "audit/campus_photo_review/revisions/63/office/ext_04_nw_west.jpg",
+      "audit/campus_photo_review/revisions/63/office/ext_05_se_south.jpg",
+      "audit/campus_photo_review/revisions/63/office/ext_06_roof_ortho.jpg",
+      "audit/campus_photo_review/revisions/63/office/in_break.jpg",
+      "audit/campus_photo_review/revisions/63/office/in_int_01_east_lobby_reception.jpg",
+      "audit/campus_photo_review/revisions/63/office/in_int_02_ne_glass_stair_tower.jpg",
+      "audit/campus_photo_review/revisions/63/office/in_int_05_l1_nw_restroom.jpg",
+      "audit/campus_photo_review/revisions/63/office/in_int_06_l2_executive_conference.jpg",
+      "audit/campus_photo_review/revisions/63/office/in_int_07_l2_gallery_kitchenette.jpg",
+      "audit/campus_photo_review/revisions/63/office/in_int_08_l2_north_office_202.jpg",
+      "audit/campus_photo_review/revisions/63/office/in_int_09_sw_egress_stairwell.jpg",
+      "audit/campus_photo_review/revisions/63/office/in_open.jpg",
+      "audit/campus_photo_review/revisions/63/office/section.jpg"
     ],
     "references": [
       "audit/telecommunications_building_tel_8dfaccf/second_pass/sources/sv_01_east_entry_frontal.jpg",
@@ -2130,9 +2141,10 @@
       "audit/telecommunications_building_tel_8dfaccf/second_pass/sources/sv_07_nw_corner_oblique.jpg",
       "audit/telecommunications_building_tel_8dfaccf/second_pass/sources/sv_14_south_far_se.jpg",
       "research/second_pass/buildings/telecommunications_building_tel_8dfaccf/sources/streetview/947_2nd_qh-w_elYAdZhQWJxN375YQ_yaw0.jpg",
-      "research/second_pass/buildings/telecommunications_building_tel_8dfaccf/sources/streetview/947_2nd_qh-w_elYAdZhQWJxN375YQ_yaw180.jpg"
+      "research/second_pass/buildings/telecommunications_building_tel_8dfaccf/sources/streetview/947_2nd_qh-w_elYAdZhQWJxN375YQ_yaw180.jpg",
+      "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/westlafayettein/Purdue_Campus_Map_2026_0c3de937-100d-4b4b-ad37-535bb809379b.pdf"
     ],
-    "report": "audit/campus_photo_review/revisions/63/e7eedc837991/README.md"
+    "report": "audit/campus_photo_review/revisions/63/office/README.md"
   },
   "modular/buildings/massing_house_301841249_f827941.blend": {
     "rank": 64,

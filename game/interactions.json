@@ -25850,8 +25850,114 @@
       ]
     },
     "modular/buildings/telecommunications_building_tel_8dfaccf.blend": {
-      "sha256": "e7eedc8379912dbf2c0a4b77f9a018dce7e26a3bdb3b2495db37bdd13bc2e170",
-      "objects": []
+      "sha256": "39bb56f6fe2972164f9a40b13923ce5d09ae78d1343d1b85b284cc263c770df4",
+      "objects": [
+        {
+          "object": "TEL • Gallery cabinet door 1",
+          "bounds": [
+            -271.2766,
+            -157.1297,
+            5.813,
+            -271.192,
+            -156.5496,
+            6.607
+          ],
+          "id": "tel/gallery/cupboard/1",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -271.24899,
+            -156.54962,
+            5.813
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "TEL • Gallery cabinet door 2",
+          "bounds": [
+            -271.2755,
+            -156.5197,
+            5.813,
+            -271.1909,
+            -155.9396,
+            6.607
+          ],
+          "id": "tel/gallery/cupboard/2",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -271.24786,
+            -155.93962,
+            5.813
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "TEL • Gallery cabinet door 3",
+          "bounds": [
+            -271.2743,
+            -155.9097,
+            5.813,
+            -271.1897,
+            -155.3296,
+            6.607
+          ],
+          "id": "tel/gallery/cupboard/3",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -271.2467,
+            -155.32962,
+            5.813
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "TEL • Gallery cabinet door 4",
+          "bounds": [
+            -271.2732,
+            -155.2997,
+            5.813,
+            -271.1886,
+            -154.7196,
+            6.607
+          ],
+          "id": "tel/gallery/cupboard/4",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -271.24557,
+            -154.71962,
+            5.813
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "TEL • Gallery cabinet door 5",
+          "bounds": [
+            -271.272,
+            -154.6897,
+            5.813,
+            -271.1874,
+            -154.1096,
+            6.607
+          ],
+          "id": "tel/gallery/cupboard/5",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -271.24442,
+            -154.10962,
+            5.813
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        }
+      ]
     },
     "modular/buildings/the_caretaker_s_cottage_6b24af9.blend": {
       "sha256": "f8a93617fd99f916712644931b0f7dcc82d430ab7cddccb2575261c5f8bd84ae",

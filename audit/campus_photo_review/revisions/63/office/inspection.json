@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "39bb56f6fe2972164f9a40b13923ce5d09ae78d1343d1b85b284cc263c770df4",
+  "version": "5.3.1",
+  "collection": "Asset_telecommunications_building_tel_8dfaccf",
+  "objects": 54,
+  "libraries": 0,
+  "bounds": [
+    [
+      -297.4518,
+      -163.4898,
+      0.0
+    ],
+    [
+      -263.6867,
+      -143.2737,
+      10.74
+    ]
+  ],
+  "invalid_meshes": 0
+}
