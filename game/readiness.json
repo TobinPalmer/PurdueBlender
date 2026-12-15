@@ -1,0 +1,1442 @@
+{
+  "modular/buildings/agricultural_administration_building.blend": {
+    "sha256": "cc16a76beac5a47f4d0688fc250be5e372aae78f2e8cf520b88e3d52a162e697",
+    "authored": 24,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/agricultural_and_biological_engineering_abe.blend": {
+    "sha256": "75cc379969a8308e4657bcadb371ffcdd6cc058e751e85d2cee35b6a79f434ef",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/alpha_chi_omega_fid765.blend": {
+    "sha256": "409a6c9da2448c77ea2bb5dfbaf0f8b898a8e6233bbe082c901c22e386d98c23",
+    "authored": 0,
+    "surfaces": 14,
+    "stale": false
+  },
+  "modular/buildings/alpha_chi_rho_0cb591a.blend": {
+    "sha256": "e5cd0833088080a121e8b00e1c6a06f1e0abc9428781ae4f778c068a122cdb17",
+    "authored": 18,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/alpha_epsilon_pi.blend": {
+    "sha256": "af0c0c7cd980b1c03f07cb15fec16ce0ef6a78a88b76d48e7011e0c2fd63c424",
+    "authored": 0,
+    "surfaces": 51,
+    "stale": false
+  },
+  "modular/buildings/american_railway_building.blend": {
+    "sha256": "02b7bb8900a72deb954ca093e56b3bd318003e881a37072002cf937f9c5ec6be",
+    "authored": 37,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/animal_disease_diagnostic_laboratory.blend": {
+    "sha256": "8c020c04d1ee7289833245f9be2e8f619426b77eeb0f92123d887c99c398e2e6",
+    "authored": 0,
+    "surfaces": 93,
+    "stale": false
+  },
+  "modular/buildings/armory.blend": {
+    "sha256": "066fe8d29dede24db1303327c93906ee7cdb9cbbd7df14ed94fdf56ec7a32331",
+    "authored": 0,
+    "surfaces": 2,
+    "stale": false
+  },
+  "modular/buildings/asian_american_resource_and_cultural_center.blend": {
+    "sha256": "9368ac713d6ea71be33d515f267bf5e1c07479bacb1cbd20a64815ad9d998cc5",
+    "authored": 0,
+    "surfaces": 7,
+    "stale": false
+  },
+  "modular/buildings/baptist_student_foundation_c3d8114.blend": {
+    "sha256": "b590898044b4985a352084bd994246c02dcece7a6928f6ad802ce71e8039893c",
+    "authored": 0,
+    "surfaces": 6,
+    "stale": false
+  },
+  "modular/buildings/bechtel_innovation_design_center_bidc.blend": {
+    "sha256": "456780cc57e362a95e6024851ad4a99748aaf41add7f560f9ee69309b08ef78c",
+    "authored": 0,
+    "surfaces": 5,
+    "stale": false
+  },
+  "modular/buildings/beering_hall.blend": {
+    "sha256": "19e5b5029ffbe4cddbe9567ae3531f643008e8c1b892fc1274dba21d83b804fe",
+    "authored": 131,
+    "surfaces": 1532,
+    "stale": false
+  },
+  "modular/buildings/bell_tower.blend": {
+    "sha256": "13f52ccb99ff2e040a3e768176e46d30e2579b468d2b06b96aac418f0bad79a6",
+    "authored": 7,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/benjamin_harrison_hall.blend": {
+    "sha256": "4b1c1e6a1787e4cbd9a4d5714e137df5007648d95e9fcc1c01446bf2600cb41e",
+    "authored": 0,
+    "surfaces": 44,
+    "stale": false
+  },
+  "modular/buildings/beta_theta_pi_fid826.blend": {
+    "sha256": "b4cbbddc0ea8e845b90b897af6ce7343445106cf321d8d07404860df93f893b7",
+    "authored": 0,
+    "surfaces": 26,
+    "stale": false
+  },
+  "modular/buildings/bindley_bioscience_center.blend": {
+    "sha256": "1738fa10e0903544548fa6796cb83b0146def1833ab9f2797a1b52fd86773aef",
+    "authored": 0,
+    "surfaces": 73,
+    "stale": false
+  },
+  "modular/buildings/biochemistry_building.blend": {
+    "sha256": "251fc41ab4414f787abae62ac37a3ee5aad81fdd6ef2aa1f0c5ba0b7436fbb39",
+    "authored": 46,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/birck_nanotechnology_center.blend": {
+    "sha256": "d361c8bfd47fb98bc8044ac4dc477907cbbfc6e2dceb239d55b65976e0c08dc0",
+    "authored": 0,
+    "surfaces": 260,
+    "stale": false
+  },
+  "modular/buildings/black_cultural_center.blend": {
+    "sha256": "04226746b9a9e2bf93b1b6fc09749e98076d7d08a1ab8a542b7b16585d4dcf77",
+    "authored": 128,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/brees_student_athletic_academic_center.blend": {
+    "sha256": "1d006a8a1722b722e015669f52eb1613c1306a5b1a57d8aa9fb889c73e552da8",
+    "authored": 10,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/brown_laboratory_of_chemistry.blend": {
+    "sha256": "ac570ba12a91dd6b88161d528dda3de0b5e70c27a8d3f7046b1075a9eda277a5",
+    "authored": 2,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/burton_morgan_center.blend": {
+    "sha256": "fc828f3e70d05e7e420588fdcf87c52fcc3cbd4865fb0db6a07b6cec7a08ba7a",
+    "authored": 10,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/campus_edge_343e3d8.blend": {
+    "sha256": "3385cd9219638c15b139bb074134d5bc7ef9b9a501e05c81bd5093103759edde",
+    "authored": 0,
+    "surfaces": 1,
+    "stale": false
+  },
+  "modular/buildings/cary_quadrangle_east_cqe_230c813.blend": {
+    "sha256": "0421a6c2b483ba806e4ba4e3cdaf5444ebff23ecb44d815aed3038a8415bc408",
+    "authored": 0,
+    "surfaces": 98,
+    "stale": false
+  },
+  "modular/buildings/cary_quadrangle_south_cqs_7ee2283.blend": {
+    "sha256": "9ddc9b93ff3765528d8206b5219fd1a5aeb5a66fb8459cbbfeb093aa81eb8af7",
+    "authored": 1,
+    "surfaces": 495,
+    "stale": false
+  },
+  "modular/buildings/chauncey_cooperative_fid805.blend": {
+    "sha256": "2433341495fd0de02326c1f82570b4436dd108e8ebd1986baf7f4be447df4678",
+    "authored": 0,
+    "surfaces": 2,
+    "stale": false
+  },
+  "modular/buildings/chi_omega_a9eb08d.blend": {
+    "sha256": "13bb31b97d63671d459adec257e5dbb80daca0201a3d2b230853865e798e4998",
+    "authored": 1,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/chi_psi.blend": {
+    "sha256": "6d79fe5039b01d45b8ec5302fca46b99ff0b9a49c47c2d130641d956df29ba4a",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/class_of_1950.blend": {
+    "sha256": "ba2e2cb8325e21122c8e1f29715aa7a75086a2f53e59d638b629aabb7a42f0af",
+    "authored": 0,
+    "surfaces": 483,
+    "stale": false
+  },
+  "modular/buildings/convergence_center.blend": {
+    "sha256": "5fd681c7b63f6aa06d25603db4a827fd7b276d12f89fec9c9f1a3b988533eb25",
+    "authored": 0,
+    "surfaces": 9,
+    "stale": false
+  },
+  "modular/buildings/creighton_hall_of_animal_sciences_crtn_a88d450.blend": {
+    "sha256": "3620b59dac1a96d96b2fd83de3740e69423a88c434685c574ff3546125944cf0",
+    "authored": 4,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/dauch_alumni_center.blend": {
+    "sha256": "8cecb4734283cf5ba94615ba63afa570e926e94804816448b1b35c7892e982e0",
+    "authored": 0,
+    "surfaces": 422,
+    "stale": false
+  },
+  "modular/buildings/david_and_bonnie_brunner_farm_animal_hospital.blend": {
+    "sha256": "02adb45cbbbbc46f05d9200c0734bfa3288987e904eae036b7cea8ac4a86ea1b",
+    "authored": 0,
+    "surfaces": 24,
+    "stale": false
+  },
+  "modular/buildings/delta_chi.blend": {
+    "sha256": "937f48c473ef6cb888a67eb69526b4a8e8bf301615b45ed1b581b56d916e0dea",
+    "authored": 0,
+    "surfaces": 53,
+    "stale": false
+  },
+  "modular/buildings/delta_tau_delta_e06b0b5.blend": {
+    "sha256": "1b585426f5295a0c7e03d1f86936646571a3a63081a1663836598fa9550dd716",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/dudley_hall.blend": {
+    "sha256": "055770dc84c600ef16271f233c5fecb25ec327aa054796b18994efece559aea0",
+    "authored": 0,
+    "surfaces": 298,
+    "stale": false
+  },
+  "modular/buildings/duhme_ophelia_residence_hall_1bb4e9c.blend": {
+    "sha256": "0230ccb51409c1fa70f17aef585d3054b2220b7b312b0a92a2fa81b893c72275",
+    "authored": 0,
+    "surfaces": 77,
+    "stale": false
+  },
+  "modular/buildings/electrical_engineering.blend": {
+    "sha256": "221a4315b179f82abe7cd500e284714f9b6a49d4ad21fd5b6301ac2531b0b9af",
+    "authored": 0,
+    "surfaces": 628,
+    "stale": false
+  },
+  "modular/buildings/fairway_cooperative_2101b77.blend": {
+    "sha256": "2621ec1b20a182c3e4fb20045491a297598ebf6d742305c4de91704ae7198dfc",
+    "authored": 0,
+    "surfaces": 97,
+    "stale": false
+  },
+  "modular/buildings/faith_west_community_center_84aa829.blend": {
+    "sha256": "a89171429b5025566fc6e93515b04163c699e5343daa5e95a1b038086611fa82",
+    "authored": 0,
+    "surfaces": 213,
+    "stale": false
+  },
+  "modular/buildings/farmhouse_fraternity_purdue_chapter_0b8908b.blend": {
+    "sha256": "668e8fb8ef784c6755084aeec1ed0f9156094d6077a5beb7bda5472d1d33d699",
+    "authored": 0,
+    "surfaces": 38,
+    "stale": false
+  },
+  "modular/buildings/felix_haas_hall.blend": {
+    "sha256": "ecfb53569abfb24ba5f4b4484109bb1540509eb14667e4426c892f30f1a8f9de",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/first_street_towers_central_fstc_929924d.blend": {
+    "sha256": "55b9111fe54ed105ea9582d72b715f034c2b698124d5f7b67e94d1cf3e82e143",
+    "authored": 0,
+    "surfaces": 255,
+    "stale": false
+  },
+  "modular/buildings/first_street_towers_west_fstw_b6c3bbe.blend": {
+    "sha256": "d2b1f0b11277f218c4240d0875d9acb4085e0a2e8f3b21ede20d3b45f8f950c3",
+    "authored": 0,
+    "surfaces": 47,
+    "stale": false
+  },
+  "modular/buildings/flex_lab.blend": {
+    "sha256": "2c690c3cb35caa8e05e2d1e2f3b732763054398b010f9b45bd16400adb88c772",
+    "authored": 0,
+    "surfaces": 485,
+    "stale": false
+  },
+  "modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend": {
+    "sha256": "155f34b32cd2380176ae682bd7dd805f67fad04ad25d136f42ca2468fab288d0",
+    "authored": 0,
+    "surfaces": 449,
+    "stale": false
+  },
+  "modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend": {
+    "sha256": "92d3a1ccd5e33aaa0d0abcbf591b1036cac77e2ff96560f0cfd04380d9024bf2",
+    "authored": 16,
+    "surfaces": 18,
+    "stale": false
+  },
+  "modular/buildings/frieda_parker_hall.blend": {
+    "sha256": "716c45fe345b1d9179c5e34f8bb2e6d1715a22c4f2df8682eab700c7298b1dbe",
+    "authored": 0,
+    "surfaces": 297,
+    "stale": false
+  },
+  "modular/buildings/fuse_39cf4b5.blend": {
+    "sha256": "8fef16334f6eb949bb4458f335a44336ef0517c87b2c4cac2ddb8f0d8652e0f1",
+    "authored": 0,
+    "surfaces": 67,
+    "stale": false
+  },
+  "modular/buildings/gamma_phi_beta.blend": {
+    "sha256": "9419df82fbc0e227f5c39405093ed98b142f3a1595d9b27bfbd226380ef32c40",
+    "authored": 0,
+    "surfaces": 74,
+    "stale": false
+  },
+  "modular/buildings/grant_street_parking_garage_pgg_f46c894.blend": {
+    "sha256": "7cf110f979cd2088004e529fa37bfeccf08ca9ecb5faffbec165ee6137ab2779",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/grissom_hall_01fd0e0.blend": {
+    "sha256": "2d42854d9728eb1edf9961e6836e29f012090589cc980001d0ef6873a89dfd99",
+    "authored": 2,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend": {
+    "sha256": "aa9c0a4112166f6e75c1d33958633e16d22e619cbb1dd2b09b6dc7864386efa2",
+    "authored": 0,
+    "surfaces": 157,
+    "stale": false
+  },
+  "modular/buildings/hampton_hall_of_civil_engineering_hamp_9715f0e.blend": {
+    "sha256": "7905e7a54f398457fb620f6898cadbc7bfff0ee5214950c5c273e567c21c37c3",
+    "authored": 0,
+    "surfaces": 271,
+    "stale": false
+  },
+  "modular/buildings/hanley_hall_c8a4551.blend": {
+    "sha256": "07566f94456481f8b749e8b0919f60f05164269461f4672c7df44933896bb1c2",
+    "authored": 32,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/hansen_life_sciences.blend": {
+    "sha256": "bec3ce7df61cdda85fb766cd570a38ffb6f8d7f4f5c7aa6cef317b85ec683271",
+    "authored": 13,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/harrison_street_parking_garage_823c7d2.blend": {
+    "sha256": "1f1286257dbb7ec21bfd29d132b5390704026be51545a823bb59976b2077e7fa",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/hawkins_hall_282335f.blend": {
+    "sha256": "c871299abbc46394aa27c210b3387f5cd121bc01efea871c7846f661f1fd3936",
+    "authored": 0,
+    "surfaces": 81,
+    "stale": false
+  },
+  "modular/buildings/heine_pharmacy.blend": {
+    "sha256": "d44756531a6712ba9dc22b125c9db5f3fbdeec8dcca30d5fab85bedf9e04f36d",
+    "authored": 1,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/henni_s_hair_shop_57f732b.blend": {
+    "sha256": "ecbc593f1a8bcb62e8e57c39d0a197edf58f8212f6c2b263b2d074620df62cb9",
+    "authored": 4,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/herrick_laboratories_2138103.blend": {
+    "sha256": "019e1b0a38a20c39b31090c44700517c1ee5ae679a5a1cef5a4a6ad494171677",
+    "authored": 1,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/hi_vine_dbdf0c5.blend": {
+    "sha256": "95ff8203b76a93126374c9e14f07bc254af2569eb2f758e6aea6fe34571f40eb",
+    "authored": 0,
+    "surfaces": 186,
+    "stale": false
+  },
+  "modular/buildings/hicks_library.blend": {
+    "sha256": "6e392804038c61d6d24a0ba44c7dc7baa0a0a6bf83dcceeb38c6d83e462bf14c",
+    "authored": 0,
+    "surfaces": 60,
+    "stale": false
+  },
+  "modular/buildings/hillel_36d2ba1.blend": {
+    "sha256": "201209fed9cc1b9fe4414ce2c27871b0763c2cdc522452a89921b8d895e72d02",
+    "authored": 0,
+    "surfaces": 1,
+    "stale": false
+  },
+  "modular/buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab.blend": {
+    "sha256": "70d01d0bb91f23dd8c1f36d596de95f9b57fb679bc8e8f5f2ee9893908b2a788",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/horticulture_building.blend": {
+    "sha256": "791626273c04866eb506352af3f8195139494d0df62413da35d2ac2b24f18be1",
+    "authored": 0,
+    "surfaces": 15,
+    "stale": false
+  },
+  "modular/buildings/house_1089875810_8c9b95d.blend": {
+    "sha256": "be981245f27a9e6003a6bb5f69c02ff00c896470de0a06dedb2e3a173ebcebee",
+    "authored": 0,
+    "surfaces": 40,
+    "stale": false
+  },
+  "modular/buildings/house_301836574_fff1661.blend": {
+    "sha256": "c6668b23e8c6a4ca9c8d92a8f8254a76bc807726c8d437abf78153ecdce2311d",
+    "authored": 28,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/house_301837281_58ead22.blend": {
+    "sha256": "25494233a34fc5ace2938d3de9a5b02ac8be7c55657cbe0e5cd530bb6657e06f",
+    "authored": 0,
+    "surfaces": 104,
+    "stale": false
+  },
+  "modular/buildings/house_301838781_891384f.blend": {
+    "sha256": "add73fe20114f2154a70a4109ec5189d5fda970a5bb5de3896e112f1eea40413",
+    "authored": 6,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/house_301840869_1b80ace.blend": {
+    "sha256": "1e09d7e5b1177dcf5261e9b8214a4caf3e2a5e0a0a75d9281ee3f14f2c20197e",
+    "authored": 6,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/house_301841248_fe939c7.blend": {
+    "sha256": "ebb713302aba816d7a15c3652bc8c487eb7e6462798cb34b25f0f7b925838bcd",
+    "authored": 12,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/house_301841253_f0b3be3.blend": {
+    "sha256": "0573dbf55286f4b75a7ed03a2574521704efbbfbe921786848f4b973976ccb63",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/house_301841331_735e92f.blend": {
+    "sha256": "6c18740781a977b0ec08deb4431620a9c05c5403b53bfca94ba5c01398ad94d9",
+    "authored": 0,
+    "surfaces": 1,
+    "stale": false
+  },
+  "modular/buildings/house_301841333_affe21e.blend": {
+    "sha256": "27f40c0f9480127a633cf6474b309898076216eb0c40930b2628f1c0db4dabf9",
+    "authored": 0,
+    "surfaces": 27,
+    "stale": false
+  },
+  "modular/buildings/house_301841610_b6ad6ed.blend": {
+    "sha256": "64effe45a9436192af1429c2add50a955b6d3a2f2dc7c3f7dc69ab24d96f29b3",
+    "authored": 0,
+    "surfaces": 11,
+    "stale": false
+  },
+  "modular/buildings/house_860826641_2c90f97.blend": {
+    "sha256": "427c1623b5b4a969e5d67d930fac7c9a2642ed5c950ec57deeb5379eaa979502",
+    "authored": 1,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/house_970455277_a3fb72a.blend": {
+    "sha256": "4a56342281c7de5fcfee0eb1e83d4a2cd94fac2baa63ec5f2e0626680800efea",
+    "authored": 0,
+    "surfaces": 125,
+    "stale": false
+  },
+  "modular/buildings/hovde_hall.blend": {
+    "sha256": "c79d58be5ebb98722d56449d02989c90ab6a76e8f4df8c22ec18645a8f9989dc",
+    "authored": 1,
+    "surfaces": 302,
+    "stale": false
+  },
+  "modular/buildings/islamic_societyof_greater_lafayette_0130012.blend": {
+    "sha256": "3d5cecf95a95f17fba52467e564be9e5ad87129c5435edbdc89ee1d54ddecda1",
+    "authored": 2,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/jimmy_john_s_12edba1.blend": {
+    "sha256": "e86eda344934d951e15da48562bad63b91996fa155c37b1133e554c0a4b60236",
+    "authored": 10,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/kappa_delta.blend": {
+    "sha256": "bd284c7e2f6b1dee45b0b7ad4518dd95d6e095ca166b42033650abca7934fb5b",
+    "authored": 0,
+    "surfaces": 91,
+    "stale": false
+  },
+  "modular/buildings/knoy_hall.blend": {
+    "sha256": "53de42aeb24d08b69733722d0161b26b37d9ecfa1abe1f44157537b06974e3c8",
+    "authored": 0,
+    "surfaces": 7,
+    "stale": false
+  },
+  "modular/buildings/krach_leadership_center.blend": {
+    "sha256": "8de66309867b9ada557a9e377c751d6954e36b77dfbfc29a45250db2504afed5",
+    "authored": 22,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/krannert_building.blend": {
+    "sha256": "57539a671a1423b3d47e4e3d880e823987223b52be2785c83ed50ca43b838f54",
+    "authored": 26,
+    "surfaces": 180,
+    "stale": false
+  },
+  "modular/buildings/lambert_fieldhouse.blend": {
+    "sha256": "f5d989871a532402d21a7f85ba00305db497284914174d923c408ee41baab41e",
+    "authored": 24,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/lambertus_hall.blend": {
+    "sha256": "247ce87bbb7d7f54f3ab6a33d9a8fa78ae4a53cfd9efcea11125eea3a162ed2e",
+    "authored": 0,
+    "surfaces": 1211,
+    "stale": false
+  },
+  "modular/buildings/latino_cultural_center_lcc_9cc71b3.blend": {
+    "sha256": "71017859af68282d7c6a1f882d7a14386000477190fdb368dc22d9ceff6bae6c",
+    "authored": 0,
+    "surfaces": 29,
+    "stale": false
+  },
+  "modular/buildings/lawson_hall.blend": {
+    "sha256": "64dee9c336e7b119dc54eedf08992590e597c9d4e25b647c7e60d20dec222342",
+    "authored": 3,
+    "surfaces": 171,
+    "stale": false
+  },
+  "modular/buildings/life_science_plant_and_soils_laboratory.blend": {
+    "sha256": "df41375d97e677ae0d76e9fcc9de01039b2002ca7e4f8870f10672846f34764d",
+    "authored": 0,
+    "surfaces": 31,
+    "stale": false
+  },
+  "modular/buildings/lilly_hall_e7fc13e.blend": {
+    "sha256": "dd9e5ab460cfe21138e99e0f35026f28647d1595f755bfb866384bdf901fd815",
+    "authored": 0,
+    "surfaces": 1344,
+    "stale": false
+  },
+  "modular/buildings/lyles_porter_hall.blend": {
+    "sha256": "57b372366c157fb0f496939686412687a61088887a89c1a286eb20a63b5762e9",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/mackey_arena.blend": {
+    "sha256": "42ac0153bd93f3a9b3eab155a360ecfa976320bf9099731adbc1afc4a5c184bc",
+    "authored": 0,
+    "surfaces": 3,
+    "stale": false
+  },
+  "modular/buildings/maclure_cooperative.blend": {
+    "sha256": "7162d3a3870e96422bb323e70740035f714b972d5ca310fbc8aa2b98044a4efb",
+    "authored": 2,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/marc_and_sharon_hagle_hall_hagl_071ffd6.blend": {
+    "sha256": "aef0b93b31b9fcd87163cf441efe65dc9e2ce7a7b3b653fc36fc246bccc55bbc",
+    "authored": 0,
+    "surfaces": 2,
+    "stale": false
+  },
+  "modular/buildings/marriot_hall_7cd3eb5.blend": {
+    "sha256": "8f5609bb30cf75ec4f6cf40a112d08e405552ef9f09ccb48c3d720a5467bcd76",
+    "authored": 3,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend": {
+    "sha256": "c841747e8c10b0f4851d9ea246599f12b469afe4724d155dabc7ff82194a584f",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_3rd_and_west_ffa3d05.blend": {
+    "sha256": "d54faf4cd849ca0769303e12f7ad813bd6be285f69ca8b392aef47e9ede83521",
+    "authored": 0,
+    "surfaces": 1,
+    "stale": false
+  },
+  "modular/buildings/massing_alpha_kappa_lambda_88dda6c.blend": {
+    "sha256": "98ad6ec0ce67d7db084263ad4e06a2516050da412a16cf494c7778c6030ec2f4",
+    "authored": 0,
+    "surfaces": 44,
+    "stale": false
+  },
+  "modular/buildings/massing_animal_holding_facility_4733f46.blend": {
+    "sha256": "d18fdaea451e218c3048bf480000ea83d7d1f31885c0904c04f371f912a8f608",
+    "authored": 0,
+    "surfaces": 13,
+    "stale": false
+  },
+  "modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend": {
+    "sha256": "dd6bd45e7e45c3474c4d7a334d3d9f43bfb5d3ebbc015e45a53e925f15088f5e",
+    "authored": 0,
+    "surfaces": 139,
+    "stale": false
+  },
+  "modular/buildings/massing_crosswalk_commons_7c01ecd.blend": {
+    "sha256": "28856bb75d6a3314e7ceacde3b54891782778ffe93a4c63ce0bf160bb03a9996",
+    "authored": 0,
+    "surfaces": 52,
+    "stale": false
+  },
+  "modular/buildings/massing_earhart_hall_0f14209.blend": {
+    "sha256": "98d0fe6e52a062db8b3e2aaaad3f35a01b8ff9471546828af474aeabd095ecda",
+    "authored": 0,
+    "surfaces": 7,
+    "stale": false
+  },
+  "modular/buildings/massing_family_express_a07e1fb.blend": {
+    "sha256": "d994188d6075ded2ddd3b4cb3380138b9edbfd8ac3d9d997d257b67336227606",
+    "authored": 0,
+    "surfaces": 21,
+    "stale": false
+  },
+  "modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend": {
+    "sha256": "bb1e07f76502bf5f80f202546421fff9b954978048ee8d74d9e0c1d7216e0294",
+    "authored": 0,
+    "surfaces": 32,
+    "stale": false
+  },
+  "modular/buildings/massing_gemini_cooperative_fid825.blend": {
+    "sha256": "12aa4660c85ee8c9c719dd58701a2d72f3fb70eec28b89c0d80f27f813719b52",
+    "authored": 0,
+    "surfaces": 45,
+    "stale": false
+  },
+  "modular/buildings/massing_hillenbrand_hall_a71e418.blend": {
+    "sha256": "08858f91fb51560044f8e85db9f58a8d0032e58bd06e36bef02983671def2fcd",
+    "authored": 0,
+    "surfaces": 231,
+    "stale": false
+  },
+  "modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend": {
+    "sha256": "d0fcada9c416dc5ff872aa22aea3f22d6186ab87783e4e55a3f0a4573bbcde66",
+    "authored": 0,
+    "surfaces": 139,
+    "stale": false
+  },
+  "modular/buildings/massing_honors_college_and_residences_south_c663781.blend": {
+    "sha256": "efd7bf531b945b0391a8ea2bbd6aabdf88bd3f1fb65330a0679d5e41f665aab5",
+    "authored": 0,
+    "surfaces": 1,
+    "stale": false
+  },
+  "modular/buildings/massing_horizon_bank_debc8f2.blend": {
+    "sha256": "cd31f0c8f9ca8c466abcefbcdca3d6d31d377412675c2008731e4131e46e491c",
+    "authored": 0,
+    "surfaces": 20,
+    "stale": false
+  },
+  "modular/buildings/massing_house_1089876362_14ecd2c.blend": {
+    "sha256": "172bc7431fbd6016a8682f9e26d7ca9df5bd390a0f80a620f858892b9c601fb7",
+    "authored": 0,
+    "surfaces": 7,
+    "stale": false
+  },
+  "modular/buildings/massing_house_301836568_0fbca0e.blend": {
+    "sha256": "ef87c9ee455ea4ea4e143497ceecf1f130c80cd28423328e7b8583c7b413b599",
+    "authored": 1,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_house_301840865_cbf7de2.blend": {
+    "sha256": "3621a9894a2f36c23d28bc9a5af3f49b5c3e0013dffa224a9871bd987ff26d12",
+    "authored": 93,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_house_301840870_c45a5f4.blend": {
+    "sha256": "7ece32773900d8cb4482934fb8ea9a11587fabfb7f6a9782aca04ecdbf7b05d5",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_house_301840871_5d1bc06.blend": {
+    "sha256": "55c74664fd9b2f6af1c1e891691562a3c90d4d36395e410c3bb938c8330601ab",
+    "authored": 0,
+    "surfaces": 29,
+    "stale": false
+  },
+  "modular/buildings/massing_house_301840872_582df9d.blend": {
+    "sha256": "9588c726dc8c20fb768dd6258a7a38ead58afda4464e8ec71e467f13a53120a9",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_house_301841249_f827941.blend": {
+    "sha256": "b4e9d25cb63eb0e841c50bbaa3b568af44bee6fc5d08d5eb9a7256b1c0a9139e",
+    "authored": 2,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_house_301841250_d63b09a.blend": {
+    "sha256": "60e52f32da4a56a9128ee8d74655214eeb90aafba97a19808624b14ebb108e50",
+    "authored": 2,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_house_301841251_8a9a05b.blend": {
+    "sha256": "d11f42a8ad2f49ff9a28b618f1b08c9b82e8962c1c131d0999855f7f5b8b0a63",
+    "authored": 0,
+    "surfaces": 8,
+    "stale": false
+  },
+  "modular/buildings/massing_house_301841252_e4f8f05.blend": {
+    "sha256": "c5613d87e78c417398cd65cfec87a4a496226634dd612f74c9a36181080f1512",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_house_301841254_29ab02d.blend": {
+    "sha256": "1c2966b0972fb44d8cd142978e813570f7c3fd83817cd3abd27b0eff0e8209a2",
+    "authored": 0,
+    "surfaces": 14,
+    "stale": false
+  },
+  "modular/buildings/massing_house_301841256_1cc7641.blend": {
+    "sha256": "d466e8662f308261343a87ce862cdd99b2513b71dad6463e4dc336e1c043134a",
+    "authored": 0,
+    "surfaces": 19,
+    "stale": false
+  },
+  "modular/buildings/massing_house_301841328_39f169f.blend": {
+    "sha256": "308e9193be8768dc67c227b241c514aa5fe0e542ee5f2ea054e13057ae103825",
+    "authored": 0,
+    "surfaces": 24,
+    "stale": false
+  },
+  "modular/buildings/massing_house_301841330_f58ae87.blend": {
+    "sha256": "a0f247d16f3ac16a29702587f0349d3aeba5cde4b03085b45410c22bb392b100",
+    "authored": 0,
+    "surfaces": 10,
+    "stale": false
+  },
+  "modular/buildings/massing_house_301841332_9b3bd1f.blend": {
+    "sha256": "17d02d22c622443f2f067a44f744d170622b36bde0647bc038561c472798f0eb",
+    "authored": 0,
+    "surfaces": 92,
+    "stale": false
+  },
+  "modular/buildings/massing_house_301841601_7ae6159.blend": {
+    "sha256": "8a154183fc810ae5f470c731bc17c7ae89ae2866318565c8f3ce8c29610ad52f",
+    "authored": 0,
+    "surfaces": 16,
+    "stale": false
+  },
+  "modular/buildings/massing_house_301841603_654031c.blend": {
+    "sha256": "2b1501419016eba0f24e5d502a51339fed2d2802ed37e2f267f0e6502b7225c3",
+    "authored": 0,
+    "surfaces": 56,
+    "stale": false
+  },
+  "modular/buildings/massing_house_301841608_d56a4c4.blend": {
+    "sha256": "ffcee6f674a36be9f1720c0ef33aa0ed96d9ff1b00c9958cf35a7f853e4ad643",
+    "authored": 0,
+    "surfaces": 46,
+    "stale": false
+  },
+  "modular/buildings/massing_house_301841609_c6c9ac4.blend": {
+    "sha256": "f329d1b9a9c53fb4fc475f0a99e59755f8c183e19040523641fded9d1730a29a",
+    "authored": 0,
+    "surfaces": 110,
+    "stale": false
+  },
+  "modular/buildings/massing_hull_all_american_marching_band_complex_665bcb7.blend": {
+    "sha256": "929215abcd8c7b3a5185b71e969dce2dea091fe8326a78f5a9ed88f9e9da478d",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend": {
+    "sha256": "9b2278d4687efebab3ff0bc728eb2aeeba8d37e9eee85f4f9c1829db0b5ac947",
+    "authored": 0,
+    "surfaces": 38,
+    "stale": false
+  },
+  "modular/buildings/massing_joyful_journeys_abaf5c3.blend": {
+    "sha256": "0fabc2a7f26f94d84348ad86d40432bc7c36b639b5e3865a1beb80251f519747",
+    "authored": 0,
+    "surfaces": 5,
+    "stale": false
+  },
+  "modular/buildings/massing_kappa_sigma_c1b36ec.blend": {
+    "sha256": "b7fee44bed2447f5550ff5f892dccf10ee4a2b04803003fd7bd379ea8e117487",
+    "authored": 0,
+    "surfaces": 14,
+    "stale": false
+  },
+  "modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend": {
+    "sha256": "d8b4219c2fc4ed771e2c2ded11f60d11eab33a65e451f917635708f9c32de12f",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_mann_hall_2b4ebda.blend": {
+    "sha256": "9a5bedc3d4af9ced4a225e81761b5904a4353e2cfcd77f903da34fb910bf4a16",
+    "authored": 4,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_marwood_cooperative_fid827.blend": {
+    "sha256": "18a8b66470ec81a11faa7b3477c6ff2e4529dca102ba2a366a223db553927a27",
+    "authored": 0,
+    "surfaces": 14,
+    "stale": false
+  },
+  "modular/buildings/massing_matthews_hall_mthw_9326885.blend": {
+    "sha256": "2f294bec3fbb1f2cbc899fc73ad38cbfd33645b6f1057c1364dd54eb73e999c0",
+    "authored": 223,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend": {
+    "sha256": "a58f2185dda82ccd6cb5e6e9417e57cf2090abd788f13dc6c0b1a2090dde0ec7",
+    "authored": 0,
+    "surfaces": 10,
+    "stale": false
+  },
+  "modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend": {
+    "sha256": "b8fec9cbe8bf5821308ba37e78a6e5faee98e2bab9b3320ec18b6e83ed360191",
+    "authored": 120,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_phi_kappa_tau_139b9d7.blend": {
+    "sha256": "498aca3b5a57e339946a665c61072eee1bd7ff9c7f1d83150a0f62808874c4f5",
+    "authored": 0,
+    "surfaces": 14,
+    "stale": false
+  },
+  "modular/buildings/massing_provenance_apartments_005_960f6b0.blend": {
+    "sha256": "a580a1638ca87a81960db9f261de6ed8ef6a4fa01f61c33adb104caafb291f90",
+    "authored": 0,
+    "surfaces": 27,
+    "stale": false
+  },
+  "modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend": {
+    "sha256": "85e52df38152969aefceb5f59803c85f8f8052ab969c66a23166baf14dace944",
+    "authored": 0,
+    "surfaces": 56,
+    "stale": false
+  },
+  "modular/buildings/massing_purdue_fire_department_520430b.blend": {
+    "sha256": "8414c8f443cdc7cac0f996379d13e5fb3c9b9b1676d62e2a828a684863c7635c",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/massing_purdue_football_performance_complex_f106c29.blend": {
+    "sha256": "9367f38d7cbfcc04a4b8ee4d616ff438645d0195aee300738dd8a082b9d4ccc7",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend": {
+    "sha256": "d139d58b5c55f44e71a083b48cd4c58227093a31679cc427d356616969fedbf2",
+    "authored": 10,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_purdue_lutheran_ministry_5425b3c.blend": {
+    "sha256": "997d2de763d47a78f4d70dc2205fbade35dd346cc6a1da1cc4aa7b2d3c1d3f95",
+    "authored": 0,
+    "surfaces": 12,
+    "stale": false
+  },
+  "modular/buildings/massing_purdue_police_department_19f467e.blend": {
+    "sha256": "8ae66cfbac6c3d210b92a83cc5d040550881328b545a1fc875a7e525e365d6f8",
+    "authored": 4,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_purdue_village_administration_building_3faae6c.blend": {
+    "sha256": "484ce5e4f33f46655467917aef6a18441cc6e6118d77972ef8d55d7fb1d3d5db",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend": {
+    "sha256": "2276b8842df23c5f796db69009a4add173c4d7b8c872d18fc7b1cc959ce7b226",
+    "authored": 9,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_riverside_covenannt_church_3a60684.blend": {
+    "sha256": "24b484a22ba2d5df3f6b72e6c57ff9d578abe6ba5cd3bb8eeb25a0f91d5a61d0",
+    "authored": 0,
+    "surfaces": 39,
+    "stale": false
+  },
+  "modular/buildings/massing_shreve_hall_06d270a.blend": {
+    "sha256": "1cd5fb807a9f2c457c73c194dea6f3f3d2b37202abf079a7aa27854095e03ba9",
+    "authored": 0,
+    "surfaces": 222,
+    "stale": false
+  },
+  "modular/buildings/massing_smith_hall_4c2018f.blend": {
+    "sha256": "7ff5455ca25d7aaa3dbfc21e4ca03c0e0e710bf7ee2859fea29eff2b42fb1148",
+    "authored": 213,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451.blend": {
+    "sha256": "f3e2124a7a0a9563ad111c0879820fa253a541d48ca66c4d3118285cfa459910",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_the_moosehead_lounge_f81529e.blend": {
+    "sha256": "0ae272274e3314de454deedef695fc3d7b3f61b23e2e5bb59a42ef2845504beb",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_the_pete_dye_clubhouse_a3a9641.blend": {
+    "sha256": "a233b6ed389450d1f3dad059c63209b9f33938dcb6309b6f48ac855c00690bbe",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/massing_triangle_fraternity_8477ad9.blend": {
+    "sha256": "331676ee470d0300d231d9a2dfb2f0779005a55534047be94801b86dd2a66d62",
+    "authored": 4,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_turf_recreation_exercise_center_9622f45.blend": {
+    "sha256": "bbc979bfc245c6ae6ad45921f92890084e7e32604ca252bff563255e7213a9c3",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/massing_twin_pines_cooperative_8f606f9.blend": {
+    "sha256": "f2edde379ca704ec9e66eabd89dacba8004339ef415c42040bad971dc4f184aa",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_union_club_hotel_0d22460.blend": {
+    "sha256": "5e1cfbc254d8083978f5bd14e4fef27d4d882cb2bb3459d29829ab8aef7d0549",
+    "authored": 186,
+    "surfaces": 31,
+    "stale": false
+  },
+  "modular/buildings/massing_university_book_store_717bf2c.blend": {
+    "sha256": "2a5685b8603247a6fc9d5b7cf6425572f62fc8c92bc6211c084d6369af172531",
+    "authored": 5,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/massing_university_church_84b2a1b.blend": {
+    "sha256": "2d6dd3ade9d01f7c0ce8233ff30ffb66e3921813cdc16cc17975e50b7c0b797d",
+    "authored": 273,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend": {
+    "sha256": "d39d3d91f606dcaa871b97e306aacb693c3c462f0a1b3ed2fac4e2b48a182bc0",
+    "authored": 5,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_village_bottle_shoppe_6a17e23.blend": {
+    "sha256": "cc7512471af8f80feee5728da6a61356f449828faac8cc34f2562cd88430f89a",
+    "authored": 0,
+    "surfaces": 1,
+    "stale": false
+  },
+  "modular/buildings/massing_von_s_d207e41.blend": {
+    "sha256": "21edd488b116eab593ac22ae426fadaa9a3a75497108f1029386931a3f2ef54d",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/massing_west_lafayette_intermediate_school_d72f0fa.blend": {
+    "sha256": "bbc5175973bda864bbb294971cccd7a6408cfd2b84677732e5a42285e6604cb7",
+    "authored": 0,
+    "surfaces": 34,
+    "stale": false
+  },
+  "modular/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend": {
+    "sha256": "1e89a79b1268a9690339ef9354edc099ac7d8839c24555e2266eb0b3bed588c4",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/massing_whistler_hall_6f6bf8d.blend": {
+    "sha256": "5f9efa1e346d5853906d295f1b310624fe825231e40968f2fe59c4a2a49bc7d8",
+    "authored": 0,
+    "surfaces": 102,
+    "stale": false
+  },
+  "modular/buildings/massing_windsor_halls_80aeb51.blend": {
+    "sha256": "0f69d2c98e3e8f85a464f9a776047222607abb20f202bf7d254e473f41a4f6d5",
+    "authored": 0,
+    "surfaces": 90,
+    "stale": false
+  },
+  "modular/buildings/massing_yue_kong_pao_hall_a3cb766.blend": {
+    "sha256": "bc97ebbaa8c7953bcfa9e58b2d05e964c56bb47d503069db741a6e0864a30b40",
+    "authored": 17,
+    "surfaces": 409,
+    "stale": false
+  },
+  "modular/buildings/materials_science_and_electrical_engineering_msee.blend": {
+    "sha256": "a51e1693b37293c881e8642f94d4f4412832a718cb1f0b953923cb5f6dc694c7",
+    "authored": 126,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/math_sciences.blend": {
+    "sha256": "8e162052be4e88b155f4cf32d7f042b3f8b70c635be08fcfeaddc91643951ac5",
+    "authored": 0,
+    "surfaces": 218,
+    "stale": false
+  },
+  "modular/buildings/mccutcheon_hall.blend": {
+    "sha256": "a42a30d71af21f6527db0615ec4add058b7867e4605e45a37c88346ac8326fd2",
+    "authored": 0,
+    "surfaces": 16,
+    "stale": false
+  },
+  "modular/buildings/mcdonald_s_ab77b70.blend": {
+    "sha256": "39de50bdd0aabace3087e688a30c979fcc5d88d4b18f44b49495fca535d22670",
+    "authored": 0,
+    "surfaces": 1,
+    "stale": false
+  },
+  "modular/buildings/mechanical_engineering.blend": {
+    "sha256": "d6188e71b0992277bcc1291b4810f93c625bb46819946b5f61d48197bacea598",
+    "authored": 0,
+    "surfaces": 1195,
+    "stale": false
+  },
+  "modular/buildings/meredith_hall_4bb4188.blend": {
+    "sha256": "e63f847f3f45cdd6dcf3a8b137f362b3a56f36f652f23e890bad6872e768b91c",
+    "authored": 0,
+    "surfaces": 512,
+    "stale": false
+  },
+  "modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend": {
+    "sha256": "d520d881bd41362de24039f6cd81069981872110c2772d33f7f14f1f9e66c5c0",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/national_soil_erosion_laboratory.blend": {
+    "sha256": "2cc2ddc114e4de12bd0d4c40362bfe44bb939911767e6e33f414a2f67699672e",
+    "authored": 5,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/native_american_educational_and_cultural_center_nacc.blend": {
+    "sha256": "7bf314e1d359b0796682d29f6ad089c5bcba62ae998e19af9bec685e086bfd4f",
+    "authored": 0,
+    "surfaces": 23,
+    "stale": false
+  },
+  "modular/buildings/neil_armstrong_hall.blend": {
+    "sha256": "0981b3ac7934697b5b3d4178512548b1f68b35e5f93def3ce3e2d88475d5974f",
+    "authored": 3,
+    "surfaces": 1207,
+    "stale": false
+  },
+  "modular/buildings/niswonger_aviation_tech.blend": {
+    "sha256": "0a92afcb151c8c47a9d5cf95927f776a8246ace4b34f037740c6173688686a1b",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/northwest_chiller_plant.blend": {
+    "sha256": "8233742395e05a08963b2a1ab6c1d57b11b29e55aa0efb28e4f87d66569b13dd",
+    "authored": 0,
+    "surfaces": 1,
+    "stale": false
+  },
+  "modular/buildings/owen_hall.blend": {
+    "sha256": "fec734e61fe9cbce84376f982dbcfbf4d9492537c5b8631c90456ef5700b081d",
+    "authored": 0,
+    "surfaces": 792,
+    "stale": false
+  },
+  "modular/buildings/peirce_hall.blend": {
+    "sha256": "1763d8579a1e7826917a2b6a64aec2bc5ee51cfe6d543ee293e49a63b98bcfa9",
+    "authored": 2,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/phi_delta_theta_258cddd.blend": {
+    "sha256": "f8a334ac2214600e2ed84e41cb5a3475d089079b2fcb7512d85b88033dfaf569",
+    "authored": 4,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/phi_kappa_psi_fid856.blend": {
+    "sha256": "3b0587d228503efdbf307832879c401865a8d3723de206ed929471640f3f2815",
+    "authored": 0,
+    "surfaces": 81,
+    "stale": false
+  },
+  "modular/buildings/phi_kappa_sigma_fid829.blend": {
+    "sha256": "acf745d9fe59dce2e296eef91348e841661acc10c0cb17d740f2f43a9f9bfcbf",
+    "authored": 0,
+    "surfaces": 56,
+    "stale": false
+  },
+  "modular/buildings/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend": {
+    "sha256": "9c2f46535c64b324976f82bf8602ab0176250c75519cc614147c3fa289e5f13c",
+    "authored": 112,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/physics_building_phys_3bf42f3.blend": {
+    "sha256": "80f7301ec7c8c91bced31922f91ef05cd9734bd7c064179eae2c078459c55506",
+    "authored": 0,
+    "surfaces": 555,
+    "stale": false
+  },
+  "modular/buildings/pi_kappa_phi_50e4645.blend": {
+    "sha256": "977670a82e7082f1b7c1e79089109373b502cd4326b2d770b74e000f4e1ae867",
+    "authored": 72,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/potter_engineering.blend": {
+    "sha256": "40252371158681260567f8b7ad8d6a4230a3c50a8af9de20d21d341dccbdb3e2",
+    "authored": 0,
+    "surfaces": 88,
+    "stale": false
+  },
+  "modular/buildings/psychological_sciences.blend": {
+    "sha256": "dbff957d37c0743c192dbcff87ebebf0000eee8948a58796025adb769629ccf6",
+    "authored": 19,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/purdue_adm_agricultural_innovation_center.blend": {
+    "sha256": "bd3cec49c32f7e57b241ed595a6127b5caac828371dd12e1d051a9721602ac51",
+    "authored": 0,
+    "surfaces": 72,
+    "stale": false
+  },
+  "modular/buildings/purdue_baseball_clubhouse.blend": {
+    "sha256": "93f84828eba36786aa83a0895f35d4b43868dfab5654d4a29464ef62f261630f",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/purdue_brunner_equine_hospital.blend": {
+    "sha256": "799922dec10e74fdb1917a8e20634cd846cf5c31978b15d3af57c4081a590824",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/purdue_brunner_small_animal_hospital.blend": {
+    "sha256": "b0f151bcdb46f04ae2a3104c33ef5904f2786af3b0183dfb1f83055266870959",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/purdue_crew_boathouse.blend": {
+    "sha256": "441581ae3fdf5a26f4abd4132e1af9d894f1cbab26174b4f1db451221405bd02",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/purdue_drug_discovery_facility_fc72a4a.blend": {
+    "sha256": "a76f465de491d8688e1fd20a211e7af14c994d552a730f27baea55fea19c591a",
+    "authored": 1,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/purdue_memorial_union.blend": {
+    "sha256": "7e58bc76059c702c66808632f6fec9d1021cd913be496cdd36424a4addc97325",
+    "authored": 4,
+    "surfaces": 85,
+    "stale": false
+  },
+  "modular/buildings/purdue_softball_clubhouse.blend": {
+    "sha256": "b13d3842a065f0cd2c4f5862b7bd07c03bc3760234cc0efe0d100b714263b3e4",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/purdue_transportation_service_wash.blend": {
+    "sha256": "5bc3d94867d0dcffd71c59bcb4cef5203ff6099380e9b8c5df4b4787fccc6711",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/purdue_university_daniel_turf_center_e69b7da.blend": {
+    "sha256": "d2e9a15236ea2b16f02ec8ac64ee8433ad4964fc88f84e3dc7eb2405acb5e9a0",
+    "authored": 0,
+    "surfaces": 81,
+    "stale": false
+  },
+  "modular/buildings/purdue_well_house_9.blend": {
+    "sha256": "340e394bd509f206939529940a87efc0b5e80ff2ebf0332207f70968cd7438b0",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/rawls_hall.blend": {
+    "sha256": "dc8ca841237c6061555fe0bbdc58d21a0f85ccd769533a1f68689ce32043180d",
+    "authored": 0,
+    "surfaces": 155,
+    "stale": false
+  },
+  "modular/buildings/ray_w_herrick_laboratories.blend": {
+    "sha256": "e29e8ca980c7576ecd24b13b0f39f611830a1cac1d4b05e9abd98e79b9996895",
+    "authored": 4,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/redeemer_lutheran_church_2e5ce2f.blend": {
+    "sha256": "1e6d602efffcf818c9ae87fa31acad48f14c7a40db8dfa0f26b3b275d2641c97",
+    "authored": 0,
+    "surfaces": 43,
+    "stale": false
+  },
+  "modular/buildings/ross_ade.blend": {
+    "sha256": "4704559d5ac509b18fcecb11482558110641c9dd9a2c686ccfc0941ae6a9b84b",
+    "authored": 0,
+    "surfaces": 774,
+    "stale": false
+  },
+  "modular/buildings/samara_f6b8e61.blend": {
+    "sha256": "3cc2b7c69b5cc5b1e8c275cd7be55f8452815219009518f1ef542d71dae23a82",
+    "authored": 0,
+    "surfaces": 3,
+    "stale": false
+  },
+  "modular/buildings/schleman_hall_schm_ad4b05b.blend": {
+    "sha256": "ac65b922c1b1b76128eb91427b341b9068f697bbfcdb301c045906ab2ffd81ba",
+    "authored": 19,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/shealy_frances_m_residence_hall_a210e50.blend": {
+    "sha256": "f4d537db68a0c5f9ba9b3daed7510183bbaaa5a5dd642bd6ef11b0b94d515f8b",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/shoemaker_cooperative_2159ea4.blend": {
+    "sha256": "cbae289d091c5b60ec40729c26ebc0631e6c51cd52b384d72d9441b4fbb04b96",
+    "authored": 0,
+    "surfaces": 13,
+    "stale": false
+  },
+  "modular/buildings/sigma_alpha_epsilon_fid849.blend": {
+    "sha256": "aab2c1f7d8cf995994fba7a4994b036d0ee4d4d991fb26fbcf7369c380e654de",
+    "authored": 0,
+    "surfaces": 44,
+    "stale": false
+  },
+  "modular/buildings/sigma_chi_fid828.blend": {
+    "sha256": "61821294d9118f21dd6f862e7b23a6c29fdfa311000055770ace345a6504faba",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/slayter_center_for_performing_arts_f45259b.blend": {
+    "sha256": "46aafc67c1bd918587149727cf158e25da3871b8deaa14648e27efb44222c9c5",
+    "authored": 88,
+    "surfaces": 12,
+    "stale": false
+  },
+  "modular/buildings/smalley_center_1902608.blend": {
+    "sha256": "f78d3440ce44349d7f838341fc09db148f9ea87c5c0e2dac0fceb01e981a7d29",
+    "authored": 0,
+    "surfaces": 136,
+    "stale": false
+  },
+  "modular/buildings/south_hall.blend": {
+    "sha256": "7b552e958a583c60f2fa6365b44a412c8684fc19c54857249c86e4991ddde74c",
+    "authored": 0,
+    "surfaces": 85,
+    "stale": false
+  },
+  "modular/buildings/st_thomas_aquinas_5535390.blend": {
+    "sha256": "751e8578e16f4661084cd1eb8c8cf9e262583b24a38fece443b4d09749f64d9a",
+    "authored": 1,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/stanley_coulter_hall.blend": {
+    "sha256": "ad6c53efe074f17c8c40eb7eccafc5ac04f767a717a2c22cf49788e78a269d30",
+    "authored": 0,
+    "surfaces": 472,
+    "stale": false
+  },
+  "modular/buildings/stewart_center.blend": {
+    "sha256": "8d4f3b87f73046d0cf8eb634748f52b9360818809178f1dfb73f75708d6c1c81",
+    "authored": 4,
+    "surfaces": 1547,
+    "stale": false
+  },
+  "modular/buildings/stone_hall_ston_d3f479a.blend": {
+    "sha256": "9ed912746d17ffae7d221c0bd6b223196476fa263c5818d91cd699331d21d228",
+    "authored": 9,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/student_health_center_push_1200c3b.blend": {
+    "sha256": "9cfc91b9d29a3ac83fdad86b6528e5b0f36365b754819faadcd287897a188542",
+    "authored": 15,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/tarkington_hall.blend": {
+    "sha256": "54f4691bedd30f2ed6301666e116e44560b6f526b2406a6acd09db6f3adc647e",
+    "authored": 0,
+    "surfaces": 573,
+    "stale": false
+  },
+  "modular/buildings/telecommunications_building_tel_8dfaccf.blend": {
+    "sha256": "39bb56f6fe2972164f9a40b13923ce5d09ae78d1343d1b85b284cc263c770df4",
+    "authored": 5,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/the_caretaker_s_cottage_6b24af9.blend": {
+    "sha256": "f8a93617fd99f916712644931b0f7dcc82d430ab7cddccb2575261c5f8bd84ae",
+    "authored": 0,
+    "surfaces": 1,
+    "stale": false
+  },
+  "modular/buildings/unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend": {
+    "sha256": "dccbf0b92ac4332353574cb4c04ffc78eb9eda54988b7a9ec02b82567fea90fb",
+    "authored": 0,
+    "surfaces": 122,
+    "stale": false
+  },
+  "modular/buildings/university_hall.blend": {
+    "sha256": "ad41554a5e97f65251de8139f0dc0d9df1e8377a462cb47c247774ae778e0577",
+    "authored": 8,
+    "surfaces": 189,
+    "stale": false
+  },
+  "modular/buildings/university_lutheran_church_20903f1.blend": {
+    "sha256": "1d20bba4e6b9932a30b6e62ca26cb4296e27e3c23fa8c72b9bcf3a758191f19b",
+    "authored": 0,
+    "surfaces": 5,
+    "stale": false
+  },
+  "modular/buildings/university_street_parking_garage_pgu_be81bec.blend": {
+    "sha256": "64b53c572922208b39606809ede05e63ac7feaba0e8ac74df14e9909b248d674",
+    "authored": 0,
+    "surfaces": 0,
+    "stale": false
+  },
+  "modular/buildings/utility_plant_office_facility_e219ef5.blend": {
+    "sha256": "c00568366e5d1d63f03e8f8e1172988d0cbe7ed811241f8855b4567c022bc5b8",
+    "authored": 0,
+    "surfaces": 58,
+    "stale": false
+  },
+  "modular/buildings/veterinary_medicine_isolation_facility_66d1305.blend": {
+    "sha256": "4e19a4c79166333e1317c316cbbfcdaec1643458c5eac64e9c296b88bc2b2b35",
+    "authored": 0,
+    "surfaces": 4,
+    "stale": false
+  },
+  "modular/buildings/veterinary_pathology_building_48b5a5b.blend": {
+    "sha256": "f1e39a86fe6179361b7fac44db82cfff882d5d6b85377cebc87368b76bea7e5d",
+    "authored": 30,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/walc.blend": {
+    "sha256": "777e526b3c8ccf66fede7f658604b82d81d13efbe2fb573e7afdc34ed240641d",
+    "authored": 5,
+    "surfaces": 2009,
+    "stale": false
+  },
+  "modular/buildings/wang_hall_wang_0dac5ab.blend": {
+    "sha256": "2f972661e09f1baaf5cd0546154aef977e7cca36414f9ae640424f1e8a9c9cc0",
+    "authored": 0,
+    "surfaces": 339,
+    "stale": false
+  },
+  "modular/buildings/wetherill_laboratory_of_chemistry.blend": {
+    "sha256": "744115ff56a901079f793d5ec81a0b15341d2207830398cc70a428584a363ed8",
+    "authored": 0,
+    "surfaces": 711,
+    "stale": false
+  },
+  "modular/buildings/wiley_dining_court_wdct_8a6c669.blend": {
+    "sha256": "f789a03214a25805a0bc71a7f70bb69f474eb084b04722baf1ac1f074b29de72",
+    "authored": 0,
+    "surfaces": 1,
+    "stale": false
+  },
+  "modular/buildings/wiley_hall.blend": {
+    "sha256": "46cbb0f3ba43567126b66cc2b12e2c10c1a82b1d1096facafa468baedec98d49",
+    "authored": 0,
+    "surfaces": 559,
+    "stale": false
+  },
+  "modular/buildings/winifred_parker_hall.blend": {
+    "sha256": "def68494bbc08c3e60fd2bb2c8376d34e2120ddbc30377a0a023798bc5e8ff68",
+    "authored": 0,
+    "surfaces": 125,
+    "stale": false
+  },
+  "modular/buildings/wood_street_garage_pgw_2fa056e.blend": {
+    "sha256": "95e60f78c2f0e63936202422c182dffb7e3cc84d8e2dd4165bd4dd2160c9e605",
+    "authored": 0,
+    "surfaces": 9,
+    "stale": false
+  },
+  "modular/buildings/young_hall_yong_cae1b95.blend": {
+    "sha256": "04b7fadc53b207bf2555100e377c4b075f500c9633959e42a5cae8830ea6c12e",
+    "authored": 0,
+    "surfaces": 7,
+    "stale": false
+  },
+  "modular/buildings/zeta_tau_alpha.blend": {
+    "sha256": "6cfb23f6d35bf148f4f8b10a793d40cea7c6b118382c9b0c4f100c8a964c9956",
+    "authored": 2,
+    "surfaces": 0,
+    "stale": true
+  },
+  "modular/buildings/zundo_family_dentistry.blend": {
+    "sha256": "5ea2e2b3db7ebe2aec7ee76ac4bfbea39e8adb41baf26b37407b4346bb62ca03",
+    "authored": 0,
+    "surfaces": 8,
+    "stale": false
+  }
+}

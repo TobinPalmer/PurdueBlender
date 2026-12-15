@@ -69,3 +69,14 @@ The 185 bedside shades have individual `toggle_light` IDs. Use an instance-speci
 ```sh
 blender -b --factory-startup --disable-autoexec modular/buildings/massing_union_club_hotel_0d22460.blend --python-exit-code 1 -P scripts/game/check_lamps.py
 ```
+
+## Full game readiness
+
+The main table uses the last [runtime test snapshot](readiness.json), matched to the exact Blender file. Visual grades and game readiness are independent.
+
+* **Partial** counts authored targets and matching local surface points that passed picking, reach and action tests. Surface points are prototype data on batched meshes. Counts describe the tested workspace and do not imply that local prototype files ship with the library.
+* **No targets** means the test found no authored actions or matching surface points. **Stale surfaces** means the local surface map belongs to another asset revision and was excluded.
+* **Untested** means there is no snapshot. **Retest required** means the asset changed since testing.
+* **Full** would require a verified playable build, including entry and exit, player collision, navigation between accessible rooms and levels, intended interactions, and performance in the campus scene. These standalone checks cannot award full readiness.
+
+With the local interaction prototype installed, run `node scripts/game/check_runtime.mjs > runtime.tmp` from the repository root. After success, replace `game/readiness.json` with the output and run `python3 scripts/update_readme_10_of_10.py`. The test takes an optional surface directory followed by optional building file stems for targeted checks. Only a complete run should replace the whole snapshot. A negative hash test runs even on buildings without targets. The synthetic picking tests do not verify actual sightlines, mesh collisions, audio, or a playable character.

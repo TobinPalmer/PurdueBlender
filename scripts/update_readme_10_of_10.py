@@ -342,6 +342,26 @@ def review_state(record: dict, digest: str) -> tuple[str, bool]:
     return "official", above
 
 
+def game_status(asset, digest, results):
+    record = results.get(asset)
+    if not record:
+        return "Untested"
+    if not digest or record["sha256"] != digest:
+        return "Retest required"
+    tested = record["authored"] + record["surfaces"]
+    if record["stale"]:
+        return f"Partial · {tested} tested · stale surfaces" if tested else "Stale surfaces"
+    return f"Partial · {tested} tested" if tested else "No targets"
+
+
+def game_header(start, rows):
+    title, separator = rows[:2]
+    if "Full game readiness" not in title:
+        title += " [Full game readiness](game/README.md#full-game-readiness) |"
+        separator += " --- |"
+    return [start, title, separator]
+
+
 def update_standalone_reviews(text: str, seen: set[str], counts: dict) -> str:
     """Count GIS-indexed libraries once, regardless of master linkage."""
     marker = "standalone-reviews"
@@ -349,9 +369,11 @@ def update_standalone_reviews(text: str, seen: set[str], counts: dict) -> str:
     if start not in text:
         return text
     rows = text.split(start, 1)[1].split(end, 1)[0].strip().splitlines()
-    output = [start, *rows[:2]]
+    output = game_header(start, rows)
+    results_path = ROOT / "game/readiness.json"
+    readiness = json.loads(results_path.read_bytes()) if results_path.exists() else {}
     for row in rows[2:]:
-        gis, cell, owner, overlap, _ = (s.strip() for s in row.strip("|").split("|"))
+        gis, cell, owner, overlap, _, *extra = (s.strip() for s in row.strip("|").split("|"))
         asset = re.search(r"\]\((modular/buildings/[^)]+\.blend)\)", cell)[1]
         if asset in seen:
             raise ValueError(f"Duplicate building {asset}")
@@ -367,7 +389,7 @@ def update_standalone_reviews(text: str, seen: set[str], counts: dict) -> str:
             label = f"{record['exterior']} ext · {record['interior']} int · {status}"
         else:
             label = "Stale · review required" if status == "stale" else "Incomplete · views and gaps"
-        output.append(f"| {gis} | {cell} | {owner} | {overlap} | [{label}]({folder.as_posix()}/README.md) |")
+        output.append(f"| {gis} | {cell} | {owner} | {overlap} | [{label}]({folder.as_posix()}/README.md) | {game_status(asset, digest, readiness)} |")
         for group in (owner, "All buildings"):
             totals = counts.setdefault(group, [0, 0, 0])
             totals[0] += 1
@@ -381,11 +403,13 @@ def update_photo_progress(text: str, git_files: set[str], git_dirs: set[str]) ->
     name = "building-upgrades-table"
     start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
     rows = text.split(start, 1)[1].split(end, 1)[0].strip().splitlines()
-    output = [start, *rows[:2]]
+    output = game_header(start, rows)
+    results_path = ROOT / "game/readiness.json"
+    readiness = json.loads(results_path.read_bytes()) if results_path.exists() else {}
     counts = {}
     seen = set()
     for row in rows[2:]:
-        rank, cell, owner, _ = (s.strip() for s in row.strip("|").split("|"))
+        rank, cell, owner, _, *extra = (s.strip() for s in row.strip("|").split("|"))
         cell = _resolve_renamed_massing_links(cell, git_files, git_dirs)
         asset = re.search(r"\]\((modular/buildings/[^)]+\.blend)\)", cell)[1]
         if asset in seen:
@@ -394,9 +418,9 @@ def update_photo_progress(text: str, git_files: set[str], git_dirs: set[str]) ->
         record = records.get(asset)
         label = "Pending photographic review"
         above = graded = False
+        path = ROOT / asset
+        digest = asset_hash(path) if path.is_file() else ""
         if record:
-            path = ROOT / asset
-            digest = asset_hash(path) if path.is_file() else ""
             status, above = review_state(record, digest)
             graded = status in ("official", "verified")
             link = record.get("report", f"audit/campus_photo_review/README.md#rank-{record['rank']}")
@@ -407,7 +431,7 @@ def update_photo_progress(text: str, git_files: set[str], git_dirs: set[str]) ->
                 label = f"[{ext}/10 ext · {interior}/10 int]({link}) · {status}"
                 if status == "verified":
                     label += f" · [Review]({record['review']})"
-        output.append(f"| {rank} | {cell} | {owner} | {label} |")
+        output.append(f"| {rank} | {cell} | {owner} | {label} | {game_status(asset, digest, readiness)} |")
         for group in (owner, "All buildings"):
             totals = counts.setdefault(group, [0, 0, 0])
             totals[0] += 1

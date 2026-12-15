@@ -14,6 +14,18 @@ class PhotoProgressTests(unittest.TestCase):
         self.digest = hashlib.sha256(b"BLENDER").hexdigest()
         self.entry = dict(exterior=9.1, interior=9.2, asset_sha256=self.digest)
 
+    def test_game_readiness_is_hash_bound(self):
+        status = progress.game_status
+        row = dict(sha256=self.digest, authored=2, surfaces=3, stale=False)
+        records = {"hall": row}
+        self.assertEqual(status("missing", self.digest, records), "Untested")
+        self.assertEqual(status("hall", "changed", records), "Retest required")
+        self.assertEqual(status("hall", self.digest, records), "Partial · 5 tested")
+        row.update(authored=0, surfaces=0)
+        self.assertEqual(status("hall", self.digest, records), "No targets")
+        row.update(stale=True)
+        self.assertEqual(status("hall", self.digest, records), "Stale surfaces")
+
     def test_standalone_counts_and_stale_assets(self):
         text = """<!-- standalone-reviews:start -->
 | GIS ID | Library | Owner | Overlap | Grade |

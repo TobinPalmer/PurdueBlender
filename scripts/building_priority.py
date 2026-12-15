@@ -27,13 +27,14 @@ def remaining(readme):
     rows = {}
     for line in readme.splitlines():
         fields = [x.strip() for x in line.strip('|').split('|')]
-        if len(fields) not in (4, 5) or not fields[0].isdigit():
+        if len(fields) not in (4, 5, 6) or not fields[0].isdigit():
             continue
         if '(modular/buildings/' not in fields[1]:
             continue
         key = int(fields[0])
-        grade = re.search(r'([\d.]+)(?:/10)? ext · ([\d.]+)(?:/10)? int', fields[-1])
-        if grade or 'Incomplete' in fields[-1]:
+        grade_cell = fields[4] if len(fields) == 6 or (len(fields) == 5 and fields[3].endswith("%")) else fields[3]
+        grade = re.search(r'([\d.]+)(?:/10)? ext · ([\d.]+)(?:/10)? int', grade_cell)
+        if grade or 'Incomplete' in grade_cell:
             if key in rows:
                 raise ValueError(f'Duplicate building {key}')
             rows[key] = (fields[1].split('](')[0].lstrip('['),
