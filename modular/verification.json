@@ -29,42 +29,42 @@
       "file": "site/roads/roads_mitch_daniels_state.blend",
       "collection": "Roads_Mitch_Daniels_State",
       "group_collection": "Site_01_Roads_Corridors",
-      "sha256": "83acf9620db1e22bb56cafd6ff34a76a82f395094932774f32b101249536b96d"
+      "sha256": "19384d5b4032ef8e55294860b33a6e17613fca9f94ffeb7afd49451b193b734d"
     },
     {
       "module_id": "roads_central_ns",
       "file": "site/roads/roads_central_ns.blend",
       "collection": "Roads_Central_NS",
       "group_collection": "Site_01_Roads_Corridors",
-      "sha256": "98335f997ba497e1257f0072247a0390af8112e613fc0ccced5896423a73dd25"
+      "sha256": "dc2ac30e1e97c26dde2b5d634ace9f2e61c9da35b12d634a20df6bfd992de5d7"
     },
     {
       "module_id": "roads_stadium_northwestern",
       "file": "site/roads/roads_stadium_northwestern.blend",
       "collection": "Roads_Stadium_Northwestern",
       "group_collection": "Site_01_Roads_Corridors",
-      "sha256": "a1b8b7152e60dd6cfa46c92e9b5b9f75f60c701f885729799625068cc59c01f0"
+      "sha256": "b4cc448046d44bf3e044abcddb027525b2b1ba100fa19d002d13434ecab0d56c"
     },
     {
       "module_id": "roads_west_south",
       "file": "site/roads/roads_west_south.blend",
       "collection": "Roads_West_South",
       "group_collection": "Site_01_Roads_Corridors",
-      "sha256": "08a40351b9fb559dc5a09e0906bd63add70d8cc6e8f139d0f01158b356b4b1ff"
+      "sha256": "678427eb7352a3df5e80f98c38b3951904f84e480cff09f64c011a8e3ff2fe78"
     },
     {
       "module_id": "roads_parking_service",
       "file": "site/roads/roads_parking_service.blend",
       "collection": "Roads_Parking_Service",
       "group_collection": "Site_01_Roads_Corridors",
-      "sha256": "c234923cf26c47824ee609f3abd64fdefc9a397f28de3e63999e32444e0d6c0f"
+      "sha256": "f2678b2e58da83f47eccbc68f410642ae639022e0fa41d64a5c644126ddd5f8d"
     },
     {
       "module_id": "precinct_centennial_walc",
       "file": "site/precincts/precinct_centennial_walc.blend",
       "collection": "Precinct_Centennial_WALC",
       "group_collection": "Site_02_Campus_Precincts",
-      "sha256": "c9c271fcd67f32acdcbfbed9fbe7c56f60913e39a8f118e91f4b6cc33cfd847a"
+      "sha256": "20e761aa8eda85d8209b542b8940cadec26d228313bac2a34e0705e9ab655643"
     },
     {
       "module_id": "precinct_engineering_mall",
@@ -78,42 +78,42 @@
       "file": "site/precincts/precinct_memorial_mall_union.blend",
       "collection": "Precinct_Memorial_Mall_Union",
       "group_collection": "Site_02_Campus_Precincts",
-      "sha256": "68f3ca6fbfd022f213a7543bbbbb3ea0282da9b43343bd40c0013d718c10b4e2"
+      "sha256": "2131e87e2307dbff7a6562995e1165b7f7f5d2a41b23c388269f14df77be8f71"
     },
     {
       "module_id": "precinct_third_street_promenade",
       "file": "site/precincts/precinct_third_street_promenade.blend",
       "collection": "Precinct_Third_Street_Promenade",
       "group_collection": "Site_02_Campus_Precincts",
-      "sha256": "2ec0c8df241f59e6f8a88c2b171e530e29586373303878053b935e97e494de74"
+      "sha256": "bec1b66241b1901eec2367128c1e635ce6854fc2cda48d7990ceb4c56e32eb45"
     },
     {
       "module_id": "precinct_north_athletics",
       "file": "site/precincts/precinct_north_athletics.blend",
       "collection": "Precinct_North_Athletics",
       "group_collection": "Site_02_Campus_Precincts",
-      "sha256": "c298111c02fa8f1faf3905ebc30c7a4bf6b6a264a8e6845c9a847851bc2b2a78"
+      "sha256": "17cc546829b7e4a84e5f93676a7c4dadb080d34a69ef2705107769f7dece0eb0"
     },
     {
       "module_id": "precinct_south_campus_ag",
       "file": "site/precincts/precinct_south_campus_ag.blend",
       "collection": "Precinct_South_Campus_Ag",
       "group_collection": "Site_02_Campus_Precincts",
-      "sha256": "5d908a20567cfebc9fdf93daf78ca21c11aacae911ff5b88b233130b8fdb93b5"
+      "sha256": "0c7355208ec10b2a0f3e21ccbcdeb0b7cf60ee7634eddc0bc12fc232accf56b4"
     },
     {
       "module_id": "precinct_west_academic_beering",
       "file": "site/precincts/precinct_west_academic_beering.blend",
       "collection": "Precinct_West_Academic_Beering",
       "group_collection": "Site_02_Campus_Precincts",
-      "sha256": "91b79b5568b18d7c47142cd0fc4f6a7dad6522565f322aa3156befb44e475570"
+      "sha256": "2e83f48d949198b5b7d02cce6b473579a97f2d77f85c8accd5a219538fe9a13d"
     },
     {
       "module_id": "precinct_west_res_corec",
       "file": "site/precincts/precinct_west_res_corec.blend",
       "collection": "Precinct_West_Res_CoRec",
       "group_collection": "Site_02_Campus_Precincts",
-      "sha256": "3c73a18bb0d9ee87744756b50ac4e33985eb81f27f1f4dfc466d9ba947ccbcf3"
+      "sha256": "197d65ee57e21269de49d5fe0de44b7c0792d7855e48e47505444aef8fe51c02"
     },
     {
       "module_id": "precinct_north_central_quads",
@@ -127,7 +127,7 @@
       "file": "site/precincts/precinct_discovery_park.blend",
       "collection": "Precinct_Discovery_Park",
       "group_collection": "Site_02_Campus_Precincts",
-      "sha256": "9afbb2d7b3354be6ea3894949ec98deaa433d7682907cf09d6dd950bbb806701"
+      "sha256": "903ddd8e06295adf6ef51bc8c430c109b07fab4eb81f03b0a1cb5a64f1ae2246"
     },
     {
       "module_id": "precinct_chauncey_riverfront",
@@ -141,7 +141,7 @@
       "file": "site/precincts/precinct_slayter_north_res.blend",
       "collection": "Precinct_Slayter_North_Res",
       "group_collection": "Site_02_Campus_Precincts",
-      "sha256": "b0003c3cabf088ac62ef100d62199a5810cbb0324bef2b79b3724b6c0856c64e"
+      "sha256": "257e095d3f0f9214a5eae7bebf304f26caf7e1855b9484fae7b4114e97fbd827"
     }
   ],
   "preserved_legacy_site_objects_count": 264,
@@ -159,5 +159,6 @@
     "clearance_exceptions": [
       "ross_ade: east embankment projects onto asphalt"
     ]
-  }
+  },
+  "site_review": "audit/site_review_2026_12_14/README.md"
 }

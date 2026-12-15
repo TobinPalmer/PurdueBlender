@@ -1,0 +1,1507 @@
+corridor,osm_way,name,samples,within_15cm,max_gap_m
+roads_mitch_daniels_state,5327052,Fowler Avenue,41,41,0.0
+roads_mitch_daniels_state,5327945,,70,70,0.0
+roads_mitch_daniels_state,5328730,,171,171,0.0
+roads_mitch_daniels_state,5328735,,37,37,0.0
+roads_mitch_daniels_state,5329355,,151,151,0.0
+roads_mitch_daniels_state,5329510,Tippecanoe Street,2,2,0.0
+roads_mitch_daniels_state,5329536,,100,100,0.0
+roads_mitch_daniels_state,5329538,,81,81,0.0
+roads_mitch_daniels_state,5329593,South Street,57,57,0.0
+roads_mitch_daniels_state,5329644,Connolly Street,187,187,0.0
+roads_mitch_daniels_state,5329787,North 3rd Street,201,201,0.0
+roads_mitch_daniels_state,5329798,,21,21,0.0
+roads_mitch_daniels_state,5329888,Pearl Street,71,71,0.0
+roads_mitch_daniels_state,5329946,Dehart Street,287,287,0.0
+roads_mitch_daniels_state,5330098,Terry Lane,74,74,0.0
+roads_mitch_daniels_state,5330171,East Leslie Avenue,196,196,0.0
+roads_mitch_daniels_state,5330180,North 4th Street,109,109,0.0
+roads_mitch_daniels_state,5330367,West Columbia Street,100,100,0.0
+roads_mitch_daniels_state,5330671,Jefferson Drive,86,86,0.0
+roads_mitch_daniels_state,5330672,Lincoln Street,147,147,0.0
+roads_mitch_daniels_state,5330698,Crum Court,33,33,0.0
+roads_mitch_daniels_state,5330934,Catherwood Drive,90,90,0.0
+roads_mitch_daniels_state,5330966,East Columbia Street,64,64,0.0
+roads_mitch_daniels_state,5330969,Maple Street,169,169,0.0
+roads_mitch_daniels_state,5330991,,55,55,0.0
+roads_mitch_daniels_state,5331075,Union Street,87,87,0.0
+roads_mitch_daniels_state,5331429,Wiley Drive,58,58,0.0
+roads_mitch_daniels_state,5331491,Oak Lane,31,31,0.0
+roads_mitch_daniels_state,5331569,South Street,74,74,0.0
+roads_mitch_daniels_state,5331833,South Street,52,52,0.0
+roads_mitch_daniels_state,5331834,Union Street,30,30,0.0
+roads_mitch_daniels_state,5332017,Catherwood Court,42,42,0.0
+roads_mitch_daniels_state,5332081,Quincy Street,189,189,0.03
+roads_mitch_daniels_state,5332449,East Sunset Lane,124,124,0.0
+roads_mitch_daniels_state,5332643,Wall Street,79,79,0.0
+roads_mitch_daniels_state,5332650,Wiggins Street,51,51,0.0
+roads_mitch_daniels_state,5332690,Rose Street,405,404,0.43
+roads_mitch_daniels_state,5333117,Roebuck Drive,53,53,0.0
+roads_mitch_daniels_state,5333197,Park Lane,114,114,0.0
+roads_mitch_daniels_state,5333198,Park Lane,34,34,0.0
+roads_mitch_daniels_state,5333265,Smiley Street,105,105,0.0
+roads_mitch_daniels_state,5333305,Rusk Street,24,24,0.0
+roads_mitch_daniels_state,5333323,Kingston Drive,192,192,0.0
+roads_mitch_daniels_state,5333400,West Sunset Lane,200,200,0.0
+roads_mitch_daniels_state,5333464,Robinson Street,154,154,0.0
+roads_mitch_daniels_state,5333609,Lawn Avenue,95,95,0.0
+roads_mitch_daniels_state,5334243,North Street,102,102,0.0
+roads_mitch_daniels_state,5334628,South River Road,32,32,0.0
+roads_mitch_daniels_state,5334844,Forest Hill Drive,229,229,0.0
+roads_mitch_daniels_state,5334847,Sunset Court,62,62,0.0
+roads_mitch_daniels_state,5335139,Riverton Drive,83,83,0.0
+roads_mitch_daniels_state,5335295,East Oak Street,117,117,0.0
+roads_mitch_daniels_state,5335309,Happy Hollow Road,119,119,0.0
+roads_mitch_daniels_state,5335468,West Oak Street,96,96,0.0
+roads_mitch_daniels_state,5335606,Schilling Street,87,87,0.0
+roads_mitch_daniels_state,52040055,,182,178,2.27
+roads_mitch_daniels_state,52040059,North River Road,33,33,0.0
+roads_mitch_daniels_state,52040061,Union Street,10,10,0.0
+roads_mitch_daniels_state,74495138,Columbia Street,178,178,0.0
+roads_mitch_daniels_state,74495140,South Street,185,185,0.0
+roads_mitch_daniels_state,74495141,South Street,25,25,0.0
+roads_mitch_daniels_state,74497409,,51,51,0.0
+roads_mitch_daniels_state,74497411,,75,75,0.0
+roads_mitch_daniels_state,74497414,Canal Road,25,25,0.0
+roads_mitch_daniels_state,74497422,,67,67,0.0
+roads_mitch_daniels_state,74498325,,19,19,0.0
+roads_mitch_daniels_state,99181504,North River Road,23,23,0.0
+roads_mitch_daniels_state,99181508,Wiggins Street,84,84,0.0
+roads_mitch_daniels_state,128247008,South Street,52,52,0.0
+roads_mitch_daniels_state,240897255,,50,50,0.0
+roads_mitch_daniels_state,302408867,,14,11,1.91
+roads_mitch_daniels_state,302409380,,8,8,0.0
+roads_mitch_daniels_state,333094489,Mitch Daniels Boulevard,28,28,0.0
+roads_mitch_daniels_state,344910825,Brown Street,51,51,0.0
+roads_mitch_daniels_state,347382089,Oak Lane,47,47,0.0
+roads_mitch_daniels_state,347382090,Oak Lane,22,22,0.0
+roads_mitch_daniels_state,348048980,,41,41,0.0
+roads_mitch_daniels_state,348048982,,31,31,0.0
+roads_mitch_daniels_state,348048984,,56,56,0.0
+roads_mitch_daniels_state,470281358,South River Road,12,12,0.0
+roads_mitch_daniels_state,470281359,South River Road,191,191,0.0
+roads_mitch_daniels_state,470281360,South River Road,104,103,0.74
+roads_mitch_daniels_state,470281362,Tapawingo Drive,179,179,0.0
+roads_mitch_daniels_state,470281366,Tapawingo Drive,26,26,0.0
+roads_mitch_daniels_state,470281367,Tapawingo Drive,24,24,0.0
+roads_mitch_daniels_state,470281368,South River Road,111,111,0.0
+roads_mitch_daniels_state,470281369,South River Road,101,101,0.0
+roads_mitch_daniels_state,515034543,,28,28,0.0
+roads_mitch_daniels_state,544810524,East State Street,24,24,0.0
+roads_mitch_daniels_state,544810525,Tapawingo Drive,49,49,0.0
+roads_mitch_daniels_state,544810526,,16,16,0.0
+roads_mitch_daniels_state,544810527,Tapawingo Drive,40,40,0.0
+roads_mitch_daniels_state,544810528,Tapawingo Drive,8,8,0.0
+roads_mitch_daniels_state,544810529,East State Street,79,77,0.54
+roads_mitch_daniels_state,597912924,Salem Street,39,39,0.0
+roads_mitch_daniels_state,612970721,,12,8,1.94
+roads_mitch_daniels_state,612970723,,21,21,0.0
+roads_mitch_daniels_state,612970724,,11,11,0.06
+roads_mitch_daniels_state,655366980,East State Street,105,105,0.0
+roads_mitch_daniels_state,655366985,Tapawingo Drive,28,28,0.0
+roads_mitch_daniels_state,655366988,Tapawingo Drive,39,39,0.0
+roads_mitch_daniels_state,779491567,Brown Street,32,32,0.0
+roads_mitch_daniels_state,802692783,South Street,24,24,0.0
+roads_mitch_daniels_state,803767286,North Street,73,72,0.4
+roads_mitch_daniels_state,814608715,Brown Street,32,32,0.0
+roads_mitch_daniels_state,814608716,Brown Street,210,207,0.72
+roads_mitch_daniels_state,858789127,North River Road,173,172,0.34
+roads_mitch_daniels_state,858789128,North River Road,71,71,0.0
+roads_mitch_daniels_state,858789129,North River Road,31,31,0.0
+roads_mitch_daniels_state,858789130,North River Road,22,22,0.0
+roads_mitch_daniels_state,858789131,North River Road,62,62,0.0
+roads_mitch_daniels_state,860684565,Tapawingo Drive,86,86,0.0
+roads_mitch_daniels_state,860684572,East State Street,45,45,0.0
+roads_mitch_daniels_state,860698394,,25,25,0.0
+roads_mitch_daniels_state,860910538,North Street,99,97,0.57
+roads_mitch_daniels_state,860911636,Wiggins Street,60,60,0.0
+roads_mitch_daniels_state,860911638,Fowler Avenue,165,165,0.0
+roads_mitch_daniels_state,860911639,North River Road,26,26,0.0
+roads_mitch_daniels_state,860911640,,52,51,0.35
+roads_mitch_daniels_state,860925388,Robinson Street,290,289,0.62
+roads_mitch_daniels_state,894947385,Brown Street,52,52,0.0
+roads_mitch_daniels_state,894947391,Brown Street,77,77,0.0
+roads_mitch_daniels_state,894947398,Canal Road,247,247,0.0
+roads_mitch_daniels_state,894952176,,6,6,0.0
+roads_mitch_daniels_state,894970032,Salem Street,6,6,0.0
+roads_mitch_daniels_state,894976269,Columbia Street,15,15,0.0
+roads_mitch_daniels_state,894978152,Columbia Street,103,103,0.0
+roads_mitch_daniels_state,894982401,,23,23,0.0
+roads_mitch_daniels_state,894982402,,19,19,0.0
+roads_mitch_daniels_state,894982403,,15,15,0.0
+roads_mitch_daniels_state,894982404,Mitch Daniels Boulevard,4,4,0.0
+roads_mitch_daniels_state,895146651,North River Road,18,18,0.0
+roads_mitch_daniels_state,895146652,East State Street,18,18,0.0
+roads_mitch_daniels_state,895146653,Mitch Daniels Boulevard,146,146,0.0
+roads_mitch_daniels_state,895146657,Wiggins Street,24,24,0.0
+roads_mitch_daniels_state,895146658,North River Road,90,90,0.0
+roads_mitch_daniels_state,895146659,North River Road,279,279,0.0
+roads_mitch_daniels_state,895393812,Smiley Street,94,94,0.0
+roads_mitch_daniels_state,895558625,West State Street,117,117,0.0
+roads_mitch_daniels_state,895564815,West State Street,49,49,0.0
+roads_mitch_daniels_state,895564816,Mitch Daniels Boulevard,45,45,0.0
+roads_mitch_daniels_state,895564817,Mitch Daniels Boulevard,27,27,0.0
+roads_mitch_daniels_state,895564818,Mitch Daniels Boulevard,60,60,0.0
+roads_mitch_daniels_state,895564824,Mitch Daniels Boulevard,29,29,0.0
+roads_mitch_daniels_state,895569891,Mitch Daniels Boulevard,31,31,0.0
+roads_mitch_daniels_state,895614893,Mitch Daniels Boulevard,136,136,0.0
+roads_mitch_daniels_state,896397508,North River Road,5,5,0.0
+roads_mitch_daniels_state,896397509,,74,74,0.0
+roads_mitch_daniels_state,896397510,North River Road,140,140,0.0
+roads_mitch_daniels_state,908200919,,41,41,0.0
+roads_mitch_daniels_state,926631153,Mitch Daniels Boulevard,21,21,0.0
+roads_mitch_daniels_state,926649439,Mitch Daniels Boulevard,30,30,0.0
+roads_mitch_daniels_state,926649440,West State Street,12,12,0.0
+roads_mitch_daniels_state,926649441,East State Street,39,39,0.0
+roads_mitch_daniels_state,993462400,Columbia Street,39,39,0.0
+roads_mitch_daniels_state,993462401,South Street,43,43,0.0
+roads_mitch_daniels_state,993769641,,66,66,0.0
+roads_mitch_daniels_state,993769642,,23,23,0.0
+roads_mitch_daniels_state,993769643,,185,185,0.0
+roads_mitch_daniels_state,993769644,,109,109,0.0
+roads_mitch_daniels_state,993769645,,158,158,0.0
+roads_mitch_daniels_state,993769646,,75,75,0.0
+roads_mitch_daniels_state,993769647,,38,38,0.0
+roads_mitch_daniels_state,993769650,,13,13,0.0
+roads_mitch_daniels_state,993769651,,39,39,0.0
+roads_mitch_daniels_state,995003434,South River Road,4,4,0.0
+roads_mitch_daniels_state,995003447,,82,82,0.0
+roads_mitch_daniels_state,1014357139,West State Street,48,48,0.0
+roads_mitch_daniels_state,1051530181,East Columbia Street,54,54,0.0
+roads_mitch_daniels_state,1087114659,Mitch Daniels Boulevard,22,22,0.0
+roads_mitch_daniels_state,1087114660,Mitch Daniels Boulevard,16,16,0.0
+roads_mitch_daniels_state,1087114661,Mitch Daniels Boulevard,15,15,0.0
+roads_mitch_daniels_state,1087114662,Mitch Daniels Boulevard,6,6,0.0
+roads_mitch_daniels_state,1093265936,North River Road,87,87,0.0
+roads_mitch_daniels_state,1093265937,North River Road,17,17,0.0
+roads_mitch_daniels_state,1093265938,,33,33,0.0
+roads_mitch_daniels_state,1093267727,North River Road,41,41,0.0
+roads_mitch_daniels_state,1093267729,North River Road,35,35,0.0
+roads_mitch_daniels_state,1093267730,North River Road,11,11,0.0
+roads_mitch_daniels_state,1093267731,East State Street,27,27,0.0
+roads_mitch_daniels_state,1093267744,,4,4,0.0
+roads_mitch_daniels_state,1093267745,Tapawingo Drive,23,23,0.0
+roads_mitch_daniels_state,1093267750,East State Street,41,41,0.0
+roads_mitch_daniels_state,1093270440,South River Road,37,37,0.0
+roads_mitch_daniels_state,1093270441,South River Road,23,22,0.43
+roads_mitch_daniels_state,1093270442,South River Road,18,18,0.0
+roads_mitch_daniels_state,1093270443,South River Road,23,23,0.0
+roads_mitch_daniels_state,1093270444,South River Road,27,27,0.0
+roads_mitch_daniels_state,1093270463,Mitch Daniels Boulevard,33,33,0.0
+roads_mitch_daniels_state,1093270464,Mitch Daniels Boulevard,18,18,0.0
+roads_mitch_daniels_state,1093270465,Mitch Daniels Boulevard,31,31,0.0
+roads_mitch_daniels_state,1093270466,Mitch Daniels Boulevard,20,20,0.0
+roads_mitch_daniels_state,1093270467,Mitch Daniels Boulevard,22,22,0.0
+roads_mitch_daniels_state,1093270469,Mitch Daniels Boulevard,15,15,0.0
+roads_mitch_daniels_state,1093270470,Mitch Daniels Boulevard,46,46,0.0
+roads_mitch_daniels_state,1093270473,Mitch Daniels Boulevard,27,27,0.0
+roads_mitch_daniels_state,1093270474,Mitch Daniels Boulevard,26,26,0.0
+roads_mitch_daniels_state,1095783098,Mitch Daniels Boulevard,22,22,0.0
+roads_mitch_daniels_state,1095783099,Mitch Daniels Boulevard,19,19,0.0
+roads_mitch_daniels_state,1095783100,Mitch Daniels Boulevard,32,32,0.0
+roads_mitch_daniels_state,1097616383,Fowler Avenue,42,42,0.0
+roads_mitch_daniels_state,1097616384,Fowler Avenue,6,6,0.0
+roads_mitch_daniels_state,1097618102,Mitch Daniels Boulevard,25,25,0.0
+roads_mitch_daniels_state,1108829575,,9,9,0.0
+roads_mitch_daniels_state,1157013493,Fowler Avenue,98,98,0.0
+roads_mitch_daniels_state,1163129385,Wiggins Street,33,33,0.0
+roads_mitch_daniels_state,1163603726,North River Road,56,56,0.0
+roads_mitch_daniels_state,1163603727,North River Road,12,12,0.0
+roads_mitch_daniels_state,1163603728,North River Road,71,71,0.0
+roads_mitch_daniels_state,1163603729,North River Road,35,35,0.0
+roads_mitch_daniels_state,1163603730,North River Road,19,19,0.0
+roads_mitch_daniels_state,1166134551,Columbia Street,74,74,0.0
+roads_mitch_daniels_state,1178706963,Happy Hollow Road,9,9,0.0
+roads_mitch_daniels_state,1178706966,North River Road,7,7,0.0
+roads_mitch_daniels_state,1178706967,North River Road,20,20,0.0
+roads_mitch_daniels_state,1207896383,South River Road,18,18,0.0
+roads_mitch_daniels_state,1306942619,Happy Hollow Road,105,105,0.0
+roads_mitch_daniels_state,1323210878,Brown Street,31,31,0.0
+roads_mitch_daniels_state,1354565393,North Street,44,44,0.0
+roads_mitch_daniels_state,1354565395,North Street,8,8,0.0
+roads_mitch_daniels_state,1354565396,North Street,4,4,0.0
+roads_mitch_daniels_state,1457874373,North 4th Street,64,64,0.0
+roads_mitch_daniels_state,1475422447,Wiggins Street,40,40,0.0
+roads_mitch_daniels_state,1488495414,North River Road,30,30,0.0
+roads_stadium_northwestern,5329784,Northwestern Avenue,39,39,0.0
+roads_stadium_northwestern,5329935,6th Street,106,106,0.0
+roads_stadium_northwestern,5330047,,40,40,0.0
+roads_stadium_northwestern,5330300,Garfield Street,177,177,0.0
+roads_stadium_northwestern,5330360,North Steven Beering Drive,5,5,0.0
+roads_stadium_northwestern,5331058,Vine Street,176,176,0.0
+roads_stadium_northwestern,5331059,Vine Street,33,33,0.0
+roads_stadium_northwestern,5331501,East Stadium Avenue,144,144,0.0
+roads_stadium_northwestern,5331579,David Ross Road,19,19,0.0
+roads_stadium_northwestern,5331816,Waldron Street,116,116,0.0
+roads_stadium_northwestern,5332091,Northwestern Avenue,58,58,0.0
+roads_stadium_northwestern,5332440,Allen Street,12,12,0.0
+roads_stadium_northwestern,5332462,Northridge Drive,131,131,0.0
+roads_stadium_northwestern,5332792,Crestview Place,86,86,0.0
+roads_stadium_northwestern,5333266,West Stadium Avenue,105,105,0.0
+roads_stadium_northwestern,5333268,West Stadium Avenue,143,143,0.0
+roads_stadium_northwestern,5333331,Cary Drive,102,102,0.0
+roads_stadium_northwestern,5333477,West Leslie Avenue,93,93,0.0
+roads_stadium_northwestern,5333691,Bexley Road,59,59,0.0
+roads_stadium_northwestern,5333693,Bexley Road,62,62,0.0
+roads_stadium_northwestern,5333914,Chelsea Road,69,69,0.0
+roads_stadium_northwestern,5334021,Leslie Court,25,25,0.0
+roads_stadium_northwestern,5334170,Evergreen Street,143,143,0.0
+roads_stadium_northwestern,5334454,Tuckaho Lane,41,41,0.0
+roads_stadium_northwestern,5334849,Hilltop Drive,108,108,0.0
+roads_stadium_northwestern,5334850,Hilltop Drive,59,59,0.0
+roads_stadium_northwestern,5335062,Tower Drive,27,27,0.0
+roads_stadium_northwestern,71075136,Allen Street,80,80,0.0
+roads_stadium_northwestern,71498456,West Stadium Avenue,228,228,0.0
+roads_stadium_northwestern,74653152,Waldron Street,49,49,0.0
+roads_stadium_northwestern,74653153,Waldron Street,105,105,0.0
+roads_stadium_northwestern,74653154,Waldron Street,119,119,0.0
+roads_stadium_northwestern,111471098,,15,15,0.0
+roads_stadium_northwestern,301837287,Northwestern Avenue,92,92,0.0
+roads_stadium_northwestern,327252066,North Steven Beering Drive,169,169,0.0
+roads_stadium_northwestern,327252145,Tower Drive,248,248,0.0
+roads_stadium_northwestern,333184260,,20,20,0.0
+roads_stadium_northwestern,338666667,Northwestern Avenue,238,238,0.0
+roads_stadium_northwestern,449746138,North Steven Beering Drive,132,132,0.0
+roads_stadium_northwestern,559761375,Northwestern Avenue,128,128,0.0
+roads_stadium_northwestern,635838190,North Steven Beering Drive,80,80,0.0
+roads_stadium_northwestern,705121734,West Stadium Avenue,29,29,0.0
+roads_stadium_northwestern,705121735,West Stadium Avenue,31,31,0.0
+roads_stadium_northwestern,802709241,David Ross Road,162,162,0.0
+roads_stadium_northwestern,860892888,,30,30,0.0
+roads_stadium_northwestern,860892890,Northwestern Avenue,47,47,0.0
+roads_stadium_northwestern,860893303,Northwestern Avenue,19,19,0.0
+roads_stadium_northwestern,860910537,Northwestern Avenue,103,103,0.0
+roads_stadium_northwestern,860910540,Northwestern Avenue,12,12,0.0
+roads_stadium_northwestern,860925387,East Stadium Avenue,70,70,0.0
+roads_stadium_northwestern,862470231,Northridge Drive,20,20,0.0
+roads_stadium_northwestern,869993659,Evergreen Street,49,49,0.0
+roads_stadium_northwestern,894952172,Northwestern Avenue,11,11,0.0
+roads_stadium_northwestern,895146654,West Stadium Avenue,81,81,0.0
+roads_stadium_northwestern,895146655,Northwestern Avenue,31,31,0.0
+roads_stadium_northwestern,895146656,West Stadium Avenue,7,7,0.0
+roads_stadium_northwestern,895393810,West Stadium Avenue,81,81,0.0
+roads_stadium_northwestern,895393811,Vine Street,230,230,0.0
+roads_stadium_northwestern,895393813,Vine Street,133,133,0.0
+roads_stadium_northwestern,895558623,West Stadium Avenue,29,29,0.0
+roads_stadium_northwestern,895558624,West Stadium Avenue,27,27,0.0
+roads_stadium_northwestern,895564814,David Ross Road,91,91,0.0
+roads_stadium_northwestern,895569887,Tower Drive,71,71,0.0
+roads_stadium_northwestern,895569888,West Stadium Avenue,43,43,0.0
+roads_stadium_northwestern,895569890,West Stadium Avenue,54,54,0.0
+roads_stadium_northwestern,896408310,Northwestern Avenue,41,41,0.0
+roads_stadium_northwestern,896718864,Northwestern Avenue,68,68,0.0
+roads_stadium_northwestern,896718878,Northwestern Avenue,50,50,0.0
+roads_stadium_northwestern,902495053,West Stadium Avenue,144,144,0.0
+roads_stadium_northwestern,932656634,Northwestern Avenue,84,84,0.0
+roads_stadium_northwestern,932656636,Northwestern Avenue,69,69,0.0
+roads_stadium_northwestern,1033674874,Northwestern Avenue,5,5,0.0
+roads_stadium_northwestern,1095755981,West Stadium Avenue,22,22,0.0
+roads_stadium_northwestern,1095755982,West Stadium Avenue,40,40,0.0
+roads_stadium_northwestern,1095755985,West Stadium Avenue,20,20,0.0
+roads_stadium_northwestern,1095755986,West Stadium Avenue,27,27,0.0
+roads_stadium_northwestern,1097616377,Northwestern Avenue,15,15,0.0
+roads_stadium_northwestern,1097616378,Northwestern Avenue,27,27,0.0
+roads_stadium_northwestern,1097616379,Northwestern Avenue,16,16,0.0
+roads_stadium_northwestern,1097616380,Northwestern Avenue,29,29,0.0
+roads_stadium_northwestern,1097616381,Northwestern Avenue,53,53,0.0
+roads_stadium_northwestern,1097616382,Northwestern Avenue,15,15,0.0
+roads_stadium_northwestern,1164752940,West Stadium Avenue,16,16,0.0
+roads_stadium_northwestern,1315532361,John R. Wooden Drive,85,85,0.0
+roads_stadium_northwestern,1456472906,Northwestern Avenue,47,47,0.0
+roads_stadium_northwestern,1456472908,Allen Street,43,43,0.0
+roads_stadium_northwestern,1456472909,West Stadium Avenue,8,8,0.0
+roads_stadium_northwestern,1475422448,Vine Street,42,42,0.0
+roads_stadium_northwestern,1522035792,Allen Street,53,53,0.0
+roads_central_ns,5327316,South Russell Street,275,275,0.0
+roads_central_ns,5329597,North Salisbury Street,18,18,0.0
+roads_central_ns,5329754,Meridian Street,227,223,1.01
+roads_central_ns,5329931,South Chauncey Avenue,75,75,0.0
+roads_central_ns,5330097,North Russell Street,346,342,1.66
+roads_central_ns,5330438,Marsteller Street,110,110,0.0
+roads_central_ns,5330471,Chauncey Avenue,244,242,2.0
+roads_central_ns,5330490,Chauncey Avenue,29,29,0.0
+roads_central_ns,5330513,South Salisbury Street,174,174,0.0
+roads_central_ns,5331034,West Lutz Avenue,106,104,1.17
+roads_central_ns,5331035,West Lutz Avenue,65,65,0.0
+roads_central_ns,5331094,South Grant Street,204,201,2.94
+roads_central_ns,5331800,Sylvia Street,201,197,1.01
+roads_central_ns,5331801,Sylvia Street,66,66,0.0
+roads_central_ns,5331881,Andrew Place,97,97,0.0
+roads_central_ns,5331924,5th Street,54,53,1.38
+roads_central_ns,5331982,Hayes Street,71,70,1.4
+roads_central_ns,5332001,South University Street,202,202,0.0
+roads_central_ns,5332328,West Wood Street,67,67,0.0
+roads_central_ns,5332682,East Wood Street,52,52,0.0
+roads_central_ns,5332958,Steely Street,53,53,0.0
+roads_central_ns,5333766,4th Street,106,103,0.99
+roads_central_ns,5334150,Pierce Street,100,100,0.0
+roads_central_ns,5334246,Dodge Street,144,139,1.64
+roads_central_ns,5334458,East Lutz Avenue,109,109,0.0
+roads_central_ns,5334872,Oval Drive,125,125,0.0
+roads_central_ns,5335106,North University Street,199,196,1.65
+roads_central_ns,52040054,Littleton Street,11,11,0.0
+roads_central_ns,52040062,Littleton Street,137,136,0.29
+roads_central_ns,71182970,North Grant Street,76,76,0.0
+roads_central_ns,71696079,North Salisbury Street,417,415,2.0
+roads_central_ns,74552821,Sheetz Street,105,105,0.0
+roads_central_ns,74552828,South Chauncey Avenue,293,293,0.0
+roads_central_ns,111471107,North Salisbury Street,15,15,0.0
+roads_central_ns,116427258,North Salisbury Street,235,233,1.69
+roads_central_ns,116427261,Chauncey Avenue,120,120,0.0
+roads_central_ns,283274986,Hayes Street,214,207,1.82
+roads_central_ns,302409381,North Grant Street,23,20,2.24
+roads_central_ns,544800764,Sheetz Street,103,103,0.0
+roads_central_ns,544800767,West Wood Street,129,129,0.0
+roads_central_ns,784907369,North Grant Street,84,84,0.0
+roads_central_ns,860892891,North Grant Street,7,7,0.0
+roads_central_ns,860911637,Littleton Street,241,239,1.14
+roads_central_ns,860925002,South Grant Street,124,124,0.0
+roads_central_ns,889986249,South University Street,5,5,0.0
+roads_central_ns,894952171,North Grant Street,111,111,0.0
+roads_central_ns,894952173,North Grant Street,12,10,0.69
+roads_central_ns,895392345,North Russell Street,38,38,0.0
+roads_central_ns,895392857,Marsteller Street,57,57,0.0
+roads_central_ns,895392858,Marsteller Street,39,39,0.0
+roads_central_ns,895395206,North University Street,117,117,0.0
+roads_central_ns,895395207,North University Street,35,35,0.0
+roads_central_ns,895573866,South Grant Street,101,101,0.0
+roads_central_ns,896408311,North Grant Street,96,96,0.0
+roads_central_ns,896718876,Meridian Street,201,195,2.04
+roads_central_ns,896718877,North Grant Street,52,52,0.0
+roads_central_ns,896718881,North Grant Street,59,59,0.0
+roads_central_ns,926659191,South Salisbury Street,60,60,0.0
+roads_central_ns,932656548,North University Street,31,29,2.08
+roads_central_ns,932656549,North University Street,25,25,0.0
+roads_central_ns,936438984,North Grant Street,46,44,1.86
+roads_central_ns,942020215,South Russell Street,39,39,0.0
+roads_central_ns,942020216,South Russell Street,163,163,0.0
+roads_central_ns,942369274,Marsteller Street,25,25,0.0
+roads_central_ns,1014323645,Pierce Street,98,98,0.0
+roads_central_ns,1014323647,West Wood Street,72,72,0.0
+roads_central_ns,1033653928,Pierce Street,5,5,0.0
+roads_central_ns,1033674865,Pierce Street,5,5,0.0
+roads_central_ns,1033674873,North Salisbury Street,204,204,0.0
+roads_central_ns,1033674878,Andrew Place,5,5,0.0
+roads_central_ns,1033674907,Chauncey Avenue,5,5,0.0
+roads_central_ns,1033674908,Chauncey Avenue,48,48,0.0
+roads_central_ns,1039675201,South Salisbury Street,46,46,0.0
+roads_central_ns,1039675271,Chauncey Avenue,51,51,0.0
+roads_central_ns,1039675273,Chauncey Avenue,5,5,0.0
+roads_central_ns,1051530182,Littleton Street,70,70,0.0
+roads_central_ns,1067094904,South Salisbury Street,34,34,0.0
+roads_central_ns,1072474683,South Grant Street,73,73,0.0
+roads_central_ns,1076219693,Marsteller Street,29,29,0.0
+roads_central_ns,1086467133,Chauncey Avenue,4,4,0.0
+roads_central_ns,1093270462,North Grant Street,19,19,0.0
+roads_central_ns,1093270468,Oval Drive,18,18,0.0
+roads_central_ns,1093270471,South Russell Street,14,14,0.0
+roads_central_ns,1093270472,North Russell Street,21,21,0.0
+roads_central_ns,1108405658,North Grant Street,91,91,0.0
+roads_central_ns,1163129384,Chauncey Avenue,48,48,0.0
+roads_central_ns,1164752937,North Grant Street,4,4,0.0
+roads_central_ns,1164752938,North Grant Street,106,102,2.0
+roads_central_ns,1164752939,North Grant Street,12,11,1.11
+roads_central_ns,1193683624,Memorial Mall Drive,108,108,0.0
+roads_central_ns,1507508103,South Russell Street,6,6,0.0
+roads_central_ns,1522035791,Dodge Street,57,53,2.45
+roads_west_south,5327012,Agricultural Mall,95,95,0.0
+roads_west_south,5327013,Agricultural Mall,94,94,0.0
+roads_west_south,5327896,3rd Street,27,27,0.0
+roads_west_south,5328922,Ahlers Drive,300,299,0.79
+roads_west_south,5329230,Fannon Drive,71,71,0.0
+roads_west_south,5330045,Ravinia Road,159,144,1.38
+roads_west_south,5330049,Ravinia Road,38,32,4.69
+roads_west_south,5330055,North 2nd Street,51,51,0.0
+roads_west_south,5330186,South 3rd Street,16,16,0.0
+roads_west_south,5330305,3rd Street,49,49,0.0
+roads_west_south,5330564,Howard Avenue,100,100,0.0
+roads_west_south,5330848,Joe Tiller Drive,64,62,1.11
+roads_west_south,5331357,2nd Street,106,103,1.06
+roads_west_south,5331444,Cincinnati Street,128,127,0.18
+roads_west_south,5331462,Hort Drive,202,202,0.0
+roads_west_south,5331578,,24,22,0.9
+roads_west_south,5332202,Mc Cutcheon Drive,175,175,0.0
+roads_west_south,5332303,Airport Road,352,351,0.15
+roads_west_south,5332639,1st Street,387,385,0.96
+roads_west_south,5333238,South 5th Street,67,67,0.11
+roads_west_south,5333697,Arnold Drive,131,131,0.0
+roads_west_south,5333801,South Martin Jischke Drive,6,6,0.0
+roads_west_south,5334463,North 5th Street,408,408,0.0
+roads_west_south,5334709,MacArthur Drive,116,116,0.0
+roads_west_south,5334804,3rd Street,136,136,0.0
+roads_west_south,5334880,South 2nd Street,15,15,0.0
+roads_west_south,5335032,Williams Street,22,22,0.0
+roads_west_south,5335636,Ross Ade Drive,209,209,0.0
+roads_west_south,5335639,Ross Ade Drive,29,29,0.0
+roads_west_south,51758181,Gates Road,113,113,0.0
+roads_west_south,52040060,Old US Highway 231,131,127,1.34
+roads_west_south,52067360,Main Street,178,178,0.0
+roads_west_south,74497408,Old US Highway 231,23,23,0.0
+roads_west_south,74497410,Old US Highway 231,66,66,0.0
+roads_west_south,74497412,,40,40,0.0
+roads_west_south,74497413,Old US Highway 231,30,30,0.0
+roads_west_south,74497415,Old US Highway 231,143,140,2.43
+roads_west_south,74497417,Old US Highway 231,124,124,0.0
+roads_west_south,74516876,Old US Highway 231,126,126,0.0
+roads_west_south,74518110,South 4th Street,2,2,0.0
+roads_west_south,74518148,Alabama Street,52,52,0.0
+roads_west_south,74518149,Alabama Street,30,30,0.0
+roads_west_south,74518150,Alabama Street,74,74,0.0
+roads_west_south,94816721,Ravinia Road,67,61,3.9
+roads_west_south,283274996,Gates Road,112,112,0.0
+roads_west_south,301842054,,18,18,0.0
+roads_west_south,302407380,Harrison Street,129,129,0.0
+roads_west_south,302407384,Harrison Street,144,143,0.92
+roads_west_south,319797209,Nimitz Drive,8,8,0.0
+roads_west_south,319797214,Martin Jischke Drive,184,184,0.0
+roads_west_south,319797216,Martin Jischke Drive,67,67,0.0
+roads_west_south,319797217,,159,159,0.0
+roads_west_south,319797218,,29,29,0.0
+roads_west_south,327252141,Ross Ade Drive,124,123,1.5
+roads_west_south,333094484,North Martin Jischke Drive,118,116,1.89
+roads_west_south,333094487,South Martin Jischke Drive,177,177,0.0
+roads_west_south,363665496,,30,30,0.0
+roads_west_south,435713406,Clinic Drive,141,141,0.0
+roads_west_south,449746139,North University Drive,121,121,0.0
+roads_west_south,470281357,,27,27,0.0
+roads_west_south,470281363,Williams Street,43,43,0.0
+roads_west_south,470281365,Williams Street,21,21,0.0
+roads_west_south,515044535,,16,16,0.0
+roads_west_south,515044537,Nimitz Drive,11,11,0.0
+roads_west_south,515044538,South Martin Jischke Drive,10,10,0.0
+roads_west_south,515044539,South Martin Jischke Drive,12,12,0.0
+roads_west_south,612970722,Old US Highway 231,18,18,0.0
+roads_west_south,704979280,Harrison Street,103,103,0.0
+roads_west_south,704979282,Williams Street,140,140,0.0
+roads_west_south,705121728,McCormick Road,175,175,0.0
+roads_west_south,795843441,,55,53,1.51
+roads_west_south,795843442,,4,4,0.0
+roads_west_south,803483326,Williams Street,194,194,0.0
+roads_west_south,803483342,,34,34,0.0
+roads_west_south,837002798,Foundry Drive,67,67,0.0
+roads_west_south,859160170,MacArthur Drive,189,189,0.0
+roads_west_south,872158167,Fannon Drive,90,89,0.32
+roads_west_south,872962167,South 4th Street,19,19,0.0
+roads_west_south,888273589,North Martin Jischke Drive,180,180,0.0
+roads_west_south,888286370,2nd Street,74,74,0.0
+roads_west_south,889986250,Harrison Street,96,96,0.0
+roads_west_south,889986251,Harrison Street,87,87,0.0
+roads_west_south,894947384,North 4th Street,102,102,0.0
+roads_west_south,894947386,Ferry Street,52,52,0.0
+roads_west_south,894947387,North 4th Street,100,100,0.0
+roads_west_south,894947388,North 3rd Street,151,151,0.0
+roads_west_south,894947389,Ferry Street,51,51,0.0
+roads_west_south,894947390,North 3rd Street,27,27,0.0
+roads_west_south,894952174,Old US Highway 231,31,31,0.0
+roads_west_south,894952175,North 3rd Street,51,51,0.0
+roads_west_south,894952177,Fannon Drive,81,80,0.44
+roads_west_south,894972551,Ferry Street,76,76,0.0
+roads_west_south,894976268,North 2nd Street,50,50,0.0
+roads_west_south,894976271,North 3rd Street,49,49,0.0
+roads_west_south,894978153,North 4th Street,50,50,0.0
+roads_west_south,894978154,North 3rd Street,23,23,0.0
+roads_west_south,895265936,South 2nd Street,50,50,0.0
+roads_west_south,895265937,Alabama Street,22,22,0.0
+roads_west_south,895265938,South 4th Street,30,30,0.0
+roads_west_south,895395066,3rd Street,72,72,0.0
+roads_west_south,895395067,3rd Street,161,161,0.0
+roads_west_south,895564819,,35,35,0.0
+roads_west_south,895564820,,4,4,0.0
+roads_west_south,895564821,,33,33,0.0
+roads_west_south,895564822,,26,26,0.0
+roads_west_south,895569889,North Martin Jischke Drive,86,83,1.67
+roads_west_south,895573867,Harrison Street,86,86,0.0
+roads_west_south,895573868,Williams Street,55,55,0.0
+roads_west_south,895573869,,17,17,0.0
+roads_west_south,895573870,,14,14,0.0
+roads_west_south,895573872,Nimitz Drive,266,266,0.0
+roads_west_south,895573873,Halsey Drive,77,77,0.0
+roads_west_south,895614887,North 2nd Street,45,45,0.0
+roads_west_south,895614888,,14,14,0.0
+roads_west_south,895614889,,6,6,0.0
+roads_west_south,895614890,,12,12,0.0
+roads_west_south,895614891,,16,16,0.0
+roads_west_south,895618152,,4,4,0.0
+roads_west_south,896718870,Nimitz Drive,35,35,0.0
+roads_west_south,896718872,Arnold Drive,92,92,0.0
+roads_west_south,901641397,McCormick Road,114,114,0.0
+roads_west_south,926659192,Williams Street,101,101,0.0
+roads_west_south,941664854,Nimitz Drive,10,10,0.0
+roads_west_south,941664855,Nimitz Drive,10,10,0.0
+roads_west_south,960201469,North Martin Jischke Drive,113,113,0.0
+roads_west_south,993769636,Airport Road,64,64,0.0
+roads_west_south,993769637,Martin Jischke Drive,7,6,0.28
+roads_west_south,993769638,Martin Jischke Drive,100,100,0.0
+roads_west_south,993769639,Martin Jischke Drive,7,6,0.16
+roads_west_south,993769640,Martin Jischke Drive,20,20,0.0
+roads_west_south,1038256420,2nd Street,29,29,0.0
+roads_west_south,1047005427,North 3rd Street,48,48,0.0
+roads_west_south,1047005428,North 4th Street,50,50,0.0
+roads_west_south,1051173191,Old US Highway 231,51,51,0.0
+roads_west_south,1072164394,Gates Road,26,26,0.0
+roads_west_south,1072164395,Harrison Street,95,95,0.0
+roads_west_south,1073144105,Martin Jischke Drive,23,23,0.0
+roads_west_south,1073144106,Martin Jischke Drive,18,18,0.0
+roads_west_south,1085726458,South Martin Jischke Drive,13,13,0.0
+roads_west_south,1085726459,South Martin Jischke Drive,9,9,0.0
+roads_west_south,1085726460,Martin Jischke Drive,10,10,0.0
+roads_west_south,1085726461,Martin Jischke Drive,10,10,0.0
+roads_west_south,1085726462,Harrison Street,10,10,0.0
+roads_west_south,1085726463,Harrison Street,10,10,0.0
+roads_west_south,1087114644,3rd Street,19,19,0.0
+roads_west_south,1101856198,Harrison Street,13,13,0.0
+roads_west_south,1101856199,,24,24,0.0
+roads_west_south,1101856200,,24,24,0.0
+roads_west_south,1101856201,District Boulevard,35,35,0.0
+roads_west_south,1137862811,South 4th Street,16,16,0.0
+roads_west_south,1178711524,North 2nd Street,5,5,0.0
+roads_west_south,1191325298,Harrison Street,24,24,0.0
+roads_west_south,1191325299,Harrison Street,17,17,0.0
+roads_west_south,1191325300,Harrison Street,45,45,0.0
+roads_west_south,1191325301,Harrison Street,18,18,0.0
+roads_west_south,1241844349,5th Street,52,50,0.59
+roads_west_south,1315532365,MacArthur Drive,60,60,0.0
+roads_west_south,1316776009,North 4th Street,65,61,2.04
+roads_west_south,1318300755,Arnold Drive,30,30,0.0
+roads_west_south,1507506884,Gates Road,69,69,0.0
+roads_west_south,1507506885,Nimitz Drive,59,59,0.0
+roads_west_south,1557256736,Harrison Street,66,65,0.92
+roads_parking_service,5327112,,62,53,8.25
+roads_parking_service,5327231,,24,24,0.0
+roads_parking_service,5327289,,79,77,1.75
+roads_parking_service,5327858,,81,76,2.7
+roads_parking_service,5327894,,92,84,2.75
+roads_parking_service,5328230,,65,60,2.2
+roads_parking_service,5328401,,79,76,2.2
+roads_parking_service,5328403,,74,74,0.0
+roads_parking_service,5328416,,62,58,1.19
+roads_parking_service,5328424,,57,56,1.49
+roads_parking_service,5328685,,27,25,1.81
+roads_parking_service,5328686,,28,27,1.68
+roads_parking_service,5328780,,137,136,1.11
+roads_parking_service,5328806,,57,18,1.03
+roads_parking_service,5328974,,30,30,0.0
+roads_parking_service,5329037,,83,83,0.0
+roads_parking_service,5329044,,24,24,0.0
+roads_parking_service,5329321,,237,235,1.25
+roads_parking_service,5329340,,83,82,1.75
+roads_parking_service,5329348,,65,65,0.0
+roads_parking_service,5329430,,332,331,0.79
+roads_parking_service,5329712,,55,55,0.0
+roads_parking_service,5331434,Mathews Hall,55,55,0.0
+roads_parking_service,5335638,Tarkington Drive,179,171,8.12
+roads_parking_service,51758180,,64,60,2.57
+roads_parking_service,71696077,,54,52,1.14
+roads_parking_service,74151921,,79,79,0.0
+roads_parking_service,74497419,,79,79,0.0
+roads_parking_service,75517618,,6,3,4.96
+roads_parking_service,75517623,,7,4,5.0
+roads_parking_service,75517625,,7,3,6.26
+roads_parking_service,75517628,,6,2,6.2
+roads_parking_service,75517631,,6,2,7.01
+roads_parking_service,111471102,,108,106,0.98
+roads_parking_service,116427229,,9,8,0.56
+roads_parking_service,117146494,,25,21,6.6
+roads_parking_service,117396608,,12,12,0.0
+roads_parking_service,128487945,,70,64,3.2
+roads_parking_service,128487950,,83,81,1.25
+roads_parking_service,128487951,,33,33,0.0
+roads_parking_service,132878278,,36,35,1.93
+roads_parking_service,132878283,,53,47,2.37
+roads_parking_service,182050965,,72,58,12.46
+roads_parking_service,188602952,,6,6,0.0
+roads_parking_service,195521216,,139,136,2.2
+roads_parking_service,220562771,,69,69,0.0
+roads_parking_service,257177627,,64,64,0.0
+roads_parking_service,268945367,,63,63,0.0
+roads_parking_service,268945371,,76,74,1.92
+roads_parking_service,268946182,,42,39,1.5
+roads_parking_service,278459179,,93,93,0.0
+roads_parking_service,283273590,,122,122,0.0
+roads_parking_service,283273596,,175,173,1.48
+roads_parking_service,283273597,,322,322,0.0
+roads_parking_service,283273614,,58,58,0.0
+roads_parking_service,283273623,,38,38,0.0
+roads_parking_service,283273624,,41,41,0.0
+roads_parking_service,283273625,,96,96,0.0
+roads_parking_service,283274230,,73,73,0.0
+roads_parking_service,283274256,,46,46,0.0
+roads_parking_service,301836122,,67,65,0.45
+roads_parking_service,301838780,,59,56,2.59
+roads_parking_service,301840196,,115,101,2.51
+roads_parking_service,301841327,,78,72,3.0
+roads_parking_service,301915760,Aviation Drive,7,1,11.98
+roads_parking_service,302408173,,86,86,0.0
+roads_parking_service,302408866,,81,81,0.14
+roads_parking_service,302456454,,52,46,3.5
+roads_parking_service,302456457,,50,47,2.2
+roads_parking_service,302456458,,64,61,2.32
+roads_parking_service,302456459,,65,60,2.32
+roads_parking_service,314007594,,46,45,1.75
+roads_parking_service,333094478,,47,44,1.57
+roads_parking_service,333094480,,48,46,1.5
+roads_parking_service,333184263,,7,3,6.94
+roads_parking_service,333184264,,7,4,6.01
+roads_parking_service,333184265,,8,5,2.04
+roads_parking_service,333184266,,12,10,1.76
+roads_parking_service,333184267,,7,7,0.0
+roads_parking_service,336898745,,58,53,4.2
+roads_parking_service,336898746,,19,19,0.0
+roads_parking_service,337276191,,6,6,0.0
+roads_parking_service,338548945,,64,64,0.0
+roads_parking_service,339648910,,34,34,0.0
+roads_parking_service,339648912,,42,42,0.0
+roads_parking_service,340429509,,27,25,2.0
+roads_parking_service,340429511,,93,87,1.3
+roads_parking_service,344866003,,61,61,0.0
+roads_parking_service,345803732,,82,75,2.2
+roads_parking_service,345803733,,19,19,0.0
+roads_parking_service,346979918,,10,10,0.0
+roads_parking_service,346979919,,10,10,0.01
+roads_parking_service,347653805,,16,16,0.0
+roads_parking_service,347653806,,15,15,0.0
+roads_parking_service,347653808,,39,39,0.0
+roads_parking_service,352917954,,9,5,2.2
+roads_parking_service,352917955,,22,19,2.84
+roads_parking_service,352917956,,45,45,0.0
+roads_parking_service,352917957,,15,15,0.0
+roads_parking_service,361271500,,50,47,2.18
+roads_parking_service,361271501,,12,8,1.37
+roads_parking_service,361271502,,5,5,0.0
+roads_parking_service,361271504,,45,42,0.62
+roads_parking_service,361271505,,26,24,2.07
+roads_parking_service,361271506,,6,6,0.0
+roads_parking_service,361463899,,27,26,1.29
+roads_parking_service,361463900,,24,24,0.0
+roads_parking_service,361463901,,9,9,0.0
+roads_parking_service,361463902,,21,18,2.35
+roads_parking_service,361463903,,32,29,3.26
+roads_parking_service,361463904,,7,7,0.0
+roads_parking_service,361463905,,14,14,0.0
+roads_parking_service,361463906,,12,12,0.0
+roads_parking_service,400692947,,32,31,0.76
+roads_parking_service,400692948,,30,30,0.0
+roads_parking_service,400692949,,35,35,0.0
+roads_parking_service,417666105,,13,12,1.16
+roads_parking_service,473431942,,76,76,0.0
+roads_parking_service,481892224,,36,28,15.32
+roads_parking_service,483678081,,40,38,1.75
+roads_parking_service,483678094,,47,45,1.75
+roads_parking_service,483678095,,13,13,0.0
+roads_parking_service,483678098,,60,57,2.92
+roads_parking_service,500816948,,65,61,1.68
+roads_parking_service,500816949,,119,112,2.06
+roads_parking_service,515044542,,66,61,2.99
+roads_parking_service,538712945,,46,43,2.2
+roads_parking_service,544529508,,42,40,1.25
+roads_parking_service,544621130,,88,88,0.0
+roads_parking_service,547104252,,81,78,1.78
+roads_parking_service,547141328,,51,44,3.5
+roads_parking_service,547141335,,24,22,1.95
+roads_parking_service,547141337,,18,18,0.0
+roads_parking_service,547142723,,52,49,2.2
+roads_parking_service,547155409,,26,26,0.0
+roads_parking_service,547508267,,23,23,0.0
+roads_parking_service,547508268,,23,23,0.0
+roads_parking_service,547508269,,23,23,0.0
+roads_parking_service,547508270,,22,22,0.0
+roads_parking_service,547508271,,22,22,0.0
+roads_parking_service,547508272,,22,22,0.0
+roads_parking_service,547508273,,22,22,0.0
+roads_parking_service,547508274,,22,22,0.0
+roads_parking_service,547508275,,23,23,0.0
+roads_parking_service,547508276,,23,23,0.0
+roads_parking_service,547508277,,30,30,0.0
+roads_parking_service,547508278,,16,16,0.0
+roads_parking_service,547508279,,16,16,0.0
+roads_parking_service,547547673,,25,25,0.0
+roads_parking_service,547549718,,53,51,1.0
+roads_parking_service,547549721,,51,49,0.86
+roads_parking_service,551306772,,95,95,0.0
+roads_parking_service,551306775,,63,63,0.0
+roads_parking_service,551306778,,36,33,1.06
+roads_parking_service,558268304,,106,104,1.0
+roads_parking_service,569810226,,4,3,0.23
+roads_parking_service,569810227,,4,3,0.7
+roads_parking_service,610388183,,30,29,0.27
+roads_parking_service,610388184,,29,29,0.0
+roads_parking_service,610388185,,68,68,0.0
+roads_parking_service,611157257,,37,37,0.0
+roads_parking_service,611552935,,33,30,1.75
+roads_parking_service,643207386,,43,43,0.0
+roads_parking_service,668580411,,21,19,2.06
+roads_parking_service,669627113,,67,66,0.42
+roads_parking_service,673006204,,21,20,1.0
+roads_parking_service,673006205,,24,20,3.8
+roads_parking_service,673013636,,89,89,0.0
+roads_parking_service,673013638,,99,99,0.0
+roads_parking_service,673013640,,41,41,0.0
+roads_parking_service,673013642,,49,49,0.0
+roads_parking_service,673013644,,50,50,0.0
+roads_parking_service,673013646,,52,52,0.0
+roads_parking_service,673013649,,9,9,0.0
+roads_parking_service,673013655,,137,135,0.54
+roads_parking_service,673209795,,21,17,3.66
+roads_parking_service,673209796,,57,55,1.94
+roads_parking_service,673209800,,50,42,4.54
+roads_parking_service,673209801,,18,18,0.0
+roads_parking_service,673209802,,25,21,3.03
+roads_parking_service,673209803,,28,26,1.91
+roads_parking_service,673209804,,28,23,2.87
+roads_parking_service,673209805,,6,2,6.2
+roads_parking_service,675530142,,100,98,0.96
+roads_parking_service,675530148,,36,34,1.9
+roads_parking_service,675530153,,29,29,0.0
+roads_parking_service,675530173,,40,37,2.97
+roads_parking_service,675530176,,26,23,3.5
+roads_parking_service,675530179,,197,186,2.88
+roads_parking_service,675530182,,26,23,2.92
+roads_parking_service,675530207,,45,42,3.5
+roads_parking_service,675530210,,16,16,0.0
+roads_parking_service,675530218,,26,23,3.32
+roads_parking_service,675530241,,27,23,2.27
+roads_parking_service,676153294,,24,21,2.93
+roads_parking_service,676153295,,25,22,2.2
+roads_parking_service,684661473,,55,55,0.0
+roads_parking_service,684661474,,168,166,2.0
+roads_parking_service,684663161,,201,198,1.63
+roads_parking_service,684663163,,73,71,2.0
+roads_parking_service,684663165,,51,51,0.0
+roads_parking_service,684663167,,201,197,1.08
+roads_parking_service,684692085,,104,104,0.0
+roads_parking_service,684692086,,76,76,0.0
+roads_parking_service,684692087,,96,94,1.09
+roads_parking_service,684692091,,329,315,8.41
+roads_parking_service,692803910,,12,12,0.02
+roads_parking_service,692803911,,20,20,0.0
+roads_parking_service,692803912,,13,13,0.0
+roads_parking_service,692803913,,41,41,0.0
+roads_parking_service,692803914,,41,41,0.0
+roads_parking_service,694394309,,109,109,0.08
+roads_parking_service,708782687,,27,27,0.0
+roads_parking_service,708783314,,27,27,0.0
+roads_parking_service,708786084,,41,41,0.0
+roads_parking_service,708786623,,25,22,0.68
+roads_parking_service,708787296,,26,26,0.0
+roads_parking_service,708789472,,75,69,2.94
+roads_parking_service,708789984,,17,16,1.75
+roads_parking_service,708790050,,33,32,1.38
+roads_parking_service,708790166,,47,45,1.25
+roads_parking_service,708790235,,67,67,0.0
+roads_parking_service,708807662,,28,27,1.35
+roads_parking_service,708809935,,21,17,2.5
+roads_parking_service,708813975,,25,25,0.0
+roads_parking_service,708814260,,48,48,0.0
+roads_parking_service,708815134,,40,40,0.0
+roads_parking_service,708815546,,12,10,1.25
+roads_parking_service,708816062,,37,35,1.0
+roads_parking_service,708816063,,14,14,0.0
+roads_parking_service,708816064,,43,43,0.0
+roads_parking_service,708816305,,69,66,1.4
+roads_parking_service,708816414,,11,10,0.44
+roads_parking_service,708816587,,29,27,0.26
+roads_parking_service,708817234,,49,47,1.75
+roads_parking_service,708818432,,15,15,0.0
+roads_parking_service,708818689,,25,24,0.39
+roads_parking_service,708822772,,12,12,0.0
+roads_parking_service,708822773,,13,13,0.0
+roads_parking_service,708823210,,36,36,0.0
+roads_parking_service,708827334,,34,34,0.0
+roads_parking_service,708827595,,102,100,2.0
+roads_parking_service,708829245,,35,33,0.95
+roads_parking_service,708831716,,89,88,0.88
+roads_parking_service,708832071,,27,27,0.0
+roads_parking_service,708832911,,19,17,2.0
+roads_parking_service,708833229,,32,23,8.07
+roads_parking_service,708833587,,24,24,0.0
+roads_parking_service,708833588,,42,42,0.0
+roads_parking_service,708833890,,13,9,7.45
+roads_parking_service,708833891,,13,9,6.84
+roads_parking_service,708834273,,100,98,1.75
+roads_parking_service,708835286,,25,25,0.0
+roads_parking_service,708836352,,30,29,0.38
+roads_parking_service,708836473,,34,31,0.91
+roads_parking_service,708838496,,31,27,3.47
+roads_parking_service,708839324,,148,148,0.0
+roads_parking_service,708839589,,89,89,0.0
+roads_parking_service,708839812,,25,25,0.0
+roads_parking_service,708840005,,70,68,1.99
+roads_parking_service,708841408,,101,95,4.06
+roads_parking_service,708842708,,21,16,6.82
+roads_parking_service,708844496,,28,27,1.74
+roads_parking_service,708844497,,15,15,0.0
+roads_parking_service,708845924,,20,5,2.76
+roads_parking_service,708847748,,38,38,0.0
+roads_parking_service,708847749,,38,38,0.0
+roads_parking_service,708849122,,11,8,2.2
+roads_parking_service,708851254,,102,100,2.33
+roads_parking_service,708852747,,22,6,19.34
+roads_parking_service,708856202,,86,82,3.99
+roads_parking_service,708860007,,52,48,3.45
+roads_parking_service,708860008,,270,269,0.73
+roads_parking_service,708860009,,41,41,0.0
+roads_parking_service,708860010,,40,40,0.0
+roads_parking_service,708860011,,50,48,1.67
+roads_parking_service,708860012,,41,41,0.08
+roads_parking_service,708860013,,40,40,0.0
+roads_parking_service,708860014,,38,37,0.35
+roads_parking_service,708860015,,33,33,0.0
+roads_parking_service,708860016,,47,42,2.27
+roads_parking_service,708860017,,30,30,0.0
+roads_parking_service,708860018,,30,30,0.0
+roads_parking_service,708860019,,27,27,0.0
+roads_parking_service,708861501,,56,56,0.0
+roads_parking_service,708865725,,123,123,0.0
+roads_parking_service,708865727,,44,44,0.0
+roads_parking_service,708865728,,44,44,0.0
+roads_parking_service,708865729,,44,44,0.0
+roads_parking_service,708865730,,44,44,0.0
+roads_parking_service,708865731,,44,44,0.0
+roads_parking_service,708865732,,14,14,0.0
+roads_parking_service,708865733,,14,14,0.0
+roads_parking_service,708869614,,12,10,1.75
+roads_parking_service,708871834,,106,97,2.67
+roads_parking_service,708877896,,66,66,0.0
+roads_parking_service,708883451,,21,20,1.21
+roads_parking_service,708885382,,15,13,2.74
+roads_parking_service,708885383,,16,11,8.9
+roads_parking_service,709143272,,40,40,0.0
+roads_parking_service,709143572,,58,57,1.75
+roads_parking_service,709143573,,10,10,0.0
+roads_parking_service,709143574,,13,13,0.0
+roads_parking_service,709143728,,29,27,1.75
+roads_parking_service,709143729,,15,15,0.0
+roads_parking_service,709144310,,11,8,2.2
+roads_parking_service,709144399,,11,8,2.2
+roads_parking_service,709144596,,12,12,0.0
+roads_parking_service,709146495,,13,13,0.0
+roads_parking_service,709146665,,23,23,0.0
+roads_parking_service,709146756,,75,73,1.25
+roads_parking_service,709146757,,31,31,0.0
+roads_parking_service,709152496,,22,21,0.3
+roads_parking_service,709153278,,45,29,13.08
+roads_parking_service,709153859,,20,20,0.0
+roads_parking_service,709156411,,24,22,0.98
+roads_parking_service,709157001,,58,53,2.7
+roads_parking_service,709157225,,94,92,1.97
+roads_parking_service,709162916,,35,35,0.0
+roads_parking_service,709163272,,31,31,0.0
+roads_parking_service,709164033,,53,52,0.79
+roads_parking_service,709165271,,29,27,1.75
+roads_parking_service,709165489,,14,12,1.75
+roads_parking_service,709187443,,28,24,3.0
+roads_parking_service,709187802,,11,8,2.2
+roads_parking_service,709188364,,25,25,0.0
+roads_parking_service,709188638,,18,18,0.0
+roads_parking_service,709188758,,35,27,6.65
+roads_parking_service,709189004,,33,32,1.75
+roads_parking_service,709189005,,75,73,1.59
+roads_parking_service,709189647,,112,96,10.17
+roads_parking_service,709189709,,27,26,0.5
+roads_parking_service,709190900,,47,45,1.7
+roads_parking_service,709190901,,31,30,1.68
+roads_parking_service,709191171,,27,26,0.5
+roads_parking_service,709191540,,22,19,2.7
+roads_parking_service,709192004,,35,33,0.35
+roads_parking_service,709192005,,33,33,0.0
+roads_parking_service,709194492,,99,85,3.6
+roads_parking_service,709195030,,23,22,1.75
+roads_parking_service,709195199,,56,52,1.05
+roads_parking_service,709196257,,26,18,7.61
+roads_parking_service,709196592,,84,81,1.03
+roads_parking_service,709198024,,94,93,0.6
+roads_parking_service,709198025,,24,24,0.0
+roads_parking_service,709198228,,33,32,0.49
+roads_parking_service,709199186,,21,21,0.0
+roads_parking_service,709199372,,5,5,0.0
+roads_parking_service,709199746,South University Drive,167,162,4.62
+roads_parking_service,715995709,,77,75,0.97
+roads_parking_service,722175369,,27,10,9.06
+roads_parking_service,722180504,,13,11,1.75
+roads_parking_service,722184276,,18,16,1.87
+roads_parking_service,722205034,,4,2,2.2
+roads_parking_service,722205035,,4,2,2.2
+roads_parking_service,722206240,,15,13,1.75
+roads_parking_service,722207047,,53,32,20.25
+roads_parking_service,722207048,,26,18,15.13
+roads_parking_service,722207049,,44,44,0.0
+roads_parking_service,722208274,,14,12,1.97
+roads_parking_service,722210688,,18,17,0.5
+roads_parking_service,722211662,,88,83,4.69
+roads_parking_service,722213381,,8,3,9.5
+roads_parking_service,722217944,,22,22,0.0
+roads_parking_service,722219213,,12,12,0.0
+roads_parking_service,722219751,,28,9,16.2
+roads_parking_service,723123103,,93,89,1.25
+roads_parking_service,749449655,,78,78,0.0
+roads_parking_service,749734022,,46,43,2.2
+roads_parking_service,749734023,,45,45,0.0
+roads_parking_service,749735862,,51,51,0.02
+roads_parking_service,749735863,,13,13,0.0
+roads_parking_service,749735864,,21,21,0.0
+roads_parking_service,749735865,,34,34,0.0
+roads_parking_service,749735866,,30,30,0.0
+roads_parking_service,749735867,,22,22,0.0
+roads_parking_service,749735868,,15,15,0.0
+roads_parking_service,749743953,,86,86,0.0
+roads_parking_service,749743954,,33,33,0.0
+roads_parking_service,749743955,,62,62,0.0
+roads_parking_service,749743956,,10,10,0.0
+roads_parking_service,749743957,,33,33,0.0
+roads_parking_service,750191114,,62,60,1.4
+roads_parking_service,754892045,,12,11,0.5
+roads_parking_service,769789193,,129,126,0.61
+roads_parking_service,769789194,,12,11,0.88
+roads_parking_service,779491563,,56,52,2.17
+roads_parking_service,779491564,,40,40,0.0
+roads_parking_service,779491565,,9,9,0.15
+roads_parking_service,779491566,,42,42,0.0
+roads_parking_service,779491568,,42,38,3.91
+roads_parking_service,779491569,,42,42,0.0
+roads_parking_service,779491570,,109,109,0.0
+roads_parking_service,779491571,,116,114,1.19
+roads_parking_service,779491572,,10,10,0.0
+roads_parking_service,781673068,,138,138,0.0
+roads_parking_service,781673069,,52,52,0.0
+roads_parking_service,782632927,,77,72,2.6
+roads_parking_service,789763921,,110,110,0.0
+roads_parking_service,795843440,,5,5,0.0
+roads_parking_service,795843446,,8,8,0.0
+roads_parking_service,795843447,,43,42,0.79
+roads_parking_service,802692797,,6,3,2.31
+roads_parking_service,803483360,,33,33,0.0
+roads_parking_service,803755066,,203,203,0.0
+roads_parking_service,803755086,,52,51,0.38
+roads_parking_service,803767285,CityBus Center Bus Parking Area,63,63,0.0
+roads_parking_service,807211192,,198,198,0.0
+roads_parking_service,814635540,,33,30,2.32
+roads_parking_service,835919805,,3,0,0.47
+roads_parking_service,835919807,,25,21,3.3
+roads_parking_service,835919808,,25,24,0.72
+roads_parking_service,835919809,,48,43,4.19
+roads_parking_service,837002797,,137,135,1.18
+roads_parking_service,840884047,,33,33,0.0
+roads_parking_service,840884048,,63,63,0.0
+roads_parking_service,840884049,,17,17,0.0
+roads_parking_service,840884050,,22,22,0.0
+roads_parking_service,840884051,,14,14,0.0
+roads_parking_service,840884052,,6,4,1.48
+roads_parking_service,843164542,,37,37,0.0
+roads_parking_service,858789126,Quincy Street,143,143,0.0
+roads_parking_service,859024670,,5,0,9.88
+roads_parking_service,859145037,,22,22,0.0
+roads_parking_service,859155336,,15,15,0.0
+roads_parking_service,859155337,,44,44,0.0
+roads_parking_service,859160164,,18,18,0.0
+roads_parking_service,859160165,,18,18,0.0
+roads_parking_service,859160166,,73,73,0.0
+roads_parking_service,859160167,,80,80,0.0
+roads_parking_service,860684558,,132,132,0.0
+roads_parking_service,860684559,,56,52,2.09
+roads_parking_service,860684561,,32,32,0.0
+roads_parking_service,860684562,,68,68,0.0
+roads_parking_service,860684563,,21,21,0.0
+roads_parking_service,860684564,,21,21,0.0
+roads_parking_service,860684566,,29,29,0.0
+roads_parking_service,860684568,,31,31,0.0
+roads_parking_service,860684569,,9,9,0.0
+roads_parking_service,860684570,,11,11,0.0
+roads_parking_service,860693767,,27,27,0.0
+roads_parking_service,860777064,,44,44,0.0
+roads_parking_service,860777065,,39,37,0.94
+roads_parking_service,860777067,,44,44,0.0
+roads_parking_service,860777068,,8,8,0.0
+roads_parking_service,860777069,,15,15,0.0
+roads_parking_service,860777070,,23,22,0.19
+roads_parking_service,860777071,,7,7,0.0
+roads_parking_service,860777072,,12,11,0.19
+roads_parking_service,860777073,,25,25,0.0
+roads_parking_service,860777074,,86,82,2.05
+roads_parking_service,860777076,,35,35,0.0
+roads_parking_service,860784153,,55,55,0.0
+roads_parking_service,860784154,,84,83,1.25
+roads_parking_service,860784155,,32,32,0.0
+roads_parking_service,860808205,,63,63,0.0
+roads_parking_service,860808206,,59,59,0.0
+roads_parking_service,860808207,,39,39,0.0
+roads_parking_service,860808208,,21,21,0.0
+roads_parking_service,860808211,,44,44,0.0
+roads_parking_service,860808215,,14,14,0.0
+roads_parking_service,860808216,,14,14,0.0
+roads_parking_service,860808217,,13,13,0.0
+roads_parking_service,860826637,,9,6,5.21
+roads_parking_service,860826638,,5,3,3.93
+roads_parking_service,860826639,,20,20,0.1
+roads_parking_service,860829316,,10,5,8.98
+roads_parking_service,860841167,,58,58,0.0
+roads_parking_service,860893304,,40,37,2.3
+roads_parking_service,860901798,,47,47,0.0
+roads_parking_service,860901799,,67,65,1.0
+roads_parking_service,860901800,,60,60,0.0
+roads_parking_service,860903236,,56,45,7.53
+roads_parking_service,860916351,,6,4,2.1
+roads_parking_service,860916352,,6,6,0.0
+roads_parking_service,860921820,,61,61,0.0
+roads_parking_service,860921821,,75,75,0.0
+roads_parking_service,860921823,,13,13,0.0
+roads_parking_service,860921824,,72,72,0.0
+roads_parking_service,860923579,,161,161,0.0
+roads_parking_service,862466138,,189,188,0.48
+roads_parking_service,862466139,,58,58,0.0
+roads_parking_service,862466140,,87,87,0.0
+roads_parking_service,862466141,,14,14,0.0
+roads_parking_service,863102307,,79,79,0.0
+roads_parking_service,863102308,,84,83,0.57
+roads_parking_service,863102309,,29,28,0.35
+roads_parking_service,863102310,,29,28,0.36
+roads_parking_service,864501941,,10,6,2.37
+roads_parking_service,864849368,,81,77,2.86
+roads_parking_service,864928285,,16,13,2.2
+roads_parking_service,865227075,,63,63,0.0
+roads_parking_service,866212443,,88,88,0.0
+roads_parking_service,866272794,,125,125,0.0
+roads_parking_service,866278088,,11,7,2.39
+roads_parking_service,866802211,,51,50,0.91
+roads_parking_service,866802213,,22,21,0.31
+roads_parking_service,866802214,,33,29,1.46
+roads_parking_service,866802215,,35,33,1.13
+roads_parking_service,866952933,,53,52,0.57
+roads_parking_service,869061394,,22,22,0.0
+roads_parking_service,869723925,,127,127,0.0
+roads_parking_service,869723926,,34,34,0.0
+roads_parking_service,869723927,,34,34,0.0
+roads_parking_service,869723928,,34,34,0.0
+roads_parking_service,869723929,,34,34,0.0
+roads_parking_service,869723931,,5,5,0.0
+roads_parking_service,869723932,,13,13,0.0
+roads_parking_service,884246127,,125,115,4.86
+roads_parking_service,886033788,,47,46,0.49
+roads_parking_service,886048182,,36,36,0.0
+roads_parking_service,886053435,,77,77,0.0
+roads_parking_service,886253369,,56,56,0.0
+roads_parking_service,886346232,,113,113,0.0
+roads_parking_service,886350448,,37,37,0.0
+roads_parking_service,886350449,,21,21,0.0
+roads_parking_service,886359915,,35,35,0.0
+roads_parking_service,886359916,,25,25,0.0
+roads_parking_service,888012968,,62,61,0.55
+roads_parking_service,888012984,,6,2,2.2
+roads_parking_service,888012985,,88,88,0.04
+roads_parking_service,888185697,,51,46,4.37
+roads_parking_service,888235811,,7,7,0.0
+roads_parking_service,888428638,,56,56,0.0
+roads_parking_service,888428641,,26,22,2.7
+roads_parking_service,888428642,,13,9,2.7
+roads_parking_service,888428643,,7,7,0.0
+roads_parking_service,888428644,,25,25,0.0
+roads_parking_service,888428645,,21,21,0.0
+roads_parking_service,888437573,,11,11,0.0
+roads_parking_service,894976270,CityBus Center Bus Parking Area,50,47,3.49
+roads_parking_service,894978155,North 2nd Street,32,31,0.5
+roads_parking_service,895564823,,10,8,1.0
+roads_parking_service,908012355,,31,31,0.0
+roads_parking_service,908195218,,26,24,1.58
+roads_parking_service,908200920,,173,173,0.0
+roads_parking_service,911119686,,63,60,2.77
+roads_parking_service,911119687,,42,42,0.0
+roads_parking_service,911119688,,259,254,2.46
+roads_parking_service,911119689,,73,73,0.0
+roads_parking_service,911119690,,41,40,0.31
+roads_parking_service,911236647,,42,41,0.39
+roads_parking_service,911247921,,25,22,2.01
+roads_parking_service,911247922,,26,22,2.24
+roads_parking_service,911254551,,51,49,1.0
+roads_parking_service,911254552,,51,51,0.0
+roads_parking_service,911254553,,55,55,0.0
+roads_parking_service,911254554,,14,14,0.0
+roads_parking_service,911254556,,20,20,0.0
+roads_parking_service,911254557,,11,11,0.0
+roads_parking_service,911254558,,78,78,0.0
+roads_parking_service,911260849,,30,25,2.3
+roads_parking_service,911260850,,143,106,9.21
+roads_parking_service,911260851,,200,189,2.6
+roads_parking_service,911260852,,96,95,1.42
+roads_parking_service,911281557,,15,13,1.0
+roads_parking_service,911281558,,9,8,1.56
+roads_parking_service,911281559,,22,22,0.0
+roads_parking_service,911281560,,61,59,1.0
+roads_parking_service,911281561,,44,41,1.0
+roads_parking_service,911281562,,44,42,1.0
+roads_parking_service,911281563,,29,26,1.0
+roads_parking_service,911281564,,33,27,6.68
+roads_parking_service,911288369,,53,53,0.0
+roads_parking_service,911288370,,43,43,0.0
+roads_parking_service,911288371,,17,17,0.0
+roads_parking_service,911288372,,164,164,0.0
+roads_parking_service,911288373,Rose Lane,46,46,0.0
+roads_parking_service,911306433,,25,25,0.0
+roads_parking_service,911312663,,45,45,0.0
+roads_parking_service,911312664,,65,65,0.0
+roads_parking_service,911549483,,26,22,3.5
+roads_parking_service,911549484,,39,39,0.0
+roads_parking_service,911549485,,44,44,0.0
+roads_parking_service,912231536,,61,61,0.0
+roads_parking_service,912231537,,52,51,0.9
+roads_parking_service,912236020,,16,13,2.9
+roads_parking_service,912269549,,55,55,0.0
+roads_parking_service,912296755,,45,45,0.0
+roads_parking_service,912296756,,40,40,0.0
+roads_parking_service,912356109,,74,70,2.6
+roads_parking_service,912356110,,19,19,0.0
+roads_parking_service,919195488,,36,31,4.63
+roads_parking_service,926213759,,25,25,0.0
+roads_parking_service,926232014,,29,28,0.44
+roads_parking_service,926232015,,72,70,1.0
+roads_parking_service,926434508,,22,14,15.77
+roads_parking_service,926528566,,11,8,2.2
+roads_parking_service,926528567,,88,84,3.5
+roads_parking_service,926528568,,26,26,0.0
+roads_parking_service,926528570,,28,28,0.0
+roads_parking_service,926528571,,26,26,0.0
+roads_parking_service,926528572,,39,39,0.0
+roads_parking_service,926741458,,55,55,0.0
+roads_parking_service,926757071,,45,45,0.0
+roads_parking_service,926757072,,32,32,0.0
+roads_parking_service,926757073,,28,28,0.0
+roads_parking_service,926757074,,22,22,0.0
+roads_parking_service,926757075,,29,29,0.0
+roads_parking_service,926757076,,44,44,0.0
+roads_parking_service,926757077,,23,23,0.0
+roads_parking_service,926757078,,58,58,0.0
+roads_parking_service,926757079,,20,20,0.0
+roads_parking_service,926757080,,20,20,0.0
+roads_parking_service,926757081,,36,36,0.0
+roads_parking_service,926757082,,96,96,0.0
+roads_parking_service,926757083,,308,308,0.0
+roads_parking_service,926757084,,21,21,0.0
+roads_parking_service,926757085,,22,22,0.0
+roads_parking_service,926977842,,17,13,3.5
+roads_parking_service,926992623,,18,17,0.3
+roads_parking_service,927110287,,59,56,2.35
+roads_parking_service,927261107,,26,24,1.0
+roads_parking_service,927538497,,26,23,2.2
+roads_parking_service,927656131,,65,65,0.0
+roads_parking_service,927656132,,100,100,0.0
+roads_parking_service,927656133,,44,44,0.0
+roads_parking_service,929475116,,26,26,0.0
+roads_parking_service,929475117,,66,66,0.0
+roads_parking_service,930497342,,51,48,2.83
+roads_parking_service,930497343,,25,22,2.2
+roads_parking_service,930846595,,17,17,0.0
+roads_parking_service,930846596,,4,1,5.99
+roads_parking_service,932389479,,52,51,2.08
+roads_parking_service,932389480,,39,39,0.05
+roads_parking_service,932656635,,9,6,2.25
+roads_parking_service,932656656,,14,14,0.0
+roads_parking_service,932656670,,20,14,5.45
+roads_parking_service,932656691,,14,14,0.0
+roads_parking_service,932656699,,5,5,0.0
+roads_parking_service,932656700,,9,9,0.0
+roads_parking_service,936848577,,12,8,3.74
+roads_parking_service,936848578,,12,8,3.61
+roads_parking_service,936884193,,22,20,0.87
+roads_parking_service,936947575,,55,55,0.0
+roads_parking_service,936947591,,15,15,0.0
+roads_parking_service,936973434,,19,19,0.0
+roads_parking_service,937011860,,33,33,0.0
+roads_parking_service,937280285,,9,5,7.14
+roads_parking_service,937280286,,8,5,2.66
+roads_parking_service,937299599,,9,9,0.0
+roads_parking_service,937482904,,22,19,3.29
+roads_parking_service,938318950,,15,12,2.2
+roads_parking_service,938318951,,4,4,0.0
+roads_parking_service,938318952,,17,17,0.0
+roads_parking_service,938318953,,23,23,0.0
+roads_parking_service,938318954,,17,17,0.0
+roads_parking_service,938318955,,20,20,0.0
+roads_parking_service,938318956,,29,29,0.0
+roads_parking_service,938318957,,13,13,0.0
+roads_parking_service,938318958,,16,16,0.0
+roads_parking_service,938318959,,6,6,0.0
+roads_parking_service,939208942,,29,28,0.5
+roads_parking_service,941664808,,74,74,0.0
+roads_parking_service,941664826,,26,24,2.0
+roads_parking_service,942020207,,33,33,0.0
+roads_parking_service,942020208,,74,0,40.39
+roads_parking_service,942020209,,11,8,5.39
+roads_parking_service,942020221,,36,36,0.0
+roads_parking_service,942020222,,18,18,0.0
+roads_parking_service,942297383,,22,19,2.8
+roads_parking_service,942297400,,9,2,13.34
+roads_parking_service,942369236,,14,13,0.8
+roads_parking_service,942369270,,41,41,0.0
+roads_parking_service,942369271,,19,19,0.0
+roads_parking_service,942369294,,51,51,0.0
+roads_parking_service,942369295,,6,4,1.07
+roads_parking_service,942369296,,58,58,0.0
+roads_parking_service,942897428,,38,38,0.0
+roads_parking_service,942897429,,14,3,20.84
+roads_parking_service,942897430,,21,20,0.24
+roads_parking_service,942897431,,9,9,0.0
+roads_parking_service,942897432,,23,23,0.0
+roads_parking_service,942897433,,48,48,0.01
+roads_parking_service,942897434,,46,45,0.53
+roads_parking_service,942897435,,14,14,0.0
+roads_parking_service,942897436,,16,14,0.5
+roads_parking_service,942897437,,12,10,0.5
+roads_parking_service,942897438,,49,49,0.0
+roads_parking_service,942897439,,56,54,2.14
+roads_parking_service,942897440,,107,106,0.85
+roads_parking_service,942897441,,55,54,1.71
+roads_parking_service,942897442,,27,27,0.1
+roads_parking_service,945041436,,14,14,0.0
+roads_parking_service,945041437,,27,2,25.8
+roads_parking_service,945041438,,25,25,0.0
+roads_parking_service,945041439,,15,13,1.25
+roads_parking_service,945075453,,48,48,0.0
+roads_parking_service,945408787,,19,19,0.0
+roads_parking_service,945408788,,29,29,0.0
+roads_parking_service,945408790,,11,11,0.0
+roads_parking_service,945429105,,56,53,1.58
+roads_parking_service,945485377,,26,26,0.0
+roads_parking_service,945485378,,11,10,1.57
+roads_parking_service,945485379,,24,24,0.0
+roads_parking_service,945485380,,5,5,0.0
+roads_parking_service,945485387,,11,9,1.0
+roads_parking_service,970455220,,49,49,0.0
+roads_parking_service,970486574,,4,4,0.0
+roads_parking_service,970743879,,7,7,0.0
+roads_parking_service,970743880,,28,28,0.0
+roads_parking_service,970743881,,45,45,0.0
+roads_parking_service,978906570,,17,13,2.45
+roads_parking_service,978906572,,27,24,2.16
+roads_parking_service,978906573,,26,26,0.0
+roads_parking_service,993769659,,98,98,0.0
+roads_parking_service,1033653896,,31,29,1.85
+roads_parking_service,1033653900,,71,71,0.0
+roads_parking_service,1033653901,,67,66,0.41
+roads_parking_service,1033653902,,59,58,0.24
+roads_parking_service,1033653903,,46,46,0.07
+roads_parking_service,1033653904,,31,31,0.0
+roads_parking_service,1033653905,,73,73,0.0
+roads_parking_service,1033653906,,69,69,0.0
+roads_parking_service,1033653907,,62,62,0.0
+roads_parking_service,1033653908,,55,55,0.0
+roads_parking_service,1033653909,,47,47,0.0
+roads_parking_service,1033653910,,34,33,1.81
+roads_parking_service,1033653917,,13,13,0.0
+roads_parking_service,1033653920,,27,27,0.0
+roads_parking_service,1033653929,,27,27,0.0
+roads_parking_service,1033653933,,26,26,0.0
+roads_parking_service,1033674890,,21,17,4.09
+roads_parking_service,1033674898,,13,13,0.0
+roads_parking_service,1033674899,,5,5,0.0
+roads_parking_service,1033674923,,16,16,0.0
+roads_parking_service,1034030156,,18,18,0.0
+roads_parking_service,1034030157,,33,33,0.0
+roads_parking_service,1034040096,,6,4,1.25
+roads_parking_service,1034040097,,26,17,5.5
+roads_parking_service,1034040101,,15,11,3.3
+roads_parking_service,1035764281,,18,14,2.45
+roads_parking_service,1035764305,,32,28,1.87
+roads_parking_service,1038256447,,5,2,4.2
+roads_parking_service,1039675235,,51,51,0.0
+roads_parking_service,1039675238,,9,9,0.0
+roads_parking_service,1039675239,,6,6,0.0
+roads_parking_service,1039675243,,12,11,0.23
+roads_parking_service,1040689770,,14,14,0.0
+roads_parking_service,1040689771,,14,14,0.0
+roads_parking_service,1040689780,,10,10,0.0
+roads_parking_service,1040689781,,12,12,0.0
+roads_parking_service,1040699599,,5,4,0.34
+roads_parking_service,1040699600,,7,6,0.79
+roads_parking_service,1040699601,,36,36,0.0
+roads_parking_service,1040699602,,27,27,0.0
+roads_parking_service,1040699603,,34,34,0.0
+roads_parking_service,1040699614,,11,11,0.0
+roads_parking_service,1040699615,,11,11,0.0
+roads_parking_service,1040699617,,8,4,3.32
+roads_parking_service,1040699618,,10,10,0.0
+roads_parking_service,1040699628,,21,21,0.0
+roads_parking_service,1040699631,,15,15,0.0
+roads_parking_service,1040699632,,55,51,2.2
+roads_parking_service,1040699633,,21,21,0.05
+roads_parking_service,1046688287,,363,363,0.0
+roads_parking_service,1046688288,,48,48,0.0
+roads_parking_service,1046688289,,137,137,0.0
+roads_parking_service,1046688290,,253,253,0.0
+roads_parking_service,1053486291,,18,18,0.0
+roads_parking_service,1053796518,,10,9,1.27
+roads_parking_service,1058024434,,20,20,0.0
+roads_parking_service,1058024435,,15,15,0.0
+roads_parking_service,1069886879,,26,25,0.62
+roads_parking_service,1069886880,,11,11,0.12
+roads_parking_service,1070769688,,33,30,3.2
+roads_parking_service,1070769689,,14,11,3.2
+roads_parking_service,1072180183,,70,70,0.0
+roads_parking_service,1072180807,,2,2,0.0
+roads_parking_service,1072467096,Mathews Hall,12,12,0.0
+roads_parking_service,1072474686,,21,19,2.0
+roads_parking_service,1072480173,,14,14,0.0
+roads_parking_service,1073122247,,28,24,7.68
+roads_parking_service,1073217190,,16,16,0.0
+roads_parking_service,1073224746,,35,32,2.6
+roads_parking_service,1073251336,,35,35,0.0
+roads_parking_service,1073820844,,10,10,0.0
+roads_parking_service,1073820845,,8,7,1.29
+roads_parking_service,1073820846,,8,7,1.19
+roads_parking_service,1076046553,,26,26,0.0
+roads_parking_service,1076046554,,16,16,0.0
+roads_parking_service,1085245887,,8,8,0.0
+roads_parking_service,1085245898,,13,11,1.36
+roads_parking_service,1085448541,,54,51,1.14
+roads_parking_service,1087117426,,8,8,0.0
+roads_parking_service,1087117435,,8,8,0.0
+roads_parking_service,1087770426,,14,12,1.75
+roads_parking_service,1088309775,,119,117,1.83
+roads_parking_service,1088309776,,221,219,1.75
+roads_parking_service,1088309777,,74,74,0.0
+roads_parking_service,1088309778,,18,18,0.0
+roads_parking_service,1088309779,,18,18,0.0
+roads_parking_service,1088309781,,83,77,3.32
+roads_parking_service,1088309790,,27,27,0.0
+roads_parking_service,1088705224,,16,10,7.31
+roads_parking_service,1088705225,,13,11,2.0
+roads_parking_service,1088705231,,5,2,4.05
+roads_parking_service,1088705232,,17,17,0.0
+roads_parking_service,1088705233,,8,4,7.23
+roads_parking_service,1088705235,,9,9,0.0
+roads_parking_service,1088706529,,4,4,0.0
+roads_parking_service,1088706530,,10,6,6.87
+roads_parking_service,1088706531,,4,4,0.0
+roads_parking_service,1088706532,,6,3,4.21
+roads_parking_service,1088706533,,6,2,4.51
+roads_parking_service,1088706544,,19,5,19.22
+roads_parking_service,1088706549,,19,17,1.86
+roads_parking_service,1089328577,,7,5,1.81
+roads_parking_service,1091380992,,11,11,0.0
+roads_parking_service,1091382764,,8,8,0.0
+roads_parking_service,1091699676,,21,21,0.0
+roads_parking_service,1093265880,,76,76,0.0
+roads_parking_service,1093265911,,28,28,0.1
+roads_parking_service,1093265912,,12,12,0.1
+roads_parking_service,1093265915,,40,40,0.0
+roads_parking_service,1093265916,,43,43,0.0
+roads_parking_service,1093265918,,39,39,0.0
+roads_parking_service,1093265919,,50,50,0.0
+roads_parking_service,1093265927,,34,34,0.0
+roads_parking_service,1093265933,,13,13,0.0
+roads_parking_service,1093267693,,65,62,2.6
+roads_parking_service,1093267697,,33,33,0.0
+roads_parking_service,1093267716,,20,19,0.22
+roads_parking_service,1093267739,,16,16,0.0
+roads_parking_service,1093270446,,6,6,0.0
+roads_parking_service,1093270449,,8,8,0.0
+roads_parking_service,1093270450,,48,48,0.0
+roads_parking_service,1093270452,,27,27,0.0
+roads_parking_service,1093270453,,8,8,0.0
+roads_parking_service,1095756006,,33,28,1.68
+roads_parking_service,1095763273,,43,43,0.0
+roads_parking_service,1095763274,,22,22,0.0
+roads_parking_service,1095763317,,36,12,16.15
+roads_parking_service,1095763318,,11,0,29.17
+roads_parking_service,1095783089,,16,16,0.0
+roads_parking_service,1097616372,,7,6,0.59
+roads_parking_service,1097618140,,30,24,7.73
+roads_parking_service,1101856205,,67,64,2.2
+roads_parking_service,1102419998,,14,12,1.75
+roads_parking_service,1102419999,,14,11,2.21
+roads_parking_service,1103237492,,42,42,0.0
+roads_parking_service,1103303763,,11,9,1.98
+roads_parking_service,1103303764,,9,7,2.0
+roads_parking_service,1106726515,,81,81,0.0
+roads_parking_service,1106726516,,5,5,0.0
+roads_parking_service,1106726517,,161,135,24.94
+roads_parking_service,1106726518,,9,7,2.03
+roads_parking_service,1106726519,,9,8,1.12
+roads_parking_service,1106726527,,33,33,0.0
+roads_parking_service,1106726528,,10,10,0.0
+roads_parking_service,1117015064,,12,12,0.0
+roads_parking_service,1117767057,,15,15,0.0
+roads_parking_service,1117767058,,16,16,0.0
+roads_parking_service,1117767059,,24,24,0.0
+roads_parking_service,1137563013,,19,19,0.0
+roads_parking_service,1146932817,,21,21,0.0
+roads_parking_service,1146932818,,22,22,0.0
+roads_parking_service,1146932819,,11,11,0.0
+roads_parking_service,1146932820,,16,16,0.0
+roads_parking_service,1148423483,,32,32,0.0
+roads_parking_service,1148939856,,6,6,0.0
+roads_parking_service,1149086753,,53,53,0.0
+roads_parking_service,1149086754,,25,25,0.0
+roads_parking_service,1149086755,,23,23,0.0
+roads_parking_service,1149668137,,27,26,0.39
+roads_parking_service,1149668138,,29,29,0.0
+roads_parking_service,1149668139,,23,23,0.0
+roads_parking_service,1149668140,,12,12,0.0
+roads_parking_service,1149668141,,32,29,2.46
+roads_parking_service,1149668156,,63,63,0.0
+roads_parking_service,1149668157,,9,9,0.0
+roads_parking_service,1149668159,,41,41,0.0
+roads_parking_service,1153384237,,10,10,0.0
+roads_parking_service,1164703945,,44,40,2.14
+roads_parking_service,1199320831,,8,6,1.6
+roads_parking_service,1204039559,,3,3,0.0
+roads_parking_service,1204039560,,4,4,0.0
+roads_parking_service,1207299990,,7,7,0.0
+roads_parking_service,1207306497,,27,27,0.0
+roads_parking_service,1207309273,,81,78,1.93
+roads_parking_service,1207309274,,73,70,2.17
+roads_parking_service,1207309276,,15,13,1.03
+roads_parking_service,1207896378,,20,20,0.0
+roads_parking_service,1207896379,,28,28,0.0
+roads_parking_service,1207896380,,15,15,0.03
+roads_parking_service,1208103810,,77,73,2.2
+roads_parking_service,1209499696,,15,15,0.0
+roads_parking_service,1215878368,,19,16,2.2
+roads_parking_service,1219727417,,10,6,3.84
+roads_parking_service,1219727418,,5,5,0.0
+roads_parking_service,1225779776,,29,29,0.0
+roads_parking_service,1230253499,,3,3,0.0
+roads_parking_service,1230253500,,37,37,0.0
+roads_parking_service,1242326284,,27,27,0.0
+roads_parking_service,1242326285,,30,30,0.0
+roads_parking_service,1242326286,,20,20,0.0
+roads_parking_service,1242326287,,24,24,0.0
+roads_parking_service,1242326288,,18,18,0.0
+roads_parking_service,1242326289,,10,7,2.84
+roads_parking_service,1242326290,,10,6,3.5
+roads_parking_service,1242326291,,16,16,0.0
+roads_parking_service,1306942618,,3,3,0.0
+roads_parking_service,1318300750,,10,7,3.2
+roads_parking_service,1318300765,,135,128,2.82
+roads_parking_service,1319324761,,27,27,0.0
+roads_parking_service,1319343089,,17,17,0.0
+roads_parking_service,1319343090,,10,10,0.0
+roads_parking_service,1335364057,,24,23,1.53
+roads_parking_service,1420422971,,43,43,0.0
+roads_parking_service,1420422972,,14,13,1.1
+roads_parking_service,1420422973,,6,5,1.67
+roads_parking_service,1425872942,,6,4,2.17
+roads_parking_service,1429879660,,27,25,2.0
+roads_parking_service,1429879662,,28,28,0.0
+roads_parking_service,1429879663,,17,17,0.0
+roads_parking_service,1429879664,,9,5,3.5
+roads_parking_service,1429879665,,20,16,3.5
+roads_parking_service,1429879668,,29,29,0.0
+roads_parking_service,1429879669,,33,33,0.0
+roads_parking_service,1429879670,,27,27,0.0
+roads_parking_service,1431408807,,26,26,0.0
+roads_parking_service,1445267700,,22,22,0.0
+roads_parking_service,1447921554,,54,52,1.0
+roads_parking_service,1447921555,,10,10,0.0
+roads_parking_service,1456472907,,11,9,1.99
+roads_parking_service,1468514425,,25,24,0.36
+roads_parking_service,1502387999,,19,19,0.0
+roads_parking_service,1529760547,,104,104,0.0
+roads_parking_service,1529760548,,38,38,0.0
+roads_parking_service,1529760549,,72,72,0.0
+roads_parking_service,1529760550,,31,31,0.0
+roads_parking_service,1529760551,,198,198,0.0
+roads_parking_service,1529760552,,55,55,0.0
+roads_parking_service,1529760554,,35,32,2.57
+roads_parking_service,1536640117,,13,13,0.0
+roads_parking_service,1558117242,,48,48,0.0
+roads_parking_service,1558117243,,30,30,0.0
+roads_parking_service,1559000490,,36,32,3.5
+roads_parking_service,1559000491,,20,20,0.0

@@ -1,0 +1,350 @@
+{
+  "averages": {
+    "overall": 9.032759,
+    "roads": 9.03,
+    "artwork": 8.614286,
+    "precincts": 9.1625,
+    "modules": 9.192857
+  },
+  "groups": {
+    "roads_central_ns": {
+      "file": "modular/site/roads/roads_central_ns.blend",
+      "sha256": "dc2ac30e1e97c26dde2b5d634ace9f2e61c9da35b12d634a20df6bfd992de5d7",
+      "score": 9.2,
+      "finding": "University at Third has distinct green bike surfacing, stop bars and parallel crossing bars. Grant and Wood has a legible corner ramp. Moved one street sign off a ramp and grounded two lamps by the Oval Drive walk. The verge still alternates abruptly with parking pavement. Hayes and Meridian have short coverage gaps.",
+      "criteria": [
+        1.9,
+        2.35,
+        1.8,
+        1.4,
+        0.95,
+        0.8
+      ],
+      "previous_sha256": "98335f997ba497e1257f0072247a0390af8112e613fc0ccced5896423a73dd25"
+    },
+    "roads_mitch_daniels_state": {
+      "file": "modular/site/roads/roads_mitch_daniels_state.blend",
+      "sha256": "19384d5b4032ef8e55294860b33a6e17613fca9f94ffeb7afd49451b193b734d",
+      "score": 9.2,
+      "finding": "Median noses, opposing cycle tracks and crossing bars remain legible at Grant. The two State Street crossings now use the structural decks. The stop shelter has a shallow apron and the gutter inlet terminates abruptly. Some western stretches have repetitive planting.",
+      "criteria": [
+        1.95,
+        2.35,
+        1.8,
+        1.4,
+        0.9,
+        0.8
+      ]
+    },
+    "roads_west_south": {
+      "file": "modular/site/roads/roads_west_south.blend",
+      "sha256": "678427eb7352a3df5e80f98c38b3951904f84e480cff09f64c011a8e3ff2fe78",
+      "score": 9.1,
+      "finding": "The Jischke and Harrison roundabout matches the aerial approach angles and has a distinct truck apron. The Harrison bridge no longer has a floating road overhead. Ravinia Road still has missed segments and the outer verges need more planting.",
+      "criteria": [
+        1.9,
+        2.3,
+        1.8,
+        1.4,
+        0.9,
+        0.8
+      ]
+    },
+    "roads_stadium_northwestern": {
+      "file": "modular/site/roads/roads_stadium_northwestern.blend",
+      "sha256": "b4cc448046d44bf3e044abcddb027525b2b1ba100fa19d002d13434ecab0d56c",
+      "score": 8.95,
+      "finding": "Every sampled point has pavement. The oblique Stadium junction has separate crosswalks and a bike lane, but some turn approaches show abrupt striping ends. The east Ross-Ade embankment intrudes into the road in the full master. This prevents clearance acceptance even though the footprint mask passes.",
+      "criteria": [
+        1.7,
+        2.35,
+        1.75,
+        1.4,
+        0.95,
+        0.8
+      ]
+    },
+    "roads_parking_service": {
+      "file": "modular/site/roads/roads_parking_service.blend",
+      "sha256": "f2678b2e58da83f47eccbc68f410642ae639022e0fa41d64a5c644126ddd5f8d",
+      "score": 8.7,
+      "finding": "Accessible bays have symbols, access stripes and wheel stops. Moved three stop posts and one emergency phone off drives. Aisle coverage is the weakest of the five groups. Four ways have no matching samples. Some curbs end at grass without a return.",
+      "criteria": [
+        1.7,
+        2.25,
+        1.7,
+        1.35,
+        0.9,
+        0.8
+      ],
+      "previous_sha256": "c234923cf26c47824ee609f3abd64fdefc9a397f28de3e63999e32444e0d6c0f"
+    },
+    "precinct_centennial_walc": {
+      "file": "modular/site/precincts/precinct_centennial_walc.blend",
+      "sha256": "20e761aa8eda85d8209b542b8940cadec26d228313bac2a34e0705e9ab655643",
+      "score": 9.35,
+      "finding": "Clipped walkway spill at three boundaries. Paving bands and seatwalls meet cleanly. The repetitive tree silhouettes and simplified planting edges remain visible.",
+      "criteria": [
+        1.9,
+        2.35,
+        1.9,
+        1.4,
+        0.95,
+        0.85
+      ],
+      "previous_sha256": "c9c271fcd67f32acdcbfbed9fbe7c56f60913e39a8f118e91f4b6cc33cfd847a"
+    },
+    "precinct_chauncey_riverfront": {
+      "file": "modular/site/precincts/precinct_chauncey_riverfront.blend",
+      "sha256": "de7c9f4759a7ca19f5edffe0b346f4853a0690b5060268e41a85f283cf9c1dd7",
+      "score": 8.5,
+      "finding": "The banks and trail respond to slope, but the orthophoto shows far denser woods. A sparse trail edge and simple benches weaken pedestrian views.",
+      "criteria": [
+        1.75,
+        2.15,
+        1.65,
+        1.3,
+        0.9,
+        0.75
+      ],
+      "previous_sha256": "de7c9f4759a7ca19f5edffe0b346f4853a0690b5060268e41a85f283cf9c1dd7"
+    },
+    "precinct_discovery_park": {
+      "file": "modular/site/precincts/precinct_discovery_park.blend",
+      "sha256": "903ddd8e06295adf6ef51bc8c430c109b07fab4eb81f03b0a1cb5a64f1ae2246",
+      "score": 9.2,
+      "finding": "Planter coping, grasses and seating read well. Wide empty hardscape and repeated bench layouts limit realism.",
+      "criteria": [
+        1.9,
+        2.3,
+        1.85,
+        1.4,
+        0.95,
+        0.8
+      ],
+      "previous_sha256": "9afbb2d7b3354be6ea3894949ec98deaa433d7682907cf09d6dd950bbb806701"
+    },
+    "precinct_engineering_mall": {
+      "file": "modular/site/precincts/precinct_engineering_mall.blend",
+      "sha256": "f9cab9e25d726dd09d22b38554d756c7db67d474cfe7b849721fe93ca3246749",
+      "score": 9.45,
+      "finding": "The spokes now converge on the actual fountain. Brick edging, drains and the lamp ring read clearly. The water still looks too solid and the planted margins are uniform.",
+      "criteria": [
+        1.95,
+        2.4,
+        1.85,
+        1.45,
+        0.95,
+        0.85
+      ],
+      "previous_sha256": "f9cab9e25d726dd09d22b38554d756c7db67d474cfe7b849721fe93ca3246749"
+    },
+    "precinct_memorial_mall_union": {
+      "file": "modular/site/precincts/precinct_memorial_mall_union.blend",
+      "sha256": "2131e87e2307dbff7a6562995e1165b7f7f5d2a41b23c388269f14df77be8f71",
+      "score": 9.1,
+      "finding": "The duplicate fountain is gone. The former courtyard leaves a simplified area of lawn. Strong gateway and paving hierarchy, with sparse details in the larger courts.",
+      "criteria": [
+        1.85,
+        2.3,
+        1.85,
+        1.4,
+        0.9,
+        0.8
+      ],
+      "previous_sha256": "68f3ca6fbfd022f213a7543bbbbb3ea0282da9b43343bd40c0013d718c10b4e2"
+    },
+    "precinct_north_athletics": {
+      "file": "modular/site/precincts/precinct_north_athletics.blend",
+      "sha256": "17cc546829b7e4a84e5f93676a7c4dadb080d34a69ef2705107769f7dece0eb0",
+      "score": 9.1,
+      "finding": "Corrected the promenade, cycleway and aggregate edges. Brick courts and limestone beds are clear. The stadium interface remains unresolved.",
+      "criteria": [
+        1.8,
+        2.35,
+        1.8,
+        1.4,
+        0.95,
+        0.8
+      ],
+      "previous_sha256": "c298111c02fa8f1faf3905ebc30c7a4bf6b6a264a8e6845c9a847851bc2b2a78"
+    },
+    "precinct_north_central_quads": {
+      "file": "modular/site/precincts/precinct_north_central_quads.blend",
+      "sha256": "885136044c07b9e109a0a0076625a1c2ce10304decdb5ce5c074c734ebc32cec",
+      "score": 9.25,
+      "finding": "Good path branching and bench shadows. Dense crowns partially conceal the path approaches and the square bed margins look repetitive.",
+      "criteria": [
+        1.9,
+        2.35,
+        1.85,
+        1.4,
+        0.95,
+        0.8
+      ],
+      "previous_sha256": "885136044c07b9e109a0a0076625a1c2ce10304decdb5ce5c074c734ebc32cec"
+    },
+    "precinct_slayter_north_res": {
+      "file": "modular/site/precincts/precinct_slayter_north_res.blend",
+      "sha256": "257e095d3f0f9214a5eae7bebf304f26caf7e1855b9484fae7b4114e97fbd827",
+      "score": 8.9,
+      "finding": "The graded walks, sign plinth and playing fields read clearly. Trees are too regularly spaced and several pads have hard edges into the lawn.",
+      "criteria": [
+        1.85,
+        2.25,
+        1.75,
+        1.35,
+        0.9,
+        0.8
+      ],
+      "previous_sha256": "b0003c3cabf088ac62ef100d62199a5810cbb0324bef2b79b3724b6c0856c64e"
+    },
+    "precinct_south_campus_ag": {
+      "file": "modular/site/precincts/precinct_south_campus_ag.blend",
+      "sha256": "0c7355208ec10b2a0f3e21ccbcdeb0b7cf60ee7634eddc0bc12fc232accf56b4",
+      "score": 9.2,
+      "finding": "Clipped the walkway margins. Path junctions, acorn lamps and planted beds survive the repair. Some isolated benches sit directly on grass.",
+      "criteria": [
+        1.9,
+        2.3,
+        1.85,
+        1.4,
+        0.95,
+        0.8
+      ],
+      "previous_sha256": "5d908a20567cfebc9fdf93daf78ca21c11aacae911ff5b88b233130b8fdb93b5"
+    },
+    "precinct_third_street_promenade": {
+      "file": "modular/site/precincts/precinct_third_street_promenade.blend",
+      "sha256": "bec1b66241b1901eec2367128c1e635ce6854fc2cda48d7990ceb4c56e32eb45",
+      "score": 9.45,
+      "finding": "Readable gold lettering, contrasting concrete margins and cycle markings. One bench crowds a grate. Repeated furniture spacing is conspicuous.",
+      "criteria": [
+        1.95,
+        2.4,
+        1.85,
+        1.45,
+        0.95,
+        0.85
+      ],
+      "previous_sha256": "2ec0c8df241f59e6f8a88c2b171e530e29586373303878053b935e97e494de74"
+    },
+    "precinct_west_academic_beering": {
+      "file": "modular/site/precincts/precinct_west_academic_beering.blend",
+      "sha256": "2e83f48d949198b5b7d02cce6b473579a97f2d77f85c8accd5a219538fe9a13d",
+      "score": 9.3,
+      "finding": "Removed the overlapping generic basin. The relocated Loeb jets occupy the circular court. Some drainage and granite details remain schematic.",
+      "criteria": [
+        1.95,
+        2.35,
+        1.85,
+        1.4,
+        0.95,
+        0.8
+      ],
+      "previous_sha256": "91b79b5568b18d7c47142cd0fc4f6a7dad6522565f322aa3156befb44e475570"
+    },
+    "precinct_west_res_corec": {
+      "file": "modular/site/precincts/precinct_west_res_corec.blend",
+      "sha256": "197d65ee57e21269de49d5fe0de44b7c0792d7855e48e47505444aef8fe51c02",
+      "score": 9.15,
+      "finding": "The path and street interfaces read clearly with stone benches and bicycle markings. Large lawns have limited variation.",
+      "criteria": [
+        1.9,
+        2.3,
+        1.8,
+        1.4,
+        0.95,
+        0.8
+      ],
+      "previous_sha256": "3c73a18bb0d9ee87744756b50ac4e33985eb81f27f1f4dfc466d9ba947ccbcf3"
+    },
+    "campus_terrain": {
+      "file": "modular/site/terrain/campus_terrain.blend",
+      "sha256": "3acda3cd0f32cebb11207fa5e787ec1897e35b5c86a6a4a76e04b06333f0e967",
+      "score": 9.25,
+      "finding": "Four bridge structures span the river. The pedestrian paving, piers and railings read clearly. Distant banks need denser planting and less uniform rock treatment.",
+      "criteria": [
+        1.9,
+        2.35,
+        1.8,
+        1.4,
+        0.95,
+        0.85
+      ]
+    },
+    "campus_foliage_library": {
+      "file": "modular/site/libraries/campus_foliage_library.blend",
+      "sha256": "75eecd5a09fdf4473b75c3407a64d3d368af651940e99540471f1597cef1bfce",
+      "score": 9.5,
+      "finding": "59 marked groups in the normalized lineup. Species silhouettes and seasonal color remain distinct across levels of detail. Thin canopy edges are coarse at close range."
+    },
+    "campus_materials_library": {
+      "file": "modular/site/libraries/campus_materials_library.blend",
+      "sha256": "49632f151476f4c6d2c52400082a1efed029a79879b4cb0577412f93847aa1e0",
+      "score": 9.6,
+      "finding": "Checked packed textures and 33 sphere swatches. Good brick bonding, asphalt grain and metal variation. Color and water transparency still vary with lighting."
+    },
+    "campus_props_library": {
+      "file": "modular/site/libraries/campus_props_library.blend",
+      "sha256": "c8671ba5b8317c5e5b5637f634afcd4a7a58eb932c8dc4f6d8da71d8037aa9a6",
+      "score": 9.6,
+      "finding": "23 collection assets including shelter, stop sign, emergency phone and acorn lights. Strong silhouettes and readable signs. Minor hard transitions on smaller fixtures."
+    },
+    "landmarks": {
+      "file": "modular/site/campus_site.blend",
+      "sha256": "ea708a56aef125aa1da272d4e9306a0e602e2a05828aceb80a29c0668740054d",
+      "score": 8.6,
+      "finding": "Corrected the two fountain centers and removed the duplicate Loeb basin. The Engineering spray sheet still resembles a solid canopy. The MSEE skybridge lacks glazing detail.",
+      "previous_sha256": "1b498744fa2e5512d9ccd924b9e4d59e16062caf219519c1bc7a63fadc236322"
+    },
+    "Neil": {
+      "file": "modular/buildings/neil_armstrong_hall.blend",
+      "sha256": "38fc18db1b73f7e27cf4c9a5eb7e7dbc60f75462975c7c98f4185a2e24bfdcb6",
+      "score": 8.5,
+      "finding": "Replaced three blocks with a seated figure, turned head, individual fingers, loafers, collar and jacket folds. The face remains stylized and the book arrangement is simplified.",
+      "previous_sha256": "bf6a94d78b4a1e0ce001bbd8c55e990d8d4d90a82fd95bd7423e721dd0abf326"
+    },
+    "Mary": {
+      "file": "modular/buildings/st_thomas_aquinas_5535390.blend",
+      "sha256": "d49ff722a83678f6383720b40051329e4e72de031429e1488935ae5262fcc16b",
+      "score": 8.3,
+      "finding": "Replaced four primitive sections with a veiled, robed marble figure with joined hands. The pose and drapery are interpretive. No close photographic match was established.",
+      "previous_sha256": "15736690fabde617bb7987b616cf01d97bc9b1ffcb1de4e69ed6de859a9c4779"
+    },
+    "Ringel": {
+      "file": "modular/buildings/stewart_center.blend",
+      "sha256": "5355a22d32dee5f4d48fa66f398731117af399a1f9061463309d27e17a80f46f",
+      "score": 8.7,
+      "finding": "Four abstract works replace the cubes. The helix, twisted vessel, linked loops and stepped stone form are original gallery stand-ins. The current exhibition was not verified.",
+      "previous_sha256": "67fc8054a1fc8109d97295c4ffac98f52594d6d6fc658a126e07ea25a2086b22"
+    },
+    "Class": {
+      "file": "modular/buildings/class_of_1950.blend",
+      "sha256": "7f87b4ff199bb190f622391279375d219a0498f7c809aae3faa1720c9af301c9",
+      "score": 8.4,
+      "finding": "The bench, book and student poses show the exchange. Added brows, ears, hair, collars and lapels. The bodies and hands remain stiff and the faces are stylized.",
+      "previous_sha256": "524b6898241656bd7992dfa19329fd0154831c5c74f7d4486cfe6903a67e3df8"
+    },
+    "Molecule": {
+      "file": "modular/buildings/wetherill_laboratory_of_chemistry.blend",
+      "sha256": "744115ff56a901079f793d5ec81a0b15341d2207830398cc70a428584a363ed8",
+      "score": 9.1,
+      "finding": "The suspended framework, colored node lights, multiple bonds and fine suspension cables read from below. The lighting is fairly uniform."
+    },
+    "Bailey": {
+      "file": "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend",
+      "sha256": "c393ccfa8a53500481c557df0ea18f12b4043f0c413b4ff23888794994bb3704",
+      "score": 8.6,
+      "finding": "The two entrance reliefs have eased edges, separate satin fasteners and rear mounts. Both retain their contrasting note motif. The fastener pattern is inferred and the finish lacks weathering.",
+      "previous_sha256": "9931d8663f185eb5f2a19265ca5cb0c725d2c20cdb38432cfe19b144940e83d0"
+    },
+    "Faith": {
+      "file": "modular/buildings/faith_west_community_center_84aa829.blend",
+      "sha256": "e5be388471324a4edbf870b2216f44a52171838054eb499a6d2e3bfab7989cb0",
+      "score": 8.7,
+      "finding": "Welded lettering meshes, eased paint edges and added spacers under C and A. The diagonal view shows contact between rows. The arc of the C remains faceted.",
+      "previous_sha256": "30b62d9e1053668f50f5a68226eda3dd1eb43f828c35a9499706daaf8c16cdf9"
+    }
+  }
+}

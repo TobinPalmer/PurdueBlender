@@ -1,6 +1,7 @@
 """Run in Blender 5.3 with the saved master open. Does not modify the scene."""
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import bpy
@@ -8,6 +9,15 @@ import bpy
 folder = Path(__file__).resolve().parent
 root = folder.parents[1]
 report = json.loads((folder / "results.json").read_bytes())
+# Opt in to the two later, hash-bound sculpture revisions. The default
+# continues to verify the original placement snapshot exactly.
+if "--site-review-2026-12-14" in sys.argv:
+    site = json.loads((folder.parent / "site_review_2026_12_14" / "results.json").read_bytes())
+    for key in ("Class", "Faith"):
+        artwork = site["groups"][key]
+        record, = [r for r in report["buildings"] if r["asset"] == artwork["file"]]
+        assert record["asset_sha256"] == artwork["previous_sha256"]
+        record["asset_sha256"] = artwork["sha256"]
 master = Path(bpy.data.filepath)
 assert hashlib.sha256(master.read_bytes()).hexdigest() == report["master_sha256"]
 scene = bpy.context.scene

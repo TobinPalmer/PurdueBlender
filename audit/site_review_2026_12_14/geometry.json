@@ -1,0 +1,624 @@
+{
+  "before": {
+    "modules_expected": 18,
+    "modules_present": 18,
+    "modules_missing": [],
+    "total_static_meshes": 162,
+    "total_static_faces": 758055,
+    "total_linked_instances": 26196,
+    "unique_libraries_loaded": 21,
+    "broken_or_missing_libraries": [],
+    "precincts_with_boundary_overshoot": 3,
+    "pairwise_precinct_overlaps": [
+      {
+        "precinct_a": "precinct_centennial_walc",
+        "precinct_b": "precinct_engineering_mall",
+        "overlap_x_m": 435.317,
+        "overlap_y_m": 1.376
+      },
+      {
+        "precinct_a": "precinct_centennial_walc",
+        "precinct_b": "precinct_memorial_mall_union",
+        "overlap_x_m": 438.549,
+        "overlap_y_m": 1.335
+      },
+      {
+        "precinct_a": "precinct_centennial_walc",
+        "precinct_b": "precinct_third_street_promenade",
+        "overlap_x_m": 1.257,
+        "overlap_y_m": 219.995
+      },
+      {
+        "precinct_a": "precinct_centennial_walc",
+        "precinct_b": "precinct_west_academic_beering",
+        "overlap_x_m": 1.212,
+        "overlap_y_m": 1.287
+      },
+      {
+        "precinct_a": "precinct_centennial_walc",
+        "precinct_b": "precinct_north_central_quads",
+        "overlap_x_m": 1.262,
+        "overlap_y_m": 1.376
+      },
+      {
+        "precinct_a": "precinct_engineering_mall",
+        "precinct_b": "precinct_north_athletics",
+        "overlap_x_m": 435.317,
+        "overlap_y_m": 0.978
+      },
+      {
+        "precinct_a": "precinct_memorial_mall_union",
+        "precinct_b": "precinct_south_campus_ag",
+        "overlap_x_m": 439.476,
+        "overlap_y_m": 1.215
+      },
+      {
+        "precinct_a": "precinct_north_athletics",
+        "precinct_b": "precinct_west_res_corec",
+        "overlap_x_m": 1.319,
+        "overlap_y_m": 0.973
+      },
+      {
+        "precinct_a": "precinct_north_athletics",
+        "precinct_b": "precinct_north_central_quads",
+        "overlap_x_m": 540.0,
+        "overlap_y_m": 0.978
+      },
+      {
+        "precinct_a": "precinct_north_athletics",
+        "precinct_b": "precinct_chauncey_riverfront",
+        "overlap_x_m": 1.439,
+        "overlap_y_m": 820.978
+      },
+      {
+        "precinct_a": "precinct_north_athletics",
+        "precinct_b": "precinct_slayter_north_res",
+        "overlap_x_m": 1.322,
+        "overlap_y_m": 819.998
+      },
+      {
+        "precinct_a": "precinct_south_campus_ag",
+        "precinct_b": "precinct_west_academic_beering",
+        "overlap_x_m": 539.93,
+        "overlap_y_m": 1.195
+      },
+      {
+        "precinct_a": "precinct_south_campus_ag",
+        "precinct_b": "precinct_west_res_corec",
+        "overlap_x_m": 1.286,
+        "overlap_y_m": 1.215
+      },
+      {
+        "precinct_a": "precinct_south_campus_ag",
+        "precinct_b": "precinct_discovery_park",
+        "overlap_x_m": 1.289,
+        "overlap_y_m": 879.798
+      },
+      {
+        "precinct_a": "precinct_south_campus_ag",
+        "precinct_b": "precinct_chauncey_riverfront",
+        "overlap_x_m": 0.988,
+        "overlap_y_m": 881.215
+      }
+    ],
+    "elapsed_s": 3.34
+  },
+  "after": {
+    "modules_expected": 18,
+    "modules_present": 18,
+    "modules_missing": [],
+    "total_static_meshes": 162,
+    "total_static_faces": 754811,
+    "total_linked_instances": 26179,
+    "unique_libraries_loaded": 21,
+    "broken_or_missing_libraries": [],
+    "precincts_with_boundary_overshoot": 0,
+    "pairwise_precinct_overlaps": [],
+    "elapsed_s": 3.23
+  },
+  "roads": {
+    "roads_central_ns": {
+      "vertices": 143219,
+      "max_abs_offset": 0.22000427126884461,
+      "bad": 0,
+      "steep": 0,
+      "sample": []
+    },
+    "roads_mitch_daniels_state": {
+      "vertices": 101277,
+      "max_abs_offset": 0.15008820176124574,
+      "bad": 0,
+      "steep": 0,
+      "sample": []
+    },
+    "roads_parking_service": {
+      "vertices": 456123,
+      "max_abs_offset": 0.16500809371471406,
+      "bad": 0,
+      "steep": 0,
+      "sample": []
+    },
+    "roads_stadium_northwestern": {
+      "vertices": 89321,
+      "max_abs_offset": 0.5600004601478576,
+      "bad": 0,
+      "steep": 0,
+      "sample": []
+    },
+    "roads_west_south": {
+      "vertices": 97620,
+      "max_abs_offset": 0.4800004470348358,
+      "bad": 0,
+      "steep": 0,
+      "sample": []
+    }
+  },
+  "repairs": {
+    "roads_central_ns": [
+      5031,
+      0,
+      0
+    ],
+    "roads_mitch_daniels_state": [
+      49918,
+      1047,
+      0
+    ],
+    "roads_parking_service": [
+      156725,
+      0,
+      0
+    ],
+    "roads_stadium_northwestern": [
+      19796,
+      0,
+      0
+    ],
+    "roads_west_south": [
+      34899,
+      1245,
+      17
+    ]
+  },
+  "artwork": {
+    "faith_west_community_center_84aa829": {
+      "total": 136,
+      "changed": [
+        "FW_Cafe_Sculpture_FE",
+        "FW_Cafe_Sculpture_CA"
+      ]
+    },
+    "class_of_1950": {
+      "total": 74,
+      "changed": [
+        "CL50_L2_Statue_TheWayItWas"
+      ]
+    },
+    "massing_ralph_bettye_bailey_hall_406c4db": {
+      "total": 719,
+      "changed": [
+        "BALY_SculptureWhite",
+        "BALY_SculptureBlack"
+      ]
+    },
+    "neil_armstrong_hall": {
+      "total": 2400,
+      "changed": [
+        "ARMS_Statue_Notebook_on_Bench",
+        "ARMS_Statue_Limestone_Bench",
+        "ARMS_Statue_Neil_Head",
+        "ARMS_Statue_Neil_Torso",
+        "ARMS_Statue_Neil_Legs"
+      ]
+    },
+    "stewart_center": {
+      "total": 1760,
+      "changed": [
+        "Ringel_Sculpture_3",
+        "Ringel_Sculpture_2",
+        "Ringel_Sculpture_4",
+        "Ringel_Sculpture_1"
+      ]
+    },
+    "st_thomas_aquinas_5535390": {
+      "total": 64,
+      "changed": [
+        "ST_Ext_Mary_Statue_Marble"
+      ]
+    }
+  },
+  "master": {
+    "blender": "5.3.1",
+    "libraries": 847,
+    "missing": 0,
+    "modules": [
+      "SiteModule_terrain_campus_wabash",
+      "SiteModule_roads_mitch_daniels_state",
+      "SiteModule_roads_central_ns",
+      "SiteModule_roads_stadium_northwestern",
+      "SiteModule_roads_west_south",
+      "SiteModule_roads_parking_service",
+      "SiteModule_precinct_centennial_walc",
+      "SiteModule_precinct_engineering_mall",
+      "SiteModule_precinct_memorial_mall_union",
+      "SiteModule_precinct_third_street_promenade",
+      "SiteModule_precinct_north_athletics",
+      "SiteModule_precinct_south_campus_ag",
+      "SiteModule_precinct_west_academic_beering",
+      "SiteModule_precinct_west_res_corec",
+      "SiteModule_precinct_north_central_quads",
+      "SiteModule_precinct_discovery_park",
+      "SiteModule_precinct_chauncey_riverfront",
+      "SiteModule_precinct_slayter_north_res"
+    ],
+    "legacy_visible": [
+      "Skybridge_Slab_9",
+      "Skybridge_Slab_13",
+      "MSEE_to_EE_Skybridge_Enclosure",
+      "LoebFountain_Solomon_Loeb_Bronze_Plaque",
+      "LoebFountain_Polished_Black_Granite_Ring",
+      "LoebFountain_Perimeter_Drain_Grate_Trench",
+      "LoebFountain_Peak_Spray_Droplet_7",
+      "LoebFountain_Peak_Spray_Droplet_6",
+      "LoebFountain_Peak_Spray_Droplet_5",
+      "LoebFountain_Peak_Spray_Droplet_4",
+      "LoebFountain_Peak_Spray_Droplet_3",
+      "LoebFountain_Peak_Spray_Droplet_2",
+      "LoebFountain_Peak_Spray_Droplet_1",
+      "LoebFountain_Peak_Spray_Droplet_0",
+      "LoebFountain_Parabolic_Laminar_Arc_9",
+      "LoebFountain_Parabolic_Laminar_Arc_8",
+      "LoebFountain_Parabolic_Laminar_Arc_7",
+      "LoebFountain_Parabolic_Laminar_Arc_6",
+      "LoebFountain_Parabolic_Laminar_Arc_5",
+      "LoebFountain_Parabolic_Laminar_Arc_4",
+      "LoebFountain_Parabolic_Laminar_Arc_3",
+      "LoebFountain_Parabolic_Laminar_Arc_2",
+      "LoebFountain_Parabolic_Laminar_Arc_15",
+      "LoebFountain_Parabolic_Laminar_Arc_14",
+      "LoebFountain_Parabolic_Laminar_Arc_13",
+      "LoebFountain_Parabolic_Laminar_Arc_12",
+      "LoebFountain_Parabolic_Laminar_Arc_11",
+      "LoebFountain_Parabolic_Laminar_Arc_10",
+      "LoebFountain_Parabolic_Laminar_Arc_1",
+      "LoebFountain_Parabolic_Laminar_Arc_0",
+      "LoebFountain_Granite_DryDeck_Plaza",
+      "LoebFountain_Granite_Bollard_9",
+      "LoebFountain_Granite_Bollard_8",
+      "LoebFountain_Granite_Bollard_7",
+      "LoebFountain_Granite_Bollard_6",
+      "LoebFountain_Granite_Bollard_5",
+      "LoebFountain_Granite_Bollard_4",
+      "LoebFountain_Granite_Bollard_3",
+      "LoebFountain_Granite_Bollard_2",
+      "LoebFountain_Granite_Bollard_15",
+      "LoebFountain_Granite_Bollard_14",
+      "LoebFountain_Granite_Bollard_13",
+      "LoebFountain_Granite_Bollard_12",
+      "LoebFountain_Granite_Bollard_11",
+      "LoebFountain_Granite_Bollard_10",
+      "LoebFountain_Granite_Bollard_1",
+      "LoebFountain_Granite_Bollard_0",
+      "LoebFountain_Geyser_Peak_Spray_Crown",
+      "LoebFountain_Dedication_Granite_Pedestal",
+      "LoebFountain_Core_Supercharged_Geyser_Jet",
+      "LoebFountain_Central_Raised_Granite_Platform",
+      "LoebFountain_Center_Drain_Grate",
+      "LoebFountain_Center_Bullseye_Granite_Inlay",
+      "LoebFountain_Bubbler_Vertical_Jet_7",
+      "LoebFountain_Bubbler_Vertical_Jet_6",
+      "LoebFountain_Bubbler_Vertical_Jet_5",
+      "LoebFountain_Bubbler_Vertical_Jet_4",
+      "LoebFountain_Bubbler_Vertical_Jet_3",
+      "LoebFountain_Bubbler_Vertical_Jet_2",
+      "LoebFountain_Bubbler_Vertical_Jet_1",
+      "LoebFountain_Bubbler_Vertical_Jet_0",
+      "LoebFountain_Bollard_Nozzle_Cap_9",
+      "LoebFountain_Bollard_Nozzle_Cap_8",
+      "LoebFountain_Bollard_Nozzle_Cap_7",
+      "LoebFountain_Bollard_Nozzle_Cap_6",
+      "LoebFountain_Bollard_Nozzle_Cap_5",
+      "LoebFountain_Bollard_Nozzle_Cap_4",
+      "LoebFountain_Bollard_Nozzle_Cap_3",
+      "LoebFountain_Bollard_Nozzle_Cap_2",
+      "LoebFountain_Bollard_Nozzle_Cap_15",
+      "LoebFountain_Bollard_Nozzle_Cap_14",
+      "LoebFountain_Bollard_Nozzle_Cap_13",
+      "LoebFountain_Bollard_Nozzle_Cap_12",
+      "LoebFountain_Bollard_Nozzle_Cap_11",
+      "LoebFountain_Bollard_Nozzle_Cap_10",
+      "LoebFountain_Bollard_Nozzle_Cap_1",
+      "LoebFountain_Bollard_Nozzle_Cap_0",
+      "LoebFountain_Active_Deck_Water_Film",
+      "Fountain_Safety_Cylinder_Top_Rim",
+      "Fountain_HighPressure_Vertical_Water_Jet",
+      "Fountain_Cascading_Water_Umbrella_Plume",
+      "Engineering_Fountain_Stainless_Safety_Cylinder",
+      "Engineering_Fountain_Parabolic_Pylon_45",
+      "Engineering_Fountain_Parabolic_Pylon_315",
+      "Engineering_Fountain_Parabolic_Pylon_225",
+      "Engineering_Fountain_Parabolic_Pylon_135",
+      "EngFountain_Waterfall_Curtain_Sheet_45",
+      "EngFountain_Waterfall_Curtain_Sheet_315",
+      "EngFountain_Waterfall_Curtain_Sheet_225",
+      "EngFountain_Waterfall_Curtain_Sheet_135",
+      "EngFountain_Teak_Bench_Seat_90",
+      "EngFountain_Teak_Bench_Seat_45",
+      "EngFountain_Teak_Bench_Seat_315",
+      "EngFountain_Teak_Bench_Seat_270",
+      "EngFountain_Teak_Bench_Seat_225",
+      "EngFountain_Teak_Bench_Seat_180",
+      "EngFountain_Teak_Bench_Seat_135",
+      "EngFountain_Teak_Bench_Seat_0",
+      "EngFountain_Sculpted_Waterfall_Curtain_45",
+      "EngFountain_Sculpted_Waterfall_Curtain_315",
+      "EngFountain_Sculpted_Waterfall_Curtain_225",
+      "EngFountain_Sculpted_Waterfall_Curtain_135",
+      "EngFountain_LED_Uplight_Fixture_45",
+      "EngFountain_LED_Uplight_Fixture_315",
+      "EngFountain_LED_Uplight_Fixture_225",
+      "EngFountain_LED_Uplight_Fixture_135",
+      "EngFountain_Dedication_Limestone_Plinth",
+      "EngFountain_Class1939_Bronze_Plaque",
+      "EngFountain_Central_Supercharged_Geyser_Column",
+      "EngFountain_Aerated_Base_Foam_Pool"
+    ]
+  },
+  "artwork_world_bounds_and_faces": {
+    "FW_Cafe_Sculpture_FE": [
+      [
+        [
+          -692.759,
+          -692.254
+        ],
+        [
+          2195.847,
+          2197.146
+        ],
+        [
+          0.616,
+          1.71
+        ]
+      ],
+      546
+    ],
+    "FW_Cafe_Sculpture_CA": [
+      [
+        [
+          -692.777,
+          -692.237
+        ],
+        [
+          2195.507,
+          2197.486
+        ],
+        [
+          1.663,
+          2.699
+        ]
+      ],
+      107
+    ],
+    "CL50_L2_Statue_TheWayItWas": [
+      [
+        [
+          -117.224,
+          -115.652
+        ],
+        [
+          -132.408,
+          -131.795
+        ],
+        [
+          4.355,
+          6.095
+        ]
+      ],
+      11544
+    ],
+    "BALY_SculptureWhite": [
+      [
+        [
+          296.541,
+          313.379
+        ],
+        [
+          -15.695,
+          -3.503
+        ],
+        [
+          3.491,
+          9.25
+        ]
+      ],
+      862
+    ],
+    "BALY_SculptureBlack": [
+      [
+        [
+          296.532,
+          313.879
+        ],
+        [
+          -14.796,
+          -3.493
+        ],
+        [
+          3.661,
+          8.928
+        ]
+      ],
+      1360
+    ],
+    "ARMS_Statue_Notebook_on_Bench": [
+      [
+        [
+          -181.65,
+          -181.25
+        ],
+        [
+          410.675,
+          411.125
+        ],
+        [
+          0.66,
+          0.74
+        ]
+      ],
+      6
+    ],
+    "ARMS_Statue_Limestone_Bench": [
+      [
+        [
+          -183.175,
+          -180.725
+        ],
+        [
+          410.475,
+          411.325
+        ],
+        [
+          0.17,
+          0.67
+        ]
+      ],
+      6
+    ],
+    "ARMS_Statue_Neil_Head": [
+      [
+        [
+          -182.277,
+          -182.026
+        ],
+        [
+          410.672,
+          410.935
+        ],
+        [
+          1.416,
+          1.725
+        ]
+      ],
+      3080
+    ],
+    "ARMS_Statue_Neil_Torso": [
+      [
+        [
+          -182.602,
+          -181.698
+        ],
+        [
+          410.494,
+          410.984
+        ],
+        [
+          0.622,
+          1.49
+        ]
+      ],
+      4554
+    ],
+    "ARMS_Statue_Neil_Legs": [
+      [
+        [
+          -182.453,
+          -181.847
+        ],
+        [
+          410.12,
+          410.959
+        ],
+        [
+          0.004,
+          0.92
+        ]
+      ],
+      1732
+    ],
+    "Ringel_Sculpture_3": [
+      [
+        [
+          54.248,
+          54.653
+        ],
+        [
+          -273.455,
+          -273.095
+        ],
+        [
+          2.3,
+          2.954
+        ]
+      ],
+      2370
+    ],
+    "Ringel_Sculpture_2": [
+      [
+        [
+          57.222,
+          57.702
+        ],
+        [
+          -276.47,
+          -276.08
+        ],
+        [
+          2.3,
+          2.954
+        ]
+      ],
+      356
+    ],
+    "Ringel_Sculpture_4": [
+      [
+        [
+          52.25,
+          52.65
+        ],
+        [
+          -278.875,
+          -278.475
+        ],
+        [
+          2.3,
+          2.909
+        ]
+      ],
+      120
+    ],
+    "Ringel_Sculpture_1": [
+      [
+        [
+          51.255,
+          51.645
+        ],
+        [
+          -276.47,
+          -276.08
+        ],
+        [
+          2.3,
+          2.967
+        ]
+      ],
+      2592
+    ],
+    "ST_Ext_Mary_Statue_Marble": [
+      [
+        [
+          4.988,
+          5.568
+        ],
+        [
+          -382.708,
+          -382.233
+        ],
+        [
+          2.8,
+          4.497
+        ]
+      ],
+      4702
+    ]
+  }
+}

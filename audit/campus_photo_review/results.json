@@ -401,17 +401,18 @@
   "modular/buildings/stewart_center.blend": {
     "rank": 16,
     "name": "Stewart Center",
-    "asset_sha256": "67fc8054a1fc8109d97295c4ffac98f52594d6d6fc658a126e07ea25a2086b22",
+    "asset_sha256": "5355a22d32dee5f4d48fa66f398731117af399a1f9061463309d27e17a80f46f",
     "exterior": 9.0,
     "interior": 9.0,
     "status": "official",
-    "finding": "The west entrance now has paired vertical rib groups and a sill course. The closer views distinguish the low Loeb entrance from the tall south window bays. The aerial and historic references support the roof hierarchy and auditorium volumes. Fitted framed performance displays on the lobby woodwork using the theater photograph. Checked them at eye level along with Loeb and Fowler seating, the mural, library and welcome center. The segmented auditorium ceiling, aisle colors and patterned public flooring remain clear. Poster art is representative. The historic photos predate some renovations. The welcome center furniture and rear service elevations have less evidence than the performance spaces.",
+    "finding": "The west entrance now has paired vertical rib groups and a sill course. The closer views distinguish the low Loeb entrance from the tall south window bays. The aerial and historic references support the roof hierarchy and auditorium volumes. Fitted framed performance displays on the lobby woodwork using the theater photograph. Checked them at eye level along with Loeb and Fowler seating, the mural, library and welcome center. The segmented auditorium ceiling, aisle colors and patterned public flooring remain clear. Poster art is representative. The historic photos predate some renovations. The welcome center furniture and rear service elevations have less evidence than the performance spaces. Only the artwork group changed in the site review. Building scores carry forward from the previous review.",
     "previous": "[9.18/10 ext · 9.11/10 int (solo)](audit/grade9/16.md) · [Earlier review](audit/stewart_center/second_pass/review_r06/result.json)",
     "views": [
       "audit/campus_photo_review/revisions/16/67fc8054a1fc/views_1.jpg",
       "audit/campus_photo_review/revisions/16/67fc8054a1fc/views_2.jpg",
       "audit/campus_photo_review/revisions/16/67fc8054a1fc/views_3.jpg",
-      "audit/campus_photo_review/revisions/16/67fc8054a1fc/section.jpg"
+      "audit/campus_photo_review/revisions/16/67fc8054a1fc/section.jpg",
+      "finished_site/regrade_2026_12_14/Ringel.jpg"
     ],
     "references": [
       "audit/stewart_center/second_pass/sources/conv_loeb_front_seats_2015.jpg",
@@ -423,7 +424,7 @@
       "audit/stewart_center/second_pass/sources/ea_1360.jpg",
       "audit/stewart_center/second_pass/sources/wm_hawkins_se_oblique.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/16/67fc8054a1fc/README.md"
+    "report": "audit/campus_photo_review/revisions/16/5355a22d32de/README.md"
   },
   "modular/buildings/armory.blend": {
     "rank": 17,
@@ -456,16 +457,17 @@
   "modular/buildings/neil_armstrong_hall.blend": {
     "rank": 18,
     "name": "Neil Armstrong Hall",
-    "asset_sha256": "bf6a94d78b4a1e0ce001bbd8c55e990d8d4d90a82fd95bd7423e721dd0abf326",
+    "asset_sha256": "38fc18db1b73f7e27cf4c9a5eb7e7dbc60f75462975c7c98f4185a2e24bfdcb6",
     "exterior": 9.0,
     "interior": 9.1,
     "status": "official",
-    "finding": "The closer approach resolves the projecting red roof above the northwest entrance, curtain wall subdivisions and horizontal window band in the exterior photographs. Added vestibule downlights. Both long elevations and roof returns were checked separately. The comparison now includes the suspended command module from both directions and a balcony close-up. The silver rim has individual segments and fasteners. Added oak slats along the atrium glazing. Red soffit, open white trusses, glass gallery and stepped teaching room correspond to the reference views. The capsule rim is interpreted from the silhouette. The temporary anniversary graphic, landscaping and some fine exhibit markings are absent.",
+    "finding": "The closer approach resolves the projecting red roof above the northwest entrance, curtain wall subdivisions and horizontal window band in the exterior photographs. Added vestibule downlights. Both long elevations and roof returns were checked separately. The comparison now includes the suspended command module from both directions and a balcony close-up. The silver rim has individual segments and fasteners. Added oak slats along the atrium glazing. Red soffit, open white trusses, glass gallery and stepped teaching room correspond to the reference views. The capsule rim is interpreted from the silhouette. The temporary anniversary graphic, landscaping and some fine exhibit markings are absent. Only the artwork group changed in the site review. Building scores carry forward from the previous review.",
     "previous": "[9.23/10 ext · 9.12/10 int (solo)](audit/five/18.md) · [Earlier review](audit/neil_armstrong_hall/second_pass/review_r12/result.json)",
     "views": [
       "audit/campus_photo_review/revisions/18/bf6a94d78b4a/views_1.jpg",
       "audit/campus_photo_review/revisions/18/bf6a94d78b4a/views_2.jpg",
-      "audit/campus_photo_review/revisions/18/bf6a94d78b4a/section.jpg"
+      "audit/campus_photo_review/revisions/18/bf6a94d78b4a/section.jpg",
+      "finished_site/regrade_2026_12_14/Neil.jpg"
     ],
     "references": [
       "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg",
@@ -479,7 +481,7 @@
       "audit/neil_armstrong_hall/second_pass/r11/interior/w3_office.png",
       "audit/neil_armstrong_hall/second_pass/sources/user_provided_rear_entrance_1.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/18/bf6a94d78b4a/README.md"
+    "report": "audit/campus_photo_review/revisions/18/38fc18db1b73/README.md"
   },
   "modular/buildings/stone_hall_ston_d3f479a.blend": {
     "rank": 19,
@@ -653,17 +655,18 @@
   "modular/buildings/class_of_1950.blend": {
     "rank": 25,
     "name": "Class Of 1950",
-    "asset_sha256": "524b6898241656bd7992dfa19329fd0154831c5c74f7d4486cfe6903a67e3df8",
+    "asset_sha256": "7f87b4ff199bb190f622391279375d219a0498f7c809aae3faa1720c9af301c9",
     "exterior": 9.3,
     "interior": 9.3,
     "status": "official",
-    "finding": "The curved glass front follows the colonnade. Pale stone collars, roundels and benches align with the entrance imagery. The rear brick returns are less detailed. The two views of room 224 confirm the steep seating rake, twin screens, green boards, lecterns and lighting. The curved concourse retains the sculpture and plaque. The seminar room has simpler furniture. Projector housings and the spacing of the acoustic battens are approximations. The sculpture represents the composition without portrait detail.",
+    "finding": "The curved glass front follows the colonnade. Pale stone collars, roundels and benches align with the entrance imagery. The rear brick returns are less detailed. The two views of room 224 confirm the steep seating rake, twin screens, green boards, lecterns and lighting. The curved concourse retains the sculpture and plaque. The seminar room has simpler furniture. Projector housings and the spacing of the acoustic battens are approximations. The sculpture represents the composition without portrait detail. Only the artwork group changed in the site review. Building scores carry forward from the previous review.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/class_of_1950/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/class_of_1950/)",
     "views": [
       "audit/campus_photo_review/revisions/25/524b68982416/views_1.jpg",
       "audit/campus_photo_review/revisions/25/524b68982416/views_2.jpg",
       "audit/campus_photo_review/revisions/25/524b68982416/views_3.jpg",
-      "audit/campus_photo_review/revisions/25/524b68982416/section.jpg"
+      "audit/campus_photo_review/revisions/25/524b68982416/section.jpg",
+      "finished_site/regrade_2026_12_14/Class.jpg"
     ],
     "references": [
       "audit/class_of_1950/second_pass/sources/slideshare_slide1.jpg",
@@ -672,7 +675,7 @@
       "audit/class_of_1950/second_pass/sources/aerial_cl50_crop.png",
       "research/second_pass/buildings/class_of_1950/sources/aerial_world_imagery.png"
     ],
-    "report": "audit/campus_photo_review/revisions/25/524b68982416/README.md"
+    "report": "audit/campus_photo_review/revisions/25/7f87b4ff199b/README.md"
   },
   "modular/buildings/lawson_hall.blend": {
     "rank": 26,
@@ -1150,18 +1153,19 @@
   "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend": {
     "rank": 44,
     "name": "Ralph & Bettye Bailey Hall (BALY)",
-    "asset_sha256": "9931d8663f185eb5f2a19265ca5cb0c725d2c20cdb38432cfe19b144940e83d0",
+    "asset_sha256": "c393ccfa8a53500481c557df0ea18f12b4043f0c413b4ff23888794994bb3704",
     "exterior": 9.1,
     "interior": 8.9,
     "status": "official",
-    "finding": "The full-height glass connector, tall sign panel and contrasting brick volumes align with the north photographs. The canopy edge is plainer in the model. The tour shows the curved reception station and displays. The model also distinguishes the stepped rehearsal spaces, piano groups, handbell tables and history gallery. The cafe seating and reception backdrop remain sparse. A wider upper-level comparison is needed to confirm exhibit spacing and the rehearsal room finishes.",
+    "finding": "The full-height glass connector, tall sign panel and contrasting brick volumes align with the north photographs. The canopy edge is plainer in the model. The tour shows the curved reception station and displays. The model also distinguishes the stepped rehearsal spaces, piano groups, handbell tables and history gallery. The cafe seating and reception backdrop remain sparse. A wider upper-level comparison is needed to confirm exhibit spacing and the rehearsal room finishes. Only the artwork group changed in the site review. Building scores carry forward from the previous review.",
     "previous": "[9.06/10 ext · 9.08/10 int (solo)](audit/grade9/44.md) · [Earlier review](audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/review_r05/result.json)",
     "views": [
       "audit/campus_photo_review/revisions/44/9931d8663f18/views_1.jpg",
       "audit/campus_photo_review/revisions/44/9931d8663f18/views_2.jpg",
       "audit/campus_photo_review/revisions/44/9931d8663f18/views_3.jpg",
       "audit/campus_photo_review/revisions/44/9931d8663f18/views_4.jpg",
-      "audit/campus_photo_review/revisions/44/9931d8663f18/section.jpg"
+      "audit/campus_photo_review/revisions/44/9931d8663f18/section.jpg",
+      "finished_site/regrade_2026_12_14/Bailey.jpg"
     ],
     "references": [
       "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P4_purdue_lib304_north_frontal.jpg",
@@ -1174,7 +1178,7 @@
       "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P7_pmo_staff_2026_brick_letters_closeup.jpg",
       "research/second_pass/buildings/massing_ralph_bettye_bailey_hall_406c4db/sources/baly_exterior_oep_2026-04-02.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/44/9931d8663f18/README.md"
+    "report": "audit/campus_photo_review/revisions/44/c393ccfa8a53/README.md"
   },
   "modular/buildings/krannert_building.blend": {
     "rank": 45,
@@ -1220,11 +1224,11 @@
   "modular/buildings/st_thomas_aquinas_5535390.blend": {
     "rank": 47,
     "name": "St. Thomas Aquinas Center",
-    "asset_sha256": "15736690fabde617bb7987b616cf01d97bc9b1ffcb1de4e69ed6de859a9c4779",
+    "asset_sha256": "d49ff722a83678f6383720b40051329e4e72de031429e1488935ae5262fcc16b",
     "exterior": 9.1,
     "interior": 8.8,
     "status": "official",
-    "finding": "Home of Purdue and WBAA show a recessed entry, adjacent tower, perforated stone screen and a long brick wall with parish lettering. The entrance planters now flank the steps. The banner visible in one image is absent and the hedges are simplified. The nave has a clear central aisle, rear organ and colored windows on both sides of the altar. The parish renewal description also identifies the western windows and upper glazing. The new book racks and hymnals give scale to the pews. Pane patterns and secondary-room finishes remain approximate. The architect publication covers an earlier phase. The parish project description documents later changes, but photographs do not fully establish the current altar arrangement or classroom furnishings.",
+    "finding": "Home of Purdue and WBAA show a recessed entry, adjacent tower, perforated stone screen and a long brick wall with parish lettering. The entrance planters now flank the steps. The banner visible in one image is absent and the hedges are simplified. The nave has a clear central aisle, rear organ and colored windows on both sides of the altar. The parish renewal description also identifies the western windows and upper glazing. The new book racks and hymnals give scale to the pews. Pane patterns and secondary-room finishes remain approximate. The architect publication covers an earlier phase. The parish project description documents later changes, but photographs do not fully establish the current altar arrangement or classroom furnishings. Only the artwork group changed in the site review. Building scores carry forward from the previous review.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/st_thomas_aquinas_5535390/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/st_thomas_aquinas_5535390/)",
     "views": [
       "audit/campus_photo_review/revisions/47/15736690fabd/views_1.jpg",
@@ -1232,7 +1236,8 @@
       "audit/campus_photo_review/revisions/47/15736690fabd/views_3.jpg",
       "audit/campus_photo_review/revisions/47/15736690fabd/views_4.jpg",
       "audit/campus_photo_review/revisions/47/15736690fabd/views_5.jpg",
-      "audit/campus_photo_review/revisions/47/15736690fabd/section.jpg"
+      "audit/campus_photo_review/revisions/47/15736690fabd/section.jpg",
+      "finished_site/regrade_2026_12_14/Mary.jpg"
     ],
     "references": [
       "audit/st_thomas_aquinas_5535390/second_pass/sources/homeofpurdue_exterior_2020.jpg",
@@ -1246,7 +1251,7 @@
       "research/second_pass/buildings/st_thomas_aquinas_5535390/sources/wbaa_exterior_2017.jpg",
       "https://boilercatholics.org/project-renewal"
     ],
-    "report": "audit/campus_photo_review/revisions/47/15736690fabd/README.md"
+    "report": "audit/campus_photo_review/revisions/47/d49ff722a836/README.md"
   },
   "modular/buildings/native_american_educational_and_cultural_center_nacc.blend": {
     "rank": 48,
@@ -5266,11 +5271,11 @@
   "modular/buildings/faith_west_community_center_84aa829.blend": {
     "rank": 196,
     "name": "Faith West Community Center",
-    "asset_sha256": "30b62d9e1053668f50f5a68226eda3dd1eb43f828c35a9499706daaf8c16cdf9",
+    "asset_sha256": "e5be388471324a4edbf870b2216f44a52171838054eb499a6d2e3bfab7989cb0",
     "exterior": 9.1,
     "interior": 9.1,
     "status": "official",
-    "finding": "The street view supports the long upper residential range, projecting gables, tan siding and red brick base with curved fitness glazing. The patio now has red umbrellas beside the stacked cafe letters as in the operator tour. The roadside monument and planting are absent and the playground is simplified. The official tour shows the curved cardio row, orange wall above the gym mirrors, free weights and adjustable benches. The revised room shows the two-level rack in front of the mirror and five stationary bikes. The lounge has opposing leather sofas and the gym has a dark painted key. Equipment count, upholstery and ceiling fixtures still differ. The operator tour covers the public areas well. The laundry image and apartment plan provide less detail on the bedrooms, upper corridors and individual apartment finishes.",
+    "finding": "The street view supports the long upper residential range, projecting gables, tan siding and red brick base with curved fitness glazing. The patio now has red umbrellas beside the stacked cafe letters as in the operator tour. The roadside monument and planting are absent and the playground is simplified. The official tour shows the curved cardio row, orange wall above the gym mirrors, free weights and adjustable benches. The revised room shows the two-level rack in front of the mirror and five stationary bikes. The lounge has opposing leather sofas and the gym has a dark painted key. Equipment count, upholstery and ceiling fixtures still differ. The operator tour covers the public areas well. The laundry image and apartment plan provide less detail on the bedrooms, upper corridors and individual apartment finishes. Only the artwork group changed in the site review. Building scores carry forward from the previous review.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/faith_west_community_center_84aa829/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/faith_west_community_center_84aa829/)",
     "views": [
       "audit/campus_photo_review/revisions/196/30b62d9e1053/views_1.jpg",
@@ -5282,7 +5287,8 @@
       "audit/campus_photo_review/revisions/196/30b62d9e1053/views_7.jpg",
       "audit/campus_photo_review/revisions/196/30b62d9e1053/views_8.jpg",
       "audit/campus_photo_review/revisions/196/30b62d9e1053/views_9.jpg",
-      "audit/campus_photo_review/revisions/196/30b62d9e1053/section.jpg"
+      "audit/campus_photo_review/revisions/196/30b62d9e1053/section.jpg",
+      "finished_site/regrade_2026_12_14/Faith.jpg"
     ],
     "references": [
       "audit/faith_west_community_center_84aa829/second_pass/sources/faith_west_entrance.jpg",
@@ -5306,7 +5312,7 @@
       "https://s3.amazonaws.com/faith-web-assets/general/_800x450_crop_center-center_none/Faith-West-Community-Walking-Trail.PNG?mtime=20170522172731&focal=none&tmtime=20261207175125",
       "https://s3.amazonaws.com/faith-web-assets/general/_800x450_crop_center-center_none/faith-west-student-houseing-amenities-3.jpg?mtime=20170328120307&focal=none&tmtime=20261207175125"
     ],
-    "report": "audit/campus_photo_review/revisions/196/30b62d9e1053/README.md"
+    "report": "audit/campus_photo_review/revisions/196/e5be38847132/README.md"
   },
   "modular/buildings/niswonger_aviation_tech.blend": {
     "rank": 197,
