@@ -7117,8 +7117,30 @@
       ]
     },
     "modular/buildings/herrick_laboratories_2138103.blend": {
-      "sha256": "a9f8f4a014bd5ce8df9ff4cb926d22694a6b1bb41849faed18fc3baaad055819",
-      "objects": []
+      "sha256": "019e1b0a38a20c39b31090c44700517c1ee5ae679a5a1cef5a4a6ad494171677",
+      "objects": [
+        {
+          "object": "HERL north entry",
+          "bounds": [
+            -615.827,
+            -485.095,
+            0.086,
+            -614.813,
+            -484.825,
+            2.214
+          ],
+          "id": "herl/portico/entry",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -615.82703,
+            -484.92001,
+            0.086
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        }
+      ]
     },
     "modular/buildings/hi_vine_dbdf0c5.blend": {
       "sha256": "95ff8203b76a93126374c9e14f07bc254af2569eb2f758e6aea6fe34571f40eb",

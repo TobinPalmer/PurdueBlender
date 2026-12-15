@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "019e1b0a38a20c39b31090c44700517c1ee5ae679a5a1cef5a4a6ad494171677",
+  "version": "5.3.1",
+  "collection": "Asset_herrick_laboratories_2138103",
+  "objects": 42,
+  "libraries": 0,
+  "bounds": [
+    [
+      -651.825,
+      -536.265,
+      0.0
+    ],
+    [
+      -573.23,
+      -452.47,
+      14.55
+    ]
+  ],
+  "invalid_meshes": 0
+}
