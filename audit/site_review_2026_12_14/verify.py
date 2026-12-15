@@ -18,6 +18,9 @@ results = read('results.json')
 groups = results['groups']
 checks = read('checks.json')
 geo = read('geometry.json')
+assert geo['detail_pass']['placements_checked'] == 90
+for name, digest in geo['detail_pass']['render_sha256'].items():
+    assert hashlib.sha256((gallery / 'detail_pass' / name).read_bytes()).hexdigest() == digest, name
 assert len(groups) == 29 and len(checks) == 21
 assert geo['master']['missing'] == 0 and len(geo['master']['modules']) == 18
 assert geo['after']['modules_present'] == 18
@@ -27,6 +30,9 @@ for key, group in groups.items():
     path = root / group['file']
     assert hashlib.sha256(path.read_bytes()).hexdigest() == group['sha256'], path
     assert (gallery / (key + '.jpg')).is_file(), key
+    if 'prior_site_review' in group:
+        assert (gallery / 'detail_pass' / (key + '.jpg')).is_file(), key
+        assert group['prior_site_review']['sha256'] != group['sha256'], key
     if 'criteria' in group:
         points = group['criteria']
         assert len(points) == 6 and round(sum(points), 2) == group['score']
@@ -48,10 +54,17 @@ assert sum(int(r['samples']) for r in rows) == 80448
 assert sum(int(r['within_15cm']) for r in rows) == 78683
 sets = dict(overall=groups, roads=roads, modules=checks,
             precincts=[k for k in groups if k.startswith('precinct_')],
+            libraries=[k for k in groups if k.endswith('_library')],
+            terrain=['campus_terrain'], landmarks=['landmarks'],
             artwork=set(groups) - set(checks) - {'landmarks'})
+categories = ('roads', 'precincts', 'terrain', 'libraries', 'landmarks', 'artwork')
+members = [key for category in categories for key in sets[category]]
+assert sorted(members) == sorted(groups), 'Expected one category per group'
 for label, keys in sets.items():
     score = round(mean(groups[k]['score'] for k in keys), 6)
     assert score == results['averages'][label], label
+    if label in categories:
+        assert mean(groups[k]['score'] for k in keys) > 9, label
     print(label, len(keys), score)
 
 # Verify continuity with the prior placement snapshot without altering its report.

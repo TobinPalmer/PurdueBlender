@@ -184,8 +184,8 @@
     "faith_west_community_center_84aa829": {
       "total": 136,
       "changed": [
-        "FW_Cafe_Sculpture_FE",
-        "FW_Cafe_Sculpture_CA"
+        "FW_Cafe_Sculpture_CA",
+        "FW_Cafe_Sculpture_FE"
       ]
     },
     "class_of_1950": {
@@ -197,27 +197,31 @@
     "massing_ralph_bettye_bailey_hall_406c4db": {
       "total": 719,
       "changed": [
-        "BALY_SculptureWhite",
-        "BALY_SculptureBlack"
+        "BALY_SculptureBlack",
+        "BALY_SculptureWhite"
       ]
     },
     "neil_armstrong_hall": {
       "total": 2400,
       "changed": [
-        "ARMS_Statue_Notebook_on_Bench",
         "ARMS_Statue_Limestone_Bench",
         "ARMS_Statue_Neil_Head",
+        "ARMS_Statue_Neil_Legs",
         "ARMS_Statue_Neil_Torso",
-        "ARMS_Statue_Neil_Legs"
+        "ARMS_Statue_Notebook_on_Bench"
       ]
     },
     "stewart_center": {
       "total": 1760,
       "changed": [
-        "Ringel_Sculpture_3",
+        "Ringel_Pedestal_1",
+        "Ringel_Pedestal_2",
+        "Ringel_Pedestal_3",
+        "Ringel_Pedestal_4",
+        "Ringel_Sculpture_1",
         "Ringel_Sculpture_2",
-        "Ringel_Sculpture_4",
-        "Ringel_Sculpture_1"
+        "Ringel_Sculpture_3",
+        "Ringel_Sculpture_4"
       ]
     },
     "st_thomas_aquinas_5535390": {
@@ -365,107 +369,90 @@
     ]
   },
   "artwork_world_bounds_and_faces": {
-    "FW_Cafe_Sculpture_FE": [
-      [
-        [
-          -692.759,
-          -692.254
-        ],
-        [
-          2195.847,
-          2197.146
-        ],
-        [
-          0.616,
-          1.71
-        ]
-      ],
-      546
-    ],
     "FW_Cafe_Sculpture_CA": [
       [
         [
-          -692.777,
-          -692.237
+          -692.771,
+          -692.251
         ],
         [
-          2195.507,
-          2197.486
+          2195.683,
+          2197.284
         ],
         [
-          1.663,
-          2.699
+          1.655,
+          2.694
         ]
       ],
-      107
+      5160
+    ],
+    "FW_Cafe_Sculpture_FE": [
+      [
+        [
+          -692.798,
+          -692.222
+        ],
+        [
+          2195.648,
+          2197.352
+        ],
+        [
+          0.558,
+          1.655
+        ]
+      ],
+      5166
     ],
     "CL50_L2_Statue_TheWayItWas": [
       [
         [
-          -117.224,
-          -115.652
+          -117.193,
+          -115.703
         ],
         [
-          -132.408,
-          -131.795
+          -132.586,
+          -131.887
         ],
         [
-          4.355,
-          6.095
+          4.35,
+          6.018
         ]
       ],
-      11544
-    ],
-    "BALY_SculptureWhite": [
-      [
-        [
-          296.541,
-          313.379
-        ],
-        [
-          -15.695,
-          -3.503
-        ],
-        [
-          3.491,
-          9.25
-        ]
-      ],
-      862
+      23416
     ],
     "BALY_SculptureBlack": [
       [
         [
-          296.532,
-          313.879
+          296.548,
+          313.878
         ],
         [
-          -14.796,
-          -3.493
+          -14.748,
+          -3.521
         ],
         [
           3.661,
           8.928
         ]
       ],
-      1360
+      1116
     ],
-    "ARMS_Statue_Notebook_on_Bench": [
+    "BALY_SculptureWhite": [
       [
         [
-          -181.65,
-          -181.25
+          296.672,
+          313.414
         ],
         [
-          410.675,
-          411.125
+          -15.695,
+          -3.645
         ],
         [
-          0.66,
-          0.74
+          3.49,
+          9.25
         ]
       ],
-      6
+      2148
     ],
     "ARMS_Statue_Limestone_Bench": [
       [
@@ -478,45 +465,28 @@
           411.325
         ],
         [
-          0.17,
+          0.109,
           0.67
         ]
       ],
-      6
+      12
     ],
     "ARMS_Statue_Neil_Head": [
       [
         [
           -182.277,
-          -182.026
+          -182.027
         ],
         [
-          410.672,
+          410.673,
           410.935
         ],
         [
           1.416,
-          1.725
+          1.721
         ]
       ],
-      3080
-    ],
-    "ARMS_Statue_Neil_Torso": [
-      [
-        [
-          -182.602,
-          -181.698
-        ],
-        [
-          410.494,
-          410.984
-        ],
-        [
-          0.622,
-          1.49
-        ]
-      ],
-      4554
+      81241
     ],
     "ARMS_Statue_Neil_Legs": [
       [
@@ -525,66 +495,49 @@
           -181.847
         ],
         [
-          410.12,
-          410.959
+          410.087,
+          410.957
         ],
         [
-          0.004,
+          0.123,
           0.92
         ]
       ],
-      1732
+      93610
     ],
-    "Ringel_Sculpture_3": [
+    "ARMS_Statue_Neil_Torso": [
       [
         [
-          54.248,
-          54.653
+          -182.601,
+          -181.699
         ],
         [
-          -273.455,
-          -273.095
+          410.495,
+          410.983
         ],
         [
-          2.3,
-          2.954
+          0.622,
+          1.49
         ]
       ],
-      2370
+      97604
     ],
-    "Ringel_Sculpture_2": [
+    "ARMS_Statue_Notebook_on_Bench": [
       [
         [
-          57.222,
-          57.702
+          -181.645,
+          -181.255
         ],
         [
-          -276.47,
-          -276.08
+          410.676,
+          411.124
         ],
         [
-          2.3,
-          2.954
+          0.669,
+          0.774
         ]
       ],
-      356
-    ],
-    "Ringel_Sculpture_4": [
-      [
-        [
-          52.25,
-          52.65
-        ],
-        [
-          -278.875,
-          -278.475
-        ],
-        [
-          2.3,
-          2.909
-        ]
-      ],
-      120
+      96
     ],
     "Ringel_Sculpture_1": [
       [
@@ -597,28 +550,198 @@
           -276.08
         ],
         [
-          2.3,
-          2.967
+          2.284,
+          2.992
         ]
       ],
-      2592
+      3874
+    ],
+    "Ringel_Sculpture_2": [
+      [
+        [
+          57.224,
+          57.701
+        ],
+        [
+          -276.469,
+          -276.081
+        ],
+        [
+          2.284,
+          2.968
+        ]
+      ],
+      480
+    ],
+    "Ringel_Sculpture_3": [
+      [
+        [
+          54.136,
+          54.757
+        ],
+        [
+          -273.447,
+          -273.103
+        ],
+        [
+          2.284,
+          2.916
+        ]
+      ],
+      5596
+    ],
+    "Ringel_Sculpture_4": [
+      [
+        [
+          52.251,
+          52.649
+        ],
+        [
+          -278.873,
+          -278.477
+        ],
+        [
+          2.284,
+          2.923
+        ]
+      ],
+      244
     ],
     "ST_Ext_Mary_Statue_Marble": [
       [
         [
-          4.988,
-          5.568
+          4.989,
+          5.567
         ],
         [
-          -382.708,
-          -382.233
+          -382.756,
+          -382.232
         ],
         [
-          2.8,
-          4.497
+          2.691,
+          4.495
         ]
       ],
-      4702
+      112470
     ]
+  },
+  "landmark_changes": {
+    "total": 287,
+    "changed": [
+      "EngFountain_Aerated_Base_Foam_Pool",
+      "EngFountain_Central_Supercharged_Geyser_Column",
+      "EngFountain_Sculpted_Waterfall_Curtain_135",
+      "EngFountain_Sculpted_Waterfall_Curtain_225",
+      "EngFountain_Sculpted_Waterfall_Curtain_315",
+      "EngFountain_Sculpted_Waterfall_Curtain_45",
+      "EngFountain_Teak_Bench_Seat_0",
+      "EngFountain_Teak_Bench_Seat_135",
+      "EngFountain_Teak_Bench_Seat_180",
+      "EngFountain_Teak_Bench_Seat_225",
+      "EngFountain_Teak_Bench_Seat_270",
+      "EngFountain_Teak_Bench_Seat_315",
+      "EngFountain_Teak_Bench_Seat_45",
+      "EngFountain_Teak_Bench_Seat_90",
+      "EngFountain_Waterfall_Curtain_Sheet_135",
+      "EngFountain_Waterfall_Curtain_Sheet_225",
+      "EngFountain_Waterfall_Curtain_Sheet_315",
+      "EngFountain_Waterfall_Curtain_Sheet_45",
+      "Engineering_Fountain_Parabolic_Pylon_135",
+      "Engineering_Fountain_Parabolic_Pylon_225",
+      "Engineering_Fountain_Parabolic_Pylon_315",
+      "Engineering_Fountain_Parabolic_Pylon_45",
+      "Fountain_Cascading_Water_Umbrella_Plume",
+      "Fountain_HighPressure_Vertical_Water_Jet",
+      "LoebFountain_Active_Deck_Water_Film",
+      "LoebFountain_Bollard_Nozzle_Cap_0",
+      "LoebFountain_Bollard_Nozzle_Cap_1",
+      "LoebFountain_Bollard_Nozzle_Cap_10",
+      "LoebFountain_Bollard_Nozzle_Cap_11",
+      "LoebFountain_Bollard_Nozzle_Cap_12",
+      "LoebFountain_Bollard_Nozzle_Cap_13",
+      "LoebFountain_Bollard_Nozzle_Cap_14",
+      "LoebFountain_Bollard_Nozzle_Cap_15",
+      "LoebFountain_Bollard_Nozzle_Cap_2",
+      "LoebFountain_Bollard_Nozzle_Cap_3",
+      "LoebFountain_Bollard_Nozzle_Cap_4",
+      "LoebFountain_Bollard_Nozzle_Cap_5",
+      "LoebFountain_Bollard_Nozzle_Cap_6",
+      "LoebFountain_Bollard_Nozzle_Cap_7",
+      "LoebFountain_Bollard_Nozzle_Cap_8",
+      "LoebFountain_Bollard_Nozzle_Cap_9",
+      "LoebFountain_Bubbler_Vertical_Jet_0",
+      "LoebFountain_Bubbler_Vertical_Jet_1",
+      "LoebFountain_Bubbler_Vertical_Jet_2",
+      "LoebFountain_Bubbler_Vertical_Jet_3",
+      "LoebFountain_Bubbler_Vertical_Jet_4",
+      "LoebFountain_Bubbler_Vertical_Jet_5",
+      "LoebFountain_Bubbler_Vertical_Jet_6",
+      "LoebFountain_Bubbler_Vertical_Jet_7",
+      "LoebFountain_Center_Bullseye_Granite_Inlay",
+      "LoebFountain_Center_Drain_Grate",
+      "LoebFountain_Central_Raised_Granite_Platform",
+      "LoebFountain_Core_Supercharged_Geyser_Jet",
+      "LoebFountain_Geyser_Peak_Spray_Crown",
+      "LoebFountain_Granite_Bollard_0",
+      "LoebFountain_Granite_Bollard_1",
+      "LoebFountain_Granite_Bollard_10",
+      "LoebFountain_Granite_Bollard_11",
+      "LoebFountain_Granite_Bollard_12",
+      "LoebFountain_Granite_Bollard_13",
+      "LoebFountain_Granite_Bollard_14",
+      "LoebFountain_Granite_Bollard_15",
+      "LoebFountain_Granite_Bollard_2",
+      "LoebFountain_Granite_Bollard_3",
+      "LoebFountain_Granite_Bollard_4",
+      "LoebFountain_Granite_Bollard_5",
+      "LoebFountain_Granite_Bollard_6",
+      "LoebFountain_Granite_Bollard_7",
+      "LoebFountain_Granite_Bollard_8",
+      "LoebFountain_Granite_Bollard_9",
+      "LoebFountain_Granite_DryDeck_Plaza",
+      "LoebFountain_Parabolic_Laminar_Arc_0",
+      "LoebFountain_Parabolic_Laminar_Arc_1",
+      "LoebFountain_Parabolic_Laminar_Arc_10",
+      "LoebFountain_Parabolic_Laminar_Arc_11",
+      "LoebFountain_Parabolic_Laminar_Arc_12",
+      "LoebFountain_Parabolic_Laminar_Arc_13",
+      "LoebFountain_Parabolic_Laminar_Arc_14",
+      "LoebFountain_Parabolic_Laminar_Arc_15",
+      "LoebFountain_Parabolic_Laminar_Arc_2",
+      "LoebFountain_Parabolic_Laminar_Arc_3",
+      "LoebFountain_Parabolic_Laminar_Arc_4",
+      "LoebFountain_Parabolic_Laminar_Arc_5",
+      "LoebFountain_Parabolic_Laminar_Arc_6",
+      "LoebFountain_Parabolic_Laminar_Arc_7",
+      "LoebFountain_Parabolic_Laminar_Arc_8",
+      "LoebFountain_Parabolic_Laminar_Arc_9",
+      "LoebFountain_Peak_Spray_Droplet_0",
+      "LoebFountain_Peak_Spray_Droplet_1",
+      "LoebFountain_Peak_Spray_Droplet_2",
+      "LoebFountain_Peak_Spray_Droplet_3",
+      "LoebFountain_Peak_Spray_Droplet_4",
+      "LoebFountain_Peak_Spray_Droplet_5",
+      "LoebFountain_Peak_Spray_Droplet_6",
+      "LoebFountain_Peak_Spray_Droplet_7",
+      "LoebFountain_Perimeter_Drain_Grate_Trench",
+      "LoebFountain_Polished_Black_Granite_Ring",
+      "MSEE_to_EE_Skybridge_Enclosure"
+    ]
+  },
+  "detail_pass": {
+    "baseline": "a13fa457",
+    "placements_checked": 90,
+    "render_sha256": {
+      "Bailey.jpg": "1c222267cf3ed1201b524b07541668fffd2d01842b5586829df5426ca24c1d26",
+      "Class.jpg": "1d9a1633d4b9337661a655737f596e18fa55d8c7c018ad03e79bedf6efc67571",
+      "Faith.jpg": "190a0e16f6f3ede87eefb89402dc9d957ab9affc32fa065a5d7042e49fa70128",
+      "Mary.jpg": "335208b0e6e025457c755088d2f744f8f27419924499d79aaa2e951810deda67",
+      "Neil.jpg": "df470a3829b0c6b5f8f09bc563f04de7c0267bcf1c57d57eb61480d688113118",
+      "Ringel.jpg": "c5c11a4ac17fa769a551c420a7acaf0e5f25cc8a1ed676008158ea5ea0b75572",
+      "comparison.jpg": "6c7732a5e2462744dae85fcca0003635fa73a61270966891bf28e3d9a4ed60cc",
+      "landmarks.jpg": "73d0d0ccb02418494983ae6a6fc180193384ea5bfc6e6365528cdee5a67cae7d",
+      "precinct_engineering_mall.jpg": "d4be72c850b260c387c616447dd8d56492edce769f04c09015001dbd9c90ae8c",
+      "precinct_west_academic_beering.jpg": "f2547572bdf668c5d947ce3c574fadd9d3214b2163267fc3b456e4fdd0cebf74"
+    }
   }
 }

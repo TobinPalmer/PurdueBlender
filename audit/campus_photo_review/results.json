@@ -401,7 +401,7 @@
   "modular/buildings/stewart_center.blend": {
     "rank": 16,
     "name": "Stewart Center",
-    "asset_sha256": "5355a22d32dee5f4d48fa66f398731117af399a1f9061463309d27e17a80f46f",
+    "asset_sha256": "b2bb86ba4aba6fd02aca823f1b15a3f5a3e2f26401977771f6023d63667eedfc",
     "exterior": 9.0,
     "interior": 9.0,
     "status": "official",
@@ -412,7 +412,8 @@
       "audit/campus_photo_review/revisions/16/67fc8054a1fc/views_2.jpg",
       "audit/campus_photo_review/revisions/16/67fc8054a1fc/views_3.jpg",
       "audit/campus_photo_review/revisions/16/67fc8054a1fc/section.jpg",
-      "finished_site/regrade_2026_12_14/Ringel.jpg"
+      "finished_site/regrade_2026_12_14/Ringel.jpg",
+      "finished_site/regrade_2026_12_14/detail_pass/Ringel.jpg"
     ],
     "references": [
       "audit/stewart_center/second_pass/sources/conv_loeb_front_seats_2015.jpg",
@@ -424,7 +425,7 @@
       "audit/stewart_center/second_pass/sources/ea_1360.jpg",
       "audit/stewart_center/second_pass/sources/wm_hawkins_se_oblique.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/16/5355a22d32de/README.md"
+    "report": "audit/campus_photo_review/revisions/16/b2bb86ba4aba/README.md"
   },
   "modular/buildings/armory.blend": {
     "rank": 17,
@@ -457,7 +458,7 @@
   "modular/buildings/neil_armstrong_hall.blend": {
     "rank": 18,
     "name": "Neil Armstrong Hall",
-    "asset_sha256": "38fc18db1b73f7e27cf4c9a5eb7e7dbc60f75462975c7c98f4185a2e24bfdcb6",
+    "asset_sha256": "49c453e99d7362c006b61d4178aa309722cdaaaddc2fabea49682e1040d31771",
     "exterior": 9.0,
     "interior": 9.1,
     "status": "official",
@@ -467,7 +468,8 @@
       "audit/campus_photo_review/revisions/18/bf6a94d78b4a/views_1.jpg",
       "audit/campus_photo_review/revisions/18/bf6a94d78b4a/views_2.jpg",
       "audit/campus_photo_review/revisions/18/bf6a94d78b4a/section.jpg",
-      "finished_site/regrade_2026_12_14/Neil.jpg"
+      "finished_site/regrade_2026_12_14/Neil.jpg",
+      "finished_site/regrade_2026_12_14/detail_pass/Neil.jpg"
     ],
     "references": [
       "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg",
@@ -481,7 +483,7 @@
       "audit/neil_armstrong_hall/second_pass/r11/interior/w3_office.png",
       "audit/neil_armstrong_hall/second_pass/sources/user_provided_rear_entrance_1.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/18/38fc18db1b73/README.md"
+    "report": "audit/campus_photo_review/revisions/18/49c453e99d73/README.md"
   },
   "modular/buildings/stone_hall_ston_d3f479a.blend": {
     "rank": 19,
@@ -655,7 +657,7 @@
   "modular/buildings/class_of_1950.blend": {
     "rank": 25,
     "name": "Class Of 1950",
-    "asset_sha256": "7f87b4ff199bb190f622391279375d219a0498f7c809aae3faa1720c9af301c9",
+    "asset_sha256": "ba2e2cb8325e21122c8e1f29715aa7a75086a2f53e59d638b629aabb7a42f0af",
     "exterior": 9.3,
     "interior": 9.3,
     "status": "official",
@@ -666,7 +668,8 @@
       "audit/campus_photo_review/revisions/25/524b68982416/views_2.jpg",
       "audit/campus_photo_review/revisions/25/524b68982416/views_3.jpg",
       "audit/campus_photo_review/revisions/25/524b68982416/section.jpg",
-      "finished_site/regrade_2026_12_14/Class.jpg"
+      "finished_site/regrade_2026_12_14/Class.jpg",
+      "finished_site/regrade_2026_12_14/detail_pass/Class.jpg"
     ],
     "references": [
       "audit/class_of_1950/second_pass/sources/slideshare_slide1.jpg",
@@ -675,7 +678,7 @@
       "audit/class_of_1950/second_pass/sources/aerial_cl50_crop.png",
       "research/second_pass/buildings/class_of_1950/sources/aerial_world_imagery.png"
     ],
-    "report": "audit/campus_photo_review/revisions/25/7f87b4ff199b/README.md"
+    "report": "audit/campus_photo_review/revisions/25/ba2e2cb8325e/README.md"
   },
   "modular/buildings/lawson_hall.blend": {
     "rank": 26,
@@ -1153,7 +1156,7 @@
   "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend": {
     "rank": 44,
     "name": "Ralph & Bettye Bailey Hall (BALY)",
-    "asset_sha256": "c393ccfa8a53500481c557df0ea18f12b4043f0c413b4ff23888794994bb3704",
+    "asset_sha256": "894ed30d0865f67b5cfd0bccef9348f8c1c54be8f9484f47d12ddbeb8b1bd2af",
     "exterior": 9.1,
     "interior": 8.9,
     "status": "official",
@@ -1165,7 +1168,8 @@
       "audit/campus_photo_review/revisions/44/9931d8663f18/views_3.jpg",
       "audit/campus_photo_review/revisions/44/9931d8663f18/views_4.jpg",
       "audit/campus_photo_review/revisions/44/9931d8663f18/section.jpg",
-      "finished_site/regrade_2026_12_14/Bailey.jpg"
+      "finished_site/regrade_2026_12_14/Bailey.jpg",
+      "finished_site/regrade_2026_12_14/detail_pass/Bailey.jpg"
     ],
     "references": [
       "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P4_purdue_lib304_north_frontal.jpg",
@@ -1178,7 +1182,7 @@
       "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P7_pmo_staff_2026_brick_letters_closeup.jpg",
       "research/second_pass/buildings/massing_ralph_bettye_bailey_hall_406c4db/sources/baly_exterior_oep_2026-04-02.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/44/c393ccfa8a53/README.md"
+    "report": "audit/campus_photo_review/revisions/44/894ed30d0865/README.md"
   },
   "modular/buildings/krannert_building.blend": {
     "rank": 45,
@@ -1224,7 +1228,7 @@
   "modular/buildings/st_thomas_aquinas_5535390.blend": {
     "rank": 47,
     "name": "St. Thomas Aquinas Center",
-    "asset_sha256": "d49ff722a83678f6383720b40051329e4e72de031429e1488935ae5262fcc16b",
+    "asset_sha256": "3cf1fce6c4a63b779b9f5f35c71085caa1494e1682d0ba7ce0c5726751e68257",
     "exterior": 9.1,
     "interior": 8.8,
     "status": "official",
@@ -1237,7 +1241,8 @@
       "audit/campus_photo_review/revisions/47/15736690fabd/views_4.jpg",
       "audit/campus_photo_review/revisions/47/15736690fabd/views_5.jpg",
       "audit/campus_photo_review/revisions/47/15736690fabd/section.jpg",
-      "finished_site/regrade_2026_12_14/Mary.jpg"
+      "finished_site/regrade_2026_12_14/Mary.jpg",
+      "finished_site/regrade_2026_12_14/detail_pass/Mary.jpg"
     ],
     "references": [
       "audit/st_thomas_aquinas_5535390/second_pass/sources/homeofpurdue_exterior_2020.jpg",
@@ -1251,7 +1256,7 @@
       "research/second_pass/buildings/st_thomas_aquinas_5535390/sources/wbaa_exterior_2017.jpg",
       "https://boilercatholics.org/project-renewal"
     ],
-    "report": "audit/campus_photo_review/revisions/47/d49ff722a836/README.md"
+    "report": "audit/campus_photo_review/revisions/47/3cf1fce6c4a6/README.md"
   },
   "modular/buildings/native_american_educational_and_cultural_center_nacc.blend": {
     "rank": 48,
@@ -5271,7 +5276,7 @@
   "modular/buildings/faith_west_community_center_84aa829.blend": {
     "rank": 196,
     "name": "Faith West Community Center",
-    "asset_sha256": "e5be388471324a4edbf870b2216f44a52171838054eb499a6d2e3bfab7989cb0",
+    "asset_sha256": "a89171429b5025566fc6e93515b04163c699e5343daa5e95a1b038086611fa82",
     "exterior": 9.1,
     "interior": 9.1,
     "status": "official",
@@ -5288,7 +5293,8 @@
       "audit/campus_photo_review/revisions/196/30b62d9e1053/views_8.jpg",
       "audit/campus_photo_review/revisions/196/30b62d9e1053/views_9.jpg",
       "audit/campus_photo_review/revisions/196/30b62d9e1053/section.jpg",
-      "finished_site/regrade_2026_12_14/Faith.jpg"
+      "finished_site/regrade_2026_12_14/Faith.jpg",
+      "finished_site/regrade_2026_12_14/detail_pass/Faith.jpg"
     ],
     "references": [
       "audit/faith_west_community_center_84aa829/second_pass/sources/faith_west_entrance.jpg",
@@ -5312,7 +5318,7 @@
       "https://s3.amazonaws.com/faith-web-assets/general/_800x450_crop_center-center_none/Faith-West-Community-Walking-Trail.PNG?mtime=20170522172731&focal=none&tmtime=20261207175125",
       "https://s3.amazonaws.com/faith-web-assets/general/_800x450_crop_center-center_none/faith-west-student-houseing-amenities-3.jpg?mtime=20170328120307&focal=none&tmtime=20261207175125"
     ],
-    "report": "audit/campus_photo_review/revisions/196/e5be38847132/README.md"
+    "report": "audit/campus_photo_review/revisions/196/a89171429b50/README.md"
   },
   "modular/buildings/niswonger_aviation_tech.blend": {
     "rank": 197,

@@ -1,10 +1,13 @@
 {
   "averages": {
-    "overall": 9.032759,
+    "overall": 9.167241,
     "roads": 9.03,
-    "artwork": 8.614286,
     "precincts": 9.1625,
-    "modules": 9.192857
+    "artwork": 9.092857,
+    "modules": 9.192857,
+    "terrain": 9.25,
+    "libraries": 9.566667,
+    "landmarks": 9.15
   },
   "groups": {
     "roads_central_ns": {
@@ -128,7 +131,7 @@
       "file": "modular/site/precincts/precinct_engineering_mall.blend",
       "sha256": "f9cab9e25d726dd09d22b38554d756c7db67d474cfe7b849721fe93ca3246749",
       "score": 9.45,
-      "finding": "The spokes now converge on the actual fountain. Brick edging, drains and the lamp ring read clearly. The water still looks too solid and the planted margins are uniform.",
+      "finding": "The spokes now converge on the actual fountain. Brick edging, drains and the lamp ring read clearly. The new plume clears the stone wings. The planted margins remain uniform.",
       "criteria": [
         1.95,
         2.4,
@@ -293,38 +296,63 @@
     },
     "landmarks": {
       "file": "modular/site/campus_site.blend",
-      "sha256": "ea708a56aef125aa1da272d4e9306a0e602e2a05828aceb80a29c0668740054d",
-      "score": 8.6,
-      "finding": "Corrected the two fountain centers and removed the duplicate Loeb basin. The Engineering spray sheet still resembles a solid canopy. The MSEE skybridge lacks glazing detail.",
-      "previous_sha256": "1b498744fa2e5512d9ccd924b9e4d59e16062caf219519c1bc7a63fadc236322"
+      "sha256": "abe25c9fbe6983ff64b6c0fc2bfbfcbd4c2a7734e6d5b0fca66e5c8e7ee5d777",
+      "score": 9.15,
+      "finding": "Engineering now has curved limestone wings, recessed joints, relief tiles and a narrow spray instead of the opaque cone. Eight unsupported bench slabs became supported timber seats clear of the radial walks. Loeb has a raised dark drum, converging streams, bollard caps and a wet stone deck. The skybridge now has glazed bays, rails, transoms and kick panels. Spray is static, dedication plates lack text and the bridge bay count is inferred.",
+      "previous_sha256": "1b498744fa2e5512d9ccd924b9e4d59e16062caf219519c1bc7a63fadc236322",
+      "prior_site_review": {
+        "score": 8.6,
+        "sha256": "ea708a56aef125aa1da272d4e9306a0e602e2a05828aceb80a29c0668740054d",
+        "commit": "a13fa457"
+      }
     },
     "Neil": {
       "file": "modular/buildings/neil_armstrong_hall.blend",
-      "sha256": "38fc18db1b73f7e27cf4c9a5eb7e7dbc60f75462975c7c98f4185a2e24bfdcb6",
-      "score": 8.5,
-      "finding": "Replaced three blocks with a seated figure, turned head, individual fingers, loafers, collar and jacket folds. The face remains stylized and the book arrangement is simplified.",
-      "previous_sha256": "bf6a94d78b4a1e0ce001bbd8c55e990d8d4d90a82fd95bd7423e721dd0abf326"
+      "sha256": "49c453e99d7362c006b61d4178aa309722cdaaaddc2fabea49682e1040d31771",
+      "score": 8.95,
+      "finding": "The turned head, swept hair, jacket, raised seams, bent knee, worn bronze and layered books now read clearly across the three views. The hands remain more symmetrical than in the photograph. The jaw and brow are angular.",
+      "previous_sha256": "bf6a94d78b4a1e0ce001bbd8c55e990d8d4d90a82fd95bd7423e721dd0abf326",
+      "prior_site_review": {
+        "score": 8.5,
+        "sha256": "38fc18db1b73f7e27cf4c9a5eb7e7dbc60f75462975c7c98f4185a2e24bfdcb6",
+        "commit": "a13fa457"
+      }
     },
     "Mary": {
       "file": "modular/buildings/st_thomas_aquinas_5535390.blend",
-      "sha256": "d49ff722a83678f6383720b40051329e4e72de031429e1488935ae5262fcc16b",
-      "score": 8.3,
-      "finding": "Replaced four primitive sections with a veiled, robed marble figure with joined hands. The pose and drapery are interpretive. No close photographic match was established.",
-      "previous_sha256": "15736690fabde617bb7987b616cf01d97bc9b1ffcb1de4e69ed6de859a9c4779"
+      "sha256": "3cf1fce6c4a63b779b9f5f35c71085caa1494e1682d0ba7ce0c5726751e68257",
+      "score": 8.65,
+      "finding": "The veil now has a continuous rim, a tiered base meets the niche and a rosary hangs from the joined hands. The sleeves and face remain simplified. The church references do not establish the precise carving, so the drapery and rosary are interpretive.",
+      "previous_sha256": "15736690fabde617bb7987b616cf01d97bc9b1ffcb1de4e69ed6de859a9c4779",
+      "prior_site_review": {
+        "score": 8.3,
+        "sha256": "d49ff722a83678f6383720b40051329e4e72de031429e1488935ae5262fcc16b",
+        "commit": "a13fa457"
+      }
     },
     "Ringel": {
       "file": "modular/buildings/stewart_center.blend",
-      "sha256": "5355a22d32dee5f4d48fa66f398731117af399a1f9061463309d27e17a80f46f",
-      "score": 8.7,
-      "finding": "Four abstract works replace the cubes. The helix, twisted vessel, linked loops and stepped stone form are original gallery stand-ins. The current exhibition was not verified.",
-      "previous_sha256": "67fc8054a1fc8109d97295c4ffac98f52594d6d6fc658a126e07ea25a2086b22"
+      "sha256": "b2bb86ba4aba6fd02aca823f1b15a3f5a3e2f26401977771f6023d63667eedfc",
+      "score": 8.95,
+      "finding": "Slender white plinths match the exhibition photograph more closely. A rearing bronze horse anchors the group. Its stance, mane and base are distinct in close-up. The three companion pieces are original interpretations, and the present exhibition is unconfirmed.",
+      "previous_sha256": "67fc8054a1fc8109d97295c4ffac98f52594d6d6fc658a126e07ea25a2086b22",
+      "prior_site_review": {
+        "score": 8.7,
+        "sha256": "5355a22d32dee5f4d48fa66f398731117af399a1f9061463309d27e17a80f46f",
+        "commit": "a13fa457"
+      }
     },
     "Class": {
       "file": "modular/buildings/class_of_1950.blend",
-      "sha256": "7f87b4ff199bb190f622391279375d219a0498f7c809aae3faa1720c9af301c9",
-      "score": 8.4,
-      "finding": "The bench, book and student poses show the exchange. Added brows, ears, hair, collars and lapels. The bodies and hands remain stiff and the faces are stylized.",
-      "previous_sha256": "524b6898241656bd7992dfa19329fd0154831c5c74f7d4486cfe6903a67e3df8"
+      "sha256": "ba2e2cb8325e21122c8e1f29715aa7a75086a2f53e59d638b629aabb7a42f0af",
+      "score": 9.05,
+      "finding": "The standing student leans toward the seated one with his foot on the slats. Their hands meet over the bench. Wide trouser cuffs, low shoes, a skirt, necklace, swept hair and a raised chin better match the historic photograph. Sleeve bends and facial expressions remain stylized.",
+      "previous_sha256": "524b6898241656bd7992dfa19329fd0154831c5c74f7d4486cfe6903a67e3df8",
+      "prior_site_review": {
+        "score": 8.4,
+        "sha256": "7f87b4ff199bb190f622391279375d219a0498f7c809aae3faa1720c9af301c9",
+        "commit": "a13fa457"
+      }
     },
     "Molecule": {
       "file": "modular/buildings/wetherill_laboratory_of_chemistry.blend",
@@ -334,17 +362,27 @@
     },
     "Bailey": {
       "file": "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend",
-      "sha256": "c393ccfa8a53500481c557df0ea18f12b4043f0c413b4ff23888794994bb3704",
-      "score": 8.6,
-      "finding": "The two entrance reliefs have eased edges, separate satin fasteners and rear mounts. Both retain their contrasting note motif. The fastener pattern is inferred and the finish lacks weathering.",
-      "previous_sha256": "9931d8663f185eb5f2a19265ca5cb0c725d2c20cdb38432cfe19b144940e83d0"
+      "sha256": "894ed30d0865f67b5cfd0bccef9348f8c1c54be8f9484f47d12ddbeb8b1bd2af",
+      "score": 9.45,
+      "finding": "Both entrances now have an eighth note cut through two contrasting relief planes. The flag, stem, round head and recessed backing read in profile and in the frontal view. The recess depth and hidden supports are inferred.",
+      "previous_sha256": "9931d8663f185eb5f2a19265ca5cb0c725d2c20cdb38432cfe19b144940e83d0",
+      "prior_site_review": {
+        "score": 8.6,
+        "sha256": "c393ccfa8a53500481c557df0ea18f12b4043f0c413b4ff23888794994bb3704",
+        "commit": "a13fa457"
+      }
     },
     "Faith": {
       "file": "modular/buildings/faith_west_community_center_84aa829.blend",
-      "sha256": "e5be388471324a4edbf870b2216f44a52171838054eb499a6d2e3bfab7989cb0",
-      "score": 8.7,
-      "finding": "Welded lettering meshes, eased paint edges and added spacers under C and A. The diagonal view shows contact between rows. The arc of the C remains faceted.",
-      "previous_sha256": "30b62d9e1053668f50f5a68226eda3dd1eb43f828c35a9499706daaf8c16cdf9"
+      "sha256": "a89171429b5025566fc6e93515b04163c699e5343daa5e95a1b038086611fa82",
+      "score": 9.5,
+      "finding": "The orange upper pair rotates the lower red Fe through 180 degrees as in the outdoor seating photograph. Three laminated layers, scooped counters, serifs and a metal foot replace the separated block capitals. Exact paint gloss and layer spacing remain approximate.",
+      "previous_sha256": "30b62d9e1053668f50f5a68226eda3dd1eb43f828c35a9499706daaf8c16cdf9",
+      "prior_site_review": {
+        "score": 8.7,
+        "sha256": "e5be388471324a4edbf870b2216f44a52171838054eb499a6d2e3bfab7989cb0",
+        "commit": "a13fa457"
+      }
     }
   }
 }

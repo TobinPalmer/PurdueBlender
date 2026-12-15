@@ -12579,7 +12579,7 @@
         ],
         "retrieved_date": "2026-10-25"
       },
-      "asset_sha256": "7f87b4ff199bb190f622391279375d219a0498f7c809aae3faa1720c9af301c9"
+      "asset_sha256": "ba2e2cb8325e21122c8e1f29715aa7a75086a2f53e59d638b629aabb7a42f0af"
     },
     {
       "id": "electrical_engineering",
@@ -134573,7 +134573,7 @@
       "evidence_file": "../audit/st_thomas_aquinas_5535390/independent_reopen_r4.json",
       "independent_grade_file": "../audit/st_thomas_aquinas_5535390/independent_grade_r4.md",
       "previous_grade_file": "../audit/st_thomas_aquinas_5535390/independent_grade_r3.md",
-      "asset_sha256": "d49ff722a83678f6383720b40051329e4e72de031429e1488935ae5262fcc16b",
+      "asset_sha256": "3cf1fce6c4a63b779b9f5f35c71085caa1494e1682d0ba7ce0c5726751e68257",
       "independent_grade_score": 8.2
     },
     {
@@ -145210,7 +145210,7 @@
       "local_coordinates": true,
       "independent_grade_file": "../audit/neil_armstrong_hall_refine/INDEPENDENT_REVIEW_R12_9.md",
       "evidence_file": "audit/neil_armstrong_hall_refine/validation_r12_9.json",
-      "asset_sha256": "38fc18db1b73f7e27cf4c9a5eb7e7dbc60f75462975c7c98f4185a2e24bfdcb6"
+      "asset_sha256": "49c453e99d7362c006b61d4178aa309722cdaaaddc2fabea49682e1040d31771"
     },
     {
       "id": "owen_hall",
@@ -147757,7 +147757,7 @@
       "local_coordinates": true,
       "independent_grade_file": "../audit/stewart_center_independent_grade/independent_grade_r4.md",
       "evidence_file": "audit/stewart_center_independent_grade/reopen_probe.json",
-      "asset_sha256": "5355a22d32dee5f4d48fa66f398731117af399a1f9061463309d27e17a80f46f"
+      "asset_sha256": "b2bb86ba4aba6fd02aca823f1b15a3f5a3e2f26401977771f6023d63667eedfc"
     },
     {
       "id": "tarkington_hall",
@@ -175977,7 +175977,7 @@
       "independent_grade_file": "../audit/faith_west_community_center_84aa829/second_pass/review_r03/result.json",
       "evidence_file": "audit/faith_west_community_center/build_report.json",
       "sha256": "d0fa26385ce4a813a18a82e9948a88a641b25753014434a0292b900096eec820",
-      "asset_sha256": "e5be388471324a4edbf870b2216f44a52171838054eb499a6d2e3bfab7989cb0"
+      "asset_sha256": "a89171429b5025566fc6e93515b04163c699e5343daa5e95a1b038086611fa82"
     },
     {
       "id": "redeemer_lutheran_church_2e5ce2f",

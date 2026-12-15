@@ -1,8 +1,29 @@
 # Campus site review · December 14, 2026
 
-**9.033/10 overall** across 29 equally weighted groups. The five road groups average **9.03**. The twelve precincts average **9.16** and the seven embedded artwork groups average **8.61**. The remaining votes come from terrain, three shared asset libraries and the legacy landmarks. Each shared kit counts once for its own quality, regardless of instance count. The 21 modules alone average 9.19. The research pack, buildings and historical prototypes have no vote. This measures a group average, so individual grades below nine remain visible.
+**9.167/10 overall** across 29 equally weighted groups. The five road groups average **9.03**. The twelve precincts average **9.16** and the seven embedded artwork groups average **9.09**. The remaining votes come from terrain, three shared asset libraries and the legacy landmarks. Each shared kit counts once for its own quality, regardless of instance count. The 21 modules alone average 9.19. The research pack, buildings and historical prototypes have no vote. This measures a group average, so individual grades below nine remain visible.
 
 [Scores and hashes](results.json) · [Road samples by way](ways.csv) · [Module checks](checks.json) · [Geometry and master](geometry.json) · [Camera positions and imagery URLs](cameras.json)
+
+## Category averages
+
+| Category | Groups | Earlier | Current |
+| --- | ---: | ---: | ---: |
+| Roads | 5 | 9.03 | 9.03 |
+| Precincts | 12 | 9.16 | 9.16 |
+| Terrain | 1 | 9.25 | 9.25 |
+| Shared libraries | 3 | 9.57 | 9.57 |
+| Legacy landmarks | 1 | 8.60 | 9.15 |
+| Embedded artwork | 7 | 8.61 | 9.09 |
+
+The side-by-side artwork views use the same lighting and camera setup for the earlier and current meshes. The detail pass changed 98 site objects and 19 artwork or display objects across six building files. The same 29 groups retain the same weights. All six category means exceed 9.0 before rounding. Seven individual groups remain below nine, including the Armstrong, Mary and Ringel pieces. The molecular installation and the 21 site modules retain their scores. The updated precinct views show the revised linked fountains.
+
+[Before and after gallery](../../finished_site/regrade_2026_12_14/detail_pass/comparison.jpg) · [Revision and hash history](results.json)
+
+### Reference comparisons
+
+* [Engineering Fountain](https://www.housing.purdue.edu/images/decorative-inline/fountain.jpg) shows the separation of the tall fins and low wings, the stepped surface pattern and central spray. [Loeb Fountain](https://business.purdue.edu/undergraduate/academics/images/loeb-fountain.webp) shows low converging arcs and a raised central drum.
+* [Faith West outdoor seating](https://s3.amazonaws.com/faith-web-assets/general/_800x450_crop_center-center_none/Faith-West-Outdoor-Seating.jpg?focal=none&mtime=20170522171607&tmtime=20251211165539) establishes the red lower letters and inverted orange upper pair. The [Bailey entrance comparison](../massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/D7_west_recess_signage_sculpture_and_optics.jpg) shows a recessed eighth note behind the black and white planes.
+* The [Ringel exhibition photo](../stewart_center/second_pass/sources/ringel_gallery_pyp6.jpg) supplies pedestal proportions and an equestrian theme. The [church exterior](../st_thomas_aquinas_5535390/second_pass/sources/homeofpurdue_exterior_2020.jpg) does not resolve Mary's face or hands. See the Armstrong and Class of 1950 references below.
 
 ## Roads
 
@@ -107,9 +128,9 @@ Planter coping, grasses and seating read well. Wide empty hardscape and repeated
 <a id="precinct_engineering_mall"></a>
 ### Precinct Engineering Mall · 9.45/10
 
-[Views](../../finished_site/regrade_2026_12_14/precinct_engineering_mall.jpg) · [Saved library](../../modular/site/precincts/precinct_engineering_mall.blend) · 1.95 / 2.4 / 1.85 / 1.45 / 0.95 / 0.85
+[Current views](../../finished_site/regrade_2026_12_14/detail_pass/precinct_engineering_mall.jpg) · [Earlier views](../../finished_site/regrade_2026_12_14/precinct_engineering_mall.jpg) · [Saved library](../../modular/site/precincts/precinct_engineering_mall.blend) · 1.95 / 2.4 / 1.85 / 1.45 / 0.95 / 0.85
 
-The spokes now converge on the actual fountain. Brick edging, drains and the lamp ring read clearly. The water still looks too solid and the planted margins are uniform.
+The spokes now converge on the actual fountain. Brick edging, drains and the lamp ring read clearly. The new plume clears the stone wings. The planted margins remain uniform.
 
 <a id="precinct_memorial_mall_union"></a>
 ### Precinct Memorial Mall Union · 9.10/10
@@ -156,7 +177,7 @@ Readable gold lettering, contrasting concrete margins and cycle markings. One be
 <a id="precinct_west_academic_beering"></a>
 ### Precinct West Academic Beering · 9.30/10
 
-[Views](../../finished_site/regrade_2026_12_14/precinct_west_academic_beering.jpg) · [Saved library](../../modular/site/precincts/precinct_west_academic_beering.blend) · 1.95 / 2.35 / 1.85 / 1.4 / 0.95 / 0.8
+[Current views](../../finished_site/regrade_2026_12_14/detail_pass/precinct_west_academic_beering.jpg) · [Earlier views](../../finished_site/regrade_2026_12_14/precinct_west_academic_beering.jpg) · [Saved library](../../modular/site/precincts/precinct_west_academic_beering.blend) · 1.95 / 2.35 / 1.85 / 1.4 / 0.95 / 0.8
 
 Removed the overlapping generic basin. The relocated Loeb jets occupy the circular court. Some drainage and granite details remain schematic.
 
@@ -196,39 +217,39 @@ Checked packed textures and 33 sphere swatches. Good brick bonding, asphalt grai
 23 collection assets including shelter, stop sign, emergency phone and acorn lights. Strong silhouettes and readable signs. Minor hard transitions on smaller fixtures.
 
 <a id="landmarks"></a>
-### Legacy fountains and skybridge · 8.60/10
+### Legacy fountains and skybridge · 9.15/10
 
-[Views](../../finished_site/regrade_2026_12_14/landmarks.jpg) · [Saved library](../../modular/site/campus_site.blend)
+[Current views](../../finished_site/regrade_2026_12_14/detail_pass/landmarks.jpg) · [Earlier views](../../finished_site/regrade_2026_12_14/landmarks.jpg) · [Saved library](../../modular/site/campus_site.blend)
 
-Corrected the two fountain centers and removed the duplicate Loeb basin. The Engineering spray sheet still resembles a solid canopy. The MSEE skybridge lacks glazing detail.
+Engineering now has curved limestone wings, recessed joints, relief tiles and a narrow spray instead of the opaque cone. Eight unsupported bench slabs became supported timber seats clear of the radial walks. Loeb has a raised dark drum, converging streams, bollard caps and a wet stone deck. The skybridge now has glazed bays, rails, transoms and kick panels. Spray is static, dedication plates lack text and the bridge bay count is inferred.
 
 <a id="neil"></a>
-### Neil Armstrong · 8.50/10
+### Neil Armstrong · 8.95/10
 
-[Views](../../finished_site/regrade_2026_12_14/Neil.jpg) · [Saved library](../../modular/buildings/neil_armstrong_hall.blend)
+[Current views](../../finished_site/regrade_2026_12_14/detail_pass/Neil.jpg) · [Earlier views](../../finished_site/regrade_2026_12_14/Neil.jpg) · [Saved library](../../modular/buildings/neil_armstrong_hall.blend)
 
-Replaced three blocks with a seated figure, turned head, individual fingers, loafers, collar and jacket folds. The face remains stylized and the book arrangement is simplified.
+The turned head, swept hair, jacket, raised seams, bent knee, worn bronze and layered books now read clearly across the three views. The hands remain more symmetrical than in the photograph. The jaw and brow are angular.
 
 <a id="mary"></a>
-### St. Thomas Aquinas · Mary · 8.30/10
+### St. Thomas Aquinas · Mary · 8.65/10
 
-[Views](../../finished_site/regrade_2026_12_14/Mary.jpg) · [Saved library](../../modular/buildings/st_thomas_aquinas_5535390.blend)
+[Current views](../../finished_site/regrade_2026_12_14/detail_pass/Mary.jpg) · [Earlier views](../../finished_site/regrade_2026_12_14/Mary.jpg) · [Saved library](../../modular/buildings/st_thomas_aquinas_5535390.blend)
 
-Replaced four primitive sections with a veiled, robed marble figure with joined hands. The pose and drapery are interpretive. No close photographic match was established.
+The veil now has a continuous rim, a tiered base meets the niche and a rosary hangs from the joined hands. The sleeves and face remain simplified. The church references do not establish the precise carving, so the drapery and rosary are interpretive.
 
 <a id="ringel"></a>
-### Stewart Center · Ringel Gallery · 8.70/10
+### Stewart Center · Ringel Gallery · 8.95/10
 
-[Views](../../finished_site/regrade_2026_12_14/Ringel.jpg) · [Saved library](../../modular/buildings/stewart_center.blend)
+[Current views](../../finished_site/regrade_2026_12_14/detail_pass/Ringel.jpg) · [Earlier views](../../finished_site/regrade_2026_12_14/Ringel.jpg) · [Saved library](../../modular/buildings/stewart_center.blend)
 
-Four abstract works replace the cubes. The helix, twisted vessel, linked loops and stepped stone form are original gallery stand-ins. The current exhibition was not verified.
+Slender white plinths match the exhibition photograph more closely. A rearing bronze horse anchors the group. Its stance, mane and base are distinct in close-up. The three companion pieces are original interpretations, and the present exhibition is unconfirmed.
 
 <a id="class"></a>
-### Class of 1950 · The Way It Was · 8.40/10
+### Class of 1950 · The Way It Was · 9.05/10
 
-[Views](../../finished_site/regrade_2026_12_14/Class.jpg) · [Saved library](../../modular/buildings/class_of_1950.blend)
+[Current views](../../finished_site/regrade_2026_12_14/detail_pass/Class.jpg) · [Earlier views](../../finished_site/regrade_2026_12_14/Class.jpg) · [Saved library](../../modular/buildings/class_of_1950.blend)
 
-The bench, book and student poses show the exchange. Added brows, ears, hair, collars and lapels. The bodies and hands remain stiff and the faces are stylized.
+The standing student leans toward the seated one with his foot on the slats. Their hands meet over the bench. Wide trouser cuffs, low shoes, a skirt, necklace, swept hair and a raised chin better match the historic photograph. Sleeve bends and facial expressions remain stylized.
 
 <a id="molecule"></a>
 ### Wetherill · molecular lights · 9.10/10
@@ -238,20 +259,20 @@ The bench, book and student poses show the exchange. Added brows, ears, hair, co
 The suspended framework, colored node lights, multiple bonds and fine suspension cables read from below. The lighting is fairly uniform.
 
 <a id="bailey"></a>
-### Bailey Hall · entrance reliefs · 8.60/10
+### Bailey Hall · entrance reliefs · 9.45/10
 
-[Views](../../finished_site/regrade_2026_12_14/Bailey.jpg) · [Saved library](../../modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend)
+[Current views](../../finished_site/regrade_2026_12_14/detail_pass/Bailey.jpg) · [Earlier views](../../finished_site/regrade_2026_12_14/Bailey.jpg) · [Saved library](../../modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend)
 
-The two entrance reliefs have eased edges, separate satin fasteners and rear mounts. Both retain their contrasting note motif. The fastener pattern is inferred and the finish lacks weathering.
+Both entrances now have an eighth note cut through two contrasting relief planes. The flag, stem, round head and recessed backing read in profile and in the frontal view. The recess depth and hidden supports are inferred.
 
 <a id="faith"></a>
-### Faith West · café lettering · 8.70/10
+### Faith West · café lettering · 9.50/10
 
-[Views](../../finished_site/regrade_2026_12_14/Faith.jpg) · [Saved library](../../modular/buildings/faith_west_community_center_84aa829.blend)
+[Current views](../../finished_site/regrade_2026_12_14/detail_pass/Faith.jpg) · [Earlier views](../../finished_site/regrade_2026_12_14/Faith.jpg) · [Saved library](../../modular/buildings/faith_west_community_center_84aa829.blend)
 
-Welded lettering meshes, eased paint edges and added spacers under C and A. The diagonal view shows contact between rows. The arc of the C remains faceted.
+The orange upper pair rotates the lower red Fe through 180 degrees as in the outdoor seating photograph. Three laminated layers, scooped counters, serifs and a metal foot replace the separated block capitals. Exact paint gloss and layer spacing remain approximate.
 
-The final Blender 5.3.1 reopen resolved all 847 linked libraries and all 18 site modules. The master file itself is unchanged. The placement snapshot retains its original hashes. Only Class of 1950 and Faith West have updated artwork hashes among those 90 placements.
+The final Blender 5.3.1 reopen resolved all 847 linked libraries and all 18 site modules. Blender verified the 90 saved placements, collection counts and library hashes with the detail pass loaded. The master file itself is unchanged. The placement snapshot retains its original hashes. Only Class of 1950 and Faith West have updated artwork hashes among those 90 placements.
 
 ## Repeat the checks
 
