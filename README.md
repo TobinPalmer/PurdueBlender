@@ -111,7 +111,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 40 | [Yue-Kong Pao Hall](modular/buildings/massing_yue_kong_pao_hall_a3cb766.blend) | Rossen | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/40/bc97ebbaa8c7/README.md) · official |
 | 41 | [Marriott Hall](modular/buildings/marriot_hall_7cd3eb5.blend) | Tobin | [9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/41/coffee/README.md) · official |
 | 42 | [Purdue Graduate Student Center](modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend) | Rossen | [9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/42/study/README.md) · official |
-| 43 | [Student Health Center (PUSH)](modular/buildings/student_health_center_push_1200c3b.blend) | Tobin | [9.1/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/43/waiting/README.md) · official |
+| 43 | [Student Health Center (PUSH)](modular/buildings/student_health_center_push_1200c3b.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/43/lobby/README.md) · official |
 | 44 | [Ralph & Bettye Bailey Hall (BALY)](modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend) | Rossen | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/44/reception/README.md) · official |
 | 45 | [Krannert Building](modular/buildings/krannert_building.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/45/57539a671a14/README.md) · official |
 | 46 | [Triangle](modular/buildings/massing_triangle_fraternity_8477ad9.blend) | Rossen | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/46/lounge/README.md) · official |

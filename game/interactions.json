@@ -42877,8 +42877,198 @@
       ]
     },
     "modular/buildings/student_health_center_push_1200c3b.blend": {
-      "sha256": "f433d5e22c1ec3d674f6fee9834762d89bfdfc07f58ee23b63276f0e988e2ff5",
+      "sha256": "9cfc91b9d29a3ac83fdad86b6528e5b0f36365b754819faadcd287897a188542",
       "objects": [
+        {
+          "object": "PUSH Lobby chair-01",
+          "bounds": [
+            -184.3752,
+            322.8108,
+            0.579,
+            -183.381,
+            323.8024,
+            1.449
+          ],
+          "id": "push/lobby/chair-01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -183.93034,
+            323.26379,
+            1.07
+          ]
+        },
+        {
+          "object": "PUSH Lobby chair-02",
+          "bounds": [
+            -183.4243,
+            321.6508,
+            0.579,
+            -182.4301,
+            322.6423,
+            1.449
+          ],
+          "id": "push/lobby/chair-02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -182.9794,
+            322.10376,
+            1.07
+          ]
+        },
+        {
+          "object": "PUSH Lobby chair-03",
+          "bounds": [
+            -182.4734,
+            320.4907,
+            0.579,
+            -181.4792,
+            321.4823,
+            1.449
+          ],
+          "id": "push/lobby/chair-03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -182.02846,
+            320.9437,
+            1.07
+          ]
+        },
+        {
+          "object": "PUSH Lobby chair-04",
+          "bounds": [
+            -181.0152,
+            318.712,
+            0.579,
+            -180.021,
+            319.7035,
+            1.449
+          ],
+          "id": "push/lobby/chair-04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -180.57034,
+            319.16495,
+            1.07
+          ]
+        },
+        {
+          "object": "PUSH Lobby chair-05",
+          "bounds": [
+            -180.0643,
+            317.5519,
+            0.579,
+            -179.0701,
+            318.5435,
+            1.449
+          ],
+          "id": "push/lobby/chair-05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -179.6194,
+            318.00491,
+            1.07
+          ]
+        },
+        {
+          "object": "PUSH Lobby chair-06",
+          "bounds": [
+            -186.4904,
+            321.0769,
+            0.579,
+            -185.4962,
+            322.0685,
+            1.449
+          ],
+          "id": "push/lobby/chair-06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -185.94109,
+            321.61548,
+            1.07
+          ]
+        },
+        {
+          "object": "PUSH Lobby chair-07",
+          "bounds": [
+            -185.5394,
+            319.9169,
+            0.579,
+            -184.5452,
+            320.9084,
+            1.449
+          ],
+          "id": "push/lobby/chair-07",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -184.99014,
+            320.45544,
+            1.07
+          ]
+        },
+        {
+          "object": "PUSH Lobby chair-08",
+          "bounds": [
+            -184.5885,
+            318.7568,
+            0.579,
+            -183.5943,
+            319.7484,
+            1.449
+          ],
+          "id": "push/lobby/chair-08",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -184.0392,
+            319.29541,
+            1.07
+          ]
+        },
+        {
+          "object": "PUSH Lobby chair-09",
+          "bounds": [
+            -183.1304,
+            316.9781,
+            0.579,
+            -182.1362,
+            317.9697,
+            1.449
+          ],
+          "id": "push/lobby/chair-09",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -182.58109,
+            317.51666,
+            1.07
+          ]
+        },
+        {
+          "object": "PUSH Lobby chair-10",
+          "bounds": [
+            -182.1794,
+            315.8181,
+            0.579,
+            -181.1852,
+            316.8096,
+            1.449
+          ],
+          "id": "push/lobby/chair-10",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -181.63014,
+            316.35663,
+            1.07
+          ]
+        },
         {
           "object": "PUSH | CAPS 224 | Corridor directory",
           "bounds": [
@@ -42915,6 +43105,63 @@
             -193.63675,
             331.08224,
             5.63
+          ]
+        },
+        {
+          "object": "PUSH | Clinical laboratory reception",
+          "bounds": [
+            -188.5045,
+            305.8917,
+            3.8015,
+            -183.8672,
+            309.7012,
+            4.2385
+          ],
+          "id": "push/lab/directory",
+          "role": "sign",
+          "action": "inspect",
+          "pivot": [
+            -186.18582,
+            307.79645,
+            4.02
+          ]
+        },
+        {
+          "object": "PUSH | Laboratory workstations",
+          "bounds": [
+            -187.5165,
+            302.726,
+            1.424,
+            -181.2812,
+            308.8895,
+            3.7925
+          ],
+          "id": "push/lab/workstations",
+          "role": "equipment",
+          "action": "inspect",
+          "pivot": [
+            -185.81305,
+            307.34174,
+            2.52
+          ]
+        },
+        {
+          "object": "PUSH | Main floor welcome desk",
+          "bounds": [
+            -180.0394,
+            314.5742,
+            0.9315,
+            -178.7907,
+            315.6054,
+            1.4225
+          ],
+          "id": "push/lobby/welcome",
+          "role": "sign",
+          "action": "inspect",
+          "pivot": [
+            -179.41502,
+            315.08981,
+            1.177
           ]
         }
       ]

@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "9cfc91b9d29a3ac83fdad86b6528e5b0f36365b754819faadcd287897a188542",
+  "version": "5.3.1",
+  "collection": "Asset_student_health_center_push_1200c3b",
+  "objects": 83,
+  "libraries": 0,
+  "bounds": [
+    [
+      -229.5036,
+      294.0197,
+      -0.0014
+    ],
+    [
+      -165.5057,
+      365.219,
+      17.44
+    ]
+  ],
+  "invalid_meshes": 0
+}
