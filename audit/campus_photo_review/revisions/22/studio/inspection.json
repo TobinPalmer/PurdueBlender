@@ -1,0 +1,21 @@
+{
+  "asset_sha256": "02b7bb8900a72deb954ca093e56b3bd318003e881a37072002cf937f9c5ec6be",
+  "version": "5.3.1",
+  "collection": "Asset_american_railway_building",
+  "objects": 377,
+  "libraries": 0,
+  "bounds": [
+    [
+      -9.9487,
+      -9.5651,
+      -2.4169
+    ],
+    [
+      11.455,
+      9.9122,
+      9.66
+    ]
+  ],
+  "invalid_meshes": 0,
+  "seat_floor_checks": 37
+}

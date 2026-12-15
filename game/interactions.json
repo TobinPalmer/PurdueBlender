@@ -59,8 +59,712 @@
       "objects": []
     },
     "modular/buildings/american_railway_building.blend": {
-      "sha256": "251a77eeff4cdc24998bf82407be5add852a080e6f7bdf20cc519907b9c65ab6",
-      "objects": []
+      "sha256": "02b7bb8900a72deb954ca093e56b3bd318003e881a37072002cf937f9c5ec6be",
+      "objects": [
+        {
+          "object": "RAIL_orange_01",
+          "bounds": [
+            4.6419,
+            2.5157,
+            0.0794,
+            5.2412,
+            3.1137,
+            0.93
+          ],
+          "id": "american_railway_building/orange_01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            4.94006,
+            2.81648,
+            0.576
+          ]
+        },
+        {
+          "object": "RAIL_seatgray_01",
+          "bounds": [
+            1.5618,
+            3.9485,
+            0.0794,
+            2.1598,
+            4.5477,
+            0.93
+          ],
+          "id": "american_railway_building/seatgray_01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            1.86262,
+            4.2496,
+            0.576
+          ]
+        },
+        {
+          "object": "RAIL_seatgray_02",
+          "bounds": [
+            3.1116,
+            5.2201,
+            0.0794,
+            3.7096,
+            5.8194,
+            0.93
+          ],
+          "id": "american_railway_building/seatgray_02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            3.40875,
+            5.51825,
+            0.576
+          ]
+        },
+        {
+          "object": "RAIL_seatgray_03",
+          "bounds": [
+            2.9845,
+            3.7946,
+            0.0794,
+            3.5838,
+            4.3926,
+            0.93
+          ],
+          "id": "american_railway_building/seatgray_03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            3.2827,
+            4.0954,
+            0.576
+          ]
+        },
+        {
+          "object": "RAIL_seatgray_04",
+          "bounds": [
+            1.7002,
+            5.3598,
+            0.0794,
+            2.2995,
+            5.9578,
+            0.93
+          ],
+          "id": "american_railway_building/seatgray_04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            2.00136,
+            5.65699,
+            0.576
+          ]
+        },
+        {
+          "object": "RAIL_stool_01",
+          "bounds": [
+            -3.4111,
+            -2.2682,
+            0.0798,
+            -2.8118,
+            -1.6702,
+            1.21
+          ],
+          "id": "american_railway_building/stool_01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -3.11293,
+            -1.96736,
+            0.856
+          ]
+        },
+        {
+          "object": "RAIL_stool_02",
+          "bounds": [
+            -4.5495,
+            -0.8807,
+            0.0798,
+            -3.9502,
+            -0.2827,
+            1.21
+          ],
+          "id": "american_railway_building/stool_02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -4.24837,
+            -0.58357,
+            0.856
+          ]
+        },
+        {
+          "object": "RAIL_stool_03",
+          "bounds": [
+            -2.8004,
+            -1.7671,
+            0.0798,
+            -2.2011,
+            -1.1691,
+            1.21
+          ],
+          "id": "american_railway_building/stool_03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -2.5022,
+            -1.46624,
+            0.856
+          ]
+        },
+        {
+          "object": "RAIL_stool_04",
+          "bounds": [
+            -3.9388,
+            -0.3796,
+            0.0798,
+            -3.3395,
+            0.2184,
+            1.21
+          ],
+          "id": "american_railway_building/stool_04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -3.63765,
+            -0.08245,
+            0.856
+          ]
+        },
+        {
+          "object": "RAIL_stool_05",
+          "bounds": [
+            -2.1819,
+            -1.2596,
+            0.0798,
+            -1.5826,
+            -0.6616,
+            1.21
+          ],
+          "id": "american_railway_building/stool_05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -1.88375,
+            -0.95878,
+            0.856
+          ]
+        },
+        {
+          "object": "RAIL_stool_06",
+          "bounds": [
+            -3.3203,
+            0.1278,
+            0.0798,
+            -2.721,
+            0.7258,
+            1.21
+          ],
+          "id": "american_railway_building/stool_06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -3.01919,
+            0.42501,
+            0.856
+          ]
+        },
+        {
+          "object": "RAIL_task_01",
+          "bounds": [
+            -1.1266,
+            -0.419,
+            0.081,
+            -0.3701,
+            0.3389,
+            0.93
+          ],
+          "id": "american_railway_building/task_01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -0.741,
+            -0.03405,
+            0.576
+          ]
+        },
+        {
+          "object": "RAIL_task_02",
+          "bounds": [
+            -2.5867,
+            1.3904,
+            0.081,
+            -1.8302,
+            2.1483,
+            0.93
+          ],
+          "id": "american_railway_building/task_02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -2.21581,
+            1.76333,
+            0.576
+          ]
+        },
+        {
+          "object": "RAIL_task_03",
+          "bounds": [
+            -0.0675,
+            0.45,
+            0.081,
+            0.689,
+            1.2079,
+            0.93
+          ],
+          "id": "american_railway_building/task_03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            0.3181,
+            0.83498,
+            0.576
+          ]
+        },
+        {
+          "object": "RAIL_task_04",
+          "bounds": [
+            -1.5276,
+            2.2594,
+            0.081,
+            -0.7711,
+            3.0173,
+            0.93
+          ],
+          "id": "american_railway_building/task_04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -1.15671,
+            2.63235,
+            0.576
+          ]
+        },
+        {
+          "object": "RAIL_task_05",
+          "bounds": [
+            0.9916,
+            1.319,
+            0.081,
+            1.7481,
+            2.0769,
+            0.93
+          ],
+          "id": "american_railway_building/task_05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            1.3772,
+            1.704,
+            0.576
+          ]
+        },
+        {
+          "object": "RAIL_task_06",
+          "bounds": [
+            -0.4685,
+            3.1285,
+            0.081,
+            0.288,
+            3.8863,
+            0.93
+          ],
+          "id": "american_railway_building/task_06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -0.09761,
+            3.50138,
+            0.576
+          ]
+        },
+        {
+          "object": "RAIL_task_07",
+          "bounds": [
+            -2.1938,
+            -3.0927,
+            2.841,
+            -1.4373,
+            -2.3348,
+            3.69
+          ],
+          "id": "american_railway_building/task_07",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -1.82287,
+            -2.7198,
+            3.336
+          ]
+        },
+        {
+          "object": "RAIL_task_08",
+          "bounds": [
+            -3.3038,
+            -1.7398,
+            2.841,
+            -2.5474,
+            -0.982,
+            3.69
+          ],
+          "id": "american_railway_building/task_08",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -2.93294,
+            -1.36693,
+            3.336
+          ]
+        },
+        {
+          "object": "RAIL_task_09",
+          "bounds": [
+            -1.0419,
+            -2.1476,
+            2.841,
+            -0.2854,
+            -1.3897,
+            3.69
+          ],
+          "id": "american_railway_building/task_09",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -0.67101,
+            -1.77465,
+            3.336
+          ]
+        },
+        {
+          "object": "RAIL_task_10",
+          "bounds": [
+            -2.152,
+            -0.7947,
+            2.841,
+            -1.3955,
+            -0.0368,
+            3.69
+          ],
+          "id": "american_railway_building/task_10",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -1.78108,
+            -0.42179,
+            3.336
+          ]
+        },
+        {
+          "object": "RAIL_task_11",
+          "bounds": [
+            0.11,
+            -1.2024,
+            2.841,
+            0.8664,
+            -0.4445,
+            3.69
+          ],
+          "id": "american_railway_building/task_11",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            0.48086,
+            -0.82951,
+            3.336
+          ]
+        },
+        {
+          "object": "RAIL_task_12",
+          "bounds": [
+            -1.0001,
+            0.1504,
+            2.841,
+            -0.2436,
+            0.9083,
+            3.69
+          ],
+          "id": "american_railway_building/task_12",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -0.62921,
+            0.52336,
+            3.336
+          ]
+        },
+        {
+          "object": "RAIL_task_13",
+          "bounds": [
+            1.2618,
+            -0.2573,
+            2.841,
+            2.0183,
+            0.5006,
+            3.69
+          ],
+          "id": "american_railway_building/task_13",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            1.63273,
+            0.11564,
+            3.336
+          ]
+        },
+        {
+          "object": "RAIL_task_14",
+          "bounds": [
+            0.1518,
+            1.0956,
+            2.841,
+            0.9082,
+            1.8535,
+            3.69
+          ],
+          "id": "american_railway_building/task_14",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            0.52266,
+            1.4685,
+            3.336
+          ]
+        },
+        {
+          "object": "RAIL_task_15",
+          "bounds": [
+            2.4137,
+            0.6879,
+            2.841,
+            3.1702,
+            1.4457,
+            3.69
+          ],
+          "id": "american_railway_building/task_15",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            2.7846,
+            1.06078,
+            3.336
+          ]
+        },
+        {
+          "object": "RAIL_task_16",
+          "bounds": [
+            1.3036,
+            2.0407,
+            2.841,
+            2.0601,
+            2.7986,
+            3.69
+          ],
+          "id": "american_railway_building/task_16",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            1.67453,
+            2.41365,
+            3.336
+          ]
+        },
+        {
+          "object": "RAIL_task_17",
+          "bounds": [
+            3.5656,
+            1.633,
+            2.841,
+            4.322,
+            2.3909,
+            3.69
+          ],
+          "id": "american_railway_building/task_17",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            3.93647,
+            2.00593,
+            3.336
+          ]
+        },
+        {
+          "object": "RAIL_task_18",
+          "bounds": [
+            2.4555,
+            2.9859,
+            2.841,
+            3.212,
+            3.7438,
+            3.69
+          ],
+          "id": "american_railway_building/task_18",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            2.8264,
+            3.35879,
+            3.336
+          ]
+        },
+        {
+          "object": "RAIL_task_19",
+          "bounds": [
+            -4.7223,
+            -6.7585,
+            2.841,
+            -3.9658,
+            -6.0006,
+            3.69
+          ],
+          "id": "american_railway_building/task_19",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -4.35138,
+            -6.38558,
+            3.336
+          ]
+        },
+        {
+          "object": "RAIL_task_20",
+          "bounds": [
+            -4.9,
+            -0.9281,
+            2.841,
+            -4.1435,
+            -0.1702,
+            3.69
+          ],
+          "id": "american_railway_building/task_20",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -4.51438,
+            -0.54313,
+            3.336
+          ]
+        },
+        {
+          "object": "RAIL_task_21",
+          "bounds": [
+            -3.0833,
+            0.5626,
+            2.841,
+            -2.3268,
+            1.3204,
+            3.69
+          ],
+          "id": "american_railway_building/task_21",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -2.69768,
+            0.94753,
+            3.336
+          ]
+        },
+        {
+          "object": "RAIL_task_22",
+          "bounds": [
+            -1.3825,
+            1.9581,
+            2.841,
+            -0.626,
+            2.716,
+            3.69
+          ],
+          "id": "american_railway_building/task_22",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -0.99694,
+            2.34305,
+            3.336
+          ]
+        },
+        {
+          "object": "RAIL_task_23",
+          "bounds": [
+            0.6275,
+            3.6073,
+            2.841,
+            1.3839,
+            4.3652,
+            3.69
+          ],
+          "id": "american_railway_building/task_23",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            1.01304,
+            3.9923,
+            3.336
+          ]
+        },
+        {
+          "object": "RAIL_task_24",
+          "bounds": [
+            2.2664,
+            4.9521,
+            2.841,
+            3.0228,
+            5.71,
+            3.69
+          ],
+          "id": "american_railway_building/task_24",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            2.65194,
+            5.33707,
+            3.336
+          ]
+        },
+        {
+          "object": "RAIL_task_25",
+          "bounds": [
+            4.056,
+            -0.3835,
+            2.841,
+            4.8125,
+            0.3744,
+            3.69
+          ],
+          "id": "american_railway_building/task_25",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            4.4269,
+            -0.0106,
+            3.336
+          ]
+        },
+        {
+          "object": "RAIL_task_26",
+          "bounds": [
+            5.7258,
+            0.9866,
+            2.841,
+            6.4823,
+            1.7445,
+            3.69
+          ],
+          "id": "american_railway_building/task_26",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            6.09672,
+            1.35955,
+            3.336
+          ]
+        }
+      ]
     },
     "modular/buildings/animal_disease_diagnostic_laboratory.blend": {
       "sha256": "8c020c04d1ee7289833245f9be2e8f619426b77eeb0f92123d887c99c398e2e6",

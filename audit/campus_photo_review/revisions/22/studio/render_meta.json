@@ -1,0 +1,235 @@
+{
+  "asset_sha256": "02b7bb8900a72deb954ca093e56b3bd318003e881a37072002cf937f9c5ec6be",
+  "blender": "5.3.1",
+  "interior_exposure": 1.65,
+  "sun": 2.1,
+  "world_strength": 0.72,
+  "engine": "CYCLES",
+  "samples": 4,
+  "views": {
+    "entry": {
+      "eye_building_frame": [
+        7.8,
+        -7,
+        1.65
+      ],
+      "target_building_frame": [
+        7.8,
+        0.1,
+        2.1
+      ],
+      "lens_mm": 23,
+      "cut_z": null
+    },
+    "nw": {
+      "eye_building_frame": [
+        -9,
+        17,
+        4.1
+      ],
+      "target_building_frame": [
+        7.9,
+        4.1,
+        3.7
+      ],
+      "lens_mm": 32,
+      "cut_z": null
+    },
+    "se": {
+      "eye_building_frame": [
+        27,
+        -10,
+        4.9
+      ],
+      "target_building_frame": [
+        7.9,
+        4.1,
+        3.4
+      ],
+      "lens_mm": 32,
+      "cut_z": null
+    },
+    "west_entry": {
+      "eye_building_frame": [
+        -12,
+        -12,
+        3
+      ],
+      "target_building_frame": [
+        7.9,
+        4.1,
+        3.9
+      ],
+      "lens_mm": 32,
+      "cut_z": null
+    },
+    "east": {
+      "eye_building_frame": [
+        27,
+        18,
+        5
+      ],
+      "target_building_frame": [
+        8,
+        4,
+        3.6
+      ],
+      "lens_mm": 32,
+      "cut_z": null
+    },
+    "roof": {
+      "eye_building_frame": [
+        19,
+        -12,
+        24
+      ],
+      "target_building_frame": [
+        8,
+        4,
+        3.5
+      ],
+      "lens_mm": 35,
+      "cut_z": null
+    },
+    "task": {
+      "eye_building_frame": [
+        8.8,
+        3.98,
+        4.32
+      ],
+      "target_building_frame": [
+        6.8,
+        2.5,
+        3.8
+      ],
+      "lens_mm": 20,
+      "cut_z": null
+    },
+    "cafe": {
+      "eye_building_frame": [
+        7.55,
+        3.92,
+        1.58
+      ],
+      "target_building_frame": [
+        5.28,
+        6,
+        1.1
+      ],
+      "lens_mm": 19,
+      "cut_z": null
+    },
+    "S21a_graduate_studio": {
+      "eye_building_frame": [
+        14.2,
+        6.8,
+        4.43
+      ],
+      "target_building_frame": [
+        4.85,
+        3.1,
+        4.5
+      ],
+      "lens_mm": 16,
+      "cut_z": null
+    },
+    "S21b_graduate_studio": {
+      "eye_building_frame": [
+        13.8,
+        1.46,
+        4.43
+      ],
+      "target_building_frame": [
+        4.15,
+        5.9,
+        4.57
+      ],
+      "lens_mm": 15,
+      "cut_z": null
+    },
+    "S21c_from_teaming_room": {
+      "eye_building_frame": [
+        14.25,
+        6.1,
+        1.62
+      ],
+      "target_building_frame": [
+        3.5,
+        4.0,
+        1.59
+      ],
+      "lens_mm": 17,
+      "cut_z": null
+    },
+    "S21d_cafe_and_stair": {
+      "eye_building_frame": [
+        8.75,
+        3.49,
+        1.6
+      ],
+      "target_building_frame": [
+        2.54,
+        6.0,
+        1.46
+      ],
+      "lens_mm": 16,
+      "cut_z": null
+    },
+    "S22a_glass_pods": {
+      "eye_building_frame": [
+        9.12,
+        4.69,
+        1.57
+      ],
+      "target_building_frame": [
+        13.68,
+        4.65,
+        1.52
+      ],
+      "lens_mm": 17,
+      "cut_z": null
+    },
+    "S22b_northwest_aisle": {
+      "eye_building_frame": [
+        9.59,
+        6.57,
+        4.39
+      ],
+      "target_building_frame": [
+        3.49,
+        5.9,
+        4.31
+      ],
+      "lens_mm": 17,
+      "cut_z": null
+    },
+    "first_floor_cut": {
+      "eye_building_frame": [
+        7.9275,
+        4.141,
+        23.0
+      ],
+      "target_building_frame": [
+        7.9275,
+        4.141,
+        0
+      ],
+      "lens_mm": null,
+      "cut_z": 2.05
+    },
+    "second_floor_cut": {
+      "eye_building_frame": [
+        7.9275,
+        4.141,
+        23.0
+      ],
+      "target_building_frame": [
+        7.9275,
+        4.141,
+        0
+      ],
+      "lens_mm": null,
+      "cut_z": 4.85
+    }
+  }
+}
