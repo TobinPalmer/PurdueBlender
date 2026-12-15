@@ -5983,32 +5983,8 @@
       "objects": []
     },
     "modular/buildings/massing_house_301841249_f827941.blend": {
-      "sha256": "93d339b3f719ede004a5a1fafbe2fb0777ee4560f84ea5cc9611f2cb91ca5e56",
+      "sha256": "b4e9d25cb63eb0e841c50bbaa3b568af44bee6fc5d08d5eb9a7256b1c0a9139e",
       "objects": [
-        {
-          "object": "French door",
-          "bounds": [
-            -273.9853,
-            223.2431,
-            0.62,
-            -273.8789,
-            224.165,
-            2.7
-          ],
-          "candidate": "door"
-        },
-        {
-          "object": "French door.001",
-          "bounds": [
-            -273.8658,
-            227.3913,
-            0.62,
-            -273.7594,
-            228.3132,
-            2.7
-          ],
-          "candidate": "door"
-        },
         {
           "object": "Front door",
           "bounds": [
@@ -6020,6 +5996,48 @@
             2.72
           ],
           "candidate": "door"
+        },
+        {
+          "object": "Glenwood • north French door",
+          "bounds": [
+            -273.9118,
+            227.3984,
+            0.632,
+            -273.7258,
+            228.3066,
+            2.69
+          ],
+          "id": "glenwood/parlor/north",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -273.77579,
+            228.30342,
+            0.632
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Glenwood • south French door",
+          "bounds": [
+            -274.0313,
+            223.2501,
+            0.632,
+            -273.8453,
+            224.1583,
+            2.69
+          ],
+          "id": "glenwood/parlor/south",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -273.92133,
+            223.25151,
+            0.632
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
         }
       ]
     },

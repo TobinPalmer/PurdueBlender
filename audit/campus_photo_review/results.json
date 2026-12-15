@@ -2149,21 +2149,36 @@
   "modular/buildings/massing_house_301841249_f827941.blend": {
     "rank": 64,
     "name": "Glenwood Cooperative",
-    "asset_sha256": "93d339b3f719ede004a5a1fafbe2fb0777ee4560f84ea5cc9611f2cb91ca5e56",
+    "asset_sha256": "b4e9d25cb63eb0e841c50bbaa3b568af44bee6fc5d08d5eb9a7256b1c0a9139e",
     "exterior": 9.1,
-    "interior": 8.5,
+    "interior": 8.9,
     "status": "official",
-    "finding": "Shutters, dormers and porch are convincing. Stair and timber ceiling have limited photographic confirmation.",
+    "finding": "The plank clock, mantel and working French doors align with the parlor photo. Seating now clears both approaches. Secondary rooms and the timber ceiling remain uncertain.",
     "previous": "[9.08/10 ext · 9.03/10 int (solo)](audit/grade9/64.md) · [Earlier review](audit/massing_house_301841249_f827941/second_pass/review_r02/result.json)",
     "views": [
-      "audit/grade9/64.jpg"
+      "audit/campus_photo_review/revisions/64/stair/extEast.jpg",
+      "audit/campus_photo_review/revisions/64/stair/extNW.jpg",
+      "audit/campus_photo_review/revisions/64/stair/extSouth.jpg",
+      "audit/campus_photo_review/revisions/64/stair/in_bedroom.jpg",
+      "audit/campus_photo_review/revisions/64/stair/in_dining.jpg",
+      "audit/campus_photo_review/revisions/64/stair/in_dorm.jpg",
+      "audit/campus_photo_review/revisions/64/stair/in_entry.jpg",
+      "audit/campus_photo_review/revisions/64/stair/in_hearth.jpg",
+      "audit/campus_photo_review/revisions/64/stair/in_kitchen.jpg",
+      "audit/campus_photo_review/revisions/64/stair/in_open.jpg",
+      "audit/campus_photo_review/revisions/64/stair/in_parlor.jpg",
+      "audit/campus_photo_review/revisions/64/stair/in_rail.jpg",
+      "audit/campus_photo_review/revisions/64/stair/section.jpg"
     ],
     "references": [
       "audit/massing_house_301841249_f827941/second_pass/sources/purdue_fscl_south_oblique.jpg",
       "audit/massing_house_301841249_f827941/second_pass/sources/debris_1988_p204_interior_staircase_balustrade.jpg",
       "audit/massing_house_301841249_f827941/second_pass/sources/purdue_ag_se_corner_and_sign.jpg",
-      "audit/massing_house_301841249_f827941/second_pass/sources/sv_2026_04_ne_east_and_north.jpg"
-    ]
+      "audit/massing_house_301841249_f827941/second_pass/sources/sv_2026_04_ne_east_and_north.jpg",
+      "https://www.purdue.edu/fscl/councils/cooperatives/houses.php",
+      "https://glenwoodcooperative.weebly.com/"
+    ],
+    "report": "audit/campus_photo_review/revisions/64/stair/README.md"
   },
   "modular/buildings/hansen_life_sciences.blend": {
     "rank": 65,

@@ -132,7 +132,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 61 | [Hillel](modular/buildings/hillel_36d2ba1.blend) | Tobin | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/61/201209fed9cc/README.md) · official |
 | 62 | [Kappa Delta](modular/buildings/kappa_delta.blend) | Rossen | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/62/bd284c7e2f6b/README.md) · official |
 | 63 | [Telecommunications Building (TEL)](modular/buildings/telecommunications_building_tel_8dfaccf.blend) | Tobin | [9.1/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/63/office/README.md) · official |
-| 64 | [Glenwood Cooperative](modular/buildings/massing_house_301841249_f827941.blend) | Rossen | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-64) · official |
+| 64 | [Glenwood Cooperative](modular/buildings/massing_house_301841249_f827941.blend) | Rossen | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/64/stair/README.md) · official |
 | 65 | [Hansen Life Sciences](modular/buildings/hansen_life_sciences.blend) | Tobin | [9.3/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-65) · official |
 | 66 | [The Moosehead Lounge](modular/buildings/massing_the_moosehead_lounge_f81529e.blend) | Rossen | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/66/443ac8515f5f/README.md) · official |
 | 67 | [Hawkins Hall](modular/buildings/hawkins_hall_282335f.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/67/c871299abbc4/README.md) · official |
