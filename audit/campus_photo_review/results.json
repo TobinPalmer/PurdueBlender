@@ -3226,21 +3226,49 @@
   "modular/buildings/lambert_fieldhouse.blend": {
     "rank": 93,
     "name": "Ward L. Lambert Fieldhouse and Gymnasium",
-    "asset_sha256": "bf9d8bb7281e115a3d56e8e2987e5cb120d7171a316cf11e49d343add7bc5e74",
-    "exterior": 8.8,
-    "interior": 8.9,
+    "asset_sha256": "fb84b6a90e7ff16211f071eb01e7c310bb45154428fa6cb62bc9c04caed00958",
+    "exterior": 8.9,
+    "interior": 9.1,
     "status": "official",
-    "finding": "The hall profile and truss rhythm are strong. Check perimeter openings and track-side fixtures against current views.",
+    "finding": "The six-lane oval now measures 200 m and clears the elevated galleries. Spectator frames match the pale finish, but the stone relief and perimeter glazing still need work.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/lambert_fieldhouse/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/lambert_fieldhouse/)",
     "views": [
-      "finished_buildings/lambert_fieldhouse/"
+      "audit/campus_photo_review/revisions/93/track/entry.jpg",
+      "audit/campus_photo_review/revisions/93/track/ext_01_south_front_stadium.jpg",
+      "audit/campus_photo_review/revisions/93/track/ext_02_sw_oblique_matched.jpg",
+      "audit/campus_photo_review/revisions/93/track/ext_03_west_gable_spectator.jpg",
+      "audit/campus_photo_review/revisions/93/track/ext_04_nw_oblique_north.jpg",
+      "audit/campus_photo_review/revisions/93/track/ext_05_ne_north_facade.jpg",
+      "audit/campus_photo_review/revisions/93/track/ext_06_east_gable_spectator.jpg",
+      "audit/campus_photo_review/revisions/93/track/ext_07_se_oblique_matched.jpg",
+      "audit/campus_photo_review/revisions/93/track/ext_09_south_pavilion_close.jpg",
+      "audit/campus_photo_review/revisions/93/track/ext_10_west_spectator_close.jpg",
+      "audit/campus_photo_review/revisions/93/track/in_bend.jpg",
+      "audit/campus_photo_review/revisions/93/track/in_int_01_fieldhouse_track_hero.jpg",
+      "audit/campus_photo_review/revisions/93/track/in_int_02_fieldhouse_infield_east.jpg",
+      "audit/campus_photo_review/revisions/93/track/in_int_03_south_art_deco_lobby.jpg",
+      "audit/campus_photo_review/revisions/93/track/in_int_04_blake_wrestling_center.jpg",
+      "audit/campus_photo_review/revisions/93/track/in_int_05_upper_gymnasium_courts.jpg",
+      "audit/campus_photo_review/revisions/93/track/in_int_06_biomechanics_lab_l1.jpg",
+      "audit/campus_photo_review/revisions/93/track/in_int_07_tiled_locker_restroom.jpg",
+      "audit/campus_photo_review/revisions/93/track/in_int_08_academic_classroom_2f.jpg",
+      "audit/campus_photo_review/revisions/93/track/in_int_09_headhouse_switchback_stair.jpg",
+      "audit/campus_photo_review/revisions/93/track/in_int_10_2f_pavilion_conf.jpg",
+      "audit/campus_photo_review/revisions/93/track/in_int_11_3f_west_classroom.jpg",
+      "audit/campus_photo_review/revisions/93/track/in_int_12_upper_gym_skylights.jpg",
+      "audit/campus_photo_review/revisions/93/track/in_stairs.jpg",
+      "audit/campus_photo_review/revisions/93/track/in_stands.jpg",
+      "audit/campus_photo_review/revisions/93/track/section.jpg"
     ],
     "references": [
       "audit/lambert_fieldhouse/second_pass/sources/sv_01_south_front_ctr.jpg",
       "audit/lambert_fieldhouse/second_pass/sources/wiki_01_interior_1938.jpg",
       "audit/lambert_fieldhouse/second_pass/sources/sv_04_sw_corner_univ.jpg",
-      "audit/lambert_fieldhouse/second_pass/sources/sv_03_south_front_e.jpg"
-    ]
+      "audit/lambert_fieldhouse/second_pass/sources/sv_03_south_front_e.jpg",
+      "https://purduesports.com/purdue-university-facilities-official-athletic-site-4",
+      "https://storage.googleapis.com/purduesports-com-prod/2025/05/16/mOVOS0trWz6aHHZTLx5OckEKZy4ABTMLKbFZ4NmI.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/93/track/README.md"
   },
   "modular/buildings/massing_honors_college_and_residences_south_c663781.blend": {
     "rank": 94,

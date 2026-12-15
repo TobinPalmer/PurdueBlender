@@ -1,0 +1,9 @@
+{
+  "sha256": "fb84b6a90e7ff16211f071eb01e7c310bb45154428fa6cb62bc9c04caed00958",
+  "length_m": 200.0000005263539,
+  "reference_offset_m": 0.2,
+  "lanes": 6,
+  "curve_segments": 96,
+  "samples": 17625,
+  "blocked": 0
+}

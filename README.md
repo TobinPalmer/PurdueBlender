@@ -161,7 +161,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 90 | [Beta Sigma Psi](modular/buildings/massing_house_301841254_29ab02d.blend) | Tobin | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/90/1c2966b0972f/README.md) · official |
 | 91 | [Black Cultural Center](modular/buildings/black_cultural_center.blend) | Tobin | [9.2/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/91/center/README.md) · official |
 | 92 | [Kappa Kappa Gamma](modular/buildings/massing_house_301840871_5d1bc06.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/92/55c74664fd9b/README.md) · official |
-| 93 | [Ward L. Lambert Fieldhouse and Gymnasium](modular/buildings/lambert_fieldhouse.blend) | Tobin | [8.8/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-93) · official |
+| 93 | [Ward L. Lambert Fieldhouse and Gymnasium](modular/buildings/lambert_fieldhouse.blend) | Tobin | [8.9/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/93/track/README.md) · official |
 | 94 | [Honors College and Residences South](modular/buildings/massing_honors_college_and_residences_south_c663781.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/94/efd7bf531b94/README.md) · official |
 | 95 | [Baptist Student Foundation](modular/buildings/baptist_student_foundation_c3d8114.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/95/b590898044b4/README.md) · official |
 | 96 | [Honors College and Residences North](modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/96/d0fcada9c416/README.md) · official |
