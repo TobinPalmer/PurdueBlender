@@ -2218,18 +2218,32 @@
   "modular/buildings/massing_the_moosehead_lounge_f81529e.blend": {
     "rank": 66,
     "name": "The Moosehead Lounge",
-    "asset_sha256": "443ac8515f5f7bee673576a755db1626c5ba791ae3f24d391575c16f14ab7f9f",
+    "asset_sha256": "0ae272274e3314de454deedef695fc3d7b3f61b23e2e5bb59a42ef2845504beb",
     "exterior": 9.1,
-    "interior": 8.5,
+    "interior": 8.7,
     "status": "official",
-    "finding": "The measured main gable, cross dormers, lower east roof and bulkhead match the orthophoto and lidar evidence. The wing close-up resolves new jambs, sills, blind slats and entrance hardware. The porch dimensions are better documented than its individual braces and lights. The parcel file identifies three residential units. The wing study, upper beds, kitchen and new lower rooms reflect that use. The revised count of eight sleeping spaces and four bathrooms follows S13. The formerly solid base now contains the documented basement, with storage and laundry equipment. The assessor establishes totals. No unit plan or direct interior photography confirms the reconstructed lower bedrooms or private circulation. S15 shows neighboring finishes only. The new basement extends below the original grade datum. Further interior evidence is needed.",
+    "finding": "A new internal stair opens the formerly sealed finished basement. The approach and landing clear the sampled passage. Unit boundaries and stair location remain inferred.",
     "previous": "[9.1/10 ext · 9.01/10 int (solo)](audit/grade9/66.md) · [Earlier review](audit/massing_the_moosehead_lounge_f81529e/second_pass/review_r02/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/66/443ac8515f5f/views_1.jpg",
-      "audit/campus_photo_review/revisions/66/443ac8515f5f/views_2.jpg",
-      "audit/campus_photo_review/revisions/66/443ac8515f5f/views_3.jpg",
-      "audit/campus_photo_review/revisions/66/443ac8515f5f/views_4.jpg",
-      "audit/campus_photo_review/revisions/66/443ac8515f5f/section.jpg"
+      "audit/campus_photo_review/revisions/66/lounge/in_ascent.jpg",
+      "audit/campus_photo_review/revisions/66/lounge/in_bath.jpg",
+      "audit/campus_photo_review/revisions/66/lounge/in_descent.jpg",
+      "audit/campus_photo_review/revisions/66/lounge/in_kitchen.jpg",
+      "audit/campus_photo_review/revisions/66/lounge/in_lounge.jpg",
+      "audit/campus_photo_review/revisions/66/lounge/in_lower_hall.jpg",
+      "audit/campus_photo_review/revisions/66/lounge/in_lower_west.jpg",
+      "audit/campus_photo_review/revisions/66/lounge/in_main.jpg",
+      "audit/campus_photo_review/revisions/66/lounge/in_stairs.jpg",
+      "audit/campus_photo_review/revisions/66/lounge/in_turn.jpg",
+      "audit/campus_photo_review/revisions/66/lounge/in_upper.jpg",
+      "audit/campus_photo_review/revisions/66/lounge/in_wing.jpg",
+      "audit/campus_photo_review/revisions/66/lounge/in_wing_desk.jpg",
+      "audit/campus_photo_review/revisions/66/lounge/ne.jpg",
+      "audit/campus_photo_review/revisions/66/lounge/porch.jpg",
+      "audit/campus_photo_review/revisions/66/lounge/roof.jpg",
+      "audit/campus_photo_review/revisions/66/lounge/section.jpg",
+      "audit/campus_photo_review/revisions/66/lounge/sw.jpg",
+      "audit/campus_photo_review/revisions/66/lounge/wing_entrance.jpg"
     ],
     "references": [
       "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s15_weida_lutz_chauncey_interior_palette.jpg",
@@ -2242,7 +2256,7 @@
       "audit/massing_the_moosehead_lounge_f81529e/second_pass/reference_index.json",
       "https://www.redfin.com/IN/West-Lafayette/434-N-Grant-St-47906/home/140895549"
     ],
-    "report": "audit/campus_photo_review/revisions/66/443ac8515f5f/README.md"
+    "report": "audit/campus_photo_review/revisions/66/lounge/README.md"
   },
   "modular/buildings/hawkins_hall_282335f.blend": {
     "rank": 67,
