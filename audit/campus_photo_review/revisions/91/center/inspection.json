@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "b2d49cdac654005953a50e51ad5efe2552ebeb8eed0a1fec11febb979c440365",
+  "version": "5.3.1",
+  "collection": "Asset_black_cultural_center",
+  "objects": 163,
+  "libraries": 0,
+  "bounds": [
+    [
+      -17.8421,
+      -15.669,
+      0.0
+    ],
+    [
+      17.7834,
+      14.8062,
+      12.15
+    ]
+  ],
+  "invalid_meshes": 0
+}

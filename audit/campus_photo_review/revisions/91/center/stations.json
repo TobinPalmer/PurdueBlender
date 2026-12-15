@@ -1,0 +1,11 @@
+{
+  "sha256": "b2d49cdac654005953a50e51ad5efe2552ebeb8eed0a1fec11febb979c440365",
+  "notes": [
+    21,
+    108
+  ],
+  "seats": 20,
+  "computers": 22,
+  "clear_samples": 2979,
+  "aisle_width": 0.8
+}

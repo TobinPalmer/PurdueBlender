@@ -3142,21 +3142,50 @@
   "modular/buildings/black_cultural_center.blend": {
     "rank": 91,
     "name": "Black Cultural Center",
-    "asset_sha256": "4551848346f067ab7eb3ead29593b1bc470125020690f38eea9d2009539e93f6",
+    "asset_sha256": "b2d49cdac654005953a50e51ad5efe2552ebeb8eed0a1fec11febb979c440365",
     "exterior": 9.2,
-    "interior": 8.6,
+    "interior": 8.9,
     "status": "official",
-    "finding": "The circular facade and patterned brick read well. The foyer is distinctive but classroom finishes are generic.",
+    "finding": "Room 204 and the library now match the published equipment counts. Choir seats face the stands and the upright has 88 playable keys. Performance-room finishes and library subdivisions remain uncertain.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/black_cultural_center/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/black_cultural_center/)",
     "views": [
-      "finished_buildings/black_cultural_center/"
+      "audit/campus_photo_review/revisions/91/center/in_choir.jpg",
+      "audit/campus_photo_review/revisions/91/center/in_int_f1_central_west_gallery.jpg",
+      "audit/campus_photo_review/revisions/91/center/in_int_f1_formal_lounge.jpg",
+      "audit/campus_photo_review/revisions/91/center/in_int_f1_multipurpose_hall.jpg",
+      "audit/campus_photo_review/revisions/91/center/in_int_f1_nw_rehearsal_studio.jpg",
+      "audit/campus_photo_review/revisions/91/center/in_int_f1_octagonal_lobby.jpg",
+      "audit/campus_photo_review/revisions/91/center/in_int_f1_restroom.jpg",
+      "audit/campus_photo_review/revisions/91/center/in_int_f1_rotunda_gallery.jpg",
+      "audit/campus_photo_review/revisions/91/center/in_int_f1_west_stairwell.jpg",
+      "audit/campus_photo_review/revisions/91/center/in_int_f2_bcc_library.jpg",
+      "audit/campus_photo_review/revisions/91/center/in_int_f2_computer_lab.jpg",
+      "audit/campus_photo_review/revisions/91/center/in_int_f2_mezzanine_balcony.jpg",
+      "audit/campus_photo_review/revisions/91/center/in_int_f2_mezzanine_study.jpg",
+      "audit/campus_photo_review/revisions/91/center/in_int_f2_rotunda_reading.jpg",
+      "audit/campus_photo_review/revisions/91/center/in_int_f2_west_stair_top.jpg",
+      "audit/campus_photo_review/revisions/91/center/in_lab.jpg",
+      "audit/campus_photo_review/revisions/91/center/in_printer.jpg",
+      "audit/campus_photo_review/revisions/91/center/in_station.jpg",
+      "audit/campus_photo_review/revisions/91/center/in_upright.jpg",
+      "audit/campus_photo_review/revisions/91/center/match_east_russell_mid.jpg",
+      "audit/campus_photo_review/revisions/91/center/match_ne_north_rear.jpg",
+      "audit/campus_photo_review/revisions/91/center/match_nw_oblique.jpg",
+      "audit/campus_photo_review/revisions/91/center/match_se_rotunda_hero.jpg",
+      "audit/campus_photo_review/revisions/91/center/match_south_portal_close.jpg",
+      "audit/campus_photo_review/revisions/91/center/match_south_west_wing.jpg",
+      "audit/campus_photo_review/revisions/91/center/match_sw_west_oblique.jpg",
+      "audit/campus_photo_review/revisions/91/center/section.jpg"
     ],
     "references": [
       "audit/black_cultural_center/second_pass/sources/sv_2019-08_south_portal_entry.jpg",
       "audit/black_cultural_center/second_pass/sources/int_matterport_lobby_thumb.jpg",
       "audit/black_cultural_center/second_pass/sources/ext_purdue_events_2022.jpg",
-      "audit/black_cultural_center/second_pass/sources/sv_2019-08_south_west_wing.jpg"
-    ]
+      "audit/black_cultural_center/second_pass/sources/sv_2019-08_south_west_wing.jpg",
+      "https://www.purdue.edu/bcc/facility/index.php",
+      "https://www.purdue.edu/bcc/images/IMG_3017.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/91/center/README.md"
   },
   "modular/buildings/massing_house_301840871_5d1bc06.blend": {
     "rank": 92,
