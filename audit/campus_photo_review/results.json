@@ -2773,21 +2773,48 @@
   "modular/buildings/biochemistry_building.blend": {
     "rank": 82,
     "name": "Biochemistry Building",
-    "asset_sha256": "aba0dbf8dccab56f8bceceeaaaa6e0b3a4aff4d6ac1aa18b3568f5b1f2d5dc9d",
+    "asset_sha256": "e561ddd10a2e9df7f4e00f3e889bf9b0950b5bd3175e586930f447e50ae46464",
     "exterior": 9.2,
-    "interior": 8.6,
+    "interior": 8.9,
     "status": "official",
-    "finding": "Tall portico and brick elevations align. Laboratory and stair spaces have limited finish evidence.",
+    "finding": "Two west return landings now connect the stairs to the upper floors. Glazed teaching room cupboards reflect Purdue classroom finishes. Specific placement and stair finishes remain inferred.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/biochemistry_building/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/biochemistry_building/)",
     "views": [
-      "finished_buildings/biochemistry_building/"
+      "audit/campus_photo_review/revisions/82/lab/ext_01_se_hero.jpg",
+      "audit/campus_photo_review/revisions/82/lab/ext_02_east_portico.jpg",
+      "audit/campus_photo_review/revisions/82/lab/ext_03_south_portico.jpg",
+      "audit/campus_photo_review/revisions/82/lab/ext_04_sw_1981_hero.jpg",
+      "audit/campus_photo_review/revisions/82/lab/ext_05_ne_state_st.jpg",
+      "audit/campus_photo_review/revisions/82/lab/ext_06_nw_annex.jpg",
+      "audit/campus_photo_review/revisions/82/lab/ext_07_west_1981.jpg",
+      "audit/campus_photo_review/revisions/82/lab/in_cases.jpg",
+      "audit/campus_photo_review/revisions/82/lab/in_climb.jpg",
+      "audit/campus_photo_review/revisions/82/lab/in_int_01_east_lobby.jpg",
+      "audit/campus_photo_review/revisions/82/lab/in_int_02_lobby_plaque.jpg",
+      "audit/campus_photo_review/revisions/82/lab/in_int_03_stairwell.jpg",
+      "audit/campus_photo_review/revisions/82/lab/in_int_04_rm120_office.jpg",
+      "audit/campus_photo_review/revisions/82/lab/in_int_05_rm120_conf.jpg",
+      "audit/campus_photo_review/revisions/82/lab/in_int_06_auditorium.jpg",
+      "audit/campus_photo_review/revisions/82/lab/in_int_07_core_coldroom.jpg",
+      "audit/campus_photo_review/revisions/82/lab/in_int_08_restroom_1f.jpg",
+      "audit/campus_photo_review/revisions/82/lab/in_int_09_wet_lab_2f.jpg",
+      "audit/campus_photo_review/revisions/82/lab/in_int_10_library_2f.jpg",
+      "audit/campus_photo_review/revisions/82/lab/in_int_11_mass_spec_2f.jpg",
+      "audit/campus_photo_review/revisions/82/lab/in_int_12_boardroom_3f.jpg",
+      "audit/campus_photo_review/revisions/82/lab/in_return.jpg",
+      "audit/campus_photo_review/revisions/82/lab/in_teaching.jpg",
+      "audit/campus_photo_review/revisions/82/lab/in_top.jpg",
+      "audit/campus_photo_review/revisions/82/lab/section.jpg"
     ],
     "references": [
       "audit/biochemistry_building/second_pass/sources/s01_purdue_events_east_entrance_color.jpg",
       "audit/biochemistry_building/second_pass/sources/s17_synthesis_oisc_bim_study_context.jpg",
       "audit/biochemistry_building/second_pass/sources/ndhm_bchm_heatmap.png",
-      "audit/biochemistry_building/second_pass/sources/sv_01_east_marst_n_2019-08_wide.jpg"
-    ]
+      "audit/biochemistry_building/second_pass/sources/sv_01_east_marst_n_2019-08_wide.jpg",
+      "https://ag.purdue.edu/department/biochem/",
+      "https://ag.purdue.edu/news/2026/09/_media/molecular-genetics-course-social.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/82/lab/README.md"
   },
   "modular/buildings/house_301841253_f0b3be3.blend": {
     "rank": 83,

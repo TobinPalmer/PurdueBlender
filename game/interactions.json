@@ -3510,8 +3510,135 @@
       "objects": []
     },
     "modular/buildings/biochemistry_building.blend": {
-      "sha256": "aba0dbf8dccab56f8bceceeaaaa6e0b3a4aff4d6ac1aa18b3568f5b1f2d5dc9d",
-      "objects": []
+      "sha256": "e561ddd10a2e9df7f4e00f3e889bf9b0950b5bd3175e586930f447e50ae46464",
+      "objects": [
+        {
+          "object": "BCHM • North glazed cabinet 01",
+          "bounds": [
+            14.0832,
+            28.3164,
+            11.095,
+            14.1474,
+            28.895,
+            12.215
+          ],
+          "id": "bchm/teaching/north/1",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            14.12984,
+            28.89413,
+            11.095
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "BCHM • North glazed cabinet 02",
+          "bounds": [
+            14.1005,
+            28.9161,
+            11.095,
+            14.1646,
+            29.4947,
+            12.215
+          ],
+          "id": "bchm/teaching/north/2",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            14.14711,
+            29.49388,
+            11.095
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "BCHM • North glazed cabinet 03",
+          "bounds": [
+            14.1178,
+            29.5159,
+            11.095,
+            14.1819,
+            30.0945,
+            12.215
+          ],
+          "id": "bchm/teaching/north/3",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            14.16439,
+            30.09363,
+            11.095
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "BCHM • North glazed cabinet 04",
+          "bounds": [
+            14.135,
+            30.1156,
+            11.095,
+            14.1992,
+            30.6942,
+            12.215
+          ],
+          "id": "bchm/teaching/north/4",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            14.18166,
+            30.69338,
+            11.095
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "BCHM • North glazed cabinet 05",
+          "bounds": [
+            14.1523,
+            30.7154,
+            11.095,
+            14.2165,
+            31.294,
+            12.215
+          ],
+          "id": "bchm/teaching/north/5",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            14.19894,
+            31.29313,
+            11.095
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "BCHM • North glazed cabinet 06",
+          "bounds": [
+            14.1696,
+            31.3151,
+            11.095,
+            14.2337,
+            31.8937,
+            12.215
+          ],
+          "id": "bchm/teaching/north/6",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            14.21622,
+            31.89288,
+            11.095
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        }
+      ]
     },
     "modular/buildings/birck_nanotechnology_center.blend": {
       "sha256": "d361c8bfd47fb98bc8044ac4dc477907cbbfc6e2dceb239d55b65976e0c08dc0",

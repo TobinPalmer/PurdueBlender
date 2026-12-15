@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "e561ddd10a2e9df7f4e00f3e889bf9b0950b5bd3175e586930f447e50ae46464",
+  "version": "5.3.1",
+  "collection": "Asset_biochemistry_building",
+  "objects": 38,
+  "libraries": 0,
+  "bounds": [
+    [
+      -40.9635,
+      -32.6564,
+      -0.05
+    ],
+    [
+      31.3392,
+      43.1364,
+      24.1
+    ]
+  ],
+  "invalid_meshes": 0
+}

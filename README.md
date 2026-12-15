@@ -150,7 +150,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 79 | [University Street Parking Garage](modular/buildings/university_street_parking_garage_pgu_be81bec.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/79/64b53c572922/README.md) · official |
 | 80 | [Agricultural and Biological Engineering](modular/buildings/agricultural_and_biological_engineering_abe.blend) | Tobin | [9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/80/commons/README.md) · official |
 | 81 | [Marc and Sharon Hagle Hall (HAGL)](modular/buildings/marc_and_sharon_hagle_hall_hagl_071ffd6.blend) | Tobin | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/81/aef0b93b31b9/README.md) · official |
-| 82 | [Biochemistry Building](modular/buildings/biochemistry_building.blend) | Tobin | [9.2/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-82) · official |
+| 82 | [Biochemistry Building](modular/buildings/biochemistry_building.blend) | Tobin | [9.2/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/82/lab/README.md) · official |
 | 83 | [Alpha Gamma Rho](modular/buildings/house_301841253_f0b3be3.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/83/0573dbf55286/README.md) · official |
 | 84 | [Bechtel Innovation Design Center](modular/buildings/bechtel_innovation_design_center_bidc.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/84/456780cc57e3/README.md) · official |
 | 85 | [Phi Mu](modular/buildings/house_301836574_fff1661.blend) | Tobin | [9.2/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/85/356fdb000084/README.md) · official |
