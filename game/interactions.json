@@ -18862,8 +18862,47 @@
       ]
     },
     "modular/buildings/student_health_center_push_1200c3b.blend": {
-      "sha256": "839d87f374a15cf6b271075c5962168f4f4752cc173abb0dffefeb3c983080ff",
-      "objects": []
+      "sha256": "f433d5e22c1ec3d674f6fee9834762d89bfdfc07f58ee23b63276f0e988e2ff5",
+      "objects": [
+        {
+          "object": "PUSH | CAPS 224 | Corridor directory",
+          "bounds": [
+            -196.8466,
+            327.1096,
+            7.5705,
+            -194.6096,
+            329.8184,
+            7.8675
+          ],
+          "id": "push/caps/directory",
+          "role": "sign",
+          "action": "inspect",
+          "pivot": [
+            -195.70641,
+            328.4805,
+            7.719
+          ]
+        },
+        {
+          "object": "PUSH | CAPS 224 | Reception and print rack",
+          "bounds": [
+            -194.7299,
+            329.7562,
+            5.0245,
+            -192.5431,
+            332.3931,
+            6.362
+          ],
+          "id": "push/caps/reception",
+          "role": "sign",
+          "action": "inspect",
+          "pivot": [
+            -193.63675,
+            331.08224,
+            5.63
+          ]
+        }
+      ]
     },
     "modular/buildings/tarkington_hall.blend": {
       "sha256": "54f4691bedd30f2ed6301666e116e44560b6f526b2406a6acd09db6f3adc647e",
