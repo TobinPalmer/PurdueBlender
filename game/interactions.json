@@ -39914,8 +39914,331 @@
       "objects": []
     },
     "modular/buildings/schleman_hall_schm_ad4b05b.blend": {
-      "sha256": "4ff6a9af17243393a45a69c4da0e01df3dde2191706cef3f916f5e66fcc2c248",
+      "sha256": "ac65b922c1b1b76128eb91427b341b9068f697bbfcdb301c045906ab2ffd81ba",
       "objects": [
+        {
+          "object": "SCHM 112 Chair A1",
+          "bounds": [
+            -128.0527,
+            -194.0711,
+            0.4599,
+            -127.5975,
+            -193.5494,
+            1.302
+          ],
+          "id": "schleman_hall_schm_ad4b05b/112/seat-A1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -127.82583,
+            -193.7762,
+            0.939
+          ]
+        },
+        {
+          "object": "SCHM 112 Chair A2",
+          "bounds": [
+            -124.2869,
+            -193.987,
+            0.4599,
+            -123.8317,
+            -193.4653,
+            1.302
+          ],
+          "id": "schleman_hall_schm_ad4b05b/112/seat-A2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -124.0601,
+            -193.69214,
+            0.939
+          ]
+        },
+        {
+          "object": "SCHM 112 Chair A3",
+          "bounds": [
+            -120.5212,
+            -193.903,
+            0.4599,
+            -120.066,
+            -193.3813,
+            1.302
+          ],
+          "id": "schleman_hall_schm_ad4b05b/112/seat-A3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -120.29437,
+            -193.60809,
+            0.939
+          ]
+        },
+        {
+          "object": "SCHM 112 Chair A4",
+          "bounds": [
+            -116.7555,
+            -193.8189,
+            0.4599,
+            -116.3003,
+            -193.2973,
+            1.302
+          ],
+          "id": "schleman_hall_schm_ad4b05b/112/seat-A4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -116.52864,
+            -193.52405,
+            0.939
+          ]
+        },
+        {
+          "object": "SCHM 112 Chair B1",
+          "bounds": [
+            -127.9878,
+            -196.9797,
+            0.4599,
+            -127.5325,
+            -196.458,
+            1.302
+          ],
+          "id": "schleman_hall_schm_ad4b05b/112/seat-B1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -127.76091,
+            -196.6848,
+            0.939
+          ]
+        },
+        {
+          "object": "SCHM 112 Chair B2",
+          "bounds": [
+            -124.222,
+            -196.8956,
+            0.4599,
+            -123.7668,
+            -196.374,
+            1.302
+          ],
+          "id": "schleman_hall_schm_ad4b05b/112/seat-B2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -123.99518,
+            -196.60075,
+            0.939
+          ]
+        },
+        {
+          "object": "SCHM 112 Chair B3",
+          "bounds": [
+            -120.4563,
+            -196.8116,
+            0.4599,
+            -120.0011,
+            -196.2899,
+            1.302
+          ],
+          "id": "schleman_hall_schm_ad4b05b/112/seat-B3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -120.22945,
+            -196.51671,
+            0.939
+          ]
+        },
+        {
+          "object": "SCHM 112 Chair B4",
+          "bounds": [
+            -116.6906,
+            -196.7275,
+            0.4599,
+            -116.2354,
+            -196.2059,
+            1.302
+          ],
+          "id": "schleman_hall_schm_ad4b05b/112/seat-B4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -116.46372,
+            -196.43265,
+            0.939
+          ]
+        },
+        {
+          "object": "SCHM 112 Chair C1",
+          "bounds": [
+            -127.9228,
+            -199.8883,
+            0.4599,
+            -127.4676,
+            -199.3666,
+            1.302
+          ],
+          "id": "schleman_hall_schm_ad4b05b/112/seat-C1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -127.69599,
+            -199.59341,
+            0.939
+          ]
+        },
+        {
+          "object": "SCHM 112 Chair C2",
+          "bounds": [
+            -124.1571,
+            -199.8042,
+            0.4599,
+            -123.7019,
+            -199.2826,
+            1.302
+          ],
+          "id": "schleman_hall_schm_ad4b05b/112/seat-C2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -123.93026,
+            -199.50937,
+            0.939
+          ]
+        },
+        {
+          "object": "SCHM 112 Chair C3",
+          "bounds": [
+            -120.3914,
+            -199.7202,
+            0.4599,
+            -119.9362,
+            -199.1985,
+            1.302
+          ],
+          "id": "schleman_hall_schm_ad4b05b/112/seat-C3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -120.16454,
+            -199.42532,
+            0.939
+          ]
+        },
+        {
+          "object": "SCHM 112 Chair C4",
+          "bounds": [
+            -116.6256,
+            -199.6361,
+            0.4599,
+            -116.1704,
+            -199.1145,
+            1.302
+          ],
+          "id": "schleman_hall_schm_ad4b05b/112/seat-C4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -116.3988,
+            -199.34126,
+            0.939
+          ]
+        },
+        {
+          "object": "SCHM 112 Chair D1",
+          "bounds": [
+            -127.8579,
+            -202.7969,
+            0.4599,
+            -127.4027,
+            -202.2752,
+            1.302
+          ],
+          "id": "schleman_hall_schm_ad4b05b/112/seat-D1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -127.63107,
+            -202.50201,
+            0.939
+          ]
+        },
+        {
+          "object": "SCHM 112 Chair D2",
+          "bounds": [
+            -124.0922,
+            -202.7128,
+            0.4599,
+            -123.637,
+            -202.1912,
+            1.302
+          ],
+          "id": "schleman_hall_schm_ad4b05b/112/seat-D2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -123.86534,
+            -202.41797,
+            0.939
+          ]
+        },
+        {
+          "object": "SCHM 112 Chair D3",
+          "bounds": [
+            -120.3265,
+            -202.6288,
+            0.4599,
+            -119.8713,
+            -202.1071,
+            1.302
+          ],
+          "id": "schleman_hall_schm_ad4b05b/112/seat-D3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -120.09962,
+            -202.33392,
+            0.939
+          ]
+        },
+        {
+          "object": "SCHM 112 Chair D4",
+          "bounds": [
+            -116.5607,
+            -202.5448,
+            0.4599,
+            -116.1055,
+            -202.0231,
+            1.302
+          ],
+          "id": "schleman_hall_schm_ad4b05b/112/seat-D4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -116.33389,
+            -202.24988,
+            0.939
+          ]
+        },
+        {
+          "object": "SCHM 112 Seminar screen",
+          "bounds": [
+            -123.565,
+            -191.202,
+            1.3825,
+            -120.9009,
+            -191.1085,
+            2.893
+          ],
+          "id": "schleman_hall_schm_ad4b05b/112/screen",
+          "role": "information",
+          "action": "inspect",
+          "pivot": [
+            -122.23293,
+            -191.15474,
+            2.148
+          ]
+        },
         {
           "object": "SCHM_207_Hall_Sign",
           "bounds": [
