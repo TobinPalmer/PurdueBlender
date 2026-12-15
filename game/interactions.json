@@ -3622,8 +3622,30 @@
       "objects": []
     },
     "modular/buildings/chi_omega_a9eb08d.blend": {
-      "sha256": "5229e2d553143ea6efaf66b13680836232e3e3b376f90b6e860c02a908f42f37",
-      "objects": []
+      "sha256": "13bb31b97d63671d459adec257e5dbb80daca0201a3d2b230853865e798e4998",
+      "objects": [
+        {
+          "object": "Chi Omega • 402 Waldron foyer door",
+          "bounds": [
+            -335.2522,
+            124.7624,
+            0.482,
+            -334.9887,
+            125.8061,
+            2.732
+          ],
+          "id": "chi-omega/402/foyer",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -335.04172,
+            125.80256,
+            0.47
+          ],
+          "axis": "Z",
+          "open_deg": 95.0
+        }
+      ]
     },
     "modular/buildings/chi_psi.blend": {
       "sha256": "6d79fe5039b01d45b8ec5302fca46b99ff0b9a49c47c2d130641d956df29ba4a",

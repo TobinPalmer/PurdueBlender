@@ -2533,21 +2533,44 @@
   "modular/buildings/chi_omega_a9eb08d.blend": {
     "rank": 75,
     "name": "Chi Omega",
-    "asset_sha256": "5229e2d553143ea6efaf66b13680836232e3e3b376f90b6e860c02a908f42f37",
+    "asset_sha256": "13bb31b97d63671d459adec257e5dbb80daca0201a3d2b230853865e798e4998",
     "exterior": 9.0,
-    "interior": 8.5,
+    "interior": 8.6,
     "status": "official",
-    "finding": "White columns and gables read well. Fireplace and pale seating are coherent but lack direct room matches.",
+    "finding": "The operable paneled door connects the portico to the checkerboard foyer. Historic room arrangements remain unverified and the kitchen is sparse.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/chi_omega_a9eb08d/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/chi_omega_a9eb08d/)",
     "views": [
-      "audit/campus_photo_review/views/75.jpg"
+      "audit/campus_photo_review/revisions/75/house/entry.jpg",
+      "audit/campus_photo_review/revisions/75/house/ext_01_west_front.jpg",
+      "audit/campus_photo_review/revisions/75/house/ext_02_west_portico_close.jpg",
+      "audit/campus_photo_review/revisions/75/house/ext_03_sw_oblique.jpg",
+      "audit/campus_photo_review/revisions/75/house/ext_04_south_5th_st.jpg",
+      "audit/campus_photo_review/revisions/75/house/ext_05_se_east_oblique.jpg",
+      "audit/campus_photo_review/revisions/75/house/ext_06_ne_north_oblique.jpg",
+      "audit/campus_photo_review/revisions/75/house/in_int_01_f1_grand_foyer.jpg",
+      "audit/campus_photo_review/revisions/75/house/in_int_02_f1_formal_parlor.jpg",
+      "audit/campus_photo_review/revisions/75/house/in_int_03_f1_library_sunroom.jpg",
+      "audit/campus_photo_review/revisions/75/house/in_int_04_f1_dining_hall.jpg",
+      "audit/campus_photo_review/revisions/75/house/in_int_05_f1_commercial_kitchen.jpg",
+      "audit/campus_photo_review/revisions/75/house/in_int_06_f2_chapter_lounge.jpg",
+      "audit/campus_photo_review/revisions/75/house/in_int_07_f2_stair_gallery.jpg",
+      "audit/campus_photo_review/revisions/75/house/in_int_08_f2_bedroom_suite.jpg",
+      "audit/campus_photo_review/revisions/75/house/in_int_09_f2_community_bath.jpg",
+      "audit/campus_photo_review/revisions/75/house/in_int_10_f3_palladian_suite.jpg",
+      "audit/campus_photo_review/revisions/75/house/in_int_11_f3_dormer_suite.jpg",
+      "audit/campus_photo_review/revisions/75/house/in_reverse.jpg",
+      "audit/campus_photo_review/revisions/75/house/open.jpg",
+      "audit/campus_photo_review/revisions/75/house/section.jpg"
     ],
     "references": [
       "audit/chi_omega_a9eb08d/second_pass/sources/sv_03_west_nw_oblique.jpg",
       "audit/chi_omega_a9eb08d/second_pass/sources/sv_01_west_straight_portico.jpg",
       "audit/chi_omega_a9eb08d/second_pass/sources/sv_11_se_wide_east_facade.jpg",
-      "audit/chi_omega_a9eb08d/second_pass/sources/sv_10_se_corner_east_rear.jpg"
-    ]
+      "audit/chi_omega_a9eb08d/second_pass/sources/sv_10_se_corner_east_rear.jpg",
+      "https://www.in.gov/dA/6b26ae5c19/23.pdf?language_id=1#page=25",
+      "https://d3n9y02raazwpg.cloudfront.net/westlafayette/a6a89a61-bd78-11ef-ab4b-005056a89546-9877950e-0676-400b-9b87-858108bdf899-1740777350.pdf#page=136"
+    ],
+    "report": "audit/campus_photo_review/revisions/75/house/README.md"
   },
   "modular/buildings/massing_house_301840872_582df9d.blend": {
     "rank": 76,
