@@ -2357,21 +2357,49 @@
   "modular/buildings/massing_smith_hall_4c2018f.blend": {
     "rank": 70,
     "name": "Smith Hall",
-    "asset_sha256": "2b27290e83364512a3ed0ed5d84cba7be3d98fafd9e31c34274aac6a89906661",
-    "exterior": 8.7,
-    "interior": 8.5,
+    "asset_sha256": "863df1f3301f5ebedbd8bc70379bfa89012b958a8a734a3cd7ad2f6e0c0a4337",
+    "exterior": 9.0,
+    "interior": 8.9,
     "status": "official",
-    "finding": "Entry surround and lecture seating are legible. The simplified wings need checking against the plan.",
+    "finding": "The clipped creamery gable and olive stair match the southern photograph. SMTH 108 now follows the numbered chart, and the studio matches the department views. Secondary spaces remain uneven.",
     "previous": "[9.12/10 ext · 9.07/10 int (solo)](audit/grade9/70.md) · [Earlier review](audit/massing_smith_hall_4c2018f/second_pass/review_r03/result.json)",
     "views": [
-      "audit/grade9/70.jpg"
+      "audit/campus_photo_review/revisions/70/smith/east.jpg",
+      "audit/campus_photo_review/revisions/70/smith/extEntrance.jpg",
+      "audit/campus_photo_review/revisions/70/smith/extNorth.jpg",
+      "audit/campus_photo_review/revisions/70/smith/extRear.jpg",
+      "audit/campus_photo_review/revisions/70/smith/front.jpg",
+      "audit/campus_photo_review/revisions/70/smith/in_auditorium.jpg",
+      "audit/campus_photo_review/revisions/70/smith/in_creamery.jpg",
+      "audit/campus_photo_review/revisions/70/smith/in_insects.jpg",
+      "audit/campus_photo_review/revisions/70/smith/in_lab.jpg",
+      "audit/campus_photo_review/revisions/70/smith/in_landing.jpg",
+      "audit/campus_photo_review/revisions/70/smith/in_platform.jpg",
+      "audit/campus_photo_review/revisions/70/smith/in_row_O.jpg",
+      "audit/campus_photo_review/revisions/70/smith/in_seating.jpg",
+      "audit/campus_photo_review/revisions/70/smith/in_studio.jpg",
+      "audit/campus_photo_review/revisions/70/smith/in_studio_window.jpg",
+      "audit/campus_photo_review/revisions/70/smith/in_tablet.jpg",
+      "audit/campus_photo_review/revisions/70/smith/in_upper.jpg",
+      "audit/campus_photo_review/revisions/70/smith/portal.jpg",
+      "audit/campus_photo_review/revisions/70/smith/rear.jpg",
+      "audit/campus_photo_review/revisions/70/smith/roof.jpg",
+      "audit/campus_photo_review/revisions/70/smith/section.jpg",
+      "audit/campus_photo_review/revisions/70/smith/south.jpg",
+      "audit/campus_photo_review/revisions/70/smith/west.jpg",
+      "audit/campus_photo_review/revisions/70/smith/wings.jpg"
     ],
     "references": [
       "audit/massing_smith_hall_4c2018f/second_pass/sources/S04_purdue_events_north_portal_original.jpg",
       "audit/massing_smith_hall_4c2018f/second_pass/sources/S17b_smth_floor1_gis_registered_north_up.jpg",
       "audit/massing_smith_hall_4c2018f/second_pass/sources/S18_registrar_smth_108_seating_chart.jpg",
-      "audit/massing_smith_hall_4c2018f/second_pass/sources/S26_archival_creamery_interiors_1950s_composite.jpg"
-    ]
+      "audit/massing_smith_hall_4c2018f/second_pass/sources/S26_archival_creamery_interiors_1950s_composite.jpg",
+      "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/03/south_entrance.jpg",
+      "https://www.purdue.edu/registrar/faculty-staff/scheduling/seating-charts/smth-108/",
+      "https://www.math.purdue.edu/academic/courses/semester/202610/ma26200/MA-262-Exam-2-Merged.pdf#page=2",
+      "https://ag.purdue.edu/department/entm/student-life.html"
+    ],
+    "report": "audit/campus_photo_review/revisions/70/smith/README.md"
   },
   "modular/buildings/asian_american_resource_and_cultural_center.blend": {
     "rank": 71,
