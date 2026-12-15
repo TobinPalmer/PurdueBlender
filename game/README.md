@@ -53,3 +53,11 @@ The two Kurz lobby screens have the `directory` action. Use the tagged display b
 ## Krannert lab
 
 The 24 keyboards are individual `use_terminal` targets. Use each ID to launch an in-game computer UI. The chart graphics are static.
+
+## Slayter stage
+
+The grand piano has 88 `play_note` targets. Use the integer `campus_midi_note` in glTF extras or `midi_note` in the index. Notes range from 21 to 108. Map press and release to note-on and note-off in the game. Raycast against individual keys, since neighboring world-space bounding boxes overlap along the rotated keyboard. No sound bank is bundled.
+
+```sh
+blender -b --factory-startup --disable-autoexec modular/buildings/slayter_center_for_performing_arts_f45259b.blend --python-exit-code 1 -P scripts/game/check_piano.py
+```

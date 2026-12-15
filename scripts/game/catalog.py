@@ -47,6 +47,8 @@ def scan(path, digest):
         if 'campus_id' in obj:
             entry.update(id=obj['campus_id'], role=obj['campus_role'], action=obj['campus_action'],
                          pivot=[round(v, 5) for v in obj.matrix_world.translation])
+            if entry['action'] == 'play_note':
+                entry.update(midi_note=obj['campus_midi_note'])
             if entry['action'] == 'swing':
                 entry.update(axis=obj['campus_axis'], open_deg=obj['campus_open_deg'])
         else:

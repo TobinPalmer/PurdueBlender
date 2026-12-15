@@ -4124,18 +4124,15 @@
   "modular/buildings/slayter_center_for_performing_arts_f45259b.blend": {
     "rank": 151,
     "name": "Slayter Center for Performing Arts",
-    "asset_sha256": "206b51a7ed62397ce23ddcea6b84735140b959f2f3c9055f1a5820a8f8d0a937",
+    "asset_sha256": "46aafc67c1bd918587149727cf158e25da3871b8deaa14648e27efb44222c9c5",
     "exterior": 9.1,
-    "interior": 8.8,
+    "interior": 9.1,
     "status": "official",
-    "finding": "The hill views agree on the triangular support frame, raised stone platform and suspended canopy. The simplified slope and limited detail at the sides of the plinth remain visible. The conductor view separates the grand piano, chairs, music stands and patterned rear glazing. Backstage, the rolling cases beside the rehearsal piano and folders in the connecting corridor distinguish the spaces. The backstage palette remains generic. The stage is visible from public viewpoints. The lounge and dressing area have limited direct photographic evidence.",
+    "finding": "The hill and side approaches preserve the suspended shell, steel tripod, rear glazing and fieldstone stage. The slope and plinth ends remain simplified. The stage close-ups now resolve 52 white and 36 black keys on the grand, with a separate rim and tension hardware on each of three copper timpani. The conductor stand, sheet music, alternating glass and masonry, and the orchestra arrangement are clear from the platform. Checked the loading corridor, rehearsal space, lounge, dressing room and washrooms separately. This is a small ensemble configuration. Purdue describes capacity for a larger ensemble. The instrument hardware is illustrative. Backstage room colors and movable furnishings have limited direct photographic coverage. All 88 key targets passed a vertical picking test. Audio is outside the Blender library.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/slayter_center_for_performing_arts_f45259b/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/slayter_center_for_performing_arts_f45259b/)",
     "views": [
-      "audit/campus_photo_review/revisions/151/206b51a7ed62/views_1.jpg",
-      "audit/campus_photo_review/revisions/151/206b51a7ed62/views_2.jpg",
-      "audit/campus_photo_review/revisions/151/206b51a7ed62/views_3.jpg",
-      "audit/campus_photo_review/revisions/151/206b51a7ed62/views_4.jpg",
-      "audit/campus_photo_review/revisions/151/206b51a7ed62/section.jpg"
+      "audit/campus_photo_review/revisions/151/46aafc67c1bd/views.jpg",
+      "audit/campus_photo_review/revisions/151/46aafc67c1bd/section.jpg"
     ],
     "references": [
       "audit/slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_01_south_stadium_center.jpg",
@@ -4145,9 +4142,10 @@
       "audit/slayter_center_for_performing_arts_f45259b/second_pass/sources/official_02_wikimedia_2016.jpg",
       "audit/slayter_center_for_performing_arts_f45259b/second_pass/sources/official_03_wikimedia_side.jpg",
       "audit/slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_05_sw_stadium_far.jpg",
-      "audit/slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_06_east_jischke.jpg"
+      "audit/slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_06_east_jischke.jpg",
+      "https://www.arboretum.purdue.edu/visit/slayter-center/"
     ],
-    "report": "audit/campus_photo_review/revisions/151/206b51a7ed62/README.md"
+    "report": "audit/campus_photo_review/revisions/151/46aafc67c1bd/README.md"
   },
   "modular/buildings/hanley_hall_c8a4551.blend": {
     "rank": 152,

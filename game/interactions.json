@@ -6823,8 +6823,1769 @@
       "objects": []
     },
     "modular/buildings/slayter_center_for_performing_arts_f45259b.blend": {
-      "sha256": "206b51a7ed62397ce23ddcea6b84735140b959f2f3c9055f1a5820a8f8d0a937",
-      "objects": []
+      "sha256": "46aafc67c1bd918587149727cf158e25da3871b8deaa14648e27efb44222c9c5",
+      "objects": [
+        {
+          "object": "SCPA_Key_021",
+          "bounds": [
+            -758.3051,
+            497.1665,
+            4.681,
+            -758.2664,
+            497.3279,
+            4.689
+          ],
+          "id": "slayter/grand/21",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -758.27881,
+            497.3269,
+            4.688
+          ],
+          "midi_note": 21
+        },
+        {
+          "object": "SCPA_Key_022",
+          "bounds": [
+            -758.2807,
+            497.2326,
+            4.6885,
+            -758.2589,
+            497.3253,
+            4.7115
+          ],
+          "id": "slayter/grand/22",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -758.26575,
+            497.32578,
+            4.688
+          ],
+          "midi_note": 22
+        },
+        {
+          "object": "SCPA_Key_023",
+          "bounds": [
+            -758.279,
+            497.1642,
+            4.681,
+            -758.2403,
+            497.3257,
+            4.689
+          ],
+          "id": "slayter/grand/23",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -758.25275,
+            497.32465,
+            4.688
+          ],
+          "midi_note": 23
+        },
+        {
+          "object": "SCPA_Key_024",
+          "bounds": [
+            -758.2529,
+            497.162,
+            4.681,
+            -758.2142,
+            497.3234,
+            4.689
+          ],
+          "id": "slayter/grand/24",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -758.22668,
+            497.32239,
+            4.688
+          ],
+          "midi_note": 24
+        },
+        {
+          "object": "SCPA_Key_025",
+          "bounds": [
+            -758.2286,
+            497.2281,
+            4.6885,
+            -758.2068,
+            497.3208,
+            4.7115
+          ],
+          "id": "slayter/grand/25",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -758.21362,
+            497.32126,
+            4.688
+          ],
+          "midi_note": 25
+        },
+        {
+          "object": "SCPA_Key_026",
+          "bounds": [
+            -758.2269,
+            497.1597,
+            4.681,
+            -758.1882,
+            497.3211,
+            4.689
+          ],
+          "id": "slayter/grand/26",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -758.20062,
+            497.3201,
+            4.688
+          ],
+          "midi_note": 26
+        },
+        {
+          "object": "SCPA_Key_027",
+          "bounds": [
+            -758.2026,
+            497.2258,
+            4.6885,
+            -758.1808,
+            497.3185,
+            4.7115
+          ],
+          "id": "slayter/grand/27",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -758.18762,
+            497.31897,
+            4.688
+          ],
+          "midi_note": 27
+        },
+        {
+          "object": "SCPA_Key_028",
+          "bounds": [
+            -758.2008,
+            497.1574,
+            4.681,
+            -758.1622,
+            497.3189,
+            4.689
+          ],
+          "id": "slayter/grand/28",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -758.17456,
+            497.31784,
+            4.688
+          ],
+          "midi_note": 28
+        },
+        {
+          "object": "SCPA_Key_029",
+          "bounds": [
+            -758.1747,
+            497.1552,
+            4.681,
+            -758.1361,
+            497.3166,
+            4.689
+          ],
+          "id": "slayter/grand/29",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -758.1485,
+            497.31558,
+            4.688
+          ],
+          "midi_note": 29
+        },
+        {
+          "object": "SCPA_Key_030",
+          "bounds": [
+            -758.1505,
+            497.2213,
+            4.6885,
+            -758.1287,
+            497.314,
+            4.7115
+          ],
+          "id": "slayter/grand/30",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -758.1355,
+            497.31445,
+            4.688
+          ],
+          "midi_note": 30
+        },
+        {
+          "object": "SCPA_Key_031",
+          "bounds": [
+            -758.1487,
+            497.1529,
+            4.681,
+            -758.11,
+            497.3144,
+            4.689
+          ],
+          "id": "slayter/grand/31",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -758.12244,
+            497.31332,
+            4.688
+          ],
+          "midi_note": 31
+        },
+        {
+          "object": "SCPA_Key_032",
+          "bounds": [
+            -758.1244,
+            497.219,
+            4.6885,
+            -758.1026,
+            497.3117,
+            4.7115
+          ],
+          "id": "slayter/grand/32",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -758.10944,
+            497.31219,
+            4.688
+          ],
+          "midi_note": 32
+        },
+        {
+          "object": "SCPA_Key_033",
+          "bounds": [
+            -758.1227,
+            497.1506,
+            4.681,
+            -758.084,
+            497.3121,
+            4.689
+          ],
+          "id": "slayter/grand/33",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -758.09637,
+            497.31107,
+            4.688
+          ],
+          "midi_note": 33
+        },
+        {
+          "object": "SCPA_Key_034",
+          "bounds": [
+            -758.0983,
+            497.2167,
+            4.6885,
+            -758.0765,
+            497.3095,
+            4.7115
+          ],
+          "id": "slayter/grand/34",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -758.08337,
+            497.30994,
+            4.688
+          ],
+          "midi_note": 34
+        },
+        {
+          "object": "SCPA_Key_035",
+          "bounds": [
+            -758.0966,
+            497.1484,
+            4.681,
+            -758.0579,
+            497.3098,
+            4.689
+          ],
+          "id": "slayter/grand/35",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -758.07037,
+            497.30881,
+            4.688
+          ],
+          "midi_note": 35
+        },
+        {
+          "object": "SCPA_Key_036",
+          "bounds": [
+            -758.0706,
+            497.1461,
+            4.681,
+            -758.0319,
+            497.3076,
+            4.689
+          ],
+          "id": "slayter/grand/36",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -758.04431,
+            497.30655,
+            4.688
+          ],
+          "midi_note": 36
+        },
+        {
+          "object": "SCPA_Key_037",
+          "bounds": [
+            -758.0462,
+            497.2122,
+            4.6885,
+            -758.0244,
+            497.305,
+            4.7115
+          ],
+          "id": "slayter/grand/37",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -758.03125,
+            497.30542,
+            4.688
+          ],
+          "midi_note": 37
+        },
+        {
+          "object": "SCPA_Key_038",
+          "bounds": [
+            -758.0445,
+            497.1439,
+            4.681,
+            -758.0058,
+            497.3053,
+            4.689
+          ],
+          "id": "slayter/grand/38",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -758.01825,
+            497.30429,
+            4.688
+          ],
+          "midi_note": 38
+        },
+        {
+          "object": "SCPA_Key_039",
+          "bounds": [
+            -758.0201,
+            497.21,
+            4.6885,
+            -757.9984,
+            497.3027,
+            4.7115
+          ],
+          "id": "slayter/grand/39",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -758.00519,
+            497.30316,
+            4.688
+          ],
+          "midi_note": 39
+        },
+        {
+          "object": "SCPA_Key_040",
+          "bounds": [
+            -758.0184,
+            497.1416,
+            4.681,
+            -757.9797,
+            497.303,
+            4.689
+          ],
+          "id": "slayter/grand/40",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.99219,
+            497.302,
+            4.688
+          ],
+          "midi_note": 40
+        },
+        {
+          "object": "SCPA_Key_041",
+          "bounds": [
+            -757.9924,
+            497.1393,
+            4.681,
+            -757.9537,
+            497.3008,
+            4.689
+          ],
+          "id": "slayter/grand/41",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.96613,
+            497.29974,
+            4.688
+          ],
+          "midi_note": 41
+        },
+        {
+          "object": "SCPA_Key_042",
+          "bounds": [
+            -757.9681,
+            497.2054,
+            4.6885,
+            -757.9463,
+            497.2982,
+            4.7115
+          ],
+          "id": "slayter/grand/42",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.95306,
+            497.29861,
+            4.688
+          ],
+          "midi_note": 42
+        },
+        {
+          "object": "SCPA_Key_043",
+          "bounds": [
+            -757.9663,
+            497.1371,
+            4.681,
+            -757.9277,
+            497.2985,
+            4.689
+          ],
+          "id": "slayter/grand/43",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.94006,
+            497.29749,
+            4.688
+          ],
+          "midi_note": 43
+        },
+        {
+          "object": "SCPA_Key_044",
+          "bounds": [
+            -757.942,
+            497.2032,
+            4.6885,
+            -757.9202,
+            497.2959,
+            4.7115
+          ],
+          "id": "slayter/grand/44",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.92706,
+            497.29636,
+            4.688
+          ],
+          "midi_note": 44
+        },
+        {
+          "object": "SCPA_Key_045",
+          "bounds": [
+            -757.9402,
+            497.1348,
+            4.681,
+            -757.9016,
+            497.2963,
+            4.689
+          ],
+          "id": "slayter/grand/45",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.914,
+            497.29523,
+            4.688
+          ],
+          "midi_note": 45
+        },
+        {
+          "object": "SCPA_Key_046",
+          "bounds": [
+            -757.916,
+            497.2009,
+            4.6885,
+            -757.8942,
+            497.2936,
+            4.7115
+          ],
+          "id": "slayter/grand/46",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.901,
+            497.2941,
+            4.688
+          ],
+          "midi_note": 46
+        },
+        {
+          "object": "SCPA_Key_047",
+          "bounds": [
+            -757.9142,
+            497.1325,
+            4.681,
+            -757.8755,
+            497.294,
+            4.689
+          ],
+          "id": "slayter/grand/47",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.88794,
+            497.29297,
+            4.688
+          ],
+          "midi_note": 47
+        },
+        {
+          "object": "SCPA_Key_048",
+          "bounds": [
+            -757.8882,
+            497.1303,
+            4.681,
+            -757.8495,
+            497.2917,
+            4.689
+          ],
+          "id": "slayter/grand/48",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.86188,
+            497.29071,
+            4.688
+          ],
+          "midi_note": 48
+        },
+        {
+          "object": "SCPA_Key_049",
+          "bounds": [
+            -757.8638,
+            497.1964,
+            4.6885,
+            -757.842,
+            497.2891,
+            4.7115
+          ],
+          "id": "slayter/grand/49",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.84888,
+            497.28958,
+            4.688
+          ],
+          "midi_note": 49
+        },
+        {
+          "object": "SCPA_Key_050",
+          "bounds": [
+            -757.8621,
+            497.128,
+            4.681,
+            -757.8234,
+            497.2895,
+            4.689
+          ],
+          "id": "slayter/grand/50",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.83582,
+            497.28845,
+            4.688
+          ],
+          "midi_note": 50
+        },
+        {
+          "object": "SCPA_Key_051",
+          "bounds": [
+            -757.8378,
+            497.1941,
+            4.6885,
+            -757.816,
+            497.2869,
+            4.7115
+          ],
+          "id": "slayter/grand/51",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.82281,
+            497.28732,
+            4.688
+          ],
+          "midi_note": 51
+        },
+        {
+          "object": "SCPA_Key_052",
+          "bounds": [
+            -757.8361,
+            497.1258,
+            4.681,
+            -757.7974,
+            497.2872,
+            4.689
+          ],
+          "id": "slayter/grand/52",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.80981,
+            497.28619,
+            4.688
+          ],
+          "midi_note": 52
+        },
+        {
+          "object": "SCPA_Key_053",
+          "bounds": [
+            -757.81,
+            497.1235,
+            4.681,
+            -757.7713,
+            497.2849,
+            4.689
+          ],
+          "id": "slayter/grand/53",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.78375,
+            497.28391,
+            4.688
+          ],
+          "midi_note": 53
+        },
+        {
+          "object": "SCPA_Key_054",
+          "bounds": [
+            -757.7856,
+            497.1896,
+            4.6885,
+            -757.7639,
+            497.2823,
+            4.7115
+          ],
+          "id": "slayter/grand/54",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.77069,
+            497.28278,
+            4.688
+          ],
+          "midi_note": 54
+        },
+        {
+          "object": "SCPA_Key_055",
+          "bounds": [
+            -757.7839,
+            497.1212,
+            4.681,
+            -757.7452,
+            497.2827,
+            4.689
+          ],
+          "id": "slayter/grand/55",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.75769,
+            497.28165,
+            4.688
+          ],
+          "midi_note": 55
+        },
+        {
+          "object": "SCPA_Key_056",
+          "bounds": [
+            -757.7596,
+            497.1873,
+            4.6885,
+            -757.7378,
+            497.2801,
+            4.7115
+          ],
+          "id": "slayter/grand/56",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.74463,
+            497.28052,
+            4.688
+          ],
+          "midi_note": 56
+        },
+        {
+          "object": "SCPA_Key_057",
+          "bounds": [
+            -757.7579,
+            497.119,
+            4.681,
+            -757.7192,
+            497.2804,
+            4.689
+          ],
+          "id": "slayter/grand/57",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.73163,
+            497.27939,
+            4.688
+          ],
+          "midi_note": 57
+        },
+        {
+          "object": "SCPA_Key_058",
+          "bounds": [
+            -757.7335,
+            497.1851,
+            4.6885,
+            -757.7118,
+            497.2778,
+            4.7115
+          ],
+          "id": "slayter/grand/58",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.71857,
+            497.27826,
+            4.688
+          ],
+          "midi_note": 58
+        },
+        {
+          "object": "SCPA_Key_059",
+          "bounds": [
+            -757.7318,
+            497.1167,
+            4.681,
+            -757.6931,
+            497.2782,
+            4.689
+          ],
+          "id": "slayter/grand/59",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.70557,
+            497.27713,
+            4.688
+          ],
+          "midi_note": 59
+        },
+        {
+          "object": "SCPA_Key_060",
+          "bounds": [
+            -757.7057,
+            497.1144,
+            4.681,
+            -757.6671,
+            497.2759,
+            4.689
+          ],
+          "id": "slayter/grand/60",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.6795,
+            497.27487,
+            4.688
+          ],
+          "midi_note": 60
+        },
+        {
+          "object": "SCPA_Key_061",
+          "bounds": [
+            -757.6815,
+            497.1805,
+            4.6885,
+            -757.6597,
+            497.2733,
+            4.7115
+          ],
+          "id": "slayter/grand/61",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.6665,
+            497.27374,
+            4.688
+          ],
+          "midi_note": 61
+        },
+        {
+          "object": "SCPA_Key_062",
+          "bounds": [
+            -757.6797,
+            497.1122,
+            4.681,
+            -757.6411,
+            497.2736,
+            4.689
+          ],
+          "id": "slayter/grand/62",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.65344,
+            497.27261,
+            4.688
+          ],
+          "midi_note": 62
+        },
+        {
+          "object": "SCPA_Key_063",
+          "bounds": [
+            -757.6554,
+            497.1783,
+            4.6885,
+            -757.6336,
+            497.271,
+            4.7115
+          ],
+          "id": "slayter/grand/63",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.64044,
+            497.27148,
+            4.688
+          ],
+          "midi_note": 63
+        },
+        {
+          "object": "SCPA_Key_064",
+          "bounds": [
+            -757.6536,
+            497.1099,
+            4.681,
+            -757.615,
+            497.2714,
+            4.689
+          ],
+          "id": "slayter/grand/64",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.62738,
+            497.27036,
+            4.688
+          ],
+          "midi_note": 64
+        },
+        {
+          "object": "SCPA_Key_065",
+          "bounds": [
+            -757.6276,
+            497.1077,
+            4.681,
+            -757.5889,
+            497.2691,
+            4.689
+          ],
+          "id": "slayter/grand/65",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.60132,
+            497.2681,
+            4.688
+          ],
+          "midi_note": 65
+        },
+        {
+          "object": "SCPA_Key_066",
+          "bounds": [
+            -757.6033,
+            497.1738,
+            4.6885,
+            -757.5815,
+            497.2665,
+            4.7115
+          ],
+          "id": "slayter/grand/66",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.58832,
+            497.26697,
+            4.688
+          ],
+          "midi_note": 66
+        },
+        {
+          "object": "SCPA_Key_067",
+          "bounds": [
+            -757.6016,
+            497.1054,
+            4.681,
+            -757.5629,
+            497.2668,
+            4.689
+          ],
+          "id": "slayter/grand/67",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.57526,
+            497.26584,
+            4.688
+          ],
+          "midi_note": 67
+        },
+        {
+          "object": "SCPA_Key_068",
+          "bounds": [
+            -757.5772,
+            497.1715,
+            4.6885,
+            -757.5554,
+            497.2643,
+            4.7115
+          ],
+          "id": "slayter/grand/68",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.56226,
+            497.26468,
+            4.688
+          ],
+          "midi_note": 68
+        },
+        {
+          "object": "SCPA_Key_069",
+          "bounds": [
+            -757.5755,
+            497.1031,
+            4.681,
+            -757.5368,
+            497.2646,
+            4.689
+          ],
+          "id": "slayter/grand/69",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.54926,
+            497.26355,
+            4.688
+          ],
+          "midi_note": 69
+        },
+        {
+          "object": "SCPA_Key_070",
+          "bounds": [
+            -757.5511,
+            497.1692,
+            4.6885,
+            -757.5294,
+            497.262,
+            4.7115
+          ],
+          "id": "slayter/grand/70",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.53619,
+            497.26242,
+            4.688
+          ],
+          "midi_note": 70
+        },
+        {
+          "object": "SCPA_Key_071",
+          "bounds": [
+            -757.5494,
+            497.1009,
+            4.681,
+            -757.5107,
+            497.2623,
+            4.689
+          ],
+          "id": "slayter/grand/71",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.52319,
+            497.26129,
+            4.688
+          ],
+          "midi_note": 71
+        },
+        {
+          "object": "SCPA_Key_072",
+          "bounds": [
+            -757.5234,
+            497.0986,
+            4.681,
+            -757.4847,
+            497.2601,
+            4.689
+          ],
+          "id": "slayter/grand/72",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.49713,
+            497.25903,
+            4.688
+          ],
+          "midi_note": 72
+        },
+        {
+          "object": "SCPA_Key_073",
+          "bounds": [
+            -757.499,
+            497.1647,
+            4.6885,
+            -757.4772,
+            497.2574,
+            4.7115
+          ],
+          "id": "slayter/grand/73",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.48407,
+            497.2579,
+            4.688
+          ],
+          "midi_note": 73
+        },
+        {
+          "object": "SCPA_Key_074",
+          "bounds": [
+            -757.4973,
+            497.0963,
+            4.681,
+            -757.4586,
+            497.2578,
+            4.689
+          ],
+          "id": "slayter/grand/74",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.47107,
+            497.25677,
+            4.688
+          ],
+          "midi_note": 74
+        },
+        {
+          "object": "SCPA_Key_075",
+          "bounds": [
+            -757.473,
+            497.1624,
+            4.6885,
+            -757.4512,
+            497.2552,
+            4.7115
+          ],
+          "id": "slayter/grand/75",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.45801,
+            497.25565,
+            4.688
+          ],
+          "midi_note": 75
+        },
+        {
+          "object": "SCPA_Key_076",
+          "bounds": [
+            -757.4713,
+            497.0941,
+            4.681,
+            -757.4326,
+            497.2555,
+            4.689
+          ],
+          "id": "slayter/grand/76",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.44501,
+            497.25452,
+            4.688
+          ],
+          "midi_note": 76
+        },
+        {
+          "object": "SCPA_Key_077",
+          "bounds": [
+            -757.4452,
+            497.0918,
+            4.681,
+            -757.4066,
+            497.2533,
+            4.689
+          ],
+          "id": "slayter/grand/77",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.41895,
+            497.25226,
+            4.688
+          ],
+          "midi_note": 77
+        },
+        {
+          "object": "SCPA_Key_078",
+          "bounds": [
+            -757.4209,
+            497.1579,
+            4.6885,
+            -757.3991,
+            497.2507,
+            4.7115
+          ],
+          "id": "slayter/grand/78",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.40594,
+            497.25113,
+            4.688
+          ],
+          "midi_note": 78
+        },
+        {
+          "object": "SCPA_Key_079",
+          "bounds": [
+            -757.4191,
+            497.0896,
+            4.681,
+            -757.3805,
+            497.251,
+            4.689
+          ],
+          "id": "slayter/grand/79",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.39288,
+            497.25,
+            4.688
+          ],
+          "midi_note": 79
+        },
+        {
+          "object": "SCPA_Key_080",
+          "bounds": [
+            -757.3948,
+            497.1557,
+            4.6885,
+            -757.373,
+            497.2484,
+            4.7115
+          ],
+          "id": "slayter/grand/80",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.37988,
+            497.24887,
+            4.688
+          ],
+          "midi_note": 80
+        },
+        {
+          "object": "SCPA_Key_081",
+          "bounds": [
+            -757.3931,
+            497.0873,
+            4.681,
+            -757.3544,
+            497.2487,
+            4.689
+          ],
+          "id": "slayter/grand/81",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.36682,
+            497.24774,
+            4.688
+          ],
+          "midi_note": 81
+        },
+        {
+          "object": "SCPA_Key_082",
+          "bounds": [
+            -757.3688,
+            497.1534,
+            4.6885,
+            -757.347,
+            497.2462,
+            4.7115
+          ],
+          "id": "slayter/grand/82",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.35382,
+            497.24658,
+            4.688
+          ],
+          "midi_note": 82
+        },
+        {
+          "object": "SCPA_Key_083",
+          "bounds": [
+            -757.3671,
+            497.0851,
+            4.681,
+            -757.3284,
+            497.2465,
+            4.689
+          ],
+          "id": "slayter/grand/83",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.34076,
+            497.24545,
+            4.688
+          ],
+          "midi_note": 83
+        },
+        {
+          "object": "SCPA_Key_084",
+          "bounds": [
+            -757.341,
+            497.0828,
+            4.681,
+            -757.3023,
+            497.2442,
+            4.689
+          ],
+          "id": "slayter/grand/84",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.3147,
+            497.24319,
+            4.688
+          ],
+          "midi_note": 84
+        },
+        {
+          "object": "SCPA_Key_085",
+          "bounds": [
+            -757.3167,
+            497.1489,
+            4.6885,
+            -757.2949,
+            497.2416,
+            4.7115
+          ],
+          "id": "slayter/grand/85",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.3017,
+            497.24207,
+            4.688
+          ],
+          "midi_note": 85
+        },
+        {
+          "object": "SCPA_Key_086",
+          "bounds": [
+            -757.3149,
+            497.0805,
+            4.681,
+            -757.2762,
+            497.242,
+            4.689
+          ],
+          "id": "slayter/grand/86",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.2887,
+            497.24094,
+            4.688
+          ],
+          "midi_note": 86
+        },
+        {
+          "object": "SCPA_Key_087",
+          "bounds": [
+            -757.2906,
+            497.1466,
+            4.6885,
+            -757.2688,
+            497.2393,
+            4.7115
+          ],
+          "id": "slayter/grand/87",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.27563,
+            497.23981,
+            4.688
+          ],
+          "midi_note": 87
+        },
+        {
+          "object": "SCPA_Key_088",
+          "bounds": [
+            -757.2889,
+            497.0782,
+            4.681,
+            -757.2502,
+            497.2397,
+            4.689
+          ],
+          "id": "slayter/grand/88",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.26263,
+            497.23868,
+            4.688
+          ],
+          "midi_note": 88
+        },
+        {
+          "object": "SCPA_Key_089",
+          "bounds": [
+            -757.2628,
+            497.076,
+            4.681,
+            -757.2241,
+            497.2374,
+            4.689
+          ],
+          "id": "slayter/grand/89",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.23657,
+            497.23642,
+            4.688
+          ],
+          "midi_note": 89
+        },
+        {
+          "object": "SCPA_Key_090",
+          "bounds": [
+            -757.2385,
+            497.1421,
+            4.6885,
+            -757.2167,
+            497.2348,
+            4.7115
+          ],
+          "id": "slayter/grand/90",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.22351,
+            497.23529,
+            4.688
+          ],
+          "midi_note": 90
+        },
+        {
+          "object": "SCPA_Key_091",
+          "bounds": [
+            -757.2368,
+            497.0737,
+            4.681,
+            -757.1981,
+            497.2352,
+            4.689
+          ],
+          "id": "slayter/grand/91",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.21051,
+            497.23416,
+            4.688
+          ],
+          "midi_note": 91
+        },
+        {
+          "object": "SCPA_Key_092",
+          "bounds": [
+            -757.2124,
+            497.1398,
+            4.6885,
+            -757.1907,
+            497.2326,
+            4.7115
+          ],
+          "id": "slayter/grand/92",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.19745,
+            497.23303,
+            4.688
+          ],
+          "midi_note": 92
+        },
+        {
+          "object": "SCPA_Key_093",
+          "bounds": [
+            -757.2107,
+            497.0715,
+            4.681,
+            -757.172,
+            497.2329,
+            4.689
+          ],
+          "id": "slayter/grand/93",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.18445,
+            497.2319,
+            4.688
+          ],
+          "midi_note": 93
+        },
+        {
+          "object": "SCPA_Key_094",
+          "bounds": [
+            -757.1864,
+            497.1376,
+            4.6885,
+            -757.1646,
+            497.2303,
+            4.7115
+          ],
+          "id": "slayter/grand/94",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.17139,
+            497.23077,
+            4.688
+          ],
+          "midi_note": 94
+        },
+        {
+          "object": "SCPA_Key_095",
+          "bounds": [
+            -757.1846,
+            497.0692,
+            4.681,
+            -757.146,
+            497.2307,
+            4.689
+          ],
+          "id": "slayter/grand/95",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.15839,
+            497.22964,
+            4.688
+          ],
+          "midi_note": 95
+        },
+        {
+          "object": "SCPA_Key_096",
+          "bounds": [
+            -757.1586,
+            497.067,
+            4.681,
+            -757.1199,
+            497.2284,
+            4.689
+          ],
+          "id": "slayter/grand/96",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.13232,
+            497.22736,
+            4.688
+          ],
+          "midi_note": 96
+        },
+        {
+          "object": "SCPA_Key_097",
+          "bounds": [
+            -757.1343,
+            497.1331,
+            4.6885,
+            -757.1125,
+            497.2258,
+            4.7115
+          ],
+          "id": "slayter/grand/97",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.11932,
+            497.22623,
+            4.688
+          ],
+          "midi_note": 97
+        },
+        {
+          "object": "SCPA_Key_098",
+          "bounds": [
+            -757.1325,
+            497.0647,
+            4.681,
+            -757.0939,
+            497.2261,
+            4.689
+          ],
+          "id": "slayter/grand/98",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.10626,
+            497.2251,
+            4.688
+          ],
+          "midi_note": 98
+        },
+        {
+          "object": "SCPA_Key_099",
+          "bounds": [
+            -757.1082,
+            497.1308,
+            4.6885,
+            -757.0864,
+            497.2235,
+            4.7115
+          ],
+          "id": "slayter/grand/99",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.09326,
+            497.22397,
+            4.688
+          ],
+          "midi_note": 99
+        },
+        {
+          "object": "SCPA_Key_100",
+          "bounds": [
+            -757.1065,
+            497.0624,
+            4.681,
+            -757.0678,
+            497.2239,
+            4.689
+          ],
+          "id": "slayter/grand/100",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.0802,
+            497.22284,
+            4.688
+          ],
+          "midi_note": 100
+        },
+        {
+          "object": "SCPA_Key_101",
+          "bounds": [
+            -757.0804,
+            497.0602,
+            4.681,
+            -757.0417,
+            497.2216,
+            4.689
+          ],
+          "id": "slayter/grand/101",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.05414,
+            497.22058,
+            4.688
+          ],
+          "midi_note": 101
+        },
+        {
+          "object": "SCPA_Key_102",
+          "bounds": [
+            -757.0561,
+            497.1263,
+            4.6885,
+            -757.0343,
+            497.219,
+            4.7115
+          ],
+          "id": "slayter/grand/102",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.04114,
+            497.21945,
+            4.688
+          ],
+          "midi_note": 102
+        },
+        {
+          "object": "SCPA_Key_103",
+          "bounds": [
+            -757.0544,
+            497.0579,
+            4.681,
+            -757.0157,
+            497.2193,
+            4.689
+          ],
+          "id": "slayter/grand/103",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.02814,
+            497.21832,
+            4.688
+          ],
+          "midi_note": 103
+        },
+        {
+          "object": "SCPA_Key_104",
+          "bounds": [
+            -757.03,
+            497.124,
+            4.6885,
+            -757.0082,
+            497.2167,
+            4.7115
+          ],
+          "id": "slayter/grand/104",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.01508,
+            497.21719,
+            4.688
+          ],
+          "midi_note": 104
+        },
+        {
+          "object": "SCPA_Key_105",
+          "bounds": [
+            -757.0283,
+            497.0556,
+            4.681,
+            -756.9896,
+            497.2171,
+            4.689
+          ],
+          "id": "slayter/grand/105",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -757.00208,
+            497.21606,
+            4.688
+          ],
+          "midi_note": 105
+        },
+        {
+          "object": "SCPA_Key_106",
+          "bounds": [
+            -757.004,
+            497.1217,
+            4.6885,
+            -756.9822,
+            497.2145,
+            4.7115
+          ],
+          "id": "slayter/grand/106",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -756.98901,
+            497.21494,
+            4.688
+          ],
+          "midi_note": 106
+        },
+        {
+          "object": "SCPA_Key_107",
+          "bounds": [
+            -757.0023,
+            497.0534,
+            4.681,
+            -756.9636,
+            497.2148,
+            4.689
+          ],
+          "id": "slayter/grand/107",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -756.97601,
+            497.21381,
+            4.688
+          ],
+          "midi_note": 107
+        },
+        {
+          "object": "SCPA_Key_108",
+          "bounds": [
+            -756.9762,
+            497.0511,
+            4.681,
+            -756.9375,
+            497.2126,
+            4.689
+          ],
+          "id": "slayter/grand/108",
+          "role": "piano_key",
+          "action": "play_note",
+          "pivot": [
+            -756.94995,
+            497.21155,
+            4.688
+          ],
+          "midi_note": 108
+        }
+      ]
     },
     "modular/buildings/smalley_center_1902608.blend": {
       "sha256": "f78d3440ce44349d7f838341fc09db148f9ea87c5c0e2dac0fceb01e981a7d29",
