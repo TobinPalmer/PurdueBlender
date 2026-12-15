@@ -547,12 +547,13 @@ def run_inside_blender(args: argparse.Namespace) -> int:
     elif module_type != "library_materials":
         # For sloped precincts (Slayter Hill & Chauncey/Wabash River Valley), sample exact terrain surface Z_ground(x, y)
         terrain_bvh = None
-        if module_type == "precinct" and precinct_id in SLOPED_PRECINCT_IDS and DEFAULT_TERRAIN_BLEND.is_file():
+        terrain_relative = module_type == "roads" or precinct_id in SLOPED_PRECINCT_IDS
+        if terrain_relative and DEFAULT_TERRAIN_BLEND.is_file():
             try:
                 from mathutils.bvhtree import BVHTree
                 with bpy.data.libraries.load(str(DEFAULT_TERRAIN_BLEND), link=False) as (src, dst):
                     t_names = [n for n in src.objects if "terrain" in n.lower() or "subgrade" in n.lower() or "bank" in n.lower()]
-                    dst.objects = t_names[:4]
+                    dst.objects = ["Campus_Terrain_Subgrade"] if module_type == "roads" else t_names[:4]
                 verts_all = []
                 polys_all = []
                 v_off = 0
@@ -562,7 +563,10 @@ def run_inside_blender(args: argparse.Namespace) -> int:
                         for v in tob.data.vertices:
                             verts_all.append(mw_t @ v.co)
                         for poly in tob.data.polygons:
-                            if len(poly.vertices) >= 3:
+                            if module_type == "roads":
+                                # Use Blender’s tessellation on nonplanar hill quads.
+                                polys_all.append(tuple(v_off + index for index in poly.vertices))
+                            elif len(poly.vertices) >= 3:
                                 for ti in range(1, len(poly.vertices) - 1):
                                     polys_all.append((v_off + poly.vertices[0], v_off + poly.vertices[ti], v_off + poly.vertices[ti + 1]))
                         v_off = len(verts_all)
@@ -577,6 +581,9 @@ def run_inside_blender(args: argparse.Namespace) -> int:
             except Exception:
                 terrain_bvh = None
 
+        if module_type == "roads" and terrain_bvh is None:
+            z_issues.append({"issue": "road_subgrade_unavailable"})
+
         for o in scene_local_objs:
             if o.type == "EMPTY" and o.instance_type == "COLLECTION":
                 loc_w = o.matrix_world.translation
@@ -585,13 +592,13 @@ def run_inside_blender(args: argparse.Namespace) -> int:
                 z_stats["min_z_m"] = z if z_stats["min_z_m"] is None else min(z_stats["min_z_m"], z)
                 z_stats["max_z_m"] = z if z_stats["max_z_m"] is None else max(z_stats["max_z_m"], z)
                 is_sloped = any(k in o.name.lower() for k in SLOPED_TERRAIN_KEYWORDS)
-                if precinct_id in SLOPED_PRECINCT_IDS:
+                if terrain_relative:
                     if terrain_bvh is not None:
                         hit_loc, _, _, _ = terrain_bvh.ray_cast(Vector((loc_w.x, loc_w.y, 120.0)), Vector((0.0, 0.0, -1.0)), 250.0)
                         if hit_loc is not None:
                             dz = z - hit_loc.z
                             z_stats["max_abs_dz_from_terrain_m"] = round(max(z_stats["max_abs_dz_from_terrain_m"], abs(dz)), 4)
-                            if dz < -0.85 or dz > 1.85:
+                            if not ((-0.50 <= dz <= 1.50) if module_type == "roads" else (-0.85 <= dz <= 1.85)):
                                 z_issues.append({
                                     "object": o.name,
                                     "z_m": round(z, 4),
@@ -613,7 +620,21 @@ def run_inside_blender(args: argparse.Namespace) -> int:
                 z_stats["min_z_m"] = min_z if z_stats["min_z_m"] is None else min(z_stats["min_z_m"], min_z)
                 z_stats["max_z_m"] = max_z if z_stats["max_z_m"] is None else max(z_stats["max_z_m"], max_z)
                 if module_type in ("precinct", "roads"):
-                    if precinct_id in SLOPED_PRECINCT_IDS:
+                    if module_type == "roads" and terrain_bvh is not None:
+                        # Road crowns, paint and curbs follow the valley and hill.
+                        # Check every vertex relative to the local terrain, not sea level.
+                        for vertex in o.data.vertices:
+                            pos = mw @ vertex.co
+                            ground = terrain_bvh.ray_cast((pos.x, pos.y, 120), (0, 0, -1), 250)[0]
+                            if ground is None:
+                                z_issues.append({"object": o.name, "issue": "outside_terrain"})
+                                break
+                            dz = pos.z - ground.z
+                            if not -1.0 <= dz <= 1.5:
+                                z_issues.append({"object": o.name, "issue": "road_vertex_off_grade",
+                                                 "vertex": vertex.index, "offset_m": round(dz, 4)})
+                                break
+                    elif precinct_id in SLOPED_PRECINCT_IDS:
                         if min_z < -22.0 or max_z > 28.0:
                             z_issues.append({
                                 "object": o.name,
