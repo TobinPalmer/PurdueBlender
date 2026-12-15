@@ -2,19 +2,26 @@
   "version": 1,
   "libraries": {
     "modular/buildings/agricultural_administration_building.blend": {
-      "sha256": "111d897596da3e8e5b5e2bd16b42b55c38adecfacd207298afe6700d4262b472",
+      "sha256": "ba8f146740df613d42f7e4e3814e635031e5ebd4746c24d990deb16fd191b9e3",
       "objects": [
         {
           "object": "Hovde Award bronze plaque",
           "bounds": [
             -5.61,
-            8.79,
+            9.02,
             3.91,
             -5.55,
-            9.59,
+            9.82,
             4.67
           ],
-          "candidate": "exhibit"
+          "id": "agad/gallery/hovde",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            -5.58,
+            9.42,
+            4.29
+          ]
         },
         {
           "object": "Open oak suite door.003",
@@ -27,18 +34,6 @@
             9.66
           ],
           "candidate": "door"
-        },
-        {
-          "object": "Plaque incised typography rows",
-          "bounds": [
-            -5.549,
-            8.94,
-            4.03,
-            -5.545,
-            9.43,
-            4.548
-          ],
-          "candidate": "exhibit"
         }
       ]
     },

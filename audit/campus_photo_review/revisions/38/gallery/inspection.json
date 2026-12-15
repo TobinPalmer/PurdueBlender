@@ -1,0 +1,21 @@
+{
+  "crossing_clear_rays": 336,
+  "asset_sha256": "ba8f146740df613d42f7e4e3814e635031e5ebd4746c24d990deb16fd191b9e3",
+  "version": "5.3.1",
+  "collection": "Asset_agricultural_administration_building",
+  "objects": 588,
+  "libraries": 0,
+  "bounds": [
+    [
+      -34.4799,
+      -25.8857,
+      -0.0832
+    ],
+    [
+      29.5767,
+      16.8839,
+      21.87
+    ]
+  ],
+  "invalid_meshes": 0
+}

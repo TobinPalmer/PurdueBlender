@@ -1171,18 +1171,33 @@
   "modular/buildings/agricultural_administration_building.blend": {
     "rank": 38,
     "name": "Agricultural Administration Building",
-    "asset_sha256": "111d897596da3e8e5b5e2bd16b42b55c38adecfacd207298afe6700d4262b472",
+    "asset_sha256": "ba8f146740df613d42f7e4e3814e635031e5ebd4746c24d990deb16fd191b9e3",
     "exterior": 9.3,
-    "interior": 8.8,
+    "interior": 8.9,
     "status": "official",
-    "finding": "The north portal, central arched glazing, pediment, contrasting base and rows of limestone accents track the Purdue spring and summer views. The courtyard, red roof and east entry remain coherent from the other angles. The west terrace and landscaping lack the detail of the north elevation. The first-floor Hageman reception now identifies the Office of Academic Programs and includes a visitor counter, computer and printed materials. Both stair cameras show the runs and landings. The upper arched meeting room has identifiable glazing and botanical prints. The gallery portrait inserts and repetitive office furnishings still read as placeholders. Purdue confirms the office and floor but the counter lettering and furniture positions are interpretations. Most current photos face the north steps. The inspection excludes the oversized preview ground and cuts through the occupied main floor.",
+    "finding": "Moved floating exhibits out of both corridor entrances and added the documented Hovde recipients. Portrait identities and secondary office details remain unverified.",
     "previous": "[9.04/10 ext · 9.06/10 int (solo)](audit/grade9/38.md) · [Earlier review](audit/agricultural_administration_building/second_pass/review_r04/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/38/111d897596da/views_1.jpg",
-      "audit/campus_photo_review/revisions/38/111d897596da/views_2.jpg",
-      "audit/campus_photo_review/revisions/38/111d897596da/views_3.jpg",
-      "audit/campus_photo_review/revisions/38/111d897596da/views_4.jpg",
-      "audit/campus_photo_review/revisions/38/111d897596da/section.jpg"
+      "audit/campus_photo_review/revisions/38/gallery/01_north_hero.jpg",
+      "audit/campus_photo_review/revisions/38/gallery/03_north_portal.jpg",
+      "audit/campus_photo_review/revisions/38/gallery/04_east_AGAD3.jpg",
+      "audit/campus_photo_review/revisions/38/gallery/05_south_courtyard.jpg",
+      "audit/campus_photo_review/revisions/38/gallery/06_west_terrace.jpg",
+      "audit/campus_photo_review/revisions/38/gallery/approach.jpg",
+      "audit/campus_photo_review/revisions/38/gallery/in_08_formal_vestibule.jpg",
+      "audit/campus_photo_review/revisions/38/gallery/in_08a_formal_gallery.jpg",
+      "audit/campus_photo_review/revisions/38/gallery/in_09_arched_conference_room.jpg",
+      "audit/campus_photo_review/revisions/38/gallery/in_10_hageman_center.jpg",
+      "audit/campus_photo_review/revisions/38/gallery/in_12_dean_suite.jpg",
+      "audit/campus_photo_review/revisions/38/gallery/in_center_stair.jpg",
+      "audit/campus_photo_review/revisions/38/gallery/in_crossing.jpg",
+      "audit/campus_photo_review/revisions/38/gallery/in_dean_counter.jpg",
+      "audit/campus_photo_review/revisions/38/gallery/in_east_stair.jpg",
+      "audit/campus_photo_review/revisions/38/gallery/in_hovde.jpg",
+      "audit/campus_photo_review/revisions/38/gallery/in_portrait.jpg",
+      "audit/campus_photo_review/revisions/38/gallery/in_reception.jpg",
+      "audit/campus_photo_review/revisions/38/gallery/roof.jpg",
+      "audit/campus_photo_review/revisions/38/gallery/section.jpg"
     ],
     "references": [
       "audit/agricultural_administration_building/second_pass/sources/photo_purdue_ag_north_elevation.jpg",
@@ -1196,9 +1211,10 @@
       "audit/agricultural_administration_building/second_pass/sources/photo_purdue_stories_2023_east_entry.jpg",
       "https://ag.purdue.edu/department/oap/",
       "https://ag.purdue.edu/department/oap/_media/agad-building_sunny2.jpg",
-      "https://ag.purdue.edu/department/agry/students/prospective-students/index.html"
+      "https://ag.purdue.edu/department/agry/students/prospective-students/index.html",
+      "https://ag.purdue.edu/about/hovde-award.html"
     ],
-    "report": "audit/campus_photo_review/revisions/38/111d897596da/README.md"
+    "report": "audit/campus_photo_review/revisions/38/gallery/README.md"
   },
   "modular/buildings/university_lutheran_church_20903f1.blend": {
     "rank": 39,
