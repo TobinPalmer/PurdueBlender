@@ -657,19 +657,34 @@
   "modular/buildings/brown_laboratory_of_chemistry.blend": {
     "rank": 23,
     "name": "Brown Laboratory of Chemistry",
-    "asset_sha256": "526c755a9f2ebb13148d19468bf3a465d6d2cfc626826a1d57e4e8018f1d6b6a",
+    "asset_sha256": "ac570ba12a91dd6b88161d528dda3de0b5e70c27a8d3f7046b1075a9eda277a5",
     "exterior": 9.2,
-    "interior": 8.9,
+    "interior": 9.0,
     "status": "official",
-    "finding": "The north elevation photos support the precast fins, vertical strips of glass and recessed portico. The revised approach includes lights on the fins and paired receptacles. The south and bridge views show the connections and roof profile, with little of the weathering or landscaping visible in the photographs. The department handbook distinguishes the shared instrumentation center in 3154 from NMR in B124. The third-floor room now contains benches with monitors and three distinct instrument profiles based on Purdue photographs. The entrance display, seminar table and research benches are readable, but the long corridors lack the variety of departmental signs and notices. The equipment photographs establish object shapes rather than workstation spacing. B124 is outside the modeled above-ground floors and the old NMR image is not evidence for 3154. No basement layout is claimed.",
+    "finding": "The RIC directory and Olympus workstation make 3154 recognizable. The sign design and bench placement are inferred. Other corridors repeat generic finishes and the basement is absent.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/brown_laboratory_of_chemistry/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/brown_laboratory_of_chemistry/)",
     "views": [
-      "audit/campus_photo_review/revisions/23/526c755a9f2e/views_1.jpg",
-      "audit/campus_photo_review/revisions/23/526c755a9f2e/views_2.jpg",
-      "audit/campus_photo_review/revisions/23/526c755a9f2e/views_3.jpg",
-      "audit/campus_photo_review/revisions/23/526c755a9f2e/views_4.jpg",
-      "audit/campus_photo_review/revisions/23/526c755a9f2e/views_5.jpg",
-      "audit/campus_photo_review/revisions/23/526c755a9f2e/section.jpg"
+      "audit/campus_photo_review/revisions/23/ric/ext_ne.jpg",
+      "audit/campus_photo_review/revisions/23/ric/ext_north_crown_closeup.jpg",
+      "audit/campus_photo_review/revisions/23/ric/ext_north_portico.jpg",
+      "audit/campus_photo_review/revisions/23/ric/ext_roof_ortho.jpg",
+      "audit/campus_photo_review/revisions/23/ric/ext_south_portico.jpg",
+      "audit/campus_photo_review/revisions/23/ric/ext_sw_oblique.jpg",
+      "audit/campus_photo_review/revisions/23/ric/in_directory.jpg",
+      "audit/campus_photo_review/revisions/23/ric/in_int_f1_chem_lab.jpg",
+      "audit/campus_photo_review/revisions/23/ric/in_int_f1_nobel_lobby.jpg",
+      "audit/campus_photo_review/revisions/23/ric/in_int_f1_spine_corridor.jpg",
+      "audit/campus_photo_review/revisions/23/ric/in_int_f2_bridge_office.jpg",
+      "audit/campus_photo_review/revisions/23/ric/in_int_f3_laser_lab.jpg",
+      "audit/campus_photo_review/revisions/23/ric/in_int_f4_bridge_conf.jpg",
+      "audit/campus_photo_review/revisions/23/ric/in_int_f5_research_lab.jpg",
+      "audit/campus_photo_review/revisions/23/ric/in_int_west_stairwell.jpg",
+      "audit/campus_photo_review/revisions/23/ric/in_microscope.jpg",
+      "audit/campus_photo_review/revisions/23/ric/in_optics.jpg",
+      "audit/campus_photo_review/revisions/23/ric/in_shared_instrumentation.jpg",
+      "audit/campus_photo_review/revisions/23/ric/in_workstations.jpg",
+      "audit/campus_photo_review/revisions/23/ric/north_entrance.jpg",
+      "audit/campus_photo_review/revisions/23/ric/section.jpg"
     ],
     "references": [
       "audit/brown_laboratory_of_chemistry/second_pass/sources/brown_exterior_1999.jpg",
@@ -684,9 +699,14 @@
       "https://www.chem.purdue.edu/ric/index.html",
       "https://www.chem.purdue.edu/images/facilities/ric/instrumentation/olybxs1_sm.jpg",
       "https://www.chem.purdue.edu/ric/images/cary_6000i.jpg",
-      "https://www.chem.purdue.edu/ric/images/advion.jpg"
+      "https://www.chem.purdue.edu/ric/images/advion.jpg",
+      "https://www.chem.purdue.edu/ric/instrumentation/Olympus%20Fluorescence%20Optical%20Microscope.html",
+      "https://www.chem.purdue.edu/ric/instrumentation/group1.html",
+      "https://www.chem.purdue.edu/ric/instrumentation/group2.html",
+      "https://www.chem.purdue.edu/ric/instrumentation/bruker-dimension-icon-afm.html",
+      "https://www.chem.purdue.edu/ric/instrumentation/Asylum%20Cypher%20ES%20AFM.html"
     ],
-    "report": "audit/campus_photo_review/revisions/23/526c755a9f2e/README.md"
+    "report": "audit/campus_photo_review/revisions/23/ric/README.md"
   },
   "modular/buildings/psychological_sciences.blend": {
     "rank": 24,

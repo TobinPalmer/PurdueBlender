@@ -3531,8 +3531,47 @@
       "objects": []
     },
     "modular/buildings/brown_laboratory_of_chemistry.blend": {
-      "sha256": "526c755a9f2ebb13148d19468bf3a465d6d2cfc626826a1d57e4e8018f1d6b6a",
-      "objects": []
+      "sha256": "ac570ba12a91dd6b88161d528dda3de0b5e70c27a8d3f7046b1075a9eda277a5",
+      "objects": [
+        {
+          "object": "BRWN_3154_Directory",
+          "bounds": [
+            10.5513,
+            1.5532,
+            8.692,
+            12.602,
+            1.6563,
+            9.822
+          ],
+          "id": "brown_laboratory_of_chemistry/3154/directory",
+          "role": "information",
+          "action": "inspect",
+          "pivot": [
+            11.57654,
+            1.61748,
+            9.257
+          ]
+        },
+        {
+          "object": "BRWN_3154_Olympus",
+          "bounds": [
+            11.1738,
+            11.0324,
+            8.6115,
+            11.6376,
+            11.4843,
+            9.2995
+          ],
+          "id": "brown_laboratory_of_chemistry/3154/microscope",
+          "role": "equipment",
+          "action": "inspect",
+          "pivot": [
+            11.32373,
+            11.25767,
+            8.6115
+          ]
+        }
+      ]
     },
     "modular/buildings/burton_morgan_center.blend": {
       "sha256": "94973ec004b636ca367b1a72d197f0997f82b9d7317db52069c43fd5e95e261c",

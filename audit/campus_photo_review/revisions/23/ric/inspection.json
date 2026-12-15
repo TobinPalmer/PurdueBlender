@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "ac570ba12a91dd6b88161d528dda3de0b5e70c27a8d3f7046b1075a9eda277a5",
+  "version": "5.3.1",
+  "collection": "Asset_brown_laboratory_of_chemistry",
+  "objects": 179,
+  "libraries": 0,
+  "bounds": [
+    [
+      -56.1502,
+      -19.7553,
+      0.0
+    ],
+    [
+      58.2663,
+      19.7068,
+      24.08
+    ]
+  ],
+  "invalid_meshes": 0
+}
