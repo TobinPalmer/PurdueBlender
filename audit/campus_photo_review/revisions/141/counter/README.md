@@ -1,0 +1,12 @@
+# 141 · Jimmy John’s, 311 W State Street
+
+Codex · solo official review · 2026-12-15 · Blender 5.3.1  
+SHA-256 `e86eda344934d951e15da48562bad63b91996fa155c37b1133e554c0a4b60236`
+
+The [branch listing](https://locations.jimmyjohns.com/in/west-lafayette/sandwiches-9006.html) identifies store 9006. In [a second front photograph](https://s7.localdatacdn.com/in/west-lafayette/412869/original/g1YrFOV68O.jpg) the 311 numerals, splayed posts and patio umbrella locate the paired pulls. [Dining reference](https://s10.localdatacdn.com/in/west-lafayette/412869/original/vDPsP4e9Sa.jpg) shows blond seats and black open ladder backs at red tables. This gallery mixes interiors, including [a different counter treatment](https://s1.localdatacdn.com/in/west-lafayette/412869/original/MslI4cUft3.jpg). The chair style is plausible, with less confidence than the facade.
+
+**Exterior 9.1** · openings 2.7/3 · entry 2.4/2.5 · massing 1.9/2 · finishes 1.2/1.5 · consistency 0.9/1. Preserved the roof, angled posts, signs and patio. The two leaves now have continuous framed glass, return mounts and pulls on the meeting stiles. Sunlit glazing is still too bright and posters differ by date. [Front](ext_01_north_front_state_st.jpg) · [Entry](ext_02_north_closeup_storefront.jpg) · [Rear](rear_west.jpg) · [Roof](ext_10_aerial_roof_ortho.jpg)
+
+**Interior 9.0** · circulation 2.7/3 · distinctive spaces 2.3/2.5 · equipment 1.9/2 · finishes 1.2/1.5 · consistency 0.9/1. The floor ended at local V 8.176 and the patio began at 8.470. A sloped aluminum threshold closes that gap. The [open entrance](open_entry.jpg) now leads between the tables. Replaced eight padded chairs with linked [ladder backs](in_ladder.jpg) and wood seats at the [café tables](in_cafe.jpg). [Dining room](in_int_01_dining_hero_counter.jpg) and [order line](in_int_05_order_counter_makeline.jpg) retain the checkerboard floor and simplified menu. [Rear room](in_int_09_boh_dispatch_racks.jpg) remains inferred.
+
+[Reopen](inspection.json) · [Sections](section.jpg) · [Camera poses](poses.json). Both leaves cleared [38 sampled poses](swing.json) against static meshes and the opposite closed door. All [4,140 positions](aisles.json) along a 1.10 m wide strip from the counter approach through the opened doors onto the patio had floor support and 2.05 m overhead clearance. Node tested both door cycles and all eight seats, including simultaneous occupancy rejection.

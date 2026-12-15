@@ -8286,8 +8286,203 @@
       ]
     },
     "modular/buildings/jimmy_john_s_12edba1.blend": {
-      "sha256": "e6fd8ccb12cbfe3f871e3a792e07fc8d4c4550b5f81b1b67d76a34ddaaa346f5",
-      "objects": []
+      "sha256": "e86eda344934d951e15da48562bad63b91996fa155c37b1133e554c0a4b60236",
+      "objects": [
+        {
+          "object": "JJ cafe-1",
+          "bounds": [
+            448.1399,
+            -396.9371,
+            0.07,
+            448.6232,
+            -396.4453,
+            0.976
+          ],
+          "id": "jj9006/cafe-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            448.38187,
+            -396.68945,
+            0.558
+          ]
+        },
+        {
+          "object": "JJ cafe-2",
+          "bounds": [
+            449.0215,
+            -396.3198,
+            0.07,
+            449.5133,
+            -395.8365,
+            0.976
+          ],
+          "id": "jj9006/cafe-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            449.26566,
+            -396.07782,
+            0.558
+          ]
+        },
+        {
+          "object": "JJ cafe-3",
+          "bounds": [
+            448.4127,
+            -395.4382,
+            0.07,
+            448.896,
+            -394.9464,
+            0.976
+          ],
+          "id": "jj9006/cafe-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            448.65402,
+            -395.194,
+            0.558
+          ]
+        },
+        {
+          "object": "JJ cafe-4",
+          "bounds": [
+            447.5226,
+            -396.047,
+            0.07,
+            448.0144,
+            -395.5637,
+            0.976
+          ],
+          "id": "jj9006/cafe-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            447.77023,
+            -395.80563,
+            0.558
+          ]
+        },
+        {
+          "object": "JJ cafe-5",
+          "bounds": [
+            451.485,
+            -397.5458,
+            0.07,
+            451.9683,
+            -397.054,
+            0.976
+          ],
+          "id": "jj9006/cafe-5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            451.72693,
+            -397.29822,
+            0.558
+          ]
+        },
+        {
+          "object": "JJ cafe-6",
+          "bounds": [
+            452.3665,
+            -396.9286,
+            0.07,
+            452.8583,
+            -396.4453,
+            0.976
+          ],
+          "id": "jj9006/cafe-6",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            452.61072,
+            -396.68658,
+            0.558
+          ]
+        },
+        {
+          "object": "JJ cafe-7",
+          "bounds": [
+            451.7578,
+            -396.047,
+            0.07,
+            452.2411,
+            -395.5552,
+            0.976
+          ],
+          "id": "jj9006/cafe-7",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            451.99908,
+            -395.8028,
+            0.558
+          ]
+        },
+        {
+          "object": "JJ cafe-8",
+          "bounds": [
+            450.8676,
+            -396.6558,
+            0.07,
+            451.3594,
+            -396.1725,
+            0.976
+          ],
+          "id": "jj9006/cafe-8",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            451.11526,
+            -396.41443,
+            0.558
+          ]
+        },
+        {
+          "object": "JJ entry-east",
+          "bounds": [
+            451.029,
+            -393.2483,
+            0.08,
+            451.9418,
+            -392.8325,
+            2.32
+          ],
+          "id": "jj9006/entry-east",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            451.92621,
+            -393.07568,
+            0.08
+          ],
+          "axis": "Z",
+          "open_deg": -90
+        },
+        {
+          "object": "JJ entry-west",
+          "bounds": [
+            450.1435,
+            -393.0872,
+            0.08,
+            451.0563,
+            -392.6714,
+            2.32
+          ],
+          "id": "jj9006/entry-west",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            450.17496,
+            -392.75696,
+            0.08
+          ],
+          "axis": "Z",
+          "open_deg": 90
+        }
+      ]
     },
     "modular/buildings/kappa_delta.blend": {
       "sha256": "bd284c7e2f6b1dee45b0b7ad4518dd95d6e095ca166b42033650abca7934fb5b",

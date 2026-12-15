@@ -4951,18 +4951,33 @@
   "modular/buildings/jimmy_john_s_12edba1.blend": {
     "rank": 141,
     "name": "Jimmy John's",
-    "asset_sha256": "e6fd8ccb12cbfe3f871e3a792e07fc8d4c4550b5f81b1b67d76a34ddaaa346f5",
+    "asset_sha256": "e86eda344934d951e15da48562bad63b91996fa155c37b1133e554c0a4b60236",
     "exterior": 9.1,
-    "interior": 8.9,
+    "interior": 9.0,
     "status": "official",
-    "finding": "The restaurant images and north street view confirm the splayed posts, glass gable, circular sign, pylon and black patio railing. The added dark umbrella with red edging follows the front photo. The storefront is brighter than the source and the sidewalk fixtures are simplified. The dining photos show red tables and hanging lights in one view and a checkerboard floor and wooden stools in another. Added red tabletops, pendants, sandwich wraps and counter accessories. The tiled counter, chairs and menu arrangement still differ. The back rooms are unconfirmed. The gallery includes conflicting finishes and potentially other branches or dates. Only the exterior shots with matching gable geometry establish the location confidently.",
+    "finding": "The twin glazed doors now connect the patio to the dining aisle across a fitted threshold. Open ladder backs match the red-table view. Back-room layout and gallery dates remain uncertain.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r01)](audit/jimmy_john_s_12edba1/second_pass/review_r01/result.json)** · [Gallery](finished_buildings/jimmy_john_s_12edba1/)",
     "views": [
-      "audit/campus_photo_review/revisions/141/e6fd8ccb12cb/views_1.jpg",
-      "audit/campus_photo_review/revisions/141/e6fd8ccb12cb/views_2.jpg",
-      "audit/campus_photo_review/revisions/141/e6fd8ccb12cb/views_3.jpg",
-      "audit/campus_photo_review/revisions/141/e6fd8ccb12cb/views_4.jpg",
-      "audit/campus_photo_review/revisions/141/e6fd8ccb12cb/section.jpg"
+      "audit/campus_photo_review/revisions/141/counter/ext_01_north_front_state_st.jpg",
+      "audit/campus_photo_review/revisions/141/counter/ext_02_north_closeup_storefront.jpg",
+      "audit/campus_photo_review/revisions/141/counter/ext_03_nw_oblique_pylon_west.jpg",
+      "audit/campus_photo_review/revisions/141/counter/ext_09_east_side_facade.jpg",
+      "audit/campus_photo_review/revisions/141/counter/ext_10_aerial_roof_ortho.jpg",
+      "audit/campus_photo_review/revisions/141/counter/in_cafe.jpg",
+      "audit/campus_photo_review/revisions/141/counter/in_counter_seating.jpg",
+      "audit/campus_photo_review/revisions/141/counter/in_int_01_dining_hero_counter.jpg",
+      "audit/campus_photo_review/revisions/141/counter/in_int_02_dining_vault_front.jpg",
+      "audit/campus_photo_review/revisions/141/counter/in_int_03_dining_booths_signs.jpg",
+      "audit/campus_photo_review/revisions/141/counter/in_int_04_west_barstools_bev.jpg",
+      "audit/campus_photo_review/revisions/141/counter/in_int_05_order_counter_makeline.jpg",
+      "audit/campus_photo_review/revisions/141/counter/in_int_06_bread_ovens_backline.jpg",
+      "audit/campus_photo_review/revisions/141/counter/in_int_07_ada_restroom_womens.jpg",
+      "audit/campus_photo_review/revisions/141/counter/in_int_08_boh_prep_slicer_sink.jpg",
+      "audit/campus_photo_review/revisions/141/counter/in_int_09_boh_dispatch_racks.jpg",
+      "audit/campus_photo_review/revisions/141/counter/in_ladder.jpg",
+      "audit/campus_photo_review/revisions/141/counter/open_entry.jpg",
+      "audit/campus_photo_review/revisions/141/counter/rear_west.jpg",
+      "audit/campus_photo_review/revisions/141/counter/section.jpg"
     ],
     "references": [
       "audit/jimmy_john_s_12edba1/second_pass/sources/gsv_01_north_front_state_st.jpg",
@@ -4977,9 +4992,11 @@
       "https://s2.localdatacdn.com/in/west-lafayette/412869/original/41OHKs7FAG.jpg",
       "https://s10.localdatacdn.com/in/west-lafayette/412869/original/vDPsP4e9Sa.jpg",
       "https://s1.localdatacdn.com/in/west-lafayette/412869/original/MslI4cUft3.jpg",
-      "https://s3.localdatacdn.com/in/west-lafayette/412869/original/L8L8CPWUYr.jpg"
+      "https://s3.localdatacdn.com/in/west-lafayette/412869/original/L8L8CPWUYr.jpg",
+      "https://locations.jimmyjohns.com/in/west-lafayette/sandwiches-9006.html",
+      "https://s7.localdatacdn.com/in/west-lafayette/412869/original/g1YrFOV68O.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/141/e6fd8ccb12cb/README.md"
+    "report": "audit/campus_photo_review/revisions/141/counter/README.md"
   },
   "modular/buildings/veterinary_pathology_building_48b5a5b.blend": {
     "rank": 142,
