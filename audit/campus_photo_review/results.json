@@ -1810,19 +1810,38 @@
   "modular/buildings/phi_delta_theta_258cddd.blend": {
     "rank": 55,
     "name": "Phi Delta Theta",
-    "asset_sha256": "585abe6f4b1e1f94fb5de302445c658d26bbf24528b8b34e42212c2c9feb63d3",
+    "asset_sha256": "f8a334ac2214600e2ed84e41cb5a3475d089079b2fcb7512d85b88033dfaf569",
     "exterior": 9.1,
-    "interior": 8.9,
+    "interior": 9.0,
     "status": "official",
-    "finding": "State Street photographs show the classical portico, round attic window, balcony balustrades and a taller end tower. The added planters flank the stair. The aerial supports the staggered roof outline. The blue door color is less certain than the column positions. The chapter identifies a first-floor library facing State Street and describes donated historic newspapers. The reading table now has mounted newspaper facsimiles, and the foyer display has a framed case beneath the plaque. The archival floor plans help establish the hall sequence. Kitchen finishes and the sparse student suites remain approximate. The historic plans precede modern alterations. The newspaper designs are illustrative and the chapter accounts establish the collection without showing the exact display arrangement.",
+    "finding": "The central common rooms now connect private bedrooms on floors two and three, matching the chapter’s renovation description. Exact bay assignments and kitchen finishes remain inferred.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/phi_delta_theta_258cddd/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/phi_delta_theta_258cddd/)",
     "views": [
-      "audit/campus_photo_review/revisions/55/585abe6f4b1e/views_1.jpg",
-      "audit/campus_photo_review/revisions/55/585abe6f4b1e/views_2.jpg",
-      "audit/campus_photo_review/revisions/55/585abe6f4b1e/views_3.jpg",
-      "audit/campus_photo_review/revisions/55/585abe6f4b1e/views_4.jpg",
-      "audit/campus_photo_review/revisions/55/585abe6f4b1e/views_5.jpg",
-      "audit/campus_photo_review/revisions/55/585abe6f4b1e/section.jpg"
+      "audit/campus_photo_review/revisions/55/suites/ext_east_marsteller.jpg",
+      "audit/campus_photo_review/revisions/55/suites/ext_match_V1_north.jpg",
+      "audit/campus_photo_review/revisions/55/suites/ext_portico_closeup.jpg",
+      "audit/campus_photo_review/revisions/55/suites/ext_south_rear.jpg",
+      "audit/campus_photo_review/revisions/55/suites/ext_west_tower.jpg",
+      "audit/campus_photo_review/revisions/55/suites/in_common.jpg",
+      "audit/campus_photo_review/revisions/55/suites/in_int_f1_chapter_room.jpg",
+      "audit/campus_photo_review/revisions/55/suites/in_int_f1_commercial_kitchen.jpg",
+      "audit/campus_photo_review/revisions/55/suites/in_int_f1_dining_hall.jpg",
+      "audit/campus_photo_review/revisions/55/suites/in_int_f1_foyer_armstrong.jpg",
+      "audit/campus_photo_review/revisions/55/suites/in_int_f1_grand_stair.jpg",
+      "audit/campus_photo_review/revisions/55/suites/in_int_f1_great_room.jpg",
+      "audit/campus_photo_review/revisions/55/suites/in_int_f1_library.jpg",
+      "audit/campus_photo_review/revisions/55/suites/in_int_f1_rec_billiards.jpg",
+      "audit/campus_photo_review/revisions/55/suites/in_int_f2_corridor_stair.jpg",
+      "audit/campus_photo_review/revisions/55/suites/in_int_f2_marble_bath.jpg",
+      "audit/campus_photo_review/revisions/55/suites/in_int_f2_student_suite.jpg",
+      "audit/campus_photo_review/revisions/55/suites/in_int_f3_portico_suite.jpg",
+      "audit/campus_photo_review/revisions/55/suites/in_library_archives.jpg",
+      "audit/campus_photo_review/revisions/55/suites/in_link.jpg",
+      "audit/campus_photo_review/revisions/55/suites/in_portals.jpg",
+      "audit/campus_photo_review/revisions/55/suites/in_table.jpg",
+      "audit/campus_photo_review/revisions/55/suites/north_approach.jpg",
+      "audit/campus_photo_review/revisions/55/suites/roof.jpg",
+      "audit/campus_photo_review/revisions/55/suites/section.jpg"
     ],
     "references": [
       "audit/phi_delta_theta_258cddd/second_pass/sources/phi_delta_state_street_front_2017.jpg",
@@ -1836,9 +1855,11 @@
       "research/second_pass/buildings/phi_delta_theta_258cddd/sources/scroll_1910_pdf_p342.png",
       "research/second_pass/buildings/phi_delta_theta_258cddd/sources/scroll_1910_pdf_p343.png",
       "https://purdue-phi.net/homecoming-neil-a-armstrong-library-renovations-and-awards/",
-      "https://purdue-phi.net/chapter-grand-dean-a-armstrong-57/"
+      "https://purdue-phi.net/chapter-grand-dean-a-armstrong-57/",
+      "https://purdue-phi.net/wp-content/uploads/sites/125/datadriven/images/newsletters/2020_September.pdf#page=1",
+      "https://purdue-phi.net/chapter-house-update/"
     ],
-    "report": "audit/campus_photo_review/revisions/55/585abe6f4b1e/README.md"
+    "report": "audit/campus_photo_review/revisions/55/suites/README.md"
   },
   "modular/buildings/massing_purdue_lutheran_ministry_5425b3c.blend": {
     "rank": 56,

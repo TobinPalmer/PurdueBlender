@@ -21595,8 +21595,85 @@
       ]
     },
     "modular/buildings/phi_delta_theta_258cddd.blend": {
-      "sha256": "585abe6f4b1e1f94fb5de302445c658d26bbf24528b8b34e42212c2c9feb63d3",
-      "objects": []
+      "sha256": "f8a334ac2214600e2ed84e41cb5a3475d089079b2fcb7512d85b88033dfaf569",
+      "objects": [
+        {
+          "object": "PDT | F2 common north",
+          "bounds": [
+            101.2741,
+            -396.4547,
+            3.972,
+            101.6797,
+            -396.0491,
+            4.908
+          ],
+          "id": "pdt/suite/2/north",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            101.47688,
+            -396.25189,
+            4.434
+          ]
+        },
+        {
+          "object": "PDT | F2 common sofa",
+          "bounds": [
+            100.9003,
+            -399.9449,
+            3.958,
+            101.8383,
+            -397.9224,
+            4.836
+          ],
+          "id": "pdt/suite/2/sofa",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            101.37431,
+            -398.93359,
+            4.424
+          ]
+        },
+        {
+          "object": "PDT | F3 common north",
+          "bounds": [
+            101.2741,
+            -396.4547,
+            7.272,
+            101.6797,
+            -396.0491,
+            8.208
+          ],
+          "id": "pdt/suite/3/north",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            101.47688,
+            -396.25189,
+            7.734
+          ]
+        },
+        {
+          "object": "PDT | F3 common sofa",
+          "bounds": [
+            100.9003,
+            -399.9449,
+            7.258,
+            101.8383,
+            -397.9224,
+            8.136
+          ],
+          "id": "pdt/suite/3/sofa",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            101.37431,
+            -398.93359,
+            7.724
+          ]
+        }
+      ]
     },
     "modular/buildings/phi_kappa_psi_fid856.blend": {
       "sha256": "3b0587d228503efdbf307832879c401865a8d3723de206ed929471640f3f2815",

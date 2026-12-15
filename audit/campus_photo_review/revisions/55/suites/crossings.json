@@ -1,0 +1,8 @@
+{
+  "sha256": "f8a334ac2214600e2ed84e41cb5a3475d089079b2fcb7512d85b88033dfaf569",
+  "rays": 1428,
+  "opening_width_sample": 0.8,
+  "opening_height_sample": 2,
+  "depth": 0.92,
+  "obstructions": {}
+}

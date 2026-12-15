@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "f8a334ac2214600e2ed84e41cb5a3475d089079b2fcb7512d85b88033dfaf569",
+  "version": "5.3.1",
+  "collection": "Asset_phi_delta_theta_258cddd",
+  "objects": 50,
+  "libraries": 0,
+  "bounds": [
+    [
+      67.3106,
+      -418.0652,
+      0.0
+    ],
+    [
+      110.8965,
+      -391.4449,
+      15.41
+    ]
+  ],
+  "invalid_meshes": 0
+}
