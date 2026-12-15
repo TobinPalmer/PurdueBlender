@@ -3697,17 +3697,15 @@
   "modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend": {
     "rank": 135,
     "name": "France A. Córdova Recreational Sports Center",
-    "asset_sha256": "c5206f0a2364bb0263ccd1109d227808291e774473be4e4a8c6d88edca66640f",
+    "asset_sha256": "92d3a1ccd5e33aaa0d0abcbf591b1036cac77e2ff96560f0cfd04380d9024bf2",
     "exterior": 9.2,
-    "interior": 9.0,
+    "interior": 9.1,
     "status": "official",
-    "finding": "The east entrance and oblique view show the projecting portal and the rhythm of glazing beside it. The rear and roof views check the larger gym volumes against the aerial. The track comparison now shows steel infill, lane lines and a gold edge above the reception route. The climbing pinnacle and mat, two-story concourse, strength stations, court and counter are visible on the same reopen. The additional interior photographs support the material and circulation changes. Track corners, climbing surface texture, equipment density and branding are simplified. The sampled gyms do not establish the fit of every court or locker area.",
+    "finding": "Entrance close and oblique views retain the broad glazed portal and flanking window rhythms. The opposite corner, roof and orthographic views check the relative heights of the gym volumes. Minor service details remain less certain. The feature court and upper gym now have visibly open enamel rings and diamond cord nets instead of closed disks and continuous net skirts. The new close view resolves the rim attachment and clear throat. The climbing pinnacle, counter, track edge and strength area remain visible in their respective views. The hoop positions follow the existing backboards. The net pattern and hardware are interpretations. Adjacent courts, equipment density and locker rooms have less photographic coverage. A radial and vertical ray test passed on all sixteen saved hoops. This does not simulate a moving ball.",
     "previous": "[9.2/10 ext · 7.6/10 int (solo)](audit/visual_scores/photo_review_2026_12_13/1.md) · [Earlier review](audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/review_r03/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/135/c5206f0a2364/views_1.jpg",
-      "audit/campus_photo_review/revisions/135/c5206f0a2364/views_2.jpg",
-      "audit/campus_photo_review/revisions/135/c5206f0a2364/views_3.jpg",
-      "audit/campus_photo_review/revisions/135/c5206f0a2364/section.jpg"
+      "audit/campus_photo_review/revisions/135/92d3a1ccd5e3/views.jpg",
+      "audit/campus_photo_review/revisions/135/92d3a1ccd5e3/section.jpg"
     ],
     "references": [
       "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/architect_east_entry_reference.jpg",
@@ -3722,9 +3720,10 @@
       "https://img.athleticbusiness.com/files/base/abmedia/all/image/projects/2014/03/arch_FOM/2014/large/1024purdueuniversity14.jpg?auto=format%2Ccompress&fit=crop&h=586&q=70&w=879",
       "https://ep-turnerconstruction-prod-asdcetgubtducba3.z01.azurefd.net/thumbs/3787-004_thumb-blocks-gallery-list.jpg?v=0ba8a",
       "https://img.athleticbusiness.com/files/base/abmedia/all/image/projects/2014/03/arch_FOM/2014/large/1024C-614-AB_Purdue.jpg?auto=format%2Ccompress&fit=crop&h=586&q=70&w=879",
-      "https://campusrecmag.com/wp-content/uploads/2018/11/Cover11.jpg"
+      "https://campusrecmag.com/wp-content/uploads/2018/11/Cover11.jpg",
+      "scripts/game/check_hoops.py"
     ],
-    "report": "audit/campus_photo_review/revisions/135/c5206f0a2364/README.md"
+    "report": "audit/campus_photo_review/revisions/135/92d3a1ccd5e3/README.md"
   },
   "modular/buildings/henni_s_hair_shop_57f732b.blend": {
     "rank": 136,

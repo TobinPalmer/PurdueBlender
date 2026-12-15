@@ -589,8 +589,313 @@
       "objects": []
     },
     "modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend": {
-      "sha256": "c5206f0a2364bb0263ccd1109d227808291e774473be4e4a8c6d88edca66640f",
-      "objects": []
+      "sha256": "92d3a1ccd5e33aaa0d0abcbf591b1036cac77e2ff96560f0cfd04380d9024bf2",
+      "objects": [
+        {
+          "object": "CREC_Hoop_01",
+          "bounds": [
+            -766.7363,
+            169.8189,
+            2.8285,
+            -766.2382,
+            170.3553,
+            3.2674
+          ],
+          "id": "corec/court_01/south",
+          "role": "basketball_hoop",
+          "action": "score",
+          "pivot": [
+            -766.48724,
+            170.10631,
+            3.25
+          ]
+        },
+        {
+          "object": "CREC_Hoop_02",
+          "bounds": [
+            -766.1168,
+            193.0891,
+            2.8285,
+            -765.6187,
+            193.6254,
+            3.2674
+          ],
+          "id": "corec/court_01/north",
+          "role": "basketball_hoop",
+          "action": "score",
+          "pivot": [
+            -765.86774,
+            193.33806,
+            3.25
+          ]
+        },
+        {
+          "object": "CREC_Hoop_03",
+          "bounds": [
+            -748.2428,
+            169.3258,
+            2.8285,
+            -747.7448,
+            169.8622,
+            3.2674
+          ],
+          "id": "corec/court_02/south",
+          "role": "basketball_hoop",
+          "action": "score",
+          "pivot": [
+            -747.99377,
+            169.6132,
+            3.25
+          ]
+        },
+        {
+          "object": "CREC_Hoop_04",
+          "bounds": [
+            -747.6234,
+            192.5959,
+            2.8285,
+            -747.1253,
+            193.1323,
+            3.2674
+          ],
+          "id": "corec/court_02/north",
+          "role": "basketball_hoop",
+          "action": "score",
+          "pivot": [
+            -747.37433,
+            192.84492,
+            3.25
+          ]
+        },
+        {
+          "object": "CREC_Hoop_05",
+          "bounds": [
+            -729.2496,
+            168.8194,
+            2.8285,
+            -728.7515,
+            169.3558,
+            3.2674
+          ],
+          "id": "corec/court_03/south",
+          "role": "basketball_hoop",
+          "action": "score",
+          "pivot": [
+            -729.00055,
+            169.10677,
+            3.25
+          ]
+        },
+        {
+          "object": "CREC_Hoop_06",
+          "bounds": [
+            -728.6302,
+            192.0895,
+            2.8285,
+            -728.1321,
+            192.6259,
+            3.2674
+          ],
+          "id": "corec/court_03/north",
+          "role": "basketball_hoop",
+          "action": "score",
+          "pivot": [
+            -728.38116,
+            192.33849,
+            3.25
+          ]
+        },
+        {
+          "object": "CREC_Hoop_07",
+          "bounds": [
+            -710.7562,
+            168.3263,
+            2.8285,
+            -710.2581,
+            168.8626,
+            3.2674
+          ],
+          "id": "corec/court_04/south",
+          "role": "basketball_hoop",
+          "action": "score",
+          "pivot": [
+            -710.50714,
+            168.61363,
+            3.25
+          ]
+        },
+        {
+          "object": "CREC_Hoop_08",
+          "bounds": [
+            -710.1367,
+            191.5964,
+            2.8285,
+            -709.6386,
+            192.1328,
+            3.2674
+          ],
+          "id": "corec/court_04/north",
+          "role": "basketball_hoop",
+          "action": "score",
+          "pivot": [
+            -709.88763,
+            191.84538,
+            3.25
+          ]
+        },
+        {
+          "object": "CREC_Hoop_09",
+          "bounds": [
+            -733.6411,
+            82.9059,
+            2.8285,
+            -733.1431,
+            83.4423,
+            3.2674
+          ],
+          "id": "corec/court_05/south",
+          "role": "basketball_hoop",
+          "action": "score",
+          "pivot": [
+            -733.39209,
+            83.19328,
+            3.25
+          ]
+        },
+        {
+          "object": "CREC_Hoop_10",
+          "bounds": [
+            -733.0218,
+            106.176,
+            2.8285,
+            -732.5237,
+            106.7124,
+            3.2674
+          ],
+          "id": "corec/court_05/north",
+          "role": "basketball_hoop",
+          "action": "score",
+          "pivot": [
+            -732.77277,
+            106.42502,
+            3.25
+          ]
+        },
+        {
+          "object": "CREC_Hoop_11",
+          "bounds": [
+            -765.1366,
+            79.7443,
+            11.6885,
+            -764.6385,
+            80.2807,
+            12.1274
+          ],
+          "id": "corec/court_06/south",
+          "role": "basketball_hoop",
+          "action": "score",
+          "pivot": [
+            -764.88757,
+            80.03166,
+            12.11
+          ]
+        },
+        {
+          "object": "CREC_Hoop_12",
+          "bounds": [
+            -764.5172,
+            103.0144,
+            11.6885,
+            -764.0191,
+            103.5508,
+            12.1274
+          ],
+          "id": "corec/court_06/north",
+          "role": "basketball_hoop",
+          "action": "score",
+          "pivot": [
+            -764.26813,
+            103.2634,
+            12.11
+          ]
+        },
+        {
+          "object": "CREC_Hoop_13",
+          "bounds": [
+            -748.1426,
+            79.2912,
+            11.6885,
+            -747.6445,
+            79.8275,
+            12.1274
+          ],
+          "id": "corec/court_07/south",
+          "role": "basketball_hoop",
+          "action": "score",
+          "pivot": [
+            -747.89355,
+            79.57853,
+            12.11
+          ]
+        },
+        {
+          "object": "CREC_Hoop_14",
+          "bounds": [
+            -747.5233,
+            102.5613,
+            11.6885,
+            -747.0252,
+            103.0976,
+            12.1274
+          ],
+          "id": "corec/court_07/north",
+          "role": "basketball_hoop",
+          "action": "score",
+          "pivot": [
+            -747.27423,
+            102.81027,
+            12.11
+          ]
+        },
+        {
+          "object": "CREC_Hoop_15",
+          "bounds": [
+            -731.1487,
+            78.838,
+            11.6885,
+            -730.6507,
+            79.3744,
+            12.1274
+          ],
+          "id": "corec/court_08/south",
+          "role": "basketball_hoop",
+          "action": "score",
+          "pivot": [
+            -730.89972,
+            79.1254,
+            12.11
+          ]
+        },
+        {
+          "object": "CREC_Hoop_16",
+          "bounds": [
+            -730.5292,
+            102.1081,
+            11.6885,
+            -730.0312,
+            102.6445,
+            12.1274
+          ],
+          "id": "corec/court_08/north",
+          "role": "basketball_hoop",
+          "action": "score",
+          "pivot": [
+            -730.28021,
+            102.35713,
+            12.11
+          ]
+        }
+      ]
     },
     "modular/buildings/frieda_parker_hall.blend": {
       "sha256": "716c45fe345b1d9179c5e34f8bb2e6d1715a22c4f2df8682eab700c7298b1dbe",

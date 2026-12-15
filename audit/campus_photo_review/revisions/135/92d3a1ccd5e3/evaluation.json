@@ -1,0 +1,54 @@
+{
+  "outside": [
+    2.8,
+    2.35,
+    1.85,
+    1.3,
+    0.9
+  ],
+  "inside": [
+    2.75,
+    2.35,
+    1.8,
+    1.3,
+    0.9
+  ],
+  "exterior": 9.2,
+  "interior": 9.1,
+  "limits": "The hoop positions follow the existing backboards. The net pattern and hardware are interpretations. Adjacent courts, equipment density and locker rooms have less photographic coverage. A radial and vertical ray test passed on all sixteen saved hoops. This does not simulate a moving ball.",
+  "photos": [
+    [
+      "East entry reference",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/architect_east_entry_reference.jpg"
+    ],
+    [
+      "Court geometry test",
+      "scripts/game/check_hoops.py"
+    ]
+  ],
+  "new_objects": [
+    "CREC_Hoop_01",
+    "CREC_Hoop_02",
+    "CREC_Hoop_03",
+    "CREC_Hoop_04",
+    "CREC_Hoop_05",
+    "CREC_Hoop_06",
+    "CREC_Hoop_07",
+    "CREC_Hoop_08",
+    "CREC_Hoop_09",
+    "CREC_Hoop_10",
+    "CREC_Hoop_11",
+    "CREC_Hoop_12",
+    "CREC_Hoop_13",
+    "CREC_Hoop_14",
+    "CREC_Hoop_15",
+    "CREC_Hoop_16"
+  ],
+  "asset_sha256": "92d3a1ccd5e33aaa0d0abcbf591b1036cac77e2ff96560f0cfd04380d9024bf2",
+  "previous_sha256": "c5206f0a2364bb0263ccd1109d227808291e774473be4e4a8c6d88edca66640f",
+  "previous_report": "audit/campus_photo_review/revisions/135/c5206f0a2364/README.md",
+  "author": "Codex (solo)",
+  "date": "2026-12-14",
+  "capture_dates": "Unknown unless indicated by the publisher",
+  "status": "official"
+}

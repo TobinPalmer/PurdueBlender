@@ -23,3 +23,13 @@ done
 ```
 
 The Union south entrance and WALC east entrance each have four hinged leaves. The test samples the base mesh against nearby static meshes and the other leaves every two degrees through 80°, then casts three threshold rays per leaf in both end states. It does not simulate a player capsule, evaluated bevels or clearance beyond the immediate doorway.
+
+## Basketball
+
+The CoRec has 16 `basketball_hoop` nodes. For the `score` action, the origin marks the rim center. Detect a downward crossing of the rim plane inside the opening and debounce until the ball exits. Allow for ball radius. The inner rim radius is about 0.229 m. Use segmented colliders around the ring and exclude the cord net from rigid collision. A convex hull around the entire object would close the opening. Scoring logic is up to the game.
+
+Run this geometry check with Blender. It samples 32 directions per rim and downward paths through the center, 6 cm and 12 cm radii.
+
+```sh
+blender -b --factory-startup --disable-autoexec modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend --python-exit-code 1 -P scripts/game/check_hoops.py
+```

@@ -23435,9 +23435,25 @@
         "Light_Wellness_L1W",
         "Light_Wellness_L1E",
         "Light_Admin_L2W",
-        "Light_Admin_L2E"
+        "Light_Admin_L2E",
+        "CREC_Hoop_01",
+        "CREC_Hoop_02",
+        "CREC_Hoop_03",
+        "CREC_Hoop_04",
+        "CREC_Hoop_05",
+        "CREC_Hoop_06",
+        "CREC_Hoop_07",
+        "CREC_Hoop_08",
+        "CREC_Hoop_09",
+        "CREC_Hoop_10",
+        "CREC_Hoop_11",
+        "CREC_Hoop_12",
+        "CREC_Hoop_13",
+        "CREC_Hoop_14",
+        "CREC_Hoop_15",
+        "CREC_Hoop_16"
       ],
-      "object_count": 70,
+      "object_count": 86,
       "bounds_world_m": [
         [
           -793.3944091796875,
