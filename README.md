@@ -180,7 +180,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 109 | [FarmHouse Fraternity, Purdue Chapter](modular/buildings/farmhouse_fraternity_purdue_chapter_0b8908b.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/109/668e8fb8ef78/README.md) · official |
 | 110 | [Winifred Parker Hall](modular/buildings/winifred_parker_hall.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/110/def68494bbc0/README.md) · official |
 | 111 | [Lyles-Porter Hall](modular/buildings/lyles_porter_hall.blend) | Tobin | [9.2/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/111/clinic/README.md) · official |
-| 112 | [Sigma Phi Epsilon](modular/buildings/massing_house_301841250_d63b09a.blend) | Tobin | [9.2/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/112/e2455668d3f3/README.md) · official |
+| 112 | [Sigma Phi Epsilon](modular/buildings/massing_house_301841250_d63b09a.blend) | Tobin | [9.2/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/112/commons/README.md) · official |
 | 113 | [Ernest C. Young Hall (YONG)](modular/buildings/young_hall_yong_cae1b95.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/113/04b7fadc53b2/README.md) · official |
 | 114 | [Dauch Alumni Center](modular/buildings/dauch_alumni_center.blend) | Tobin | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/114/8cecb4734283/README.md) · official |
 | 115 | [Philip E. Nelson Hall of Food Science (NLSN)](modular/buildings/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend) | Tobin | [9.0/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/115/f5c25fc51b74/README.md) · official |

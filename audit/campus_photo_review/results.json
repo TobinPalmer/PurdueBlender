@@ -3962,19 +3962,35 @@
   "modular/buildings/massing_house_301841250_d63b09a.blend": {
     "rank": 112,
     "name": "Sigma Phi Epsilon",
-    "asset_sha256": "e2455668d3f3e44882bfe12c0eb7f79023f7da98bc494ed88703365c48b9f0bf",
+    "asset_sha256": "60e52f32da4a56a9128ee8d74655214eeb90aafba97a19808624b14ebb108e50",
     "exterior": 9.2,
-    "interior": 8.8,
+    "interior": 8.9,
     "status": "official",
-    "finding": "The chapter photograph DSC03186 shows clipped gables over four attic lights on each side of the recessed balcony. The revision replaces both hip roofs and their old tile courses. The window divisions and clipped hedge strengthen the Waldron view. The flag positions and exact gable pitch differ from the photograph. DSC03151 and DSC03156 show the piano, pendant lights between dark beams, sconces, wood fireplace and curved door heads. These details now read from both ends of the Great Hall. The room still has a lighter rug and less paneling than the photos. The modeled sunroom and study have simpler furniture than the gallery. The gallery also documents a recreation room, laundry and renovated bathrooms. Their layout and the elevator route are not established in the model. Upper sleeping rooms remain representative.",
+    "finding": "The gallery’s floating cream vanities, individual mirrors, accent tile and operable shower pair improve the washrooms. Laundry, recreation and elevator circulation remain unresolved.",
     "previous": "[9.22/10 ext · 9.06/10 int (solo)](audit/grade9/112.md)",
     "views": [
-      "audit/campus_photo_review/revisions/112/e2455668d3f3/views_1.jpg",
-      "audit/campus_photo_review/revisions/112/e2455668d3f3/views_2.jpg",
-      "audit/campus_photo_review/revisions/112/e2455668d3f3/views_3.jpg",
-      "audit/campus_photo_review/revisions/112/e2455668d3f3/views_4.jpg",
-      "audit/campus_photo_review/revisions/112/e2455668d3f3/views_5.jpg",
-      "audit/campus_photo_review/revisions/112/e2455668d3f3/section.jpg"
+      "audit/campus_photo_review/revisions/112/commons/east_alley.jpg",
+      "audit/campus_photo_review/revisions/112/commons/ext_01_nw_hero_waldron_stadium.jpg",
+      "audit/campus_photo_review/revisions/112/commons/ext_02_west_entry_portico_closeup.jpg",
+      "audit/campus_photo_review/revisions/112/commons/ext_03_west_waldron_elev.jpg",
+      "audit/campus_photo_review/revisions/112/commons/ext_09_aerial_nw.jpg",
+      "audit/campus_photo_review/revisions/112/commons/ext_10_top_ortho.jpg",
+      "audit/campus_photo_review/revisions/112/commons/in_bath.jpg",
+      "audit/campus_photo_review/revisions/112/commons/in_fireplace_reverse.jpg",
+      "audit/campus_photo_review/revisions/112/commons/in_int_01_grand_foyer_stair.jpg",
+      "audit/campus_photo_review/revisions/112/commons/in_int_02_great_hall_fireplace_piano.jpg",
+      "audit/campus_photo_review/revisions/112/commons/in_int_03_north_sunroom.jpg",
+      "audit/campus_photo_review/revisions/112/commons/in_int_04_formal_dining_hall.jpg",
+      "audit/campus_photo_review/revisions/112/commons/in_int_05_commercial_kitchen.jpg",
+      "audit/campus_photo_review/revisions/112/commons/in_int_06_study_library.jpg",
+      "audit/campus_photo_review/revisions/112/commons/in_int_07_restroom_l1_ada.jpg",
+      "audit/campus_photo_review/revisions/112/commons/in_int_08_l2_stair_gallery.jpg",
+      "audit/campus_photo_review/revisions/112/commons/in_int_09_l2_brothers_suite.jpg",
+      "audit/campus_photo_review/revisions/112/commons/in_open.jpg",
+      "audit/campus_photo_review/revisions/112/commons/in_piano_toward_fireplace.jpg",
+      "audit/campus_photo_review/revisions/112/commons/in_vanity.jpg",
+      "audit/campus_photo_review/revisions/112/commons/section.jpg",
+      "audit/campus_photo_review/revisions/112/commons/west_gables.jpg"
     ],
     "references": [
       "audit/massing_house_301841250_d63b09a/second_pass/sources/gsv_03_west_waldron_entry_2019-08_wide.jpg",
@@ -4003,7 +4019,7 @@
       "https://purdue.sigep.org/wp-content/uploads/sites/207/nggallery/690-waldron/DSC03337.JPG",
       "https://purdue.sigep.org/wp-content/uploads/sites/207/nggallery/690-waldron/DSC03341.JPG"
     ],
-    "report": "audit/campus_photo_review/revisions/112/e2455668d3f3/README.md"
+    "report": "audit/campus_photo_review/revisions/112/commons/README.md"
   },
   "modular/buildings/young_hall_yong_cae1b95.blend": {
     "rank": 113,

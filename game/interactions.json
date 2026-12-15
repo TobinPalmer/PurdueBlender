@@ -9701,7 +9701,7 @@
       ]
     },
     "modular/buildings/massing_house_301841250_d63b09a.blend": {
-      "sha256": "e2455668d3f3e44882bfe12c0eb7f79023f7da98bc494ed88703365c48b9f0bf",
+      "sha256": "60e52f32da4a56a9128ee8d74655214eeb90aafba97a19808624b14ebb108e50",
       "objects": [
         {
           "object": "Ext_Entry_DoorN",
@@ -9738,6 +9738,48 @@
             2.592
           ],
           "candidate": "door_assembly"
+        },
+        {
+          "object": "Restroom_L2_Shower 1 door",
+          "bounds": [
+            -321.086,
+            377.094,
+            4.328,
+            -320.97,
+            377.9435,
+            5.968
+          ],
+          "id": "sigep/l2/shower/1/door",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -321.02802,
+            377.108,
+            4.08
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        },
+        {
+          "object": "Restroom_L2_Shower 2 door",
+          "bounds": [
+            -321.086,
+            378.254,
+            4.328,
+            -320.97,
+            379.1035,
+            5.968
+          ],
+          "id": "sigep/l2/shower/2/door",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -321.02802,
+            378.26801,
+            4.08
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
         }
       ]
     },
