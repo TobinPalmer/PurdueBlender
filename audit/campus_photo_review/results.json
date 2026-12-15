@@ -1042,21 +1042,27 @@
   "modular/buildings/massing_yue_kong_pao_hall_a3cb766.blend": {
     "rank": 40,
     "name": "Yue-Kong Pao Hall",
-    "asset_sha256": "f0eb3f2c571be7f0f473738339fb4a75eeeb794501aef29af84ee506b8ca17ee",
-    "exterior": 8.9,
-    "interior": 8.6,
+    "asset_sha256": "bc97ebbaa8c7953bcfa9e58b2d05e964c56bb47d503069db741a6e0864a30b40",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Tall glazed bays and gallery plinths are legible. Court paving and display graphics need a closer check.",
+    "finding": "The south court previously ended at blank ground. The arrival and low views now show warm rectangular pavers divided into panels with light bands, plus seven pale benches against the long glazed facade. The two entry bays remain free of benches. The oblique, roof and reverse views check the fly tower, service wings and parapets. The two theaters retain their red seating, lighting grids and contrasting stage volumes. A separate geometry check located 287 Hansen and 120 Mallett seat pans with backrests and open space overhead. The Rueff close-up resolves six original ink and gold compositions, label lines and contrasting borders. Four freestanding sculptures and the six prints have inspect IDs. Checked the concourse, lobby, dance studio and gallery approaches on reopen. The abstract work interprets the gallery format. The current exhibition, exact court extent, brick color variation, landscape and basement finishes remain uncertain. The seating points are local surface targets, not surveyed seat numbers or verified player paths.",
     "previous": "[9.36/10 ext · 9.02/10 int (solo)](audit/grade9/40.md) · [Earlier review](audit/massing_yue_kong_pao_hall_a3cb766/second_pass/review_r04/result.json)",
     "views": [
-      "audit/grade9/40.jpg"
+      "audit/campus_photo_review/revisions/40/bc97ebbaa8c7/views.jpg",
+      "audit/campus_photo_review/revisions/40/bc97ebbaa8c7/section.jpg"
     ],
     "references": [
       "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/lps_2006_west_bays_oblique.jpg",
       "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/commons_entry_soffit_brick_2016.jpg",
       "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/frp_west_elevation_portfolio.jpg",
-      "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/int_stage_door_and_l2_labs_p09_p11.jpg"
-    ]
+      "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/int_stage_door_and_l2_labs_p09_p11.jpg",
+      "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p1_purdue_south_plaza_2015.jpg",
+      "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/lps_2006_south_plaza_unobstructed.jpg",
+      "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/int_rueff_galleries_photos.jpg",
+      "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/int_hansen_auditorium_from_stage_p18.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/40/bc97ebbaa8c7/README.md"
   },
   "modular/buildings/marriot_hall_7cd3eb5.blend": {
     "rank": 41,

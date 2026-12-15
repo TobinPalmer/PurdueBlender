@@ -1,0 +1,60 @@
+{
+  "outside": [
+    2.75,
+    2.35,
+    1.85,
+    1.25,
+    0.9
+  ],
+  "inside": [
+    2.75,
+    2.35,
+    1.8,
+    1.3,
+    0.9
+  ],
+  "exterior": 9.1,
+  "interior": 9.1,
+  "limits": "The abstract work interprets the gallery format. The current exhibition, exact court extent, brick color variation, landscape and basement finishes remain uncertain. The seating points are local surface targets, not surveyed seat numbers or verified player paths.",
+  "photos": [
+    [
+      "Purdue · plaza approach",
+      "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p1_purdue_south_plaza_2015.jpg"
+    ],
+    [
+      "South plaza and benches",
+      "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/lps_2006_south_plaza_unobstructed.jpg"
+    ],
+    [
+      "Rueff galleries · wall art and plinths",
+      "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/int_rueff_galleries_photos.jpg"
+    ],
+    [
+      "Hansen auditorium from stage",
+      "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/int_hansen_auditorium_from_stage_p18.jpg"
+    ]
+  ],
+  "new_objects": [
+    "YKPAO_South_Court",
+    "YKPAO_Court_Bench_01",
+    "YKPAO_Court_Bench_02",
+    "YKPAO_Court_Bench_03",
+    "YKPAO_Court_Bench_04",
+    "YKPAO_Court_Bench_05",
+    "YKPAO_Court_Bench_06",
+    "YKPAO_Court_Bench_07",
+    "YKPAO_Rueff_Study_1",
+    "YKPAO_Rueff_Study_2",
+    "YKPAO_Rueff_Study_3",
+    "YKPAO_Rueff_Study_4",
+    "YKPAO_Rueff_Study_5",
+    "YKPAO_Rueff_Study_6"
+  ],
+  "asset_sha256": "bc97ebbaa8c7953bcfa9e58b2d05e964c56bb47d503069db741a6e0864a30b40",
+  "previous_sha256": "f0eb3f2c571be7f0f473738339fb4a75eeeb794501aef29af84ee506b8ca17ee",
+  "previous_report": "audit/campus_photo_review/README.md#rank-40",
+  "author": "Codex (solo)",
+  "date": "2026-12-14",
+  "capture_dates": "Unknown unless indicated by the publisher",
+  "status": "official"
+}

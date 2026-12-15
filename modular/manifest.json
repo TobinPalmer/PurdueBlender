@@ -142189,9 +142189,23 @@
         "Lobby pendant.001",
         "Lobby pendant stem.001",
         "Lobby pendant.002",
-        "Lobby pendant stem.002"
+        "Lobby pendant stem.002",
+        "YKPAO_South_Court",
+        "YKPAO_Court_Bench_01",
+        "YKPAO_Court_Bench_02",
+        "YKPAO_Court_Bench_03",
+        "YKPAO_Court_Bench_04",
+        "YKPAO_Court_Bench_05",
+        "YKPAO_Court_Bench_06",
+        "YKPAO_Court_Bench_07",
+        "YKPAO_Rueff_Study_1",
+        "YKPAO_Rueff_Study_2",
+        "YKPAO_Rueff_Study_3",
+        "YKPAO_Rueff_Study_4",
+        "YKPAO_Rueff_Study_5",
+        "YKPAO_Rueff_Study_6"
       ],
-      "object_count": 363,
+      "object_count": 377,
       "bounds_world_m": [
         [
           13.071480751037598,
@@ -142236,7 +142250,7 @@
           16.0
         ]
       ],
-      "asset_sha256": "b7b9c7be7abad3ad2c25588b299330ff721d81bcb47ced1ed2aa6c7d6e04378d",
+      "asset_sha256": "bc97ebbaa8c7953bcfa9e58b2d05e964c56bb47d503069db741a6e0864a30b40",
       "independent_grade_score": 8.0,
       "independent_grade_file": "../audit/yue_kong_pao_hall/independent_grade_r1.md",
       "evidence_file": "../audit/yue_kong_pao_hall/independent_grade_r1_reopen.json"

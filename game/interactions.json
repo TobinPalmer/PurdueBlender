@@ -9597,8 +9597,332 @@
       ]
     },
     "modular/buildings/massing_yue_kong_pao_hall_a3cb766.blend": {
-      "sha256": "f0eb3f2c571be7f0f473738339fb4a75eeeb794501aef29af84ee506b8ca17ee",
-      "objects": []
+      "sha256": "bc97ebbaa8c7953bcfa9e58b2d05e964c56bb47d503069db741a6e0864a30b40",
+      "objects": [
+        {
+          "object": "Refinement Rueff and movement studios Helical study Brushed brass",
+          "bounds": [
+            50.9756,
+            -556.8353,
+            1.1075,
+            51.3825,
+            -556.5426,
+            1.8085
+          ],
+          "id": "pao_hall/rueff/sculpture_1",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "object": "Refinement Rueff and movement studios Helical study Deep teal",
+          "bounds": [
+            53.4477,
+            -555.1948,
+            1.1075,
+            53.8285,
+            -554.83,
+            1.8085
+          ],
+          "id": "pao_hall/rueff/sculpture_2",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "object": "Refinement Rueff and movement studios Helical study Oak",
+          "bounds": [
+            67.5728,
+            -556.3885,
+            1.1075,
+            67.8394,
+            -555.9839,
+            1.8085
+          ],
+          "id": "pao_hall/rueff/sculpture_3",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "object": "Refinement Rueff and movement studios Helical study Vitreous coral",
+          "bounds": [
+            64.1824,
+            -558.1735,
+            1.1075,
+            64.5031,
+            -557.77,
+            1.8085
+          ],
+          "id": "pao_hall/rueff/sculpture_4",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "object": "YKPAO_Court_Bench_01",
+          "bounds": [
+            49.1298,
+            -568.6712,
+            0.009,
+            51.7244,
+            -568.0887,
+            0.483
+          ],
+          "id": "pao_hall/court/bench_1",
+          "role": "bench",
+          "action": "sit",
+          "pivot": [
+            50.42712,
+            -568.38,
+            0.483
+          ]
+        },
+        {
+          "object": "YKPAO_Court_Bench_02",
+          "bounds": [
+            52.218,
+            -568.7773,
+            0.009,
+            54.8126,
+            -568.1949,
+            0.483
+          ],
+          "id": "pao_hall/court/bench_2",
+          "role": "bench",
+          "action": "sit",
+          "pivot": [
+            53.5153,
+            -568.48608,
+            0.483
+          ]
+        },
+        {
+          "object": "YKPAO_Court_Bench_03",
+          "bounds": [
+            55.3062,
+            -568.8835,
+            0.009,
+            57.9008,
+            -568.301,
+            0.483
+          ],
+          "id": "pao_hall/court/bench_3",
+          "role": "bench",
+          "action": "sit",
+          "pivot": [
+            56.60347,
+            -568.59222,
+            0.483
+          ]
+        },
+        {
+          "object": "YKPAO_Court_Bench_04",
+          "bounds": [
+            58.3944,
+            -568.9896,
+            0.009,
+            60.9889,
+            -568.4071,
+            0.483
+          ],
+          "id": "pao_hall/court/bench_4",
+          "role": "bench",
+          "action": "sit",
+          "pivot": [
+            59.69165,
+            -568.69836,
+            0.483
+          ]
+        },
+        {
+          "object": "YKPAO_Court_Bench_05",
+          "bounds": [
+            61.4825,
+            -569.0957,
+            0.009,
+            64.0771,
+            -568.5132,
+            0.483
+          ],
+          "id": "pao_hall/court/bench_5",
+          "role": "bench",
+          "action": "sit",
+          "pivot": [
+            62.77983,
+            -568.80444,
+            0.483
+          ]
+        },
+        {
+          "object": "YKPAO_Court_Bench_06",
+          "bounds": [
+            64.5707,
+            -569.2018,
+            0.009,
+            67.1653,
+            -568.6193,
+            0.483
+          ],
+          "id": "pao_hall/court/bench_6",
+          "role": "bench",
+          "action": "sit",
+          "pivot": [
+            65.868,
+            -568.91058,
+            0.483
+          ]
+        },
+        {
+          "object": "YKPAO_Court_Bench_07",
+          "bounds": [
+            67.6589,
+            -569.3079,
+            0.009,
+            70.2535,
+            -568.7255,
+            0.483
+          ],
+          "id": "pao_hall/court/bench_7",
+          "role": "bench",
+          "action": "sit",
+          "pivot": [
+            68.95618,
+            -569.01666,
+            0.483
+          ]
+        },
+        {
+          "object": "YKPAO_Rueff_Study_1",
+          "bounds": [
+            50.2171,
+            -552.8436,
+            1.386,
+            51.1291,
+            -552.7981,
+            2.362
+          ],
+          "id": "pao_hall/rueff/study_1",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            50.59158,
+            -552.81946,
+            1.935
+          ]
+        },
+        {
+          "object": "YKPAO_Rueff_Study_2",
+          "bounds": [
+            51.7862,
+            -552.8964,
+            1.386,
+            52.6982,
+            -552.8521,
+            2.362
+          ],
+          "id": "pao_hall/rueff/study_2",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            52.16066,
+            -552.87341,
+            1.935
+          ]
+        },
+        {
+          "object": "YKPAO_Rueff_Study_3",
+          "bounds": [
+            53.4852,
+            -552.9578,
+            1.386,
+            54.3971,
+            -552.9104,
+            2.362
+          ],
+          "id": "pao_hall/rueff/study_3",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            53.85965,
+            -552.93176,
+            1.935
+          ]
+        },
+        {
+          "object": "YKPAO_Rueff_Study_4",
+          "bounds": [
+            63.6792,
+            -553.3087,
+            1.386,
+            64.5911,
+            -553.2607,
+            2.362
+          ],
+          "id": "pao_hall/rueff/study_4",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            64.05363,
+            -553.28204,
+            1.935
+          ]
+        },
+        {
+          "object": "YKPAO_Rueff_Study_5",
+          "bounds": [
+            65.2783,
+            -553.363,
+            1.386,
+            66.1902,
+            -553.3156,
+            2.362
+          ],
+          "id": "pao_hall/rueff/study_5",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            65.65269,
+            -553.33698,
+            1.935
+          ]
+        },
+        {
+          "object": "YKPAO_Rueff_Study_6",
+          "bounds": [
+            67.407,
+            -553.4353,
+            1.386,
+            68.3189,
+            -553.3888,
+            2.362
+          ],
+          "id": "pao_hall/rueff/study_6",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            67.78143,
+            -553.41016,
+            1.935
+          ]
+        }
+      ]
     },
     "modular/buildings/materials_science_and_electrical_engineering_msee.blend": {
       "sha256": "d37ef6b8003d8376454c68131eb2bf3266daf988bae9e5cd0113fe1c7459b2e0",
