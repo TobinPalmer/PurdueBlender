@@ -4247,21 +4247,46 @@
   "modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend": {
     "rank": 120,
     "name": "Life Science Ranges Greenhouse & Service Building (LSR)",
-    "asset_sha256": "437a354c1a08e16e8073b2101d5657dcdd1f4fa600024a4d3423a5e721543d59",
+    "asset_sha256": "d8b4219c2fc4ed771e2c2ded11f60d11eab33a65e451f917635708f9c32de12f",
     "exterior": 9.1,
-    "interior": 8.5,
+    "interior": 8.8,
     "status": "official",
-    "finding": "Repeated glass ridges and growing benches read well. Plant density and services appear reduced.",
+    "finding": "The carrier and overhead fixture profiles agree with Purdue’s opening photographs. Lower foliage fills out the classic benches, while the return loop and cooling enclosures remain incomplete.",
     "previous": "[9.29/10 ext · 9.14/10 int (solo)](audit/grade9/120.md)",
     "views": [
-      "audit/grade9/120.jpg"
+      "audit/campus_photo_review/revisions/120/ranges/ext_01.jpg",
+      "audit/campus_photo_review/revisions/120/ranges/ext_02.jpg",
+      "audit/campus_photo_review/revisions/120/ranges/ext_04.jpg",
+      "audit/campus_photo_review/revisions/120/ranges/ext_05.jpg",
+      "audit/campus_photo_review/revisions/120/ranges/ext_06.jpg",
+      "audit/campus_photo_review/revisions/120/ranges/ext_07.jpg",
+      "audit/campus_photo_review/revisions/120/ranges/ext_13.jpg",
+      "audit/campus_photo_review/revisions/120/ranges/in_03.jpg",
+      "audit/campus_photo_review/revisions/120/ranges/in_08.jpg",
+      "audit/campus_photo_review/revisions/120/ranges/in_09.jpg",
+      "audit/campus_photo_review/revisions/120/ranges/in_10.jpg",
+      "audit/campus_photo_review/revisions/120/ranges/in_11.jpg",
+      "audit/campus_photo_review/revisions/120/ranges/in_12.jpg",
+      "audit/campus_photo_review/revisions/120/ranges/in_14.jpg",
+      "audit/campus_photo_review/revisions/120/ranges/in_high_bay.jpg",
+      "audit/campus_photo_review/revisions/120/ranges/in_holders.jpg",
+      "audit/campus_photo_review/revisions/120/ranges/in_leaves.jpg",
+      "audit/campus_photo_review/revisions/120/ranges/in_overhead.jpg",
+      "audit/campus_photo_review/revisions/120/ranges/section.jpg"
     ],
     "references": [
       "audit/massing_life_science_ranges_greenhouse_and_service_building_c96231f/second_pass/sources/s06_purdue_2026_phenotyping_interior_and_glazing_sheet.jpg",
       "audit/massing_life_science_ranges_greenhouse_and_service_building_c96231f/second_pass/sources/s05_purdue_2026_west_phenotyping_and_service_sign.jpg",
       "audit/massing_life_science_ranges_greenhouse_and_service_building_c96231f/second_pass/sources/s10_erdy_mchenry_2022_study_and_russell_service_context.jpg",
-      "audit/massing_life_science_ranges_greenhouse_and_service_building_c96231f/second_pass/sources/s11_purdue_alumnus_greenhouse_day_and_dusk_glow.jpg"
-    ]
+      "audit/massing_life_science_ranges_greenhouse_and_service_building_c96231f/second_pass/sources/s11_purdue_alumnus_greenhouse_day_and_dusk_glow.jpg",
+      "https://ag.purdue.edu/department/btny/lilly-greenhouse/_media/greenhouse-aerial.jpg",
+      "https://ag.purdue.edu/news/2026/04/_media/new-lilly-greenhouses-social-photo.jpg",
+      "https://ag.purdue.edu/news/2026/04/purdue-institute-for-plant-sciences-opens-new-high-tech-greenhouses.html",
+      "https://ag.purdue.edu/news/2026/04/_media/new-lilly-greenhouses-conveyor-belt.jpg",
+      "https://ag.purdue.edu/news/2026/04/_media/new-lilly-greenhouses-humidifer.jpg",
+      "https://ag.purdue.edu/news/2026/04/_media/new-lilly-greenhouses-air-conditioner.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/120/ranges/README.md"
   },
   "modular/buildings/fuse_39cf4b5.blend": {
     "rank": 121,

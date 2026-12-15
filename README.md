@@ -188,7 +188,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 117 | [Sigma Kappa](modular/buildings/house_301840869_1b80ace.blend) | Tobin | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/117/chapter/README.md) · official |
 | 118 | [Delta Chi](modular/buildings/delta_chi.blend) | Tobin | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/118/937f48c473ef/README.md) · official |
 | 119 | [Wiley Dining Court (WDCT)](modular/buildings/wiley_dining_court_wdct_8a6c669.blend) | Tobin | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/119/f789a03214a2/README.md) · official |
-| 120 | [Life Science Ranges Greenhouse & Service Building (LSR)](modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend) | Tobin | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-120) · official |
+| 120 | [Life Science Ranges Greenhouse & Service Building (LSR)](modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend) | Tobin | [9.1/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/120/ranges/README.md) · official |
 | 121 | [FUSE](modular/buildings/fuse_39cf4b5.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/121/8fef16334f6e/README.md) · official |
 | 122 | [Cary Quadrangle West (CQW)](modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/122/dd6bd45e7e45/README.md) · official |
 | 123 | [Wiley Hall](modular/buildings/wiley_hall.blend) | Tobin | [9.7/10 ext · 9.2/10 int](audit/campus_photo_review/README.md#rank-123) · official |
