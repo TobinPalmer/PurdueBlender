@@ -312,7 +312,7 @@
   ],
   "cycles_samples": 5,
   "fill_w": 55,
-  "interior_exposure": 0.2,
+  "interior_exposure": -1.05,
   "exterior_exposure": -0.35,
   "sun_w": 3
 }
