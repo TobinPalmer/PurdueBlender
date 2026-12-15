@@ -2,9 +2,9 @@
 
 The Purdue West Lafayette campus map tracks **240** buildings, including fraternity, sorority, cooperative, and Evans Scholars houses. Open the campus scene in [`purdue_campus_master.blend`](purdue_campus_master.blend) (Blender 5.3; [latest master verification](modular/verification.json) · [sync audit](audit/master_above_9/README.md)). Individual building `.blend` libraries and builders live in [`modular/buildings/`](modular/buildings/), historical and curated exterior + interior galleries live in [`finished_buildings/`](finished_buildings/README.md), and full modeling/review rules live in [`AGENT.md`](AGENT.md).
 
-**Official goal — every building must score above 9/10 for both exterior and interior.** A 9.0 on either side falls short. The [photographic review method](METHODOLOGY.md) governs official grading. Start with the [lowest current grades](audit/campus_photo_review/README.md) or [look up a building](#second-pass-exterior-ranking).
+**Official goal — every building must score above 9/10 for both exterior and interior.** A 9.0 on either side falls short. The [photographic review method](METHODOLOGY.md) governs official grading. See the [building scores](#second-pass-exterior-ranking) and [photo audit](audit/campus_photo_review/README.md).
 
-[Game interaction index](game/README.md) · Authored door pivots, inspection and chime targets, candidate objects, and glTF export checks across the building libraries.
+[Game interaction index](game/README.md) · Door pivots, assigned seats, basketball hoops, registers, directories, exhibits and glTF export checks. Candidate objects still need visual review.
 
 ## Kyle’s new building libraries
 
@@ -28,8 +28,11 @@ The overlap column measures how much of the modeled floor slab and GIS footprint
 ## Quick-Start Prompts
 
 ### Continue building upgrades above 9/10
+
+[Review order](scripts/building_priority.py) prioritizes recognizable landmarks and shared destinations, followed by specialist spaces, residences and support facilities. This is a judgment about campus visibility and use. The command reads both building tables, skips entries above 9 on both sides and includes incomplete libraries. It prints exterior first and interior second.
+
 ```text
-Pull origin/master and read AGENT.md and METHODOLOGY.md. Start with the assigned building with the lowest individual score. Compare the saved library with additional real photographs, fix documented differences, and grade the exact saved file under the official method. Both scores must exceed 9/10. Publish the evidence, update audit/campus_photo_review/results.json and run python3 scripts/update_readme_10_of_10.py. Commit and push each substantive checkpoint to origin/master. Only Tobin may edit the campus master or its alignment.
+Pull origin/master and read AGENT.md and METHODOLOGY.md. Run python3 scripts/building_priority.py and work in the displayed order. Compare the saved library with additional real photographs, fix documented differences, and grade the exact saved file under the official method. Both scores must exceed 9/10. Publish the evidence, update audit/campus_photo_review/results.json and run python3 scripts/update_readme_10_of_10.py. Commit and push each substantive checkpoint to origin/master. Only Tobin may edit the campus master or its alignment.
 ```
 
 ### Continue Master Blend Position & Alignment Verification (Tobin Only)
