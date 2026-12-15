@@ -226,6 +226,8 @@ Engineering now has curved limestone wings, recessed joints, relief tiles and a 
 <a id="neil"></a>
 ### Neil Armstrong · 8.95/10
 
+The later [entrance review](../../audit/campus_photo_review/revisions/18/0981b3ac7934/README.md) rotated the complete bench group to face the plaza. The isolated sculpture views and the recorded master bounds predate that change. The casting geometry and artwork grade are unchanged.
+
 [Current views](../../finished_site/regrade_2026_12_14/detail_pass/Neil.jpg) · [Earlier views](../../finished_site/regrade_2026_12_14/Neil.jpg) · [Saved library](../../modular/buildings/neil_armstrong_hall.blend)
 
 The turned head, swept hair, jacket, raised seams, bent knee, worn bronze and layered books now read clearly across the three views. The hands remain more symmetrical than in the photograph. The jaw and brow are angular.

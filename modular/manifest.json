@@ -145142,9 +145142,10 @@
         "ARMS_SP_Int_Finish_blind",
         "ARMS_SP_Int_Finish_whitepanel",
         "ARMS_SP_Name_Letters",
-        "ARMS_SP_Name_Letters_SW"
+        "ARMS_SP_Name_Letters_SW",
+        "ARMS_Entrance_Transoms"
       ],
-      "object_count": 1672,
+      "object_count": 1673,
       "bounds_world_m": [
         [
           -189.9735565185547,
@@ -145210,7 +145211,7 @@
       "local_coordinates": true,
       "independent_grade_file": "../audit/neil_armstrong_hall_refine/INDEPENDENT_REVIEW_R12_9.md",
       "evidence_file": "audit/neil_armstrong_hall_refine/validation_r12_9.json",
-      "asset_sha256": "49c453e99d7362c006b61d4178aa309722cdaaaddc2fabea49682e1040d31771"
+      "asset_sha256": "0981b3ac7934697b5b3d4178512548b1f68b35e5f93def3ce3e2d88475d5974f"
     },
     {
       "id": "owen_hall",

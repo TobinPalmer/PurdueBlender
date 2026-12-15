@@ -308,7 +308,7 @@
     },
     "Neil": {
       "file": "modular/buildings/neil_armstrong_hall.blend",
-      "sha256": "49c453e99d7362c006b61d4178aa309722cdaaaddc2fabea49682e1040d31771",
+      "sha256": "0981b3ac7934697b5b3d4178512548b1f68b35e5f93def3ce3e2d88475d5974f",
       "score": 8.95,
       "finding": "The turned head, swept hair, jacket, raised seams, bent knee, worn bronze and layered books now read clearly across the three views. The hands remain more symmetrical than in the photograph. The jaw and brow are angular.",
       "previous_sha256": "bf6a94d78b4a1e0ce001bbd8c55e990d8d4d90a82fd95bd7423e721dd0abf326",
@@ -316,7 +316,9 @@
         "score": 8.5,
         "sha256": "38fc18db1b73f7e27cf4c9a5eb7e7dbc60f75462975c7c98f4185a2e24bfdcb6",
         "commit": "a13fa457"
-      }
+      },
+      "artwork_review_sha256": "49c453e99d7362c006b61d4178aa309722cdaaaddc2fabea49682e1040d31771",
+      "placement_review": "audit/campus_photo_review/revisions/18/0981b3ac7934/README.md"
     },
     "Mary": {
       "file": "modular/buildings/st_thomas_aquinas_5535390.blend",

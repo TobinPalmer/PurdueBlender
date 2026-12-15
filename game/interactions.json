@@ -2814,8 +2814,27 @@
       ]
     },
     "modular/buildings/neil_armstrong_hall.blend": {
-      "sha256": "49c453e99d7362c006b61d4178aa309722cdaaaddc2fabea49682e1040d31771",
+      "sha256": "0981b3ac7934697b5b3d4178512548b1f68b35e5f93def3ce3e2d88475d5974f",
       "objects": [
+        {
+          "object": "ARMS_Apollo_Command_Module",
+          "bounds": [
+            -37.42,
+            -7.72,
+            7.8,
+            -33.58,
+            -3.88,
+            10.78
+          ],
+          "id": "neil_armstrong_hall/apollo",
+          "role": "exhibit",
+          "action": "inspect",
+          "pivot": [
+            -35.5,
+            -5.79999,
+            9.3
+          ]
+        },
         {
           "object": "ARMS_Display_GoldPlaque_0",
           "bounds": [
@@ -2863,6 +2882,44 @@
             0.814
           ],
           "candidate": "exhibit"
+        },
+        {
+          "object": "ARMS_SP_Name_Letters",
+          "bounds": [
+            -80.5932,
+            -2.0796,
+            1.9942,
+            -74.4563,
+            3.21,
+            2.2922
+          ],
+          "id": "neil_armstrong_hall/nameplate",
+          "role": "sign",
+          "action": "inspect",
+          "pivot": [
+            -77.52361,
+            0.5662,
+            2.0
+          ]
+        },
+        {
+          "object": "ARMS_Statue_Neil_Torso",
+          "bounds": [
+            -73.4046,
+            10.4842,
+            0.6223,
+            -72.4021,
+            11.4427,
+            1.49
+          ],
+          "id": "neil_armstrong_hall/armstrong",
+          "role": "statue",
+          "action": "inspect",
+          "pivot": [
+            -72.83119,
+            10.87958,
+            0.95
+          ]
         }
       ]
     },
