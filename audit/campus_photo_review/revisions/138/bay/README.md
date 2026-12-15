@@ -1,0 +1,12 @@
+# 138 · Ray W. Herrick Laboratories
+
+Codex · solo official review · 2026-12-15 · Blender 5.3.1  
+SHA-256 `e29e8ca980c7576ecd24b13b0f39f611830a1cac1d4b05e9abd98e79b9996895`
+
+[Flad’s photographs, p. 9](https://www.flad.com/content/epubs/wisconsin_lookbook.pdf#page=9) and [the paired high-bay views](../../../../ray_w_herrick_laboratories/second_pass/sources/s09_flad_highbay_east_west_bifold_curtainwalls.jpg) show a continuous view through the bay under raised glazed leaves. In the previous file the door rails covered uninterrupted glass and full-height posts. Both openings now have paired framed panels in a raised pose with local pivots. They are static. A linked swing action would not reproduce the folding movement.
+
+**Exterior 9.1** · openings 2.8/3 · entrance 2.3/2.5 · massing 1.9/2 · finishes 1.3/1.5 · consistency 0.8/1. The [east](bay.jpg) and [west](west_door.jpg) views now show clear spans and projecting glass. The [corner](corner.jpg) retains the elevated screened box and roof glazing seen in [Purdue’s photo](../../../../ray_w_herrick_laboratories/second_pass/sources/s04_purdue_2013_sw_to_se_hero_mark_simons.jpg). The dark cladding reads flatter, and door hardware and rooftop equipment are simplified. [Entry](entry.jpg) · [Roof](roof.jpg)
+
+**Interior 9.0** · layout 2.8/3 · distinctive spaces 2.3/2.5 · equipment 1.8/2 · finishes 1.3/1.5 · consistency 0.8/1. The [east](in_east.jpg) and [west](in_west.jpg) views match the open center, silver duct and side benches. Added [service runs](in_crane.jpg), collar bands, conduit drops, four [bench inserts](in_bench.jpg) and wheeled chairs. The eastern bench moved 0.8 m clear of the north doorway. Exact utility routes and repeated chairs are inferred. [Lobby](in_lobby.jpg), [lounge](in_lounge.jpg) and [living lab](in_skin.jpg) remain distinct. Compare the warm slatted ceiling and pendants with Flad’s lounge image. Furnishings are less varied and the bay has less exposed structure.
+
+[Sections](section.jpg) · [Inspection](inspection.json) · [Cameras](poses.json). Blender reported one 0.000023 MB allocation on renderer shutdown after saving all views. Clean mesh validation found no repairs. All 14,641 [floor and headroom probes](aisles.json) passed. Across each 5 m test strip the [east](east.json) and [west](west.json) horizontal rays cleared through Z 4.31 m. The highest two rows at Z 4.43 and 4.55 m hit the lower leaves, 102 contacts per end. The finished floor is Z 0.17 m. All four chairs passed Node sit, competing occupant and stand checks.

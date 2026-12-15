@@ -36190,8 +36190,85 @@
       ]
     },
     "modular/buildings/ray_w_herrick_laboratories.blend": {
-      "sha256": "ad06bd364f751862130df3a398a1d810d1068c0360400e8dc3eba4504af3b871",
-      "objects": []
+      "sha256": "e29e8ca980c7576ecd24b13b0f39f611830a1cac1d4b05e9abd98e79b9996895",
+      "objects": [
+        {
+          "object": "Herrick chair-1",
+          "bounds": [
+            -10.0408,
+            -1.2069,
+            0.17,
+            -9.508,
+            -0.6091,
+            1.019
+          ],
+          "id": "herrick-ray/highbay/chair-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -9.8,
+            -0.908,
+            0.68
+          ]
+        },
+        {
+          "object": "Herrick chair-2",
+          "bounds": [
+            -6.0408,
+            -1.2069,
+            0.17,
+            -5.508,
+            -0.6091,
+            1.019
+          ],
+          "id": "herrick-ray/highbay/chair-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -5.8,
+            -0.908,
+            0.68
+          ]
+        },
+        {
+          "object": "Herrick chair-3",
+          "bounds": [
+            1.3592,
+            -1.2069,
+            0.17,
+            1.892,
+            -0.6091,
+            1.019
+          ],
+          "id": "herrick-ray/highbay/chair-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            1.6,
+            -0.908,
+            0.68
+          ]
+        },
+        {
+          "object": "Herrick chair-4",
+          "bounds": [
+            4.5592,
+            -1.2069,
+            0.17,
+            5.092,
+            -0.6091,
+            1.019
+          ],
+          "id": "herrick-ray/highbay/chair-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            4.8,
+            -0.908,
+            0.68
+          ]
+        }
+      ]
     },
     "modular/buildings/redeemer_lutheran_church_2e5ce2f.blend": {
       "sha256": "1e6d602efffcf818c9ae87fa31acad48f14c7a40db8dfa0f26b3b275d2641c97",

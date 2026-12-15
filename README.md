@@ -53,15 +53,15 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 The totals include [Kyle’s eight libraries](#kyles-new-building-libraries). The **232** ranked buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**134 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
+**135 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
 
 | Owner | Buildings | Graded | Both ≥ 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
 | Tobin | 143 | 143 | 85 | 58 |
 | Rossen | 41 | 41 | 27 | 14 |
-| Tobin Mac | 48 | 48 | 18 | 30 |
+| Tobin Mac | 48 | 48 | 19 | 29 |
 | Kyle | 8 | 6 | 4 | 4 |
-| All buildings | 240 | 238 | 134 | 106 |
+| All buildings | 240 | 238 | 135 | 105 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -206,7 +206,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 135 | [France A. Córdova Recreational Sports Center](modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/135/92d3a1ccd5e3/README.md) · official |
 | 136 | [Henni's Hair Shop](modular/buildings/henni_s_hair_shop_57f732b.blend) | Tobin Mac | [8.9/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/136/salon/README.md) · official |
 | 137 | [Maclure Cooperative](modular/buildings/maclure_cooperative.blend) | Tobin | [8.7/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/137/kitchen/README.md) · official |
-| 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Tobin Mac | [9.1/10 ext · 8.7/10 int](audit/campus_photo_review/README.md#rank-138) · official |
+| 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Tobin Mac | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/138/bay/README.md) · official |
 | 139 | [Stewart Cooperative House](modular/buildings/house_1089875810_8c9b95d.blend) | Tobin | [9.2/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/139/be981245f27a/README.md) · official |
 | 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Tobin Mac | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/140/4704559d5ac5/README.md) · official |
 | 141 | [Jimmy John's](modular/buildings/jimmy_john_s_12edba1.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/141/e6fd8ccb12cb/README.md) · official |

@@ -4848,21 +4848,35 @@
   "modular/buildings/ray_w_herrick_laboratories.blend": {
     "rank": 138,
     "name": "Ray W. Herrick Laboratories",
-    "asset_sha256": "ad06bd364f751862130df3a398a1d810d1068c0360400e8dc3eba4504af3b871",
+    "asset_sha256": "e29e8ca980c7576ecd24b13b0f39f611830a1cac1d4b05e9abd98e79b9996895",
     "exterior": 9.1,
-    "interior": 8.7,
+    "interior": 9.0,
     "status": "official",
-    "finding": "Screened corner and roof glazing correspond well. Crane bay and work areas have fewer fittings than the surrounding glazing suggests.",
+    "finding": "Raised folding panels restore the photographed cross-bay sightline. Linked workstations and suspended services match the open central aisle, with some repeated furnishings.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/ray_w_herrick_laboratories/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/ray_w_herrick_laboratories/)",
     "views": [
-      "finished_buildings/ray_w_herrick_laboratories/"
+      "audit/campus_photo_review/revisions/138/bay/bay.jpg",
+      "audit/campus_photo_review/revisions/138/bay/corner.jpg",
+      "audit/campus_photo_review/revisions/138/bay/entry.jpg",
+      "audit/campus_photo_review/revisions/138/bay/in_bench.jpg",
+      "audit/campus_photo_review/revisions/138/bay/in_crane.jpg",
+      "audit/campus_photo_review/revisions/138/bay/in_east.jpg",
+      "audit/campus_photo_review/revisions/138/bay/in_lobby.jpg",
+      "audit/campus_photo_review/revisions/138/bay/in_lounge.jpg",
+      "audit/campus_photo_review/revisions/138/bay/in_skin.jpg",
+      "audit/campus_photo_review/revisions/138/bay/in_west.jpg",
+      "audit/campus_photo_review/revisions/138/bay/roof.jpg",
+      "audit/campus_photo_review/revisions/138/bay/section.jpg",
+      "audit/campus_photo_review/revisions/138/bay/west_door.jpg"
     ],
     "references": [
       "audit/ray_w_herrick_laboratories/second_pass/sources/s04_purdue_2013_sw_to_se_hero_mark_simons.jpg",
       "audit/ray_w_herrick_laboratories/second_pass/sources/s06_purdue_2026_se_street_and_chpb_dusk_comparison.jpg",
       "audit/ray_w_herrick_laboratories/second_pass/sources/s08_herrick_2014_2015_west_entry_and_nw_loading_bay.jpg",
-      "audit/ray_w_herrick_laboratories/second_pass/sources/s10_pepper_and_herrick_living_lab_double_skin_details.jpg"
-    ]
+      "audit/ray_w_herrick_laboratories/second_pass/sources/s10_pepper_and_herrick_living_lab_double_skin_details.jpg",
+      "https://www.flad.com/content/epubs/wisconsin_lookbook.pdf#page=9"
+    ],
+    "report": "audit/campus_photo_review/revisions/138/bay/README.md"
   },
   "modular/buildings/house_1089875810_8c9b95d.blend": {
     "rank": 139,
