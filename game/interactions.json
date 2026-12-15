@@ -12887,8 +12887,513 @@
       ]
     },
     "modular/buildings/lambert_fieldhouse.blend": {
-      "sha256": "fb84b6a90e7ff16211f071eb01e7c310bb45154428fa6cb62bc9c04caed00958",
-      "objects": []
+      "sha256": "f5d989871a532402d21a7f85ba00305db497284914174d923c408ee41baab41e",
+      "objects": [
+        {
+          "object": "Lambert • Spectator east/1/1/1",
+          "bounds": [
+            49.1313,
+            11.9635,
+            0.373,
+            49.3462,
+            12.8663,
+            2.662
+          ],
+          "id": "lambert/spectator/east/1/1/1",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            49.25912,
+            11.96348,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        },
+        {
+          "object": "Lambert • Spectator east/1/1/2",
+          "bounds": [
+            49.1413,
+            12.8896,
+            0.373,
+            49.348,
+            13.7922,
+            2.662
+          ],
+          "id": "lambert/spectator/east/1/1/2",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            49.27872,
+            13.79137,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Lambert • Spectator east/1/2/1",
+          "bounds": [
+            49.1563,
+            14.2933,
+            0.373,
+            49.3712,
+            15.1962,
+            2.662
+          ],
+          "id": "lambert/spectator/east/1/2/1",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            49.2841,
+            14.29334,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        },
+        {
+          "object": "Lambert • Spectator east/1/2/2",
+          "bounds": [
+            49.1662,
+            15.2195,
+            0.373,
+            49.373,
+            16.1221,
+            2.662
+          ],
+          "id": "lambert/spectator/east/1/2/2",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            49.3037,
+            16.12124,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Lambert • Spectator east/2/1/1",
+          "bounds": [
+            49.1892,
+            17.3632,
+            0.373,
+            49.4041,
+            18.266,
+            2.662
+          ],
+          "id": "lambert/spectator/east/2/1/1",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            49.31702,
+            17.36317,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        },
+        {
+          "object": "Lambert • Spectator east/2/1/2",
+          "bounds": [
+            49.1992,
+            18.2893,
+            0.373,
+            49.4059,
+            19.1919,
+            2.662
+          ],
+          "id": "lambert/spectator/east/2/1/2",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            49.33662,
+            19.19106,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Lambert • Spectator east/2/2/1",
+          "bounds": [
+            49.2142,
+            19.693,
+            0.373,
+            49.4291,
+            20.5958,
+            2.662
+          ],
+          "id": "lambert/spectator/east/2/2/1",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            49.34201,
+            19.69303,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        },
+        {
+          "object": "Lambert • Spectator east/2/2/2",
+          "bounds": [
+            49.2241,
+            20.6191,
+            0.373,
+            49.4309,
+            21.5218,
+            2.662
+          ],
+          "id": "lambert/spectator/east/2/2/2",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            49.36161,
+            21.52093,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Lambert • Spectator east/3/1/1",
+          "bounds": [
+            49.2471,
+            22.7629,
+            0.373,
+            49.462,
+            23.6657,
+            2.662
+          ],
+          "id": "lambert/spectator/east/3/1/1",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            49.37493,
+            22.76286,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        },
+        {
+          "object": "Lambert • Spectator east/3/1/2",
+          "bounds": [
+            49.2571,
+            23.689,
+            0.373,
+            49.4638,
+            24.5916,
+            2.662
+          ],
+          "id": "lambert/spectator/east/3/1/2",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            49.39453,
+            24.59075,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Lambert • Spectator east/3/2/1",
+          "bounds": [
+            49.2721,
+            25.0927,
+            0.373,
+            49.487,
+            25.9955,
+            2.662
+          ],
+          "id": "lambert/spectator/east/3/2/1",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            49.39991,
+            25.09272,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        },
+        {
+          "object": "Lambert • Spectator east/3/2/2",
+          "bounds": [
+            49.2821,
+            26.0188,
+            0.373,
+            49.4888,
+            26.9215,
+            2.662
+          ],
+          "id": "lambert/spectator/east/3/2/2",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            49.41951,
+            26.92062,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Lambert • Spectator west/1/1/1",
+          "bounds": [
+            -49.4955,
+            13.4809,
+            0.373,
+            -49.2888,
+            14.3836,
+            2.662
+          ],
+          "id": "lambert/spectator/west/1/1/1",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -49.42628,
+            13.48178,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Lambert • Spectator west/1/1/2",
+          "bounds": [
+            -49.4937,
+            14.4069,
+            0.373,
+            -49.2789,
+            15.3097,
+            2.662
+          ],
+          "id": "lambert/spectator/west/1/1/2",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -49.40667,
+            15.30967,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        },
+        {
+          "object": "Lambert • Spectator west/1/2/1",
+          "bounds": [
+            -49.4705,
+            15.8108,
+            0.373,
+            -49.2638,
+            16.7134,
+            2.662
+          ],
+          "id": "lambert/spectator/west/1/2/1",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -49.40129,
+            15.81164,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Lambert • Spectator west/1/2/2",
+          "bounds": [
+            -49.4688,
+            16.7367,
+            0.373,
+            -49.2539,
+            17.6395,
+            2.662
+          ],
+          "id": "lambert/spectator/west/1/2/2",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -49.38169,
+            17.63954,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        },
+        {
+          "object": "Lambert • Spectator west/2/1/1",
+          "bounds": [
+            -49.4376,
+            18.8806,
+            0.373,
+            -49.2309,
+            19.7833,
+            2.662
+          ],
+          "id": "lambert/spectator/west/2/1/1",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -49.36837,
+            18.88147,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Lambert • Spectator west/2/1/2",
+          "bounds": [
+            -49.4358,
+            19.8065,
+            0.373,
+            -49.221,
+            20.7094,
+            2.662
+          ],
+          "id": "lambert/spectator/west/2/1/2",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -49.34877,
+            20.70936,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        },
+        {
+          "object": "Lambert • Spectator west/2/2/1",
+          "bounds": [
+            -49.4126,
+            21.2105,
+            0.373,
+            -49.2059,
+            22.1131,
+            2.662
+          ],
+          "id": "lambert/spectator/west/2/2/1",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -49.34339,
+            21.21133,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Lambert • Spectator west/2/2/2",
+          "bounds": [
+            -49.4109,
+            22.1364,
+            0.373,
+            -49.196,
+            23.0392,
+            2.662
+          ],
+          "id": "lambert/spectator/west/2/2/2",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -49.32378,
+            23.03923,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        },
+        {
+          "object": "Lambert • Spectator west/3/1/1",
+          "bounds": [
+            -49.3797,
+            24.2803,
+            0.373,
+            -49.173,
+            25.1829,
+            2.662
+          ],
+          "id": "lambert/spectator/west/3/1/1",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -49.31047,
+            24.28116,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Lambert • Spectator west/3/1/2",
+          "bounds": [
+            -49.3779,
+            25.2062,
+            0.373,
+            -49.1631,
+            26.1091,
+            2.662
+          ],
+          "id": "lambert/spectator/west/3/1/2",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -49.29086,
+            26.10905,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        },
+        {
+          "object": "Lambert • Spectator west/3/2/1",
+          "bounds": [
+            -49.3547,
+            26.6102,
+            0.373,
+            -49.148,
+            27.5128,
+            2.662
+          ],
+          "id": "lambert/spectator/west/3/2/1",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -49.28548,
+            26.61102,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Lambert • Spectator west/3/2/2",
+          "bounds": [
+            -49.3529,
+            27.5361,
+            0.373,
+            -49.1381,
+            28.4389,
+            2.662
+          ],
+          "id": "lambert/spectator/west/3/2/2",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -49.26588,
+            28.43892,
+            0.373
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        }
+      ]
     },
     "modular/buildings/lambertus_hall.blend": {
       "sha256": "247ce87bbb7d7f54f3ab6a33d9a8fa78ae4a53cfd9efcea11125eea3a162ed2e",

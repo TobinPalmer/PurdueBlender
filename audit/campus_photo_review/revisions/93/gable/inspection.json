@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "f5d989871a532402d21a7f85ba00305db497284914174d923c408ee41baab41e",
+  "version": "5.3.1",
+  "collection": "Asset_lambert_fieldhouse",
+  "objects": 126,
+  "libraries": 0,
+  "bounds": [
+    [
+      -51.5786,
+      -48.9879,
+      0.0
+    ],
+    [
+      51.5718,
+      47.1876,
+      21.6083
+    ]
+  ],
+  "invalid_meshes": 0
+}
