@@ -1095,21 +1095,41 @@
   "modular/buildings/massing_matthews_hall_mthw_9326885.blend": {
     "rank": 36,
     "name": "Matthews Hall (MTHW)",
-    "asset_sha256": "67fd2b9b661d4c50b9b185e89337727e3334aefc9daf772345b4f379e12b33c2",
+    "asset_sha256": "a21043525c76141077265a7498aab8d5c2c20f6ebe094f69bc89eca8d1bbf9d8",
     "exterior": 9.2,
-    "interior": 8.6,
+    "interior": 8.9,
     "status": "official",
-    "finding": "Limestone entrance frame and brick bays are close. Repeated seats carry most of the auditorium detail.",
+    "finding": "Room 210 retains its charted seating and now has supported, handed writing tablets. The memorial is recognizable, but its proportions, upper rooms and auditorium finishes remain approximate.",
     "previous": "[9.28/10 ext · 9.03/10 int (solo)](audit/grade9/36.md) · [Earlier review](audit/massing_matthews_hall_mthw_9326885/second_pass/review_r02/result.json)",
     "views": [
-      "audit/grade9/36.jpg"
+      "audit/campus_photo_review/revisions/36/auditorium/auditorium.jpg",
+      "audit/campus_photo_review/revisions/36/auditorium/auditorium_reverse.jpg",
+      "audit/campus_photo_review/revisions/36/auditorium/computer_301.jpg",
+      "audit/campus_photo_review/revisions/36/auditorium/east_portal.jpg",
+      "audit/campus_photo_review/revisions/36/auditorium/floor_2.jpg",
+      "audit/campus_photo_review/revisions/36/auditorium/floor_3.jpg",
+      "audit/campus_photo_review/revisions/36/auditorium/northeast.jpg",
+      "audit/campus_photo_review/revisions/36/auditorium/portrait.jpg",
+      "audit/campus_photo_review/revisions/36/auditorium/roof.jpg",
+      "audit/campus_photo_review/revisions/36/auditorium/section.jpg",
+      "audit/campus_photo_review/revisions/36/auditorium/selling.jpg",
+      "audit/campus_photo_review/revisions/36/auditorium/south_east.jpg",
+      "audit/campus_photo_review/revisions/36/auditorium/south_portico.jpg",
+      "audit/campus_photo_review/revisions/36/auditorium/southwest.jpg",
+      "audit/campus_photo_review/revisions/36/auditorium/stair.jpg",
+      "audit/campus_photo_review/revisions/36/auditorium/tablet.jpg",
+      "audit/campus_photo_review/revisions/36/auditorium/vestibule.jpg"
     ],
     "references": [
       "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s01_purdue_hhs_south_frontal_2022.jpg",
       "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s03_commons_tichnor_se_postcard.jpg",
       "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s09_debris_1924_south_plate.jpg",
-      "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s31_exterior_glazing_interior_diagnostics.jpg"
-    ]
+      "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s31_exterior_glazing_interior_diagnostics.jpg",
+      "https://www.purdue.edu/operations/emergency-preparedness/mthw/",
+      "https://roadschool.purdue.edu/pdf/2024_RS_Program.pdf#page=142",
+      "https://archives.lib.purdue.edu/repositories/2/resources/1487"
+    ],
+    "report": "audit/campus_photo_review/revisions/36/auditorium/README.md"
   },
   "modular/buildings/heine_pharmacy.blend": {
     "rank": 37,

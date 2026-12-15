@@ -104,7 +104,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 33 | [Hampton Hall of Civil Engineering (HAMP)](modular/buildings/hampton_hall_of_civil_engineering_hamp_9715f0e.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/33/7905e7a54f39/README.md) · official |
 | 34 | [Peirce Hall](modular/buildings/peirce_hall.blend) | Rossen | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/34/lounge/README.md) · official |
 | 35 | [Wang Hall](modular/buildings/wang_hall_wang_0dac5ab.blend) | Tobin | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/35/2f972661e09f/README.md) · official |
-| 36 | [Matthews Hall (MTHW)](modular/buildings/massing_matthews_hall_mthw_9326885.blend) | Rossen | [9.2/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-36) · official |
+| 36 | [Matthews Hall (MTHW)](modular/buildings/massing_matthews_hall_mthw_9326885.blend) | Rossen | [9.2/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/36/auditorium/README.md) · official |
 | 37 | [Heine Pharmacy](modular/buildings/heine_pharmacy.blend) | Tobin | [9.2/10 ext · 8.7/10 int](audit/campus_photo_review/README.md#rank-37) · official |
 | 38 | [Agricultural Administration Building](modular/buildings/agricultural_administration_building.blend) | Rossen | [9.3/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/38/111d897596da/README.md) · official |
 | 39 | [University Lutheran Church](modular/buildings/university_lutheran_church_20903f1.blend) | Tobin | [9.2/10 ext · 9.4/10 int](audit/campus_photo_review/revisions/39/1d20bba4e6b9/README.md) · official |
@@ -315,7 +315,7 @@ Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.ble
 The [above-9 audit](audit/master_above_9/README.md) checked all 90 qualifying placements. Ross-Ade is linked and aligned, with one open road clearance issue. The last four rows use GIS IDs.
 
 <!-- alignment-progress:start -->
-**Last updated:** 2026-12-14 — **134 / 236 building positions verified in `purdue_campus_master.blend` (102 remaining; Tobin-only).**
+**Last updated:** 2026-12-15 — **134 / 236 building positions verified in `purdue_campus_master.blend` (102 remaining; Tobin-only).**
 
 | Scope | Total buildings | Position verified | Remaining to verify | Complete |
 | --- | ---: | ---: | ---: | ---: |

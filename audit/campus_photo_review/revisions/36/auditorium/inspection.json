@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "a21043525c76141077265a7498aab8d5c2c20f6ebe094f69bc89eca8d1bbf9d8",
+  "version": "5.3.1",
+  "collection": "Asset_massing_matthews_hall_mthw_9326885",
+  "objects": 598,
+  "libraries": 0,
+  "bounds": [
+    [
+      -241.3401,
+      -333.8016,
+      0.0
+    ],
+    [
+      -214.0065,
+      -255.916,
+      19.3483
+    ]
+  ],
+  "invalid_meshes": 0
+}

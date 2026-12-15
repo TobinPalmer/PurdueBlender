@@ -1,0 +1,46 @@
+{
+  "sha256": "a21043525c76141077265a7498aab8d5c2c20f6ebe094f69bc89eca8d1bbf9d8",
+  "blender_version": "5.3.1",
+  "objects": 598,
+  "types": {
+    "EMPTY": 1,
+    "MESH": 458,
+    "LIGHT": 133,
+    "FONT": 6
+  },
+  "bounds_min": [
+    -241.3401,
+    -333.8016,
+    0.0
+  ],
+  "bounds_max": [
+    -214.0065,
+    -255.916,
+    19.3483
+  ],
+  "root_identity": true,
+  "orphaned_members": [],
+  "unmaterialled_meshes": [],
+  "external_libraries": [],
+  "external_images": [],
+  "hidden_members": [],
+  "masonry_shell_topology": {
+    "Matthews Hall (MTHW)": {
+      "faces": 762,
+      "nonmanifold_edges": 0
+    },
+    "MTHW_NorthWing_Walls": {
+      "faces": 153,
+      "nonmanifold_edges": 0
+    },
+    "MTHW_NEProjection_Walls": {
+      "faces": 18,
+      "nonmanifold_edges": 0
+    }
+  },
+  "hollow_shell_ray_hits_m": {
+    "east_daylight_opening": null,
+    "east_masonry_pier": 5.3527,
+    "centre_open_to_attic_in_outer_shell": null
+  }
+}
