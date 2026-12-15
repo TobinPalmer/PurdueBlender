@@ -5411,21 +5411,35 @@
   "modular/buildings/brees_student_athletic_academic_center.blend": {
     "rank": 154,
     "name": "Drew and Brittany Brees Student Athletic Academic Center",
-    "asset_sha256": "6b327329a8a1fb301a1ce8f4242200cf8bd4a3d68497099b89d62a561faeb16d",
-    "exterior": 8.8,
-    "interior": 8.6,
+    "asset_sha256": "3a0c367369d6f975449cf9754422a2923e9ddda069fadf2d6e77906a47b91163",
+    "exterior": 8.9,
+    "interior": 8.9,
     "status": "official",
-    "finding": "Planted wall and emblem match. Study seating and court are detailed but some furnishings repeat.",
+    "finding": "Shallower ivy and revised lettering improve the west wall. Curved upholstered study seating matches Garmong closely, though the banner, court graphics and site slope remain simplified.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/brees_student_athletic_academic_center/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/brees_student_athletic_academic_center/)",
     "views": [
-      "finished_buildings/brees_student_athletic_academic_center/"
+      "audit/campus_photo_review/revisions/154/academic/aerial.jpg",
+      "audit/campus_photo_review/revisions/154/academic/banner.jpg",
+      "audit/campus_photo_review/revisions/154/academic/in_carrels.jpg",
+      "audit/campus_photo_review/revisions/154/academic/in_circle.jpg",
+      "audit/campus_photo_review/revisions/154/academic/in_gym.jpg",
+      "audit/campus_photo_review/revisions/154/academic/in_lounge.jpg",
+      "audit/campus_photo_review/revisions/154/academic/in_open.jpg",
+      "audit/campus_photo_review/revisions/154/academic/in_study.jpg",
+      "audit/campus_photo_review/revisions/154/academic/in_vanguard.jpg",
+      "audit/campus_photo_review/revisions/154/academic/northwest.jpg",
+      "audit/campus_photo_review/revisions/154/academic/section.jpg",
+      "audit/campus_photo_review/revisions/154/academic/west.jpg"
     ],
     "references": [
       "audit/brees_student_athletic_academic_center/second_pass/sources/S02_west_facade_brick_and_fascia_calibration.jpg",
       "audit/brees_student_athletic_academic_center/second_pass/sources/S08_int_garmong_vanguard_and_open_study_1f.jpg",
       "audit/brees_student_athletic_academic_center/second_pass/sources/S10_int_dividable_classroom_1f_and_brees_lounge_2f.jpg",
-      "audit/brees_student_athletic_academic_center/second_pass/sources/S11_int_holloway_gymnasium_belin_court.jpg"
-    ]
+      "audit/brees_student_athletic_academic_center/second_pass/sources/S11_int_holloway_gymnasium_belin_court.jpg",
+      "https://garmong.net/wp-content/uploads/2024/04/Purdue-University-Brees-Academic-Center-banner-image.jpg",
+      "https://garmong.net/wp-content/uploads/2024/04/Purdue-University-Brees-Academic-Center-banner-image-2.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/154/academic/README.md"
   },
   "modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend": {
     "rank": 155,

@@ -6133,8 +6133,199 @@
       ]
     },
     "modular/buildings/brees_student_athletic_academic_center.blend": {
-      "sha256": "6b327329a8a1fb301a1ce8f4242200cf8bd4a3d68497099b89d62a561faeb16d",
-      "objects": []
+      "sha256": "3a0c367369d6f975449cf9754422a2923e9ddda069fadf2d6e77906a47b91163",
+      "objects": [
+        {
+          "object": "BRES arc1-seat1",
+          "bounds": [
+            -8.2546,
+            12.3125,
+            0.02,
+            -6.9503,
+            13.6155,
+            0.886
+          ],
+          "id": "bres/vanguard/arc1-seat1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -7.59511,
+            12.9566,
+            0.02
+          ]
+        },
+        {
+          "object": "BRES arc1-seat2",
+          "bounds": [
+            -7.7,
+            13.0598,
+            0.02,
+            -6.5608,
+            14.3074,
+            0.886
+          ],
+          "id": "bres/vanguard/arc1-seat2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -7.12069,
+            13.67979,
+            0.02
+          ]
+        },
+        {
+          "object": "BRES arc1-seat3",
+          "bounds": [
+            -7.429,
+            14.0053,
+            0.02,
+            -6.5548,
+            15.0606,
+            0.886
+          ],
+          "id": "bres/vanguard/arc1-seat3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -6.98144,
+            14.53342,
+            0.02
+          ]
+        },
+        {
+          "object": "BRES arc1-seat4",
+          "bounds": [
+            -7.8087,
+            14.7251,
+            0.02,
+            -6.6129,
+            16.0053,
+            0.886
+          ],
+          "id": "bres/vanguard/arc1-seat4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -7.20143,
+            15.36989,
+            0.02
+          ]
+        },
+        {
+          "object": "BRES arc1-seat5",
+          "bounds": [
+            -8.4045,
+            15.3946,
+            0.02,
+            -7.094,
+            16.6783,
+            0.886
+          ],
+          "id": "bres/vanguard/arc1-seat5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -7.74262,
+            16.04457,
+            0.02
+          ]
+        },
+        {
+          "object": "BRES arc2-seat1",
+          "bounds": [
+            -11.1678,
+            15.2528,
+            0.02,
+            -9.8635,
+            16.5558,
+            0.886
+          ],
+          "id": "bres/vanguard/arc2-seat1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -10.52303,
+            15.91174,
+            0.02
+          ]
+        },
+        {
+          "object": "BRES arc2-seat2",
+          "bounds": [
+            -11.5573,
+            14.561,
+            0.02,
+            -10.4181,
+            15.8085,
+            0.886
+          ],
+          "id": "bres/vanguard/arc2-seat2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -10.99745,
+            15.18855,
+            0.02
+          ]
+        },
+        {
+          "object": "BRES arc2-seat3",
+          "bounds": [
+            -11.5634,
+            13.8078,
+            0.02,
+            -10.6891,
+            14.8631,
+            0.886
+          ],
+          "id": "bres/vanguard/arc2-seat3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -11.1367,
+            14.33492,
+            0.02
+          ]
+        },
+        {
+          "object": "BRES arc2-seat4",
+          "bounds": [
+            -11.5053,
+            12.8631,
+            0.02,
+            -10.3095,
+            14.1432,
+            0.886
+          ],
+          "id": "bres/vanguard/arc2-seat4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -10.91671,
+            13.49845,
+            0.02
+          ]
+        },
+        {
+          "object": "BRES arc2-seat5",
+          "bounds": [
+            -11.0242,
+            12.19,
+            0.02,
+            -9.7136,
+            13.4737,
+            0.886
+          ],
+          "id": "bres/vanguard/arc2-seat5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -10.37552,
+            12.82378,
+            0.02
+          ]
+        }
+      ]
     },
     "modular/buildings/brown_laboratory_of_chemistry.blend": {
       "sha256": "ac570ba12a91dd6b88161d528dda3de0b5e70c27a8d3f7046b1075a9eda277a5",
