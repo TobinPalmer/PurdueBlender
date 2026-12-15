@@ -1,0 +1,10 @@
+{
+  "sha256": "9c2f46535c64b324976f82bf8602ab0176250c75519cc614147c3fa289e5f13c",
+  "counts": {
+    "1215": 44,
+    "1195": 68
+  },
+  "supported": 112,
+  "aisle_samples": 6655,
+  "headroom": 2.1
+}
