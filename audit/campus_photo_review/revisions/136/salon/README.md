@@ -1,0 +1,10 @@
+# 136 · Henni’s Hair Shop
+
+Codex · solo official review · 2026-12-15 · Blender 5.3.1  
+SHA-256 `ecbc593f1a8bcb62e8e57c39d0a197edf58f8212f6c2b263b2d074620df62cb9`
+
+**Exterior 8.9** · openings 2.7/3 · entrance 2.4/2.5 · massing 1.9/2 · finishes 1.1/1.5 · consistency 0.8/1. Compared the [shop photograph](https://www.hennishairshop.com/assets/images/storefront.png) with the [new storefront](front.jpg). The original lettering was present, but the rectangular sign backing showed through the glass. The replacement oval uses the original art and angled suspension. The printed door, rails, push bar and pull now turn together. The service strips and blade sign are legible, though the glass still lacks the reflections in the photo and the sill lacks the dark vertical brick contrast. [Gable](gable.jpg) · [Alley](alley.jpg) · [Roof](roof.jpg)
+
+**Interior 8.9** · layout 2.6/3 · distinctive spaces 2.4/2.5 · furnishings 1.8/2 · finish 1.3/1.5 · consistency 0.8/1. Matched the [shop lounge](https://www.hennishairshop.com/assets/images/croppedlounge.jpg) with [three linked chairs](in_waiting.jpg), bowed wood arms, cushioned backs and a taller table plant. The [retail view](in_retail.jpg) now follows the [shop shelf photo](https://www.hennishairshop.com/assets/images/croppedlargeshelf.jpg) with grouped colors, two planters and a black cage pendant. Bottle shapes repeat, the plant lacks leaf variation and the upper [loft](in_loft.jpg) arrangement remains inferred. [Salon](in_salon.jpg) · [Wash stations](in_wash.jpg) · [Sections](section.jpg)
+
+[Reopen](inspection.json) · [Cameras](poses.json) · [Swing](swing.json). Moving the hinge to the outside stile edge cleared a 5° jamb collision. All 19 tested poses cleared fixed meshes. With the door at 90°, the handle intersects six points at the [north edge](approach-edge.json) of a 60 cm test strip centered on world Y −306.390. Shifting the strip south 55 mm gives [598 clear samples](route.json) with 1.94 m overhead and floor checks inside the threshold. This is a narrow route, with no exterior pavement in the test. Node verified opening and closing and all three sit, occupancy rejection and stand cycles.

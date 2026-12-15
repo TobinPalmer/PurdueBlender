@@ -1,0 +1,37 @@
+{
+  "sha256": "ecbc593f1a8bcb62e8e57c39d0a197edf58f8212f6c2b263b2d074620df62cb9",
+  "positions": 598,
+  "interior_floor_end_x": 474.17,
+  "hits": [
+    [
+      474.75,
+      -306.09,
+      "Henni entry Exterior_Trim_Windows"
+    ],
+    [
+      474.79,
+      -306.09,
+      "Henni entry Exterior_Trim_Windows"
+    ],
+    [
+      474.83000000000004,
+      -306.09,
+      "Henni entry Exterior_Trim_Windows"
+    ],
+    [
+      474.87,
+      -306.09,
+      "Henni entry Exterior_Trim_Windows"
+    ],
+    [
+      474.91,
+      -306.09,
+      "Henni entry Exterior_Trim_Windows"
+    ],
+    [
+      474.95000000000005,
+      -306.09,
+      "Henni entry Exterior_Trim_Windows"
+    ]
+  ]
+}

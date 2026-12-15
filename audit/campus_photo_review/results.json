@@ -4782,21 +4782,34 @@
   "modular/buildings/henni_s_hair_shop_57f732b.blend": {
     "rank": 136,
     "name": "Henni's Hair Shop",
-    "asset_sha256": "fc3a3e79c8a57d4c93f1c5ab422238366940e35a42488c04f5ee65a3dc5f3059",
-    "exterior": 8.7,
-    "interior": 8.6,
+    "asset_sha256": "ecbc593f1a8bcb62e8e57c39d0a197edf58f8212f6c2b263b2d074620df62cb9",
+    "exterior": 8.9,
+    "interior": 8.9,
     "status": "official",
-    "finding": "Compact shop and sign are recognizable. Stations and mirrors read well but window graphics are simpler.",
+    "finding": "The oval sign, glazed swing door, bowed waiting chairs and retail display match shop photos more closely. Sill contrast, product variety and loft evidence remain limited.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/henni_s_hair_shop_57f732b/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/henni_s_hair_shop_57f732b/)",
     "views": [
-      "finished_buildings/henni_s_hair_shop_57f732b/"
+      "audit/campus_photo_review/revisions/136/salon/alley.jpg",
+      "audit/campus_photo_review/revisions/136/salon/front.jpg",
+      "audit/campus_photo_review/revisions/136/salon/gable.jpg",
+      "audit/campus_photo_review/revisions/136/salon/in_loft.jpg",
+      "audit/campus_photo_review/revisions/136/salon/in_retail.jpg",
+      "audit/campus_photo_review/revisions/136/salon/in_salon.jpg",
+      "audit/campus_photo_review/revisions/136/salon/in_waiting.jpg",
+      "audit/campus_photo_review/revisions/136/salon/in_wash.jpg",
+      "audit/campus_photo_review/revisions/136/salon/roof.jpg",
+      "audit/campus_photo_review/revisions/136/salon/section.jpg"
     ],
     "references": [
       "audit/henni_s_hair_shop_57f732b/second_pass/sources/s04_official_2025_se_oblique_storefront_closeup.jpg",
       "audit/henni_s_hair_shop_57f732b/second_pass/sources/s06_official_glazing_and_interior_context_sheet.jpg",
       "audit/henni_s_hair_shop_57f732b/second_pass/sources/s07_wikimedia_100block_northwestern_context.jpg",
-      "audit/henni_s_hair_shop_57f732b/sources/henni_hairshop_storefront.jpg"
-    ]
+      "audit/henni_s_hair_shop_57f732b/sources/henni_hairshop_storefront.jpg",
+      "https://www.hennishairshop.com/assets/images/storefront.png",
+      "https://www.hennishairshop.com/assets/images/croppedlounge.jpg",
+      "https://www.hennishairshop.com/assets/images/croppedlargeshelf.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/136/salon/README.md"
   },
   "modular/buildings/maclure_cooperative.blend": {
     "rank": 137,

@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "ecbc593f1a8bcb62e8e57c39d0a197edf58f8212f6c2b263b2d074620df62cb9",
+  "version": "5.3.1",
+  "collection": "Asset_henni_s_hair_shop_57f732b",
+  "objects": 31,
+  "libraries": 0,
+  "bounds": [
+    [
+      462.0975,
+      -309.9017,
+      0.0
+    ],
+    [
+      475.7145,
+      -302.4826,
+      9.6384
+    ]
+  ],
+  "invalid_meshes": 0
+}
