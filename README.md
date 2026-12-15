@@ -4,6 +4,8 @@ The Purdue West Lafayette campus map tracks **240** buildings, including fratern
 
 **Official goal — every building must score above 9/10 for both exterior and interior.** A 9.0 on either side falls short. The [photographic review method](METHODOLOGY.md) governs official grading. Start with the [lowest current grades](audit/campus_photo_review/README.md) or [look up a building](#second-pass-exterior-ranking).
 
+[Game interaction index](game/README.md) · Authored door pivots, inspection and chime targets, candidate objects, and glTF export checks across the building libraries.
+
 ## Kyle’s new building libraries
 
 Kyle’s eight libraries are listed by Purdue GIS feature ID. The master links both Brunner hospitals and both clubhouses. The other four remain standalone. All eight count toward the grading goal. Scores use the [photographic review rubric](METHODOLOGY.md). Incomplete rows still need both grades.

@@ -1,0 +1,3651 @@
+{
+  "version": 1,
+  "libraries": {
+    "modular/buildings/agricultural_administration_building.blend": {
+      "sha256": "111d897596da3e8e5b5e2bd16b42b55c38adecfacd207298afe6700d4262b472",
+      "objects": [
+        {
+          "object": "Hovde Award bronze plaque",
+          "bounds": [
+            -5.61,
+            8.79,
+            3.91,
+            -5.55,
+            9.59,
+            4.67
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "Open oak suite door.003",
+          "bounds": [
+            -3.485,
+            7.08,
+            7.558,
+            -3.439,
+            7.9,
+            9.66
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "Plaque incised typography rows",
+          "bounds": [
+            -5.549,
+            8.94,
+            4.03,
+            -5.545,
+            9.43,
+            4.548
+          ],
+          "candidate": "exhibit"
+        }
+      ]
+    },
+    "modular/buildings/agricultural_and_biological_engineering_abe.blend": {
+      "sha256": "717223b08fa5a676e04f64148987d83c7943558febfcec530b5a4d0b3edc5af0",
+      "objects": []
+    },
+    "modular/buildings/alpha_chi_omega_fid765.blend": {
+      "sha256": "409a6c9da2448c77ea2bb5dfbaf0f8b898a8e6233bbe082c901c22e386d98c23",
+      "objects": []
+    },
+    "modular/buildings/alpha_chi_rho_0cb591a.blend": {
+      "sha256": "07b3a4667290b788088c53d101aef836e527f717a2de834037c031191186eeb3",
+      "objects": []
+    },
+    "modular/buildings/alpha_epsilon_pi.blend": {
+      "sha256": "af0c0c7cd980b1c03f07cb15fec16ce0ef6a78a88b76d48e7011e0c2fd63c424",
+      "objects": []
+    },
+    "modular/buildings/american_railway_building.blend": {
+      "sha256": "251a77eeff4cdc24998bf82407be5add852a080e6f7bdf20cc519907b9c65ab6",
+      "objects": []
+    },
+    "modular/buildings/animal_disease_diagnostic_laboratory.blend": {
+      "sha256": "8c020c04d1ee7289833245f9be2e8f619426b77eeb0f92123d887c99c398e2e6",
+      "objects": []
+    },
+    "modular/buildings/armory.blend": {
+      "sha256": "066fe8d29dede24db1303327c93906ee7cdb9cbbd7df14ed94fdf56ec7a32331",
+      "objects": []
+    },
+    "modular/buildings/asian_american_resource_and_cultural_center.blend": {
+      "sha256": "9368ac713d6ea71be33d515f267bf5e1c07479bacb1cbd20a64815ad9d998cc5",
+      "objects": []
+    },
+    "modular/buildings/baptist_student_foundation_c3d8114.blend": {
+      "sha256": "b590898044b4985a352084bd994246c02dcece7a6928f6ad802ce71e8039893c",
+      "objects": []
+    },
+    "modular/buildings/bechtel_innovation_design_center_bidc.blend": {
+      "sha256": "456780cc57e362a95e6024851ad4a99748aaf41add7f560f9ee69309b08ef78c",
+      "objects": []
+    },
+    "modular/buildings/beering_hall.blend": {
+      "sha256": "765eb9b7684d132e7f728a7641e05e0030a48216074ebb4c07e8bfbf96a832dc",
+      "objects": []
+    },
+    "modular/buildings/bell_tower.blend": {
+      "sha256": "13f52ccb99ff2e040a3e768176e46d30e2579b468d2b06b96aac418f0bad79a6",
+      "objects": [
+        {
+          "object": "Heavilon_Bell_1_1200lb",
+          "bounds": [
+            -0.8364,
+            -1.534,
+            36.72,
+            0.6836,
+            -0.0141,
+            37.68
+          ],
+          "id": "bell_tower/bell/1",
+          "role": "bell",
+          "action": "chime",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "object": "Heavilon_Bell_2_600lb",
+          "bounds": [
+            -0.5316,
+            0.1661,
+            37.204,
+            0.6844,
+            1.382,
+            37.972
+          ],
+          "id": "bell_tower/bell/2",
+          "role": "bell",
+          "action": "chime",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "object": "Heavilon_Bell_3_300lb",
+          "bounds": [
+            -1.2604,
+            -0.41,
+            37.6112,
+            -0.2877,
+            0.5628,
+            38.2256
+          ],
+          "id": "bell_tower/bell/3",
+          "role": "bell",
+          "action": "chime",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "object": "Heavilon_Bell_4_200lb",
+          "bounds": [
+            0.3637,
+            -0.4868,
+            37.9032,
+            1.1844,
+            0.334,
+            38.4216
+          ],
+          "id": "bell_tower/bell/4",
+          "role": "bell",
+          "action": "chime",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "object": "Int_Deck_Lower_Hatch",
+          "bounds": [
+            -0.6896,
+            -0.6896,
+            7.519,
+            0.6896,
+            0.6896,
+            7.551
+          ],
+          "id": "bell_tower/hatch",
+          "role": "hatch",
+          "action": "inspect",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "object": "Pavilion_Utility_Panel_Door",
+          "bounds": [
+            1.8038,
+            -1.0152,
+            2.005,
+            2.1302,
+            -0.621,
+            2.425
+          ],
+          "id": "bell_tower/panel",
+          "role": "panel",
+          "action": "inspect",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "object": "Pavilion_WallPlaque_1_Border",
+          "bounds": [
+            -0.675,
+            1.7792,
+            1.98,
+            -0.1741,
+            2.3874,
+            2.46
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "Pavilion_WallPlaque_1_Sub",
+          "bounds": [
+            -0.5695,
+            1.9087,
+            2.1151,
+            -0.2886,
+            2.2499,
+            2.1839
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "Pavilion_WallPlaque_1_Title",
+          "bounds": [
+            -0.5654,
+            1.9133,
+            2.3199,
+            -0.2923,
+            2.2449,
+            2.3654
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "Pavilion_WallPlaque_2_Border",
+          "bounds": [
+            0.1741,
+            -2.3874,
+            1.98,
+            0.675,
+            -1.7792,
+            2.46
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "Pavilion_WallPlaque_2_Sub",
+          "bounds": [
+            0.3046,
+            -2.2295,
+            2.1151,
+            0.5528,
+            -1.9282,
+            2.1839
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "Pavilion_WallPlaque_2_Title",
+          "bounds": [
+            0.2622,
+            -2.2804,
+            2.3221,
+            0.5945,
+            -1.8766,
+            2.3627
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "TimeCapsule_Plaque_CenterField",
+          "bounds": [
+            -0.7389,
+            -0.7389,
+            0.036,
+            0.7389,
+            0.7389,
+            0.04
+          ],
+          "id": "bell_tower/plaque",
+          "role": "plaque",
+          "action": "inspect",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "object": "TimeCapsule_Plaque_InnerRing",
+          "bounds": [
+            -0.8796,
+            -0.8796,
+            0.035,
+            0.8796,
+            0.8796,
+            0.039
+          ],
+          "candidate": "exhibit"
+        }
+      ]
+    },
+    "modular/buildings/benjamin_harrison_hall.blend": {
+      "sha256": "4b1c1e6a1787e4cbd9a4d5714e137df5007648d95e9fcc1c01446bf2600cb41e",
+      "objects": []
+    },
+    "modular/buildings/beta_theta_pi_fid826.blend": {
+      "sha256": "b4cbbddc0ea8e845b90b897af6ce7343445106cf321d8d07404860df93f893b7",
+      "objects": []
+    },
+    "modular/buildings/bindley_bioscience_center.blend": {
+      "sha256": "1738fa10e0903544548fa6796cb83b0146def1833ab9f2797a1b52fd86773aef",
+      "objects": []
+    },
+    "modular/buildings/biochemistry_building.blend": {
+      "sha256": "aba0dbf8dccab56f8bceceeaaaa6e0b3a4aff4d6ac1aa18b3568f5b1f2d5dc9d",
+      "objects": []
+    },
+    "modular/buildings/birck_nanotechnology_center.blend": {
+      "sha256": "d361c8bfd47fb98bc8044ac4dc477907cbbfc6e2dceb239d55b65976e0c08dc0",
+      "objects": []
+    },
+    "modular/buildings/black_cultural_center.blend": {
+      "sha256": "4551848346f067ab7eb3ead29593b1bc470125020690f38eea9d2009539e93f6",
+      "objects": []
+    },
+    "modular/buildings/brees_student_athletic_academic_center.blend": {
+      "sha256": "6b327329a8a1fb301a1ce8f4242200cf8bd4a3d68497099b89d62a561faeb16d",
+      "objects": []
+    },
+    "modular/buildings/brown_laboratory_of_chemistry.blend": {
+      "sha256": "526c755a9f2ebb13148d19468bf3a465d6d2cfc626826a1d57e4e8018f1d6b6a",
+      "objects": []
+    },
+    "modular/buildings/burton_morgan_center.blend": {
+      "sha256": "94973ec004b636ca367b1a72d197f0997f82b9d7317db52069c43fd5e95e261c",
+      "objects": [
+        {
+          "object": "MRGN_Furn_MRGN_Directory_Tex",
+          "bounds": [
+            8.3872,
+            -17.1339,
+            1.1,
+            9.37,
+            -17.0147,
+            2.49
+          ],
+          "candidate": "information"
+        }
+      ]
+    },
+    "modular/buildings/campus_edge_343e3d8.blend": {
+      "sha256": "3385cd9219638c15b139bb074134d5bc7ef9b9a501e05c81bd5093103759edde",
+      "objects": []
+    },
+    "modular/buildings/cary_quadrangle_east_cqe_230c813.blend": {
+      "sha256": "0421a6c2b483ba806e4ba4e3cdaf5444ebff23ecb44d815aed3038a8415bc408",
+      "objects": []
+    },
+    "modular/buildings/cary_quadrangle_south_cqs_7ee2283.blend": {
+      "sha256": "6579c5e8eaac0a63fdf8e5faa0ce0c87c9336a2b77b2a0f93b04b0a4c16a3534",
+      "objects": []
+    },
+    "modular/buildings/chauncey_cooperative_fid805.blend": {
+      "sha256": "2433341495fd0de02326c1f82570b4436dd108e8ebd1986baf7f4be447df4678",
+      "objects": []
+    },
+    "modular/buildings/chi_omega_a9eb08d.blend": {
+      "sha256": "5229e2d553143ea6efaf66b13680836232e3e3b376f90b6e860c02a908f42f37",
+      "objects": []
+    },
+    "modular/buildings/chi_psi.blend": {
+      "sha256": "6d79fe5039b01d45b8ec5302fca46b99ff0b9a49c47c2d130641d956df29ba4a",
+      "objects": []
+    },
+    "modular/buildings/class_of_1950.blend": {
+      "sha256": "ba2e2cb8325e21122c8e1f29715aa7a75086a2f53e59d638b629aabb7a42f0af",
+      "objects": [
+        {
+          "object": "CL50_L2_Statue_GoldPlaque",
+          "bounds": [
+            -9.0,
+            -15.78,
+            4.4675,
+            -8.32,
+            -15.58,
+            4.4825
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "CL50_L2_Statue_TheWayItWas",
+          "bounds": [
+            -9.5025,
+            -15.5914,
+            4.35,
+            -8.0131,
+            -14.8924,
+            6.018
+          ],
+          "candidate": "exhibit"
+        }
+      ]
+    },
+    "modular/buildings/convergence_center.blend": {
+      "sha256": "5fd681c7b63f6aa06d25603db4a827fd7b276d12f89fec9c9f1a3b988533eb25",
+      "objects": []
+    },
+    "modular/buildings/creighton_hall_of_animal_sciences_crtn_a88d450.blend": {
+      "sha256": "f3b9237f311b4423b131944480a6da17e97f656cb8ca64c4f4fb1b9ec55489e0",
+      "objects": []
+    },
+    "modular/buildings/dauch_alumni_center.blend": {
+      "sha256": "8cecb4734283cf5ba94615ba63afa570e926e94804816448b1b35c7892e982e0",
+      "objects": []
+    },
+    "modular/buildings/david_and_bonnie_brunner_farm_animal_hospital.blend": {
+      "sha256": "02adb45cbbbbc46f05d9200c0734bfa3288987e904eae036b7cea8ac4a86ea1b",
+      "objects": []
+    },
+    "modular/buildings/delta_chi.blend": {
+      "sha256": "937f48c473ef6cb888a67eb69526b4a8e8bf301615b45ed1b581b56d916e0dea",
+      "objects": []
+    },
+    "modular/buildings/delta_tau_delta_e06b0b5.blend": {
+      "sha256": "d2e1fc0556dde867245ddbd3e0c47c04b844ef611613557bd1b1f2d4515f7a36",
+      "objects": []
+    },
+    "modular/buildings/dudley_hall.blend": {
+      "sha256": "055770dc84c600ef16271f233c5fecb25ec327aa054796b18994efece559aea0",
+      "objects": [
+        {
+          "object": "Dudley_Interior_Core_Plaque",
+          "bounds": [
+            181.035,
+            -21.9421,
+            1.9804,
+            181.065,
+            -20.4614,
+            2.2722
+          ],
+          "candidate": "exhibit"
+        }
+      ]
+    },
+    "modular/buildings/duhme_ophelia_residence_hall_1bb4e9c.blend": {
+      "sha256": "0230ccb51409c1fa70f17aef585d3054b2220b7b312b0a92a2fa81b893c72275",
+      "objects": []
+    },
+    "modular/buildings/electrical_engineering.blend": {
+      "sha256": "221a4315b179f82abe7cd500e284714f9b6a49d4ad21fd5b6301ac2531b0b9af",
+      "objects": []
+    },
+    "modular/buildings/fairway_cooperative_2101b77.blend": {
+      "sha256": "2621ec1b20a182c3e4fb20045491a297598ebf6d742305c4de91704ae7198dfc",
+      "objects": []
+    },
+    "modular/buildings/faith_west_community_center_84aa829.blend": {
+      "sha256": "a89171429b5025566fc6e93515b04163c699e5343daa5e95a1b038086611fa82",
+      "objects": []
+    },
+    "modular/buildings/farmhouse_fraternity_purdue_chapter_0b8908b.blend": {
+      "sha256": "668e8fb8ef784c6755084aeec1ed0f9156094d6077a5beb7bda5472d1d33d699",
+      "objects": []
+    },
+    "modular/buildings/felix_haas_hall.blend": {
+      "sha256": "d97035ef11f5e7ac7a24f2caab11a54a1de52bf8c5c0bc09f221159f80904cb2",
+      "objects": [
+        {
+          "object": "HAAS_Detail_Entry_PlaqueBorder",
+          "bounds": [
+            12.9921,
+            -1.3836,
+            6.96,
+            13.1147,
+            2.517,
+            7.88
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "HAAS_Detail_Entry_PlaqueInset",
+          "bounds": [
+            12.9833,
+            -1.2236,
+            7.12,
+            13.0236,
+            2.3564,
+            7.72
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "HAAS_Rebuild_NorthServiceDoor_ServiceLeaves",
+          "bounds": [
+            -24.5402,
+            26.3519,
+            0.24,
+            -22.2597,
+            26.4481,
+            2.17
+          ],
+          "candidate": "door_assembly"
+        },
+        {
+          "object": "HAAS_Rebuild_WestDoor_Glass",
+          "bounds": [
+            -25.9451,
+            10.777,
+            0.26,
+            -25.8982,
+            13.1572,
+            2.89
+          ],
+          "candidate": "door_assembly"
+        },
+        {
+          "object": "HAAS_Rebuild_WestDoor_Mullions",
+          "bounds": [
+            -26.0251,
+            10.7765,
+            0.26,
+            -25.9182,
+            13.157,
+            2.89
+          ],
+          "candidate": "door_assembly"
+        },
+        {
+          "object": "Refinement Haas 0 Directory Lounge navy.002",
+          "bounds": [
+            -15.06,
+            -19.465,
+            1.442,
+            -14.96,
+            15.445,
+            2.258
+          ],
+          "candidate": "information"
+        },
+        {
+          "object": "Refinement Haas 1 Directory Lounge navy.002",
+          "bounds": [
+            -15.06,
+            -19.465,
+            5.172,
+            -14.96,
+            15.445,
+            5.988
+          ],
+          "candidate": "information"
+        },
+        {
+          "object": "Refinement Haas 2 Directory Lounge navy.002",
+          "bounds": [
+            -15.06,
+            -19.465,
+            8.902,
+            -14.96,
+            15.445,
+            9.718
+          ],
+          "candidate": "information"
+        }
+      ]
+    },
+    "modular/buildings/first_street_towers_central_fstc_929924d.blend": {
+      "sha256": "55b9111fe54ed105ea9582d72b715f034c2b698124d5f7b67e94d1cf3e82e143",
+      "objects": []
+    },
+    "modular/buildings/first_street_towers_west_fstw_b6c3bbe.blend": {
+      "sha256": "d2b1f0b11277f218c4240d0875d9acb4085e0a2e8f3b21ede20d3b45f8f950c3",
+      "objects": []
+    },
+    "modular/buildings/flex_lab.blend": {
+      "sha256": "2c690c3cb35caa8e05e2d1e2f3b732763054398b010f9b45bd16400adb88c772",
+      "objects": []
+    },
+    "modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend": {
+      "sha256": "155f34b32cd2380176ae682bd7dd805f67fad04ad25d136f42ca2468fab288d0",
+      "objects": []
+    },
+    "modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend": {
+      "sha256": "c5206f0a2364bb0263ccd1109d227808291e774473be4e4a8c6d88edca66640f",
+      "objects": []
+    },
+    "modular/buildings/frieda_parker_hall.blend": {
+      "sha256": "716c45fe345b1d9179c5e34f8bb2e6d1715a22c4f2df8682eab700c7298b1dbe",
+      "objects": []
+    },
+    "modular/buildings/fuse_39cf4b5.blend": {
+      "sha256": "8fef16334f6eb949bb4458f335a44336ef0517c87b2c4cac2ddb8f0d8652e0f1",
+      "objects": []
+    },
+    "modular/buildings/gamma_phi_beta.blend": {
+      "sha256": "9419df82fbc0e227f5c39405093ed98b142f3a1595d9b27bfbd226380ef32c40",
+      "objects": []
+    },
+    "modular/buildings/grant_street_parking_garage_pgg_f46c894.blend": {
+      "sha256": "7cf110f979cd2088004e529fa37bfeccf08ca9ecb5faffbec165ee6137ab2779",
+      "objects": []
+    },
+    "modular/buildings/grissom_hall_01fd0e0.blend": {
+      "sha256": "c5bcf2172ec6bb6bf35a141b2d6eefade941f7a903bd94c72ebb8e91c40f9cf4",
+      "objects": []
+    },
+    "modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend": {
+      "sha256": "aa9c0a4112166f6e75c1d33958633e16d22e619cbb1dd2b09b6dc7864386efa2",
+      "objects": []
+    },
+    "modular/buildings/hampton_hall_of_civil_engineering_hamp_9715f0e.blend": {
+      "sha256": "7905e7a54f398457fb620f6898cadbc7bfff0ee5214950c5c273e567c21c37c3",
+      "objects": [
+        {
+          "object": "HAMP_Int_sign_directory",
+          "bounds": [
+            -107.3861,
+            289.2327,
+            1.1,
+            -105.8658,
+            291.0898,
+            2.45
+          ],
+          "candidate": "information"
+        }
+      ]
+    },
+    "modular/buildings/hanley_hall_c8a4551.blend": {
+      "sha256": "ea81f4c7aca49a11c5bf1b49d2ca01d7f3f1aea1cb2b19b9259f09e1b896c5c6",
+      "objects": []
+    },
+    "modular/buildings/hansen_life_sciences.blend": {
+      "sha256": "9ecf27859a148883f99d179d4cddd645514f2bcda608a1416dd5214a790864f7",
+      "objects": []
+    },
+    "modular/buildings/harrison_street_parking_garage_823c7d2.blend": {
+      "sha256": "2570c5ad5575fb0e494eb830c78c74b0b0ab05df5b50b578c6b314f7567385db",
+      "objects": [
+        {
+          "object": "PGH_IntFurn_LevelDirectory",
+          "bounds": [
+            -349.1237,
+            -701.3291,
+            -2.19,
+            -303.8696,
+            -664.2683,
+            15.75
+          ],
+          "candidate": "information"
+        }
+      ]
+    },
+    "modular/buildings/hawkins_hall_282335f.blend": {
+      "sha256": "c871299abbc46394aa27c210b3387f5cd121bc01efea871c7846f661f1fd3936",
+      "objects": [
+        {
+          "object": "HAWK_Int_sign_directory",
+          "bounds": [
+            182.8407,
+            -505.3351,
+            1.15,
+            182.8668,
+            -502.3351,
+            2.55
+          ],
+          "candidate": "information"
+        }
+      ]
+    },
+    "modular/buildings/heine_pharmacy.blend": {
+      "sha256": "463070cb24efdfb6413862273356e4ae5cbe758129b8508151dea910c20bc0f6",
+      "objects": [
+        {
+          "object": "RHPH_Lobby_DirectoryHeader.001",
+          "bounds": [
+            16.3102,
+            13.5442,
+            2.4044,
+            17.4854,
+            14.9911,
+            2.5304
+          ],
+          "candidate": "information"
+        }
+      ]
+    },
+    "modular/buildings/henni_s_hair_shop_57f732b.blend": {
+      "sha256": "fc3a3e79c8a57d4c93f1c5ab422238366940e35a42488c04f5ee65a3dc5f3059",
+      "objects": []
+    },
+    "modular/buildings/herrick_laboratories_2138103.blend": {
+      "sha256": "a9f8f4a014bd5ce8df9ff4cb926d22694a6b1bb41849faed18fc3baaad055819",
+      "objects": []
+    },
+    "modular/buildings/hi_vine_dbdf0c5.blend": {
+      "sha256": "95ff8203b76a93126374c9e14f07bc254af2569eb2f758e6aea6fe34571f40eb",
+      "objects": []
+    },
+    "modular/buildings/hicks_library.blend": {
+      "sha256": "6e392804038c61d6d24a0ba44c7dc7baa0a0a6bf83dcceeb38c6d83e462bf14c",
+      "objects": []
+    },
+    "modular/buildings/hillel_36d2ba1.blend": {
+      "sha256": "201209fed9cc1b9fe4414ce2c27871b0763c2cdc522452a89921b8d895e72d02",
+      "objects": []
+    },
+    "modular/buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab.blend": {
+      "sha256": "e8dbe734d23433c3611f56091c38a469b0a18aa3703585b813fed1451e16b649",
+      "objects": []
+    },
+    "modular/buildings/horticulture_building.blend": {
+      "sha256": "791626273c04866eb506352af3f8195139494d0df62413da35d2ac2b24f18be1",
+      "objects": [
+        {
+          "object": "HORT_IntFurn_LobbyDirectory",
+          "bounds": [
+            10.821,
+            13.6185,
+            1.58,
+            10.8636,
+            15.4981,
+            2.96
+          ],
+          "candidate": "information"
+        }
+      ]
+    },
+    "modular/buildings/house_1089875810_8c9b95d.blend": {
+      "sha256": "be981245f27a9e6003a6bb5f69c02ff00c896470de0a06dedb2e3a173ebcebee",
+      "objects": []
+    },
+    "modular/buildings/house_301836574_fff1661.blend": {
+      "sha256": "356fdb000084add05c54bf1a90e24ebd3bd21710237688ed121cf7855a451691",
+      "objects": []
+    },
+    "modular/buildings/house_301837281_58ead22.blend": {
+      "sha256": "25494233a34fc5ace2938d3de9a5b02ac8be7c55657cbe0e5cd530bb6657e06f",
+      "objects": []
+    },
+    "modular/buildings/house_301838781_891384f.blend": {
+      "sha256": "deb52e2d5522946084ba6fe46d4b809db6b234fbfc9ac50effc155a61a30cd03",
+      "objects": []
+    },
+    "modular/buildings/house_301840869_1b80ace.blend": {
+      "sha256": "74ea4c2d30201f5dd943f7b3ff45e2a12b03fcd02ddfacb2a477417d27b5ed94",
+      "objects": []
+    },
+    "modular/buildings/house_301841248_fe939c7.blend": {
+      "sha256": "488767b05c63539d4efd411572ef26aa9e118e0782530569a2f715bff65c0f95",
+      "objects": []
+    },
+    "modular/buildings/house_301841253_f0b3be3.blend": {
+      "sha256": "0573dbf55286f4b75a7ed03a2574521704efbbfbe921786848f4b973976ccb63",
+      "objects": []
+    },
+    "modular/buildings/house_301841331_735e92f.blend": {
+      "sha256": "6c18740781a977b0ec08deb4431620a9c05c5403b53bfca94ba5c01398ad94d9",
+      "objects": []
+    },
+    "modular/buildings/house_301841333_affe21e.blend": {
+      "sha256": "27f40c0f9480127a633cf6474b309898076216eb0c40930b2628f1c0db4dabf9",
+      "objects": []
+    },
+    "modular/buildings/house_301841610_b6ad6ed.blend": {
+      "sha256": "64effe45a9436192af1429c2add50a955b6d3a2f2dc7c3f7dc69ab24d96f29b3",
+      "objects": []
+    },
+    "modular/buildings/house_860826641_2c90f97.blend": {
+      "sha256": "5943e35a65db71882c3176d9f4a04936fe1d9c308800bf5cd42407187558e332",
+      "objects": []
+    },
+    "modular/buildings/house_970455277_a3fb72a.blend": {
+      "sha256": "4a56342281c7de5fcfee0eb1e83d4a2cd94fac2baa63ec5f2e0626680800efea",
+      "objects": []
+    },
+    "modular/buildings/hovde_hall.blend": {
+      "sha256": "8b47c5bdae5f99ab2f7ad0d05ef91f175b41a87483947421d07dba29c2708430",
+      "objects": [
+        {
+          "object": "HOVD2_Portraits_And_Plaque",
+          "bounds": [
+            -23.2341,
+            7.5828,
+            5.42,
+            -4.9458,
+            33.6971,
+            10.35
+          ],
+          "candidate": "exhibit"
+        }
+      ]
+    },
+    "modular/buildings/islamic_societyof_greater_lafayette_0130012.blend": {
+      "sha256": "0bbe3baeb67ada5c0b81cd0325a064978546fa589953295ee5cf43567099d626",
+      "objects": []
+    },
+    "modular/buildings/jimmy_john_s_12edba1.blend": {
+      "sha256": "e6fd8ccb12cbfe3f871e3a792e07fc8d4c4550b5f81b1b67d76a34ddaaa346f5",
+      "objects": []
+    },
+    "modular/buildings/kappa_delta.blend": {
+      "sha256": "bd284c7e2f6b1dee45b0b7ad4518dd95d6e095ca166b42033650abca7934fb5b",
+      "objects": [
+        {
+          "object": "F1 Elevator doors",
+          "bounds": [
+            -4.0259,
+            0.3005,
+            1.01,
+            -2.8157,
+            1.76,
+            3.49
+          ],
+          "candidate": "elevator_door"
+        },
+        {
+          "object": "F2 Lift doors",
+          "bounds": [
+            -3.6479,
+            0.6107,
+            5.61,
+            -2.4511,
+            2.0583,
+            7.99
+          ],
+          "candidate": "elevator_door"
+        },
+        {
+          "object": "F3 Lift doors",
+          "bounds": [
+            -3.6479,
+            0.6107,
+            9.11,
+            -2.4511,
+            2.0583,
+            11.49
+          ],
+          "candidate": "elevator_door"
+        }
+      ]
+    },
+    "modular/buildings/knoy_hall.blend": {
+      "sha256": "53de42aeb24d08b69733722d0161b26b37d9ecfa1abe1f44157537b06974e3c8",
+      "objects": [
+        {
+          "object": "KNOY_L2_TypicalPlan_Door_01",
+          "bounds": [
+            3.7939,
+            27.8562,
+            4.92,
+            4.5241,
+            28.5826,
+            7.02
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L2_TypicalPlan_Door_02",
+          "bounds": [
+            -7.4583,
+            22.8669,
+            4.92,
+            -6.7863,
+            23.5355,
+            7.02
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L2_TypicalPlan_Door_03",
+          "bounds": [
+            -5.0836,
+            11.9135,
+            4.92,
+            -4.3554,
+            12.6377,
+            7.02
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L2_TypicalPlan_Door_04",
+          "bounds": [
+            -9.1567,
+            16.0173,
+            4.92,
+            -8.4831,
+            16.6873,
+            7.02
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L2_TypicalPlan_Door_05",
+          "bounds": [
+            5.6005,
+            -17.4048,
+            4.92,
+            6.2725,
+            -16.7362,
+            7.02
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L2_TypicalPlan_Door_06",
+          "bounds": [
+            3.0105,
+            -18.2445,
+            4.92,
+            3.7989,
+            -17.4603,
+            7.02
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L2_TypicalPlan_Door_07",
+          "bounds": [
+            10.6706,
+            -25.2868,
+            4.92,
+            10.7312,
+            -24.3702,
+            7.02
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L2_TypicalPlan_Door_08",
+          "bounds": [
+            -0.1901,
+            -7.491,
+            4.92,
+            -0.1295,
+            -6.5744,
+            7.02
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L2_TypicalPlan_Door_09",
+          "bounds": [
+            -9.9414,
+            4.6606,
+            4.92,
+            -9.8822,
+            5.4942,
+            7.02
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L2_TypicalPlan_Door_10",
+          "bounds": [
+            -9.4042,
+            -24.4824,
+            4.92,
+            -9.342,
+            -23.4828,
+            7.02
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L2_TypicalPlan_Door_11",
+          "bounds": [
+            -12.534,
+            23.6053,
+            4.92,
+            -12.4718,
+            24.6049,
+            7.02
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L2_TypicalPlan_Door_12",
+          "bounds": [
+            -11.6787,
+            -26.1895,
+            4.92,
+            -11.6181,
+            -25.2729,
+            7.02
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L2_TypicalPlan_Door_13",
+          "bounds": [
+            4.9948,
+            11.036,
+            4.92,
+            5.6452,
+            11.7256,
+            7.02
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L2_TypicalPlan_Door_14",
+          "bounds": [
+            1.6247,
+            7.4415,
+            4.92,
+            2.3313,
+            8.1909,
+            7.02
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L2_TypicalPlan_Door_15",
+          "bounds": [
+            3.1358,
+            35.2242,
+            4.92,
+            3.7302,
+            35.854,
+            7.02
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L3_TypicalPlan_Door_01",
+          "bounds": [
+            3.7939,
+            27.8562,
+            9.39,
+            4.5241,
+            28.5826,
+            11.49
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L3_TypicalPlan_Door_02",
+          "bounds": [
+            -7.4583,
+            22.8669,
+            9.39,
+            -6.7863,
+            23.5355,
+            11.49
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L3_TypicalPlan_Door_03",
+          "bounds": [
+            -5.0836,
+            11.9135,
+            9.39,
+            -4.3554,
+            12.6377,
+            11.49
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L3_TypicalPlan_Door_04",
+          "bounds": [
+            -9.1567,
+            16.0173,
+            9.39,
+            -8.4831,
+            16.6873,
+            11.49
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L3_TypicalPlan_Door_05",
+          "bounds": [
+            5.6005,
+            -17.4048,
+            9.39,
+            6.2725,
+            -16.7362,
+            11.49
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L3_TypicalPlan_Door_07",
+          "bounds": [
+            10.6706,
+            -25.2868,
+            9.39,
+            10.7312,
+            -24.3702,
+            11.49
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L3_TypicalPlan_Door_08",
+          "bounds": [
+            -0.1901,
+            -7.491,
+            9.39,
+            -0.1295,
+            -6.5744,
+            11.49
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L3_TypicalPlan_Door_09",
+          "bounds": [
+            -9.9414,
+            4.6606,
+            9.39,
+            -9.8822,
+            5.4942,
+            11.49
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L3_TypicalPlan_Door_10",
+          "bounds": [
+            -9.4042,
+            -24.4824,
+            9.39,
+            -9.342,
+            -23.4828,
+            11.49
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L3_TypicalPlan_Door_11",
+          "bounds": [
+            -12.534,
+            23.6053,
+            9.39,
+            -12.4718,
+            24.6049,
+            11.49
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L3_TypicalPlan_Door_12",
+          "bounds": [
+            -11.6787,
+            -26.1895,
+            9.39,
+            -11.6181,
+            -25.2729,
+            11.49
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L3_TypicalPlan_Door_15",
+          "bounds": [
+            3.1358,
+            35.2242,
+            9.39,
+            3.7302,
+            35.854,
+            11.49
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L4_TypicalPlan_Door_02",
+          "bounds": [
+            -7.4583,
+            22.8669,
+            13.86,
+            -6.7863,
+            23.5355,
+            15.96
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L4_TypicalPlan_Door_04",
+          "bounds": [
+            -9.1567,
+            16.0173,
+            13.86,
+            -8.4831,
+            16.6873,
+            15.96
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L4_TypicalPlan_Door_05",
+          "bounds": [
+            5.6005,
+            -17.4048,
+            13.86,
+            6.2725,
+            -16.7362,
+            15.96
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L4_TypicalPlan_Door_06",
+          "bounds": [
+            3.0105,
+            -18.2445,
+            13.86,
+            3.7989,
+            -17.4603,
+            15.96
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L4_TypicalPlan_Door_07",
+          "bounds": [
+            10.6706,
+            -25.2868,
+            13.86,
+            10.7312,
+            -24.3702,
+            15.96
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L4_TypicalPlan_Door_08",
+          "bounds": [
+            -0.1901,
+            -7.491,
+            13.86,
+            -0.1295,
+            -6.5744,
+            15.96
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L4_TypicalPlan_Door_09",
+          "bounds": [
+            -9.9414,
+            4.6606,
+            13.86,
+            -9.8822,
+            5.4942,
+            15.96
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L4_TypicalPlan_Door_11",
+          "bounds": [
+            -12.534,
+            23.6053,
+            13.86,
+            -12.4718,
+            24.6049,
+            15.96
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KNOY_L4_TypicalPlan_Door_15",
+          "bounds": [
+            3.1358,
+            35.2242,
+            13.86,
+            3.7302,
+            35.854,
+            15.96
+          ],
+          "candidate": "door"
+        }
+      ]
+    },
+    "modular/buildings/krach_leadership_center.blend": {
+      "sha256": "17b1cb39be2ec7cb4bf6ab2048fa655d4d1a37a957c08c5d268e27efbc62821b",
+      "objects": []
+    },
+    "modular/buildings/krannert_building.blend": {
+      "sha256": "667f1c7a28fdbfffde799555037cc759a5a319bb0c4e2b9152382d0910f4cdec",
+      "objects": [
+        {
+          "object": "KRAN_Int_2F_Bloom_Door_dark_bronze",
+          "bounds": [
+            -19.05,
+            4.34,
+            4.6,
+            -17.95,
+            4.52,
+            6.84
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KRAN_Int_2F_Bloom_Door_int_oak",
+          "bounds": [
+            -19.0,
+            4.405,
+            4.61,
+            -18.0,
+            4.455,
+            6.76
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KRAN_Int_2F_Conf_Door_dark_bronze",
+          "bounds": [
+            27.64,
+            12.25,
+            4.6,
+            27.82,
+            13.35,
+            6.84
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KRAN_Int_2F_Conf_Door_int_oak",
+          "bounds": [
+            27.705,
+            12.3,
+            4.61,
+            27.755,
+            13.3,
+            6.76
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KRAN_Int_2F_Staff_Door_dark_bronze",
+          "bounds": [
+            21.84,
+            -1.05,
+            4.6,
+            22.02,
+            0.05,
+            6.84
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "KRAN_Int_2F_Staff_Door_int_oak",
+          "bounds": [
+            21.905,
+            -1.0,
+            4.61,
+            21.955,
+            0.0,
+            6.76
+          ],
+          "candidate": "door"
+        }
+      ]
+    },
+    "modular/buildings/lambert_fieldhouse.blend": {
+      "sha256": "bf9d8bb7281e115a3d56e8e2987e5cb120d7171a316cf11e49d343add7bc5e74",
+      "objects": []
+    },
+    "modular/buildings/lambertus_hall.blend": {
+      "sha256": "247ce87bbb7d7f54f3ab6a33d9a8fa78ae4a53cfd9efcea11125eea3a162ed2e",
+      "objects": []
+    },
+    "modular/buildings/latino_cultural_center_lcc_9cc71b3.blend": {
+      "sha256": "71017859af68282d7c6a1f882d7a14386000477190fdb368dc22d9ceff6bae6c",
+      "objects": []
+    },
+    "modular/buildings/lawson_hall.blend": {
+      "sha256": "6eab77face3234afb08e1276851b64efac65d73032a40f41a4f991b1ce1b4b51",
+      "objects": [
+        {
+          "object": "LWSN_R3_Plan_Door_Leaf_1",
+          "bounds": [
+            -9.1568,
+            17.7811,
+            0.92,
+            -8.4755,
+            18.4624,
+            3.0
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "LWSN_R3_Plan_Door_Leaf_2",
+          "bounds": [
+            -8.522,
+            35.6023,
+            0.92,
+            -7.8408,
+            36.2836,
+            3.0
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "LWSN_R5_Kurz_DisplayCase_Back_Glass",
+          "bounds": [
+            -0.9372,
+            -39.1231,
+            1.345,
+            0.3312,
+            -39.1113,
+            2.275
+          ],
+          "candidate": "information"
+        },
+        {
+          "object": "LWSN_R5_Kurz_DisplayCase_Base",
+          "bounds": [
+            -1.0104,
+            -39.5476,
+            0.9,
+            0.4044,
+            -39.0781,
+            1.28
+          ],
+          "candidate": "information"
+        },
+        {
+          "object": "LWSN_R5_Kurz_DisplayCase_Front_Glass",
+          "bounds": [
+            -0.9372,
+            -39.5143,
+            1.345,
+            0.3312,
+            -39.5026,
+            2.275
+          ],
+          "candidate": "information"
+        },
+        {
+          "object": "LWSN_R5_Kurz_DisplayCase_Interior_Shelf",
+          "bounds": [
+            -0.9372,
+            -39.4889,
+            1.71,
+            0.3312,
+            -39.1368,
+            1.75
+          ],
+          "candidate": "information"
+        },
+        {
+          "object": "LWSN_R5_Kurz_DisplayCase_Post",
+          "bounds": [
+            -0.9933,
+            -39.5256,
+            1.3,
+            -0.9396,
+            -39.4718,
+            2.32
+          ],
+          "candidate": "information"
+        },
+        {
+          "object": "LWSN_R5_Kurz_DisplayCase_Post.001",
+          "bounds": [
+            -0.9933,
+            -39.1539,
+            1.3,
+            -0.9396,
+            -39.1001,
+            2.32
+          ],
+          "candidate": "information"
+        },
+        {
+          "object": "LWSN_R5_Kurz_DisplayCase_Post.002",
+          "bounds": [
+            0.3337,
+            -39.5256,
+            1.3,
+            0.3873,
+            -39.4718,
+            2.32
+          ],
+          "candidate": "information"
+        },
+        {
+          "object": "LWSN_R5_Kurz_DisplayCase_Post.003",
+          "bounds": [
+            0.3337,
+            -39.1539,
+            1.3,
+            0.3873,
+            -39.1001,
+            2.32
+          ],
+          "candidate": "information"
+        },
+        {
+          "object": "LWSN_R5_Kurz_DisplayCase_Side_Glass",
+          "bounds": [
+            -1.0065,
+            -39.4889,
+            1.345,
+            -0.9947,
+            -39.1368,
+            2.275
+          ],
+          "candidate": "information"
+        },
+        {
+          "object": "LWSN_R5_Kurz_DisplayCase_Side_Glass.001",
+          "bounds": [
+            0.3888,
+            -39.4889,
+            1.345,
+            0.4005,
+            -39.1368,
+            2.275
+          ],
+          "candidate": "information"
+        },
+        {
+          "object": "LWSN_R5_Kurz_DisplayCase_Top",
+          "bounds": [
+            -1.0347,
+            -39.572,
+            2.28,
+            0.4288,
+            -39.0536,
+            2.36
+          ],
+          "candidate": "information"
+        },
+        {
+          "object": "LWSN_R5_Kurz_Lobby_Touchscreen_Kiosk_1",
+          "bounds": [
+            5.4926,
+            -39.4302,
+            0.9,
+            5.9024,
+            -39.1954,
+            2.62
+          ],
+          "candidate": "information"
+        },
+        {
+          "object": "LWSN_R5_Kurz_Lobby_Touchscreen_Kiosk_2",
+          "bounds": [
+            6.2732,
+            -39.4302,
+            0.9,
+            6.6829,
+            -39.1954,
+            2.62
+          ],
+          "candidate": "information"
+        }
+      ]
+    },
+    "modular/buildings/life_science_plant_and_soils_laboratory.blend": {
+      "sha256": "df41375d97e677ae0d76e9fcc9de01039b2002ca7e4f8870f10672846f34764d",
+      "objects": []
+    },
+    "modular/buildings/lilly_hall_e7fc13e.blend": {
+      "sha256": "dd9e5ab460cfe21138e99e0f35026f28647d1595f755bfb866384bdf901fd815",
+      "objects": []
+    },
+    "modular/buildings/lyles_porter_hall.blend": {
+      "sha256": "3202fe2495cc3e1348a73f13493d2e7bff26e9d9ece1319c01acb9a3556d74fe",
+      "objects": []
+    },
+    "modular/buildings/mackey_arena.blend": {
+      "sha256": "42ac0153bd93f3a9b3eab155a360ecfa976320bf9099731adbc1afc4a5c184bc",
+      "objects": []
+    },
+    "modular/buildings/maclure_cooperative.blend": {
+      "sha256": "2c1a3ff561099cd09b151c8d85f5ea7d991a6a86bfdbf9435a9ea06e05bcb917",
+      "objects": []
+    },
+    "modular/buildings/marc_and_sharon_hagle_hall_hagl_071ffd6.blend": {
+      "sha256": "aef0b93b31b9fcd87163cf441efe65dc9e2ce7a7b3b653fc36fc246bccc55bbc",
+      "objects": []
+    },
+    "modular/buildings/marriot_hall_7cd3eb5.blend": {
+      "sha256": "a05be043b0a1b4973919ae7970c5a5c3a0e15fad0d0f6bfb73abf13b1ddd8f7d",
+      "objects": []
+    },
+    "modular/buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend": {
+      "sha256": "e782763fa17583c5b4d9c9cd6da3b577ea52946828e8bcc6ec58b30561b596f0",
+      "objects": []
+    },
+    "modular/buildings/massing_3rd_and_west_ffa3d05.blend": {
+      "sha256": "d54faf4cd849ca0769303e12f7ad813bd6be285f69ca8b392aef47e9ede83521",
+      "objects": []
+    },
+    "modular/buildings/massing_alpha_kappa_lambda_88dda6c.blend": {
+      "sha256": "98ad6ec0ce67d7db084263ad4e06a2516050da412a16cf494c7778c6030ec2f4",
+      "objects": [
+        {
+          "object": "r02 front door oak",
+          "bounds": [
+            -383.87,
+            137.53,
+            1.78,
+            -383.81,
+            138.37,
+            3.91
+          ],
+          "candidate": "door"
+        }
+      ]
+    },
+    "modular/buildings/massing_animal_holding_facility_4733f46.blend": {
+      "sha256": "d18fdaea451e218c3048bf480000ea83d7d1f31885c0904c04f371f912a8f608",
+      "objects": []
+    },
+    "modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend": {
+      "sha256": "dd6bd45e7e45c3474c4d7a334d3d9f43bfb5d3ebbc015e45a53e925f15088f5e",
+      "objects": []
+    },
+    "modular/buildings/massing_crosswalk_commons_7c01ecd.blend": {
+      "sha256": "28856bb75d6a3314e7ceacde3b54891782778ffe93a4c63ce0bf160bb03a9996",
+      "objects": []
+    },
+    "modular/buildings/massing_earhart_hall_0f14209.blend": {
+      "sha256": "98d0fe6e52a062db8b3e2aaaad3f35a01b8ff9471546828af474aeabd095ecda",
+      "objects": []
+    },
+    "modular/buildings/massing_family_express_a07e1fb.blend": {
+      "sha256": "d994188d6075ded2ddd3b4cb3380138b9edbfd8ac3d9d997d257b67336227606",
+      "objects": []
+    },
+    "modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend": {
+      "sha256": "bb1e07f76502bf5f80f202546421fff9b954978048ee8d74d9e0c1d7216e0294",
+      "objects": []
+    },
+    "modular/buildings/massing_gemini_cooperative_fid825.blend": {
+      "sha256": "12aa4660c85ee8c9c719dd58701a2d72f3fb70eec28b89c0d80f27f813719b52",
+      "objects": []
+    },
+    "modular/buildings/massing_hillenbrand_hall_a71e418.blend": {
+      "sha256": "08858f91fb51560044f8e85db9f58a8d0032e58bd06e36bef02983671def2fcd",
+      "objects": []
+    },
+    "modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend": {
+      "sha256": "d0fcada9c416dc5ff872aa22aea3f22d6186ab87783e4e55a3f0a4573bbcde66",
+      "objects": []
+    },
+    "modular/buildings/massing_honors_college_and_residences_south_c663781.blend": {
+      "sha256": "efd7bf531b945b0391a8ea2bbd6aabdf88bd3f1fb65330a0679d5e41f665aab5",
+      "objects": []
+    },
+    "modular/buildings/massing_horizon_bank_debc8f2.blend": {
+      "sha256": "cd31f0c8f9ca8c466abcefbcdca3d6d31d377412675c2008731e4131e46e491c",
+      "objects": []
+    },
+    "modular/buildings/massing_house_1089876362_14ecd2c.blend": {
+      "sha256": "172bc7431fbd6016a8682f9e26d7ca9df5bd390a0f80a620f858892b9c601fb7",
+      "objects": []
+    },
+    "modular/buildings/massing_house_301836568_0fbca0e.blend": {
+      "sha256": "cb2271b291a67c6253931817d3f24ee82582ac17c4d3fa24529da358bf97e129",
+      "objects": []
+    },
+    "modular/buildings/massing_house_301840865_cbf7de2.blend": {
+      "sha256": "d04388618959f4962b5d4d10da067b3b039542d1eaa90c301415c8aa527aee2f",
+      "objects": []
+    },
+    "modular/buildings/massing_house_301840870_c45a5f4.blend": {
+      "sha256": "5953a35ed6005da5a59f46f60ef749ac23b170d206560e8a3d8c71041096aa52",
+      "objects": [
+        {
+          "object": "Refinement Tower Door rail Walnut.001",
+          "bounds": [
+            -436.8764,
+            65.5108,
+            1.2515,
+            -436.7664,
+            66.9821,
+            3.2985
+          ],
+          "candidate": "door_assembly"
+        },
+        {
+          "object": "Refinement Tower Door stile Walnut.001",
+          "bounds": [
+            -436.873,
+            65.4824,
+            1.165,
+            -436.7637,
+            67.0107,
+            3.255
+          ],
+          "candidate": "door_assembly"
+        }
+      ]
+    },
+    "modular/buildings/massing_house_301840871_5d1bc06.blend": {
+      "sha256": "55c74664fd9b2f6af1c1e891691562a3c90d4d36395e410c3bb938c8330601ab",
+      "objects": []
+    },
+    "modular/buildings/massing_house_301840872_582df9d.blend": {
+      "sha256": "0b2b763bc84e08ab7c7276864b1a5538262cd9d78a4b8ee1092f6c79dcc4d8c0",
+      "objects": []
+    },
+    "modular/buildings/massing_house_301841249_f827941.blend": {
+      "sha256": "93d339b3f719ede004a5a1fafbe2fb0777ee4560f84ea5cc9611f2cb91ca5e56",
+      "objects": [
+        {
+          "object": "French door",
+          "bounds": [
+            -273.9853,
+            223.2431,
+            0.62,
+            -273.8789,
+            224.165,
+            2.7
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "French door.001",
+          "bounds": [
+            -273.8658,
+            227.3913,
+            0.62,
+            -273.7594,
+            228.3132,
+            2.7
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "Front door",
+          "bounds": [
+            -280.3116,
+            221.009,
+            0.62,
+            -279.3491,
+            221.1366,
+            2.72
+          ],
+          "candidate": "door"
+        }
+      ]
+    },
+    "modular/buildings/massing_house_301841250_d63b09a.blend": {
+      "sha256": "e2455668d3f3e44882bfe12c0eb7f79023f7da98bc494ed88703365c48b9f0bf",
+      "objects": [
+        {
+          "object": "Ext_Entry_DoorN",
+          "bounds": [
+            -327.52,
+            404.34,
+            0.35,
+            -327.42,
+            405.48,
+            2.88
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "Ext_Entry_DoorS",
+          "bounds": [
+            -327.52,
+            403.12,
+            0.35,
+            -327.42,
+            404.26,
+            2.88
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "Refinement Waldron Door panel Merlot",
+          "bounds": [
+            -327.6045,
+            403.277,
+            0.47,
+            -327.5535,
+            405.328,
+            2.592
+          ],
+          "candidate": "door_assembly"
+        }
+      ]
+    },
+    "modular/buildings/massing_house_301841251_8a9a05b.blend": {
+      "sha256": "d11f42a8ad2f49ff9a28b618f1b08c9b82e8962c1c131d0999855f7f5b8b0a63",
+      "objects": []
+    },
+    "modular/buildings/massing_house_301841252_e4f8f05.blend": {
+      "sha256": "2b7ea1bad604eda35ae7c04ba92ce521a8e045aef97e8fe1ec1c87f5d89fbcb0",
+      "objects": []
+    },
+    "modular/buildings/massing_house_301841254_29ab02d.blend": {
+      "sha256": "1c2966b0972fb44d8cd142978e813570f7c3fd83817cd3abd27b0eff0e8209a2",
+      "objects": []
+    },
+    "modular/buildings/massing_house_301841256_1cc7641.blend": {
+      "sha256": "d466e8662f308261343a87ce862cdd99b2513b71dad6463e4dc336e1c043134a",
+      "objects": []
+    },
+    "modular/buildings/massing_house_301841328_39f169f.blend": {
+      "sha256": "308e9193be8768dc67c227b241c514aa5fe0e542ee5f2ea054e13057ae103825",
+      "objects": []
+    },
+    "modular/buildings/massing_house_301841330_f58ae87.blend": {
+      "sha256": "a0f247d16f3ac16a29702587f0349d3aeba5cde4b03085b45410c22bb392b100",
+      "objects": []
+    },
+    "modular/buildings/massing_house_301841332_9b3bd1f.blend": {
+      "sha256": "17d02d22c622443f2f067a44f744d170622b36bde0647bc038561c472798f0eb",
+      "objects": []
+    },
+    "modular/buildings/massing_house_301841601_7ae6159.blend": {
+      "sha256": "8a154183fc810ae5f470c731bc17c7ae89ae2866318565c8f3ce8c29610ad52f",
+      "objects": []
+    },
+    "modular/buildings/massing_house_301841603_654031c.blend": {
+      "sha256": "2b1501419016eba0f24e5d502a51339fed2d2802ed37e2f267f0e6502b7225c3",
+      "objects": []
+    },
+    "modular/buildings/massing_house_301841608_d56a4c4.blend": {
+      "sha256": "ffcee6f674a36be9f1720c0ef33aa0ed96d9ff1b00c9958cf35a7f853e4ad643",
+      "objects": []
+    },
+    "modular/buildings/massing_house_301841609_c6c9ac4.blend": {
+      "sha256": "f329d1b9a9c53fb4fc475f0a99e59755f8c183e19040523641fded9d1730a29a",
+      "objects": []
+    },
+    "modular/buildings/massing_hull_all_american_marching_band_complex_665bcb7.blend": {
+      "sha256": "3e6f7523acd4366811c0203ce30cee2ca7532945017da4854ffd4ea0b7422d80",
+      "objects": []
+    },
+    "modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend": {
+      "sha256": "9b2278d4687efebab3ff0bc728eb2aeeba8d37e9eee85f4f9c1829db0b5ac947",
+      "objects": []
+    },
+    "modular/buildings/massing_joyful_journeys_abaf5c3.blend": {
+      "sha256": "0fabc2a7f26f94d84348ad86d40432bc7c36b639b5e3865a1beb80251f519747",
+      "objects": []
+    },
+    "modular/buildings/massing_kappa_sigma_c1b36ec.blend": {
+      "sha256": "b7fee44bed2447f5550ff5f892dccf10ee4a2b04803003fd7bd379ea8e117487",
+      "objects": [
+        {
+          "object": "limestone plaque",
+          "bounds": [
+            377.6984,
+            -151.9371,
+            1.625,
+            378.2005,
+            -151.8424,
+            2.375
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "limestone plaque.001",
+          "bounds": [
+            387.0943,
+            -152.214,
+            1.625,
+            387.5965,
+            -152.1193,
+            2.375
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "oak entrance door",
+          "bounds": [
+            382.3214,
+            -151.4075,
+            0.825,
+            383.3139,
+            -151.2784,
+            2.875
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "theatre blue door",
+          "bounds": [
+            374.3399,
+            -141.1538,
+            7.1,
+            375.1913,
+            -141.0688,
+            9.1
+          ],
+          "candidate": "door"
+        }
+      ]
+    },
+    "modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend": {
+      "sha256": "437a354c1a08e16e8073b2101d5657dcdd1f4fa600024a4d3423a5e721543d59",
+      "objects": [
+        {
+          "object": "Refinement Headhouse Door Stainless.002",
+          "bounds": [
+            -45.7185,
+            28.945,
+            0.1025,
+            -45.5815,
+            30.735,
+            2.2975
+          ],
+          "candidate": "door_assembly"
+        },
+        {
+          "object": "Refinement Phenotyping 0 Door Horticultural glass",
+          "bounds": [
+            -39.6975,
+            32.26,
+            0.11,
+            -38.6625,
+            32.3,
+            2.25
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "Refinement Phenotyping 1 Door Horticultural glass",
+          "bounds": [
+            -31.9525,
+            17.66,
+            0.11,
+            -30.9175,
+            17.7,
+            2.25
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "Refinement Phenotyping 2 Door Horticultural glass",
+          "bounds": [
+            -23.2225,
+            17.66,
+            0.11,
+            -22.1875,
+            17.7,
+            2.25
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "Refinement Phenotyping 3 Door Horticultural glass",
+          "bounds": [
+            -14.4925,
+            17.66,
+            0.11,
+            -13.4575,
+            17.7,
+            2.25
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "Refinement Phenotyping 4 Door Horticultural glass",
+          "bounds": [
+            -5.7625,
+            17.66,
+            0.11,
+            -4.7275,
+            17.7,
+            2.25
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "Refinement Phenotyping 5 Door Horticultural glass",
+          "bounds": [
+            2.9675,
+            17.66,
+            0.11,
+            4.0025,
+            17.7,
+            2.25
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "Refinement Phenotyping 6 Door Horticultural glass",
+          "bounds": [
+            10.3475,
+            17.66,
+            0.11,
+            11.3825,
+            17.7,
+            2.25
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "Refinement Range 1 Range plaque Deep teal",
+          "bounds": [
+            47.4775,
+            53.377,
+            1.9625,
+            47.5465,
+            54.873,
+            2.4775
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "Refinement Range 10 Range plaque Deep teal",
+          "bounds": [
+            -25.5465,
+            -7.748,
+            1.9625,
+            -25.4775,
+            -6.252,
+            2.4775
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "Refinement Range 11 Range plaque Deep teal",
+          "bounds": [
+            46.4775,
+            -23.293,
+            1.9625,
+            46.5465,
+            -21.797,
+            2.4775
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "Refinement Range 12 Range plaque Deep teal",
+          "bounds": [
+            -26.0065,
+            -22.823,
+            1.9625,
+            -25.9375,
+            -21.327,
+            2.4775
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "Refinement Range 3 Range plaque Deep teal",
+          "bounds": [
+            46.7575,
+            38.147,
+            1.9625,
+            46.8265,
+            39.643,
+            2.4775
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "Refinement Range 5 Range plaque Deep teal",
+          "bounds": [
+            46.4675,
+            22.797,
+            1.9625,
+            46.5365,
+            24.293,
+            2.4775
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "Refinement Range 7 Range plaque Deep teal",
+          "bounds": [
+            46.3475,
+            7.332,
+            1.9625,
+            46.4165,
+            8.828,
+            2.4775
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "Refinement Range 8 Range plaque Deep teal",
+          "bounds": [
+            -25.4765,
+            7.452,
+            1.9625,
+            -25.4075,
+            8.948,
+            2.4775
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "Refinement Range 9 Range plaque Deep teal",
+          "bounds": [
+            46.7475,
+            -8.058,
+            1.9625,
+            46.8165,
+            -6.562,
+            2.4775
+          ],
+          "candidate": "exhibit"
+        }
+      ]
+    },
+    "modular/buildings/massing_mann_hall_2b4ebda.blend": {
+      "sha256": "84e76ae2352f7b4b918ac22f76556d796f7cb19d4965c771d622cacb2611794b",
+      "objects": []
+    },
+    "modular/buildings/massing_marwood_cooperative_fid827.blend": {
+      "sha256": "18a8b66470ec81a11faa7b3477c6ff2e4529dca102ba2a366a223db553927a27",
+      "objects": []
+    },
+    "modular/buildings/massing_matthews_hall_mthw_9326885.blend": {
+      "sha256": "67fd2b9b661d4c50b9b185e89337727e3334aefc9daf772345b4f379e12b33c2",
+      "objects": []
+    },
+    "modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend": {
+      "sha256": "a58f2185dda82ccd6cb5e6e9417e57cf2090abd788f13dc6c0b1a2090dde0ec7",
+      "objects": [
+        {
+          "object": "Refinement FID918 Steel door Private dining sage",
+          "bounds": [
+            -157.3975,
+            -686.8925,
+            0.0,
+            -157.3331,
+            -685.8918,
+            2.371
+          ],
+          "candidate": "door"
+        }
+      ]
+    },
+    "modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend": {
+      "sha256": "6ab88f34f96e7b1b28aeb84d24fb266724ddc75b79b38f7e69b69cac47e49b76",
+      "objects": []
+    },
+    "modular/buildings/massing_phi_kappa_tau_139b9d7.blend": {
+      "sha256": "498aca3b5a57e339946a665c61072eee1bd7ff9c7f1d83150a0f62808874c4f5",
+      "objects": []
+    },
+    "modular/buildings/massing_provenance_apartments_005_960f6b0.blend": {
+      "sha256": "a580a1638ca87a81960db9f261de6ed8ef6a4fa01f61c33adb104caafb291f90",
+      "objects": []
+    },
+    "modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend": {
+      "sha256": "85e52df38152969aefceb5f59803c85f8f8052ab969c66a23166baf14dace944",
+      "objects": []
+    },
+    "modular/buildings/massing_purdue_fire_department_520430b.blend": {
+      "sha256": "8414c8f443cdc7cac0f996379d13e5fb3c9b9b1676d62e2a828a684863c7635c",
+      "objects": []
+    },
+    "modular/buildings/massing_purdue_football_performance_complex_f106c29.blend": {
+      "sha256": "edfcbe3bf60fe8709b4d8f1c4dcc1633a3daac32d8e1357f1f00ddf20df69f84",
+      "objects": []
+    },
+    "modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend": {
+      "sha256": "add8d2bcbac5ce4a5b390341e3543334e223134e03537684c954affdc66c7490",
+      "objects": [
+        {
+          "object": "PGSC basement door",
+          "bounds": [
+            -2.092,
+            -1.4,
+            -3.4,
+            -2.057,
+            -0.51,
+            -1.28
+          ],
+          "candidate": "door"
+        }
+      ]
+    },
+    "modular/buildings/massing_purdue_lutheran_ministry_5425b3c.blend": {
+      "sha256": "997d2de763d47a78f4d70dc2205fbade35dd346cc6a1da1cc4aa7b2d3c1d3f95",
+      "objects": [
+        {
+          "object": "Glazed entry door",
+          "bounds": [
+            -3.68,
+            -7.616,
+            1.08,
+            -2.51,
+            -7.604,
+            3.24
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "Upper deck door",
+          "bounds": [
+            -1.55,
+            3.49,
+            3.92,
+            -0.65,
+            3.57,
+            5.95
+          ],
+          "candidate": "door"
+        }
+      ]
+    },
+    "modular/buildings/massing_purdue_police_department_19f467e.blend": {
+      "sha256": "3de1861fb6b3862b11f883c7ce37a6f0b490ca80c9e5ba5299a518fea5e80ba1",
+      "objects": []
+    },
+    "modular/buildings/massing_purdue_village_administration_building_3faae6c.blend": {
+      "sha256": "484ce5e4f33f46655467917aef6a18441cc6e6118d77972ef8d55d7fb1d3d5db",
+      "objects": []
+    },
+    "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend": {
+      "sha256": "894ed30d0865f67b5cfd0bccef9348f8c1c54be8f9484f47d12ddbeb8b1bd2af",
+      "objects": [
+        {
+          "object": "Dark recessed display case back",
+          "bounds": [
+            -3.09,
+            -11.8,
+            0.648,
+            1.29,
+            3.7,
+            2.87
+          ],
+          "candidate": "information"
+        },
+        {
+          "object": "Lounge beverage vending machine",
+          "bounds": [
+            -11.82,
+            11.57,
+            0.64,
+            -11.18,
+            12.48,
+            2.55
+          ],
+          "candidate": "vending"
+        },
+        {
+          "object": "Tall brushed donor plaque",
+          "bounds": [
+            0.323,
+            12.16,
+            1.35,
+            0.349,
+            16.62,
+            3.56
+          ],
+          "candidate": "exhibit"
+        }
+      ]
+    },
+    "modular/buildings/massing_riverside_covenannt_church_3a60684.blend": {
+      "sha256": "24b484a22ba2d5df3f6b72e6c57ff9d578abe6ba5cd3bb8eeb25a0f91d5a61d0",
+      "objects": [
+        {
+          "object": "Int_Lining_E_DoorHead",
+          "bounds": [
+            -124.8127,
+            2006.7074,
+            2.18,
+            -124.7438,
+            2007.778,
+            4.6
+          ],
+          "candidate": "door"
+        }
+      ]
+    },
+    "modular/buildings/massing_shreve_hall_06d270a.blend": {
+      "sha256": "1cd5fb807a9f2c457c73c194dea6f3f3d2b37202abf079a7aa27854095e03ba9",
+      "objects": []
+    },
+    "modular/buildings/massing_smith_hall_4c2018f.blend": {
+      "sha256": "2b27290e83364512a3ed0ed5d84cba7be3d98fafd9e31c34274aac6a89906661",
+      "objects": []
+    },
+    "modular/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451.blend": {
+      "sha256": "a5b34af5a56a83234a45c3be3e2f6a15293b9058f6621cbc96976a6b415174aa",
+      "objects": [
+        {
+          "object": "Plaque INSTITUTE OF RELIGION",
+          "bounds": [
+            -337.739,
+            -288.5047,
+            1.8191,
+            -337.71,
+            -287.4156,
+            1.8891
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "Plaque OF LATTER-DAY SAINTS",
+          "bounds": [
+            -337.7402,
+            -288.5547,
+            1.996,
+            -337.7088,
+            -287.3669,
+            2.073
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "Plaque THE CHURCH OF JESUS CHRIST",
+          "bounds": [
+            -337.7438,
+            -288.701,
+            2.1544,
+            -337.7051,
+            -287.2192,
+            2.2511
+          ],
+          "candidate": "exhibit"
+        }
+      ]
+    },
+    "modular/buildings/massing_the_moosehead_lounge_f81529e.blend": {
+      "sha256": "443ac8515f5f7bee673576a755db1626c5ba791ae3f24d391575c16f14ab7f9f",
+      "objects": []
+    },
+    "modular/buildings/massing_the_pete_dye_clubhouse_a3a9641.blend": {
+      "sha256": "a233b6ed389450d1f3dad059c63209b9f33938dcb6309b6f48ac855c00690bbe",
+      "objects": []
+    },
+    "modular/buildings/massing_triangle_fraternity_8477ad9.blend": {
+      "sha256": "f836ddfb32b56cdd44b1374e6c8da8a8fc4899a6cc71680121ff029a4d7d2742",
+      "objects": []
+    },
+    "modular/buildings/massing_turf_recreation_exercise_center_9622f45.blend": {
+      "sha256": "bbc979bfc245c6ae6ad45921f92890084e7e32604ca252bff563255e7213a9c3",
+      "objects": []
+    },
+    "modular/buildings/massing_twin_pines_cooperative_8f606f9.blend": {
+      "sha256": "719b61d3b7a0555cca387f9b379277a7c4804eea404c120487b29668701e082f",
+      "objects": [
+        {
+          "object": "Door",
+          "bounds": [
+            -340.2275,
+            74.17,
+            0.64,
+            -340.1825,
+            75.13,
+            2.76
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "Door.002",
+          "bounds": [
+            -317.0975,
+            72.725,
+            0.64,
+            -317.0525,
+            73.675,
+            2.74
+          ],
+          "candidate": "door"
+        }
+      ]
+    },
+    "modular/buildings/massing_union_club_hotel_0d22460.blend": {
+      "sha256": "6d38e739c1f2567b06c8c67ff311729c40d41eb08878f6d9108f2bc1513d1779",
+      "objects": [
+        {
+          "object": "North elevator pair of doors",
+          "bounds": [
+            248.482,
+            -175.536,
+            0.09,
+            250.082,
+            -175.5,
+            2.16
+          ],
+          "candidate": "elevator_door"
+        },
+        {
+          "object": "North elevator pair of doors.001",
+          "bounds": [
+            248.482,
+            -175.536,
+            3.69,
+            250.082,
+            -175.5,
+            5.76
+          ],
+          "candidate": "elevator_door"
+        },
+        {
+          "object": "North elevator pair of doors.002",
+          "bounds": [
+            248.482,
+            -175.536,
+            6.89,
+            250.082,
+            -175.5,
+            8.96
+          ],
+          "candidate": "elevator_door"
+        },
+        {
+          "object": "North elevator pair of doors.003",
+          "bounds": [
+            248.482,
+            -175.536,
+            9.99,
+            250.082,
+            -175.5,
+            12.06
+          ],
+          "candidate": "elevator_door"
+        },
+        {
+          "object": "North elevator pair of doors.004",
+          "bounds": [
+            248.482,
+            -175.536,
+            13.09,
+            250.082,
+            -175.5,
+            15.16
+          ],
+          "candidate": "elevator_door"
+        },
+        {
+          "object": "Revolving door bronze stiles",
+          "bounds": [
+            266.7007,
+            -272.826,
+            0.16,
+            268.7033,
+            -270.666,
+            2.53
+          ],
+          "candidate": "door_assembly"
+        },
+        {
+          "object": "Revolving door drum",
+          "bounds": [
+            266.602,
+            -272.846,
+            0.068,
+            268.802,
+            -270.646,
+            2.616
+          ],
+          "candidate": "door_assembly"
+        },
+        {
+          "object": "Revolving door leaf",
+          "bounds": [
+            267.702,
+            -271.746,
+            0.19,
+            268.6823,
+            -271.4641,
+            2.51
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "Revolving door leaf.001",
+          "bounds": [
+            267.4201,
+            -271.746,
+            0.19,
+            267.702,
+            -270.7657,
+            2.51
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "Revolving door leaf.002",
+          "bounds": [
+            266.7217,
+            -272.0279,
+            0.19,
+            267.702,
+            -271.746,
+            2.51
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "Revolving door leaf.003",
+          "bounds": [
+            267.702,
+            -272.7263,
+            0.19,
+            267.9839,
+            -271.746,
+            2.51
+          ],
+          "candidate": "door"
+        }
+      ]
+    },
+    "modular/buildings/massing_university_book_store_717bf2c.blend": {
+      "sha256": "6b4a49ab4ad40d48aa9a58c7249e54ff284d7d019f6c50c5a8184fa4d8db4586",
+      "objects": []
+    },
+    "modular/buildings/massing_university_church_84b2a1b.blend": {
+      "sha256": "5f3e581710655c24377d687a6fc815c519ced2896abd44ed746354544d64865a",
+      "objects": []
+    },
+    "modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend": {
+      "sha256": "4749d3d0ab08977a81c6c9f236727881604d6bec78ca2f99f907ef8282ae17d6",
+      "objects": []
+    },
+    "modular/buildings/massing_village_bottle_shoppe_6a17e23.blend": {
+      "sha256": "cc7512471af8f80feee5728da6a61356f449828faac8cc34f2562cd88430f89a",
+      "objects": []
+    },
+    "modular/buildings/massing_von_s_d207e41.blend": {
+      "sha256": "0c27e7fbc2d23458053aa0a8be539400180063ab58d09baf98892599257e863a",
+      "objects": []
+    },
+    "modular/buildings/massing_west_lafayette_intermediate_school_d72f0fa.blend": {
+      "sha256": "bbc5175973bda864bbb294971cccd7a6408cfd2b84677732e5a42285e6604cb7",
+      "objects": []
+    },
+    "modular/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend": {
+      "sha256": "1e89a79b1268a9690339ef9354edc099ac7d8839c24555e2266eb0b3bed588c4",
+      "objects": []
+    },
+    "modular/buildings/massing_whistler_hall_6f6bf8d.blend": {
+      "sha256": "5f9efa1e346d5853906d295f1b310624fe825231e40968f2fe59c4a2a49bc7d8",
+      "objects": []
+    },
+    "modular/buildings/massing_windsor_halls_80aeb51.blend": {
+      "sha256": "0f69d2c98e3e8f85a464f9a776047222607abb20f202bf7d254e473f41a4f6d5",
+      "objects": [
+        {
+          "object": "Refinement Warren and Vawter Plaque edge Brushed brass.001",
+          "bounds": [
+            18.8405,
+            -13.763,
+            2.718,
+            20.3435,
+            71.273,
+            3.402
+          ],
+          "candidate": "exhibit"
+        }
+      ]
+    },
+    "modular/buildings/massing_yue_kong_pao_hall_a3cb766.blend": {
+      "sha256": "f0eb3f2c571be7f0f473738339fb4a75eeeb794501aef29af84ee506b8ca17ee",
+      "objects": []
+    },
+    "modular/buildings/materials_science_and_electrical_engineering_msee.blend": {
+      "sha256": "d37ef6b8003d8376454c68131eb2bf3266daf988bae9e5cd0113fe1c7459b2e0",
+      "objects": []
+    },
+    "modular/buildings/math_sciences.blend": {
+      "sha256": "8e162052be4e88b155f4cf32d7f042b3f8b70c635be08fcfeaddc91643951ac5",
+      "objects": [
+        {
+          "object": "MATH_2026_Testing_Room_352_Door",
+          "bounds": [
+            10.36,
+            -21.435,
+            8.234,
+            11.14,
+            -21.375,
+            10.334
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "MATH_Address_Plaque",
+          "bounds": [
+            0.0909,
+            -0.0041,
+            0.0,
+            0.6615,
+            0.311,
+            0.0
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "MATH_West_Door_Leaf_-1.2",
+          "bounds": [
+            -0.04,
+            -0.55,
+            -1.4,
+            0.04,
+            0.55,
+            1.4
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "MATH_West_Door_Leaf_1.2",
+          "bounds": [
+            -0.04,
+            -0.55,
+            -1.4,
+            0.04,
+            0.55,
+            1.4
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "Refinement Wayfinding Directory Lounge navy",
+          "bounds": [
+            0.932,
+            -22.8665,
+            5.8685,
+            10.831,
+            -22.8075,
+            31.5555
+          ],
+          "candidate": "information"
+        }
+      ]
+    },
+    "modular/buildings/mccutcheon_hall.blend": {
+      "sha256": "a42a30d71af21f6527db0615ec4add058b7867e4605e45a37c88346ac8326fd2",
+      "objects": []
+    },
+    "modular/buildings/mcdonald_s_ab77b70.blend": {
+      "sha256": "39de50bdd0aabace3087e688a30c979fcc5d88d4b18f44b49495fca535d22670",
+      "objects": []
+    },
+    "modular/buildings/mechanical_engineering.blend": {
+      "sha256": "d6188e71b0992277bcc1291b4810f93c625bb46819946b5f61d48197bacea598",
+      "objects": [
+        {
+          "object": "ME_SP_GW_Plaque_0",
+          "bounds": [
+            -50.9375,
+            -2.7782,
+            5.0288,
+            -49.5671,
+            -1.6497,
+            5.1198
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "ME_SP_GW_Plaque_1",
+          "bounds": [
+            -50.7283,
+            -2.6052,
+            4.8842,
+            -49.7738,
+            -1.8207,
+            4.9437
+          ],
+          "candidate": "exhibit"
+        }
+      ]
+    },
+    "modular/buildings/meredith_hall_4bb4188.blend": {
+      "sha256": "e63f847f3f45cdd6dcf3a8b137f362b3a56f36f652f23e890bad6872e768b91c",
+      "objects": []
+    },
+    "modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend": {
+      "sha256": "d520d881bd41362de24039f6cd81069981872110c2772d33f7f14f1f9e66c5c0",
+      "objects": [
+        {
+          "object": "AQUA R1 | north entry glazed door leaf 1",
+          "bounds": [
+            -3.07,
+            49.835,
+            0.3,
+            -1.63,
+            49.925,
+            2.8
+          ],
+          "candidate": "door_assembly"
+        },
+        {
+          "object": "AQUA R1 | north entry glazed door leaf 2",
+          "bounds": [
+            -1.5,
+            49.835,
+            0.3,
+            -0.06,
+            49.925,
+            2.8
+          ],
+          "candidate": "door_assembly"
+        },
+        {
+          "object": "AQUA R1 | north entry glazed door leaf 3",
+          "bounds": [
+            0.06,
+            49.835,
+            0.3,
+            1.5,
+            49.925,
+            2.8
+          ],
+          "candidate": "door_assembly"
+        },
+        {
+          "object": "AQUA R1 | north entry glazed door leaf 4",
+          "bounds": [
+            1.63,
+            49.835,
+            0.3,
+            3.07,
+            49.925,
+            2.8
+          ],
+          "candidate": "door_assembly"
+        }
+      ]
+    },
+    "modular/buildings/national_soil_erosion_laboratory.blend": {
+      "sha256": "ac46ea3c5781ef34386670dee5acb50ff78cfe69d8d68544eb3670db3e1950dc",
+      "objects": []
+    },
+    "modular/buildings/native_american_educational_and_cultural_center_nacc.blend": {
+      "sha256": "7bf314e1d359b0796682d29f6ad089c5bcba62ae998e19af9bec685e086bfd4f",
+      "objects": [
+        {
+          "object": "Alley kitchen door vision double hung glass",
+          "bounds": [
+            -4.5935,
+            -4.085,
+            0.805,
+            -4.5785,
+            -3.275,
+            2.808
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "Black campus center wall plaque",
+          "bounds": [
+            3.69,
+            4.742,
+            1.91,
+            4.73,
+            4.77,
+            2.72
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "Center plaque lettering 0",
+          "bounds": [
+            3.8703,
+            4.767,
+            2.5593,
+            4.5498,
+            4.775,
+            2.6153
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "Center plaque lettering 1",
+          "bounds": [
+            3.9329,
+            4.767,
+            2.4193,
+            4.4819,
+            4.775,
+            2.4753
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "Center plaque lettering 2",
+          "bounds": [
+            4.1258,
+            4.767,
+            2.28,
+            4.2979,
+            4.775,
+            2.3349
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "Center plaque lettering 3",
+          "bounds": [
+            3.8518,
+            4.767,
+            2.1393,
+            4.5643,
+            4.775,
+            2.1953
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "Parking-lot accessible door vision double hung glass",
+          "bounds": [
+            -1.09,
+            -5.6205,
+            0.805,
+            -0.01,
+            -5.6055,
+            2.828
+          ],
+          "candidate": "door"
+        }
+      ]
+    },
+    "modular/buildings/neil_armstrong_hall.blend": {
+      "sha256": "49c453e99d7362c006b61d4178aa309722cdaaaddc2fabea49682e1040d31771",
+      "objects": [
+        {
+          "object": "ARMS_Display_GoldPlaque_0",
+          "bounds": [
+            -51.92,
+            1.1,
+            0.564,
+            -51.88,
+            1.7,
+            0.814
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "ARMS_Display_GoldPlaque_1",
+          "bounds": [
+            -51.92,
+            3.3,
+            0.564,
+            -51.88,
+            3.9,
+            0.814
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "ARMS_Display_GoldPlaque_2",
+          "bounds": [
+            -51.92,
+            5.5,
+            0.564,
+            -51.88,
+            6.1,
+            0.814
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "ARMS_Display_GoldPlaque_3",
+          "bounds": [
+            -51.92,
+            7.7,
+            0.564,
+            -51.88,
+            8.3,
+            0.814
+          ],
+          "candidate": "exhibit"
+        }
+      ]
+    },
+    "modular/buildings/niswonger_aviation_tech.blend": {
+      "sha256": "0a92afcb151c8c47a9d5cf95927f776a8246ace4b34f037740c6173688686a1b",
+      "objects": []
+    },
+    "modular/buildings/northwest_chiller_plant.blend": {
+      "sha256": "8233742395e05a08963b2a1ab6c1d57b11b29e55aa0efb28e4f87d66569b13dd",
+      "objects": []
+    },
+    "modular/buildings/owen_hall.blend": {
+      "sha256": "fec734e61fe9cbce84376f982dbcfbf4d9492537c5b8631c90456ef5700b081d",
+      "objects": [
+        {
+          "object": "OWEN_Site_Plaque_Landscape",
+          "bounds": [
+            -51.279,
+            -53.5274,
+            0.0,
+            39.2778,
+            29.0604,
+            3.91
+          ],
+          "candidate": "exhibit"
+        }
+      ]
+    },
+    "modular/buildings/peirce_hall.blend": {
+      "sha256": "4b42296ca725d76a20ca92e1eea9b8575009903acd1f5cd4eff51ee867005d52",
+      "objects": []
+    },
+    "modular/buildings/phi_delta_theta_258cddd.blend": {
+      "sha256": "585abe6f4b1e1f94fb5de302445c658d26bbf24528b8b34e42212c2c9feb63d3",
+      "objects": []
+    },
+    "modular/buildings/phi_kappa_psi_fid856.blend": {
+      "sha256": "3b0587d228503efdbf307832879c401865a8d3723de206ed929471640f3f2815",
+      "objects": []
+    },
+    "modular/buildings/phi_kappa_sigma_fid829.blend": {
+      "sha256": "acf745d9fe59dce2e296eef91348e841661acc10c0cb17d740f2f43a9f9bfcbf",
+      "objects": []
+    },
+    "modular/buildings/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend": {
+      "sha256": "f5c25fc51b741ff9f2091054783f96ac10f03994e07d3f34a69b684bb0b097b1",
+      "objects": []
+    },
+    "modular/buildings/physics_building_phys_3bf42f3.blend": {
+      "sha256": "80f7301ec7c8c91bced31922f91ef05cd9734bd7c064179eae2c078459c55506",
+      "objects": [
+        {
+          "object": "PHYS_Int_G_Shop_Door_dark_metal",
+          "bounds": [
+            -10.8478,
+            41.5459,
+            0.0,
+            -9.8661,
+            42.3933,
+            2.22
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "PHYS_Int_G_Shop_Door_int_oak",
+          "bounds": [
+            -10.7602,
+            41.6342,
+            0.01,
+            -9.9536,
+            42.305,
+            2.14
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "PHYS_Int_PrimeLab_Door_dark_metal",
+          "bounds": [
+            -13.6458,
+            37.7612,
+            0.0,
+            -12.7985,
+            38.7429,
+            2.22
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "PHYS_Int_PrimeLab_Door_int_oak",
+          "bounds": [
+            -13.5575,
+            37.8488,
+            0.01,
+            -12.8867,
+            38.6553,
+            2.14
+          ],
+          "candidate": "door"
+        }
+      ]
+    },
+    "modular/buildings/pi_kappa_phi_50e4645.blend": {
+      "sha256": "f265c16953c90ca8d519aac89cb31f5f776375a09480422d11e299ec09360247",
+      "objects": []
+    },
+    "modular/buildings/potter_engineering.blend": {
+      "sha256": "40252371158681260567f8b7ad8d6a4230a3c50a8af9de20d21d341dccbdb3e2",
+      "objects": [
+        {
+          "object": "POTR_SP_Ext_Penthouse_Roof_Door",
+          "bounds": [
+            24.0,
+            38.8,
+            13.41,
+            25.5,
+            38.91,
+            15.61
+          ],
+          "candidate": "door_assembly"
+        },
+        {
+          "object": "POTR_SP_Ext_SW_Stair_1S05_Door",
+          "bounds": [
+            7.0,
+            -0.52,
+            0.0,
+            8.0,
+            -0.41,
+            2.2
+          ],
+          "candidate": "door"
+        },
+        {
+          "object": "POTR_SP_Interior_Elevator_1E02_Doors",
+          "bounds": [
+            19.88,
+            20.87,
+            0.61,
+            20.03,
+            22.35,
+            2.86
+          ],
+          "candidate": "elevator_door"
+        }
+      ]
+    },
+    "modular/buildings/psychological_sciences.blend": {
+      "sha256": "66906f1bb1a2591bed32c8455559bbfca0db1a0d20f9e099a7dc3ee4dabfb24c",
+      "objects": []
+    },
+    "modular/buildings/purdue_adm_agricultural_innovation_center.blend": {
+      "sha256": "bd3cec49c32f7e57b241ed595a6127b5caac828371dd12e1d051a9721602ac51",
+      "objects": []
+    },
+    "modular/buildings/purdue_baseball_clubhouse.blend": {
+      "sha256": "93f84828eba36786aa83a0895f35d4b43868dfab5654d4a29464ef62f261630f",
+      "objects": []
+    },
+    "modular/buildings/purdue_brunner_equine_hospital.blend": {
+      "sha256": "799922dec10e74fdb1917a8e20634cd846cf5c31978b15d3af57c4081a590824",
+      "objects": []
+    },
+    "modular/buildings/purdue_brunner_small_animal_hospital.blend": {
+      "sha256": "b0f151bcdb46f04ae2a3104c33ef5904f2786af3b0183dfb1f83055266870959",
+      "objects": []
+    },
+    "modular/buildings/purdue_crew_boathouse.blend": {
+      "sha256": "441581ae3fdf5a26f4abd4132e1af9d894f1cbab26174b4f1db451221405bd02",
+      "objects": []
+    },
+    "modular/buildings/purdue_drug_discovery_facility_fc72a4a.blend": {
+      "sha256": "36db506e96d4df3b55378d3f676a9c8b806cf4de2c62201d2397278df54702e0",
+      "objects": []
+    },
+    "modular/buildings/purdue_memorial_union.blend": {
+      "sha256": "7e58bc76059c702c66808632f6fec9d1021cd913be496cdd36424a4addc97325",
+      "objects": [
+        {
+          "object": "PMU_South_Door_1",
+          "bounds": [
+            11.437,
+            -42.781,
+            2.865,
+            12.52,
+            -42.479,
+            5.1168
+          ],
+          "id": "purdue_memorial_union/south/door_1",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            12.52,
+            -42.68,
+            2.85
+          ],
+          "axis": "Z",
+          "open_deg": 80.0
+        },
+        {
+          "object": "PMU_South_Door_2",
+          "bounds": [
+            12.58,
+            -42.73,
+            2.865,
+            14.08,
+            -42.53,
+            5.1168
+          ],
+          "id": "purdue_memorial_union/south/door_2",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            12.58,
+            -42.68,
+            2.85
+          ],
+          "axis": "Z",
+          "open_deg": -80.0
+        },
+        {
+          "object": "PMU_South_Door_3",
+          "bounds": [
+            14.14,
+            -42.73,
+            2.865,
+            15.64,
+            -42.53,
+            5.1168
+          ],
+          "id": "purdue_memorial_union/south/door_3",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            15.64,
+            -42.68,
+            2.85
+          ],
+          "axis": "Z",
+          "open_deg": 80.0
+        },
+        {
+          "object": "PMU_South_Door_4",
+          "bounds": [
+            15.7,
+            -42.781,
+            2.865,
+            16.8955,
+            -42.479,
+            5.1168
+          ],
+          "id": "purdue_memorial_union/south/door_4",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            15.7,
+            -42.68,
+            2.85
+          ],
+          "axis": "Z",
+          "open_deg": -80.0
+        }
+      ]
+    },
+    "modular/buildings/purdue_softball_clubhouse.blend": {
+      "sha256": "b13d3842a065f0cd2c4f5862b7bd07c03bc3760234cc0efe0d100b714263b3e4",
+      "objects": []
+    },
+    "modular/buildings/purdue_transportation_service_wash.blend": {
+      "sha256": "5bc3d94867d0dcffd71c59bcb4cef5203ff6099380e9b8c5df4b4787fccc6711",
+      "objects": []
+    },
+    "modular/buildings/purdue_university_daniel_turf_center_e69b7da.blend": {
+      "sha256": "d2e9a15236ea2b16f02ec8ac64ee8433ad4964fc88f84e3dc7eb2405acb5e9a0",
+      "objects": []
+    },
+    "modular/buildings/purdue_well_house_9.blend": {
+      "sha256": "340e394bd509f206939529940a87efc0b5e80ff2ebf0332207f70968cd7438b0",
+      "objects": []
+    },
+    "modular/buildings/rawls_hall.blend": {
+      "sha256": "dc8ca841237c6061555fe0bbdc58d21a0f85ccd769533a1f68689ce32043180d",
+      "objects": [
+        {
+          "object": "Glazing_NELoggia_DoorE",
+          "bounds": [
+            37.4294,
+            14.0091,
+            0.15,
+            39.0093,
+            14.0264,
+            2.75
+          ],
+          "candidate": "door_assembly"
+        },
+        {
+          "object": "Glazing_NELoggia_DoorW",
+          "bounds": [
+            35.6895,
+            13.9901,
+            0.15,
+            37.2694,
+            14.0074,
+            2.75
+          ],
+          "candidate": "door_assembly"
+        },
+        {
+          "object": "Glazing_NWEntry_DoorN",
+          "bounds": [
+            -21.1775,
+            15.8702,
+            0.25,
+            -21.1544,
+            17.9901,
+            2.36
+          ],
+          "candidate": "door_assembly"
+        },
+        {
+          "object": "Glazing_NWEntry_DoorS",
+          "bounds": [
+            -21.1522,
+            13.5503,
+            0.25,
+            -21.1291,
+            15.6702,
+            2.36
+          ],
+          "candidate": "door_assembly"
+        }
+      ]
+    },
+    "modular/buildings/ray_w_herrick_laboratories.blend": {
+      "sha256": "ad06bd364f751862130df3a398a1d810d1068c0360400e8dc3eba4504af3b871",
+      "objects": []
+    },
+    "modular/buildings/redeemer_lutheran_church_2e5ce2f.blend": {
+      "sha256": "1e6d602efffcf818c9ae87fa31acad48f14c7a40db8dfa0f26b3b275d2641c97",
+      "objects": []
+    },
+    "modular/buildings/ross_ade.blend": {
+      "sha256": "4704559d5ac509b18fcecb11482558110641c9dd9a2c686ccfc0941ae6a9b84b",
+      "objects": []
+    },
+    "modular/buildings/samara_f6b8e61.blend": {
+      "sha256": "3cc2b7c69b5cc5b1e8c275cd7be55f8452815219009518f1ef542d71dae23a82",
+      "objects": []
+    },
+    "modular/buildings/schleman_hall_schm_ad4b05b.blend": {
+      "sha256": "1e0dcc0bf6c38b2993188dd3c594c7ba8611cad3a7f8820570c15b98fa516c29",
+      "objects": [
+        {
+          "object": "SCHM_Directory_N",
+          "bounds": [
+            -123.5778,
+            -165.7804,
+            2.0529,
+            -121.7221,
+            -165.725,
+            2.4347
+          ],
+          "candidate": "information"
+        },
+        {
+          "object": "SCHM_Directory_S",
+          "bounds": [
+            -123.0914,
+            -187.565,
+            2.0529,
+            -121.2357,
+            -187.5096,
+            2.4347
+          ],
+          "candidate": "information"
+        }
+      ]
+    },
+    "modular/buildings/shealy_frances_m_residence_hall_a210e50.blend": {
+      "sha256": "f4d537db68a0c5f9ba9b3daed7510183bbaaa5a5dd642bd6ef11b0b94d515f8b",
+      "objects": []
+    },
+    "modular/buildings/shoemaker_cooperative_2159ea4.blend": {
+      "sha256": "cbae289d091c5b60ec40729c26ebc0631e6c51cd52b384d72d9441b4fbb04b96",
+      "objects": []
+    },
+    "modular/buildings/sigma_alpha_epsilon_fid849.blend": {
+      "sha256": "aab2c1f7d8cf995994fba7a4994b036d0ee4d4d991fb26fbcf7369c380e654de",
+      "objects": []
+    },
+    "modular/buildings/sigma_chi_fid828.blend": {
+      "sha256": "61821294d9118f21dd6f862e7b23a6c29fdfa311000055770ace345a6504faba",
+      "objects": []
+    },
+    "modular/buildings/slayter_center_for_performing_arts_f45259b.blend": {
+      "sha256": "206b51a7ed62397ce23ddcea6b84735140b959f2f3c9055f1a5820a8f8d0a937",
+      "objects": []
+    },
+    "modular/buildings/smalley_center_1902608.blend": {
+      "sha256": "f78d3440ce44349d7f838341fc09db148f9ea87c5c0e2dac0fceb01e981a7d29",
+      "objects": []
+    },
+    "modular/buildings/south_hall.blend": {
+      "sha256": "7b552e958a583c60f2fa6365b44a412c8684fc19c54857249c86e4991ddde74c",
+      "objects": []
+    },
+    "modular/buildings/st_thomas_aquinas_5535390.blend": {
+      "sha256": "3cf1fce6c4a63b779b9f5f35c71085caa1494e1682d0ba7ce0c5726751e68257",
+      "objects": [
+        {
+          "object": "ST_Ext_Mary_Statue_Marble",
+          "bounds": [
+            -16.3389,
+            29.4581,
+            2.691,
+            -15.761,
+            29.9819,
+            4.4953
+          ],
+          "candidate": "exhibit"
+        }
+      ]
+    },
+    "modular/buildings/stanley_coulter_hall.blend": {
+      "sha256": "ad6c53efe074f17c8c40eb7eccafc5ac04f767a717a2c22cf49788e78a269d30",
+      "objects": []
+    },
+    "modular/buildings/stewart_center.blend": {
+      "sha256": "b2bb86ba4aba6fd02aca823f1b15a3f5a3e2f26401977771f6023d63667eedfc",
+      "objects": [
+        {
+          "object": "STW2_LoebLobby_Door",
+          "bounds": [
+            -67.5,
+            26.0,
+            1.1,
+            -66.7,
+            26.03,
+            3.2
+          ],
+          "candidate": "door"
+        }
+      ]
+    },
+    "modular/buildings/stone_hall_ston_d3f479a.blend": {
+      "sha256": "d91d1dca00d010b0cfbdd4d99e4b83762a6643414d858e74219b3ddd518f15ff",
+      "objects": []
+    },
+    "modular/buildings/student_health_center_push_1200c3b.blend": {
+      "sha256": "839d87f374a15cf6b271075c5962168f4f4752cc173abb0dffefeb3c983080ff",
+      "objects": []
+    },
+    "modular/buildings/tarkington_hall.blend": {
+      "sha256": "54f4691bedd30f2ed6301666e116e44560b6f526b2406a6acd09db6f3adc647e",
+      "objects": [
+        {
+          "object": "Tark_Lobby_Digital_Directory",
+          "bounds": [
+            -11.9475,
+            -10.8,
+            2.19,
+            -11.8275,
+            -9.2,
+            4.59
+          ],
+          "candidate": "information"
+        },
+        {
+          "object": "Tarkington Commons Entry directory Lounge navy.003",
+          "bounds": [
+            -33.099,
+            23.0665,
+            2.427,
+            27.369,
+            23.1455,
+            4.013
+          ],
+          "candidate": "information"
+        },
+        {
+          "object": "Tarkington Student commons Plaque Bronze frames.003",
+          "bounds": [
+            -3.426,
+            20.723,
+            1.9515,
+            1.266,
+            20.985,
+            3.5365
+          ],
+          "candidate": "exhibit"
+        }
+      ]
+    },
+    "modular/buildings/telecommunications_building_tel_8dfaccf.blend": {
+      "sha256": "e7eedc8379912dbf2c0a4b77f9a018dce7e26a3bdb3b2495db37bdd13bc2e170",
+      "objects": []
+    },
+    "modular/buildings/the_caretaker_s_cottage_6b24af9.blend": {
+      "sha256": "f8a93617fd99f916712644931b0f7dcc82d430ab7cddccb2575261c5f8bd84ae",
+      "objects": []
+    },
+    "modular/buildings/unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend": {
+      "sha256": "dccbf0b92ac4332353574cb4c04ffc78eb9eda54988b7a9ec02b82567fea90fb",
+      "objects": []
+    },
+    "modular/buildings/university_hall.blend": {
+      "sha256": "043e0574fa286ab47ca20801b04cf5eeae65004dea7ddc7461e9e84ef6b7a8b1",
+      "objects": []
+    },
+    "modular/buildings/university_lutheran_church_20903f1.blend": {
+      "sha256": "1d20bba4e6b9932a30b6e62ca26cb4296e27e3c23fa8c72b9bcf3a758191f19b",
+      "objects": [
+        {
+          "object": "ULu_Plaque_Exponent.001",
+          "bounds": [
+            -3.796,
+            13.6291,
+            1.5592,
+            -3.4389,
+            13.7672,
+            1.686
+          ],
+          "candidate": "exhibit"
+        },
+        {
+          "object": "ULu_Plaque_Office.001",
+          "bounds": [
+            -0.5362,
+            14.7771,
+            1.5406,
+            -0.2446,
+            14.8921,
+            1.7063
+          ],
+          "candidate": "exhibit"
+        }
+      ]
+    },
+    "modular/buildings/university_street_parking_garage_pgu_be81bec.blend": {
+      "sha256": "64b53c572922208b39606809ede05e63ac7feaba0e8ac74df14e9909b248d674",
+      "objects": []
+    },
+    "modular/buildings/utility_plant_office_facility_e219ef5.blend": {
+      "sha256": "c00568366e5d1d63f03e8f8e1172988d0cbe7ed811241f8855b4567c022bc5b8",
+      "objects": []
+    },
+    "modular/buildings/veterinary_medicine_isolation_facility_66d1305.blend": {
+      "sha256": "4e19a4c79166333e1317c316cbbfcdaec1643458c5eac64e9c296b88bc2b2b35",
+      "objects": []
+    },
+    "modular/buildings/veterinary_pathology_building_48b5a5b.blend": {
+      "sha256": "bb266f37baf12c4adb2508c131d42cd7c5ec60cb873ddd956fbab56d1c88886e",
+      "objects": []
+    },
+    "modular/buildings/walc.blend": {
+      "sha256": "777e526b3c8ccf66fede7f658604b82d81d13efbe2fb573e7afdc34ed240641d",
+      "objects": [
+        {
+          "object": "WALC_East_Door_1",
+          "bounds": [
+            41.808,
+            -12.183,
+            0.074,
+            42.022,
+            -11.295,
+            2.428
+          ],
+          "id": "walc/east/door_1",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            41.951,
+            -12.183,
+            0.074
+          ],
+          "axis": "Z",
+          "open_deg": -80.0
+        },
+        {
+          "object": "WALC_East_Door_2",
+          "bounds": [
+            41.808,
+            -11.275,
+            0.074,
+            42.022,
+            -10.387,
+            2.428
+          ],
+          "id": "walc/east/door_2",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            41.951,
+            -10.387,
+            0.074
+          ],
+          "axis": "Z",
+          "open_deg": 80.0
+        },
+        {
+          "object": "WALC_East_Door_3",
+          "bounds": [
+            41.808,
+            -10.113,
+            0.074,
+            42.022,
+            -9.225,
+            2.428
+          ],
+          "id": "walc/east/door_3",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            41.951,
+            -10.113,
+            0.074
+          ],
+          "axis": "Z",
+          "open_deg": -80.0
+        },
+        {
+          "object": "WALC_East_Door_4",
+          "bounds": [
+            41.808,
+            -9.205,
+            0.074,
+            42.022,
+            -8.317,
+            2.428
+          ],
+          "id": "walc/east/door_4",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            41.951,
+            -8.317,
+            0.074
+          ],
+          "axis": "Z",
+          "open_deg": 80.0
+        },
+        {
+          "object": "WALC_SP_Interior_painting",
+          "bounds": [
+            -7.8,
+            16.19,
+            8.9,
+            -0.7,
+            16.19,
+            12.9
+          ],
+          "id": "walc/reading_room/painting",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "modular/buildings/wang_hall_wang_0dac5ab.blend": {
+      "sha256": "2f972661e09f1baaf5cd0546154aef977e7cca36414f9ae640424f1e8a9c9cc0",
+      "objects": [
+        {
+          "object": "WANG_ProfEd_Plaque.001",
+          "bounds": [
+            -10.2432,
+            17.2124,
+            6.7032,
+            -8.5932,
+            19.1995,
+            7.0732
+          ],
+          "candidate": "exhibit"
+        }
+      ]
+    },
+    "modular/buildings/wetherill_laboratory_of_chemistry.blend": {
+      "sha256": "744115ff56a901079f793d5ec81a0b15341d2207830398cc70a428584a363ed8",
+      "objects": [
+        {
+          "object": "WTHR_ElevatorDoor_F1",
+          "bounds": [
+            10.796,
+            -17.4788,
+            -0.6,
+            12.1661,
+            -17.4118,
+            1.62
+          ],
+          "candidate": "elevator_door"
+        },
+        {
+          "object": "WTHR_ElevatorDoor_F2",
+          "bounds": [
+            10.796,
+            -17.4788,
+            2.6,
+            12.1661,
+            -17.4118,
+            4.82
+          ],
+          "candidate": "elevator_door"
+        },
+        {
+          "object": "WTHR_ElevatorDoor_F3",
+          "bounds": [
+            10.796,
+            -17.4788,
+            6.6,
+            12.1661,
+            -17.4118,
+            8.82
+          ],
+          "candidate": "elevator_door"
+        },
+        {
+          "object": "WTHR_ElevatorDoor_F4",
+          "bounds": [
+            10.796,
+            -17.4788,
+            10.6,
+            12.1661,
+            -17.4118,
+            12.82
+          ],
+          "candidate": "elevator_door"
+        },
+        {
+          "object": "WTHR_ElevatorDoor_F5",
+          "bounds": [
+            10.796,
+            -17.4788,
+            14.5,
+            12.1661,
+            -17.4118,
+            16.72
+          ],
+          "candidate": "elevator_door"
+        }
+      ]
+    },
+    "modular/buildings/wiley_dining_court_wdct_8a6c669.blend": {
+      "sha256": "f789a03214a25805a0bc71a7f70bb69f474eb084b04722baf1ac1f074b29de72",
+      "objects": []
+    },
+    "modular/buildings/wiley_hall.blend": {
+      "sha256": "46cbb0f3ba43567126b66cc2b12e2c10c1a82b1d1096facafa468baedec98d49",
+      "objects": [
+        {
+          "object": "WILY_IntFurn_Directory",
+          "bounds": [
+            -135.9388,
+            3.9258,
+            2.77,
+            -134.1988,
+            3.929,
+            4.43
+          ],
+          "candidate": "information"
+        }
+      ]
+    },
+    "modular/buildings/winifred_parker_hall.blend": {
+      "sha256": "def68494bbc08c3e60fd2bb2c8376d34e2120ddbc30377a0a023798bc5e8ff68",
+      "objects": []
+    },
+    "modular/buildings/wood_street_garage_pgw_2fa056e.blend": {
+      "sha256": "95e60f78c2f0e63936202422c182dffb7e3cc84d8e2dd4165bd4dd2160c9e605",
+      "objects": []
+    },
+    "modular/buildings/young_hall_yong_cae1b95.blend": {
+      "sha256": "04b7fadc53b207bf2555100e377c4b075f500c9633959e42a5cae8830ea6c12e",
+      "objects": []
+    },
+    "modular/buildings/zeta_tau_alpha.blend": {
+      "sha256": "c7688a860adfd461254ef022f807e51f0f559f5e33a07a1ba8112d96cdf328a9",
+      "objects": []
+    },
+    "modular/buildings/zundo_family_dentistry.blend": {
+      "sha256": "5ea2e2b3db7ebe2aec7ee76ac4bfbea39e8adb41baf26b37407b4346bb62ca03",
+      "objects": []
+    }
+  }
+}

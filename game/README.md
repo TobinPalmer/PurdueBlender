@@ -1,0 +1,25 @@
+# Campus interaction index
+
+[interactions.json](interactions.json) indexes the 240 building libraries by repository path and SHA-256. An empty list means no matching objects were found. Many buildings combine glazing, handles and doors into shared meshes. Never infer accessibility from an empty list.
+
+## Import contract
+
+* Only entries with an `id` are authored targets. Resolve the library path and object name against the recorded digest. Preserve the stable ID when renaming meshes. Prefix it with your instance ID if you spawn a building twice.
+* `candidate` is an editor hint based on the name and dimensions. It has no action, pivot guarantee or persistent identity. Inspect it before splitting a mesh or creating a collider.
+* Bounds are source-object bounding boxes transformed into the standalone Blender scene, in metres, as minimum XYZ followed by maximum XYZ. Pivots use the same space. Apply the actual campus collection instance transform and collection offset exactly once. Some libraries already use campus coordinates.
+* In Blender, export glTF with custom properties enabled. Read `campus_id`, `campus_role` and `campus_action` from node extras. Keep an interactive mesh separate during batching and retain its origin. The index stores these keys without the `campus_` prefix.
+* For `swing`, rotate the closed node around its own origin by the signed `campus_open_deg` about local `campus_axis` (Blender Z). Convert axes according to your importer. Keep the collider on the rotating leaf. The angle is a suggested gameplay limit. For `inspect` and `chime`, provide UI or audio in the game. No runtime, audio files, collision meshes or navigation mesh are included.
+
+## Rebuild and test
+
+From a checkout with LFS assets hydrated, run the following with Blender 5.3. The catalog reuses unchanged file hashes. Pass `-- --refresh` after changing classification rules. All test edits are in memory. The glTF smoke test exports only authored meshes in temporary files with Blender coordinates and without materials.
+
+```sh
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/game/catalog.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/game/check_export.py
+for hall in purdue_memorial_union walc; do
+  blender -b --factory-startup --disable-autoexec modular/buildings/$hall.blend --python-exit-code 1 -P scripts/game/check_doors.py
+done
+```
+
+The Union south entrance and WALC east entrance each have four hinged leaves. The test samples the base mesh against nearby static meshes and the other leaves every two degrees through 80°, then casts three threshold rays per leaf in both end states. It does not simulate a player capsule, evaluated bevels or clearance beyond the immediate doorway.
