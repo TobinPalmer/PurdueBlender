@@ -403,19 +403,15 @@
   "modular/buildings/stewart_center.blend": {
     "rank": 16,
     "name": "Stewart Center",
-    "asset_sha256": "b2bb86ba4aba6fd02aca823f1b15a3f5a3e2f26401977771f6023d63667eedfc",
-    "exterior": 9.0,
-    "interior": 9.0,
+    "asset_sha256": "8d4f3b87f73046d0cf8eb634748f52b9360818809178f1dfb73f75708d6c1c81",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "The west entrance now has paired vertical rib groups and a sill course. The closer views distinguish the low Loeb entrance from the tall south window bays. The aerial and historic references support the roof hierarchy and auditorium volumes. Fitted framed performance displays on the lobby woodwork using the theater photograph. Checked them at eye level along with Loeb and Fowler seating, the mural, library and welcome center. The segmented auditorium ceiling, aisle colors and patterned public flooring remain clear. Poster art is representative. The historic photos predate some renovations. The welcome center furniture and rear service elevations have less evidence than the performance spaces. Only the artwork group changed in the site review. Building scores carry forward from the previous review.",
+    "finding": "The south view preserves the pale surrounds around tall window groups and the projecting entries visible in the archival photograph. The west approach and detail resolve kick plates, intermediate rails, hinge hardware and ribbed transoms at both glazed pairs. Hardware follows the Loeb entrance vocabulary. The glass is static. The close seating view shows individual cherry arm caps with dark standards along the curved Loeb rows. Checked the stage opening, stepped ceiling, second auditorium, performance posters, gallery, library and mural from the reopened file. The Ringel sculptures now have separate inspect IDs. The 2015 photo does not establish the exact outer door configuration. Balcony geometry, rear service bays and seating spacing remain approximate. No change to the gallery artwork geometry or its separate site score.",
     "previous": "[9.18/10 ext · 9.11/10 int (solo)](audit/grade9/16.md) · [Earlier review](audit/stewart_center/second_pass/review_r06/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/16/67fc8054a1fc/views_1.jpg",
-      "audit/campus_photo_review/revisions/16/67fc8054a1fc/views_2.jpg",
-      "audit/campus_photo_review/revisions/16/67fc8054a1fc/views_3.jpg",
-      "audit/campus_photo_review/revisions/16/67fc8054a1fc/section.jpg",
-      "finished_site/regrade_2026_12_14/Ringel.jpg",
-      "finished_site/regrade_2026_12_14/detail_pass/Ringel.jpg"
+      "audit/campus_photo_review/revisions/16/8d4f3b87f730/views.jpg",
+      "audit/campus_photo_review/revisions/16/8d4f3b87f730/section.jpg"
     ],
     "references": [
       "audit/stewart_center/second_pass/sources/conv_loeb_front_seats_2015.jpg",
@@ -425,9 +421,10 @@
       "audit/stewart_center/second_pass/sources/ea_1328_facade_1958.jpg",
       "audit/stewart_center/second_pass/sources/ea_1359.jpg",
       "audit/stewart_center/second_pass/sources/ea_1360.jpg",
-      "audit/stewart_center/second_pass/sources/wm_hawkins_se_oblique.jpg"
+      "audit/stewart_center/second_pass/sources/wm_hawkins_se_oblique.jpg",
+      "audit/stewart_center/second_pass/sources/conv_loeb_house.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/16/b2bb86ba4aba/README.md"
+    "report": "audit/campus_photo_review/revisions/16/8d4f3b87f730/README.md"
   },
   "modular/buildings/armory.blend": {
     "rank": 17,

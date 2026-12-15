@@ -782,7 +782,7 @@
       "objects": []
     },
     "modular/buildings/hovde_hall.blend": {
-      "sha256": "8b47c5bdae5f99ab2f7ad0d05ef91f175b41a87483947421d07dba29c2708430",
+      "sha256": "c79d58be5ebb98722d56449d02989c90ab6a76e8f4df8c22ec18645a8f9989dc",
       "objects": [
         {
           "object": "HOVD2_Portraits_And_Plaque",
@@ -795,6 +795,25 @@
             10.35
           ],
           "candidate": "exhibit"
+        },
+        {
+          "object": "HOVD_Pres_Desk_Phone",
+          "bounds": [
+            -6.644,
+            18.8804,
+            8.76,
+            -6.4117,
+            19.1092,
+            8.8755
+          ],
+          "id": "hovde_hall/office/telephone",
+          "role": "telephone",
+          "action": "inspect",
+          "pivot": [
+            -6.52783,
+            18.9948,
+            8.8
+          ]
         }
       ]
     },
@@ -3347,8 +3366,84 @@
       "objects": []
     },
     "modular/buildings/stewart_center.blend": {
-      "sha256": "b2bb86ba4aba6fd02aca823f1b15a3f5a3e2f26401977771f6023d63667eedfc",
+      "sha256": "8d4f3b87f73046d0cf8eb634748f52b9360818809178f1dfb73f75708d6c1c81",
       "objects": [
+        {
+          "object": "Ringel_Sculpture_1",
+          "bounds": [
+            -39.7946,
+            -23.0952,
+            2.284,
+            -39.405,
+            -22.7051,
+            2.992
+          ],
+          "id": "stewart_center/ringel/sculpture_1",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            -39.6,
+            -22.89999,
+            2.6
+          ]
+        },
+        {
+          "object": "Ringel_Sculpture_2",
+          "bounds": [
+            -33.8261,
+            -23.0941,
+            2.284,
+            -33.3491,
+            -22.7059,
+            2.968
+          ],
+          "id": "stewart_center/ringel/sculpture_2",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            -33.6,
+            -22.89999,
+            2.6
+          ]
+        },
+        {
+          "object": "Ringel_Sculpture_3",
+          "bounds": [
+            -36.914,
+            -20.072,
+            2.284,
+            -36.2929,
+            -19.728,
+            2.9158
+          ],
+          "id": "stewart_center/ringel/sculpture_3",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            -36.6,
+            -19.89999,
+            2.6
+          ]
+        },
+        {
+          "object": "Ringel_Sculpture_4",
+          "bounds": [
+            -38.7987,
+            -25.4984,
+            2.284,
+            -38.4013,
+            -25.1015,
+            2.923
+          ],
+          "id": "stewart_center/ringel/sculpture_4",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            -38.6,
+            -25.29999,
+            2.6
+          ]
+        },
         {
           "object": "STW2_LoebLobby_Door",
           "bounds": [

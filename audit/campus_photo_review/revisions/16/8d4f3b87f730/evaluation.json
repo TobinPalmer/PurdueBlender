@@ -1,0 +1,44 @@
+{
+  "outside": [
+    2.75,
+    2.35,
+    1.85,
+    1.25,
+    0.9
+  ],
+  "inside": [
+    2.7,
+    2.35,
+    1.85,
+    1.3,
+    0.9
+  ],
+  "exterior": 9.1,
+  "interior": 9.1,
+  "limits": "The 2015 photo does not establish the exact outer door configuration. Balcony geometry, rear service bays and seating spacing remain approximate. No change to the gallery artwork geometry or its separate site score.",
+  "photos": [
+    [
+      "Purdue Convocations · Loeb entrance and chair details",
+      "audit/stewart_center/second_pass/sources/conv_loeb_front_seats_2015.jpg"
+    ],
+    [
+      "Loeb house · seating and lighting",
+      "audit/stewart_center/second_pass/sources/conv_loeb_house.jpg"
+    ],
+    [
+      "Purdue Archives · 1958 facade",
+      "audit/stewart_center/second_pass/sources/ea_1328_facade_1958.jpg"
+    ]
+  ],
+  "new_objects": [
+    "STEW_West_Vestibule_Trim",
+    "STEW_Loeb_Armrests"
+  ],
+  "asset_sha256": "8d4f3b87f73046d0cf8eb634748f52b9360818809178f1dfb73f75708d6c1c81",
+  "previous_sha256": "b2bb86ba4aba6fd02aca823f1b15a3f5a3e2f26401977771f6023d63667eedfc",
+  "previous_report": "audit/campus_photo_review/revisions/16/b2bb86ba4aba/README.md",
+  "author": "Codex (solo)",
+  "date": "2026-12-14",
+  "capture_dates": "Unknown unless indicated by the publisher",
+  "status": "official"
+}

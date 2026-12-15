@@ -285,3 +285,5 @@ blender --background --factory-startup --disable-autoexec purdue_campus_master.b
 ```
 
 To reproduce the road CSV from the saved meshes and repository OpenStreetMap extracts, install NumPy and Shapely 2 and run `python3 audit/site_review_2026_12_14/coverage.py` with Blender on PATH or pass its executable path as the first argument. The script exports pavement faces into a temporary directory, recomputes all sample distances and compares all six CSV columns. The archived run matched all 1,506 records.
+
+The Stewart Center revision added inspect IDs to the four Ringel sculptures and changed Loeb seating and west door trim. The sculptures retain their geometry and score. The reviewed host digest is retained in `artwork_review_sha256`.

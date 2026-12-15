@@ -334,7 +334,7 @@
     },
     "Ringel": {
       "file": "modular/buildings/stewart_center.blend",
-      "sha256": "b2bb86ba4aba6fd02aca823f1b15a3f5a3e2f26401977771f6023d63667eedfc",
+      "sha256": "8d4f3b87f73046d0cf8eb634748f52b9360818809178f1dfb73f75708d6c1c81",
       "score": 8.95,
       "finding": "Slender white plinths match the exhibition photograph more closely. A rearing bronze horse anchors the group. Its stance, mane and base are distinct in close-up. The three companion pieces are original interpretations, and the present exhibition is unconfirmed.",
       "previous_sha256": "67fc8054a1fc8109d97295c4ffac98f52594d6d6fc658a126e07ea25a2086b22",
@@ -342,7 +342,8 @@
         "score": 8.7,
         "sha256": "5355a22d32dee5f4d48fa66f398731117af399a1f9061463309d27e17a80f46f",
         "commit": "a13fa457"
-      }
+      },
+      "artwork_review_sha256": "b2bb86ba4aba6fd02aca823f1b15a3f5a3e2f26401977771f6023d63667eedfc"
     },
     "Class": {
       "file": "modular/buildings/class_of_1950.blend",

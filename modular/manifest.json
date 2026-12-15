@@ -147695,9 +147695,11 @@
         "STW2_Welcome_Concrete",
         "STW2_Welcome_GoldWall",
         "STW2_Welcome_Limestone",
-        "STW2_Welcome_WoodSlat"
+        "STW2_Welcome_WoodSlat",
+        "STEW_West_Vestibule_Trim",
+        "STEW_Loeb_Armrests"
       ],
-      "object_count": 1121,
+      "object_count": 1123,
       "bounds_world_m": [
         [
           16.714648246765137,
@@ -147763,7 +147765,7 @@
       "local_coordinates": true,
       "independent_grade_file": "../audit/stewart_center_independent_grade/independent_grade_r4.md",
       "evidence_file": "audit/stewart_center_independent_grade/reopen_probe.json",
-      "asset_sha256": "b2bb86ba4aba6fd02aca823f1b15a3f5a3e2f26401977771f6023d63667eedfc"
+      "asset_sha256": "8d4f3b87f73046d0cf8eb634748f52b9360818809178f1dfb73f75708d6c1c81"
     },
     {
       "id": "tarkington_hall",
