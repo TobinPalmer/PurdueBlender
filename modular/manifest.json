@@ -146240,9 +146240,14 @@
         "PMU2_Lt_F2_EastFaculty",
         "PMU2_Lt_F2_WestCorr",
         "PMU2_Lt_F2_WestSuites",
-        "PMU2_Lt_F3_Room320"
+        "PMU2_Lt_F3_Room320",
+        "PMU_South_Door_1",
+        "PMU_South_Door_2",
+        "PMU_South_Door_3",
+        "PMU_South_Door_4",
+        "PMU_Art_glass_and_tracery"
       ],
-      "object_count": 179,
+      "object_count": 184,
       "bounds_world_m": [
         [
           164.0,
@@ -146308,7 +146313,7 @@
       "local_coordinates": true,
       "independent_grade_file": "../audit/purdue_memorial_union_independent_grade/independent_grade_r4.md",
       "evidence_file": "audit/purdue_memorial_union_refine/validation_r4.json",
-      "asset_sha256": "7e0e03969cad5846edacc38a4945f2c9021e48877c022cc79035d10e144eb480"
+      "asset_sha256": "7e58bc76059c702c66808632f6fec9d1021cd913be496cdd36424a4addc97325"
     },
     {
       "id": "ross_ade",

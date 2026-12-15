@@ -1,0 +1,47 @@
+{
+  "outside": [
+    2.7,
+    2.35,
+    1.85,
+    1.35,
+    0.85
+  ],
+  "inside": [
+    2.75,
+    2.3,
+    1.85,
+    1.35,
+    0.85
+  ],
+  "exterior": 9.1,
+  "interior": 9.1,
+  "limits": "The glass pattern approximates the colored leadwork without the narrative scenes. The basement and service rooms are less certain than the main route. The four game pivots and 80 degree opening limits are authoring choices. The closed and open ray checks verify the immediate threshold only.",
+  "photos": [
+    [
+      "Purdue Stories · south tower and entrance",
+      "https://stories.purdue.edu/app/uploads/2024/09/Hero-PMU-7R0A0670-1920x1080-Option2.jpg"
+    ],
+    [
+      "Purdue College of Liberal Arts · glass and inscription",
+      "https://www.cla.purdue.edu/academic/rueffschool/collections/degas/images/pmu-hero-1920x1080-1.jpg"
+    ],
+    [
+      "Purdue News · stained glass layout",
+      "https://www.purdue.edu/uns/images/2021/union-stainedglassLO.jpg"
+    ]
+  ],
+  "new_objects": [
+    "PMU_South_Door_1",
+    "PMU_South_Door_2",
+    "PMU_South_Door_3",
+    "PMU_South_Door_4",
+    "PMU_Art_glass_and_tracery"
+  ],
+  "asset_sha256": "7e58bc76059c702c66808632f6fec9d1021cd913be496cdd36424a4addc97325",
+  "previous_sha256": "af83a897873cbf490a830b55ebd5ef90319077f1fa7af101d3142944c8ae4b12",
+  "previous_report": "audit/campus_photo_review/revisions/13/af83a897873c/README.md",
+  "author": "Codex (solo)",
+  "date": "2026-12-14",
+  "capture_dates": "Unknown unless indicated by the publisher",
+  "status": "official"
+}

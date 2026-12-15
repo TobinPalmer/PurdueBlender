@@ -323,16 +323,15 @@
   "modular/buildings/purdue_memorial_union.blend": {
     "rank": 13,
     "name": "Purdue Memorial Union",
-    "asset_sha256": "af83a897873cbf490a830b55ebd5ef90319077f1fa7af101d3142944c8ae4b12",
-    "exterior": 9.0,
-    "interior": 9.0,
+    "asset_sha256": "7e58bc76059c702c66808632f6fec9d1021cd913be496cdd36424a4addc97325",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "The south entrance now has projecting drip courses and vertical reveals at both piers. The frontal comparison captures the stone arch, recessed glazing and parapet grid. The north view checks repeated arched ballroom windows. Added oak cases, inset display fields and boxed ceiling lights along the vaulted route. The fanlight now has two-sided leaded lozenges in blue, green, red and gold. The hall view also shows the chandeliers, flags, model case and gallery. The fanlight uses an interpreted motif. It does not reproduce the narrative scenes in the historic photographed windows. Display contents and lounge furnishings are simplified.",
+    "finding": "The south photograph shows four separate leaves with lights, center pulls and kick plates beneath the arch. The entry and tower views now show separate framed leaves, finer tracery, grille bars and vertical stone ribs. The north ballroom window rhythm and the two stepped wings survive in the obliques and roof view. Small pier carvings and rooftop equipment remain simplified. The concourse and great hall retain the overhead boxes, hanging lights, flag pair and display case. The Purdue glass photograph shows tall narrow lights rather than diamonds. Fitted a continuous curved cap and lead grid on both sides. The ground view resolves the new panes and inscription. The lounge arrangement reads clearly but has fewer loose furnishings than the reference set. The glass pattern approximates the colored leadwork without the narrative scenes. The basement and service rooms are less certain than the main route. The four game pivots and 80 degree opening limits are authoring choices. The closed and open ray checks verify the immediate threshold only.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/purdue_memorial_union/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/purdue_memorial_union/)",
     "views": [
-      "audit/campus_photo_review/revisions/13/af83a897873c/views_1.jpg",
-      "audit/campus_photo_review/revisions/13/af83a897873c/views_2.jpg",
-      "audit/campus_photo_review/revisions/13/af83a897873c/section.jpg"
+      "audit/campus_photo_review/revisions/13/7e58bc76059c/views.jpg",
+      "audit/campus_photo_review/revisions/13/7e58bc76059c/section.jpg"
     ],
     "references": [
       "audit/purdue_memorial_union/second_pass/sources/purdue_visit-hero.jpg",
@@ -343,9 +342,12 @@
       "audit/purdue_memorial_union/second_pass/sources/workshop_workshoppurdue_24.jpg",
       "audit/purdue_memorial_union/second_pass/sources/workshop_workshoppurdue_30-scaled-e1661792201753.jpg",
       "research/second_pass/buildings/purdue_memorial_union/sources/rocktour_entrance.jpg",
-      "research/second_pass/buildings/purdue_memorial_union/sources/workshop_front.jpg"
+      "research/second_pass/buildings/purdue_memorial_union/sources/workshop_front.jpg",
+      "https://stories.purdue.edu/app/uploads/2024/09/Hero-PMU-7R0A0670-1920x1080-Option2.jpg",
+      "https://www.cla.purdue.edu/academic/rueffschool/collections/degas/images/pmu-hero-1920x1080-1.jpg",
+      "https://www.purdue.edu/uns/images/2021/union-stainedglassLO.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/13/af83a897873c/README.md"
+    "report": "audit/campus_photo_review/revisions/13/7e58bc76059c/README.md"
   },
   "modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend": {
     "rank": 14,
