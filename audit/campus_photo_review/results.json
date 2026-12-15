@@ -1704,21 +1704,42 @@
   "modular/buildings/massing_university_church_84b2a1b.blend": {
     "rank": 52,
     "name": "University Church",
-    "asset_sha256": "5f3e581710655c24377d687a6fc815c519ced2896abd44ed746354544d64865a",
+    "asset_sha256": "2d6dd3ade9d01f7c0ce8233ff30ffb66e3921813cdc16cc17975e50b7c0b797d",
     "exterior": 9.3,
-    "interior": 8.8,
+    "interior": 9.0,
     "status": "official",
-    "finding": "Portico, steeple and nave align closely with the historical views. Current furnishings need confirmation.",
+    "finding": "Anchored tablet chairs match the registrar layout, including the short accessible row. The gallery and chancel correspond to archived views. Basement and contemporary finish evidence remain incomplete.",
     "previous": "[9.26/10 ext · 9.12/10 int (solo)](audit/grade9/52.md) · [Earlier review](audit/massing_university_church_84b2a1b/second_pass/review_r04/result.json)",
     "views": [
-      "audit/grade9/52.jpg"
+      "audit/campus_photo_review/revisions/52/sanctuary/aisle.jpg",
+      "audit/campus_photo_review/revisions/52/sanctuary/chairs.jpg",
+      "audit/campus_photo_review/revisions/52/sanctuary/chancel.jpg",
+      "audit/campus_photo_review/revisions/52/sanctuary/east_chapel.jpg",
+      "audit/campus_photo_review/revisions/52/sanctuary/f1_plan.jpg",
+      "audit/campus_photo_review/revisions/52/sanctuary/front_row.jpg",
+      "audit/campus_photo_review/revisions/52/sanctuary/northwest.jpg",
+      "audit/campus_photo_review/revisions/52/sanctuary/palladian_hall.jpg",
+      "audit/campus_photo_review/revisions/52/sanctuary/parlor.jpg",
+      "audit/campus_photo_review/revisions/52/sanctuary/portico.jpg",
+      "audit/campus_photo_review/revisions/52/sanctuary/roof.jpg",
+      "audit/campus_photo_review/revisions/52/sanctuary/section.jpg",
+      "audit/campus_photo_review/revisions/52/sanctuary/south.jpg",
+      "audit/campus_photo_review/revisions/52/sanctuary/southeast.jpg",
+      "audit/campus_photo_review/revisions/52/sanctuary/southwest.jpg",
+      "audit/campus_photo_review/revisions/52/sanctuary/stairs.jpg",
+      "audit/campus_photo_review/revisions/52/sanctuary/uc114_front.jpg",
+      "audit/campus_photo_review/revisions/52/sanctuary/uc114_gallery.jpg",
+      "audit/campus_photo_review/revisions/52/sanctuary/vestibule.jpg"
     ],
     "references": [
       "audit/massing_university_church_84b2a1b/second_pass/sources/DEBRIS-1957_east_wing_entrance_closeup_1600.jpg",
       "audit/massing_university_church_84b2a1b/second_pass/sources/COMMONS-PAN-2013_south_daylight_1600.jpg",
       "audit/massing_university_church_84b2a1b/second_pass/sources/DEBRIS-1959_west_grant_st_5arches_1600.jpg",
-      "audit/massing_university_church_84b2a1b/second_pass/sources/DEBRIS-1962-INT_sanctuary_north_chancel_and_classroom_1600.jpg"
-    ]
+      "audit/massing_university_church_84b2a1b/second_pass/sources/DEBRIS-1962-INT_sanctuary_north_chancel_and_classroom_1600.jpg",
+      "https://www.math.purdue.edu/academic/courses/semester/202210/ma16500/resources/MA16500-EX1-F21-ROOM-LAYOUTS.pdf#page=7",
+      "https://roadschool.purdue.edu/pdf/2025_RS_Program.pdf#page=154"
+    ],
+    "report": "audit/campus_photo_review/revisions/52/sanctuary/README.md"
   },
   "modular/buildings/shoemaker_cooperative_2159ea4.blend": {
     "rank": 53,

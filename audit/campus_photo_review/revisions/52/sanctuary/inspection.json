@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "2d6dd3ade9d01f7c0ce8233ff30ffb66e3921813cdc16cc17975e50b7c0b797d",
+  "version": "5.3.1",
+  "collection": "Asset_massing_university_church_84b2a1b",
+  "objects": 530,
+  "libraries": 0,
+  "bounds": [
+    [
+      -28.42,
+      -23.61,
+      0.0
+    ],
+    [
+      23.5618,
+      21.669,
+      33.62
+    ]
+  ],
+  "invalid_meshes": 0
+}
