@@ -53,15 +53,15 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 The totals include [Kyle’s eight libraries](#kyles-new-building-libraries). The **232** ranked buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**116 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
+**117 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
 
 | Owner | Buildings | Graded | Both ≥ 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
-| Tobin | 143 | 143 | 75 | 68 |
+| Tobin | 143 | 143 | 76 | 67 |
 | Rossen | 41 | 41 | 21 | 20 |
 | Tobin Mac | 48 | 48 | 16 | 32 |
 | Kyle | 8 | 6 | 4 | 4 |
-| All buildings | 240 | 238 | 116 | 124 |
+| All buildings | 240 | 238 | 117 | 123 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -87,7 +87,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 16 | [Stewart Center](modular/buildings/stewart_center.blend) | Rossen | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/16/8d4f3b87f730/README.md) · official |
 | 17 | [Armory](modular/buildings/armory.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/17/066fe8d29ded/README.md) · official |
 | 18 | [Neil Armstrong Hall](modular/buildings/neil_armstrong_hall.blend) | Rossen | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/18/0981b3ac7934/README.md) · official |
-| 19 | [Stone Hall (STON)](modular/buildings/stone_hall_ston_d3f479a.blend) | Tobin | [9.1/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/19/d91d1dca00d0/README.md) · official |
+| 19 | [Stone Hall (STON)](modular/buildings/stone_hall_ston_d3f479a.blend) | Tobin | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/19/connex/README.md) · official |
 | 20 | [Knoy Hall](modular/buildings/knoy_hall.blend) | Rossen | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/20/53de42aeb24d/README.md) · official |
 | 21 | [Hall of Data Science and AI](modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend) | Tobin | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/21/aa9c0a411216/README.md) · official |
 | 22 | [American Railway Building](modular/buildings/american_railway_building.blend) | Rossen | [9.0/10 ext · 8.8/10 int](audit/campus_photo_review/README.md#rank-22) · official |

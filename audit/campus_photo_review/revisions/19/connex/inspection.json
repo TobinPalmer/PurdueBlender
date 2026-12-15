@@ -1,0 +1,21 @@
+{
+  "asset_sha256": "9ed912746d17ffae7d221c0bd6b223196476fa263c5818d91cd699331d21d228",
+  "version": "5.3.1",
+  "collection": "Asset_stone_hall_ston_d3f479a",
+  "objects": 27,
+  "libraries": 0,
+  "bounds": [
+    [
+      -171.8451,
+      -338.6902,
+      0.0
+    ],
+    [
+      -113.2672,
+      -273.7156,
+      14.51
+    ]
+  ],
+  "invalid_meshes": 0,
+  "seat_contacts": 32
+}

@@ -13139,8 +13139,180 @@
       ]
     },
     "modular/buildings/stone_hall_ston_d3f479a.blend": {
-      "sha256": "d91d1dca00d010b0cfbdd4d99e4b83762a6643414d858e74219b3ddd518f15ff",
-      "objects": []
+      "sha256": "9ed912746d17ffae7d221c0bd6b223196476fa263c5818d91cd699331d21d228",
+      "objects": [
+        {
+          "object": "STON_122_Connex_profiles",
+          "bounds": [
+            -140.1239,
+            -331.351,
+            1.2799,
+            -139.9307,
+            -324.2562,
+            4.0596
+          ],
+          "id": "stone_hall_ston_d3f479a/122/profiles",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            -140.00952,
+            -327.72318,
+            1.342
+          ]
+        },
+        {
+          "object": "STON_122_Seat_11",
+          "bounds": [
+            -143.527,
+            -330.4176,
+            1.152,
+            -143.0569,
+            -329.9372,
+            2.002
+          ],
+          "id": "stone_hall_ston_d3f479a/122/11",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -143.29207,
+            -330.17212,
+            1.632
+          ]
+        },
+        {
+          "object": "STON_122_Seat_12",
+          "bounds": [
+            -143.5575,
+            -329.0134,
+            1.152,
+            -143.0874,
+            -328.533,
+            2.002
+          ],
+          "id": "stone_hall_ston_d3f479a/122/12",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -143.32237,
+            -328.77844,
+            1.632
+          ]
+        },
+        {
+          "object": "STON_122_Seat_13",
+          "bounds": [
+            -142.7472,
+            -330.4006,
+            1.152,
+            -142.2771,
+            -329.9202,
+            2.002
+          ],
+          "id": "stone_hall_ston_d3f479a/122/13",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -142.51225,
+            -330.15515,
+            1.632
+          ]
+        },
+        {
+          "object": "STON_122_Seat_14",
+          "bounds": [
+            -142.7777,
+            -328.9965,
+            1.152,
+            -142.3076,
+            -328.5161,
+            2.002
+          ],
+          "id": "stone_hall_ston_d3f479a/122/14",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -142.54256,
+            -328.76151,
+            1.632
+          ]
+        },
+        {
+          "object": "STON_122_Seat_21",
+          "bounds": [
+            -143.5961,
+            -327.2383,
+            1.152,
+            -143.126,
+            -326.7579,
+            2.002
+          ],
+          "id": "stone_hall_ston_d3f479a/122/21",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -143.36119,
+            -326.99286,
+            1.632
+          ]
+        },
+        {
+          "object": "STON_122_Seat_22",
+          "bounds": [
+            -143.6267,
+            -325.8342,
+            1.152,
+            -143.1566,
+            -325.3538,
+            2.002
+          ],
+          "id": "stone_hall_ston_d3f479a/122/22",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -143.39149,
+            -325.59921,
+            1.632
+          ]
+        },
+        {
+          "object": "STON_122_Seat_23",
+          "bounds": [
+            -142.8163,
+            -327.2214,
+            1.152,
+            -142.3462,
+            -326.741,
+            2.002
+          ],
+          "id": "stone_hall_ston_d3f479a/122/23",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -142.58138,
+            -326.97592,
+            1.632
+          ]
+        },
+        {
+          "object": "STON_122_Seat_24",
+          "bounds": [
+            -142.8468,
+            -325.8172,
+            1.152,
+            -142.3767,
+            -325.3368,
+            2.002
+          ],
+          "id": "stone_hall_ston_d3f479a/122/24",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -142.61168,
+            -325.58224,
+            1.632
+          ]
+        }
+      ]
     },
     "modular/buildings/student_health_center_push_1200c3b.blend": {
       "sha256": "839d87f374a15cf6b271075c5962168f4f4752cc173abb0dffefeb3c983080ff",
