@@ -1774,20 +1774,38 @@
   "modular/buildings/zeta_tau_alpha.blend": {
     "rank": 54,
     "name": "Zeta Tau Alpha",
-    "asset_sha256": "c7688a860adfd461254ef022f807e51f0f559f5e33a07a1ba8112d96cdf328a9",
+    "asset_sha256": "6cfb23f6d35bf148f4f8b10a793d40cea7c6b118382c9b0c4f100c8a964c9956",
     "exterior": 9.1,
-    "interior": 8.6,
+    "interior": 8.7,
     "status": "official",
-    "finding": "Columned entry and dormers correspond well. Multiple furnished spaces lack room-specific comparison views.",
+    "finding": "Two glazed swing leaves connect the portico to the foyer. The open passage tested clear, but the chapter portraits do not establish the lounge and dining layouts.",
     "previous": "[9.12/10 ext · 9.05/10 int (solo)](audit/grade9/54.md) · [Earlier review](audit/massing_zeta_tau_alpha_af8a443/second_pass/review_r01/result.json)",
     "views": [
-      "audit/grade9/54.jpg"
+      "audit/campus_photo_review/revisions/54/house/front.jpg",
+      "audit/campus_photo_review/revisions/54/house/in_fireside.jpg",
+      "audit/campus_photo_review/revisions/54/house/in_foyer.jpg",
+      "audit/campus_photo_review/revisions/54/house/in_gold.jpg",
+      "audit/campus_photo_review/revisions/54/house/in_open.jpg",
+      "audit/campus_photo_review/revisions/54/house/in_refectory.jpg",
+      "audit/campus_photo_review/revisions/54/house/in_residence.jpg",
+      "audit/campus_photo_review/revisions/54/house/in_stair.jpg",
+      "audit/campus_photo_review/revisions/54/house/north.jpg",
+      "audit/campus_photo_review/revisions/54/house/portico.jpg",
+      "audit/campus_photo_review/revisions/54/house/rear.jpg",
+      "audit/campus_photo_review/revisions/54/house/roof.jpg",
+      "audit/campus_photo_review/revisions/54/house/section.jpg",
+      "audit/campus_photo_review/revisions/54/house/west.jpg"
     ],
     "references": [
       "research/second_pass/buildings/zeta_tau_alpha/sources/official_2022.jpg",
       "research/second_pass/buildings/massing_zeta_tau_alpha_af8a443/sources/google_street_view_apr_2026_yaw65.jpg",
-      "research/second_pass/buildings/massing_zeta_tau_alpha_af8a443/sources/official_2022_centennial_house_photo.jpg"
-    ]
+      "research/second_pass/buildings/massing_zeta_tau_alpha_af8a443/sources/official_2022_centennial_house_photo.jpg",
+      "https://zetataualpha.org/uploads/card-images/AlphaThetaWeb2.jpg",
+      "https://zetataualpha.org/news/alpha-theta-celebrates-101-years-at-purdue",
+      "https://zetataualpha-purdueuniversity.weebly.com/scrapbook.html",
+      "https://zetataualpha-purdueuniversity.weebly.com/recruitment.html"
+    ],
+    "report": "audit/campus_photo_review/revisions/54/house/README.md"
   },
   "modular/buildings/phi_delta_theta_258cddd.blend": {
     "rank": 55,

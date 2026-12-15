@@ -26188,8 +26188,51 @@
       "objects": []
     },
     "modular/buildings/zeta_tau_alpha.blend": {
-      "sha256": "c7688a860adfd461254ef022f807e51f0f559f5e33a07a1ba8112d96cdf328a9",
-      "objects": []
+      "sha256": "6cfb23f6d35bf148f4f8b10a793d40cea7c6b118382c9b0c4f100c8a964c9956",
+      "objects": [
+        {
+          "object": "Alpha Theta | front door | east",
+          "bounds": [
+            -0.735,
+            15.051,
+            0.548,
+            0.113,
+            15.315,
+            2.64
+          ],
+          "id": "zta/portico/east",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            0.1,
+            15.126,
+            0.547
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Alpha Theta | front door | west",
+          "bounds": [
+            -1.593,
+            15.051,
+            0.548,
+            -0.745,
+            15.315,
+            2.64
+          ],
+          "id": "zta/portico/west",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -1.58,
+            15.126,
+            0.547
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        }
+      ]
     },
     "modular/buildings/zundo_family_dentistry.blend": {
       "sha256": "5ea2e2b3db7ebe2aec7ee76ac4bfbea39e8adb41baf26b37407b4346bb62ca03",
