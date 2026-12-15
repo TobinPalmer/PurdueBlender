@@ -10614,7 +10614,7 @@
       "objects": []
     },
     "modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend": {
-      "sha256": "add8d2bcbac5ce4a5b390341e3543334e223134e03537684c954affdc66c7490",
+      "sha256": "d139d58b5c55f44e71a083b48cd4c58227093a31679cc427d356616969fedbf2",
       "objects": [
         {
           "object": "PGSC basement door",
@@ -10627,6 +10627,196 @@
             -1.28
           ],
           "candidate": "door"
+        },
+        {
+          "object": "PGSC | Chair east-1",
+          "bounds": [
+            -3.4505,
+            0.115,
+            -3.4,
+            -2.952,
+            0.565,
+            -2.595
+          ],
+          "id": "pgsc/study/east-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -3.162,
+            0.34,
+            -2.94
+          ]
+        },
+        {
+          "object": "PGSC | Chair east-2",
+          "bounds": [
+            -3.4505,
+            1.745,
+            -3.4,
+            -2.952,
+            2.195,
+            -2.595
+          ],
+          "id": "pgsc/study/east-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -3.162,
+            1.97,
+            -2.94
+          ]
+        },
+        {
+          "object": "PGSC | Chair east-3",
+          "bounds": [
+            -3.4505,
+            3.375,
+            -3.4,
+            -2.952,
+            3.825,
+            -2.595
+          ],
+          "id": "pgsc/study/east-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -3.162,
+            3.6,
+            -2.94
+          ]
+        },
+        {
+          "object": "PGSC | Chair east-4",
+          "bounds": [
+            -3.4505,
+            5.005,
+            -3.4,
+            -2.952,
+            5.455,
+            -2.595
+          ],
+          "id": "pgsc/study/east-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -3.162,
+            5.23,
+            -2.94
+          ]
+        },
+        {
+          "object": "PGSC | Chair west-1",
+          "bounds": [
+            -5.608,
+            -0.065,
+            -3.4,
+            -5.1095,
+            0.385,
+            -2.595
+          ],
+          "id": "pgsc/study/west-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -5.398,
+            0.16,
+            -2.94
+          ]
+        },
+        {
+          "object": "PGSC | Chair west-2",
+          "bounds": [
+            -5.608,
+            1.565,
+            -3.4,
+            -5.1095,
+            2.015,
+            -2.595
+          ],
+          "id": "pgsc/study/west-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -5.398,
+            1.79,
+            -2.94
+          ]
+        },
+        {
+          "object": "PGSC | Chair west-3",
+          "bounds": [
+            -5.608,
+            3.195,
+            -3.4,
+            -5.1095,
+            3.645,
+            -2.595
+          ],
+          "id": "pgsc/study/west-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -5.398,
+            3.42,
+            -2.94
+          ]
+        },
+        {
+          "object": "PGSC | Chair west-4",
+          "bounds": [
+            -5.608,
+            4.825,
+            -3.4,
+            -5.1095,
+            5.275,
+            -2.595
+          ],
+          "id": "pgsc/study/west-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -5.398,
+            5.05,
+            -2.94
+          ]
+        },
+        {
+          "object": "PGSC | Chair west-5",
+          "bounds": [
+            -5.608,
+            6.455,
+            -3.4,
+            -5.1095,
+            6.905,
+            -2.595
+          ],
+          "id": "pgsc/study/west-5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -5.398,
+            6.68,
+            -2.94
+          ]
+        },
+        {
+          "object": "PGSC | End study chair",
+          "bounds": [
+            -4.565,
+            -0.895,
+            -3.4,
+            -4.115,
+            -0.3965,
+            -2.595
+          ],
+          "id": "pgsc/study/end",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -4.34,
+            -0.685,
+            -2.94
+          ]
         }
       ]
     },

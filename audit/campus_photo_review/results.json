@@ -1310,20 +1310,37 @@
   "modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend": {
     "rank": 42,
     "name": "Purdue Graduate Student Center",
-    "asset_sha256": "add8d2bcbac5ce4a5b390341e3543334e223134e03537684c954affdc66c7490",
+    "asset_sha256": "d139d58b5c55f44e71a083b48cd4c58227093a31679cc427d356616969fedbf2",
     "exterior": 9.0,
-    "interior": 8.9,
+    "interior": 9.0,
     "status": "official",
-    "finding": "The entrance close-ups show the four alternating colored panels, paired storefront doors, brick piers and low benches. Heavier lettering improves the near view. A bench obscures part of the lowest panel from the approach, and the garage interface is simplified. The new snack and drink machines and microwave follow the 2023 kitchen photo. The two projection screens, green chairs, dark lounge rails and framed prints also appear in the room photographs. The basement train is a graphic interpretation. The study seats, meeting room walls and carpeting are less detailed than the photographs. The kitchen doorway remains accessible in the side view. The photographs do not establish every partition or service connection. The basement artwork and furnishing counts are approximate.",
+    "finding": "Basement wall tables and slotted chairs flank a clear center aisle. The carpet and block finish follow the study photos. The train remains stylized and the garage interface simplified.",
     "previous": "[9.09/10 ext · 9.13/10 int (solo)](audit/grade9/42.md) · [Earlier review](audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/review_r05/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/42/add8d2bcbac5/views_1.jpg",
-      "audit/campus_photo_review/revisions/42/add8d2bcbac5/views_2.jpg",
-      "audit/campus_photo_review/revisions/42/add8d2bcbac5/views_3.jpg",
-      "audit/campus_photo_review/revisions/42/add8d2bcbac5/views_4.jpg",
-      "audit/campus_photo_review/revisions/42/add8d2bcbac5/views_5.jpg",
-      "audit/campus_photo_review/revisions/42/add8d2bcbac5/views_6.jpg",
-      "audit/campus_photo_review/revisions/42/add8d2bcbac5/section.jpg"
+      "audit/campus_photo_review/revisions/42/study/approach.jpg",
+      "audit/campus_photo_review/revisions/42/study/arcade.jpg",
+      "audit/campus_photo_review/revisions/42/study/entrance_front.jpg",
+      "audit/campus_photo_review/revisions/42/study/front.jpg",
+      "audit/campus_photo_review/revisions/42/study/front_ref02.jpg",
+      "audit/campus_photo_review/revisions/42/study/in_basement_door.jpg",
+      "audit/campus_photo_review/revisions/42/study/in_basement_mural.jpg",
+      "audit/campus_photo_review/revisions/42/study/in_boardroom.jpg",
+      "audit/campus_photo_review/revisions/42/study/in_chair.jpg",
+      "audit/campus_photo_review/revisions/42/study/in_conference.jpg",
+      "audit/campus_photo_review/revisions/42/study/in_conference_reverse.jpg",
+      "audit/campus_photo_review/revisions/42/study/in_kitchen.jpg",
+      "audit/campus_photo_review/revisions/42/study/in_kitchen_service.jpg",
+      "audit/campus_photo_review/revisions/42/study/in_kitchen_vending.jpg",
+      "audit/campus_photo_review/revisions/42/study/in_lounge.jpg",
+      "audit/campus_photo_review/revisions/42/study/in_lounge_prints.jpg",
+      "audit/campus_photo_review/revisions/42/study/in_meeting_112.jpg",
+      "audit/campus_photo_review/revisions/42/study/in_reception.jpg",
+      "audit/campus_photo_review/revisions/42/study/in_stair.jpg",
+      "audit/campus_photo_review/revisions/42/study/in_study_area.jpg",
+      "audit/campus_photo_review/revisions/42/study/in_study_exit.jpg",
+      "audit/campus_photo_review/revisions/42/study/reverse.jpg",
+      "audit/campus_photo_review/revisions/42/study/roof.jpg",
+      "audit/campus_photo_review/revisions/42/study/section.jpg"
     ],
     "references": [
       "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref01_purdue_ogsps_pgsc_main_wide.jpg",
@@ -1342,9 +1359,10 @@
       "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref29_purdue_ogsps_2023_room_108.jpg",
       "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref30_purdue_ogsps_2023_room_112.jpg",
       "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref31_purdue_ogsps_2023_basement_study_1.jpg",
-      "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref32_purdue_ogsps_2023_basement_study_2.jpg"
+      "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref32_purdue_ogsps_2023_basement_study_2.jpg",
+      "https://www.purdue.edu/academics/ogsps/current-graduate-student-resources/purdue-graduate-student-center-pgsc/"
     ],
-    "report": "audit/campus_photo_review/revisions/42/add8d2bcbac5/README.md"
+    "report": "audit/campus_photo_review/revisions/42/study/README.md"
   },
   "modular/buildings/student_health_center_push_1200c3b.blend": {
     "rank": 43,

@@ -1,0 +1,21 @@
+{
+  "aisle_clear_rays": 100,
+  "asset_sha256": "d139d58b5c55f44e71a083b48cd4c58227093a31679cc427d356616969fedbf2",
+  "version": "5.3.1",
+  "collection": "Asset_massing_purdue_graduate_student_center_af9c5c7",
+  "objects": 274,
+  "libraries": 0,
+  "bounds": [
+    [
+      -17.0437,
+      -13.9625,
+      -3.59
+    ],
+    [
+      15.6343,
+      13.5772,
+      4.0585
+    ]
+  ],
+  "invalid_meshes": 0
+}
