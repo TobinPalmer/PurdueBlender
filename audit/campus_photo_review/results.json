@@ -3421,19 +3421,35 @@
   "modular/buildings/house_301838781_891384f.blend": {
     "rank": 99,
     "name": "Pi Beta Phi",
-    "asset_sha256": "deb52e2d5522946084ba6fe46d4b809db6b234fbfc9ac50effc155a61a30cd03",
+    "asset_sha256": "add73fe20114f2154a70a4109ec5189d5fda970a5bb5de3896e112f1eea40413",
     "exterior": 9.3,
-    "interior": 8.7,
+    "interior": 8.8,
     "status": "official",
-    "finding": "The Pennington photograph confirms the round portico, white columns, shutters, lantern and paired step planters. The revised entry has the chapter letters and house number. The pediment profile and window divisions still differ. Street views support the long side wing. The library has reading materials around the green lamps, and the parlor has a side lamp and books. The stair, piano, dining room and sleeping rooms are distinct. The furnishings remain interpretations without matching interior photos. Exterior references are much stronger than the room evidence. The setback and courtyard were checked against the aerial and the section.",
+    "finding": "The second-floor blue bathroom now has glazed tile and accessible three-basin cabinetry. The precise room location and common-room finishes lack matching photos.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/house_301838781_891384f/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301838781_891384f/)",
     "views": [
-      "audit/campus_photo_review/revisions/99/deb52e2d5522/views_1.jpg",
-      "audit/campus_photo_review/revisions/99/deb52e2d5522/views_2.jpg",
-      "audit/campus_photo_review/revisions/99/deb52e2d5522/views_3.jpg",
-      "audit/campus_photo_review/revisions/99/deb52e2d5522/views_4.jpg",
-      "audit/campus_photo_review/revisions/99/deb52e2d5522/views_5.jpg",
-      "audit/campus_photo_review/revisions/99/deb52e2d5522/section.jpg"
+      "audit/campus_photo_review/revisions/99/blue_bath/State_Street_front.jpg",
+      "audit/campus_photo_review/revisions/99/blue_bath/entry_lettering.jpg",
+      "audit/campus_photo_review/revisions/99/blue_bath/ext_02_sw_hero_portico_matched.jpg",
+      "audit/campus_photo_review/revisions/99/blue_bath/ext_03_south_portico_closeup.jpg",
+      "audit/campus_photo_review/revisions/99/blue_bath/ext_08_east_facade_parking.jpg",
+      "audit/campus_photo_review/revisions/99/blue_bath/ext_09_sw_monument_sign_close.jpg",
+      "audit/campus_photo_review/revisions/99/blue_bath/in_basin.jpg",
+      "audit/campus_photo_review/revisions/99/blue_bath/in_int_01_f1_grand_foyer_stair.jpg",
+      "audit/campus_photo_review/revisions/99/blue_bath/in_int_02_f1_formal_parlor_piano.jpg",
+      "audit/campus_photo_review/revisions/99/blue_bath/in_int_03_f1_library_alcove.jpg",
+      "audit/campus_photo_review/revisions/99/blue_bath/in_int_04_f1_veranda_lounge.jpg",
+      "audit/campus_photo_review/revisions/99/blue_bath/in_int_05_f1_dining_sunroom.jpg",
+      "audit/campus_photo_review/revisions/99/blue_bath/in_int_06_f1_commercial_kitchen.jpg",
+      "audit/campus_photo_review/revisions/99/blue_bath/in_int_07_f1_director_suite.jpg",
+      "audit/campus_photo_review/revisions/99/blue_bath/in_int_08_f2_sister_suite.jpg",
+      "audit/campus_photo_review/revisions/99/blue_bath/in_int_09_f2_community_bathroom.jpg",
+      "audit/campus_photo_review/revisions/99/blue_bath/in_open.jpg",
+      "audit/campus_photo_review/revisions/99/blue_bath/in_tile.jpg",
+      "audit/campus_photo_review/revisions/99/blue_bath/in_vanity.jpg",
+      "audit/campus_photo_review/revisions/99/blue_bath/northwest.jpg",
+      "audit/campus_photo_review/revisions/99/blue_bath/roof.jpg",
+      "audit/campus_photo_review/revisions/99/blue_bath/section.jpg"
     ],
     "references": [
       "audit/house_301838781_891384f/second_pass/sources/sv_01_south_front_state_st.jpg",
@@ -3444,9 +3460,11 @@
       "audit/house_301838781_891384f/second_pass/sources/sv_03b_sw_portico_leafoff_zoom.jpg",
       "audit/house_301838781_891384f/second_pass/sources/sv_08_nw_oblique_russell.jpg",
       "audit/house_301838781_891384f/second_pass/sources/sv_09_south_portico_east_angle.jpg",
-      "https://www.penningtonco.com/hubfs/Pi%20Beta%20Phi%20Purdue-slider.jpg"
+      "https://www.penningtonco.com/hubfs/Pi%20Beta%20Phi%20Purdue-slider.jpg",
+      "https://fliphtml5.com/ngqes/ilxb/Purdue_PBP_Spring_2025_NewsletterREV/",
+      "https://fliphtml5.com/ngqes/Purdue-PBP-Fall-2026-Newsletter-FINAL/"
     ],
-    "report": "audit/campus_photo_review/revisions/99/deb52e2d5522/README.md"
+    "report": "audit/campus_photo_review/revisions/99/blue_bath/README.md"
   },
   "modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend": {
     "rank": 100,
