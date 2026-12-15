@@ -1,0 +1,33 @@
+{
+  "sha256": "7ff5455ca25d7aaa3dbfc21e4ca03c0e0e710bf7ee2859fea29eff2b42fb1148",
+  "seats": 205,
+  "left": [
+    "A6",
+    "B5",
+    "C4",
+    "D13",
+    "D7",
+    "F14",
+    "G2",
+    "G8",
+    "H5",
+    "H8",
+    "I5",
+    "K11",
+    "L14",
+    "M13",
+    "M2",
+    "N13",
+    "N8",
+    "O2",
+    "O9"
+  ],
+  "meshes": 2,
+  "row_o": {
+    "south": 4,
+    "north": 5
+  },
+  "unsupported": {},
+  "aisle_samples": 135,
+  "aisle_hits": {}
+}

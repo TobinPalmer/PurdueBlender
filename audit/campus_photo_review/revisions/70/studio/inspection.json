@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "7ff5455ca25d7aaa3dbfc21e4ca03c0e0e710bf7ee2859fea29eff2b42fb1148",
+  "version": "5.3.1",
+  "collection": "Asset_massing_smith_hall_4c2018f",
+  "objects": 576,
+  "libraries": 0,
+  "bounds": [
+    [
+      -307.505,
+      -483.91,
+      -0.027
+    ],
+    [
+      -229.35,
+      -403.065,
+      14.9575
+    ]
+  ],
+  "invalid_meshes": 0
+}
