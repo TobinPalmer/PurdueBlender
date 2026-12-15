@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "929215abcd8c7b3a5185b71e969dce2dea091fe8326a78f5a9ed88f9e9da478d",
+  "version": "5.3.1",
+  "collection": "Asset_massing_hull_all_american_marching_band_complex_665bcb7",
+  "objects": 31,
+  "libraries": 0,
+  "bounds": [
+    [
+      -7.1147,
+      -10.2493,
+      0.0
+    ],
+    [
+      6.983,
+      10.7437,
+      7.6313
+    ]
+  ],
+  "invalid_meshes": 0
+}

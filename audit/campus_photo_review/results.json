@@ -6233,21 +6233,47 @@
   "modular/buildings/massing_hull_all_american_marching_band_complex_665bcb7.blend": {
     "rank": 181,
     "name": "Bob & Trudy Hull “All-American” Marching Band Complex",
-    "asset_sha256": "3e6f7523acd4366811c0203ce30cee2ca7532945017da4854ffd4ea0b7422d80",
-    "exterior": 8.6,
-    "interior": 8.5,
+    "asset_sha256": "929215abcd8c7b3a5185b71e969dce2dea091fe8326a78f5a9ed88f9e9da478d",
+    "exterior": 8.7,
+    "interior": 8.7,
     "status": "official",
-    "finding": "Shed and vehicle door are recognizable. Drum and plaques give identity but storage detail is sparse.",
+    "finding": "Vertical siding and segmented door hardware strengthen the field elevation. Fitted cases and uniform racks read clearly, but room allocation and rear openings remain uncertain.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_hull_all_american_marching_band_complex_665bcb7/)",
     "views": [
-      "finished_buildings/massing_hull_all_american_marching_band_complex_665bcb7/"
+      "audit/campus_photo_review/revisions/181/storage/ext_01_sw_hero_photo_match.jpg",
+      "audit/campus_photo_review/revisions/181/storage/ext_02_south_hero_medallion.jpg",
+      "audit/campus_photo_review/revisions/181/storage/ext_03_se_oblique.jpg",
+      "audit/campus_photo_review/revisions/181/storage/ext_04_west_hull_field_elev.jpg",
+      "audit/campus_photo_review/revisions/181/storage/ext_05_nw_oblique_connector.jpg",
+      "audit/campus_photo_review/revisions/181/storage/ext_06_north_trec_connector.jpg",
+      "audit/campus_photo_review/revisions/181/storage/ext_07_ne_oblique.jpg",
+      "audit/campus_photo_review/revisions/181/storage/ext_08_east_parking_elev.jpg",
+      "audit/campus_photo_review/revisions/181/storage/ext_09_west_entry_closeup.jpg",
+      "audit/campus_photo_review/revisions/181/storage/ext_10_south_medallion_closeup.jpg",
+      "audit/campus_photo_review/revisions/181/storage/ext_11_aerial_sw_oblique.jpg",
+      "audit/campus_photo_review/revisions/181/storage/ext_12_aerial_roof_top.jpg",
+      "audit/campus_photo_review/revisions/181/storage/in_cases.jpg",
+      "audit/campus_photo_review/revisions/181/storage/in_int_01_highbay_hero_big_drum.jpg",
+      "audit/campus_photo_review/revisions/181/storage/in_int_02_highbay_north_to_south.jpg",
+      "audit/campus_photo_review/revisions/181/storage/in_int_03_highbay_drum_closeup.jpg",
+      "audit/campus_photo_review/revisions/181/storage/in_int_04_highbay_brass_percussion.jpg",
+      "audit/campus_photo_review/revisions/181/storage/in_int_05_highbay_cart_overhead.jpg",
+      "audit/campus_photo_review/revisions/181/storage/in_int_06_directors_field_office.jpg",
+      "audit/campus_photo_review/revisions/181/storage/in_int_07_uniform_shako_room.jpg",
+      "audit/campus_photo_review/revisions/181/storage/in_int_08_band_locker_room.jpg",
+      "audit/campus_photo_review/revisions/181/storage/in_int_09_ada_restroom_south.jpg",
+      "audit/campus_photo_review/revisions/181/storage/in_int_10_trec_transfer_vestibule.jpg",
+      "audit/campus_photo_review/revisions/181/storage/in_int_11_mep_mechanical_closet.jpg",
+      "audit/campus_photo_review/revisions/181/storage/section.jpg"
     ],
     "references": [
       "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/sources/gsv_auto_3rd_w1.jpg",
       "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/sources/gsv_hull_s_third_near_wide.jpg",
       "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/sources/gsv_hull_sw_third_far_wide.jpg",
-      "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/sources/esri_world_imagery_fid431_z20_mosaic.jpg"
-    ]
+      "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/sources/esri_world_imagery_fid431_z20_mosaic.jpg",
+      "https://www.purdue.edu/vpsl/news/perspectives-stories/spring-2020/new-bands-building.php"
+    ],
+    "report": "audit/campus_photo_review/revisions/181/storage/README.md"
   },
   "modular/buildings/phi_kappa_sigma_fid829.blend": {
     "rank": 182,
