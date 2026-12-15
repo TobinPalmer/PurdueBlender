@@ -53,15 +53,15 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 The totals include [Kyle’s eight libraries](#kyles-new-building-libraries). The **232** ranked buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**132 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
+**133 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
 
 | Owner | Buildings | Graded | Both ≥ 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
 | Tobin | 143 | 143 | 85 | 58 |
 | Rossen | 41 | 41 | 27 | 14 |
-| Tobin Mac | 48 | 48 | 16 | 32 |
+| Tobin Mac | 48 | 48 | 17 | 31 |
 | Kyle | 8 | 6 | 4 | 4 |
-| All buildings | 240 | 238 | 132 | 108 |
+| All buildings | 240 | 238 | 133 | 107 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -200,7 +200,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 129 | [Frances M. Shealy Residence Hall](modular/buildings/shealy_frances_m_residence_hall_a210e50.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/129/f4d537db68a0/README.md) · official |
 | 130 | [Tarkington Hall](modular/buildings/tarkington_hall.blend) | Tobin | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/130/54f4691bedd3/README.md) · official |
 | 131 | [Latino Cultural Center (current, FID 925)](modular/buildings/latino_cultural_center_lcc_9cc71b3.blend) | Tobin | [9.2/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/131/71017859af68/README.md) · official |
-| 132 | [Purdue Drug Discovery Facility](modular/buildings/purdue_drug_discovery_facility_fc72a4a.blend) | Tobin Mac | [9.1/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/132/36db506e96d4/README.md) · official |
+| 132 | [Purdue Drug Discovery Facility](modular/buildings/purdue_drug_discovery_facility_fc72a4a.blend) | Tobin Mac | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/132/lecture/README.md) · official |
 | 133 | [Duhme (Ophelia) Residence Hall](modular/buildings/duhme_ophelia_residence_hall_1bb4e9c.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/133/0230ccb51409/README.md) · official |
 | 134 | [Martin C. Jischke Hall of Biomedical Engineering](modular/buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend) | Tobin Mac | [9.2/10 ext · 8.8/10 int](audit/campus_photo_review/README.md#rank-134) · official |
 | 135 | [France A. Córdova Recreational Sports Center](modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/135/92d3a1ccd5e3/README.md) · official |

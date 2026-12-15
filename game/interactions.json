@@ -35884,8 +35884,30 @@
       "objects": []
     },
     "modular/buildings/purdue_drug_discovery_facility_fc72a4a.blend": {
-      "sha256": "36db506e96d4df3b55378d3f676a9c8b806cf4de2c62201d2397278df54702e0",
-      "objects": []
+      "sha256": "a76f465de491d8688e1fd20a211e7af14c994d552a730f27baea55fea19c591a",
+      "objects": [
+        {
+          "object": "DRUG commons glazing 6",
+          "bounds": [
+            -10.6615,
+            -11.3285,
+            0.23,
+            -10.466,
+            -10.1348,
+            3.14
+          ],
+          "id": "drug/commons/conference/door",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -10.57821,
+            -11.32643,
+            0.23
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        }
+      ]
     },
     "modular/buildings/purdue_memorial_union.blend": {
       "sha256": "7e58bc76059c702c66808632f6fec9d1021cd913be496cdd36424a4addc97325",

@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "a76f465de491d8688e1fd20a211e7af14c994d552a730f27baea55fea19c591a",
+  "version": "5.3.1",
+  "collection": "Asset_purdue_drug_discovery_facility_fc72a4a",
+  "objects": 96,
+  "libraries": 0,
+  "bounds": [
+    [
+      -22.5703,
+      -26.2303,
+      0.0
+    ],
+    [
+      20.6119,
+      25.3157,
+      20.28
+    ]
+  ],
+  "invalid_meshes": 0
+}

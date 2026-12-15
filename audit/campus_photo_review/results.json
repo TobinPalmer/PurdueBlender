@@ -4640,18 +4640,33 @@
   "modular/buildings/purdue_drug_discovery_facility_fc72a4a.blend": {
     "rank": 132,
     "name": "Purdue Drug Discovery Facility",
-    "asset_sha256": "36db506e96d4df3b55378d3f676a9c8b806cf4de2c62201d2397278df54702e0",
+    "asset_sha256": "a76f465de491d8688e1fd20a211e7af14c994d552a730f27baea55fea19c591a",
     "exterior": 9.1,
-    "interior": 8.8,
+    "interior": 9.0,
     "status": "official",
-    "finding": "The dusk photograph and corner view agree on the folded canopy, full-height glazing and projecting piers. The model has a paler soffit and less pronounced mullion shadows. The furnished lecture rows, lectern and presentation display follow the room photograph. The new computers and journals show desk scale. The dark lectern finish and horizontal privacy stripes are weak in the matching view. The office and upper corridor have less direct photo coverage than the corner atrium.",
+    "finding": "The presentation wall now faces the seating rows, with an offset graphite lectern, ribbed olive chairs and a working glazed entrance through the frosted partition. Upper offices remain inferred.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/purdue_drug_discovery_facility_fc72a4a/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/purdue_drug_discovery_facility_fc72a4a/)",
     "views": [
-      "audit/campus_photo_review/revisions/132/36db506e96d4/views_1.jpg",
-      "audit/campus_photo_review/revisions/132/36db506e96d4/views_2.jpg",
-      "audit/campus_photo_review/revisions/132/36db506e96d4/views_3.jpg",
-      "audit/campus_photo_review/revisions/132/36db506e96d4/views_4.jpg",
-      "audit/campus_photo_review/revisions/132/36db506e96d4/section.jpg"
+      "audit/campus_photo_review/revisions/132/lecture/entry.jpg",
+      "audit/campus_photo_review/revisions/132/lecture/in_glass.jpg",
+      "audit/campus_photo_review/revisions/132/lecture/in_lectern.jpg",
+      "audit/campus_photo_review/revisions/132/lecture/in_open.jpg",
+      "audit/campus_photo_review/revisions/132/lecture/in_presentation.jpg",
+      "audit/campus_photo_review/revisions/132/lecture/in_r02_int_01_commons_atrium_bevel.jpg",
+      "audit/campus_photo_review/revisions/132/lecture/in_r02_int_02_f1_entry_reception.jpg",
+      "audit/campus_photo_review/revisions/132/lecture/in_r02_int_03_f1_main_conference_fixed.jpg",
+      "audit/campus_photo_review/revisions/132/lecture/in_r02_int_06_f1_pi_office_furnished.jpg",
+      "audit/campus_photo_review/revisions/132/lecture/in_r02_int_07_f1_ada_restroom_fixed.jpg",
+      "audit/campus_photo_review/revisions/132/lecture/in_r02_int_08_f1_elevator_lobby_lit.jpg",
+      "audit/campus_photo_review/revisions/132/lecture/in_r02_int_09_south_stairwell_sealed.jpg",
+      "audit/campus_photo_review/revisions/132/lecture/in_r02_int_10_f2_mezzanine_halos.jpg",
+      "audit/campus_photo_review/revisions/132/lecture/in_r02_int_11_f3_se_conference_fixed.jpg",
+      "audit/campus_photo_review/revisions/132/lecture/r02_ext_01_wnw_hero.jpg",
+      "audit/campus_photo_review/revisions/132/lecture/r02_ext_02_sw_butterfly_hero.jpg",
+      "audit/campus_photo_review/revisions/132/lecture/r02_ext_03_se_east_doors.jpg",
+      "audit/campus_photo_review/revisions/132/lecture/r02_ext_04_ne_north_egress.jpg",
+      "audit/campus_photo_review/revisions/132/lecture/roof.jpg",
+      "audit/campus_photo_review/revisions/132/lecture/section.jpg"
     ],
     "references": [
       "audit/purdue_drug_discovery_facility_fc72a4a/second_pass/sources/D3_west_and_south_facade_calibration.jpg",
@@ -4661,9 +4676,11 @@
       "audit/purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P05_d27_jul30_west_entry_closeup.jpg",
       "audit/purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P09_purdue_2020_abe_drone_ne_penthouse.jpg",
       "audit/purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P10_purdue_creighton_ws_mall_distant.jpg",
-      "audit/purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P14_d27_jul30_int_conference_frosted_wall.jpg"
+      "audit/purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P14_d27_jul30_int_conference_frosted_wall.jpg",
+      "https://www.bsadesign.com/project/purdue-institute-for-drug-discovery/",
+      "https://www.bsadesign.com/wp-content/uploads/2022/12/03590078_00A_N25_websitefull.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/132/36db506e96d4/README.md"
+    "report": "audit/campus_photo_review/revisions/132/lecture/README.md"
   },
   "modular/buildings/duhme_ophelia_residence_hall_1bb4e9c.blend": {
     "rank": 133,
