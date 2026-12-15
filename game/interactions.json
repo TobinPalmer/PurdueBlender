@@ -4518,8 +4518,569 @@
       "objects": []
     },
     "modular/buildings/house_301836574_fff1661.blend": {
-      "sha256": "356fdb000084add05c54bf1a90e24ebd3bd21710237688ed121cf7855a451691",
-      "objects": []
+      "sha256": "c6668b23e8c6a4ca9c8d92a8f8254a76bc807726c8d437abf78153ecdce2311d",
+      "objects": [
+        {
+          "object": "Phi Mu • Suite 01 display",
+          "bounds": [
+            -396.3761,
+            -111.2354,
+            4.2755,
+            -396.0359,
+            -111.2177,
+            4.5045
+          ],
+          "id": "phimu/study/01/display",
+          "role": "screen",
+          "action": "swing",
+          "pivot": [
+            -396.20599,
+            -111.22632,
+            4.2825
+          ],
+          "axis": "X",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Phi Mu • Suite 01 seat",
+          "bounds": [
+            -396.4112,
+            -112.1426,
+            3.48,
+            -395.9871,
+            -111.7192,
+            4.38
+          ],
+          "id": "phimu/study/01/seat",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -396.19922,
+            -111.92129,
+            3.48
+          ]
+        },
+        {
+          "object": "Phi Mu • Suite 02 display",
+          "bounds": [
+            -396.2549,
+            -106.234,
+            4.2755,
+            -395.9147,
+            -106.2162,
+            4.5045
+          ],
+          "id": "phimu/study/02/display",
+          "role": "screen",
+          "action": "swing",
+          "pivot": [
+            -396.08478,
+            -106.2249,
+            4.2825
+          ],
+          "axis": "X",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Phi Mu • Suite 02 seat",
+          "bounds": [
+            -396.2899,
+            -107.1412,
+            3.48,
+            -395.8658,
+            -106.7178,
+            4.38
+          ],
+          "id": "phimu/study/02/seat",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -396.078,
+            -106.91987,
+            3.48
+          ]
+        },
+        {
+          "object": "Phi Mu • Suite 03 display",
+          "bounds": [
+            -396.3446,
+            -97.0344,
+            4.2755,
+            -396.0045,
+            -97.0167,
+            4.5045
+          ],
+          "id": "phimu/study/03/display",
+          "role": "screen",
+          "action": "swing",
+          "pivot": [
+            -396.17453,
+            -97.02534,
+            4.2825
+          ],
+          "axis": "X",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Phi Mu • Suite 03 seat",
+          "bounds": [
+            -396.3797,
+            -97.9416,
+            3.48,
+            -395.9556,
+            -97.5183,
+            4.38
+          ],
+          "id": "phimu/study/03/seat",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -396.16776,
+            -97.72031,
+            3.48
+          ]
+        },
+        {
+          "object": "Phi Mu • Suite 04 display",
+          "bounds": [
+            -394.8873,
+            -83.0195,
+            4.2755,
+            -394.5471,
+            -83.0018,
+            4.5045
+          ],
+          "id": "phimu/study/04/display",
+          "role": "screen",
+          "action": "swing",
+          "pivot": [
+            -394.71722,
+            -83.01045,
+            4.2825
+          ],
+          "axis": "X",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Phi Mu • Suite 04 seat",
+          "bounds": [
+            -394.9224,
+            -83.9267,
+            3.48,
+            -394.4983,
+            -83.5034,
+            4.38
+          ],
+          "id": "phimu/study/04/seat",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -394.71045,
+            -83.70542,
+            3.48
+          ]
+        },
+        {
+          "object": "Phi Mu • Suite 05 display",
+          "bounds": [
+            -394.9139,
+            -80.2892,
+            4.2755,
+            -394.5738,
+            -80.2715,
+            4.5045
+          ],
+          "id": "phimu/study/05/display",
+          "role": "screen",
+          "action": "swing",
+          "pivot": [
+            -394.74387,
+            -80.28058,
+            4.2825
+          ],
+          "axis": "X",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Phi Mu • Suite 05 seat",
+          "bounds": [
+            -394.9628,
+            -79.7877,
+            3.48,
+            -394.5387,
+            -79.3643,
+            4.38
+          ],
+          "id": "phimu/study/05/seat",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -394.75064,
+            -79.58562,
+            3.48
+          ]
+        },
+        {
+          "object": "Phi Mu • Suite 06 display",
+          "bounds": [
+            -389.6142,
+            -80.2375,
+            4.2755,
+            -389.274,
+            -80.2198,
+            4.5045
+          ],
+          "id": "phimu/study/06/display",
+          "role": "screen",
+          "action": "swing",
+          "pivot": [
+            -389.44412,
+            -80.22887,
+            4.2825
+          ],
+          "axis": "X",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Phi Mu • Suite 06 seat",
+          "bounds": [
+            -389.6631,
+            -79.7359,
+            3.48,
+            -389.239,
+            -79.3126,
+            4.38
+          ],
+          "id": "phimu/study/06/seat",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -389.4509,
+            -79.53391,
+            3.48
+          ]
+        },
+        {
+          "object": "Phi Mu • Suite 07 display",
+          "bounds": [
+            -388.5871,
+            -107.6092,
+            4.2755,
+            -388.2469,
+            -107.5915,
+            4.5045
+          ],
+          "id": "phimu/study/07/display",
+          "role": "screen",
+          "action": "swing",
+          "pivot": [
+            -388.41699,
+            -107.60015,
+            4.2825
+          ],
+          "axis": "X",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Phi Mu • Suite 07 seat",
+          "bounds": [
+            -388.6222,
+            -108.5164,
+            3.48,
+            -388.1981,
+            -108.0931,
+            4.38
+          ],
+          "id": "phimu/study/07/seat",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -388.41022,
+            -108.29512,
+            3.48
+          ]
+        },
+        {
+          "object": "Phi Mu • Suite 08 display",
+          "bounds": [
+            -388.6998,
+            -96.0598,
+            4.2755,
+            -388.3596,
+            -96.042,
+            4.5045
+          ],
+          "id": "phimu/study/08/display",
+          "role": "screen",
+          "action": "swing",
+          "pivot": [
+            -388.52969,
+            -96.0507,
+            4.2825
+          ],
+          "axis": "X",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Phi Mu • Suite 08 seat",
+          "bounds": [
+            -388.7349,
+            -96.967,
+            3.48,
+            -388.3108,
+            -96.5436,
+            4.38
+          ],
+          "id": "phimu/study/08/seat",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -388.52292,
+            -96.74567,
+            3.48
+          ]
+        },
+        {
+          "object": "Phi Mu • Suite 09 display",
+          "bounds": [
+            -388.7437,
+            -91.558,
+            4.2755,
+            -388.4035,
+            -91.5403,
+            4.5045
+          ],
+          "id": "phimu/study/09/display",
+          "role": "screen",
+          "action": "swing",
+          "pivot": [
+            -388.57361,
+            -91.54892,
+            4.2825
+          ],
+          "axis": "X",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Phi Mu • Suite 09 seat",
+          "bounds": [
+            -388.7788,
+            -92.4652,
+            3.48,
+            -388.3547,
+            -92.0418,
+            4.38
+          ],
+          "id": "phimu/study/09/seat",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -388.56683,
+            -92.24389,
+            3.48
+          ]
+        },
+        {
+          "object": "Phi Mu • Suite 10 display",
+          "bounds": [
+            -388.2905,
+            -111.1565,
+            4.2755,
+            -387.9503,
+            -111.1388,
+            4.5045
+          ],
+          "id": "phimu/study/10/display",
+          "role": "screen",
+          "action": "swing",
+          "pivot": [
+            -388.12039,
+            -111.14743,
+            4.2825
+          ],
+          "axis": "X",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Phi Mu • Suite 10 seat",
+          "bounds": [
+            -388.3255,
+            -112.0637,
+            3.48,
+            -387.9014,
+            -111.6404,
+            4.38
+          ],
+          "id": "phimu/study/10/seat",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -388.11359,
+            -111.84239,
+            3.48
+          ]
+        },
+        {
+          "object": "Phi Mu • Suite 11 display",
+          "bounds": [
+            -386.1377,
+            -82.9341,
+            4.2755,
+            -385.7975,
+            -82.9164,
+            4.5045
+          ],
+          "id": "phimu/study/11/display",
+          "role": "screen",
+          "action": "swing",
+          "pivot": [
+            -385.96762,
+            -82.92508,
+            4.2825
+          ],
+          "axis": "X",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Phi Mu • Suite 11 seat",
+          "bounds": [
+            -386.1728,
+            -83.8413,
+            3.48,
+            -385.7487,
+            -83.418,
+            4.38
+          ],
+          "id": "phimu/study/11/seat",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -385.96082,
+            -83.62005,
+            3.48
+          ]
+        },
+        {
+          "object": "Phi Mu • Suite 12 display",
+          "bounds": [
+            -383.9144,
+            -80.1819,
+            4.2755,
+            -383.5743,
+            -80.1642,
+            4.5045
+          ],
+          "id": "phimu/study/12/display",
+          "role": "screen",
+          "action": "swing",
+          "pivot": [
+            -383.74435,
+            -80.17326,
+            4.2825
+          ],
+          "axis": "X",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Phi Mu • Suite 12 seat",
+          "bounds": [
+            -383.9633,
+            -79.6803,
+            3.48,
+            -383.5392,
+            -79.257,
+            4.38
+          ],
+          "id": "phimu/study/12/seat",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -383.75116,
+            -79.47829,
+            3.48
+          ]
+        },
+        {
+          "object": "Phi Mu • Suite 13 display",
+          "bounds": [
+            -378.5978,
+            -81.8605,
+            4.2755,
+            -378.2577,
+            -81.8428,
+            4.5045
+          ],
+          "id": "phimu/study/13/display",
+          "role": "screen",
+          "action": "swing",
+          "pivot": [
+            -378.42773,
+            -81.85146,
+            4.2825
+          ],
+          "axis": "X",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Phi Mu • Suite 13 seat",
+          "bounds": [
+            -378.6329,
+            -82.7677,
+            3.48,
+            -378.2088,
+            -82.3444,
+            4.38
+          ],
+          "id": "phimu/study/13/seat",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -378.42096,
+            -82.54643,
+            3.48
+          ]
+        },
+        {
+          "object": "Phi Mu • Suite 14 display",
+          "bounds": [
+            -378.6049,
+            -81.1302,
+            4.2755,
+            -378.2648,
+            -81.1124,
+            4.5045
+          ],
+          "id": "phimu/study/14/display",
+          "role": "screen",
+          "action": "swing",
+          "pivot": [
+            -378.43488,
+            -81.1215,
+            4.2825
+          ],
+          "axis": "X",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Phi Mu • Suite 14 seat",
+          "bounds": [
+            -378.6538,
+            -80.6286,
+            3.48,
+            -378.2297,
+            -80.2052,
+            4.38
+          ],
+          "id": "phimu/study/14/seat",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -378.44165,
+            -80.42654,
+            3.48
+          ]
+        }
+      ]
     },
     "modular/buildings/house_301837281_58ead22.blend": {
       "sha256": "25494233a34fc5ace2938d3de9a5b02ac8be7c55657cbe0e5cd530bb6657e06f",
