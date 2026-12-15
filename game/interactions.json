@@ -5796,8 +5796,51 @@
       "objects": []
     },
     "modular/buildings/marriot_hall_7cd3eb5.blend": {
-      "sha256": "a05be043b0a1b4973919ae7970c5a5c3a0e15fad0d0f6bfb73abf13b1ddd8f7d",
-      "objects": []
+      "sha256": "d3ec6c43b9d81b0bb2b9022ae92adc5661751991ab45d33c1c970888bfec0a7f",
+      "objects": [
+        {
+          "object": "Marriott | Southeast entry | north",
+          "bounds": [
+            -268.108,
+            -341.4217,
+            0.079,
+            -267.8372,
+            -337.1363,
+            3.6585
+          ],
+          "id": "marriott/entry/north",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -267.99377,
+            -337.15448,
+            0.079
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Marriott | Southeast entry | south",
+          "bounds": [
+            -268.1025,
+            -339.8623,
+            0.079,
+            -267.8354,
+            -338.5083,
+            2.309
+          ],
+          "id": "marriott/entry/south",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -267.98285,
+            -339.84445,
+            0.079
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        }
+      ]
     },
     "modular/buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend": {
       "sha256": "e782763fa17583c5b4d9c9cd6da3b577ea52946828e8bcc6ec58b30561b596f0",

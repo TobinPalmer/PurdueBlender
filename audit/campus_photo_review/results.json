@@ -1272,21 +1272,40 @@
   "modular/buildings/marriot_hall_7cd3eb5.blend": {
     "rank": 41,
     "name": "Marriott Hall",
-    "asset_sha256": "a05be043b0a1b4973919ae7970c5a5c3a0e15fad0d0f6bfb73abf13b1ddd8f7d",
-    "exterior": 8.8,
-    "interior": 8.6,
+    "asset_sha256": "d3ec6c43b9d81b0bb2b9022ae92adc5661751991ab45d33c1c970888bfec0a7f",
+    "exterior": 9.0,
+    "interior": 8.8,
     "status": "official",
-    "finding": "Strong horizontal canopy and furnished restaurant. The bright service counter is less developed.",
+    "finding": "Framed double doors now clear the recessed entry. Boiler Bistro gained glass guards, tile and product detail. Coffee bar and teaching kitchen remain sparse.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/marriot_hall_7cd3eb5/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/marriot_hall_7cd3eb5/)",
     "views": [
-      "audit/campus_photo_review/views/41.jpg"
+      "audit/campus_photo_review/revisions/41/cafe/doors.jpg",
+      "audit/campus_photo_review/revisions/41/cafe/doors_open.jpg",
+      "audit/campus_photo_review/revisions/41/cafe/ext_ne_north_dock.jpg",
+      "audit/campus_photo_review/revisions/41/cafe/ext_roof_aerial.jpg",
+      "audit/campus_photo_review/revisions/41/cafe/ext_se_entry_closeup.jpg",
+      "audit/campus_photo_review/revisions/41/cafe/ext_se_oblique.jpg",
+      "audit/campus_photo_review/revisions/41/cafe/ext_west_jpr.jpg",
+      "audit/campus_photo_review/revisions/41/cafe/probe_01_atrium_i10.jpg",
+      "audit/campus_photo_review/revisions/41/cafe/probe_02_bistro_i4.jpg",
+      "audit/campus_photo_review/revisions/41/cafe/probe_03_lavazza_i9.jpg",
+      "audit/campus_photo_review/revisions/41/cafe/probe_04_jpr_i7.jpg",
+      "audit/campus_photo_review/revisions/41/cafe/probe_05_demo_aud_i5.jpg",
+      "audit/campus_photo_review/revisions/41/cafe/probe_06_f2_conf_i6.jpg",
+      "audit/campus_photo_review/revisions/41/cafe/probe_07_kitchen.jpg",
+      "audit/campus_photo_review/revisions/41/cafe/probe_08_f2_commons.jpg",
+      "audit/campus_photo_review/revisions/41/cafe/section.jpg",
+      "audit/campus_photo_review/revisions/41/cafe/serving.jpg",
+      "audit/campus_photo_review/revisions/41/cafe/stair.jpg"
     ],
     "references": [
       "audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_01.jpg",
       "research/second_pass/buildings/marriot_hall_7cd3eb5/sources/cso_marriott_01.jpg",
       "research/second_pass/buildings/marriot_hall_7cd3eb5/sources/cso_marriott_04.jpg",
-      "audit/marriot_hall_7cd3eb5/second_pass/sources/aerial_zoom_clean.png"
-    ]
+      "audit/marriot_hall_7cd3eb5/second_pass/sources/aerial_zoom_clean.png",
+      "https://www.csoinc.net/projects/marriott-hall/"
+    ],
+    "report": "audit/campus_photo_review/revisions/41/cafe/README.md"
   },
   "modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend": {
     "rank": 42,
