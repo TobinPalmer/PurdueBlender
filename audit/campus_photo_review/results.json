@@ -1518,21 +1518,34 @@
   "modular/buildings/st_thomas_aquinas_5535390.blend": {
     "rank": 47,
     "name": "St. Thomas Aquinas Center",
-    "asset_sha256": "3cf1fce6c4a63b779b9f5f35c71085caa1494e1682d0ba7ce0c5726751e68257",
+    "asset_sha256": "bf63b2662b8b2874622a445a7ce1cb77cee0071dd29cd7f13200b23a9d233459",
     "exterior": 9.1,
-    "interior": 8.8,
+    "interior": 8.9,
     "status": "official",
-    "finding": "Home of Purdue and WBAA show a recessed entry, adjacent tower, perforated stone screen and a long brick wall with parish lettering. The entrance planters now flank the steps. The banner visible in one image is absent and the hedges are simplified. The nave has a clear central aisle, rear organ and colored windows on both sides of the altar. The parish renewal description also identifies the western windows and upper glazing. The new book racks and hymnals give scale to the pews. Pane patterns and secondary-room finishes remain approximate. The architect publication covers an earlier phase. The parish project description documents later changes, but photographs do not fully establish the current altar arrangement or classroom furnishings. Only the artwork group changed in the site review. Building scores carry forward from the previous review.",
+    "finding": "The stepped green and gold screen and smaller metal crucifix match the photographed ceremony. West window tones, wall relief and secondary finishes need verification.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/st_thomas_aquinas_5535390/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/st_thomas_aquinas_5535390/)",
     "views": [
-      "audit/campus_photo_review/revisions/47/15736690fabd/views_1.jpg",
-      "audit/campus_photo_review/revisions/47/15736690fabd/views_2.jpg",
-      "audit/campus_photo_review/revisions/47/15736690fabd/views_3.jpg",
-      "audit/campus_photo_review/revisions/47/15736690fabd/views_4.jpg",
-      "audit/campus_photo_review/revisions/47/15736690fabd/views_5.jpg",
-      "audit/campus_photo_review/revisions/47/15736690fabd/section.jpg",
-      "finished_site/regrade_2026_12_14/Mary.jpg",
-      "finished_site/regrade_2026_12_14/detail_pass/Mary.jpg"
+      "audit/campus_photo_review/revisions/47/glazing/east_wall.jpg",
+      "audit/campus_photo_review/revisions/47/glazing/entry_steps.jpg",
+      "audit/campus_photo_review/revisions/47/glazing/ext_01_north_homeofpurdue.jpg",
+      "audit/campus_photo_review/revisions/47/glazing/ext_02_north_wbaa_closeup.jpg",
+      "audit/campus_photo_review/revisions/47/glazing/ext_03_nw_pinola_corner.jpg",
+      "audit/campus_photo_review/revisions/47/glazing/ext_05_south_wing.jpg",
+      "audit/campus_photo_review/revisions/47/glazing/ext_06_roof_aerial.jpg",
+      "audit/campus_photo_review/revisions/47/glazing/in_approach.jpg",
+      "audit/campus_photo_review/revisions/47/glazing/in_int_01_sanctuary_east_altar.jpg",
+      "audit/campus_photo_review/revisions/47/glazing/in_int_02_nave_from_altar.jpg",
+      "audit/campus_photo_review/revisions/47/glazing/in_int_03_west_nave_organ.jpg",
+      "audit/campus_photo_review/revisions/47/glazing/in_int_04_baptistry_chapel.jpg",
+      "audit/campus_photo_review/revisions/47/glazing/in_int_05_north_gather_space.jpg",
+      "audit/campus_photo_review/revisions/47/glazing/in_int_06_newman_hall.jpg",
+      "audit/campus_photo_review/revisions/47/glazing/in_int_07_library_study.jpg",
+      "audit/campus_photo_review/revisions/47/glazing/in_int_08_l1_restroom.jpg",
+      "audit/campus_photo_review/revisions/47/glazing/in_int_09_l2_classroom.jpg",
+      "audit/campus_photo_review/revisions/47/glazing/in_pew_detail.jpg",
+      "audit/campus_photo_review/revisions/47/glazing/in_screen.jpg",
+      "audit/campus_photo_review/revisions/47/glazing/in_transept.jpg",
+      "audit/campus_photo_review/revisions/47/glazing/section.jpg"
     ],
     "references": [
       "audit/st_thomas_aquinas_5535390/second_pass/sources/homeofpurdue_exterior_2020.jpg",
@@ -1544,9 +1557,10 @@
       "research/second_pass/buildings/st_thomas_aquinas_5535390/sources/indiana_2023_ortho_st_thomas.jpg",
       "research/second_pass/buildings/st_thomas_aquinas_5535390/sources/pinola_photo_2025-01-03.jpg",
       "research/second_pass/buildings/st_thomas_aquinas_5535390/sources/wbaa_exterior_2017.jpg",
-      "https://boilercatholics.org/project-renewal"
+      "https://boilercatholics.org/project-renewal",
+      "https://www.heathercorbinphotography.com/photographer-in-lafayette-indiana/a-faith-filled-purdue-wedding-carrie-and-pauls-full-catholic-mass-wedding-at-st-thomas-aquinas-and-purdue-memorial-union"
     ],
-    "report": "audit/campus_photo_review/revisions/47/3cf1fce6c4a6/README.md"
+    "report": "audit/campus_photo_review/revisions/47/glazing/README.md"
   },
   "modular/buildings/native_american_educational_and_cultural_center_nacc.blend": {
     "rank": 48,
