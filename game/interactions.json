@@ -6371,8 +6371,218 @@
       ]
     },
     "modular/buildings/burton_morgan_center.blend": {
-      "sha256": "94973ec004b636ca367b1a72d197f0997f82b9d7317db52069c43fd5e95e261c",
+      "sha256": "fc828f3e70d05e7e420588fdcf87c52fcc3cbd4865fb0db6a07b6cec7a08ba7a",
       "objects": [
+        {
+          "object": "MRGN level-1-suite-1",
+          "bounds": [
+            7.2539,
+            -11.6667,
+            0.152,
+            7.5745,
+            -10.4585,
+            2.46
+          ],
+          "id": "mrgn/east/level-1-suite-1",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            7.48766,
+            -11.64398,
+            0.12
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "MRGN level-1-suite-2",
+          "bounds": [
+            6.4763,
+            -5.5156,
+            0.152,
+            6.7969,
+            -4.3075,
+            2.46
+          ],
+          "id": "mrgn/east/level-1-suite-2",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            6.7101,
+            -5.49293,
+            0.12
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "MRGN level-1-suite-3",
+          "bounds": [
+            5.7614,
+            0.1394,
+            0.152,
+            6.0821,
+            1.3475,
+            2.46
+          ],
+          "id": "mrgn/east/level-1-suite-3",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            5.99524,
+            0.16207,
+            0.12
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "MRGN level-1-suite-4",
+          "bounds": [
+            4.6891,
+            8.6219,
+            0.152,
+            5.0098,
+            9.83,
+            2.46
+          ],
+          "id": "mrgn/east/level-1-suite-4",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            4.92295,
+            8.64456,
+            0.12
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "MRGN level-1-suite-5",
+          "bounds": [
+            4.0182,
+            13.9296,
+            0.152,
+            4.3388,
+            15.1378,
+            2.46
+          ],
+          "id": "mrgn/east/level-1-suite-5",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            4.25199,
+            13.95232,
+            0.12
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "MRGN level-2-suite-1",
+          "bounds": [
+            7.2539,
+            -11.6667,
+            4.582,
+            7.5745,
+            -10.4585,
+            6.89
+          ],
+          "id": "mrgn/east/level-2-suite-1",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            7.48766,
+            -11.64398,
+            4.55
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "MRGN level-2-suite-2",
+          "bounds": [
+            6.4763,
+            -5.5156,
+            4.582,
+            6.7969,
+            -4.3075,
+            6.89
+          ],
+          "id": "mrgn/east/level-2-suite-2",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            6.7101,
+            -5.49293,
+            4.55
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "MRGN level-2-suite-3",
+          "bounds": [
+            5.7614,
+            0.1394,
+            4.582,
+            6.0821,
+            1.3475,
+            6.89
+          ],
+          "id": "mrgn/east/level-2-suite-3",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            5.99524,
+            0.16207,
+            4.55
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "MRGN level-2-suite-4",
+          "bounds": [
+            4.6891,
+            8.6219,
+            4.582,
+            5.0098,
+            9.83,
+            6.89
+          ],
+          "id": "mrgn/east/level-2-suite-4",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            4.92295,
+            8.64456,
+            4.55
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "MRGN level-2-suite-5",
+          "bounds": [
+            4.0182,
+            13.9296,
+            4.582,
+            4.3388,
+            15.1378,
+            6.89
+          ],
+          "id": "mrgn/east/level-2-suite-5",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            4.25199,
+            13.95232,
+            4.55
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
         {
           "object": "MRGN_Furn_MRGN_Directory_Tex",
           "bounds": [

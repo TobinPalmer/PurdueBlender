@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "fc828f3e70d05e7e420588fdcf87c52fcc3cbd4865fb0db6a07b6cec7a08ba7a",
+  "version": "5.3.1",
+  "collection": "Asset_burton_morgan_center",
+  "objects": 167,
+  "libraries": 0,
+  "bounds": [
+    [
+      -23.2,
+      -33.0,
+      -0.045
+    ],
+    [
+      17.5,
+      32.0,
+      11.66
+    ]
+  ],
+  "invalid_meshes": 0
+}

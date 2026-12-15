@@ -1,0 +1,10 @@
+# 157 · Burton D. Morgan Center for Entrepreneurship
+
+Codex · official solo review · 2026-12-15 · Blender 5.3.1  
+SHA-256 `fc828f3e70d05e7e420588fdcf87c52fcc3cbd4865fb0db6a07b6cec7a08ba7a`
+
+**Exterior 9.0** · openings 2.8/3 · entrance 2.3/2.5 · massing 1.9/2 · finish 1.2/1.5 · consistency 0.8/1. The [2004 photograph](https://www.purdue.edu/uns/images/+2004/burton-morgan2213.jpg) and [current research directory image](https://research.purdue.edu/app/uploads/2026/04/About-InstitutesCenters-BurtonMorganCenter.jpg) support the [glazed corner](southwest.jpg) and projecting fins. [East](east.jpg) and [roof](roof.jpg) preserve the skewed volumes and raised monitor. The evening reflection, foreground water feature and grasses are missing from these daylight views.
+
+**Interior 8.8** · layout 2.8/3 · character 2.3/2.5 · furnishings 1.7/2 · finish 1.2/1.5 · consistency 0.8/1. [Purdue’s interior](https://www.purdue.edu/uns/images/+2006/morgan-entcenter-int2.jpg) shows a dark carpet run under warm reflected light beside the glass offices. The old strip faced directly into the hall. Added shielded coves, repositioned the ten existing area lights to wash the ceiling, and darkened the [corridor](in_hall.jpg) carpet. The [bridge](in_bridge.jpg), [atrium](in_atrium.jpg) and [reverse](in_west.jpg) retain the white fascia and warm wood reveals. The light band remains less yellow and the [café](in_cafe.jpg) and [lecture hall](in_forum.jpg) lack equivalent room photography.
+
+Replaced 22 spaced oak treads with 25 contiguous treads, corrected the steel toe and reset ten posts. Closed the 60 mm gap to the [landing](in_landing.jpg). The central 900 mm of the [stair](in_stair.jpg) passed [7,144 probes](route.json) from 2.1 m above the expected walking surface. This measures the model only. Converted ten fixed glass panels to shared, pivoting [office doors](in_suites.jpg) with two-sided pulls. All [190 poses](swing.json) cleared with other leaves shut. All doors opened and closed via the catalog. The suites view shows a temporary open pose. [Sections](section.jpg) · [Reopen](inspection.json) · [Cameras](poses.json)

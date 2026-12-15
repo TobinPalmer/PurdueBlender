@@ -5515,21 +5515,37 @@
   "modular/buildings/burton_morgan_center.blend": {
     "rank": 157,
     "name": "Burton D. Morgan Center for Entrepreneurship",
-    "asset_sha256": "94973ec004b636ca367b1a72d197f0997f82b9d7317db52069c43fd5e95e261c",
+    "asset_sha256": "fc828f3e70d05e7e420588fdcf87c52fcc3cbd4865fb0db6a07b6cec7a08ba7a",
     "exterior": 9.0,
-    "interior": 8.4,
+    "interior": 8.8,
     "status": "official",
-    "finding": "Multi-story glazed corner and light wells align. Corridors lack some of the contrast seen in the atrium.",
+    "finding": "Warm coves and dark carpet restore the corridor contrast. The gallery stair now connects continuously. The café and lecture finishes remain less certain.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/burton_morgan_center/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/burton_morgan_center/)",
     "views": [
-      "finished_buildings/burton_morgan_center/"
+      "audit/campus_photo_review/revisions/157/commons/east.jpg",
+      "audit/campus_photo_review/revisions/157/commons/in_atrium.jpg",
+      "audit/campus_photo_review/revisions/157/commons/in_bridge.jpg",
+      "audit/campus_photo_review/revisions/157/commons/in_cafe.jpg",
+      "audit/campus_photo_review/revisions/157/commons/in_forum.jpg",
+      "audit/campus_photo_review/revisions/157/commons/in_hall.jpg",
+      "audit/campus_photo_review/revisions/157/commons/in_landing.jpg",
+      "audit/campus_photo_review/revisions/157/commons/in_stair.jpg",
+      "audit/campus_photo_review/revisions/157/commons/in_suites.jpg",
+      "audit/campus_photo_review/revisions/157/commons/in_west.jpg",
+      "audit/campus_photo_review/revisions/157/commons/roof.jpg",
+      "audit/campus_photo_review/revisions/157/commons/section.jpg",
+      "audit/campus_photo_review/revisions/157/commons/southwest.jpg"
     ],
     "references": [
       "audit/burton_morgan_center/second_pass/sources/purdue_official_centers_image_2026.jpg",
       "audit/burton_morgan_center/second_pass/sources/purdue_interior_2006.jpg",
       "audit/burton_morgan_center/second_pass/sources/purdue_dedication_image_2004.jpg",
-      "audit/burton_morgan_center/sources/purdue_official_centers_image_2026.jpg"
-    ]
+      "audit/burton_morgan_center/sources/purdue_official_centers_image_2026.jpg",
+      "https://www.purdue.edu/uns/images/+2004/burton-morgan2213.jpg",
+      "https://research.purdue.edu/app/uploads/2026/04/About-InstitutesCenters-BurtonMorganCenter.jpg",
+      "https://www.purdue.edu/uns/images/+2006/morgan-entcenter-int2.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/157/commons/README.md"
   },
   "modular/buildings/unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend": {
     "rank": 158,

@@ -1,0 +1,10 @@
+{
+  "sha256": "fc828f3e70d05e7e420588fdcf87c52fcc3cbd4865fb0db6a07b6cec7a08ba7a",
+  "degrees": [
+    0,
+    90
+  ],
+  "step": 5,
+  "leaves": 10,
+  "hits": {}
+}
