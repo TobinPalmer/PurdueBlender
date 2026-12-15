@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "8de66309867b9ada557a9e377c751d6954e36b77dfbfc29a45250db2504afed5",
+  "version": "5.3.1",
+  "collection": "Asset_krach_leadership_center",
+  "objects": 1009,
+  "libraries": 0,
+  "bounds": [
+    [
+      -35.519,
+      -16.4,
+      0.0
+    ],
+    [
+      35.4765,
+      14.499,
+      25.1095
+    ]
+  ],
+  "invalid_meshes": 0
+}
