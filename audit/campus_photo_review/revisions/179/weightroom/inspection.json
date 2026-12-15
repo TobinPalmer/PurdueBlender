@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "9367f38d7cbfcc04a4b8ee4d616ff438645d0195aee300738dd8a082b9d4ccc7",
+  "version": "5.3.1",
+  "collection": "Asset_massing_purdue_football_performance_complex_f106c29",
+  "objects": 141,
+  "libraries": 0,
+  "bounds": [
+    [
+      -88.8159,
+      -30.8504,
+      -0.25
+    ],
+    [
+      89.4095,
+      28.1872,
+      14.55
+    ]
+  ],
+  "invalid_meshes": 0
+}

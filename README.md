@@ -247,7 +247,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 176 | [Sigma Chi](modular/buildings/sigma_chi_fid828.blend) | Tobin Mac | [8.7/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/176/61821294d911/README.md) · official |
 | 177 | [Marwood Cooperative](modular/buildings/massing_marwood_cooperative_fid827.blend) | Tobin | [9.3/10 ext · 8.6/10 int](audit/campus_photo_review/README.md#rank-177) · official |
 | 178 | [Beta Theta Pi](modular/buildings/beta_theta_pi_fid826.blend) | Tobin Mac | [8.8/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/178/b4cbbddc0ea8/README.md) · official |
-| 179 | [Purdue Football Performance Complex (Kozuch Football Performance Center)](modular/buildings/massing_purdue_football_performance_complex_f106c29.blend) | Tobin | [9.2/10 ext · 8.7/10 int](audit/campus_photo_review/README.md#rank-179) · official |
+| 179 | [Purdue Football Performance Complex (Kozuch Football Performance Center)](modular/buildings/massing_purdue_football_performance_complex_f106c29.blend) | Tobin | [9.2/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/179/weightroom/README.md) · official |
 | 180 | [Flex Lab](modular/buildings/flex_lab.blend) | Rossen | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-180) · official |
 | 181 | [Bob & Trudy Hull “All-American” Marching Band Complex](modular/buildings/massing_hull_all_american_marching_band_complex_665bcb7.blend) | Tobin | [8.6/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-181) · official |
 | 182 | [Phi Kappa Sigma](modular/buildings/phi_kappa_sigma_fid829.blend) | Tobin Mac | [8.9/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/182/acf745d9fe59/README.md) · official |

@@ -6175,21 +6175,41 @@
   "modular/buildings/massing_purdue_football_performance_complex_f106c29.blend": {
     "rank": 179,
     "name": "Purdue Football Performance Complex (Kozuch Football Performance Center)",
-    "asset_sha256": "edfcbe3bf60fe8709b4d8f1c4dcc1633a3daac32d8e1357f1f00ddf20df69f84",
+    "asset_sha256": "9367f38d7cbfcc04a4b8ee4d616ff438645d0195aee300738dd8a082b9d4ccc7",
     "exterior": 9.2,
-    "interior": 8.7,
+    "interior": 8.9,
     "status": "official",
-    "finding": "Tall glazed facade and overhang match. Branded training areas are clear but equipment density is lower than in photos.",
+    "finding": "The Dauch room now has mobile plate stands, linked dumbbell racks and lifting platforms. Rack spacing, lighting and locker room detail remain below the photographic target.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_purdue_football_performance_complex_f106c29/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_purdue_football_performance_complex_f106c29/)",
     "views": [
-      "finished_buildings/massing_purdue_football_performance_complex_f106c29/"
+      "audit/campus_photo_review/revisions/179/weightroom/ext_01_west_hero_photo_match.jpg",
+      "audit/campus_photo_review/revisions/179/weightroom/ext_02_nw_prow_motion_p_close.jpg",
+      "audit/campus_photo_review/revisions/179/weightroom/ext_03_north_field_panorama.jpg",
+      "audit/campus_photo_review/revisions/179/weightroom/ext_06_se_oblique.jpg",
+      "audit/campus_photo_review/revisions/179/weightroom/ext_07_sw_oblique.jpg",
+      "audit/campus_photo_review/revisions/179/weightroom/in_bells.jpg",
+      "audit/campus_photo_review/revisions/179/weightroom/in_field.jpg",
+      "audit/campus_photo_review/revisions/179/weightroom/in_int_01_blake_lobby_photo_match.jpg",
+      "audit/campus_photo_review/revisions/179/weightroom/in_int_04_hydrotherapy_photo_match.jpg",
+      "audit/campus_photo_review/revisions/179/weightroom/in_int_06_player_locker_room.jpg",
+      "audit/campus_photo_review/revisions/179/weightroom/in_int_08_weight_room_racks.jpg",
+      "audit/campus_photo_review/revisions/179/weightroom/in_int_09_weight_room_turf_banner.jpg",
+      "audit/campus_photo_review/revisions/179/weightroom/in_int_10_l2_team_auditorium.jpg",
+      "audit/campus_photo_review/revisions/179/weightroom/in_int_11_l2_player_lounge.jpg",
+      "audit/campus_photo_review/revisions/179/weightroom/in_int_13_l3_head_coach_suite.jpg",
+      "audit/campus_photo_review/revisions/179/weightroom/section.jpg"
     ],
     "references": [
       "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/frp_kfpc_entrance_photo.jpg",
       "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/populous_03_welcome_lobby.jpg",
       "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/populous_02_radecic_0248.jpg",
-      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/populous_06_mobile_hero.jpg"
-    ]
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/populous_06_mobile_hero.jpg",
+      "https://purduesports.com/facilities/kozuch-football-performance-complex",
+      "https://www.sorinex.com/facility/purdue-university",
+      "https://sorinex-web.nyc3.cdn.digitaloceanspaces.com/facilities/Purdue_4-v1539868450.jpg",
+      "https://sorinex-web.nyc3.cdn.digitaloceanspaces.com/facilities/Purdue_2-v1539868352.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/179/weightroom/README.md"
   },
   "modular/buildings/flex_lab.blend": {
     "rank": 180,
