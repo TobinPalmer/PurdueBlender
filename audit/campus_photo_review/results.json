@@ -2592,18 +2592,15 @@
   "modular/buildings/cary_quadrangle_south_cqs_7ee2283.blend": {
     "rank": 97,
     "name": "Cary Quadrangle South (CQS)",
-    "asset_sha256": "6579c5e8eaac0a63fdf8e5faa0ce0c87c9336a2b77b2a0f93b04b0a4c16a3534",
-    "exterior": 9.0,
-    "interior": 9.0,
+    "asset_sha256": "9ddc9b93ff3765528d8206b5219fd1a5aeb5a66fb8459cbbfeb093aa81eb8af7",
+    "exterior": 9.1,
+    "interior": 9.1,
     "status": "official",
-    "finding": "The paired castellated towers, stone-edged oriel, approach arch and long flanking wings agree with the courtyard and street photographs. Both ends and the central entry are represented in the saved views. Added upholstered backs, button details and hearth molding to the heritage room. Double-room views show fitted coverlet edging and bands. Two Knight Spot angles resolve the circular bronze soffit, mosaic columns, red banquettes and cafe tables in the references. Also checked the lobby, oriel study area, stair and washroom. The lounge colors and rug pattern differ from the older photograph. Textiles, movable furniture and suite variations are inferred. The grade applies to South only.",
+    "finding": "The central composition now includes a double stone arch with paired pointed lights and narrow leading below the projecting oriel. The close view checks the recession relative to the balustrade. The wide view and four elevations retain the twin towers, castellated tops, gable ends and long dormered wings. The older heritage lounge photograph shows dark carpet, darker seating, a round mirror and timber paneling around the pale mantel. The new lounge views resolve the slate upholstery, charcoal rug, stained panels and a separate iron fire screen. Also checked the lobby, study room, Knight Spot, double room, restroom and stair. The screen is an interpretive inspectable object. Exact stone profiles, rug weave, current furnishing positions and the lit hearth remain approximate. This review covers South only.",
     "previous": "[9.0/10 ext · 7.5/10 int (solo)](audit/visual_scores/photo_review_2026_12_13/3.md) · [Earlier review](audit/cary_quadrangle_south_cqs_7ee2283/second_pass/review_r02/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/97/6579c5e8eaac/views_1.jpg",
-      "audit/campus_photo_review/revisions/97/6579c5e8eaac/views_2.jpg",
-      "audit/campus_photo_review/revisions/97/6579c5e8eaac/views_3.jpg",
-      "audit/campus_photo_review/revisions/97/6579c5e8eaac/views_4.jpg",
-      "audit/campus_photo_review/revisions/97/6579c5e8eaac/section.jpg"
+      "audit/campus_photo_review/revisions/97/9ddc9b93ff37/views.jpg",
+      "audit/campus_photo_review/revisions/97/9ddc9b93ff37/section.jpg"
     ],
     "references": [
       "audit/cary_quadrangle_south_cqs_7ee2283/second_pass/sources/cary_south_wikimedia_2006.jpg",
@@ -2619,7 +2616,7 @@
       "audit/cary_quadrangle_south_cqs_7ee2283/sources/schooldesigns_cqs_photo_708asu053d_2026-10-26.jpg",
       "audit/cary_quadrangle_south_cqs_7ee2283/sources/schooldesigns_cqs_photo_708asu053e_2026-10-26.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/97/6579c5e8eaac/README.md"
+    "report": "audit/campus_photo_review/revisions/97/9ddc9b93ff37/README.md"
   },
   "modular/buildings/massing_house_301841251_8a9a05b.blend": {
     "rank": 98,

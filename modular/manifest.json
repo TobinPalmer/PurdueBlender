@@ -18381,9 +18381,12 @@
         "CQS_Int_Suites_Furniture",
         "CQS_Int_Restrooms",
         "CQS_Int_Luminaires",
-        "CQS_Int_Artwork_Plaques"
+        "CQS_Int_Artwork_Plaques",
+        "CQS_South_Lancet_Stonework",
+        "CQS_Hearth_Panelling",
+        "CQS_Heritage_Fire_Screen"
       ],
-      "object_count": 165,
+      "object_count": 168,
       "bounds_world_m": [
         [
           -447.57818603515625,

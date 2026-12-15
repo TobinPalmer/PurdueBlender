@@ -366,8 +366,28 @@
       "objects": []
     },
     "modular/buildings/cary_quadrangle_south_cqs_7ee2283.blend": {
-      "sha256": "6579c5e8eaac0a63fdf8e5faa0ce0c87c9336a2b77b2a0f93b04b0a4c16a3534",
-      "objects": []
+      "sha256": "9ddc9b93ff3765528d8206b5219fd1a5aeb5a66fb8459cbbfeb093aa81eb8af7",
+      "objects": [
+        {
+          "object": "CQS_Heritage_Fire_Screen",
+          "bounds": [
+            -390.2335,
+            517.1136,
+            0.773,
+            -389.9763,
+            518.4261,
+            1.482
+          ],
+          "id": "cary_south/heritage/fire_screen",
+          "role": "fireplace_screen",
+          "action": "inspect",
+          "pivot": [
+            -390.10492,
+            517.76978,
+            0.8
+          ]
+        }
+      ]
     },
     "modular/buildings/chauncey_cooperative_fid805.blend": {
       "sha256": "2433341495fd0de02326c1f82570b4436dd108e8ebd1986baf7f4be447df4678",

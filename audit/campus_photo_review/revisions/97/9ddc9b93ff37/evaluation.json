@@ -1,0 +1,41 @@
+{
+  "outside": [
+    2.8,
+    2.3,
+    1.85,
+    1.25,
+    0.9
+  ],
+  "inside": [
+    2.75,
+    2.35,
+    1.8,
+    1.3,
+    0.9
+  ],
+  "exterior": 9.1,
+  "interior": 9.1,
+  "limits": "The screen is an interpretive inspectable object. Exact stone profiles, rug weave, current furnishing positions and the lit hearth remain approximate. This review covers South only.",
+  "photos": [
+    [
+      "Cary South · 2006 front",
+      "audit/cary_quadrangle_south_cqs_7ee2283/second_pass/sources/cary_south_wikimedia_2006.jpg"
+    ],
+    [
+      "Heritage lounge · hearth and furnishings",
+      "audit/cary_quadrangle_south_cqs_7ee2283/second_pass/sources/int_cqs_heritage_lounge.jpg"
+    ]
+  ],
+  "new_objects": [
+    "CQS_South_Lancet_Stonework",
+    "CQS_Hearth_Panelling",
+    "CQS_Heritage_Fire_Screen"
+  ],
+  "asset_sha256": "9ddc9b93ff3765528d8206b5219fd1a5aeb5a66fb8459cbbfeb093aa81eb8af7",
+  "previous_sha256": "6579c5e8eaac0a63fdf8e5faa0ce0c87c9336a2b77b2a0f93b04b0a4c16a3534",
+  "previous_report": "audit/campus_photo_review/revisions/97/6579c5e8eaac/README.md",
+  "author": "Codex (solo)",
+  "date": "2026-12-14",
+  "capture_dates": "Unknown unless indicated by the publisher",
+  "status": "official"
+}
