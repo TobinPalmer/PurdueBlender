@@ -11669,8 +11669,47 @@
       ]
     },
     "modular/buildings/peirce_hall.blend": {
-      "sha256": "4b42296ca725d76a20ca92e1eea9b8575009903acd1f5cd4eff51ee867005d52",
-      "objects": []
+      "sha256": "1763d8579a1e7826917a2b6a64aec2bc5ee51cfe6d543ee293e49a63b98bcfa9",
+      "objects": [
+        {
+          "object": "Peirce | Break lounge | Portrait north",
+          "bounds": [
+            2.579,
+            5.6445,
+            7.91,
+            7.719,
+            5.707,
+            10.232
+          ],
+          "id": "peirce_hall/lounge/north",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            5.149,
+            5.71,
+            9.07
+          ]
+        },
+        {
+          "object": "Peirce | Break lounge | Portrait south",
+          "bounds": [
+            1.54,
+            1.291,
+            7.91,
+            7.718,
+            1.3535,
+            10.232
+          ],
+          "id": "peirce_hall/lounge/south",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            4.629,
+            1.288,
+            9.07
+          ]
+        }
+      ]
     },
     "modular/buildings/phi_delta_theta_258cddd.blend": {
       "sha256": "585abe6f4b1e1f94fb5de302445c658d26bbf24528b8b34e42212c2c9feb63d3",

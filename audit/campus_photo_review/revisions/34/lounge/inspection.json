@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "1763d8579a1e7826917a2b6a64aec2bc5ee51cfe6d543ee293e49a63b98bcfa9",
+  "version": "5.3.1",
+  "collection": "Asset_peirce_hall",
+  "objects": 246,
+  "libraries": 0,
+  "bounds": [
+    [
+      -19.755,
+      -12.75,
+      0.0
+    ],
+    [
+      20.017,
+      12.77,
+      12.84
+    ]
+  ],
+  "invalid_meshes": 0
+}

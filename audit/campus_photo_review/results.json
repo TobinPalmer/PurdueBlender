@@ -1035,21 +1035,36 @@
   "modular/buildings/peirce_hall.blend": {
     "rank": 34,
     "name": "Peirce Hall",
-    "asset_sha256": "4b42296ca725d76a20ca92e1eea9b8575009903acd1f5cd4eff51ee867005d52",
+    "asset_sha256": "1763d8579a1e7826917a2b6a64aec2bc5ee51cfe6d543ee293e49a63b98bcfa9",
     "exterior": 9.1,
-    "interior": 8.9,
+    "interior": 9.0,
     "status": "official",
-    "finding": "Brick frontage and classroom layout are strong. The eye mural is recognizable with simplified artwork.",
+    "finding": "Paired third-floor portraits now show contrasting banks of flowers, curls and panel lines. Painterly shading and peripheral office detail remain simplified.",
     "previous": "[9.75/10 ext · 9.09/10 int (solo)](audit/grade9/34.md) · [Earlier review](audit/peirce_hall/second_pass/review_r03/result.json)",
     "views": [
-      "audit/grade9/34.jpg"
+      "audit/campus_photo_review/revisions/34/lounge/classroom_277.jpg",
+      "audit/campus_photo_review/revisions/34/lounge/east_exit.jpg",
+      "audit/campus_photo_review/revisions/34/lounge/first_floor.jpg",
+      "audit/campus_photo_review/revisions/34/lounge/lounge.jpg",
+      "audit/campus_photo_review/revisions/34/lounge/lounge_south.jpg",
+      "audit/campus_photo_review/revisions/34/lounge/northeast.jpg",
+      "audit/campus_photo_review/revisions/34/lounge/roof.jpg",
+      "audit/campus_photo_review/revisions/34/lounge/second_floor.jpg",
+      "audit/campus_photo_review/revisions/34/lounge/section.jpg",
+      "audit/campus_photo_review/revisions/34/lounge/south.jpg",
+      "audit/campus_photo_review/revisions/34/lounge/stair.jpg",
+      "audit/campus_photo_review/revisions/34/lounge/third_floor.jpg",
+      "audit/campus_photo_review/revisions/34/lounge/waiting_171.jpg",
+      "audit/campus_photo_review/revisions/34/lounge/west.jpg"
     ],
     "references": [
       "research/second_pass/buildings/peirce_hall/sources/purdue_events_facade_2022.jpg",
       "audit/peirce_hall/second_pass/sources/int_f3_break_lounge_north_mural_door_2022.jpg",
       "audit/peirce_hall/second_pass/sources/evidence_oep_1st_floor_registered_to_gis.jpg",
-      "audit/peirce_hall/second_pass/sources/int_f3_break_lounge_south_mural_frontal_2022.jpg"
-    ]
+      "audit/peirce_hall/second_pass/sources/int_f3_break_lounge_south_mural_frontal_2022.jpg",
+      "https://www.basedinlafayette.com/p/a-new-purdue-mural-from-all-angles"
+    ],
+    "report": "audit/campus_photo_review/revisions/34/lounge/README.md"
   },
   "modular/buildings/wang_hall_wang_0dac5ab.blend": {
     "rank": 35,
