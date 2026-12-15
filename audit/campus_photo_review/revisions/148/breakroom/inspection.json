@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "2cc2ddc114e4de12bd0d4c40362bfe44bb939911767e6e33f414a2f67699672e",
+  "version": "5.3.1",
+  "collection": "Asset_national_soil_erosion_laboratory",
+  "objects": 41,
+  "libraries": 0,
+  "bounds": [
+    [
+      -32.4602,
+      -25.5869,
+      0.0
+    ],
+    [
+      32.4644,
+      25.5867,
+      13.1
+    ]
+  ],
+  "invalid_meshes": 0
+}

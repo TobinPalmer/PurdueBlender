@@ -5223,21 +5223,36 @@
   "modular/buildings/national_soil_erosion_laboratory.blend": {
     "rank": 148,
     "name": "National Soil Erosion Laboratory",
-    "asset_sha256": "ac46ea3c5781ef34386670dee5acb50ff78cfe69d8d68544eb3670db3e1950dc",
-    "exterior": 8.7,
-    "interior": 8.4,
+    "asset_sha256": "2cc2ddc114e4de12bd0d4c40362bfe44bb939911767e6e33f414a2f67699672e",
+    "exterior": 8.9,
+    "interior": 8.7,
     "status": "official",
-    "finding": "Low brick frontage matches in form. Lettering is weak at distance and stair detail exceeds that of the break room.",
+    "finding": "Aligned cast lettering and recessed entry read clearly. Hinged oak storage and an open sink improve the break room, whose finishes and layout remain inferred.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/national_soil_erosion_laboratory/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/national_soil_erosion_laboratory/)",
     "views": [
-      "finished_buildings/national_soil_erosion_laboratory/"
+      "audit/campus_photo_review/revisions/148/breakroom/east.jpg",
+      "audit/campus_photo_review/revisions/148/breakroom/in_basin.jpg",
+      "audit/campus_photo_review/revisions/148/breakroom/in_break.jpg",
+      "audit/campus_photo_review/revisions/148/breakroom/in_counter.jpg",
+      "audit/campus_photo_review/revisions/148/breakroom/in_high.jpg",
+      "audit/campus_photo_review/revisions/148/breakroom/in_kitchen.jpg",
+      "audit/campus_photo_review/revisions/148/breakroom/in_lobby.jpg",
+      "audit/campus_photo_review/revisions/148/breakroom/in_open.jpg",
+      "audit/campus_photo_review/revisions/148/breakroom/in_stairs.jpg",
+      "audit/campus_photo_review/revisions/148/breakroom/in_study.jpg",
+      "audit/campus_photo_review/revisions/148/breakroom/letters.jpg",
+      "audit/campus_photo_review/revisions/148/breakroom/roof.jpg",
+      "audit/campus_photo_review/revisions/148/breakroom/section.jpg",
+      "audit/campus_photo_review/revisions/148/breakroom/south.jpg"
     ],
     "references": [
       "audit/national_soil_erosion_laboratory/second_pass/sources/s01_east_main_entrance_2018_closeup.jpg",
       "audit/national_soil_erosion_laboratory/second_pass/sources/s03_usda_ars_official_east_pavilion_and_drop_tower.jpg",
       "audit/national_soil_erosion_laboratory/second_pass/sources/s04_repo_hockmeyer_street_views_north_west_sw.jpg",
-      "audit/national_soil_erosion_laboratory/second_pass/sources/s02_east_entrance_photogrammetric_calibration.jpg"
-    ]
+      "audit/national_soil_erosion_laboratory/second_pass/sources/s02_east_entrance_photogrammetric_calibration.jpg",
+      "https://www.ars.usda.gov/ARSUserFiles/50201000/lab2.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/148/breakroom/README.md"
   },
   "modular/buildings/owen_hall.blend": {
     "rank": 149,
