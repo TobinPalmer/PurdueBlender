@@ -1,0 +1,21 @@
+{
+  "asset_sha256": "a51e1693b37293c881e8642f94d4f4412832a718cb1f0b953923cb5f6dc694c7",
+  "version": "5.3.1",
+  "collection": "Asset_materials_science_and_electrical_engineering_msee",
+  "objects": 796,
+  "libraries": 0,
+  "bounds": [
+    [
+      -38.27,
+      -41.2468,
+      -6.39
+    ],
+    [
+      38.2709,
+      41.2484,
+      19.68
+    ]
+  ],
+  "clear_door_rays": 18,
+  "seat_contacts": 112
+}
