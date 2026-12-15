@@ -5375,19 +5375,25 @@
   "modular/buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab.blend": {
     "rank": 153,
     "name": "Hockmeyer Hall of Structural Biology (HOCK)",
-    "asset_sha256": "e8dbe734d23433c3611f56091c38a469b0a18aa3703585b813fed1451e16b649",
+    "asset_sha256": "70d01d0bb91f23dd8c1f36d596de95f9b57fb679bc8e8f5f2ee9893908b2a788",
     "exterior": 9.1,
-    "interior": 8.7,
+    "interior": 8.9,
     "status": "official",
-    "finding": "The Purdue dedication image shows the tall glazed return above the brick base. The later courtyard view adds banners and planters, now visible on approach. The central glazing is paler and the banner graphics are approximate. The new meeting table view and the entrance, lobby, high gallery and stair views show connected circulation. Glazed work areas have recognizable furnishings, but the finish and fit-out of several interior spaces repeat and private rooms lack direct photo support. The courtyard installation may be temporary. Check the back rooms and upper floor material changes against a current interior gallery before accepting the interior.",
+    "finding": "The glazed return and banner court remain recognizable. A full landing now connects the oak stair to the gallery. Reception finishes and repeated upper rooms still lack close interior photo support.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab/)",
     "views": [
-      "audit/campus_photo_review/revisions/153/e8dbe734d234/views_1.jpg",
-      "audit/campus_photo_review/revisions/153/e8dbe734d234/views_2.jpg",
-      "audit/campus_photo_review/revisions/153/e8dbe734d234/views_3.jpg",
-      "audit/campus_photo_review/revisions/153/e8dbe734d234/views_4.jpg",
-      "audit/campus_photo_review/revisions/153/e8dbe734d234/views_5.jpg",
-      "audit/campus_photo_review/revisions/153/e8dbe734d234/section.jpg"
+      "audit/campus_photo_review/revisions/153/atrium/court.jpg",
+      "audit/campus_photo_review/revisions/153/atrium/in_atrium.jpg",
+      "audit/campus_photo_review/revisions/153/atrium/in_checkin.jpg",
+      "audit/campus_photo_review/revisions/153/atrium/in_desk.jpg",
+      "audit/campus_photo_review/revisions/153/atrium/in_gallery.jpg",
+      "audit/campus_photo_review/revisions/153/atrium/in_landing.jpg",
+      "audit/campus_photo_review/revisions/153/atrium/in_lounge.jpg",
+      "audit/campus_photo_review/revisions/153/atrium/in_stair.jpg",
+      "audit/campus_photo_review/revisions/153/atrium/north.jpg",
+      "audit/campus_photo_review/revisions/153/atrium/roof.jpg",
+      "audit/campus_photo_review/revisions/153/atrium/section.jpg",
+      "audit/campus_photo_review/revisions/153/atrium/west.jpg"
     ],
     "references": [
       "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/official_01_purdue_courtyard_hero.jpg",
@@ -5397,9 +5403,10 @@
       "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/esri_z20_hock.jpg",
       "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/sv_05_north_harrison_west.jpg",
       "https://www.bio.purdue.edu/news/articles/2010/structural-biologists-welcome-home-2.html",
-      "https://www.bio.purdue.edu/news/articles/2010/images/hockmeyerarticle17.jpg"
+      "https://www.bio.purdue.edu/news/articles/2010/images/hockmeyerarticle17.jpg",
+      "https://www.purdue.edu/uns/images/+2009/hockmeyer-dedication.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/153/e8dbe734d234/README.md"
+    "report": "audit/campus_photo_review/revisions/153/atrium/README.md"
   },
   "modular/buildings/brees_student_athletic_academic_center.blend": {
     "rank": 154,

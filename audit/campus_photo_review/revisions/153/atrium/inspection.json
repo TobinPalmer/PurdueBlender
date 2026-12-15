@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "70d01d0bb91f23dd8c1f36d596de95f9b57fb679bc8e8f5f2ee9893908b2a788",
+  "version": "5.3.1",
+  "collection": "Asset_hockmeyer_hall_of_structural_biology_hock_4d524ab",
+  "objects": 86,
+  "libraries": 0,
+  "bounds": [
+    [
+      -662.6139,
+      -721.4144,
+      -0.18
+    ],
+    [
+      -607.8578,
+      -651.8736,
+      20.75
+    ]
+  ],
+  "invalid_meshes": 0
+}

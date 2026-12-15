@@ -1,0 +1,9 @@
+{
+  "sha256": "70d01d0bb91f23dd8c1f36d596de95f9b57fb679bc8e8f5f2ee9893908b2a788",
+  "samples": 10920,
+  "offset_m": 2.1,
+  "width_m": 1.4,
+  "risers": 28,
+  "max_error_limit_m": 0.005,
+  "failures": []
+}

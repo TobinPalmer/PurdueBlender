@@ -1,0 +1,10 @@
+# 153 · Hockmeyer Hall of Structural Biology
+
+Codex · official solo review · 2026-12-15 · Blender 5.3.1  
+SHA-256 `70d01d0bb91f23dd8c1f36d596de95f9b57fb679bc8e8f5f2ee9893908b2a788`
+
+**Exterior 9.1** · openings 2.7/3 · entrance 2.4/2.5 · massing 1.9/2 · finish 1.2/1.5 · consistency 0.9/1. The [Purdue exterior](https://www.bio.purdue.edu/news/articles/2010/images/hockmeyerarticle17.jpg) shows the projecting glazed volume over a recessed approach. The [north view](north.jpg) retains this profile and the [courtyard](court.jpg) shows the three later banners and planters from the [campus reference](../../../../hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/official_01_purdue_courtyard_hero.jpg). Graphics are simplified and the metal panels have more tonal contrast. [West](west.jpg) · [Roof](roof.jpg)
+
+**Interior 8.9** · circulation 2.9/3 · character 2.2/2.5 · furnishings 1.7/2 · finish 1.2/1.5 · consistency 0.9/1. The old [atrium](in_atrium.jpg) route ended 1.02 m short of the gallery. Centerline rays at local V 0.6 to 1.5 m fell through to the lobby. Added a [landing with glass returns](in_landing.jpg), replaced 22 spaced treads with 28 contiguous oak steps and contrasting nosings, and lowered the steel stringers which protruded through the first test flight. The [ascent](in_stair.jpg) now reaches the [overlook](in_gallery.jpg). All [10,920 downward probes](route.json) across the central 1.4 m and both transitions found the expected surface within 5 mm from 2.1 m overhead. This tests walkability within the model. The built stair dimensions are unconfirmed.
+
+Added screen stands, keyboards and walnut panels to the [reception counter](in_desk.jpg) and checked its [staff side](in_checkin.jpg). The [lounge](in_lounge.jpg) remains visually distinct. The [dedication photograph](https://www.purdue.edu/uns/images/+2009/hockmeyer-dedication.jpg) shows an event under a tent and gives no basis for copying its furnishings into the hall. Reception detailing remains inferred and upper rooms still repeat. [Reopen](inspection.json) · [Sections](section.jpg) · [Cameras](poses.json)
