@@ -1,0 +1,8 @@
+{
+  "sha256": "04226746b9a9e2bf93b1b6fc09749e98076d7d08a1ab8a542b7b16585d4dcf77",
+  "stage_samples": 660,
+  "center_samples": 1360,
+  "clear_rehearsal_samples": 5041,
+  "headroom": 2.1,
+  "chairs": 20
+}
