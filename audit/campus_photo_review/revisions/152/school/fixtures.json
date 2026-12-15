@@ -1,0 +1,10 @@
+{
+  "sha256": "07566f94456481f8b749e8b0919f60f05164269461f4672c7df44933896bb1c2",
+  "seat_hits": 32,
+  "linked_meshes": 2,
+  "sink_probes": 884,
+  "depth_range_m": [
+    0.112,
+    0.115
+  ]
+}

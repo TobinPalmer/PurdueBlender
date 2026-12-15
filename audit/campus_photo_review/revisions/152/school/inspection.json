@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "07566f94456481f8b749e8b0919f60f05164269461f4672c7df44933896bb1c2",
+  "version": "5.3.1",
+  "collection": "Asset_hanley_hall_c8a4551",
+  "objects": 130,
+  "libraries": 0,
+  "bounds": [
+    [
+      -805.7935,
+      -318.5669,
+      0.0
+    ],
+    [
+      -752.8396,
+      -278.5711,
+      15.7627
+    ]
+  ],
+  "invalid_meshes": 0
+}

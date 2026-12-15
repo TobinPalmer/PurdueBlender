@@ -6936,8 +6936,617 @@
       ]
     },
     "modular/buildings/hanley_hall_c8a4551.blend": {
-      "sha256": "ea81f4c7aca49a11c5bf1b49d2ca01d7f3f1aea1cb2b19b9259f09e1b896c5c6",
-      "objects": []
+      "sha256": "07566f94456481f8b749e8b0919f60f05164269461f4672c7df44933896bb1c2",
+      "objects": [
+        {
+          "object": "HNLY room1-table1-seat1",
+          "bounds": [
+            -758.4133,
+            -286.4911,
+            0.15,
+            -758.1074,
+            -286.1852,
+            0.71
+          ],
+          "id": "hnly/mcdls/room1-table1-seat1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -758.26031,
+            -286.33813,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room1-table1-seat2",
+          "bounds": [
+            -759.1182,
+            -285.7569,
+            0.15,
+            -758.8123,
+            -285.451,
+            0.71
+          ],
+          "id": "hnly/mcdls/room1-table1-seat2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -758.96527,
+            -285.60394,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room1-table1-seat3",
+          "bounds": [
+            -759.853,
+            -286.4613,
+            0.15,
+            -759.5471,
+            -286.1554,
+            0.71
+          ],
+          "id": "hnly/mcdls/room1-table1-seat3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -759.70001,
+            -286.30832,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room1-table1-seat4",
+          "bounds": [
+            -759.1492,
+            -287.1966,
+            0.15,
+            -758.8433,
+            -286.8907,
+            0.71
+          ],
+          "id": "hnly/mcdls/room1-table1-seat4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -758.99622,
+            -287.04361,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room1-table2-seat1",
+          "bounds": [
+            -758.3743,
+            -284.5315,
+            0.15,
+            -758.0684,
+            -284.2256,
+            0.71
+          ],
+          "id": "hnly/mcdls/room1-table2-seat1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -758.22131,
+            -284.37851,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room1-table2-seat2",
+          "bounds": [
+            -759.0792,
+            -283.7973,
+            0.15,
+            -758.7733,
+            -283.4914,
+            0.71
+          ],
+          "id": "hnly/mcdls/room1-table2-seat2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -758.92627,
+            -283.64435,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room1-table2-seat3",
+          "bounds": [
+            -759.814,
+            -284.5017,
+            0.15,
+            -759.5081,
+            -284.1958,
+            0.71
+          ],
+          "id": "hnly/mcdls/room1-table2-seat3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -759.66101,
+            -284.34872,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room1-table2-seat4",
+          "bounds": [
+            -759.1102,
+            -285.237,
+            0.15,
+            -758.8043,
+            -284.9311,
+            0.71
+          ],
+          "id": "hnly/mcdls/room1-table2-seat4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -758.95721,
+            -285.08401,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room2-table1-seat1",
+          "bounds": [
+            -785.0336,
+            -289.7621,
+            0.15,
+            -784.7277,
+            -289.4562,
+            0.71
+          ],
+          "id": "hnly/mcdls/room2-table1-seat1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -784.88068,
+            -289.60916,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room2-table1-seat2",
+          "bounds": [
+            -785.7386,
+            -289.0279,
+            0.15,
+            -785.4327,
+            -288.722,
+            0.71
+          ],
+          "id": "hnly/mcdls/room2-table1-seat2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -785.58563,
+            -288.87497,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room2-table1-seat3",
+          "bounds": [
+            -786.4733,
+            -289.7323,
+            0.15,
+            -786.1674,
+            -289.4264,
+            0.71
+          ],
+          "id": "hnly/mcdls/room2-table1-seat3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -786.32037,
+            -289.57935,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room2-table1-seat4",
+          "bounds": [
+            -785.7695,
+            -290.4676,
+            0.15,
+            -785.4636,
+            -290.1617,
+            0.71
+          ],
+          "id": "hnly/mcdls/room2-table1-seat4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -785.61658,
+            -290.31464,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room2-table2-seat1",
+          "bounds": [
+            -784.9946,
+            -287.8025,
+            0.15,
+            -784.6887,
+            -287.4966,
+            0.71
+          ],
+          "id": "hnly/mcdls/room2-table2-seat1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -784.84167,
+            -287.64954,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room2-table2-seat2",
+          "bounds": [
+            -785.6996,
+            -287.0683,
+            0.15,
+            -785.3937,
+            -286.7624,
+            0.71
+          ],
+          "id": "hnly/mcdls/room2-table2-seat2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -785.54663,
+            -286.91537,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room2-table2-seat3",
+          "bounds": [
+            -786.4343,
+            -287.7727,
+            0.15,
+            -786.1284,
+            -287.4668,
+            0.71
+          ],
+          "id": "hnly/mcdls/room2-table2-seat3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -786.28137,
+            -287.61975,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room2-table2-seat4",
+          "bounds": [
+            -785.7305,
+            -288.508,
+            0.15,
+            -785.4246,
+            -288.2021,
+            0.71
+          ],
+          "id": "hnly/mcdls/room2-table2-seat4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -785.57758,
+            -288.35504,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room3-table1-seat1",
+          "bounds": [
+            -773.1201,
+            -289.199,
+            0.15,
+            -772.8141,
+            -288.8931,
+            0.71
+          ],
+          "id": "hnly/mcdls/room3-table1-seat1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -772.9671,
+            -289.04605,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room3-table1-seat2",
+          "bounds": [
+            -773.825,
+            -288.4648,
+            0.15,
+            -773.5191,
+            -288.1589,
+            0.71
+          ],
+          "id": "hnly/mcdls/room3-table1-seat2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -773.67206,
+            -288.31189,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room3-table1-seat3",
+          "bounds": [
+            -774.5598,
+            -289.1692,
+            0.15,
+            -774.2538,
+            -288.8633,
+            0.71
+          ],
+          "id": "hnly/mcdls/room3-table1-seat3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -774.4068,
+            -289.01627,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room3-table1-seat4",
+          "bounds": [
+            -773.856,
+            -289.9045,
+            0.15,
+            -773.55,
+            -289.5986,
+            0.71
+          ],
+          "id": "hnly/mcdls/room3-table1-seat4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -773.703,
+            -289.75156,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room3-table2-seat1",
+          "bounds": [
+            -773.0811,
+            -287.2394,
+            0.15,
+            -772.7751,
+            -286.9335,
+            0.71
+          ],
+          "id": "hnly/mcdls/room3-table2-seat1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -772.9281,
+            -287.08646,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room3-table2-seat2",
+          "bounds": [
+            -773.786,
+            -286.5052,
+            0.15,
+            -773.4801,
+            -286.1993,
+            0.71
+          ],
+          "id": "hnly/mcdls/room3-table2-seat2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -773.63306,
+            -286.35229,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room3-table2-seat3",
+          "bounds": [
+            -774.5208,
+            -287.2096,
+            0.15,
+            -774.2148,
+            -286.9037,
+            0.71
+          ],
+          "id": "hnly/mcdls/room3-table2-seat3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -774.3678,
+            -287.05664,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room3-table2-seat4",
+          "bounds": [
+            -773.817,
+            -287.9449,
+            0.15,
+            -773.511,
+            -287.639,
+            0.71
+          ],
+          "id": "hnly/mcdls/room3-table2-seat4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -773.664,
+            -287.79196,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room4-table1-seat1",
+          "bounds": [
+            -766.5714,
+            -289.3293,
+            0.15,
+            -766.2654,
+            -289.0234,
+            0.71
+          ],
+          "id": "hnly/mcdls/room4-table1-seat1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -766.4184,
+            -289.17636,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room4-table1-seat2",
+          "bounds": [
+            -767.2763,
+            -288.5952,
+            0.15,
+            -766.9704,
+            -288.2892,
+            0.71
+          ],
+          "id": "hnly/mcdls/room4-table1-seat2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -767.12335,
+            -288.4422,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room4-table1-seat3",
+          "bounds": [
+            -768.011,
+            -289.2995,
+            0.15,
+            -767.7051,
+            -288.9936,
+            0.71
+          ],
+          "id": "hnly/mcdls/room4-table1-seat3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -767.85809,
+            -289.14658,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room4-table1-seat4",
+          "bounds": [
+            -767.3073,
+            -290.0348,
+            0.15,
+            -767.0013,
+            -289.7289,
+            0.71
+          ],
+          "id": "hnly/mcdls/room4-table1-seat4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -767.1543,
+            -289.88187,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room4-table2-seat1",
+          "bounds": [
+            -766.5323,
+            -287.3697,
+            0.15,
+            -766.2264,
+            -287.0638,
+            0.71
+          ],
+          "id": "hnly/mcdls/room4-table2-seat1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -766.37939,
+            -287.21677,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room4-table2-seat2",
+          "bounds": [
+            -767.2373,
+            -286.6356,
+            0.15,
+            -766.9314,
+            -286.3297,
+            0.71
+          ],
+          "id": "hnly/mcdls/room4-table2-seat2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -767.08435,
+            -286.4826,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room4-table2-seat3",
+          "bounds": [
+            -767.972,
+            -287.3399,
+            0.15,
+            -767.6661,
+            -287.034,
+            0.71
+          ],
+          "id": "hnly/mcdls/room4-table2-seat3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -767.81909,
+            -287.18698,
+            0.15
+          ]
+        },
+        {
+          "object": "HNLY room4-table2-seat4",
+          "bounds": [
+            -767.2682,
+            -288.0752,
+            0.15,
+            -766.9623,
+            -287.7693,
+            0.71
+          ],
+          "id": "hnly/mcdls/room4-table2-seat4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -767.1153,
+            -287.92227,
+            0.15
+          ]
+        }
+      ]
     },
     "modular/buildings/hansen_life_sciences.blend": {
       "sha256": "9f06d5724d0ac3205ba5709cd94030096972f58227d67a739a0989e09e896576",

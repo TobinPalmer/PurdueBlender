@@ -5341,21 +5341,36 @@
   "modular/buildings/hanley_hall_c8a4551.blend": {
     "rank": 152,
     "name": "Hanley Hall",
-    "asset_sha256": "ea81f4c7aca49a11c5bf1b49d2ca01d7f3f1aea1cb2b19b9259f09e1b896c5c6",
+    "asset_sha256": "07566f94456481f8b749e8b0919f60f05164269461f4672c7df44933896bb1c2",
     "exterior": 9.0,
-    "interior": 8.4,
+    "interior": 8.8,
     "status": "official",
-    "finding": "Projecting top band and glazed entry are clear. Reception and classroom fixtures have limited visual variety.",
+    "finding": "The projecting roof and courtyard glazing hold up. Music, blocks, art and reading distinguish the four classrooms. Rug color, reception finishes and upper offices still lack close photographic agreement.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/hanley_hall_c8a4551/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/hanley_hall_c8a4551/)",
     "views": [
-      "finished_buildings/hanley_hall_c8a4551/"
+      "audit/campus_photo_review/revisions/152/school/aerial.jpg",
+      "audit/campus_photo_review/revisions/152/school/in_art.jpg",
+      "audit/campus_photo_review/revisions/152/school/in_blocks.jpg",
+      "audit/campus_photo_review/revisions/152/school/in_books.jpg",
+      "audit/campus_photo_review/revisions/152/school/in_entry.jpg",
+      "audit/campus_photo_review/revisions/152/school/in_lounge.jpg",
+      "audit/campus_photo_review/revisions/152/school/in_music.jpg",
+      "audit/campus_photo_review/revisions/152/school/in_sink.jpg",
+      "audit/campus_photo_review/revisions/152/school/playground.jpg",
+      "audit/campus_photo_review/revisions/152/school/section.jpg",
+      "audit/campus_photo_review/revisions/152/school/south.jpg",
+      "audit/campus_photo_review/revisions/152/school/southeast.jpg"
     ],
     "references": [
       "audit/hanley_hall_c8a4551/second_pass/sources/src_01_mfri_se_hero_south_and_east.jpg",
       "audit/hanley_hall_c8a4551/second_pass/sources/src_05_mcdls_west_turnaround_entrance_and_stairs.jpg",
       "audit/hanley_hall_c8a4551/second_pass/sources/src_02_arboretum_south_bioswale_and_fowler.jpg",
-      "audit/hanley_hall_c8a4551/second_pass/sources/src_07_hhs_lobby_interior_glazing_context.jpg"
-    ]
+      "audit/hanley_hall_c8a4551/second_pass/sources/src_07_hhs_lobby_interior_glazing_context.jpg",
+      "https://www.purdue.edu/hhs/news/wp-content/uploads/2026/09/Hanley-Hall-kids-playing.jpg",
+      "https://www.purdue.edu/hhs/news/2026/09/purdue-miller-child-development-lab-school-celebrates-100-years-of-growth-teaching-and-research-in-early-childhood-education/",
+      "https://www.purdue.edu/hhs/news/wp-content/uploads/2026/09/BPR_3541.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/152/school/README.md"
   },
   "modular/buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab.blend": {
     "rank": 153,
