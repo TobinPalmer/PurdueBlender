@@ -1,0 +1,12 @@
+# 142 · Veterinary Pathology Building
+
+Codex · solo official review · 2026-12-15 · Blender 5.3.1  
+SHA-256 `f1e39a86fe6179361b7fac44db82cfff882d5d6b85377cebc87368b76bea7e5d`
+
+[Purdue IT](https://roomsupport.it.purdue.edu/room/vpth/vpth-112) lists three screens, a document camera, a webcam, a desk microphone and a Blu-ray player in 112. The [classroom photograph](../../../../veterinary_pathology_building_48b5a5b/second_pass/sources/S14_cpb_classroom_112_interior_presence.jpg) shows the presenter station beside the long slate board, brick wall and folding table. The revised [lectern](in_podium.jpg) retains the existing camera stand and adds input devices, webcam, media player and gooseneck microphone. The three [screen housings](in_wall.jpg) above the board are inferred from the inventory. The photo does not establish screen type or placement.
+
+**Exterior 9.1** · openings 2.7/3 · entrance 2.4/2.5 · massing 1.9/2 · finishes 1.2/1.5 · consistency 0.9/1. Retained the brick corners, arched opening, chimneys and stone trim seen in [Purdue’s view](../../../../veterinary_pathology_building_48b5a5b/second_pass/sources/S07_events_purdue_ne_facade_closeup.jpg). The extended brick approach remains absent. [Northeast](ext_01_ne_hero_s07.jpg) · [Entrance](north_approach.jpg) · [Roof](ext_07_aerial_nadir_s01.jpg)
+
+**Interior 8.9** · circulation 2.8/3 · distinctive spaces 2.3/2.5 · furnishings 1.7/2 · finishes 1.3/1.5 · consistency 0.8/1. The old platforms had 20 mm gaps and ended in an 802 mm drop. Filled the gaps, added [rear steps and railing](in_rear.jpg), retained the [30 tablet seats](in_seating.jpg) as a linked mesh and connected the seat supports. [Aisle](in_aisle.jpg) and [teaching wall](in_int_01_f01_classroom_112_s14.jpg) preserve the sightline. The seating layout and rear return are reconstructions. [Office](in_int_03_f01_cpb_office_101.jpg), [curved passage](in_int_08_m4_curved_corridor.jpg) and [upper room](in_int_09_f02_microscopy_lab_212.jpg) still have sparse finishes and limited photo coverage.
+
+[Clean reopen](inspection.json) · [Camera poses](poses.json) · [Sections](section.jpg). The [floor profile](aisles.json) sampled 15 lines at 20 mm intervals over 10 m, spanning 70 cm across the center aisle. All 7,515 samples returned a surface within the floor height range. Maximum absolute step was 162 mm. Node verified sit, competing occupancy rejection and stand for all 30 seats.

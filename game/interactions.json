@@ -39024,8 +39024,579 @@
       "objects": []
     },
     "modular/buildings/veterinary_pathology_building_48b5a5b.blend": {
-      "sha256": "bb266f37baf12c4adb2508c131d42cd7c5ec60cb873ddd956fbab56d1c88886e",
-      "objects": []
+      "sha256": "f1e39a86fe6179361b7fac44db82cfff882d5d6b85377cebc87368b76bea7e5d",
+      "objects": [
+        {
+          "object": "VPTH 112 row-1-seat-1",
+          "bounds": [
+            3.9721,
+            10.4801,
+            1.524,
+            4.5919,
+            11.0786,
+            2.464
+          ],
+          "id": "vpth/112/row-1-seat-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            4.35875,
+            10.70693,
+            2.029
+          ]
+        },
+        {
+          "object": "VPTH 112 row-1-seat-2",
+          "bounds": [
+            3.9961,
+            11.2497,
+            1.524,
+            4.6159,
+            11.8482,
+            2.464
+          ],
+          "id": "vpth/112/row-1-seat-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            4.38277,
+            11.47656,
+            2.029
+          ]
+        },
+        {
+          "object": "VPTH 112 row-1-seat-3",
+          "bounds": [
+            4.0201,
+            12.0194,
+            1.524,
+            4.6399,
+            12.6179,
+            2.464
+          ],
+          "id": "vpth/112/row-1-seat-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            4.40679,
+            12.24619,
+            2.029
+          ]
+        },
+        {
+          "object": "VPTH 112 row-1-seat-4",
+          "bounds": [
+            4.0625,
+            13.3787,
+            1.524,
+            4.6823,
+            13.9772,
+            2.464
+          ],
+          "id": "vpth/112/row-1-seat-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            4.44922,
+            13.60552,
+            2.029
+          ]
+        },
+        {
+          "object": "VPTH 112 row-1-seat-5",
+          "bounds": [
+            4.0866,
+            14.1483,
+            1.524,
+            4.7064,
+            14.7468,
+            2.464
+          ],
+          "id": "vpth/112/row-1-seat-5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            4.47324,
+            14.37515,
+            2.029
+          ]
+        },
+        {
+          "object": "VPTH 112 row-1-seat-6",
+          "bounds": [
+            4.1106,
+            14.918,
+            1.524,
+            4.7304,
+            15.5165,
+            2.464
+          ],
+          "id": "vpth/112/row-1-seat-6",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            4.49726,
+            15.14477,
+            2.029
+          ]
+        },
+        {
+          "object": "VPTH 112 row-2-seat-1",
+          "bounds": [
+            5.5313,
+            10.4315,
+            1.684,
+            6.1511,
+            11.0299,
+            2.624
+          ],
+          "id": "vpth/112/row-2-seat-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            5.918,
+            10.65827,
+            2.189
+          ]
+        },
+        {
+          "object": "VPTH 112 row-2-seat-2",
+          "bounds": [
+            5.5553,
+            11.2011,
+            1.684,
+            6.1751,
+            11.7996,
+            2.624
+          ],
+          "id": "vpth/112/row-2-seat-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            5.94202,
+            11.4279,
+            2.189
+          ]
+        },
+        {
+          "object": "VPTH 112 row-2-seat-3",
+          "bounds": [
+            5.5794,
+            11.9707,
+            1.684,
+            6.1992,
+            12.5692,
+            2.624
+          ],
+          "id": "vpth/112/row-2-seat-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            5.96604,
+            12.19752,
+            2.189
+          ]
+        },
+        {
+          "object": "VPTH 112 row-2-seat-4",
+          "bounds": [
+            5.6218,
+            13.33,
+            1.684,
+            6.2416,
+            13.9285,
+            2.624
+          ],
+          "id": "vpth/112/row-2-seat-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            6.00846,
+            13.55686,
+            2.189
+          ]
+        },
+        {
+          "object": "VPTH 112 row-2-seat-5",
+          "bounds": [
+            5.6458,
+            14.0997,
+            1.684,
+            6.2656,
+            14.6982,
+            2.624
+          ],
+          "id": "vpth/112/row-2-seat-5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            6.03248,
+            14.32648,
+            2.189
+          ]
+        },
+        {
+          "object": "VPTH 112 row-2-seat-6",
+          "bounds": [
+            5.6698,
+            14.8693,
+            1.684,
+            6.2896,
+            15.4678,
+            2.624
+          ],
+          "id": "vpth/112/row-2-seat-6",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            6.0565,
+            15.09611,
+            2.189
+          ]
+        },
+        {
+          "object": "VPTH 112 row-3-seat-1",
+          "bounds": [
+            7.0906,
+            10.3828,
+            1.844,
+            7.7104,
+            10.9813,
+            2.784
+          ],
+          "id": "vpth/112/row-3-seat-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            7.47724,
+            10.60961,
+            2.349
+          ]
+        },
+        {
+          "object": "VPTH 112 row-3-seat-2",
+          "bounds": [
+            7.1146,
+            11.1524,
+            1.844,
+            7.7344,
+            11.7509,
+            2.784
+          ],
+          "id": "vpth/112/row-3-seat-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            7.50126,
+            11.37923,
+            2.349
+          ]
+        },
+        {
+          "object": "VPTH 112 row-3-seat-3",
+          "bounds": [
+            7.1386,
+            11.922,
+            1.844,
+            7.7584,
+            12.5205,
+            2.784
+          ],
+          "id": "vpth/112/row-3-seat-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            7.52528,
+            12.14886,
+            2.349
+          ]
+        },
+        {
+          "object": "VPTH 112 row-3-seat-4",
+          "bounds": [
+            7.181,
+            13.2814,
+            1.844,
+            7.8008,
+            13.8799,
+            2.784
+          ],
+          "id": "vpth/112/row-3-seat-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            7.5677,
+            13.50819,
+            2.349
+          ]
+        },
+        {
+          "object": "VPTH 112 row-3-seat-5",
+          "bounds": [
+            7.205,
+            14.051,
+            1.844,
+            7.8248,
+            14.6495,
+            2.784
+          ],
+          "id": "vpth/112/row-3-seat-5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            7.59172,
+            14.27782,
+            2.349
+          ]
+        },
+        {
+          "object": "VPTH 112 row-3-seat-6",
+          "bounds": [
+            7.2291,
+            14.8206,
+            1.844,
+            7.8489,
+            15.4191,
+            2.784
+          ],
+          "id": "vpth/112/row-3-seat-6",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            7.61574,
+            15.04745,
+            2.349
+          ]
+        },
+        {
+          "object": "VPTH 112 row-4-seat-1",
+          "bounds": [
+            8.6498,
+            10.3341,
+            2.004,
+            9.2696,
+            10.9326,
+            2.944
+          ],
+          "id": "vpth/112/row-4-seat-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            9.03648,
+            10.56094,
+            2.509
+          ]
+        },
+        {
+          "object": "VPTH 112 row-4-seat-2",
+          "bounds": [
+            8.6738,
+            11.1037,
+            2.004,
+            9.2936,
+            11.7022,
+            2.944
+          ],
+          "id": "vpth/112/row-4-seat-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            9.0605,
+            11.33057,
+            2.509
+          ]
+        },
+        {
+          "object": "VPTH 112 row-4-seat-3",
+          "bounds": [
+            8.6978,
+            11.8734,
+            2.004,
+            9.3176,
+            12.4719,
+            2.944
+          ],
+          "id": "vpth/112/row-4-seat-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            9.08452,
+            12.10019,
+            2.509
+          ]
+        },
+        {
+          "object": "VPTH 112 row-4-seat-4",
+          "bounds": [
+            8.7403,
+            13.2327,
+            2.004,
+            9.3601,
+            13.8312,
+            2.944
+          ],
+          "id": "vpth/112/row-4-seat-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            9.12694,
+            13.45953,
+            2.509
+          ]
+        },
+        {
+          "object": "VPTH 112 row-4-seat-5",
+          "bounds": [
+            8.7643,
+            14.0023,
+            2.004,
+            9.3841,
+            14.6008,
+            2.944
+          ],
+          "id": "vpth/112/row-4-seat-5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            9.15096,
+            14.22916,
+            2.509
+          ]
+        },
+        {
+          "object": "VPTH 112 row-4-seat-6",
+          "bounds": [
+            8.7883,
+            14.772,
+            2.004,
+            9.4081,
+            15.3705,
+            2.944
+          ],
+          "id": "vpth/112/row-4-seat-6",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            9.17498,
+            14.99878,
+            2.509
+          ]
+        },
+        {
+          "object": "VPTH 112 row-5-seat-1",
+          "bounds": [
+            10.209,
+            10.2855,
+            2.164,
+            10.8288,
+            10.884,
+            3.104
+          ],
+          "id": "vpth/112/row-5-seat-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            10.59572,
+            10.51228,
+            2.669
+          ]
+        },
+        {
+          "object": "VPTH 112 row-5-seat-2",
+          "bounds": [
+            10.2331,
+            11.0551,
+            2.164,
+            10.8529,
+            11.6536,
+            3.104
+          ],
+          "id": "vpth/112/row-5-seat-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            10.61974,
+            11.2819,
+            2.669
+          ]
+        },
+        {
+          "object": "VPTH 112 row-5-seat-3",
+          "bounds": [
+            10.2571,
+            11.8247,
+            2.164,
+            10.8769,
+            12.4232,
+            3.104
+          ],
+          "id": "vpth/112/row-5-seat-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            10.64376,
+            12.05153,
+            2.669
+          ]
+        },
+        {
+          "object": "VPTH 112 row-5-seat-4",
+          "bounds": [
+            10.2995,
+            13.184,
+            2.164,
+            10.9193,
+            13.7825,
+            3.104
+          ],
+          "id": "vpth/112/row-5-seat-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            10.68618,
+            13.41087,
+            2.669
+          ]
+        },
+        {
+          "object": "VPTH 112 row-5-seat-5",
+          "bounds": [
+            10.3235,
+            13.9537,
+            2.164,
+            10.9433,
+            14.5522,
+            3.104
+          ],
+          "id": "vpth/112/row-5-seat-5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            10.7102,
+            14.18049,
+            2.669
+          ]
+        },
+        {
+          "object": "VPTH 112 row-5-seat-6",
+          "bounds": [
+            10.3475,
+            14.7233,
+            2.164,
+            10.9673,
+            15.3218,
+            3.104
+          ],
+          "id": "vpth/112/row-5-seat-6",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            10.73422,
+            14.95012,
+            2.669
+          ]
+        }
+      ]
     },
     "modular/buildings/walc.blend": {
       "sha256": "777e526b3c8ccf66fede7f658604b82d81d13efbe2fb573e7afdc34ed240641d",

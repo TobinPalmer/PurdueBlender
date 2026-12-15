@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "f1e39a86fe6179361b7fac44db82cfff882d5d6b85377cebc87368b76bea7e5d",
+  "version": "5.3.1",
+  "collection": "Asset_veterinary_pathology_building_48b5a5b",
+  "objects": 121,
+  "libraries": 0,
+  "bounds": [
+    [
+      -19.9198,
+      -24.4274,
+      0.0
+    ],
+    [
+      35.241,
+      20.613,
+      15.37
+    ]
+  ],
+  "invalid_meshes": 0
+}
