@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "7162d3a3870e96422bb323e70740035f714b972d5ca310fbc8aa2b98044a4efb",
+  "version": "5.3.1",
+  "collection": "Asset_maclure_cooperative",
+  "objects": 46,
+  "libraries": 0,
+  "bounds": [
+    [
+      -7.5,
+      -14.2,
+      -2.1721
+    ],
+    [
+      7.2,
+      10.5,
+      13.145
+    ]
+  ],
+  "invalid_meshes": 0
+}

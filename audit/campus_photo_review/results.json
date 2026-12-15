@@ -4814,21 +4814,36 @@
   "modular/buildings/maclure_cooperative.blend": {
     "rank": 137,
     "name": "Maclure Cooperative",
-    "asset_sha256": "2c1a3ff561099cd09b151c8d85f5ea7d991a6a86bfdbf9435a9ea06e05bcb917",
+    "asset_sha256": "7162d3a3870e96422bb323e70740035f714b972d5ca310fbc8aa2b98044a4efb",
     "exterior": 8.7,
-    "interior": 8.5,
+    "interior": 8.8,
     "status": "official",
-    "finding": "Porch, stair and interior wood trim are convincing. Kitchen clutter and small fittings are understated.",
+    "finding": "PC ’20 coffee station, working refrigerator doors, blinds and countertop appliances now match the tour more closely. The sink wall and range surrounds still differ.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/maclure_cooperative/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/maclure_cooperative/)",
     "views": [
-      "finished_buildings/maclure_cooperative/"
+      "audit/campus_photo_review/revisions/137/kitchen/front.jpg",
+      "audit/campus_photo_review/revisions/137/kitchen/in_blinds.jpg",
+      "audit/campus_photo_review/revisions/137/kitchen/in_coffee.jpg",
+      "audit/campus_photo_review/revisions/137/kitchen/in_fridge.jpg",
+      "audit/campus_photo_review/revisions/137/kitchen/in_hall.jpg",
+      "audit/campus_photo_review/revisions/137/kitchen/in_island.jpg",
+      "audit/campus_photo_review/revisions/137/kitchen/in_kitchen.jpg",
+      "audit/campus_photo_review/revisions/137/kitchen/in_open.jpg",
+      "audit/campus_photo_review/revisions/137/kitchen/in_sink.jpg",
+      "audit/campus_photo_review/revisions/137/kitchen/in_stair.jpg",
+      "audit/campus_photo_review/revisions/137/kitchen/in_stove.jpg",
+      "audit/campus_photo_review/revisions/137/kitchen/roof.jpg",
+      "audit/campus_photo_review/revisions/137/kitchen/section.jpg",
+      "audit/campus_photo_review/revisions/137/kitchen/side.jpg"
     ],
     "references": [
       "audit/maclure_cooperative/second_pass/sources/tour/33_BSM_laundry-room.jpg",
       "audit/maclure_cooperative/second_pass/sources/tour/01_1F_img-8297.jpg",
       "audit/maclure_cooperative/second_pass/sources/tour/20_2F_img-8525.jpg",
-      "audit/maclure_cooperative/second_pass/sources/tour/21_2F_img-8505.jpg"
-    ]
+      "audit/maclure_cooperative/second_pass/sources/tour/21_2F_img-8505.jpg",
+      "https://maclurecooperativepurdue.weebly.com/our-home.html"
+    ],
+    "report": "audit/campus_photo_review/revisions/137/kitchen/README.md"
   },
   "modular/buildings/ray_w_herrick_laboratories.blend": {
     "rank": 138,

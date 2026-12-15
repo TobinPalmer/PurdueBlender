@@ -10060,8 +10060,51 @@
       "objects": []
     },
     "modular/buildings/maclure_cooperative.blend": {
-      "sha256": "2c1a3ff561099cd09b151c8d85f5ea7d991a6a86bfdbf9435a9ea06e05bcb917",
-      "objects": []
+      "sha256": "7162d3a3870e96422bb323e70740035f714b972d5ca310fbc8aa2b98044a4efb",
+      "objects": [
+        {
+          "object": "Maclure refrigerator-north",
+          "bounds": [
+            3.728,
+            7.281,
+            0.935,
+            3.919,
+            7.945,
+            2.585
+          ],
+          "id": "maclure/kitchen/refrigerator-north",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            3.825,
+            7.945,
+            0.935
+          ],
+          "axis": "Z",
+          "open_deg": -90
+        },
+        {
+          "object": "Maclure refrigerator-south",
+          "bounds": [
+            3.728,
+            6.605,
+            0.935,
+            3.919,
+            7.269,
+            2.585
+          ],
+          "id": "maclure/kitchen/refrigerator-south",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            3.825,
+            6.605,
+            0.935
+          ],
+          "axis": "Z",
+          "open_deg": 90
+        }
+      ]
     },
     "modular/buildings/marc_and_sharon_hagle_hall_hagl_071ffd6.blend": {
       "sha256": "aef0b93b31b9fcd87163cf441efe65dc9e2ce7a7b3b653fc36fc246bccc55bbc",

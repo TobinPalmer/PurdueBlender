@@ -205,7 +205,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 134 | [Martin C. Jischke Hall of Biomedical Engineering](modular/buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend) | Tobin Mac | [9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/134/atrium/README.md) · official |
 | 135 | [France A. Córdova Recreational Sports Center](modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/135/92d3a1ccd5e3/README.md) · official |
 | 136 | [Henni's Hair Shop](modular/buildings/henni_s_hair_shop_57f732b.blend) | Tobin Mac | [8.9/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/136/salon/README.md) · official |
-| 137 | [Maclure Cooperative](modular/buildings/maclure_cooperative.blend) | Tobin | [8.7/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-137) · official |
+| 137 | [Maclure Cooperative](modular/buildings/maclure_cooperative.blend) | Tobin | [8.7/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/137/kitchen/README.md) · official |
 | 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Tobin Mac | [9.1/10 ext · 8.7/10 int](audit/campus_photo_review/README.md#rank-138) · official |
 | 139 | [Stewart Cooperative House](modular/buildings/house_1089875810_8c9b95d.blend) | Tobin | [9.2/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/139/be981245f27a/README.md) · official |
 | 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Tobin Mac | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/140/4704559d5ac5/README.md) · official |
