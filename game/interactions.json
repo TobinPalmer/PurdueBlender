@@ -39235,8 +39235,145 @@
       ]
     },
     "modular/buildings/psychological_sciences.blend": {
-      "sha256": "d022bb056640a00ab59a2cfee280525d8cbeefe22d5ef0afde09cfe21bfe194b",
+      "sha256": "dbff957d37c0743c192dbcff87ebebf0000eee8948a58796025adb769629ccf6",
       "objects": [
+        {
+          "object": "PSYC North door east",
+          "bounds": [
+            -7.204,
+            23.2945,
+            0.185,
+            -6.358,
+            23.548,
+            2.371
+          ],
+          "id": "psychological_sciences/north/east",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -6.378,
+            23.45,
+            0.18
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        },
+        {
+          "object": "PSYC North door west",
+          "bounds": [
+            -8.094,
+            23.2945,
+            0.185,
+            -7.222,
+            23.548,
+            2.371
+          ],
+          "id": "psychological_sciences/north/west",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -8.074,
+            23.45,
+            0.18
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "PSYC Waiting armchair 1",
+          "bounds": [
+            -32.9455,
+            5.8,
+            0.15,
+            -32.2545,
+            6.418,
+            1.093
+          ],
+          "id": "psychological_sciences/waiting/seat-01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -32.6,
+            6.1,
+            0.664
+          ]
+        },
+        {
+          "object": "PSYC Waiting armchair 2",
+          "bounds": [
+            -31.6455,
+            5.8,
+            0.15,
+            -30.9545,
+            6.418,
+            1.093
+          ],
+          "id": "psychological_sciences/waiting/seat-02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -31.3,
+            6.1,
+            0.664
+          ]
+        },
+        {
+          "object": "PSYC Waiting armchair 3",
+          "bounds": [
+            -30.3455,
+            5.8,
+            0.15,
+            -29.6545,
+            6.418,
+            1.093
+          ],
+          "id": "psychological_sciences/waiting/seat-03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -30.0,
+            6.1,
+            0.664
+          ]
+        },
+        {
+          "object": "PSYC Waiting armchair 4",
+          "bounds": [
+            -29.0455,
+            5.8,
+            0.15,
+            -28.3545,
+            6.418,
+            1.093
+          ],
+          "id": "psychological_sciences/waiting/seat-04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -28.7,
+            6.1,
+            0.664
+          ]
+        },
+        {
+          "object": "PSYC Waiting armchair 5",
+          "bounds": [
+            -27.7455,
+            5.8,
+            0.15,
+            -27.0545,
+            6.418,
+            1.093
+          ],
+          "id": "psychological_sciences/waiting/seat-05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -27.4,
+            6.1,
+            0.664
+          ]
+        },
         {
           "object": "PSYC_Ground_Door_01",
           "bounds": [
