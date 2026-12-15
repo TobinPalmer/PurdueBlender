@@ -13946,8 +13946,2289 @@
       ]
     },
     "modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend": {
-      "sha256": "6ab88f34f96e7b1b28aeb84d24fb266724ddc75b79b38f7e69b69cac47e49b76",
-      "objects": []
+      "sha256": "b8fec9cbe8bf5821308ba37e78a6e5faee98e2bab9b3320ec18b6e83ed360191",
+      "objects": [
+        {
+          "object": "OSLC seat east/01/01",
+          "bounds": [
+            448.4389,
+            53.6852,
+            0.142,
+            448.9836,
+            54.2163,
+            0.958
+          ],
+          "id": "oslc/nave/east/01/01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            448.71176,
+            53.98028,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/01/02",
+          "bounds": [
+            448.9928,
+            53.6758,
+            0.142,
+            449.5376,
+            54.2069,
+            0.958
+          ],
+          "id": "oslc/nave/east/01/02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            449.26569,
+            53.97087,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/01/03",
+          "bounds": [
+            449.5467,
+            53.6663,
+            0.142,
+            450.0915,
+            54.1975,
+            0.958
+          ],
+          "id": "oslc/nave/east/01/03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            449.81961,
+            53.96146,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/01/04",
+          "bounds": [
+            450.1006,
+            53.6569,
+            0.142,
+            450.6454,
+            54.1881,
+            0.958
+          ],
+          "id": "oslc/nave/east/01/04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            450.37354,
+            53.95205,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/01/05",
+          "bounds": [
+            450.6545,
+            53.6475,
+            0.142,
+            451.1993,
+            54.1787,
+            0.958
+          ],
+          "id": "oslc/nave/east/01/05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            450.92743,
+            53.94263,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/01/06",
+          "bounds": [
+            451.2085,
+            53.6381,
+            0.142,
+            451.7532,
+            54.1692,
+            0.958
+          ],
+          "id": "oslc/nave/east/01/06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            451.48135,
+            53.93322,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/02/01",
+          "bounds": [
+            448.4151,
+            52.2854,
+            0.142,
+            448.9599,
+            52.8165,
+            0.958
+          ],
+          "id": "oslc/nave/east/02/01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            448.68799,
+            52.58048,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/02/02",
+          "bounds": [
+            448.969,
+            52.276,
+            0.142,
+            449.5138,
+            52.8071,
+            0.958
+          ],
+          "id": "oslc/nave/east/02/02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            449.24191,
+            52.57107,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/02/03",
+          "bounds": [
+            449.5229,
+            52.2665,
+            0.142,
+            450.0677,
+            52.7977,
+            0.958
+          ],
+          "id": "oslc/nave/east/02/03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            449.79581,
+            52.56166,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/02/04",
+          "bounds": [
+            450.0768,
+            52.2571,
+            0.142,
+            450.6216,
+            52.7883,
+            0.958
+          ],
+          "id": "oslc/nave/east/02/04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            450.34973,
+            52.55225,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/02/05",
+          "bounds": [
+            450.6308,
+            52.2477,
+            0.142,
+            451.1755,
+            52.7789,
+            0.958
+          ],
+          "id": "oslc/nave/east/02/05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            450.90366,
+            52.54284,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/02/06",
+          "bounds": [
+            451.1847,
+            52.2383,
+            0.142,
+            451.7295,
+            52.7694,
+            0.958
+          ],
+          "id": "oslc/nave/east/02/06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            451.45758,
+            52.53343,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/03/01",
+          "bounds": [
+            448.3913,
+            50.8856,
+            0.142,
+            448.9361,
+            51.4167,
+            0.958
+          ],
+          "id": "oslc/nave/east/03/01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            448.66418,
+            51.18068,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/03/02",
+          "bounds": [
+            448.9452,
+            50.8762,
+            0.142,
+            449.49,
+            51.4073,
+            0.958
+          ],
+          "id": "oslc/nave/east/03/02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            449.21811,
+            51.17127,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/03/03",
+          "bounds": [
+            449.4991,
+            50.8667,
+            0.142,
+            450.0439,
+            51.3979,
+            0.958
+          ],
+          "id": "oslc/nave/east/03/03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            449.77203,
+            51.16186,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/03/04",
+          "bounds": [
+            450.0531,
+            50.8573,
+            0.142,
+            450.5978,
+            51.3885,
+            0.958
+          ],
+          "id": "oslc/nave/east/03/04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            450.32596,
+            51.15245,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/03/05",
+          "bounds": [
+            450.607,
+            50.8479,
+            0.142,
+            451.1518,
+            51.3791,
+            0.958
+          ],
+          "id": "oslc/nave/east/03/05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            450.87988,
+            51.14304,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/03/06",
+          "bounds": [
+            451.1609,
+            50.8385,
+            0.142,
+            451.7057,
+            51.3696,
+            0.958
+          ],
+          "id": "oslc/nave/east/03/06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            451.43381,
+            51.13363,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/04/01",
+          "bounds": [
+            448.3675,
+            49.4858,
+            0.142,
+            448.9123,
+            50.0169,
+            0.958
+          ],
+          "id": "oslc/nave/east/04/01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            448.64041,
+            49.78088,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/04/02",
+          "bounds": [
+            448.9214,
+            49.4764,
+            0.142,
+            449.4662,
+            50.0075,
+            0.958
+          ],
+          "id": "oslc/nave/east/04/02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            449.19434,
+            49.77147,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/04/03",
+          "bounds": [
+            449.4754,
+            49.4669,
+            0.142,
+            450.0201,
+            49.9981,
+            0.958
+          ],
+          "id": "oslc/nave/east/04/03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            449.74826,
+            49.76206,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/04/04",
+          "bounds": [
+            450.0293,
+            49.4575,
+            0.142,
+            450.5741,
+            49.9887,
+            0.958
+          ],
+          "id": "oslc/nave/east/04/04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            450.30219,
+            49.75265,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/04/05",
+          "bounds": [
+            450.5832,
+            49.4481,
+            0.142,
+            451.128,
+            49.9793,
+            0.958
+          ],
+          "id": "oslc/nave/east/04/05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            450.85611,
+            49.74324,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/04/06",
+          "bounds": [
+            451.1371,
+            49.4387,
+            0.142,
+            451.6819,
+            49.9698,
+            0.958
+          ],
+          "id": "oslc/nave/east/04/06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            451.41,
+            49.73383,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/05/01",
+          "bounds": [
+            448.3438,
+            48.086,
+            0.142,
+            448.8885,
+            48.6171,
+            0.958
+          ],
+          "id": "oslc/nave/east/05/01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            448.61664,
+            48.38109,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/05/02",
+          "bounds": [
+            448.8977,
+            48.0766,
+            0.142,
+            449.4424,
+            48.6077,
+            0.958
+          ],
+          "id": "oslc/nave/east/05/02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            449.17056,
+            48.37168,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/05/03",
+          "bounds": [
+            449.4516,
+            48.0672,
+            0.142,
+            449.9964,
+            48.5983,
+            0.958
+          ],
+          "id": "oslc/nave/east/05/03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            449.72449,
+            48.36227,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/05/04",
+          "bounds": [
+            450.0055,
+            48.0577,
+            0.142,
+            450.5503,
+            48.5889,
+            0.958
+          ],
+          "id": "oslc/nave/east/05/04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            450.27838,
+            48.35286,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/05/05",
+          "bounds": [
+            450.5594,
+            48.0483,
+            0.142,
+            451.1042,
+            48.5795,
+            0.958
+          ],
+          "id": "oslc/nave/east/05/05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            450.83231,
+            48.34344,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/05/06",
+          "bounds": [
+            451.1133,
+            48.0389,
+            0.142,
+            451.6581,
+            48.5701,
+            0.958
+          ],
+          "id": "oslc/nave/east/05/06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            451.38623,
+            48.33403,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/06/01",
+          "bounds": [
+            448.32,
+            46.6862,
+            0.142,
+            448.8647,
+            47.2173,
+            0.958
+          ],
+          "id": "oslc/nave/east/06/01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            448.59286,
+            46.98129,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/06/02",
+          "bounds": [
+            448.8739,
+            46.6768,
+            0.142,
+            449.4186,
+            47.2079,
+            0.958
+          ],
+          "id": "oslc/nave/east/06/02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            449.14676,
+            46.97188,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/06/03",
+          "bounds": [
+            449.4278,
+            46.6674,
+            0.142,
+            449.9726,
+            47.1985,
+            0.958
+          ],
+          "id": "oslc/nave/east/06/03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            449.70068,
+            46.96247,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/06/04",
+          "bounds": [
+            449.9817,
+            46.6579,
+            0.142,
+            450.5265,
+            47.1891,
+            0.958
+          ],
+          "id": "oslc/nave/east/06/04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            450.25461,
+            46.95306,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/06/05",
+          "bounds": [
+            450.5356,
+            46.6485,
+            0.142,
+            451.0804,
+            47.1797,
+            0.958
+          ],
+          "id": "oslc/nave/east/06/05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            450.80853,
+            46.94365,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/06/06",
+          "bounds": [
+            451.0896,
+            46.6391,
+            0.142,
+            451.6343,
+            47.1703,
+            0.958
+          ],
+          "id": "oslc/nave/east/06/06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            451.36246,
+            46.93423,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/07/01",
+          "bounds": [
+            448.2962,
+            45.2864,
+            0.142,
+            448.8409,
+            45.8175,
+            0.958
+          ],
+          "id": "oslc/nave/east/07/01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            448.56906,
+            45.58149,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/07/02",
+          "bounds": [
+            448.8501,
+            45.277,
+            0.142,
+            449.3949,
+            45.8081,
+            0.958
+          ],
+          "id": "oslc/nave/east/07/02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            449.12299,
+            45.57208,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/07/03",
+          "bounds": [
+            449.404,
+            45.2676,
+            0.142,
+            449.9488,
+            45.7987,
+            0.958
+          ],
+          "id": "oslc/nave/east/07/03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            449.67691,
+            45.56267,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/07/04",
+          "bounds": [
+            449.9579,
+            45.2581,
+            0.142,
+            450.5027,
+            45.7893,
+            0.958
+          ],
+          "id": "oslc/nave/east/07/04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            450.23083,
+            45.55326,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/07/05",
+          "bounds": [
+            450.5119,
+            45.2487,
+            0.142,
+            451.0566,
+            45.7799,
+            0.958
+          ],
+          "id": "oslc/nave/east/07/05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            450.78476,
+            45.54385,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/07/06",
+          "bounds": [
+            451.0658,
+            45.2393,
+            0.142,
+            451.6106,
+            45.7705,
+            0.958
+          ],
+          "id": "oslc/nave/east/07/06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            451.33868,
+            45.53444,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/08/01",
+          "bounds": [
+            448.2724,
+            43.8866,
+            0.142,
+            448.8172,
+            44.4177,
+            0.958
+          ],
+          "id": "oslc/nave/east/08/01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            448.54529,
+            44.18169,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/08/02",
+          "bounds": [
+            448.8263,
+            43.8772,
+            0.142,
+            449.3711,
+            44.4083,
+            0.958
+          ],
+          "id": "oslc/nave/east/08/02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            449.09921,
+            44.17228,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/08/03",
+          "bounds": [
+            449.3802,
+            43.8678,
+            0.142,
+            449.925,
+            44.3989,
+            0.958
+          ],
+          "id": "oslc/nave/east/08/03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            449.65314,
+            44.16287,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/08/04",
+          "bounds": [
+            449.9342,
+            43.8583,
+            0.142,
+            450.4789,
+            44.3895,
+            0.958
+          ],
+          "id": "oslc/nave/east/08/04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            450.20706,
+            44.15346,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/08/05",
+          "bounds": [
+            450.4881,
+            43.8489,
+            0.142,
+            451.0328,
+            44.3801,
+            0.958
+          ],
+          "id": "oslc/nave/east/08/05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            450.76096,
+            44.14405,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/08/06",
+          "bounds": [
+            451.042,
+            43.8395,
+            0.142,
+            451.5868,
+            44.3707,
+            0.958
+          ],
+          "id": "oslc/nave/east/08/06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            451.31488,
+            44.13464,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/09/01",
+          "bounds": [
+            448.2486,
+            42.4868,
+            0.142,
+            448.7934,
+            43.0179,
+            0.958
+          ],
+          "id": "oslc/nave/east/09/01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            448.52151,
+            42.78189,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/09/02",
+          "bounds": [
+            448.8026,
+            42.4774,
+            0.142,
+            449.3473,
+            43.0085,
+            0.958
+          ],
+          "id": "oslc/nave/east/09/02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            449.07544,
+            42.77248,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/09/03",
+          "bounds": [
+            449.3564,
+            42.468,
+            0.142,
+            449.9012,
+            42.9991,
+            0.958
+          ],
+          "id": "oslc/nave/east/09/03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            449.62933,
+            42.76307,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/09/04",
+          "bounds": [
+            449.9104,
+            42.4585,
+            0.142,
+            450.4551,
+            42.9897,
+            0.958
+          ],
+          "id": "oslc/nave/east/09/04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            450.18326,
+            42.75366,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/09/05",
+          "bounds": [
+            450.4643,
+            42.4491,
+            0.142,
+            451.0091,
+            42.9803,
+            0.958
+          ],
+          "id": "oslc/nave/east/09/05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            450.73718,
+            42.74425,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/09/06",
+          "bounds": [
+            451.0182,
+            42.4397,
+            0.142,
+            451.563,
+            42.9709,
+            0.958
+          ],
+          "id": "oslc/nave/east/09/06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            451.29111,
+            42.73484,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/10/01",
+          "bounds": [
+            448.2248,
+            41.087,
+            0.142,
+            448.7696,
+            41.6181,
+            0.958
+          ],
+          "id": "oslc/nave/east/10/01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            448.49771,
+            41.3821,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/10/02",
+          "bounds": [
+            448.7787,
+            41.0776,
+            0.142,
+            449.3235,
+            41.6087,
+            0.958
+          ],
+          "id": "oslc/nave/east/10/02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            449.05164,
+            41.37268,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/10/03",
+          "bounds": [
+            449.3327,
+            41.0682,
+            0.142,
+            449.8774,
+            41.5993,
+            0.958
+          ],
+          "id": "oslc/nave/east/10/03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            449.60556,
+            41.36327,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/10/04",
+          "bounds": [
+            449.8866,
+            41.0588,
+            0.142,
+            450.4314,
+            41.5899,
+            0.958
+          ],
+          "id": "oslc/nave/east/10/04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            450.15948,
+            41.35386,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/10/05",
+          "bounds": [
+            450.4405,
+            41.0493,
+            0.142,
+            450.9853,
+            41.5805,
+            0.958
+          ],
+          "id": "oslc/nave/east/10/05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            450.71341,
+            41.34445,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat east/10/06",
+          "bounds": [
+            450.9944,
+            41.0399,
+            0.142,
+            451.5392,
+            41.5711,
+            0.958
+          ],
+          "id": "oslc/nave/east/10/06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            451.26733,
+            41.33504,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/01/01",
+          "bounds": [
+            446.2192,
+            53.7229,
+            0.142,
+            446.764,
+            54.254,
+            0.958
+          ],
+          "id": "oslc/nave/west/01/01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            446.4921,
+            54.01799,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/01/02",
+          "bounds": [
+            445.6653,
+            53.7323,
+            0.142,
+            446.2101,
+            54.2634,
+            0.958
+          ],
+          "id": "oslc/nave/west/01/02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            445.93817,
+            54.0274,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/01/03",
+          "bounds": [
+            445.1114,
+            53.7417,
+            0.142,
+            445.6561,
+            54.2728,
+            0.958
+          ],
+          "id": "oslc/nave/west/01/03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            445.38425,
+            54.03681,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/01/04",
+          "bounds": [
+            444.5574,
+            53.7511,
+            0.142,
+            445.1022,
+            54.2822,
+            0.958
+          ],
+          "id": "oslc/nave/west/01/04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            444.83032,
+            54.04622,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/01/05",
+          "bounds": [
+            444.0035,
+            53.7605,
+            0.142,
+            444.5483,
+            54.2917,
+            0.958
+          ],
+          "id": "oslc/nave/west/01/05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            444.2764,
+            54.05563,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/01/06",
+          "bounds": [
+            443.4496,
+            53.7699,
+            0.142,
+            443.9944,
+            54.3011,
+            0.958
+          ],
+          "id": "oslc/nave/west/01/06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            443.72247,
+            54.06504,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/02/01",
+          "bounds": [
+            446.1954,
+            52.3231,
+            0.142,
+            446.7402,
+            52.8542,
+            0.958
+          ],
+          "id": "oslc/nave/west/02/01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            446.46829,
+            52.61819,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/02/02",
+          "bounds": [
+            445.6415,
+            52.3325,
+            0.142,
+            446.1862,
+            52.8636,
+            0.958
+          ],
+          "id": "oslc/nave/west/02/02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            445.91437,
+            52.6276,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/02/03",
+          "bounds": [
+            445.0876,
+            52.3419,
+            0.142,
+            445.6324,
+            52.873,
+            0.958
+          ],
+          "id": "oslc/nave/west/02/03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            445.36047,
+            52.63701,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/02/04",
+          "bounds": [
+            444.5337,
+            52.3513,
+            0.142,
+            445.0784,
+            52.8824,
+            0.958
+          ],
+          "id": "oslc/nave/west/02/04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            444.80655,
+            52.64642,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/02/05",
+          "bounds": [
+            443.9797,
+            52.3607,
+            0.142,
+            444.5245,
+            52.8919,
+            0.958
+          ],
+          "id": "oslc/nave/west/02/05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            444.25262,
+            52.65583,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/02/06",
+          "bounds": [
+            443.4258,
+            52.3701,
+            0.142,
+            443.9706,
+            52.9013,
+            0.958
+          ],
+          "id": "oslc/nave/west/02/06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            443.6987,
+            52.66525,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/03/01",
+          "bounds": [
+            446.1716,
+            50.9233,
+            0.142,
+            446.7164,
+            51.4544,
+            0.958
+          ],
+          "id": "oslc/nave/west/03/01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            446.44452,
+            51.2184,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/03/02",
+          "bounds": [
+            445.6177,
+            50.9327,
+            0.142,
+            446.1625,
+            51.4638,
+            0.958
+          ],
+          "id": "oslc/nave/west/03/02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            445.89059,
+            51.22781,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/03/03",
+          "bounds": [
+            445.0638,
+            50.9421,
+            0.142,
+            445.6086,
+            51.4732,
+            0.958
+          ],
+          "id": "oslc/nave/west/03/03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            445.33667,
+            51.23722,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/03/04",
+          "bounds": [
+            444.5099,
+            50.9515,
+            0.142,
+            445.0546,
+            51.4826,
+            0.958
+          ],
+          "id": "oslc/nave/west/03/04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            444.78275,
+            51.24663,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/03/05",
+          "bounds": [
+            443.956,
+            50.9609,
+            0.142,
+            444.5007,
+            51.4921,
+            0.958
+          ],
+          "id": "oslc/nave/west/03/05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            444.22885,
+            51.25604,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/03/06",
+          "bounds": [
+            443.402,
+            50.9703,
+            0.142,
+            443.9468,
+            51.5015,
+            0.958
+          ],
+          "id": "oslc/nave/west/03/06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            443.67493,
+            51.26545,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/04/01",
+          "bounds": [
+            446.1479,
+            49.5235,
+            0.142,
+            446.6926,
+            50.0546,
+            0.958
+          ],
+          "id": "oslc/nave/west/04/01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            446.42075,
+            49.8186,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/04/02",
+          "bounds": [
+            445.5939,
+            49.5329,
+            0.142,
+            446.1387,
+            50.064,
+            0.958
+          ],
+          "id": "oslc/nave/west/04/02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            445.86682,
+            49.82801,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/04/03",
+          "bounds": [
+            445.04,
+            49.5423,
+            0.142,
+            445.5848,
+            50.0734,
+            0.958
+          ],
+          "id": "oslc/nave/west/04/03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            445.3129,
+            49.83742,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/04/04",
+          "bounds": [
+            444.4861,
+            49.5517,
+            0.142,
+            445.0309,
+            50.0828,
+            0.958
+          ],
+          "id": "oslc/nave/west/04/04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            444.75897,
+            49.84683,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/04/05",
+          "bounds": [
+            443.9322,
+            49.5611,
+            0.142,
+            444.4769,
+            50.0923,
+            0.958
+          ],
+          "id": "oslc/nave/west/04/05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            444.20505,
+            49.85624,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/04/06",
+          "bounds": [
+            443.3782,
+            49.5705,
+            0.142,
+            443.923,
+            50.1017,
+            0.958
+          ],
+          "id": "oslc/nave/west/04/06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            443.65112,
+            49.86565,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/05/01",
+          "bounds": [
+            446.1241,
+            48.1237,
+            0.142,
+            446.6688,
+            48.6548,
+            0.958
+          ],
+          "id": "oslc/nave/west/05/01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            446.39694,
+            48.4188,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/05/02",
+          "bounds": [
+            445.5702,
+            48.1331,
+            0.142,
+            446.1149,
+            48.6642,
+            0.958
+          ],
+          "id": "oslc/nave/west/05/02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            445.84305,
+            48.42821,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/05/03",
+          "bounds": [
+            445.0162,
+            48.1425,
+            0.142,
+            445.561,
+            48.6736,
+            0.958
+          ],
+          "id": "oslc/nave/west/05/03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            445.28912,
+            48.43762,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/05/04",
+          "bounds": [
+            444.4623,
+            48.1519,
+            0.142,
+            445.0071,
+            48.683,
+            0.958
+          ],
+          "id": "oslc/nave/west/05/04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            444.7352,
+            48.44703,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/05/05",
+          "bounds": [
+            443.9084,
+            48.1613,
+            0.142,
+            444.4532,
+            48.6925,
+            0.958
+          ],
+          "id": "oslc/nave/west/05/05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            444.18127,
+            48.45644,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/05/06",
+          "bounds": [
+            443.3545,
+            48.1707,
+            0.142,
+            443.8992,
+            48.7019,
+            0.958
+          ],
+          "id": "oslc/nave/west/05/06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            443.62735,
+            48.46585,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/06/01",
+          "bounds": [
+            446.1003,
+            46.7239,
+            0.142,
+            446.6451,
+            47.255,
+            0.958
+          ],
+          "id": "oslc/nave/west/06/01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            446.37317,
+            47.019,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/06/02",
+          "bounds": [
+            445.5464,
+            46.7333,
+            0.142,
+            446.0911,
+            47.2644,
+            0.958
+          ],
+          "id": "oslc/nave/west/06/02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            445.81924,
+            47.02841,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/06/03",
+          "bounds": [
+            444.9924,
+            46.7427,
+            0.142,
+            445.5372,
+            47.2738,
+            0.958
+          ],
+          "id": "oslc/nave/west/06/03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            445.26532,
+            47.03782,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/06/04",
+          "bounds": [
+            444.4385,
+            46.7521,
+            0.142,
+            444.9833,
+            47.2833,
+            0.958
+          ],
+          "id": "oslc/nave/west/06/04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            444.71143,
+            47.04723,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/06/05",
+          "bounds": [
+            443.8846,
+            46.7615,
+            0.142,
+            444.4294,
+            47.2927,
+            0.958
+          ],
+          "id": "oslc/nave/west/06/05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            444.1575,
+            47.05664,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/06/06",
+          "bounds": [
+            443.3307,
+            46.7709,
+            0.142,
+            443.8755,
+            47.3021,
+            0.958
+          ],
+          "id": "oslc/nave/west/06/06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            443.60358,
+            47.06606,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/07/01",
+          "bounds": [
+            446.0765,
+            45.3241,
+            0.142,
+            446.6213,
+            45.8552,
+            0.958
+          ],
+          "id": "oslc/nave/west/07/01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            446.3494,
+            45.6192,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/07/02",
+          "bounds": [
+            445.5226,
+            45.3335,
+            0.142,
+            446.0674,
+            45.8646,
+            0.958
+          ],
+          "id": "oslc/nave/west/07/02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            445.79547,
+            45.62861,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/07/03",
+          "bounds": [
+            444.9687,
+            45.3429,
+            0.142,
+            445.5134,
+            45.874,
+            0.958
+          ],
+          "id": "oslc/nave/west/07/03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            445.24155,
+            45.63802,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/07/04",
+          "bounds": [
+            444.4147,
+            45.3523,
+            0.142,
+            444.9595,
+            45.8835,
+            0.958
+          ],
+          "id": "oslc/nave/west/07/04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            444.68762,
+            45.64743,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/07/05",
+          "bounds": [
+            443.8608,
+            45.3617,
+            0.142,
+            444.4056,
+            45.8929,
+            0.958
+          ],
+          "id": "oslc/nave/west/07/05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            444.1337,
+            45.65685,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/07/06",
+          "bounds": [
+            443.3069,
+            45.3711,
+            0.142,
+            443.8517,
+            45.9023,
+            0.958
+          ],
+          "id": "oslc/nave/west/07/06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            443.5798,
+            45.66626,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/08/01",
+          "bounds": [
+            446.0527,
+            43.9243,
+            0.142,
+            446.5975,
+            44.4554,
+            0.958
+          ],
+          "id": "oslc/nave/west/08/01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            446.32562,
+            44.2194,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/08/02",
+          "bounds": [
+            445.4988,
+            43.9337,
+            0.142,
+            446.0436,
+            44.4648,
+            0.958
+          ],
+          "id": "oslc/nave/west/08/02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            445.7717,
+            44.22881,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/08/03",
+          "bounds": [
+            444.9449,
+            43.9431,
+            0.142,
+            445.4897,
+            44.4742,
+            0.958
+          ],
+          "id": "oslc/nave/west/08/03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            445.21777,
+            44.23822,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/08/04",
+          "bounds": [
+            444.391,
+            43.9525,
+            0.142,
+            444.9357,
+            44.4837,
+            0.958
+          ],
+          "id": "oslc/nave/west/08/04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            444.66385,
+            44.24763,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/08/05",
+          "bounds": [
+            443.837,
+            43.9619,
+            0.142,
+            444.3818,
+            44.4931,
+            0.958
+          ],
+          "id": "oslc/nave/west/08/05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            444.10992,
+            44.25705,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/08/06",
+          "bounds": [
+            443.2831,
+            43.9713,
+            0.142,
+            443.8279,
+            44.5025,
+            0.958
+          ],
+          "id": "oslc/nave/west/08/06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            443.556,
+            44.26646,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/09/01",
+          "bounds": [
+            446.0289,
+            42.5245,
+            0.142,
+            446.5737,
+            43.0556,
+            0.958
+          ],
+          "id": "oslc/nave/west/09/01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            446.30182,
+            42.81961,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/09/02",
+          "bounds": [
+            445.475,
+            42.5339,
+            0.142,
+            446.0198,
+            43.065,
+            0.958
+          ],
+          "id": "oslc/nave/west/09/02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            445.74789,
+            42.82902,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/09/03",
+          "bounds": [
+            444.9211,
+            42.5433,
+            0.142,
+            445.4659,
+            43.0744,
+            0.958
+          ],
+          "id": "oslc/nave/west/09/03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            445.194,
+            42.83843,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/09/04",
+          "bounds": [
+            444.3672,
+            42.5527,
+            0.142,
+            444.912,
+            43.0839,
+            0.958
+          ],
+          "id": "oslc/nave/west/09/04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            444.64008,
+            42.84784,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/09/05",
+          "bounds": [
+            443.8133,
+            42.5621,
+            0.142,
+            444.358,
+            43.0933,
+            0.958
+          ],
+          "id": "oslc/nave/west/09/05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            444.08615,
+            42.85725,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/09/06",
+          "bounds": [
+            443.2593,
+            42.5715,
+            0.142,
+            443.8041,
+            43.1027,
+            0.958
+          ],
+          "id": "oslc/nave/west/09/06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            443.53223,
+            42.86666,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/10/01",
+          "bounds": [
+            446.0052,
+            41.1247,
+            0.142,
+            446.5499,
+            41.6558,
+            0.958
+          ],
+          "id": "oslc/nave/west/10/01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            446.27805,
+            41.41981,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/10/02",
+          "bounds": [
+            445.4512,
+            41.1341,
+            0.142,
+            445.996,
+            41.6652,
+            0.958
+          ],
+          "id": "oslc/nave/west/10/02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            445.72412,
+            41.42922,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/10/03",
+          "bounds": [
+            444.8973,
+            41.1435,
+            0.142,
+            445.4421,
+            41.6746,
+            0.958
+          ],
+          "id": "oslc/nave/west/10/03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            445.1702,
+            41.43863,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/10/04",
+          "bounds": [
+            444.3434,
+            41.1529,
+            0.142,
+            444.8882,
+            41.6841,
+            0.958
+          ],
+          "id": "oslc/nave/west/10/04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            444.61627,
+            41.44804,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/10/05",
+          "bounds": [
+            443.7895,
+            41.1623,
+            0.142,
+            444.3343,
+            41.6935,
+            0.958
+          ],
+          "id": "oslc/nave/west/10/05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            444.06238,
+            41.45745,
+            0.612
+          ]
+        },
+        {
+          "object": "OSLC seat west/10/06",
+          "bounds": [
+            443.2356,
+            41.1717,
+            0.142,
+            443.7803,
+            41.7029,
+            0.958
+          ],
+          "id": "oslc/nave/west/10/06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            443.50845,
+            41.46686,
+            0.612
+          ]
+        }
+      ]
     },
     "modular/buildings/massing_phi_kappa_tau_139b9d7.blend": {
       "sha256": "498aca3b5a57e339946a665c61072eee1bd7ff9c7f1d83150a0f62808874c4f5",

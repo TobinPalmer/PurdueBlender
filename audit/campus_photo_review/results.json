@@ -3469,21 +3469,46 @@
   "modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend": {
     "rank": 100,
     "name": "Our Saviour Lutheran Church",
-    "asset_sha256": "6ab88f34f96e7b1b28aeb84d24fb266724ddc75b79b38f7e69b69cac47e49b76",
+    "asset_sha256": "b8fec9cbe8bf5821308ba37e78a6e5faee98e2bab9b3320ec18b6e83ed360191",
     "exterior": 9.4,
-    "interior": 8.8,
+    "interior": 9.0,
     "status": "official",
-    "finding": "Curved roof sweep and narrow glazed apex are especially close. Timber sanctuary is distinctive but seating detail is limited.",
+    "finding": "Closely spaced oak seating, hymnal racks, cedar branching and the east relay match the service photographs. Fellowship Hall remains on the wrong level.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_our_saviour_lutheran_church_118afa2/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_our_saviour_lutheran_church_118afa2/)",
     "views": [
-      "finished_buildings/massing_our_saviour_lutheran_church_118afa2/"
+      "audit/campus_photo_review/revisions/100/sanctuary/ext_01_sw_fowler_hero.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/ext_02_se_fowler_corner.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/ext_03_nw_west_gable.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/ext_04_ne_salisbury_rear.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/ext_05_south_fowler_elev.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/ext_06_east_salisbury_elev.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/ext_09_narthex_entry_close.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/ext_10_aerial_roof_esri.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/in_aisle.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/in_balcony.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/in_int_01_sanctuary_nave.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/in_int_02_chancel_tree_close.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/in_int_03_nave_to_balcony.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/in_int_04_piano_and_baptism.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/in_int_05_balcony_organ.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/in_int_06_narthex_banners.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/in_int_07_fellowship_hall.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/in_int_08_kitchenette.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/in_int_09_pastors_study.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/in_int_10_ada_restroom.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/in_rack.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/in_relay.jpg",
+      "audit/campus_photo_review/revisions/100/sanctuary/section.jpg"
     ],
     "references": [
       "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/sv_02_sw_fowler_narthex.jpg",
       "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/sv_01_south_fowler_hero.jpg",
       "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/oslc_photo_2020_0920_02.jpg",
-      "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/sv_05_ne_salisbury_rear.jpg"
-    ]
+      "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/sv_05_ne_salisbury_rear.jpg",
+      "https://osluth.org/wp-content/uploads/2023/08/2023-0716_142-scaled.jpg",
+      "https://osluth.org/worship/"
+    ],
+    "report": "audit/campus_photo_review/revisions/100/sanctuary/README.md"
   },
   "modular/buildings/mcdonald_s_ab77b70.blend": {
     "rank": 101,

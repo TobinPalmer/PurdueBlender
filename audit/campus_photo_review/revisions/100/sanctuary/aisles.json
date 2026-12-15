@@ -1,0 +1,9 @@
+{
+  "sha256": "b8fec9cbe8bf5821308ba37e78a6e5faee98e2bab9b3320ec18b6e83ed360191",
+  "samples": 10639,
+  "start_z": 0.16,
+  "clearance_m": 2.05,
+  "blocked": 0,
+  "seats": 120,
+  "seat_meshes": 1
+}

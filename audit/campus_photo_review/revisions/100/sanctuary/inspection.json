@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "b8fec9cbe8bf5821308ba37e78a6e5faee98e2bab9b3320ec18b6e83ed360191",
+  "version": "5.3.1",
+  "collection": "Asset_massing_our_saviour_lutheran_church_118afa2",
+  "objects": 146,
+  "libraries": 0,
+  "bounds": [
+    [
+      420.8891,
+      28.3024,
+      -0.06
+    ],
+    [
+      459.6295,
+      67.9219,
+      21.55
+    ]
+  ],
+  "invalid_meshes": 0
+}
