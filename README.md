@@ -92,7 +92,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 21 | [Hall of Data Science and AI](modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend) | Tobin | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/21/aa9c0a411216/README.md) · official |
 | 22 | [American Railway Building](modular/buildings/american_railway_building.blend) | Rossen | [9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/22/studio/README.md) · official |
 | 23 | [Brown Laboratory of Chemistry](modular/buildings/brown_laboratory_of_chemistry.blend) | Tobin | [9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/23/ric/README.md) · official |
-| 24 | [Psychological Sciences Building](modular/buildings/psychological_sciences.blend) | Rossen | [8.8/10 ext · 8.3/10 int](audit/campus_photo_review/revisions/24/66906f1bb1a2/README.md) · official |
+| 24 | [Psychological Sciences Building](modular/buildings/psychological_sciences.blend) | Rossen | [8.8/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/24/bays/README.md) · official |
 | 25 | [Class Of 1950](modular/buildings/class_of_1950.blend) | Tobin | [9.3/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/25/ba2e2cb8325e/README.md) · official |
 | 26 | [Lawson Hall](modular/buildings/lawson_hall.blend) | Rossen | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/26/64dee9c336e7/README.md) · official |
 | 27 | [Grissom Hall](modular/buildings/grissom_hall_01fd0e0.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/27/c5bcf2172ec6/README.md) · official |

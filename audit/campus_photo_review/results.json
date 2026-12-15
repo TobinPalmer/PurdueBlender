@@ -711,18 +711,33 @@
   "modular/buildings/psychological_sciences.blend": {
     "rank": 24,
     "name": "Psychological Sciences Building",
-    "asset_sha256": "66906f1bb1a2591bed32c8455559bbfca0db1a0d20f9e099a7dc3ee4dabfb24c",
+    "asset_sha256": "d022bb056640a00ab59a2cfee280525d8cbeefe22d5ef0afde09cfe21bfe194b",
     "exterior": 8.8,
-    "interior": 8.3,
+    "interior": 8.6,
     "status": "official",
-    "finding": "The inset glass entrance, projecting upper panels and brick piers agree with the north approach and west vestibule photographs. The broad side wings have less relief than the references. The new chair frames support the formerly floating seat pads, and the workstation views now show screens, stands and keyboards. Lighting makes the reception desk and seating legible. Several ground floor bays still lack finished partitions and the section shows substantial unused space. Available photographs cover the entrances more thoroughly than the office layouts.",
+    "finding": "Six framed doors now swing independently. The observation window and central computer stations have supports. Wing relief, unoccupied space and current room assignments remain unresolved.",
     "previous": "[9.27/10 ext · 9.02/10 int (solo)](audit/grade9/24.md) · [Earlier review](audit/psychological_sciences/second_pass/review_r04/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/24/66906f1bb1a2/views_1.jpg",
-      "audit/campus_photo_review/revisions/24/66906f1bb1a2/views_2.jpg",
-      "audit/campus_photo_review/revisions/24/66906f1bb1a2/views_3.jpg",
-      "audit/campus_photo_review/revisions/24/66906f1bb1a2/views_4.jpg",
-      "audit/campus_photo_review/revisions/24/66906f1bb1a2/section.jpg"
+      "audit/campus_photo_review/revisions/24/bays/approach.jpg",
+      "audit/campus_photo_review/revisions/24/bays/east.jpg",
+      "audit/campus_photo_review/revisions/24/bays/front.jpg",
+      "audit/campus_photo_review/revisions/24/bays/in_cross_corridor.jpg",
+      "audit/campus_photo_review/revisions/24/bays/in_doors.jpg",
+      "audit/campus_photo_review/revisions/24/bays/in_glass.jpg",
+      "audit/campus_photo_review/revisions/24/bays/in_lab.jpg",
+      "audit/campus_photo_review/revisions/24/bays/in_north_screen.jpg",
+      "audit/campus_photo_review/revisions/24/bays/in_reception.jpg",
+      "audit/campus_photo_review/revisions/24/bays/in_second_floor_return.jpg",
+      "audit/campus_photo_review/revisions/24/bays/in_stem.jpg",
+      "audit/campus_photo_review/revisions/24/bays/in_study.jpg",
+      "audit/campus_photo_review/revisions/24/bays/in_upper_hall.jpg",
+      "audit/campus_photo_review/revisions/24/bays/in_waiting.jpg",
+      "audit/campus_photo_review/revisions/24/bays/in_workstations.jpg",
+      "audit/campus_photo_review/revisions/24/bays/north_entry.jpg",
+      "audit/campus_photo_review/revisions/24/bays/reverse.jpg",
+      "audit/campus_photo_review/revisions/24/bays/roof.jpg",
+      "audit/campus_photo_review/revisions/24/bays/section.jpg",
+      "audit/campus_photo_review/revisions/24/bays/west_stem.jpg"
     ],
     "references": [
       "audit/psychological_sciences/second_pass/sources/CAPS-FRONT-2013_north_entrance_through_glass.jpg",
@@ -731,9 +746,11 @@
       "audit/psychological_sciences/second_pass/sources/k7_006_clinical_buildfr_2003.jpg",
       "audit/psychological_sciences/second_pass/research/lidar_dsm_heightmap.jpg",
       "audit/psychological_sciences/second_pass/sources/PEIRCE-P1_left_PSYC_stem_west_crop_x3.jpg",
-      "audit/psychological_sciences/second_pass/sources/PEIRCE-P1_purdue_events_2022_478px.jpg"
+      "audit/psychological_sciences/second_pass/sources/PEIRCE-P1_purdue_events_2022_478px.jpg",
+      "https://care.purdue.edu/documents/sexual-misconduct-title-ix-resource-guide-2020.pdf#page=7",
+      "https://hhs.purdue.edu/wp-content/uploads/2021/11/psychological-sciences-featured.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/24/66906f1bb1a2/README.md"
+    "report": "audit/campus_photo_review/revisions/24/bays/README.md"
   },
   "modular/buildings/class_of_1950.blend": {
     "rank": 25,

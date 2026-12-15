@@ -11748,8 +11748,249 @@
       ]
     },
     "modular/buildings/psychological_sciences.blend": {
-      "sha256": "66906f1bb1a2591bed32c8455559bbfca0db1a0d20f9e099a7dc3ee4dabfb24c",
-      "objects": []
+      "sha256": "d022bb056640a00ab59a2cfee280525d8cbeefe22d5ef0afde09cfe21bfe194b",
+      "objects": [
+        {
+          "object": "PSYC_Ground_Door_01",
+          "bounds": [
+            -30.46,
+            2.573,
+            0.17,
+            -29.54,
+            2.787,
+            2.29
+          ],
+          "id": "psychological_sciences/ground/door-01",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -30.46,
+            2.68,
+            0.17
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "PSYC_Ground_Door_02",
+          "bounds": [
+            -20.46,
+            2.573,
+            0.17,
+            -19.54,
+            2.787,
+            2.29
+          ],
+          "id": "psychological_sciences/ground/door-02",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -20.46,
+            2.68,
+            0.17
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "PSYC_Ground_Door_03",
+          "bounds": [
+            -0.46,
+            2.573,
+            0.17,
+            0.46,
+            2.787,
+            2.29
+          ],
+          "id": "psychological_sciences/ground/door-03",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -0.46,
+            2.68,
+            0.17
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "PSYC_Ground_Door_04",
+          "bounds": [
+            9.54,
+            2.573,
+            0.17,
+            10.46,
+            2.787,
+            2.29
+          ],
+          "id": "psychological_sciences/ground/door-04",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            9.54,
+            2.68,
+            0.17
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "PSYC_Ground_Door_05",
+          "bounds": [
+            19.54,
+            2.573,
+            0.17,
+            20.46,
+            2.787,
+            2.29
+          ],
+          "id": "psychological_sciences/ground/door-05",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            19.54,
+            2.68,
+            0.17
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "PSYC_Ground_Door_06",
+          "bounds": [
+            29.54,
+            2.573,
+            0.17,
+            30.46,
+            2.787,
+            2.29
+          ],
+          "id": "psychological_sciences/ground/door-06",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            29.54,
+            2.68,
+            0.17
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "PSYC_Station_Chair_01",
+          "bounds": [
+            8.655,
+            5.481,
+            0.15,
+            9.145,
+            5.975,
+            0.974
+          ],
+          "id": "psychological_sciences/ground/seat-01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            8.9,
+            5.73,
+            0.61
+          ]
+        },
+        {
+          "object": "PSYC_Station_Chair_02",
+          "bounds": [
+            9.755,
+            5.481,
+            0.15,
+            10.245,
+            5.975,
+            0.974
+          ],
+          "id": "psychological_sciences/ground/seat-02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            10.0,
+            5.73,
+            0.61
+          ]
+        },
+        {
+          "object": "PSYC_Station_Chair_03",
+          "bounds": [
+            10.855,
+            5.481,
+            0.15,
+            11.345,
+            5.975,
+            0.974
+          ],
+          "id": "psychological_sciences/ground/seat-03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            11.1,
+            5.73,
+            0.61
+          ]
+        },
+        {
+          "object": "PSYC_Station_Chair_04",
+          "bounds": [
+            8.655,
+            8.925,
+            0.15,
+            9.145,
+            9.419,
+            0.974
+          ],
+          "id": "psychological_sciences/ground/seat-04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            8.9,
+            9.17,
+            0.61
+          ]
+        },
+        {
+          "object": "PSYC_Station_Chair_05",
+          "bounds": [
+            9.755,
+            8.925,
+            0.15,
+            10.245,
+            9.419,
+            0.974
+          ],
+          "id": "psychological_sciences/ground/seat-05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            10.0,
+            9.17,
+            0.61
+          ]
+        },
+        {
+          "object": "PSYC_Station_Chair_06",
+          "bounds": [
+            10.855,
+            8.925,
+            0.15,
+            11.345,
+            9.419,
+            0.974
+          ],
+          "id": "psychological_sciences/ground/seat-06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            11.1,
+            9.17,
+            0.61
+          ]
+        }
+      ]
     },
     "modular/buildings/purdue_adm_agricultural_innovation_center.blend": {
       "sha256": "bd3cec49c32f7e57b241ed595a6127b5caac828371dd12e1d051a9721602ac51",

@@ -1,0 +1,21 @@
+{
+  "asset_sha256": "d022bb056640a00ab59a2cfee280525d8cbeefe22d5ef0afde09cfe21bfe194b",
+  "version": "5.3.1",
+  "collection": "Asset_psychological_sciences",
+  "objects": 569,
+  "libraries": 0,
+  "bounds": [
+    [
+      -38.9181,
+      -24.3966,
+      0.0
+    ],
+    [
+      38.9081,
+      24.8409,
+      20.31
+    ]
+  ],
+  "invalid_meshes": 0,
+  "door_rays": 108
+}
