@@ -1417,20 +1417,31 @@
   "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend": {
     "rank": 44,
     "name": "Ralph & Bettye Bailey Hall (BALY)",
-    "asset_sha256": "894ed30d0865f67b5cfd0bccef9348f8c1c54be8f9484f47d12ddbeb8b1bd2af",
+    "asset_sha256": "2276b8842df23c5f796db69009a4add173c4d7b8c872d18fc7b1cc959ce7b226",
     "exterior": 9.1,
-    "interior": 8.9,
+    "interior": 9.0,
     "status": "official",
-    "finding": "The full-height glass connector, tall sign panel and contrasting brick volumes align with the north photographs. The canopy edge is plainer in the model. The tour shows the curved reception station and displays. The model also distinguishes the stepped rehearsal spaces, piano groups, handbell tables and history gallery. The cafe seating and reception backdrop remain sparse. A wider upper-level comparison is needed to confirm exhibit spacing and the rehearsal room finishes. Only the artwork group changed in the site review. Building scores carry forward from the previous review.",
+    "finding": "The dark counter fascia, active reception display, café chair backs and roller shades follow the 2018 tour. Upper corridor finishes and exhibits remain simplified.",
     "previous": "[9.06/10 ext · 9.08/10 int (solo)](audit/grade9/44.md) · [Earlier review](audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/review_r05/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/44/9931d8663f18/views_1.jpg",
-      "audit/campus_photo_review/revisions/44/9931d8663f18/views_2.jpg",
-      "audit/campus_photo_review/revisions/44/9931d8663f18/views_3.jpg",
-      "audit/campus_photo_review/revisions/44/9931d8663f18/views_4.jpg",
-      "audit/campus_photo_review/revisions/44/9931d8663f18/section.jpg",
-      "finished_site/regrade_2026_12_14/Bailey.jpg",
-      "finished_site/regrade_2026_12_14/detail_pass/Bailey.jpg"
+      "audit/campus_photo_review/revisions/44/reception/01_northwest_hero.jpg",
+      "audit/campus_photo_review/revisions/44/reception/02_west_entrance.jpg",
+      "audit/campus_photo_review/revisions/44/reception/03_north_curtainwall.jpg",
+      "audit/campus_photo_review/revisions/44/reception/04_south_canopy.jpg",
+      "audit/campus_photo_review/revisions/44/reception/05_east_high_bay.jpg",
+      "audit/campus_photo_review/revisions/44/reception/in_07_deufel_lobby.jpg",
+      "audit/campus_photo_review/revisions/44/reception/in_07a_reception_desk.jpg",
+      "audit/campus_photo_review/revisions/44/reception/in_08_hazleton_stair.jpg",
+      "audit/campus_photo_review/revisions/44/reception/in_09_smith_rehearsal.jpg",
+      "audit/campus_photo_review/revisions/44/reception/in_10_rohrman_rehearsal.jpg",
+      "audit/campus_photo_review/revisions/44/reception/in_11_luhman_handbells.jpg",
+      "audit/campus_photo_review/revisions/44/reception/in_12_stewart_lounge.jpg",
+      "audit/campus_photo_review/revisions/44/reception/in_13_history_gallery.jpg",
+      "audit/campus_photo_review/revisions/44/reception/in_lounge_cafe.jpg",
+      "audit/campus_photo_review/revisions/44/reception/in_reception_front.jpg",
+      "audit/campus_photo_review/revisions/44/reception/in_upper_hall.jpg",
+      "audit/campus_photo_review/revisions/44/reception/roof_overview.jpg",
+      "audit/campus_photo_review/revisions/44/reception/section.jpg"
     ],
     "references": [
       "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P4_purdue_lib304_north_frontal.jpg",
@@ -1441,9 +1452,10 @@
       "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P1_oep_west_south_2026.jpg",
       "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P6_lhb_structural_west_nw.jpg",
       "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P7_pmo_staff_2026_brick_letters_closeup.jpg",
-      "research/second_pass/buildings/massing_ralph_bettye_bailey_hall_406c4db/sources/baly_exterior_oep_2026-04-02.jpg"
+      "research/second_pass/buildings/massing_ralph_bettye_bailey_hall_406c4db/sources/baly_exterior_oep_2026-04-02.jpg",
+      "https://archives.lib.purdue.edu/agents/corporate_entities/724"
     ],
-    "report": "audit/campus_photo_review/revisions/44/894ed30d0865/README.md"
+    "report": "audit/campus_photo_review/revisions/44/reception/README.md"
   },
   "modular/buildings/krannert_building.blend": {
     "rank": 45,

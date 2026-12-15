@@ -10858,7 +10858,7 @@
       "objects": []
     },
     "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend": {
-      "sha256": "894ed30d0865f67b5cfd0bccef9348f8c1c54be8f9484f47d12ddbeb8b1bd2af",
+      "sha256": "2276b8842df23c5f796db69009a4add173c4d7b8c872d18fc7b1cc959ce7b226",
       "objects": [
         {
           "object": "Dark recessed display case back",
@@ -10873,6 +10873,25 @@
           "candidate": "information"
         },
         {
+          "object": "Deufel | PMO program display",
+          "bounds": [
+            -4.9565,
+            6.1455,
+            2.3355,
+            -3.9835,
+            6.161,
+            2.8845
+          ],
+          "id": "bailey/reception/display",
+          "role": "screen",
+          "action": "inspect",
+          "pivot": [
+            -4.47,
+            6.15,
+            2.61
+          ]
+        },
+        {
           "object": "Lounge beverage vending machine",
           "bounds": [
             -11.82,
@@ -10883,6 +10902,158 @@
             2.55
           ],
           "candidate": "vending"
+        },
+        {
+          "object": "Stewart | Cafe seat 01",
+          "bounds": [
+            -11.2625,
+            14.14,
+            0.636,
+            -10.7665,
+            14.58,
+            1.5135
+          ],
+          "id": "bailey/stewart/seat-01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -10.99,
+            14.36,
+            1.11
+          ]
+        },
+        {
+          "object": "Stewart | Cafe seat 02",
+          "bounds": [
+            -10.0535,
+            14.14,
+            0.636,
+            -9.5575,
+            14.58,
+            1.5135
+          ],
+          "id": "bailey/stewart/seat-02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -9.83,
+            14.36,
+            1.11
+          ]
+        },
+        {
+          "object": "Stewart | Cafe seat 03",
+          "bounds": [
+            -11.2625,
+            17.21,
+            0.636,
+            -10.7665,
+            17.65,
+            1.5135
+          ],
+          "id": "bailey/stewart/seat-03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -10.99,
+            17.43,
+            1.11
+          ]
+        },
+        {
+          "object": "Stewart | Cafe seat 04",
+          "bounds": [
+            -10.0535,
+            17.21,
+            0.636,
+            -9.5575,
+            17.65,
+            1.5135
+          ],
+          "id": "bailey/stewart/seat-04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -9.83,
+            17.43,
+            1.11
+          ]
+        },
+        {
+          "object": "Stewart | Cafe seat 05",
+          "bounds": [
+            -8.2825,
+            14.14,
+            0.636,
+            -7.7865,
+            14.58,
+            1.5135
+          ],
+          "id": "bailey/stewart/seat-05",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -8.01,
+            14.36,
+            1.11
+          ]
+        },
+        {
+          "object": "Stewart | Cafe seat 06",
+          "bounds": [
+            -7.0735,
+            14.14,
+            0.636,
+            -6.5775,
+            14.58,
+            1.5135
+          ],
+          "id": "bailey/stewart/seat-06",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -6.85,
+            14.36,
+            1.11
+          ]
+        },
+        {
+          "object": "Stewart | Cafe seat 07",
+          "bounds": [
+            -8.2825,
+            17.21,
+            0.636,
+            -7.7865,
+            17.65,
+            1.5135
+          ],
+          "id": "bailey/stewart/seat-07",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -8.01,
+            17.43,
+            1.11
+          ]
+        },
+        {
+          "object": "Stewart | Cafe seat 08",
+          "bounds": [
+            -7.0735,
+            17.21,
+            0.636,
+            -6.5775,
+            17.65,
+            1.5135
+          ],
+          "id": "bailey/stewart/seat-08",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -6.85,
+            17.43,
+            1.11
+          ]
         },
         {
           "object": "Tall brushed donor plaque",
