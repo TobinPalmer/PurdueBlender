@@ -2183,21 +2183,37 @@
   "modular/buildings/hansen_life_sciences.blend": {
     "rank": 65,
     "name": "Hansen Life Sciences",
-    "asset_sha256": "9ecf27859a148883f99d179d4cddd645514f2bcda608a1416dd5214a790864f7",
+    "asset_sha256": "9f06d5724d0ac3205ba5709cd94030096972f58227d67a739a0989e09e896576",
     "exterior": 9.3,
-    "interior": 8.5,
+    "interior": 8.7,
     "status": "official",
-    "finding": "Deep vertical shafts and horizontal slots match well. Laboratory benches read more clearly than secondary rooms.",
+    "finding": "The reception chair clears the desk and the displays now sit on its lower worktop. Upper rooms and visitor signage lack interior photographic confirmation.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/hansen_life_sciences/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/hansen_life_sciences/)",
     "views": [
-      "finished_buildings/hansen_life_sciences/"
+      "audit/campus_photo_review/revisions/65/hall/closeup_east_entrance.jpg",
+      "audit/campus_photo_review/revisions/65/hall/closeup_west_dock.jpg",
+      "audit/campus_photo_review/revisions/65/hall/east.jpg",
+      "audit/campus_photo_review/revisions/65/hall/hero_east_oblique_arch.jpg",
+      "audit/campus_photo_review/revisions/65/hall/hero_east_photo_match.jpg",
+      "audit/campus_photo_review/revisions/65/hall/in_int_f1_east_lobby.jpg",
+      "audit/campus_photo_review/revisions/65/hall/in_int_f1_seminar_105.jpg",
+      "audit/campus_photo_review/revisions/65/hall/in_int_f2_corridor_elevator.jpg",
+      "audit/campus_photo_review/revisions/65/hall/in_int_f2_elevator_lobby.jpg",
+      "audit/campus_photo_review/revisions/65/hall/in_int_f3_break_lounge.jpg",
+      "audit/campus_photo_review/revisions/65/hall/in_int_stairwell_ne.jpg",
+      "audit/campus_photo_review/revisions/65/hall/in_reception.jpg",
+      "audit/campus_photo_review/revisions/65/hall/in_visitor.jpg",
+      "audit/campus_photo_review/revisions/65/hall/section.jpg",
+      "audit/campus_photo_review/revisions/65/hall/south.jpg"
     ],
     "references": [
       "audit/hansen_life_sciences/second_pass/sources/purdue_hansen_event_photo_2022.jpg",
       "research/second_pass/buildings/hansen_life_sciences/sources/purdue_hansen_event_photo_2022.jpg",
       "audit/hansen_life_sciences/second_pass/sources/indiana_2018_ortho_hansen_1600.jpg",
-      "audit/hansen_life_sciences/second_pass/sources/purdue_earchives_hansen_hall_2000s.jpg"
-    ]
+      "audit/hansen_life_sciences/second_pass/sources/purdue_earchives_hansen_hall_2000s.jpg",
+      "https://www.purdue.edu/accessibilityresources/Accessibility_Guide.pdf"
+    ],
+    "report": "audit/campus_photo_review/revisions/65/hall/README.md"
   },
   "modular/buildings/massing_the_moosehead_lounge_f81529e.blend": {
     "rank": 66,

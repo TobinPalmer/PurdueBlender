@@ -4230,8 +4230,28 @@
       "objects": []
     },
     "modular/buildings/hansen_life_sciences.blend": {
-      "sha256": "9ecf27859a148883f99d179d4cddd645514f2bcda608a1416dd5214a790864f7",
-      "objects": []
+      "sha256": "9f06d5724d0ac3205ba5709cd94030096972f58227d67a739a0989e09e896576",
+      "objects": [
+        {
+          "object": "Hansen • Reception chair",
+          "bounds": [
+            19.2309,
+            1.5005,
+            0.036,
+            19.8047,
+            2.0649,
+            0.96
+          ],
+          "id": "hansen/lobby/reception-seat",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            19.51737,
+            1.76474,
+            0.495
+          ]
+        }
+      ]
     },
     "modular/buildings/harrison_street_parking_garage_823c7d2.blend": {
       "sha256": "2570c5ad5575fb0e494eb830c78c74b0b0ab05df5b50b578c6b314f7567385db",
