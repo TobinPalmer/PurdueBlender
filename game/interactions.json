@@ -13712,8 +13712,85 @@
       ]
     },
     "modular/buildings/massing_mann_hall_2b4ebda.blend": {
-      "sha256": "84e76ae2352f7b4b918ac22f76556d796f7cb19d4965c771d622cacb2611794b",
-      "objects": []
+      "sha256": "9a5bedc3d4af9ced4a225e81761b5904a4353e2cfcd77f903da34fb910bf4a16",
+      "objects": [
+        {
+          "object": "MANN stool-1",
+          "bounds": [
+            -771.27,
+            -474.615,
+            4.6034,
+            -770.87,
+            -474.225,
+            5.62
+          ],
+          "id": "mann/bridge/stool-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -771.07001,
+            -474.42001,
+            4.58
+          ]
+        },
+        {
+          "object": "MANN stool-2",
+          "bounds": [
+            -771.27,
+            -473.375,
+            4.6034,
+            -770.87,
+            -472.985,
+            5.62
+          ],
+          "id": "mann/bridge/stool-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -771.07001,
+            -473.17999,
+            4.58
+          ]
+        },
+        {
+          "object": "MANN stool-3",
+          "bounds": [
+            -769.83,
+            -474.615,
+            4.6034,
+            -769.43,
+            -474.225,
+            5.62
+          ],
+          "id": "mann/bridge/stool-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -769.63,
+            -474.42001,
+            4.58
+          ]
+        },
+        {
+          "object": "MANN stool-4",
+          "bounds": [
+            -769.83,
+            -473.375,
+            4.6034,
+            -769.43,
+            -472.985,
+            5.62
+          ],
+          "id": "mann/bridge/stool-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -769.63,
+            -473.17999,
+            4.58
+          ]
+        }
+      ]
     },
     "modular/buildings/massing_marwood_cooperative_fid827.blend": {
       "sha256": "18a8b66470ec81a11faa7b3477c6ff2e4529dca102ba2a366a223db553927a27",

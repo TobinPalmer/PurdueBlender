@@ -5475,21 +5475,42 @@
   "modular/buildings/massing_mann_hall_2b4ebda.blend": {
     "rank": 156,
     "name": "Mann Hall",
-    "asset_sha256": "84e76ae2352f7b4b918ac22f76556d796f7cb19d4965c771d622cacb2611794b",
+    "asset_sha256": "9a5bedc3d4af9ced4a225e81761b5904a4353e2cfcd77f903da34fb910bf4a16",
     "exterior": 9.1,
-    "interior": 8.7,
+    "interior": 9.0,
     "status": "official",
-    "finding": "Raised oval and long glazing match. The atrium railing and volume read well but daylight and finish contrast differ.",
+    "finding": "The ribbed clerestory, suspended linear fixtures and lighter glazing recover the contrast with the teal rotunda. Lounge upholstery and secondary rooms remain simpler than the public spaces.",
     "previous": "[9.27/10 ext · 9.16/10 int (solo)](audit/grade9/156.md) · [Earlier review](audit/massing_mann_hall_2b4ebda/second_pass/review_r04/result.json)",
     "views": [
-      "audit/grade9/156.jpg"
+      "audit/campus_photo_review/revisions/156/lobby/ext_0.jpg",
+      "audit/campus_photo_review/revisions/156/lobby/ext_2.jpg",
+      "audit/campus_photo_review/revisions/156/lobby/ext_6.jpg",
+      "audit/campus_photo_review/revisions/156/lobby/ext_7.jpg",
+      "audit/campus_photo_review/revisions/156/lobby/in_10.jpg",
+      "audit/campus_photo_review/revisions/156/lobby/in_3.jpg",
+      "audit/campus_photo_review/revisions/156/lobby/in_4.jpg",
+      "audit/campus_photo_review/revisions/156/lobby/in_5.jpg",
+      "audit/campus_photo_review/revisions/156/lobby/in_8.jpg",
+      "audit/campus_photo_review/revisions/156/lobby/in_bar.jpg",
+      "audit/campus_photo_review/revisions/156/lobby/in_bridge.jpg",
+      "audit/campus_photo_review/revisions/156/lobby/in_deck.jpg",
+      "audit/campus_photo_review/revisions/156/lobby/in_drum.jpg",
+      "audit/campus_photo_review/revisions/156/lobby/in_loft.jpg",
+      "audit/campus_photo_review/revisions/156/lobby/in_pendants.jpg",
+      "audit/campus_photo_review/revisions/156/lobby/section.jpg"
     ],
     "references": [
       "audit/massing_mann_hall_2b4ebda/second_pass/sources/P05_purdue_uns_2007_interior_rotunda_drum.jpg",
       "audit/massing_mann_hall_2b4ebda/second_pass/sources/D2_footprint_40v_and_roof_tiers_map.jpg",
       "audit/massing_mann_hall_2b4ebda/second_pass/sources/P07_brenner_interior_clerestory_mezzanine.jpg",
-      "audit/massing_mann_hall_2b4ebda/second_pass/sources/P02_brenner_nw_west_elevated.jpg"
-    ]
+      "audit/massing_mann_hall_2b4ebda/second_pass/sources/P02_brenner_nw_west_elevated.jpg",
+      "https://www.purdue.edu/uns/images/+2007/mann-hall-ext.jpg",
+      "https://www.usmodernist.org/AR/AR-2010-06.pdf#page=103",
+      "https://fortunearchitecture.com/wp-content/uploads/2026/07/Mann-Building-12.png",
+      "https://www.purdue.edu/uns/images/+2007/mann-hall-int.jpg",
+      "https://fortunearchitecture.com/wp-content/uploads/2026/07/Mann-Building-11.png"
+    ],
+    "report": "audit/campus_photo_review/revisions/156/lobby/README.md"
   },
   "modular/buildings/burton_morgan_center.blend": {
     "rank": 157,

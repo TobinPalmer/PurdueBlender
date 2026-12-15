@@ -1,0 +1,12 @@
+# 156 · Mann Hall
+
+Codex · official solo review · 2026-12-15 · Blender 5.3.1  
+SHA-256 `9a5bedc3d4af9ced4a225e81761b5904a4353e2cfcd77f903da34fb910bf4a16`
+
+**Exterior 9.1** · openings 2.8/3 · entrance 2.3/2.5 · massing 1.9/2 · finish 1.3/1.5 · consistency 0.8/1. Compared the [west face](ext_2.jpg) with the [architect’s view](../../../../massing_mann_hall_2b4ebda/second_pass/sources/P02_brenner_nw_west_elevated.jpg) and the [east](ext_7.jpg) with the [Purdue photograph](https://www.purdue.edu/uns/images/+2007/mann-hall-ext.jpg). Lighter vision panes retain the long silver divisions, solid spandrels and inclined drum silhouette. The [entry](ext_6.jpg) still lacks the full site context and the exterior glass shows less reflection. [Aerial](ext_0.jpg)
+
+**Interior 9.0** · circulation 2.8/3 · character 2.4/2.5 · furnishings 1.7/2 · finish 1.3/1.5 · consistency 0.8/1. The [EPIC Metals installation photograph, PDF page 103](https://www.usmodernist.org/AR/AR-2010-06.pdf#page=103) shows parallel cream ribs, transverse supports and suspended segmented lights meeting the curved green glazing. The previous plain soffit and dark ribbon windows omitted this contrast. Built the [sloping deck ribs](in_deck.jpg) around the drum and [linear fixtures](in_pendants.jpg) across the slot. Their spacing is estimated. The first revision washed out the drum. Separated its deeper teal finish from the more transparent clerestory and reduced the red cast of the mezzanine carpet.
+
+The [bridge](in_bridge.jpg) and [overlook](in_3.jpg) show the mesh rail, patterned carpet and chrome stool group from [Brenner’s mezzanine](https://fortunearchitecture.com/wp-content/uploads/2026/07/Mann-Building-12.png). The [high glazing](in_drum.jpg), [slate elevator wall](in_5.jpg) and [curved cherry conference front](in_4.jpg) agree with the distinctive forms in [Purdue’s rotunda](https://www.purdue.edu/uns/images/+2007/mann-hall-int.jpg) and [Brenner’s conference view](https://fortunearchitecture.com/wp-content/uploads/2026/07/Mann-Building-11.png). The ceiling remains cooler than the installation image, [lounge](in_loft.jpg) upholstery is blocky and the [south room](in_10.jpg) has limited photo coverage.
+
+Extracted four [stools](in_bar.jpg) with their original footrests and shared mesh. [12 cushion checks](seats.json) and four sit, exclusion and stand tests passed. [Reception](in_8.jpg) · [Sections](section.jpg) · [Clean reopen](inspection.json) · [Cameras](poses.json)

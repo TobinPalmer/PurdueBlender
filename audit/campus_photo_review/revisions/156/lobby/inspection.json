@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "9a5bedc3d4af9ced4a225e81761b5904a4353e2cfcd77f903da34fb910bf4a16",
+  "version": "5.3.1",
+  "collection": "Asset_massing_mann_hall_2b4ebda",
+  "objects": 227,
+  "libraries": 0,
+  "bounds": [
+    [
+      -780.81,
+      -519.2284,
+      0.0
+    ],
+    [
+      -746.158,
+      -455.6251,
+      15.4564
+    ]
+  ],
+  "invalid_meshes": 0
+}
