@@ -4360,21 +4360,42 @@
   "modular/buildings/massing_von_s_d207e41.blend": {
     "rank": 124,
     "name": "Von’s Shops",
-    "asset_sha256": "0c27e7fbc2d23458053aa0a8be539400180063ab58d09baf98892599257e863a",
+    "asset_sha256": "622a05ea24641956203b3887e2f9e5e29d4111fd240ff28c3a03e822ee4e4454",
     "exterior": 9.0,
-    "interior": 8.5,
+    "interior": 8.8,
     "status": "official",
-    "finding": "Awnings and shop rhythm are recognizable. Shelf stock is present with less graphic variety than the facade signage.",
+    "finding": "The bookstore now has printed bindings and low stacks, and the record bins show graphic jackets, white dividers and back-wall stock. Actual aisles are tighter and titles are representative.",
     "previous": "[9.19/10 ext · 9.08/10 int (solo)](audit/grade9/124.md)",
     "views": [
-      "audit/grade9/124.jpg"
+      "audit/campus_photo_review/revisions/124/shop/ext_01.jpg",
+      "audit/campus_photo_review/revisions/124/shop/ext_02.jpg",
+      "audit/campus_photo_review/revisions/124/shop/ext_03.jpg",
+      "audit/campus_photo_review/revisions/124/shop/ext_04.jpg",
+      "audit/campus_photo_review/revisions/124/shop/ext_05.jpg",
+      "audit/campus_photo_review/revisions/124/shop/in_06.jpg",
+      "audit/campus_photo_review/revisions/124/shop/in_07.jpg",
+      "audit/campus_photo_review/revisions/124/shop/in_08.jpg",
+      "audit/campus_photo_review/revisions/124/shop/in_09.jpg",
+      "audit/campus_photo_review/revisions/124/shop/in_10.jpg",
+      "audit/campus_photo_review/revisions/124/shop/in_11.jpg",
+      "audit/campus_photo_review/revisions/124/shop/in_12.jpg",
+      "audit/campus_photo_review/revisions/124/shop/in_back_bins.jpg",
+      "audit/campus_photo_review/revisions/124/shop/in_print.jpg",
+      "audit/campus_photo_review/revisions/124/shop/in_stacks.jpg",
+      "audit/campus_photo_review/revisions/124/shop/in_vinyl.jpg",
+      "audit/campus_photo_review/revisions/124/shop/section.jpg"
     ],
     "references": [
       "audit/massing_von_s_d207e41/second_pass/sources/S08_repo_gsv_2026_north_315_bookstore_front.jpg",
       "audit/massing_von_s_d207e41/second_pass/sources/S04_commons_2012_nw_full_state_and_pierce.jpg",
       "audit/massing_von_s_d207e41/second_pass/sources/S06_vons_official_east_murals_and_windows.jpg",
-      "audit/massing_von_s_d207e41/second_pass/sources/S11_repo_gsv_2015_se_rear_parking_and_east_wall.jpg"
-    ]
+      "audit/massing_von_s_d207e41/second_pass/sources/S11_repo_gsv_2015_se_rear_parking_and_east_wall.jpg",
+      "https://www.vonsshops.com/books",
+      "https://static.wixstatic.com/media/1a7176_dcc7bdda73734763a381c8f1b65a1d0a~mv2.jpg",
+      "https://www.vonsshops.com/records",
+      "https://static.wixstatic.com/media/9602f0_7fd03e7fb91e402d9e0b6eeb99855d3a~mv2.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/124/shop/README.md"
   },
   "modular/buildings/hi_vine_dbdf0c5.blend": {
     "rank": 125,
