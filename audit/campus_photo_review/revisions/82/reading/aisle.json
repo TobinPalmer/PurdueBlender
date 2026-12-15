@@ -1,0 +1,22 @@
+{
+  "sha256": "251fc41ab4414f787abae62ac37a3ee5aad81fdd6ef2aa1f0c5ba0b7436fbb39",
+  "aisle_samples": 5940,
+  "stage_samples": 715,
+  "headroom": 2.1,
+  "aisle_rises_m": [
+    0.13,
+    0.13,
+    0.13,
+    0.13,
+    0.13,
+    0.13,
+    0.13,
+    0.13
+  ],
+  "stage_rises_m": [
+    0.14,
+    0.14,
+    0.14
+  ],
+  "chair_pivots": 40
+}

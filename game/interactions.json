@@ -4290,8 +4290,768 @@
       "objects": []
     },
     "modular/buildings/biochemistry_building.blend": {
-      "sha256": "e561ddd10a2e9df7f4e00f3e889bf9b0950b5bd3175e586930f447e50ae46464",
+      "sha256": "251fc41ab4414f787abae62ac37a3ee5aad81fdd6ef2aa1f0c5ba0b7436fbb39",
       "objects": [
+        {
+          "object": "BCHM • Auditorium A01",
+          "bounds": [
+            -28.8873,
+            -19.3287,
+            1.65,
+            -28.0359,
+            -18.637,
+            2.585
+          ],
+          "id": "bchm/auditorium/A01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -28.3336,
+            -18.99204,
+            2.13
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium A02",
+          "bounds": [
+            -28.8349,
+            -17.5095,
+            1.65,
+            -27.9835,
+            -16.8178,
+            2.585
+          ],
+          "id": "bchm/auditorium/A02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -28.2812,
+            -17.1728,
+            2.13
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium A03",
+          "bounds": [
+            -28.7825,
+            -15.6902,
+            1.65,
+            -27.9311,
+            -14.9985,
+            2.585
+          ],
+          "id": "bchm/auditorium/A03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -28.22879,
+            -15.35355,
+            2.13
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium A04",
+          "bounds": [
+            -28.7301,
+            -13.871,
+            1.65,
+            -27.8787,
+            -13.1793,
+            2.585
+          ],
+          "id": "bchm/auditorium/A04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -28.17639,
+            -13.5343,
+            2.13
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium A07",
+          "bounds": [
+            -28.5729,
+            -8.4132,
+            1.65,
+            -27.7215,
+            -7.7215,
+            2.585
+          ],
+          "id": "bchm/auditorium/A07",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -28.01917,
+            -8.07657,
+            2.13
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium A08",
+          "bounds": [
+            -28.5205,
+            -6.594,
+            1.65,
+            -27.6691,
+            -5.9023,
+            2.585
+          ],
+          "id": "bchm/auditorium/A08",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -27.96677,
+            -6.25732,
+            2.13
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium A09",
+          "bounds": [
+            -28.4681,
+            -4.7747,
+            1.65,
+            -27.6167,
+            -4.083,
+            2.585
+          ],
+          "id": "bchm/auditorium/A09",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -27.91436,
+            -4.43808,
+            2.13
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium A10",
+          "bounds": [
+            -28.4157,
+            -2.9555,
+            1.65,
+            -27.5643,
+            -2.2638,
+            2.585
+          ],
+          "id": "bchm/auditorium/A10",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -27.86196,
+            -2.61883,
+            2.13
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium B01",
+          "bounds": [
+            -26.7882,
+            -19.3892,
+            1.91,
+            -25.9368,
+            -18.6975,
+            2.845
+          ],
+          "id": "bchm/auditorium/B01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -26.23447,
+            -19.05251,
+            2.39
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium B02",
+          "bounds": [
+            -26.7358,
+            -17.5699,
+            1.91,
+            -25.8844,
+            -16.8782,
+            2.845
+          ],
+          "id": "bchm/auditorium/B02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -26.18207,
+            -17.23326,
+            2.39
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium B03",
+          "bounds": [
+            -26.6834,
+            -15.7507,
+            1.91,
+            -25.832,
+            -15.059,
+            2.845
+          ],
+          "id": "bchm/auditorium/B03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -26.12966,
+            -15.41402,
+            2.39
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium B04",
+          "bounds": [
+            -26.631,
+            -13.9314,
+            1.91,
+            -25.7796,
+            -13.2397,
+            2.845
+          ],
+          "id": "bchm/auditorium/B04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -26.07726,
+            -13.59477,
+            2.39
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium B07",
+          "bounds": [
+            -26.4738,
+            -8.4737,
+            1.91,
+            -25.6224,
+            -7.782,
+            2.845
+          ],
+          "id": "bchm/auditorium/B07",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -25.92004,
+            -8.13704,
+            2.39
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium B08",
+          "bounds": [
+            -26.4214,
+            -6.6544,
+            1.91,
+            -25.57,
+            -5.9628,
+            2.845
+          ],
+          "id": "bchm/auditorium/B08",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -25.86764,
+            -6.31779,
+            2.39
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium B09",
+          "bounds": [
+            -26.369,
+            -4.8352,
+            1.91,
+            -25.5176,
+            -4.1435,
+            2.845
+          ],
+          "id": "bchm/auditorium/B09",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -25.81524,
+            -4.49854,
+            2.39
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium B10",
+          "bounds": [
+            -26.3166,
+            -3.016,
+            1.91,
+            -25.4652,
+            -2.3243,
+            2.845
+          ],
+          "id": "bchm/auditorium/B10",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -25.76283,
+            -2.6793,
+            2.39
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium C01",
+          "bounds": [
+            -24.6891,
+            -19.4496,
+            2.17,
+            -23.8377,
+            -18.7579,
+            3.105
+          ],
+          "id": "bchm/auditorium/C01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -24.13535,
+            -19.11297,
+            2.65
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium C02",
+          "bounds": [
+            -24.6367,
+            -17.6304,
+            2.17,
+            -23.7853,
+            -16.9387,
+            3.105
+          ],
+          "id": "bchm/auditorium/C02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -24.08294,
+            -17.29373,
+            2.65
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium C03",
+          "bounds": [
+            -24.5843,
+            -15.8111,
+            2.17,
+            -23.7329,
+            -15.1194,
+            3.105
+          ],
+          "id": "bchm/auditorium/C03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -24.03053,
+            -15.47448,
+            2.65
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium C04",
+          "bounds": [
+            -24.5319,
+            -13.9919,
+            2.17,
+            -23.6805,
+            -13.3002,
+            3.105
+          ],
+          "id": "bchm/auditorium/C04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -23.97813,
+            -13.65524,
+            2.65
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium C07",
+          "bounds": [
+            -24.3746,
+            -8.5342,
+            2.17,
+            -23.5233,
+            -7.8425,
+            3.105
+          ],
+          "id": "bchm/auditorium/C07",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -23.82092,
+            -8.1975,
+            2.65
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium C08",
+          "bounds": [
+            -24.3222,
+            -6.7149,
+            2.17,
+            -23.4709,
+            -6.0232,
+            3.105
+          ],
+          "id": "bchm/auditorium/C08",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -23.76851,
+            -6.37826,
+            2.65
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium C09",
+          "bounds": [
+            -24.2698,
+            -4.8957,
+            2.17,
+            -23.4184,
+            -4.204,
+            3.105
+          ],
+          "id": "bchm/auditorium/C09",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -23.71611,
+            -4.55901,
+            2.65
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium C10",
+          "bounds": [
+            -24.2174,
+            -3.0764,
+            2.17,
+            -23.366,
+            -2.3847,
+            3.105
+          ],
+          "id": "bchm/auditorium/C10",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -23.6637,
+            -2.73977,
+            2.65
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium D01",
+          "bounds": [
+            -22.59,
+            -19.5101,
+            2.43,
+            -21.7386,
+            -18.8184,
+            3.365
+          ],
+          "id": "bchm/auditorium/D01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -22.03622,
+            -19.17344,
+            2.91
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium D02",
+          "bounds": [
+            -22.5375,
+            -17.6909,
+            2.43,
+            -21.6862,
+            -16.9992,
+            3.365
+          ],
+          "id": "bchm/auditorium/D02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -21.98381,
+            -17.3542,
+            2.91
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium D03",
+          "bounds": [
+            -22.4851,
+            -15.8716,
+            2.43,
+            -21.6337,
+            -15.1799,
+            3.365
+          ],
+          "id": "bchm/auditorium/D03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -21.93141,
+            -15.53495,
+            2.91
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium D04",
+          "bounds": [
+            -22.4327,
+            -14.0524,
+            2.43,
+            -21.5813,
+            -13.3607,
+            3.365
+          ],
+          "id": "bchm/auditorium/D04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -21.879,
+            -13.71571,
+            2.91
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium D07",
+          "bounds": [
+            -22.2755,
+            -8.5946,
+            2.43,
+            -21.4241,
+            -7.9029,
+            3.365
+          ],
+          "id": "bchm/auditorium/D07",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -21.72179,
+            -8.25797,
+            2.91
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium D08",
+          "bounds": [
+            -22.2231,
+            -6.7754,
+            2.43,
+            -21.3717,
+            -6.0837,
+            3.365
+          ],
+          "id": "bchm/auditorium/D08",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -21.66938,
+            -6.43872,
+            2.91
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium D09",
+          "bounds": [
+            -22.1707,
+            -4.9561,
+            2.43,
+            -21.3193,
+            -4.2644,
+            3.365
+          ],
+          "id": "bchm/auditorium/D09",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -21.61698,
+            -4.61948,
+            2.91
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium D10",
+          "bounds": [
+            -22.1183,
+            -3.1369,
+            2.43,
+            -21.2669,
+            -2.4452,
+            3.365
+          ],
+          "id": "bchm/auditorium/D10",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -21.56457,
+            -2.80023,
+            2.91
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium E01",
+          "bounds": [
+            -20.4908,
+            -19.5706,
+            2.69,
+            -19.6394,
+            -18.8789,
+            3.625
+          ],
+          "id": "bchm/auditorium/E01",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -19.93708,
+            -19.23391,
+            3.17
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium E02",
+          "bounds": [
+            -20.4384,
+            -17.7513,
+            2.69,
+            -19.587,
+            -17.0596,
+            3.625
+          ],
+          "id": "bchm/auditorium/E02",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -19.88468,
+            -17.41466,
+            3.17
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium E03",
+          "bounds": [
+            -20.386,
+            -15.9321,
+            2.69,
+            -19.5346,
+            -15.2404,
+            3.625
+          ],
+          "id": "bchm/auditorium/E03",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -19.83228,
+            -15.59542,
+            3.17
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium E04",
+          "bounds": [
+            -20.3336,
+            -14.1128,
+            2.69,
+            -19.4822,
+            -13.4211,
+            3.625
+          ],
+          "id": "bchm/auditorium/E04",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -19.77987,
+            -13.77617,
+            3.17
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium E07",
+          "bounds": [
+            -20.1764,
+            -8.6551,
+            2.69,
+            -19.325,
+            -7.9634,
+            3.625
+          ],
+          "id": "bchm/auditorium/E07",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -19.62266,
+            -8.31844,
+            3.17
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium E08",
+          "bounds": [
+            -20.124,
+            -6.8358,
+            2.69,
+            -19.2726,
+            -6.1442,
+            3.625
+          ],
+          "id": "bchm/auditorium/E08",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -19.57025,
+            -6.49919,
+            3.17
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium E09",
+          "bounds": [
+            -20.0716,
+            -5.0166,
+            2.69,
+            -19.2202,
+            -4.3249,
+            3.625
+          ],
+          "id": "bchm/auditorium/E09",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -19.51785,
+            -4.67995,
+            3.17
+          ]
+        },
+        {
+          "object": "BCHM • Auditorium E10",
+          "bounds": [
+            -20.0192,
+            -3.1974,
+            2.69,
+            -19.1678,
+            -2.5057,
+            3.625
+          ],
+          "id": "bchm/auditorium/E10",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -19.46544,
+            -2.8607,
+            3.17
+          ]
+        },
         {
           "object": "BCHM • North glazed cabinet 01",
           "bounds": [
