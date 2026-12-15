@@ -4429,18 +4429,33 @@
   "modular/buildings/massing_house_301840865_cbf7de2.blend": {
     "rank": 126,
     "name": "Kappa Alpha Theta",
-    "asset_sha256": "d04388618959f4962b5d4d10da067b3b039542d1eaa90c301415c8aa527aee2f",
+    "asset_sha256": "3621a9894a2f36c23d28bc9a5af3f49b5c3e0013dffa224a9871bd987ff26d12",
     "exterior": 9.0,
-    "interior": 8.7,
+    "interior": 8.9,
     "status": "official",
-    "finding": "The loggia photographs and aerials support the colonnade, central courtyard opening, regular window bays and lower projecting wing. The roof forms read correctly from above. The rear masonry and courtyard planting are less detailed than the east approach. I inspected the dining rooms and lounge groups, added a coffee station and tabletop service, and cleared the wall units from across the serving window. The revised reverse views show that the cabinetry now terminates on either side of the opening. Upper doubles still repeat the same furniture. The east terrace and building perimeter have better coverage than the dining rooms, service counter and private rooms. The coffee station is an interpretation.",
+    "finding": "The entrance is traversable and the kite chandelier, 1907 Baldwin and parlor finishes follow the chapter renovation account. Its documented 96 dining places are not resolved.",
     "previous": "[9.25/10 ext · 9.06/10 int (solo)](audit/grade9/126.md)",
     "views": [
-      "audit/campus_photo_review/revisions/126/d04388618959/views_1.jpg",
-      "audit/campus_photo_review/revisions/126/d04388618959/views_2.jpg",
-      "audit/campus_photo_review/revisions/126/d04388618959/views_3.jpg",
-      "audit/campus_photo_review/revisions/126/d04388618959/views_4.jpg",
-      "audit/campus_photo_review/revisions/126/d04388618959/section.jpg"
+      "audit/campus_photo_review/revisions/126/house/approach.jpg",
+      "audit/campus_photo_review/revisions/126/house/front.jpg",
+      "audit/campus_photo_review/revisions/126/house/in_alcove.jpg",
+      "audit/campus_photo_review/revisions/126/house/in_coffee_service.jpg",
+      "audit/campus_photo_review/revisions/126/house/in_curtains.jpg",
+      "audit/campus_photo_review/revisions/126/house/in_dining.jpg",
+      "audit/campus_photo_review/revisions/126/house/in_grand.jpg",
+      "audit/campus_photo_review/revisions/126/house/in_kite.jpg",
+      "audit/campus_photo_review/revisions/126/house/in_north_lounge.jpg",
+      "audit/campus_photo_review/revisions/126/house/in_open.jpg",
+      "audit/campus_photo_review/revisions/126/house/in_private_dining.jpg",
+      "audit/campus_photo_review/revisions/126/house/in_south_lounge.jpg",
+      "audit/campus_photo_review/revisions/126/house/in_third_floor.jpg",
+      "audit/campus_photo_review/revisions/126/house/in_upper_bedroom.jpg",
+      "audit/campus_photo_review/revisions/126/house/in_upper_lounge.jpg",
+      "audit/campus_photo_review/revisions/126/house/in_west_parlor.jpg",
+      "audit/campus_photo_review/revisions/126/house/reverse.jpg",
+      "audit/campus_photo_review/revisions/126/house/roof.jpg",
+      "audit/campus_photo_review/revisions/126/house/section.jpg",
+      "audit/campus_photo_review/revisions/126/house/side.jpg"
     ],
     "references": [
       "audit/massing_house_301840865_cbf7de2/second_pass/sources/s06_east_loggia_frontal_bid_day.jpg",
@@ -4449,9 +4464,11 @@
       "audit/massing_house_301840865_cbf7de2/second_pass/sources/s09_loggia_doors_terrace_and_plinth.jpg",
       "audit/massing_house_301840865_cbf7de2/second_pass/sources/s01_igio_2013_2023_ortho_uv_rulers.jpg",
       "audit/massing_house_301840865_cbf7de2/second_pass/sources/s10_loggia_left_span_and_north_lot_views.jpg",
-      "audit/massing_house_301840865_cbf7de2/second_pass/sources/s11_ortho_offnadir_wall_zooms.jpg"
+      "audit/massing_house_301840865_cbf7de2/second_pass/sources/s11_ortho_offnadir_wall_zooms.jpg",
+      "https://alphachithetas.org/facility-corporation/",
+      "https://www.epageflip.net/i/750615-fall-2016-newsletter/2"
     ],
-    "report": "audit/campus_photo_review/revisions/126/d04388618959/README.md"
+    "report": "audit/campus_photo_review/revisions/126/house/README.md"
   },
   "modular/buildings/house_301837281_58ead22.blend": {
     "rank": 127,
