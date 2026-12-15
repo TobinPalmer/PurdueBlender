@@ -2013,21 +2013,34 @@
   "modular/buildings/massing_twin_pines_cooperative_8f606f9.blend": {
     "rank": 60,
     "name": "Twin Pines Cooperative",
-    "asset_sha256": "719b61d3b7a0555cca387f9b379277a7c4804eea404c120487b29668701e082f",
-    "exterior": 8.8,
-    "interior": 8.5,
+    "asset_sha256": "f2edde379ca704ec9e66eabd89dacba8004339ef415c42040bad971dc4f184aa",
+    "exterior": 8.9,
+    "interior": 8.8,
     "status": "official",
-    "finding": "Gabled porch and long residential wing are coherent. Stair rail and wall details need a closer photo match.",
+    "finding": "Porch scrolls and address, turned oak balusters, lantern and script initials match the house photos. Secondary rooms and upper finishes remain inferred.",
     "previous": "[9.12/10 ext · 9.01/10 int (solo)](audit/grade9/60.md) · [Earlier review](audit/massing_twin_pines_cooperative_8f606f9/second_pass/review_r01/result.json)",
     "views": [
-      "audit/grade9/60.jpg"
+      "audit/campus_photo_review/revisions/60/foyer/front.jpg",
+      "audit/campus_photo_review/revisions/60/foyer/in_bedroom.jpg",
+      "audit/campus_photo_review/revisions/60/foyer/in_dining.jpg",
+      "audit/campus_photo_review/revisions/60/foyer/in_flight.jpg",
+      "audit/campus_photo_review/revisions/60/foyer/in_foyer.jpg",
+      "audit/campus_photo_review/revisions/60/foyer/in_kitchen.jpg",
+      "audit/campus_photo_review/revisions/60/foyer/in_stair.jpg",
+      "audit/campus_photo_review/revisions/60/foyer/in_upper.jpg",
+      "audit/campus_photo_review/revisions/60/foyer/porch.jpg",
+      "audit/campus_photo_review/revisions/60/foyer/rear.jpg",
+      "audit/campus_photo_review/revisions/60/foyer/section.jpg",
+      "audit/campus_photo_review/revisions/60/foyer/south.jpg"
     ],
     "references": [
       "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s05_wix_west_front_current.jpg",
       "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s15_wix_interior_foyer_stair_landing.jpg",
       "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s06_wix_west_porch_columns.jpg",
-      "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s12_sv_2026_4th_waldron_yaw90.jpg"
-    ]
+      "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s12_sv_2026_4th_waldron_yaw90.jpg",
+      "https://tpcooperative.wixsite.com/twinpines/contact-us"
+    ],
+    "report": "audit/campus_photo_review/revisions/60/foyer/README.md"
   },
   "modular/buildings/hillel_36d2ba1.blend": {
     "rank": 61,

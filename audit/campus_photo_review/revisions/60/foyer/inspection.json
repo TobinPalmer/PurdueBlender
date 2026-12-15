@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "f2edde379ca704ec9e66eabd89dacba8004339ef415c42040bad971dc4f184aa",
+  "version": "5.3.1",
+  "collection": "Asset_massing_twin_pines_cooperative_8f606f9",
+  "objects": 1565,
+  "libraries": 0,
+  "bounds": [
+    [
+      -343.275,
+      66.435,
+      0.0
+    ],
+    [
+      -316.7525,
+      79.49,
+      10.63
+    ]
+  ],
+  "invalid_meshes": 0
+}

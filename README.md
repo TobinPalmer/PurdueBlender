@@ -128,7 +128,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 57 | [Delta Sigma Phi](modular/buildings/house_860826641_2c90f97.blend) | Tobin | [8.9/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/57/house/README.md) · official |
 | 58 | [The Church of Jesus Christ of Latter-day Saints Institute of Religion](modular/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451.blend) | Rossen | [8.7/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/58/institute/README.md) · official |
 | 59 | [Lilly Hall of Life Sciences](modular/buildings/lilly_hall_e7fc13e.blend) | Tobin | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/59/dd9e5ab460cf/README.md) · official |
-| 60 | [Twin Pines Cooperative](modular/buildings/massing_twin_pines_cooperative_8f606f9.blend) | Rossen | [8.8/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-60) · official |
+| 60 | [Twin Pines Cooperative](modular/buildings/massing_twin_pines_cooperative_8f606f9.blend) | Rossen | [8.9/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/60/foyer/README.md) · official |
 | 61 | [Hillel](modular/buildings/hillel_36d2ba1.blend) | Tobin | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/61/201209fed9cc/README.md) · official |
 | 62 | [Kappa Delta](modular/buildings/kappa_delta.blend) | Rossen | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/62/bd284c7e2f6b/README.md) · official |
 | 63 | [Telecommunications Building (TEL)](modular/buildings/telecommunications_building_tel_8dfaccf.blend) | Tobin | [9.1/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/63/e7eedc837991/README.md) · official |
