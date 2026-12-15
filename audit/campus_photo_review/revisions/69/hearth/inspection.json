@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "ebb713302aba816d7a15c3652bc8c487eb7e6462798cb34b25f0f7b925838bcd",
+  "version": "5.3.1",
+  "collection": "Asset_house_301841248_fe939c7",
+  "objects": 96,
+  "libraries": 0,
+  "bounds": [
+    [
+      -297.8719,
+      241.5548,
+      0.0
+    ],
+    [
+      -271.1194,
+      270.9189,
+      13.518
+    ]
+  ],
+  "invalid_meshes": 0
+}

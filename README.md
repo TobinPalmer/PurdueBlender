@@ -137,7 +137,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 66 | [The Moosehead Lounge](modular/buildings/massing_the_moosehead_lounge_f81529e.blend) | Rossen | [9.1/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/66/lounge/README.md) · official |
 | 67 | [Hawkins Hall](modular/buildings/hawkins_hall_282335f.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/67/c871299abbc4/README.md) · official |
 | 68 | [University Book Store](modular/buildings/massing_university_book_store_717bf2c.blend) | Rossen | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/68/2a5685b86032/README.md) · official |
-| 69 | [Alpha Xi Delta](modular/buildings/house_301841248_fe939c7.blend) | Tobin | [9.2/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/69/488767b05c63/README.md) · official |
+| 69 | [Alpha Xi Delta](modular/buildings/house_301841248_fe939c7.blend) | Tobin | [9.2/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/69/hearth/README.md) · official |
 | 70 | [Smith Hall](modular/buildings/massing_smith_hall_4c2018f.blend) | Rossen | [8.7/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-70) · official |
 | 71 | [Asian American and Asian Resource and Cultural Center](modular/buildings/asian_american_resource_and_cultural_center.blend) | Tobin | [9.1/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/71/9368ac713d6e/README.md) · official |
 | 72 | [Kappa Sigma](modular/buildings/massing_kappa_sigma_c1b36ec.blend) | Rossen | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/72/b7fee44bed24/README.md) · official |

@@ -4385,8 +4385,261 @@
       "objects": []
     },
     "modular/buildings/house_301841248_fe939c7.blend": {
-      "sha256": "488767b05c63539d4efd411572ef26aa9e118e0782530569a2f715bff65c0f95",
-      "objects": []
+      "sha256": "ebb713302aba816d7a15c3652bc8c487eb7e6462798cb34b25f0f7b925838bcd",
+      "objects": [
+        {
+          "object": "Alpha Xi • L2 wardrobe 01 left",
+          "bounds": [
+            -293.2552,
+            243.1307,
+            4.011,
+            -293.1657,
+            243.5463,
+            5.823
+          ],
+          "id": "axd/l2/wardrobe/1/left",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -293.19266,
+            243.55034,
+            3.974
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        },
+        {
+          "object": "Alpha Xi • L2 wardrobe 01 right",
+          "bounds": [
+            -293.2582,
+            242.7047,
+            4.011,
+            -293.1687,
+            243.1203,
+            5.823
+          ],
+          "id": "axd/l2/wardrobe/1/right",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -293.19876,
+            242.70036,
+            3.974
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Alpha Xi • L2 wardrobe 02 left",
+          "bounds": [
+            -281.158,
+            242.6176,
+            4.011,
+            -281.0685,
+            243.0332,
+            5.823
+          ],
+          "id": "axd/l2/wardrobe/2/left",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -281.13104,
+            242.61351,
+            3.974
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        },
+        {
+          "object": "Alpha Xi • L2 wardrobe 02 right",
+          "bounds": [
+            -281.155,
+            243.0436,
+            4.011,
+            -281.0655,
+            243.4592,
+            5.823
+          ],
+          "id": "axd/l2/wardrobe/2/right",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -281.12494,
+            243.46349,
+            3.974
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Alpha Xi • L2 wardrobe 03 left",
+          "bounds": [
+            -293.2077,
+            249.7305,
+            4.011,
+            -293.1182,
+            250.1461,
+            5.823
+          ],
+          "id": "axd/l2/wardrobe/3/left",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -293.14514,
+            250.15016,
+            3.974
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        },
+        {
+          "object": "Alpha Xi • L2 wardrobe 03 right",
+          "bounds": [
+            -293.2107,
+            249.3045,
+            4.011,
+            -293.1212,
+            249.7201,
+            5.823
+          ],
+          "id": "axd/l2/wardrobe/3/right",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -293.15125,
+            249.30019,
+            3.974
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Alpha Xi • L2 wardrobe 04 left",
+          "bounds": [
+            -284.4215,
+            254.7174,
+            4.011,
+            -284.332,
+            255.133,
+            5.823
+          ],
+          "id": "axd/l2/wardrobe/4/left",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -284.35901,
+            255.13705,
+            3.974
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        },
+        {
+          "object": "Alpha Xi • L2 wardrobe 04 right",
+          "bounds": [
+            -284.4246,
+            254.2914,
+            4.011,
+            -284.3351,
+            254.707,
+            5.823
+          ],
+          "id": "axd/l2/wardrobe/4/right",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -284.36511,
+            254.28708,
+            3.974
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Alpha Xi • L2 wardrobe 05 left",
+          "bounds": [
+            -284.3892,
+            259.2173,
+            4.011,
+            -284.2997,
+            259.6329,
+            5.823
+          ],
+          "id": "axd/l2/wardrobe/5/left",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -284.32663,
+            259.63693,
+            3.974
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        },
+        {
+          "object": "Alpha Xi • L2 wardrobe 05 right",
+          "bounds": [
+            -284.3922,
+            258.7913,
+            4.011,
+            -284.3027,
+            259.2069,
+            5.823
+          ],
+          "id": "axd/l2/wardrobe/5/right",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -284.33273,
+            258.78696,
+            3.974
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        },
+        {
+          "object": "Alpha Xi • L2 wardrobe 06 left",
+          "bounds": [
+            -280.7898,
+            265.9855,
+            4.011,
+            -280.7003,
+            266.4011,
+            5.823
+          ],
+          "id": "axd/l2/wardrobe/6/left",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -280.76285,
+            265.98145,
+            3.974
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        },
+        {
+          "object": "Alpha Xi • L2 wardrobe 06 right",
+          "bounds": [
+            -280.7868,
+            266.4115,
+            4.011,
+            -280.6973,
+            266.8271,
+            5.823
+          ],
+          "id": "axd/l2/wardrobe/6/right",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -280.75674,
+            266.83142,
+            3.974
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        }
+      ]
     },
     "modular/buildings/house_301841253_f0b3be3.blend": {
       "sha256": "0573dbf55286f4b75a7ed03a2574521704efbbfbe921786848f4b973976ccb63",

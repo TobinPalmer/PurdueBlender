@@ -2310,19 +2310,34 @@
   "modular/buildings/house_301841248_fe939c7.blend": {
     "rank": 69,
     "name": "Alpha Xi Delta",
-    "asset_sha256": "488767b05c63539d4efd411572ef26aa9e118e0782530569a2f715bff65c0f95",
+    "asset_sha256": "ebb713302aba816d7a15c3652bc8c487eb7e6462798cb34b25f0f7b925838bcd",
     "exterior": 9.2,
-    "interior": 8.6,
+    "interior": 8.7,
     "status": "official",
-    "finding": "April street views support the timber pattern, front gables, arched entry and change to plain brick at the rear. Some mortar and eave relief remains shallow. The passage from stair to hearth, study room, dining room and kitchen reads clearly. The island, cookware and mixer distinguish the service room but several upper rooms have generic furniture and wall finishes. Street views support the shell. The chapter page establishes identity only. Kitchen fittings and upstairs room assignments still need confirmation from an interior tour.",
+    "finding": "Six upstairs wardrobes now open onto fitted storage. The street-facing Tudor details are well supported, but room assignments and residential finishes remain inferred.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/house_301841248_fe939c7/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301841248_fe939c7/)",
     "views": [
-      "audit/campus_photo_review/revisions/69/488767b05c63/views_1.jpg",
-      "audit/campus_photo_review/revisions/69/488767b05c63/views_2.jpg",
-      "audit/campus_photo_review/revisions/69/488767b05c63/views_3.jpg",
-      "audit/campus_photo_review/revisions/69/488767b05c63/views_4.jpg",
-      "audit/campus_photo_review/revisions/69/488767b05c63/views_5.jpg",
-      "audit/campus_photo_review/revisions/69/488767b05c63/section.jpg"
+      "audit/campus_photo_review/revisions/69/hearth/in_int_f1_chapter_room.jpg",
+      "audit/campus_photo_review/revisions/69/hearth/in_int_f1_dining_hall.jpg",
+      "audit/campus_photo_review/revisions/69/hearth/in_int_f1_formal_parlor.jpg",
+      "audit/campus_photo_review/revisions/69/hearth/in_int_f1_foyer_stair.jpg",
+      "audit/campus_photo_review/revisions/69/hearth/in_int_f1_kitchen.jpg",
+      "audit/campus_photo_review/revisions/69/hearth/in_int_f1_study_library.jpg",
+      "audit/campus_photo_review/revisions/69/hearth/in_int_f2_bathroom.jpg",
+      "audit/campus_photo_review/revisions/69/hearth/in_int_f2_corner_suite.jpg",
+      "audit/campus_photo_review/revisions/69/hearth/in_int_f2_study_lounge.jpg",
+      "audit/campus_photo_review/revisions/69/hearth/in_open.jpg",
+      "audit/campus_photo_review/revisions/69/hearth/in_preparation_island.jpg",
+      "audit/campus_photo_review/revisions/69/hearth/in_wardrobe.jpg",
+      "audit/campus_photo_review/revisions/69/hearth/in_west.jpg",
+      "audit/campus_photo_review/revisions/69/hearth/matched_v1_east_front.jpg",
+      "audit/campus_photo_review/revisions/69/hearth/matched_v2_entry_closeup.jpg",
+      "audit/campus_photo_review/revisions/69/hearth/matched_v3_se_patio_sign.jpg",
+      "audit/campus_photo_review/revisions/69/hearth/matched_v4_south_oblique.jpg",
+      "audit/campus_photo_review/revisions/69/hearth/matched_v5_ne_oblique.jpg",
+      "audit/campus_photo_review/revisions/69/hearth/matched_v7_west_rear.jpg",
+      "audit/campus_photo_review/revisions/69/hearth/roof.jpg",
+      "audit/campus_photo_review/revisions/69/hearth/section.jpg"
     ],
     "references": [
       "audit/house_301841248_fe939c7/second_pass/sources/facade_reference_2008.png",
@@ -2333,9 +2348,11 @@
       "audit/house_301841248_fe939c7/second_pass/sources/sv_2026-04_ne_oblique.jpg",
       "audit/house_301841248_fe939c7/second_pass/sources/sv_2026-04_sw_west_rear.jpg",
       "audit/house_301841248_fe939c7/second_pass/sources/sv_2026-04_west_rear_zoom.jpg",
-      "https://purdue.alphaxidelta.org/about"
+      "https://purdue.alphaxidelta.org/about",
+      "https://www.purduepanhellenic.com/cost/alpha-xi-delta",
+      "https://www.alphaxidelta.org/collegians/chapter-housing/"
     ],
-    "report": "audit/campus_photo_review/revisions/69/488767b05c63/README.md"
+    "report": "audit/campus_photo_review/revisions/69/hearth/README.md"
   },
   "modular/buildings/massing_smith_hall_4c2018f.blend": {
     "rank": 70,
