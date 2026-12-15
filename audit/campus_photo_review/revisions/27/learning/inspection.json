@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "2d42854d9728eb1edf9961e6836e29f012090589cc980001d0ef6873a89dfd99",
+  "version": "5.3.1",
+  "collection": "Asset_grissom_hall_01fd0e0",
+  "objects": 135,
+  "libraries": 0,
+  "bounds": [
+    [
+      212.7836,
+      -140.3412,
+      -0.07
+    ],
+    [
+      258.3257,
+      -74.4298,
+      20.6
+    ]
+  ],
+  "invalid_meshes": 0
+}

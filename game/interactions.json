@@ -4167,8 +4167,47 @@
       "objects": []
     },
     "modular/buildings/grissom_hall_01fd0e0.blend": {
-      "sha256": "c5bcf2172ec6bb6bf35a141b2d6eefade941f7a903bd94c72ebb8e91c40f9cf4",
-      "objects": []
+      "sha256": "2d42854d9728eb1edf9961e6836e29f012090589cc980001d0ef6873a89dfd99",
+      "objects": [
+        {
+          "object": "GRIS IE student wall",
+          "bounds": [
+            218.718,
+            -126.6685,
+            0.107,
+            230.9977,
+            -126.5063,
+            3.08
+          ],
+          "id": "grissom_hall_01fd0e0/student-wall",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            224.85803,
+            -126.60294,
+            0.19
+          ]
+        },
+        {
+          "object": "GRIS Tompkins entrance",
+          "bounds": [
+            240.8524,
+            -123.1829,
+            0.19,
+            246.8721,
+            -123.1146,
+            3.0
+          ],
+          "id": "grissom_hall_01fd0e0/tompkins",
+          "role": "artwork",
+          "action": "inspect",
+          "pivot": [
+            243.8622,
+            -123.14676,
+            0.19
+          ]
+        }
+      ]
     },
     "modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend": {
       "sha256": "aa9c0a4112166f6e75c1d33958633e16d22e619cbb1dd2b09b6dc7864386efa2",
