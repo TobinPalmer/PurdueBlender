@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "d561aa8e0c6499f9dff59767e8643abe79fea9e4def3853e4eb46614b7fa2eed",
+  "version": "5.3.1",
+  "collection": "Asset_lyles_porter_hall",
+  "objects": 93,
+  "libraries": 0,
+  "bounds": [
+    [
+      -45.701,
+      -35.3555,
+      0.0
+    ],
+    [
+      46.2656,
+      34.8273,
+      16.45
+    ]
+  ],
+  "invalid_meshes": 0
+}
