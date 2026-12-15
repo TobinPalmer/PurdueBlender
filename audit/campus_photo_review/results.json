@@ -681,17 +681,15 @@
   "modular/buildings/lawson_hall.blend": {
     "rank": 26,
     "name": "Lawson Hall",
-    "asset_sha256": "6eab77face3234afb08e1276851b64efac65d73032a40f41a4f991b1ce1b4b51",
+    "asset_sha256": "64dee9c336e7b119dc54eedf08992590e597c9d4e25b647c7e60d20dec222342",
     "exterior": 9.1,
-    "interior": 9.0,
+    "interior": 9.1,
     "status": "official",
-    "finding": "The bowed curtain wall, entrance arch and projecting bay correspond to the construction and finished photographs. Detached the previous reference collection from the active scene. The saved building now spans 48 meters east to west without the distant reference geometry. The lobby view now resolves the blue-lit oculus and segmented steel artwork together. The commons has pendant fittings, a two-flight stair, glazed gallery and study seating. A lecture room and upper conference suite were checked as well. The lit ring is an approximation of the photographed blue and green lighting states. The suspended fixtures, lounge density and furniture finishes are less certain.",
+    "finding": "The east glazing, projecting bay, arched south entry and plainer west and north elevations retain their earlier forms on the clean reopen. Rear recesses and panel joints are less certain than the entrance. The 1142 photograph shows a long dark board with a pale header, visible clips and a lower rail. The close and rear views now resolve this assembly, including chalk and erasers. The two lobby screens are distinct directory targets. Checked the suspended oculus, stair, gallery and conference table from separate viewpoints. The kiosk graphics are illustrative. The two screens have separate directory IDs and the board is an inspectable surface. Classroom windows, equipment, chair profiles and some office partitions are simplified.",
     "previous": "[9.1/10 ext · 9.17/10 int (solo)](audit/grade9/26.md) · [Earlier review](audit/lawson_hall/second_pass/review_r05/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/26/6eab77face32/views_1.jpg",
-      "audit/campus_photo_review/revisions/26/6eab77face32/views_2.jpg",
-      "audit/campus_photo_review/revisions/26/6eab77face32/views_3.jpg",
-      "audit/campus_photo_review/revisions/26/6eab77face32/section.jpg"
+      "audit/campus_photo_review/revisions/26/64dee9c336e7/views.jpg",
+      "audit/campus_photo_review/revisions/26/64dee9c336e7/section.jpg"
     ],
     "references": [
       "audit/lawson_hall/second_pass/sources/cs_2006_movie_south_frontal.jpg",
@@ -701,9 +699,10 @@
       "audit/lawson_hall/second_pass/sources/flickr_tim1522_49472634441_b.jpg",
       "audit/lawson_hall/second_pass/sources/flickr_wenyuzhang_23053681713_wnw_2015.jpg",
       "audit/lawson_hall/second_pass/sources/int_kurz_lobby_oculus_port_cafe_gibraltar.jpg",
-      "audit/lawson_hall/second_pass/sources/purdue_science_2024_entrance.jpg"
+      "audit/lawson_hall/second_pass/sources/purdue_science_2024_entrance.jpg",
+      "audit/lawson_hall/second_pass/sources/int_room_1142_lecture_hall_gibraltar.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/26/6eab77face32/README.md"
+    "report": "audit/campus_photo_review/revisions/26/64dee9c336e7/README.md"
   },
   "modular/buildings/grissom_hall_01fd0e0.blend": {
     "rank": 27,

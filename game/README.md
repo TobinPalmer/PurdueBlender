@@ -45,3 +45,7 @@ The 130 `sit` targets follow [Purdue’s BRNG 2280 chart](https://www.purdue.edu
 ```sh
 blender -b --factory-startup --disable-autoexec modular/buildings/beering_hall.blend --python-exit-code 1 -P scripts/game/check_seats.py
 ```
+
+## Lawson Hall directories
+
+The two Kurz lobby screens have the `directory` action. Use the tagged display bounds to open a campus map. The screen graphics are placeholders for an in-game UI.

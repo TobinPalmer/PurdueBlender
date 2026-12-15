@@ -152797,9 +152797,12 @@
         "LWSN_R8_Floor_2_GIS_Outline_Slab",
         "LWSN_R8_Floor_2_Plan_Derived_Partitions",
         "LWSN_R8_Floor_3_GIS_Outline_Slab",
-        "LWSN_R8_Floor_3_Plan_Derived_Partitions"
+        "LWSN_R8_Floor_3_Plan_Derived_Partitions",
+        "LWSN_1142_Board_Fittings",
+        "LWSN_Kiosk_Lines_1",
+        "LWSN_Kiosk_Lines_2"
       ],
-      "object_count": 584,
+      "object_count": 587,
       "bounds_world_m": [
         [
           -310.0,

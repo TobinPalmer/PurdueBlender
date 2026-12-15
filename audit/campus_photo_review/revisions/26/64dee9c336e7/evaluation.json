@@ -1,0 +1,41 @@
+{
+  "outside": [
+    2.75,
+    2.35,
+    1.85,
+    1.25,
+    0.9
+  ],
+  "inside": [
+    2.75,
+    2.35,
+    1.8,
+    1.3,
+    0.9
+  ],
+  "exterior": 9.1,
+  "interior": 9.1,
+  "limits": "The kiosk graphics are illustrative. The two screens have separate directory IDs and the board is an inspectable surface. Classroom windows, equipment, chair profiles and some office partitions are simplified.",
+  "photos": [
+    [
+      "Gibraltar · lecture room 1142",
+      "audit/lawson_hall/second_pass/sources/int_room_1142_lecture_hall_gibraltar.jpg"
+    ],
+    [
+      "Purdue · Kurz lobby spine",
+      "audit/lawson_hall/second_pass/sources/int_kurz_lobby_spine_purdue_2006.jpg"
+    ]
+  ],
+  "new_objects": [
+    "LWSN_1142_Board_Fittings",
+    "LWSN_Kiosk_Lines_1",
+    "LWSN_Kiosk_Lines_2"
+  ],
+  "asset_sha256": "64dee9c336e7b119dc54eedf08992590e597c9d4e25b647c7e60d20dec222342",
+  "previous_sha256": "6eab77face3234afb08e1276851b64efac65d73032a40f41a4f991b1ce1b4b51",
+  "previous_report": "audit/campus_photo_review/revisions/26/6eab77face32/README.md",
+  "author": "Codex (solo)",
+  "date": "2026-12-14",
+  "capture_dates": "Unknown unless indicated by the publisher",
+  "status": "official"
+}

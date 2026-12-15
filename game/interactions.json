@@ -4212,8 +4212,51 @@
       "objects": []
     },
     "modular/buildings/lawson_hall.blend": {
-      "sha256": "6eab77face3234afb08e1276851b64efac65d73032a40f41a4f991b1ce1b4b51",
+      "sha256": "64dee9c336e7b119dc54eedf08992590e597c9d4e25b647c7e60d20dec222342",
       "objects": [
+        {
+          "object": "LWSN_Kiosk_Lines_1",
+          "bounds": [
+            5.56,
+            -39.449,
+            2.1885,
+            5.835,
+            -39.446,
+            2.5495
+          ],
+          "candidate": "information"
+        },
+        {
+          "object": "LWSN_Kiosk_Lines_2",
+          "bounds": [
+            6.3405,
+            -39.449,
+            2.1885,
+            6.6155,
+            -39.446,
+            2.5495
+          ],
+          "candidate": "information"
+        },
+        {
+          "object": "LWSN_R04_blackboard",
+          "bounds": [
+            4.015,
+            -0.299,
+            1.52,
+            11.265,
+            -0.281,
+            2.82
+          ],
+          "id": "lawson_hall/1142/board",
+          "role": "chalkboard",
+          "action": "inspect",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
         {
           "object": "LWSN_R3_Plan_Door_Leaf_1",
           "bounds": [
@@ -4369,6 +4412,44 @@
             2.36
           ],
           "candidate": "information"
+        },
+        {
+          "object": "LWSN_R5_Kurz_Lobby_Touchscreen_Display_1",
+          "bounds": [
+            5.5365,
+            -39.4459,
+            2.12,
+            5.8585,
+            -39.4341,
+            2.58
+          ],
+          "id": "lawson_hall/lobby/kiosk_1",
+          "role": "kiosk",
+          "action": "directory",
+          "pivot": [
+            3.45,
+            -39.38,
+            2.35
+          ]
+        },
+        {
+          "object": "LWSN_R5_Kurz_Lobby_Touchscreen_Display_2",
+          "bounds": [
+            6.3171,
+            -39.4459,
+            2.12,
+            6.639,
+            -39.4341,
+            2.58
+          ],
+          "id": "lawson_hall/lobby/kiosk_2",
+          "role": "kiosk",
+          "action": "directory",
+          "pivot": [
+            4.25,
+            -39.38,
+            2.35
+          ]
         },
         {
           "object": "LWSN_R5_Kurz_Lobby_Touchscreen_Kiosk_1",
