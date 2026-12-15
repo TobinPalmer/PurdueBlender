@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "1f1286257dbb7ec21bfd29d132b5390704026be51545a823bb59976b2077e7fa",
+  "version": "5.3.1",
+  "collection": "Asset_harrison_street_parking_garage_823c7d2",
+  "objects": 314,
+  "libraries": 0,
+  "bounds": [
+    [
+      -362.6983,
+      -749.2853,
+      -3.54
+    ],
+    [
+      -303.1536,
+      -662.6541,
+      19.87
+    ]
+  ],
+  "invalid_meshes": 0
+}

@@ -5189,21 +5189,36 @@
   "modular/buildings/harrison_street_parking_garage_823c7d2.blend": {
     "rank": 147,
     "name": "Harrison Street Parking Garage",
-    "asset_sha256": "2570c5ad5575fb0e494eb830c78c74b0b0ab05df5b50b578c6b314f7567385db",
-    "exterior": 8.9,
-    "interior": 8.5,
+    "asset_sha256": "1f1286257dbb7ec21bfd29d132b5390704026be51545a823bb59976b2077e7fa",
+    "exterior": 9.0,
+    "interior": 8.9,
     "status": "official",
-    "finding": "Screened decks and corner stair match. Striping and pillar bands are present with modest wayfinding detail.",
+    "finding": "Clinic Drive pier details, suspended Park and Exit panels and numbered columns now match the photo set. Ramp joints are continuous, but individual sign locations and deck finishes remain approximate.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/harrison_street_parking_garage_823c7d2/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/harrison_street_parking_garage_823c7d2/)",
     "views": [
-      "audit/campus_photo_review/views/147.jpg"
+      "audit/campus_photo_review/revisions/147/wayfinding/aerial.jpg",
+      "audit/campus_photo_review/revisions/147/wayfinding/corner.jpg",
+      "audit/campus_photo_review/revisions/147/wayfinding/in_basement.jpg",
+      "audit/campus_photo_review/revisions/147/wayfinding/in_east.jpg",
+      "audit/campus_photo_review/revisions/147/wayfinding/in_ground.jpg",
+      "audit/campus_photo_review/revisions/147/wayfinding/in_park.jpg",
+      "audit/campus_photo_review/revisions/147/wayfinding/in_ramp.jpg",
+      "audit/campus_photo_review/revisions/147/wayfinding/in_roof.jpg",
+      "audit/campus_photo_review/revisions/147/wayfinding/in_two.jpg",
+      "audit/campus_photo_review/revisions/147/wayfinding/jamb.jpg",
+      "audit/campus_photo_review/revisions/147/wayfinding/portal.jpg",
+      "audit/campus_photo_review/revisions/147/wayfinding/section.jpg",
+      "audit/campus_photo_review/revisions/147/wayfinding/south.jpg"
     ],
     "references": [
       "audit/harrison_street_parking_garage_823c7d2/second_pass/sources/sv_01_south_harrison_center.jpg",
       "audit/harrison_street_parking_garage_823c7d2/second_pass/sources/sv_02_sw_corner_harrison_clinic.jpg",
       "audit/harrison_street_parking_garage_823c7d2/second_pass/sources/sv_07_north_clinic_center.jpg",
-      "audit/harrison_street_parking_garage_823c7d2/second_pass/sources/sv_08_ne_clinic_east_drive.jpg"
-    ]
+      "audit/harrison_street_parking_garage_823c7d2/second_pass/sources/sv_08_ne_clinic_east_drive.jpg",
+      "https://static1.squarespace.com/static/627ff551173a307442a0426d/t/67115d0cff70274b5e5c0ec0/1740494954964/Vault%2B-%2BPURDUE.pdf#page=11",
+      "https://wginc.com/projects/purdue-university-harrison-street?hsLang=en"
+    ],
+    "report": "audit/campus_photo_review/revisions/147/wayfinding/README.md"
   },
   "modular/buildings/national_soil_erosion_laboratory.blend": {
     "rank": 148,
