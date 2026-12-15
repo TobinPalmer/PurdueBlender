@@ -1662,19 +1662,34 @@
   "modular/buildings/delta_tau_delta_e06b0b5.blend": {
     "rank": 51,
     "name": "Delta Tau Delta",
-    "asset_sha256": "d2e1fc0556dde867245ddbd3e0c47c04b844ef611613557bd1b1f2d4515f7a36",
+    "asset_sha256": "1b585426f5295a0c7e03d1f86936646571a3a63081a1663836598fa9550dd716",
     "exterior": 9.1,
-    "interior": 8.7,
+    "interior": 8.9,
     "status": "official",
-    "finding": "The snow photograph supports the pitched roof, patterned brickwork and recessed stone entrance. The oblique and rear renders show the full wing and chimney arrangement against the aerial footprint. Tree cover limits the comparison of individual side windows. The west windows now have paired drapes, the stone mantel has carved bands and the library has dark paneling and a radio cabinet. The 1929 account describes dining below the hall and a library corner fireplace. Those details differ from the modeled main-floor dining room and study. The archive describes the original interior. The colors and furniture positions are interpretations. A modern plan or photographs are needed to reconcile the floor levels and fireplace location.",
+    "finding": "The north bookcase now clears the library passage and a corner hearth matches the historical account. Lower hall and dining placement remain unresolved.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r07)](audit/delta_tau_delta_e06b0b5/second_pass/review_r07/result.json)** · [Gallery](finished_buildings/delta_tau_delta_e06b0b5/)",
     "views": [
-      "audit/campus_photo_review/revisions/51/d2e1fc0556dd/views_1.jpg",
-      "audit/campus_photo_review/revisions/51/d2e1fc0556dd/views_2.jpg",
-      "audit/campus_photo_review/revisions/51/d2e1fc0556dd/views_3.jpg",
-      "audit/campus_photo_review/revisions/51/d2e1fc0556dd/views_4.jpg",
-      "audit/campus_photo_review/revisions/51/d2e1fc0556dd/views_5.jpg",
-      "audit/campus_photo_review/revisions/51/d2e1fc0556dd/section.jpg"
+      "audit/campus_photo_review/revisions/51/library/detail_entry_arch.jpg",
+      "audit/campus_photo_review/revisions/51/library/in_corner.jpg",
+      "audit/campus_photo_review/revisions/51/library/in_int_f1_chapter_room.jpg",
+      "audit/campus_photo_review/revisions/51/library/in_int_f1_dining_hall.jpg",
+      "audit/campus_photo_review/revisions/51/library/in_int_f1_entry_foyer.jpg",
+      "audit/campus_photo_review/revisions/51/library/in_int_f1_great_room.jpg",
+      "audit/campus_photo_review/revisions/51/library/in_int_f1_kitchen.jpg",
+      "audit/campus_photo_review/revisions/51/library/in_int_f1_library.jpg",
+      "audit/campus_photo_review/revisions/51/library/in_int_f1_rec_room.jpg",
+      "audit/campus_photo_review/revisions/51/library/in_int_f2_bathroom.jpg",
+      "audit/campus_photo_review/revisions/51/library/in_int_f2_corner_suite.jpg",
+      "audit/campus_photo_review/revisions/51/library/in_int_f3_attic_dorm.jpg",
+      "audit/campus_photo_review/revisions/51/library/in_library_paneling.jpg",
+      "audit/campus_photo_review/revisions/51/library/in_reading.jpg",
+      "audit/campus_photo_review/revisions/51/library/in_terrace_windows.jpg",
+      "audit/campus_photo_review/revisions/51/library/matched_east_alley.jpg",
+      "audit/campus_photo_review/revisions/51/library/matched_nw_snowy.jpg",
+      "audit/campus_photo_review/revisions/51/library/matched_roof_oblique.jpg",
+      "audit/campus_photo_review/revisions/51/library/matched_sw_1970.jpg",
+      "audit/campus_photo_review/revisions/51/library/matched_west_1961.jpg",
+      "audit/campus_photo_review/revisions/51/library/section.jpg"
     ],
     "references": [
       "audit/delta_tau_delta_e06b0b5/second_pass/sources/delta_tau_delta_profile_image_2026-10-26.jpg",
@@ -1684,7 +1699,7 @@
       "research/second_pass/buildings/delta_tau_delta_e06b0b5/sources/delta_tau_delta_profile_image_2026-10-26.jpg",
       "https://www.deltataudeltaarchive.com/wp-content/uploads/2011/11/1929-NOV_VOL-53_NO-1.pdf#page=51"
     ],
-    "report": "audit/campus_photo_review/revisions/51/d2e1fc0556dd/README.md"
+    "report": "audit/campus_photo_review/revisions/51/library/README.md"
   },
   "modular/buildings/massing_university_church_84b2a1b.blend": {
     "rank": 52,

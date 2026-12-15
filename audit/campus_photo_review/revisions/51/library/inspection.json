@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "1b585426f5295a0c7e03d1f86936646571a3a63081a1663836598fa9550dd716",
+  "version": "5.3.1",
+  "collection": "Asset_delta_tau_delta_e06b0b5",
+  "objects": 93,
+  "libraries": 0,
+  "bounds": [
+    [
+      312.665,
+      61.06,
+      0.0
+    ],
+    [
+      336.2,
+      104.22,
+      17.39
+    ]
+  ],
+  "invalid_meshes": 0
+}
