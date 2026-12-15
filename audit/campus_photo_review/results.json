@@ -4716,21 +4716,37 @@
   "modular/buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend": {
     "rank": 134,
     "name": "Martin C. Jischke Hall of Biomedical Engineering",
-    "asset_sha256": "e782763fa17583c5b4d9c9cd6da3b577ea52946828e8bcc6ec58b30561b596f0",
+    "asset_sha256": "c841747e8c10b0f4851d9ea246599f12b469afe4724d155dabc7ff82194a584f",
     "exterior": 9.2,
-    "interior": 8.8,
+    "interior": 9.0,
     "status": "official",
-    "finding": "Glazed corner and bright foyer are close. Laboratory furnishings need the same detail as the lecture room.",
+    "finding": "Maple casework, aligned displays and shelf lighting bring both Innovation Wing floors closer to the photographs. Shelves remain sparse and the paired floors repeat.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/)",
     "views": [
-      "finished_buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/"
+      "audit/campus_photo_review/revisions/134/atrium/aerial.jpg",
+      "audit/campus_photo_review/revisions/134/atrium/entry.jpg",
+      "audit/campus_photo_review/revisions/134/atrium/in_auditorium.jpg",
+      "audit/campus_photo_review/revisions/134/atrium/in_bench.jpg",
+      "audit/campus_photo_review/revisions/134/atrium/in_board.jpg",
+      "audit/campus_photo_review/revisions/134/atrium/in_corner.jpg",
+      "audit/campus_photo_review/revisions/134/atrium/in_lab.jpg",
+      "audit/campus_photo_review/revisions/134/atrium/in_stair.jpg",
+      "audit/campus_photo_review/revisions/134/atrium/in_upper.jpg",
+      "audit/campus_photo_review/revisions/134/atrium/in_workstation.jpg",
+      "audit/campus_photo_review/revisions/134/atrium/in_writeup.jpg",
+      "audit/campus_photo_review/revisions/134/atrium/section.jpg",
+      "audit/campus_photo_review/revisions/134/atrium/south.jpg",
+      "audit/campus_photo_review/revisions/134/atrium/west.jpg"
     ],
     "references": [
       "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/sources/bsa_n30_se_entrance_dusk_closeup.jpg",
       "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/sources/bsa_n23_int.jpg",
       "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/sources/edusnap_04_se_vestibule_glazing_context.jpg",
-      "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/sources/edusnap_00_int_wet_lab.jpg"
-    ]
+      "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/sources/edusnap_00_int_wet_lab.jpg",
+      "https://educationsnapshots.com/projects/13508/purdue-university-martin-c-jischke-hall-innovation-wing/",
+      "https://engineering.purdue.edu/BME/about-us/facilities/innovation-wing"
+    ],
+    "report": "audit/campus_photo_review/revisions/134/atrium/README.md"
   },
   "modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend": {
     "rank": 135,

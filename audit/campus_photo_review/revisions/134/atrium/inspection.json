@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "c841747e8c10b0f4851d9ea246599f12b469afe4724d155dabc7ff82194a584f",
+  "version": "5.3.1",
+  "collection": "Asset_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
+  "objects": 62,
+  "libraries": 0,
+  "bounds": [
+    [
+      -657.4152,
+      -610.4069,
+      -0.1978
+    ],
+    [
+      -569.9952,
+      -549.9681,
+      19.95
+    ]
+  ],
+  "invalid_meshes": 0
+}
