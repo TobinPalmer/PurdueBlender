@@ -105,17 +105,15 @@
   "modular/buildings/university_hall.blend": {
     "rank": 5,
     "name": "University Hall",
-    "asset_sha256": "043e0574fa286ab47ca20801b04cf5eeae65004dea7ddc7461e9e84ef6b7a8b1",
+    "asset_sha256": "ad41554a5e97f65251de8139f0dc0d9df1e8377a462cb47c247774ae778e0577",
     "exterior": 9.3,
-    "interior": 9.0,
+    "interior": 9.1,
     "status": "official",
-    "finding": "Opposite corners and roof confirm the dormers, stair projections, slate pitches and central tower. The front and rear silhouettes agree closely with the exterior set. The commons reference shows a framed display set among timber shelves. Fitted a recessed campus graphic and brass shelf edges to the existing grid. The gallery, oval metal railing, glazed seminar room and teal classroom were checked separately on reopen. The graphic is illustrative. Portrait likenesses, classroom equipment and movable furniture are less certain than the fixed architectural details.",
+    "finding": "The opposing approaches and four elevations preserve the brick bays, arched windows, raised entries and stair projections. The roof view confirms the dormers and central tower above the slate slopes. No shell geometry changed. The overhead grid now distinguishes recessed warm wood panels from the deeper stained beams and charcoal display wall, visible along the gallery. Classroom 162 shows the roller housing and edged screen above a fitted whiteboard tray. The reception, glazed seminar entrance and stair remain readable on reopen. The Purdue image is a design reference. Timber colors, the AV controls and marker trays are inferred. The eight control panels are individually inspectable props. The screen does not move. The central graphic remains illustrative.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r06)](audit/university_hall/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/university_hall/)",
     "views": [
-      "audit/campus_photo_review/revisions/5/043e0574fa28/views_1.jpg",
-      "audit/campus_photo_review/revisions/5/043e0574fa28/views_2.jpg",
-      "audit/campus_photo_review/revisions/5/043e0574fa28/views_3.jpg",
-      "audit/campus_photo_review/revisions/5/043e0574fa28/section.jpg"
+      "audit/campus_photo_review/revisions/5/ad41554a5e97/views.jpg",
+      "audit/campus_photo_review/revisions/5/ad41554a5e97/section.jpg"
     ],
     "references": [
       "research/second_pass/buildings/university_hall/sources/contractor_exterior.jpg",
@@ -126,9 +124,10 @@
       "audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v16.jpg",
       "research/second_pass/buildings/university_hall/sources/msktd_2.jpg",
       "research/second_pass/buildings/university_hall/sources/streetview_east_frontal_2019.png",
-      "research/second_pass/buildings/university_hall/sources/streetview_southeast_2019.png"
+      "research/second_pass/buildings/university_hall/sources/streetview_southeast_2019.png",
+      "https://stories.purdue.edu/app/uploads/2025/06/Purdue-UniversityHall-StudentCommons.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/5/043e0574fa28/README.md"
+    "report": "audit/campus_photo_review/revisions/5/ad41554a5e97/README.md"
   },
   "modular/buildings/hovde_hall.blend": {
     "rank": 6,

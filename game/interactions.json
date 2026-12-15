@@ -3425,8 +3425,161 @@
       "objects": []
     },
     "modular/buildings/university_hall.blend": {
-      "sha256": "043e0574fa286ab47ca20801b04cf5eeae65004dea7ddc7461e9e84ef6b7a8b1",
-      "objects": []
+      "sha256": "ad41554a5e97f65251de8139f0dc0d9df1e8377a462cb47c247774ae778e0577",
+      "objects": [
+        {
+          "object": "UNIV_AV_Panel_01",
+          "bounds": [
+            -10.789,
+            12.6357,
+            3.985,
+            -10.5721,
+            12.7102,
+            4.131
+          ],
+          "id": "university_hall/av/01",
+          "role": "control_panel",
+          "action": "inspect",
+          "pivot": [
+            -10.67976,
+            12.62579,
+            4.058
+          ]
+        },
+        {
+          "object": "UNIV_AV_Panel_02",
+          "bounds": [
+            -10.789,
+            12.6357,
+            8.155,
+            -10.5721,
+            12.7102,
+            8.301
+          ],
+          "id": "university_hall/av/02",
+          "role": "control_panel",
+          "action": "inspect",
+          "pivot": [
+            -10.67976,
+            12.62579,
+            8.228
+          ]
+        },
+        {
+          "object": "UNIV_AV_Panel_03",
+          "bounds": [
+            -14.0861,
+            -12.1179,
+            3.985,
+            -13.8691,
+            -12.0434,
+            4.131
+          ],
+          "id": "university_hall/av/03",
+          "role": "control_panel",
+          "action": "inspect",
+          "pivot": [
+            -13.97839,
+            -12.03344,
+            4.058
+          ]
+        },
+        {
+          "object": "UNIV_AV_Panel_04",
+          "bounds": [
+            -14.0861,
+            -12.1179,
+            8.155,
+            -13.8691,
+            -12.0434,
+            8.301
+          ],
+          "id": "university_hall/av/04",
+          "role": "control_panel",
+          "action": "inspect",
+          "pivot": [
+            -13.97839,
+            -12.03344,
+            8.228
+          ]
+        },
+        {
+          "object": "UNIV_AV_Panel_05",
+          "bounds": [
+            -1.1909,
+            12.8234,
+            3.985,
+            -0.9739,
+            12.8979,
+            4.131
+          ],
+          "id": "university_hall/av/05",
+          "role": "control_panel",
+          "action": "inspect",
+          "pivot": [
+            -1.08161,
+            12.81344,
+            4.058
+          ]
+        },
+        {
+          "object": "UNIV_AV_Panel_06",
+          "bounds": [
+            -1.1909,
+            12.8234,
+            8.155,
+            -0.9739,
+            12.8979,
+            8.301
+          ],
+          "id": "university_hall/av/06",
+          "role": "control_panel",
+          "action": "inspect",
+          "pivot": [
+            -1.08161,
+            12.81344,
+            8.228
+          ]
+        },
+        {
+          "object": "UNIV_AV_Panel_07",
+          "bounds": [
+            -4.4879,
+            -11.9302,
+            3.985,
+            -4.271,
+            -11.8557,
+            4.131
+          ],
+          "id": "university_hall/av/07",
+          "role": "control_panel",
+          "action": "inspect",
+          "pivot": [
+            -4.38024,
+            -11.84579,
+            4.058
+          ]
+        },
+        {
+          "object": "UNIV_AV_Panel_08",
+          "bounds": [
+            -4.4879,
+            -11.9302,
+            8.155,
+            -4.271,
+            -11.8557,
+            8.301
+          ],
+          "id": "university_hall/av/08",
+          "role": "control_panel",
+          "action": "inspect",
+          "pivot": [
+            -4.38024,
+            -11.84579,
+            8.228
+          ]
+        }
+      ]
     },
     "modular/buildings/university_lutheran_church_20903f1.blend": {
       "sha256": "1d20bba4e6b9932a30b6e62ca26cb4296e27e3c23fa8c72b9bcf3a758191f19b",

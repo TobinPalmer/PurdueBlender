@@ -149304,9 +149304,18 @@
         "UH_Light_SouthStair_Mid",
         "UH_Light_SouthStair_Low",
         "UH_Light_NorthStair_Mid",
-        "UH_Light_NorthStair_Low"
+        "UH_Light_NorthStair_Low",
+        "UNIV_TeachingWall_Fittings",
+        "UNIV_AV_Panel_01",
+        "UNIV_AV_Panel_02",
+        "UNIV_AV_Panel_03",
+        "UNIV_AV_Panel_04",
+        "UNIV_AV_Panel_05",
+        "UNIV_AV_Panel_06",
+        "UNIV_AV_Panel_07",
+        "UNIV_AV_Panel_08"
       ],
-      "object_count": 95,
+      "object_count": 104,
       "bounds_world_m": [
         [
           -138.62038040161133,
@@ -149372,7 +149381,7 @@
       "local_coordinates": true,
       "independent_grade_file": "../audit/university_hall_refine/independent_grade_r7.md",
       "evidence_file": "../audit/university_hall_refine/independent_reopen_r7.json",
-      "asset_sha256": "7ed748bb216108115986f276cb5558a445559be75245be95639158221d8538c1"
+      "asset_sha256": "ad41554a5e97f65251de8139f0dc0d9df1e8377a462cb47c247774ae778e0577"
     },
     {
       "id": "walc",
