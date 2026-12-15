@@ -5043,21 +5043,36 @@
   "modular/buildings/creighton_hall_of_animal_sciences_crtn_a88d450.blend": {
     "rank": 143,
     "name": "Creighton Hall of Animal Sciences",
-    "asset_sha256": "f3b9237f311b4423b131944480a6da17e97f656cb8ca64c4f4fb1b9ec55489e0",
+    "asset_sha256": "3620b59dac1a96d96b2fd83de3740e69423a88c434685c574ff3546125944cf0",
     "exterior": 9.0,
-    "interior": 8.5,
+    "interior": 8.9,
     "status": "official",
-    "finding": "Glass wall and linear wings agree. Display and teaching spaces have restrained detail beyond the main counters.",
+    "finding": "A connected glass stair, intermediate landing and green swivel lounge follow BSA’s atrium photographs. Elevator finishes and furnished teaching areas still lack variation.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/creighton_hall_of_animal_sciences_crtn_a88d450/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/creighton_hall_of_animal_sciences_crtn_a88d450/)",
     "views": [
-      "audit/campus_photo_review/views/143.jpg"
+      "audit/campus_photo_review/revisions/143/display/aerial.jpg",
+      "audit/campus_photo_review/revisions/143/display/east.jpg",
+      "audit/campus_photo_review/revisions/143/display/in_auditorium.jpg",
+      "audit/campus_photo_review/revisions/143/display/in_classroom.jpg",
+      "audit/campus_photo_review/revisions/143/display/in_landing.jpg",
+      "audit/campus_photo_review/revisions/143/display/in_lobby.jpg",
+      "audit/campus_photo_review/revisions/143/display/in_lounge.jpg",
+      "audit/campus_photo_review/revisions/143/display/in_overlook.jpg",
+      "audit/campus_photo_review/revisions/143/display/in_stair.jpg",
+      "audit/campus_photo_review/revisions/143/display/northwest.jpg",
+      "audit/campus_photo_review/revisions/143/display/section.jpg",
+      "audit/campus_photo_review/revisions/143/display/sign.jpg"
     ],
     "references": [
       "audit/creighton_hall_of_animal_sciences_crtn_a88d450/second_pass/sources/sv_01_east_russell_main_entry.jpg",
       "audit/creighton_hall_of_animal_sciences_crtn_a88d450/second_pass/sources/official_01.jpg",
       "audit/creighton_hall_of_animal_sciences_crtn_a88d450/second_pass/sources/sv_04_north_harrison_west_2022.jpg",
-      "audit/creighton_hall_of_animal_sciences_crtn_a88d450/second_pass/sources/sv_07_west_ahlers_entry.jpg"
-    ]
+      "audit/creighton_hall_of_animal_sciences_crtn_a88d450/second_pass/sources/sv_07_west_ahlers_entry.jpg",
+      "https://www.bsadesign.com/project/agricultural-and-research-facility/",
+      "https://www.bsadesign.com/wp-content/uploads/2024/01/03590116_00A_N36_websitefull.jpg",
+      "https://www.bsadesign.com/wp-content/uploads/2022/12/03590116_00A_N34_large-scaled.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/143/display/README.md"
   },
   "modular/buildings/wood_street_garage_pgw_2fa056e.blend": {
     "rank": 144,

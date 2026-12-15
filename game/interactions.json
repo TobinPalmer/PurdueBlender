@@ -6296,8 +6296,85 @@
       "objects": []
     },
     "modular/buildings/creighton_hall_of_animal_sciences_crtn_a88d450.blend": {
-      "sha256": "f3b9237f311b4423b131944480a6da17e97f656cb8ca64c4f4fb1b9ec55489e0",
-      "objects": []
+      "sha256": "3620b59dac1a96d96b2fd83de3740e69423a88c434685c574ff3546125944cf0",
+      "objects": [
+        {
+          "object": "CRTN swivel-1",
+          "bounds": [
+            -423.2083,
+            -661.3325,
+            0.032,
+            -422.258,
+            -660.3851,
+            1.037
+          ],
+          "id": "crtn/atrium/swivel-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -422.7655,
+            -660.89008,
+            0.469
+          ]
+        },
+        {
+          "object": "CRTN swivel-2",
+          "bounds": [
+            -424.8541,
+            -661.306,
+            0.032,
+            -423.9068,
+            -660.3558,
+            1.037
+          ],
+          "id": "crtn/atrium/swivel-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -424.34918,
+            -660.86328,
+            0.469
+          ]
+        },
+        {
+          "object": "CRTN swivel-3",
+          "bounds": [
+            -424.8835,
+            -662.9519,
+            0.032,
+            -423.9332,
+            -662.0046,
+            1.037
+          ],
+          "id": "crtn/atrium/swivel-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -424.37598,
+            -662.44696,
+            0.469
+          ]
+        },
+        {
+          "object": "CRTN swivel-4",
+          "bounds": [
+            -423.2346,
+            -662.9813,
+            0.032,
+            -422.2873,
+            -662.031,
+            1.037
+          ],
+          "id": "crtn/atrium/swivel-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            -422.79227,
+            -662.47375,
+            0.469
+          ]
+        }
+      ]
     },
     "modular/buildings/dauch_alumni_center.blend": {
       "sha256": "8cecb4734283cf5ba94615ba63afa570e926e94804816448b1b35c7892e982e0",

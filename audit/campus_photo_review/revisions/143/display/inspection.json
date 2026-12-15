@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "3620b59dac1a96d96b2fd83de3740e69423a88c434685c574ff3546125944cf0",
+  "version": "5.3.1",
+  "collection": "Asset_creighton_hall_of_animal_sciences_crtn_a88d450",
+  "objects": 138,
+  "libraries": 0,
+  "bounds": [
+    [
+      -486.9272,
+      -690.7889,
+      0.0
+    ],
+    [
+      -386.8872,
+      -650.8862,
+      20.3
+    ]
+  ],
+  "invalid_meshes": 0
+}
