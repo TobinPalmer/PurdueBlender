@@ -1944,17 +1944,25 @@
   "modular/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451.blend": {
     "rank": 58,
     "name": "The Church of Jesus Christ of Latter-day Saints Institute of Religion",
-    "asset_sha256": "a5b34af5a56a83234a45c3be3e2f6a15293b9058f6621cbc96976a6b415174aa",
-    "exterior": 8.6,
-    "interior": 8.5,
+    "asset_sha256": "f3e2124a7a0a9563ad111c0879820fa253a541d48ca66c4d3118285cfa459910",
+    "exterior": 8.7,
+    "interior": 8.7,
     "status": "official",
-    "finding": "The low pitched roof and glazed entrance behind the approach ramp agree with the road view. Trees obscure much of the side wall. Chapel seating, piano, lectern pages, office books and the foyer distinguish the rooms. The meeting room remains dark at the rear and the present upholstery is uncertain. Older congregation photographs have limited value for current room finishes and seating counts.",
+    "finding": "The planted return frames the ramp and paired troffer banks illuminate the rear partition and seating. Present upholstery and secondary rooms remain uncertain.",
     "previous": "[9.15/10 ext · 9.17/10 int (solo)](audit/grade9/58.md) · [Earlier review](audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/review_r01/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/58/a5b34af5a56a/views_1.jpg",
-      "audit/campus_photo_review/revisions/58/a5b34af5a56a/views_2.jpg",
-      "audit/campus_photo_review/revisions/58/a5b34af5a56a/views_3.jpg",
-      "audit/campus_photo_review/revisions/58/a5b34af5a56a/section.jpg"
+      "audit/campus_photo_review/revisions/58/institute/approach.jpg",
+      "audit/campus_photo_review/revisions/58/institute/extRamp.jpg",
+      "audit/campus_photo_review/revisions/58/institute/extRear.jpg",
+      "audit/campus_photo_review/revisions/58/institute/extWest.jpg",
+      "audit/campus_photo_review/revisions/58/institute/in_assembly.jpg",
+      "audit/campus_photo_review/revisions/58/institute/in_foyer.jpg",
+      "audit/campus_photo_review/revisions/58/institute/in_lounge.jpg",
+      "audit/campus_photo_review/revisions/58/institute/in_office.jpg",
+      "audit/campus_photo_review/revisions/58/institute/in_rear.jpg",
+      "audit/campus_photo_review/revisions/58/institute/in_rostrum.jpg",
+      "audit/campus_photo_review/revisions/58/institute/roof.jpg",
+      "audit/campus_photo_review/revisions/58/institute/section.jpg"
     ],
     "references": [
       "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref03_sv_2023_west_oblique_v1.jpg",
@@ -1964,9 +1972,10 @@
       "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref04_sv_2023_northeast_oblique_v2_yaw202.jpg",
       "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref13_debris_1979_1980_1981_chapel_accordion_hall.jpg",
       "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref14_through_glazing_west_north_east_inspection.jpg",
-      "research/second_pass/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/sources/streetview_YOHVhoh0qFKfbkmSxmYq2A_yaw0.jpg"
+      "research/second_pass/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/sources/streetview_YOHVhoh0qFKfbkmSxmYq2A_yaw0.jpg",
+      "https://www.yellowpages.com/west-lafayette-in/mip/institute-of-religion-the-church-of-jesus-christ-of-latter-day-saints-455775671"
     ],
-    "report": "audit/campus_photo_review/revisions/58/a5b34af5a56a/README.md"
+    "report": "audit/campus_photo_review/revisions/58/institute/README.md"
   },
   "modular/buildings/lilly_hall_e7fc13e.blend": {
     "rank": 59,
