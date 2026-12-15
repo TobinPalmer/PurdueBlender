@@ -8387,8 +8387,248 @@
       ]
     },
     "modular/buildings/hansen_life_sciences.blend": {
-      "sha256": "9f06d5724d0ac3205ba5709cd94030096972f58227d67a739a0989e09e896576",
+      "sha256": "bec3ce7df61cdda85fb766cd570a38ffb6f8d7f4f5c7aa6cef317b85ec683271",
       "objects": [
+        {
+          "object": "Hansen • Directory face",
+          "bounds": [
+            16.7827,
+            4.271,
+            1.115,
+            16.8922,
+            8.1805,
+            2.785
+          ],
+          "candidate": "information"
+        },
+        {
+          "object": "Hansen • Meeting chair north 1",
+          "bounds": [
+            15.2339,
+            15.9891,
+            0.036,
+            15.8073,
+            16.538,
+            0.96
+          ],
+          "id": "hansen/meeting/north-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            15.52003,
+            16.23775,
+            0.495
+          ]
+        },
+        {
+          "object": "Hansen • Meeting chair north 2",
+          "bounds": [
+            16.3536,
+            15.9641,
+            0.036,
+            16.927,
+            16.5129,
+            0.96
+          ],
+          "id": "hansen/meeting/north-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            16.63975,
+            16.21271,
+            0.495
+          ]
+        },
+        {
+          "object": "Hansen • Meeting chair north 3",
+          "bounds": [
+            17.4733,
+            15.939,
+            0.036,
+            18.0468,
+            16.4879,
+            0.96
+          ],
+          "id": "hansen/meeting/north-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            17.75947,
+            16.18766,
+            0.495
+          ]
+        },
+        {
+          "object": "Hansen • Meeting chair north 4",
+          "bounds": [
+            18.5931,
+            15.914,
+            0.036,
+            19.1665,
+            16.4628,
+            0.96
+          ],
+          "id": "hansen/meeting/north-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            18.87919,
+            16.16262,
+            0.495
+          ]
+        },
+        {
+          "object": "Hansen • Meeting chair north 5",
+          "bounds": [
+            19.7128,
+            15.8889,
+            0.036,
+            20.2862,
+            16.4378,
+            0.96
+          ],
+          "id": "hansen/meeting/north-5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            19.99891,
+            16.13757,
+            0.495
+          ]
+        },
+        {
+          "object": "Hansen • Meeting chair north 6",
+          "bounds": [
+            20.8325,
+            15.8639,
+            0.036,
+            21.4059,
+            16.4127,
+            0.96
+          ],
+          "id": "hansen/meeting/north-6",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            21.11863,
+            16.11252,
+            0.495
+          ]
+        },
+        {
+          "object": "Hansen • Meeting chair south 1",
+          "bounds": [
+            15.1542,
+            12.4263,
+            0.036,
+            15.7277,
+            12.9789,
+            0.96
+          ],
+          "id": "hansen/meeting/south-1",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            15.44041,
+            12.67864,
+            0.495
+          ]
+        },
+        {
+          "object": "Hansen • Meeting chair south 2",
+          "bounds": [
+            16.2739,
+            12.4013,
+            0.036,
+            16.8474,
+            12.9538,
+            0.96
+          ],
+          "id": "hansen/meeting/south-2",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            16.56013,
+            12.6536,
+            0.495
+          ]
+        },
+        {
+          "object": "Hansen • Meeting chair south 3",
+          "bounds": [
+            17.3936,
+            12.3762,
+            0.036,
+            17.9671,
+            12.9288,
+            0.96
+          ],
+          "id": "hansen/meeting/south-3",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            17.67985,
+            12.62855,
+            0.495
+          ]
+        },
+        {
+          "object": "Hansen • Meeting chair south 4",
+          "bounds": [
+            18.5134,
+            12.3512,
+            0.036,
+            19.0869,
+            12.9037,
+            0.96
+          ],
+          "id": "hansen/meeting/south-4",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            18.79957,
+            12.60351,
+            0.495
+          ]
+        },
+        {
+          "object": "Hansen • Meeting chair south 5",
+          "bounds": [
+            19.6331,
+            12.3261,
+            0.036,
+            20.2066,
+            12.8787,
+            0.96
+          ],
+          "id": "hansen/meeting/south-5",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            19.91929,
+            12.57846,
+            0.495
+          ]
+        },
+        {
+          "object": "Hansen • Meeting chair south 6",
+          "bounds": [
+            20.7528,
+            12.3011,
+            0.036,
+            21.3263,
+            12.8536,
+            0.96
+          ],
+          "id": "hansen/meeting/south-6",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            21.03901,
+            12.55341,
+            0.495
+          ]
+        },
         {
           "object": "Hansen • Reception chair",
           "bounds": [

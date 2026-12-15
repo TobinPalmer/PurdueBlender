@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "bec3ce7df61cdda85fb766cd570a38ffb6f8d7f4f5c7aa6cef317b85ec683271",
+  "version": "5.3.1",
+  "collection": "Asset_hansen_life_sciences",
+  "objects": 97,
+  "libraries": 0,
+  "bounds": [
+    [
+      -24.7628,
+      -20.8628,
+      -4.262
+    ],
+    [
+      37.6702,
+      25.2567,
+      23.308
+    ]
+  ],
+  "invalid_meshes": 0
+}
