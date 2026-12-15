@@ -37,3 +37,11 @@ blender -b --factory-startup --disable-autoexec modular/buildings/france_a_c_rdo
 ## Store checkout
 
 The University Book Store has three register screens with the `checkout` action. Use the screen bounds for targeting and the ID to open a shop UI. Inventory, prices and checkout logic belong in the game. Each drinkware rack is one inspectable object.
+
+## Beering Hall seats
+
+The 130 `sit` targets follow [Purdue’s BRNG 2280 chart](https://www.purdue.edu/registrar/faculty-staff/scheduling/seating-charts/brng-2280/). Each chair origin is the center of the cushion surface. In Blender coordinates the seated character faces the chair’s local negative X axis with Z up. Read the node rotation from the exported scene. The JSON bounds alone do not encode this rotation. Apply your character’s pelvis offset and check clearance before transitioning into a seated pose.
+
+```sh
+blender -b --factory-startup --disable-autoexec modular/buildings/beering_hall.blend --python-exit-code 1 -P scripts/game/check_seats.py
+```

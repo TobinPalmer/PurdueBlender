@@ -37,7 +37,7 @@ for path, record in libraries.items():
             found.add(key)
             for prop in ('role', 'action', 'axis', 'open_deg'):
                 assert extras.get('campus_' + prop) == targets[key].get(prop), (key, prop)
-            if targets[key]['action'] in {'swing', 'score'}:
+            if targets[key]['action'] in {'swing', 'score', 'sit'}:
                 assert 'mesh' in node
                 assert all(abs(x-y) < .0001 for x, y in zip(node['translation'], targets[key]['pivot']))
         assert set(targets) == found, path
