@@ -1,0 +1,19 @@
+{
+  "sha256": "57b372366c157fb0f496939686412687a61088887a89c1a286eb20a63b5762e9",
+  "revised_equipment": {
+    "treadmill": 6,
+    "recline bike": 3,
+    "hex dumbbell 1": 4,
+    "hex dumbbell 2": 4,
+    "hex dumbbell 3": 4,
+    "hex dumbbell 4": 4,
+    "hex dumbbell 5": 4,
+    "rowing ergometer": 1,
+    "Synchro": 2,
+    "Vario": 2,
+    "crossover": 1,
+    "NuStep": 2
+  },
+  "aisle_samples": 8739,
+  "blocked": 0
+}
