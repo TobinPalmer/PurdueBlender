@@ -11852,8 +11852,27 @@
       "objects": []
     },
     "modular/buildings/marriot_hall_7cd3eb5.blend": {
-      "sha256": "d3ec6c43b9d81b0bb2b9022ae92adc5661751991ab45d33c1c970888bfec0a7f",
+      "sha256": "8f5609bb30cf75ec4f6cf40a112d08e405552ef9f09ccb48c3d720a5467bcd76",
       "objects": [
+        {
+          "object": "MRRT Lavazza curved pastry display",
+          "bounds": [
+            -266.6242,
+            -330.7603,
+            0.066,
+            -264.0198,
+            -329.6333,
+            1.584
+          ],
+          "id": "marriott/lavazza/case",
+          "role": "equipment",
+          "action": "inspect",
+          "pivot": [
+            -265.32202,
+            -330.18857,
+            0.066
+          ]
+        },
         {
           "object": "Marriott | Southeast entry | north",
           "bounds": [

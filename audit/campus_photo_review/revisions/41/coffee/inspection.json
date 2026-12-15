@@ -1,0 +1,21 @@
+{
+  "door_state_rays": 240,
+  "asset_sha256": "8f5609bb30cf75ec4f6cf40a112d08e405552ef9f09ccb48c3d720a5467bcd76",
+  "version": "5.3.1",
+  "collection": "Asset_marriot_hall_7cd3eb5",
+  "objects": 78,
+  "libraries": 0,
+  "bounds": [
+    [
+      -300.0321,
+      -344.0524,
+      -0.02
+    ],
+    [
+      -260.5763,
+      -277.1624,
+      12.16
+    ]
+  ],
+  "invalid_meshes": 0
+}
