@@ -303,21 +303,50 @@
   "modular/buildings/materials_science_and_electrical_engineering_msee.blend": {
     "rank": 12,
     "name": "Materials Science and Electrical Engineering",
-    "asset_sha256": "d37ef6b8003d8376454c68131eb2bf3266daf988bae9e5cd0113fe1c7459b2e0",
+    "asset_sha256": "efb1f09890271b8bc3dbfa64c142961210b582ae9fc751e491b368a3acf439f4",
     "exterior": 9.1,
-    "interior": 8.5,
+    "interior": 8.7,
     "status": "official",
-    "finding": "The central arched opening carries through to the lobby. Equipment and secondary spaces remain uncertain.",
+    "finding": "Rice Studio has paired displays, grouped tables and two clear entrances. Upper labs remain generic and B012 is absent.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r05)](audit/materials_science_and_electrical_engineering_msee/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/materials_science_and_electrical_engineering_msee/)",
     "views": [
-      "finished_buildings/materials_science_and_electrical_engineering_msee/"
+      "audit/campus_photo_review/revisions/msee_r06/studio.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/entry.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/i_rice_band.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/i_rice.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/i_lobby.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/i_atrium_arch.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/i_brown_r03.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/i_stair_1s04.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/i_corridor_2F.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/i_corridor_3F.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/lab.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/e_SW.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/e_NE.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/e_NW.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/e_SE.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/x_ne_entrance.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/x_roof_oblique.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/reverse.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/m_M04.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/p_1F.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/c_cross_atrium.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/c_stair_se.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/i_atrium_gallery.jpg",
+      "audit/campus_photo_review/revisions/msee_r06/i_starbucks.jpg"
     ],
     "references": [
       "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/ECN_MSEE_exterior.jpg",
       "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/DD19_DiegoDelso_2012-10-15_1600.jpg",
       "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/engineering_mall_entrance_english106_2010.jpg",
-      "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/MSEE_jainrajat11_2007.jpg"
-    ]
+      "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/MSEE_jainrajat11_2007.jpg",
+      "https://engineering.purdue.edu/~ips/photos/msee_rear.jpg",
+      "https://engineering.purdue.edu/ECE/AboutUs/History/images/309",
+      "https://www.purdue.edu/registrar/faculty-staff/scheduling/seating-charts/msee-b012/",
+      "https://engineering.purdue.edu/ECE/News/2019/msee-building-opens-two-new-spaces-for-students/rice.jpg",
+      "https://engineering.purdue.edu/ECE/News/2019/msee-building-opens-two-new-spaces-for-students/brown.jpg"
+    ],
+    "report": "audit/campus_photo_review/revisions/msee_r06/README.md"
   },
   "modular/buildings/purdue_memorial_union.blend": {
     "rank": 13,

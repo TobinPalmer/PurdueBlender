@@ -9925,8 +9925,579 @@
       ]
     },
     "modular/buildings/materials_science_and_electrical_engineering_msee.blend": {
-      "sha256": "d37ef6b8003d8376454c68131eb2bf3266daf988bae9e5cd0113fe1c7459b2e0",
-      "objects": []
+      "sha256": "efb1f09890271b8bc3dbfa64c142961210b582ae9fc751e491b368a3acf439f4",
+      "objects": [
+        {
+          "object": "MSEE_190_Chair_01A",
+          "bounds": [
+            6.1671,
+            -18.4164,
+            0.004,
+            6.8054,
+            -17.7764,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/01A",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            6.48951,
+            -18.09371,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_01B",
+          "bounds": [
+            6.7359,
+            -19.1137,
+            0.004,
+            7.3742,
+            -18.4737,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/01B",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            7.05835,
+            -18.79103,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_02A",
+          "bounds": [
+            8.0428,
+            -16.8743,
+            0.004,
+            8.6811,
+            -16.2343,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/02A",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            8.35865,
+            -16.55697,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_02B",
+          "bounds": [
+            8.6116,
+            -17.5716,
+            0.004,
+            9.2499,
+            -16.9316,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/02B",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            8.92749,
+            -17.2543,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_03A",
+          "bounds": [
+            8.6004,
+            -21.3994,
+            0.004,
+            9.2387,
+            -20.7594,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/03A",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            8.92288,
+            -21.07673,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_03B",
+          "bounds": [
+            9.1693,
+            -22.0967,
+            0.004,
+            9.8076,
+            -21.4568,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/03B",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            9.49172,
+            -21.77406,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_04A",
+          "bounds": [
+            10.4762,
+            -19.8573,
+            0.004,
+            11.1145,
+            -19.2173,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/04A",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            10.79202,
+            -19.53999,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_04B",
+          "bounds": [
+            11.045,
+            -20.5546,
+            0.004,
+            11.6833,
+            -19.9147,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/04B",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            11.36086,
+            -20.23732,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_05A",
+          "bounds": [
+            4.893,
+            -24.4475,
+            0.004,
+            5.5313,
+            -23.8075,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/05A",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            5.21549,
+            -24.1248,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_05B",
+          "bounds": [
+            5.4619,
+            -25.1448,
+            0.004,
+            6.1002,
+            -24.5048,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/05B",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            5.78433,
+            -24.82213,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_06A",
+          "bounds": [
+            6.7688,
+            -22.9053,
+            0.004,
+            7.4071,
+            -22.2654,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/06A",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            7.08463,
+            -22.58806,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_06B",
+          "bounds": [
+            7.3376,
+            -23.6027,
+            0.004,
+            7.9759,
+            -22.9627,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/06B",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            7.65347,
+            -23.28539,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_07A",
+          "bounds": [
+            11.0654,
+            -24.4211,
+            0.004,
+            11.7037,
+            -23.7812,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/07A",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            11.38785,
+            -24.09849,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_07B",
+          "bounds": [
+            11.6342,
+            -25.1185,
+            0.004,
+            12.2725,
+            -24.4785,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/07B",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            11.95669,
+            -24.79582,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_08A",
+          "bounds": [
+            12.9411,
+            -22.879,
+            0.004,
+            13.5794,
+            -22.2391,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/08A",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            13.257,
+            -22.56175,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_08B",
+          "bounds": [
+            13.51,
+            -23.5764,
+            0.004,
+            14.1483,
+            -22.9364,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/08B",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            13.82583,
+            -23.25908,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_09A",
+          "bounds": [
+            7.358,
+            -27.4692,
+            0.004,
+            7.9963,
+            -26.8293,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/09A",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            7.68046,
+            -27.14656,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_09B",
+          "bounds": [
+            7.9269,
+            -28.1665,
+            0.004,
+            8.5652,
+            -27.5266,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/09B",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            8.2493,
+            -27.84389,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_10A",
+          "bounds": [
+            9.2337,
+            -25.9271,
+            0.004,
+            9.872,
+            -25.2872,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/10A",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            9.5496,
+            -25.60982,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_10B",
+          "bounds": [
+            9.8026,
+            -26.6244,
+            0.004,
+            10.4409,
+            -25.9845,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/10B",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            10.11844,
+            -26.30715,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_11A",
+          "bounds": [
+            1.1991,
+            -19.5236,
+            0.004,
+            1.8374,
+            -18.8837,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/11A",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            1.52151,
+            -19.20096,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_11B",
+          "bounds": [
+            1.7679,
+            -20.2209,
+            0.004,
+            2.4062,
+            -19.581,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/11B",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            2.09035,
+            -19.89829,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_12A",
+          "bounds": [
+            3.0748,
+            -17.9815,
+            0.004,
+            3.7131,
+            -17.3416,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/12A",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            3.39065,
+            -17.66422,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_12B",
+          "bounds": [
+            3.6436,
+            -18.6788,
+            0.004,
+            4.2819,
+            -18.0389,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/12B",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            3.95949,
+            -18.36155,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_13A",
+          "bounds": [
+            10.0445,
+            -17.3643,
+            0.004,
+            10.6828,
+            -16.7244,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/13A",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            10.36699,
+            -17.04164,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_13B",
+          "bounds": [
+            10.6134,
+            -18.0616,
+            0.004,
+            11.2517,
+            -17.4217,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/13B",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            10.93583,
+            -17.73897,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_14A",
+          "bounds": [
+            12.5727,
+            -20.4635,
+            0.004,
+            13.211,
+            -19.8236,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/14A",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            12.89517,
+            -20.14088,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Chair_14B",
+          "bounds": [
+            13.1416,
+            -21.1609,
+            0.004,
+            13.7799,
+            -20.5209,
+            0.886
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/14B",
+          "role": "seat",
+          "action": "sit",
+          "pivot": [
+            13.46401,
+            -20.83821,
+            0.484
+          ]
+        },
+        {
+          "object": "MSEE_190_Display_1",
+          "bounds": [
+            10.8929,
+            -17.4646,
+            1.0625,
+            12.3584,
+            -15.7144,
+            2.2775
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/display-1",
+          "role": "screen",
+          "action": "inspect",
+          "pivot": [
+            11.6022,
+            -16.6086,
+            1.67
+          ]
+        },
+        {
+          "object": "MSEE_190_Display_2",
+          "bounds": [
+            13.4211,
+            -20.5638,
+            1.0625,
+            14.8865,
+            -18.8136,
+            2.2775
+          ],
+          "id": "materials_science_and_electrical_engineering_msee/190/display-2",
+          "role": "screen",
+          "action": "inspect",
+          "pivot": [
+            14.13038,
+            -19.70784,
+            1.67
+          ]
+        }
+      ]
     },
     "modular/buildings/math_sciences.blend": {
       "sha256": "8e162052be4e88b155f4cf32d7f042b3f8b70c635be08fcfeaddc91643951ac5",

@@ -80,7 +80,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 9 | [Stanley Coulter Hall](modular/buildings/stanley_coulter_hall.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/9/ad6c53efe074/README.md) · official |
 | 10 | [Lambertus Hall](modular/buildings/lambertus_hall.blend) | Rossen | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/10/247ce87bbb7d/README.md) · official |
 | 11 | [Beering Hall](modular/buildings/beering_hall.blend) | Tobin | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/11/19e5b5029ffb/README.md) · official |
-| 12 | [Materials Science and Electrical Engineering](modular/buildings/materials_science_and_electrical_engineering_msee.blend) | Rossen | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-12) · official |
+| 12 | [Materials Science and Electrical Engineering](modular/buildings/materials_science_and_electrical_engineering_msee.blend) | Rossen | [9.1/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/msee_r06/README.md) · official |
 | 13 | [Purdue Memorial Union](modular/buildings/purdue_memorial_union.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/13/7e58bc76059c/README.md) · official |
 | 14 | [Forney Hall of Chemical Engineering](modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend) | Rossen | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/14/155f34b32cd2/README.md) · official |
 | 15 | [Dudley Hall](modular/buildings/dudley_hall.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/15/055770dc84c6/README.md) · official |
