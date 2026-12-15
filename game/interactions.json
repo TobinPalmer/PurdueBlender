@@ -6921,8 +6921,30 @@
       "objects": []
     },
     "modular/buildings/massing_house_301836568_0fbca0e.blend": {
-      "sha256": "cb2271b291a67c6253931817d3f24ee82582ac17c4d3fa24529da358bf97e129",
-      "objects": []
+      "sha256": "ef87c9ee455ea4ea4e143497ceecf1f130c80cd28423328e7b8583c7b413b599",
+      "objects": [
+        {
+          "object": "Sigma Pi • Russell foyer door",
+          "bounds": [
+            -439.0935,
+            -169.435,
+            1.23,
+            -438.9363,
+            -168.3008,
+            3.29
+          ],
+          "id": "sigmapi/russell/foyer",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            -438.97836,
+            -169.43475,
+            1.23
+          ],
+          "axis": "Z",
+          "open_deg": -90.0
+        }
+      ]
     },
     "modular/buildings/massing_house_301840865_cbf7de2.blend": {
       "sha256": "d04388618959f4962b5d4d10da067b3b039542d1eaa90c301415c8aa527aee2f",

@@ -53,15 +53,15 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 The totals include [Kyle’s eight libraries](#kyles-new-building-libraries). The **232** ranked buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**128 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
+**129 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
 
 | Owner | Buildings | Graded | Both ≥ 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
-| Tobin | 143 | 143 | 81 | 62 |
+| Tobin | 143 | 143 | 82 | 61 |
 | Rossen | 41 | 41 | 27 | 14 |
 | Tobin Mac | 48 | 48 | 16 | 32 |
 | Kyle | 8 | 6 | 4 | 4 |
-| All buildings | 240 | 238 | 128 | 112 |
+| All buildings | 240 | 238 | 129 | 111 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -154,7 +154,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 83 | [Alpha Gamma Rho](modular/buildings/house_301841253_f0b3be3.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/83/0573dbf55286/README.md) · official |
 | 84 | [Bechtel Innovation Design Center](modular/buildings/bechtel_innovation_design_center_bidc.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/84/456780cc57e3/README.md) · official |
 | 85 | [Phi Mu](modular/buildings/house_301836574_fff1661.blend) | Tobin | [9.2/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/85/house/README.md) · official |
-| 86 | [Sigma Pi](modular/buildings/massing_house_301836568_0fbca0e.blend) | Tobin | [8.9/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/86/cb2271b291a6/README.md) · official |
+| 86 | [Sigma Pi](modular/buildings/massing_house_301836568_0fbca0e.blend) | Tobin | [9.0/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/86/house/README.md) · official |
 | 87 | [Islamic Society of Greater Lafayette (ISGL)](modular/buildings/islamic_societyof_greater_lafayette_0130012.blend) | Tobin | [8.5/10 ext · 8.5/10 int](audit/campus_photo_review/README.md#rank-87) · official |
 | 88 | [Rawls Hall](modular/buildings/rawls_hall.blend) | Tobin | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/88/dc8ca841237c/README.md) · official |
 | 89 | [Grant Street Parking Garage (PGG)](modular/buildings/grant_street_parking_garage_pgg_f46c894.blend) | Tobin | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/89/7cf110f979cd/README.md) · official |

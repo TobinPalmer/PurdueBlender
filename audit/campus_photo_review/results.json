@@ -2930,19 +2930,37 @@
   "modular/buildings/massing_house_301836568_0fbca0e.blend": {
     "rank": 86,
     "name": "Sigma Pi",
-    "asset_sha256": "cb2271b291a67c6253931817d3f24ee82582ac17c4d3fa24529da358bf97e129",
-    "exterior": 8.9,
+    "asset_sha256": "ef87c9ee455ea4ea4e143497ceecf1f130c80cd28423328e7b8583c7b413b599",
+    "exterior": 9.0,
     "interior": 9.1,
     "status": "official",
-    "finding": "The Russell Street images show dark bands, narrow vertical timbers and diagonal bracing below the west windows. These now read in the gable view. The historic photograph has steeper cross gables and a different entry silhouette, and recent street coverage does not settle the full roof transition. The chapter photographs support the stone fireplace, timber beams, billiard room, long dining tables and separate serving area. Upstairs study spaces and dormers are visible. The lounge upholstery is lighter than the historic leather seating. Confirm the roof and porch revision date against an unobstructed contemporary west view. The original and renovated rooms are not identical.",
+    "finding": "The recessed brick arch, glazed swinging door and timber hood braces match the Russell Street entrances. End gable widths and historic lounge finishes remain deductions.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_house_301836568_0fbca0e/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301836568_0fbca0e/)",
     "views": [
-      "audit/campus_photo_review/revisions/86/cb2271b291a6/views_1.jpg",
-      "audit/campus_photo_review/revisions/86/cb2271b291a6/views_2.jpg",
-      "audit/campus_photo_review/revisions/86/cb2271b291a6/views_3.jpg",
-      "audit/campus_photo_review/revisions/86/cb2271b291a6/views_4.jpg",
-      "audit/campus_photo_review/revisions/86/cb2271b291a6/views_5.jpg",
-      "audit/campus_photo_review/revisions/86/cb2271b291a6/section.jpg"
+      "audit/campus_photo_review/revisions/86/house/01_ext_hero_west_russell.jpg",
+      "audit/campus_photo_review/revisions/86/house/02_ext_nw_russell_4th_gsv.jpg",
+      "audit/campus_photo_review/revisions/86/house/03_ext_sw_catslide_gsv.jpg",
+      "audit/campus_photo_review/revisions/86/house/04_ext_north_volleyball.jpg",
+      "audit/campus_photo_review/revisions/86/house/09_ext_closeup_catslide_badge.jpg",
+      "audit/campus_photo_review/revisions/86/house/10_ext_closeup_nw_monument_bench.jpg",
+      "audit/campus_photo_review/revisions/86/house/arch.jpg",
+      "audit/campus_photo_review/revisions/86/house/hood.jpg",
+      "audit/campus_photo_review/revisions/86/house/in_11_int_f1_foyer_heritage_stair.jpg",
+      "audit/campus_photo_review/revisions/86/house/in_12_int_f1_greathall_fireplace.jpg",
+      "audit/campus_photo_review/revisions/86/house/in_13_int_f1_greathall_billiards.jpg",
+      "audit/campus_photo_review/revisions/86/house/in_14_int_f1_formal_dining_hall.jpg",
+      "audit/campus_photo_review/revisions/86/house/in_15_int_f1_commercial_kitchen.jpg",
+      "audit/campus_photo_review/revisions/86/house/in_16_int_f1_library_study.jpg",
+      "audit/campus_photo_review/revisions/86/house/in_17_int_f1_ada_restroom.jpg",
+      "audit/campus_photo_review/revisions/86/house/in_18_int_f2_study_lounge.jpg",
+      "audit/campus_photo_review/revisions/86/house/in_19_int_f2_chapter_suite_nw.jpg",
+      "audit/campus_photo_review/revisions/86/house/in_20_int_f2_corridor.jpg",
+      "audit/campus_photo_review/revisions/86/house/in_21_int_f3_ritual_chapter_hall.jpg",
+      "audit/campus_photo_review/revisions/86/house/in_22_int_f3_dormer_suite.jpg",
+      "audit/campus_photo_review/revisions/86/house/open.jpg",
+      "audit/campus_photo_review/revisions/86/house/section.jpg",
+      "audit/campus_photo_review/revisions/86/house/west.jpg",
+      "audit/campus_photo_review/revisions/86/house/west_gables.jpg"
     ],
     "references": [
       "audit/massing_house_301836568_0fbca0e/second_pass/sources/B93-2006_west_frontal_gables_stair.jpg",
@@ -2963,9 +2981,10 @@
       "audit/massing_house_301836568_0fbca0e/second_pass/sources/INT-UPPER-DECKS_corridors_stairs_doors_1560.jpg",
       "audit/massing_house_301836568_0fbca0e/second_pass/sources/gsv_02_north_4th_w_2019-08.jpg",
       "audit/massing_house_301836568_0fbca0e/second_pass/sources/gsv_03_west_russell_sw_2023-07.jpg",
-      "audit/massing_house_301836568_0fbca0e/second_pass/sources/gsv_04_east_alley_n_2019-08.jpg"
+      "audit/massing_house_301836568_0fbca0e/second_pass/sources/gsv_04_east_alley_n_2019-08.jpg",
+      "https://sigmapi.org/event-location/purdue-chapter-house/"
     ],
-    "report": "audit/campus_photo_review/revisions/86/cb2271b291a6/README.md"
+    "report": "audit/campus_photo_review/revisions/86/house/README.md"
   },
   "modular/buildings/islamic_societyof_greater_lafayette_0130012.blend": {
     "rank": 87,
