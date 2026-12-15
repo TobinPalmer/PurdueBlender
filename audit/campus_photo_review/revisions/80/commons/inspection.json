@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "75cc379969a8308e4657bcadb371ffcdd6cc058e751e85d2cee35b6a79f434ef",
+  "version": "5.3.1",
+  "collection": "Asset_agricultural_and_biological_engineering_abe",
+  "objects": 42,
+  "libraries": 0,
+  "bounds": [
+    [
+      -44.7682,
+      -33.8185,
+      -0.02
+    ],
+    [
+      43.0009,
+      34.6625,
+      20.322
+    ]
+  ],
+  "invalid_meshes": 0
+}

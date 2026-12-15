@@ -2700,21 +2700,46 @@
   "modular/buildings/agricultural_and_biological_engineering_abe.blend": {
     "rank": 80,
     "name": "Agricultural and Biological Engineering",
-    "asset_sha256": "717223b08fa5a676e04f64148987d83c7943558febfcec530b5a4d0b3edc5af0",
+    "asset_sha256": "75cc379969a8308e4657bcadb371ffcdd6cc058e751e85d2cee35b6a79f434ef",
     "exterior": 9.2,
-    "interior": 8.9,
+    "interior": 9.0,
     "status": "official",
-    "finding": "The glazed connector and tractor bay are distinctive. Commons furniture and stair detailing are less clear.",
+    "finding": "The glass-guarded return stair connects both levels and the timber study tables match the commons photos more closely. Upper labs and seating remain simplified.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/agricultural_and_biological_engineering_abe/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/agricultural_and_biological_engineering_abe/)",
     "views": [
-      "finished_buildings/agricultural_and_biological_engineering_abe/"
+      "audit/campus_photo_review/revisions/80/commons/ext_01_se_hero_suniv_match.jpg",
+      "audit/campus_photo_review/revisions/80/commons/ext_02_east_canopy_entry_flad10.jpg",
+      "audit/campus_photo_review/revisions/80/commons/ext_03_sw_hero_monument_flad03.jpg",
+      "audit/campus_photo_review/revisions/80/commons/ext_05_west_highbay_court.jpg",
+      "audit/campus_photo_review/revisions/80/commons/ext_06_nw_1928_2021_oblique.jpg",
+      "audit/campus_photo_review/revisions/80/commons/ext_07_north_1928_portal_match.jpg",
+      "audit/campus_photo_review/revisions/80/commons/ext_08_ne_1928_atrium_msktd03.jpg",
+      "audit/campus_photo_review/revisions/80/commons/ext_10_aerial_clay_roof_tpo_well.jpg",
+      "audit/campus_photo_review/revisions/80/commons/in_commons.jpg",
+      "audit/campus_photo_review/revisions/80/commons/in_gallery.jpg",
+      "audit/campus_photo_review/revisions/80/commons/in_int_01_atrium_oak_moss_flad01.jpg",
+      "audit/campus_photo_review/revisions/80/commons/in_int_02_atrium_reception_msktd05.jpg",
+      "audit/campus_photo_review/revisions/80/commons/in_int_03_highbay_tractor_crane.jpg",
+      "audit/campus_photo_review/revisions/80/commons/in_int_05_makerspace_lime_flad02.jpg",
+      "audit/campus_photo_review/revisions/80/commons/in_int_06_breakroom_island_pepper02.jpg",
+      "audit/campus_photo_review/revisions/80/commons/in_int_07_ada_restroom_terracotta.jpg",
+      "audit/campus_photo_review/revisions/80/commons/in_int_08_1928_heritage_vestibule.jpg",
+      "audit/campus_photo_review/revisions/80/commons/in_int_09_l2_hex_mezzanine_msktd08.jpg",
+      "audit/campus_photo_review/revisions/80/commons/in_int_10_l2_advisory_lounge_msktd06.jpg",
+      "audit/campus_photo_review/revisions/80/commons/in_int_11_l2_drone_sensors_msktd11.jpg",
+      "audit/campus_photo_review/revisions/80/commons/in_int_12_l3_bioprocess_wetlab.jpg",
+      "audit/campus_photo_review/revisions/80/commons/in_landing.jpg",
+      "audit/campus_photo_review/revisions/80/commons/in_turn.jpg",
+      "audit/campus_photo_review/revisions/80/commons/section.jpg"
     ],
     "references": [
       "audit/agricultural_and_biological_engineering_abe/second_pass/sources/official_gallery/abe_1928_north_portal.jpg",
       "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_flad_parker_grand_lobby_north.jpg",
       "audit/agricultural_and_biological_engineering_abe/second_pass/sources/official_gallery/edusnap_01.jpg",
-      "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_pepper_east_open_stair_s03.jpg"
-    ]
+      "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_pepper_east_open_stair_s03.jpg",
+      "https://msktd.com/project/purdue-university-agricultural-and-biological-engineering-abe-building/"
+    ],
+    "report": "audit/campus_photo_review/revisions/80/commons/README.md"
   },
   "modular/buildings/marc_and_sharon_hagle_hall_hagl_071ffd6.blend": {
     "rank": 81,
