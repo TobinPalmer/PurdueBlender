@@ -4385,8 +4385,30 @@
       "objects": []
     },
     "modular/buildings/house_860826641_2c90f97.blend": {
-      "sha256": "5943e35a65db71882c3176d9f4a04936fe1d9c308800bf5cd42407187558e332",
-      "objects": []
+      "sha256": "427c1623b5b4a969e5d67d930fac7c9a2642ed5c950ec57deeb5379eaa979502",
+      "objects": [
+        {
+          "object": "Delta Sig | Northwestern oak entry",
+          "bounds": [
+            8.022,
+            3.1777,
+            0.69,
+            9.0395,
+            4.3842,
+            3.116
+          ],
+          "id": "dsp/entry/northwestern",
+          "role": "door",
+          "action": "swing",
+          "pivot": [
+            8.96232,
+            3.17773,
+            0.69
+          ],
+          "axis": "Z",
+          "open_deg": 90.0
+        }
+      ]
     },
     "modular/buildings/house_970455277_a3fb72a.blend": {
       "sha256": "4a56342281c7de5fcfee0eb1e83d4a2cd94fac2baa63ec5f2e0626680800efea",
