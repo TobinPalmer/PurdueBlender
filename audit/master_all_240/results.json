@@ -6688,9 +6688,9 @@
       "key": 176,
       "name": "Sigma Chi",
       "asset": "modular/buildings/sigma_chi_fid828.blend",
-      "sha256": "bfccd3fde3fd944e842260c72e8a7aac5b537c4b2d2d379c167a4da2271f0225",
+      "sha256": "12637b4efbc41f1bf580d4b9abac6ed700befacd4f7ab8b12ac288633e6c7bf1",
       "collection": "Asset_sigma_chi_fid828",
-      "object_count": 78,
+      "object_count": 79,
       "translation_m": [
         0,
         0,
@@ -6710,7 +6710,8 @@
           16.96
         ]
       ],
-      "previous_status": "Verified"
+      "previous_status": "Verified",
+      "placement_audit_sha256": "bfccd3fde3fd944e842260c72e8a7aac5b537c4b2d2d379c167a4da2271f0225"
     },
     {
       "key": 177,
@@ -6772,9 +6773,9 @@
       "key": 178,
       "name": "Beta Theta Pi",
       "asset": "modular/buildings/beta_theta_pi_fid826.blend",
-      "sha256": "b4cbbddc0ea8e845b90b897af6ce7343445106cf321d8d07404860df93f893b7",
+      "sha256": "0b4ac761b54109ea27325dd785b3814b5d9314905f48bb876bafe34eb852f8be",
       "collection": "Asset_beta_theta_pi_fid826",
-      "object_count": 75,
+      "object_count": 76,
       "translation_m": [
         0,
         0,
@@ -6822,7 +6823,8 @@
           -361.2319354248047
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9674163.24324,4927677.99093,-9674070.60522,4927770.93507&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "b4cbbddc0ea8e845b90b897af6ce7343445106cf321d8d07404860df93f893b7"
     },
     {
       "key": 179,
@@ -6912,9 +6914,9 @@
       "key": 181,
       "name": "Bob & Trudy Hull \u201cAll-American\u201d Marching Band Complex",
       "asset": "modular/buildings/massing_hull_all_american_marching_band_complex_665bcb7.blend",
-      "sha256": "929215abcd8c7b3a5185b71e969dce2dea091fe8326a78f5a9ed88f9e9da478d",
+      "sha256": "ca4ffce56ecd06f6a0d7ae602d80135b388fa30075195b15a407970bca4876de",
       "collection": "Asset_massing_hull_all_american_marching_band_complex_665bcb7",
-      "object_count": 31,
+      "object_count": 32,
       "translation_m": [
         -893.38671875,
         74.91020202636719,
@@ -6962,15 +6964,16 @@
           95.6425708770752
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/197668/135551 (mosaic)"
-      }
+      },
+      "placement_audit_sha256": "929215abcd8c7b3a5185b71e969dce2dea091fe8326a78f5a9ed88f9e9da478d"
     },
     {
       "key": 182,
       "name": "Phi Kappa Sigma",
       "asset": "modular/buildings/phi_kappa_sigma_fid829.blend",
-      "sha256": "aa89d2bffaf453a50c16f41f37668984ab9373b8f03250d9db165762c45e6675",
+      "sha256": "c25cba9bd7dc391ab661202c0dc1031a0eae4879c1463be5265060d5a93dc7d5",
       "collection": "Asset_phi_kappa_sigma_fid829",
-      "object_count": 71,
+      "object_count": 72,
       "translation_m": [
         0,
         0,
@@ -6990,7 +6993,8 @@
           10.72
         ]
       ],
-      "previous_status": "Verified"
+      "previous_status": "Verified",
+      "placement_audit_sha256": "aa89d2bffaf453a50c16f41f37668984ab9373b8f03250d9db165762c45e6675"
     },
     {
       "key": 183,

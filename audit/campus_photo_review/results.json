@@ -5901,14 +5901,15 @@
   "modular/buildings/sigma_chi_fid828.blend": {
     "rank": 176,
     "name": "Sigma Chi",
-    "asset_sha256": "bfccd3fde3fd944e842260c72e8a7aac5b537c4b2d2d379c167a4da2271f0225",
-    "exterior": 8.8,
+    "asset_sha256": "12637b4efbc41f1bf580d4b9abac6ed700befacd4f7ab8b12ac288633e6c7bf1",
+    "exterior": 9.0,
     "interior": 8.9,
     "status": "official",
-    "finding": "The projecting stone sills and paired supports deepen the dark window reveals on the Littleton face. The chapter overhead and balcony views support the pale, red-roofed composition. Three framed gable studies echo the house silhouette. Courtyard roof geometry, hall height and dining capacity remain approximate.",
+    "finding": "The Littleton marker now has the chapter cross and tapered stone profile. Darker glazing and bracketed balcony returns give the entrance more depth. The courtyard roof remains approximate.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/sigma_chi_fid828/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/sigma_chi_fid828/)",
     "views": [
-      "audit/campus_photo_review/revisions/176/sweep8/views.jpg"
+      "audit/campus_photo_review/revisions/176/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/176/exterior9/section.jpg"
     ],
     "references": [
       "https://www.purdue.edu/fscl/images/_hero/sigma-chi-1280x720.jpg",
@@ -5927,7 +5928,7 @@
       "https://thesighouse.com/wp-content/uploads/2018/09/Dining-room-2018-2-x1288.jpg",
       "https://thesighouse.com/our-heritage/chapter-house/"
     ],
-    "report": "audit/campus_photo_review/revisions/176/sweep8/README.md"
+    "report": "audit/campus_photo_review/revisions/176/exterior9/README.md"
   },
   "modular/buildings/massing_marwood_cooperative_fid827.blend": {
     "rank": 177,
@@ -5952,21 +5953,15 @@
   "modular/buildings/beta_theta_pi_fid826.blend": {
     "rank": 178,
     "name": "Beta Theta Pi",
-    "asset_sha256": "b4cbbddc0ea8e845b90b897af6ce7343445106cf321d8d07404860df93f893b7",
-    "exterior": 8.8,
+    "asset_sha256": "0b4ac761b54109ea27325dd785b3814b5d9314905f48bb876bafe34eb852f8be",
+    "exterior": 9.0,
     "interior": 9.0,
     "status": "official",
-    "finding": "Chapter House 15 shows the gabled brick frontage, a pale stair bay with staggered lights and a dark arched entrance. The new west view shows the narrow strips beside the existing stair glazing, a low hedge, and revised window divisions. The tower is still too regular, the main gable has an arched instead of a rectangular attic opening, and the masonry bands are more prominent than in the photo. Chapter House 17 and 4 show the balcony, paired levels of arches and chandeliers. The revised hall opens the upper floor, adds railings and restores a view across both levels. Chapter House 10 and 3 support round dining tables, dark chairs and a tiled border. The upper gallery is straight instead of angled and the fireplace remains on the side wall. The extent of the gallery is inferred from the photographs. The added narrow stair lights use dark surface panels. Chapter House 14 shows a strapped door but the location of that opening relative to the main portal is uncertain. Bedroom locations beyond the gallery need plan evidence.",
+    "finding": "A square-headed divided attic light replaces the visible arch in the west gable. The darker entrance and pale stair bay remain distinct. The belt courses are still pronounced.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/beta_theta_pi_fid826/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/beta_theta_pi_fid826/)",
     "views": [
-      "audit/campus_photo_review/revisions/178/b4cbbddc0ea8/views_1.jpg",
-      "audit/campus_photo_review/revisions/178/b4cbbddc0ea8/views_2.jpg",
-      "audit/campus_photo_review/revisions/178/b4cbbddc0ea8/views_3.jpg",
-      "audit/campus_photo_review/revisions/178/b4cbbddc0ea8/views_4.jpg",
-      "audit/campus_photo_review/revisions/178/b4cbbddc0ea8/views_5.jpg",
-      "audit/campus_photo_review/revisions/178/b4cbbddc0ea8/views_6.jpg",
-      "audit/campus_photo_review/revisions/178/b4cbbddc0ea8/views_7.jpg",
-      "audit/campus_photo_review/revisions/178/b4cbbddc0ea8/section.jpg"
+      "audit/campus_photo_review/revisions/178/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/178/exterior9/section.jpg"
     ],
     "references": [
       "audit/beta_theta_pi_fid826/second_pass/sources/aerial_vs_r03_comparison.png",
@@ -5993,7 +5988,7 @@
       "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-2.jpg",
       "https://purduebeta.com/wp-content/uploads/2023/09/Beta-Mu-Chapter-House-1.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/178/b4cbbddc0ea8/README.md"
+    "report": "audit/campus_photo_review/revisions/178/exterior9/README.md"
   },
   "modular/buildings/massing_purdue_football_performance_complex_f106c29.blend": {
     "rank": 179,
@@ -6056,38 +6051,15 @@
   "modular/buildings/massing_hull_all_american_marching_band_complex_665bcb7.blend": {
     "rank": 181,
     "name": "Bob & Trudy Hull “All-American” Marching Band Complex",
-    "asset_sha256": "929215abcd8c7b3a5185b71e969dce2dea091fe8326a78f5a9ed88f9e9da478d",
-    "exterior": 8.7,
+    "asset_sha256": "ca4ffce56ecd06f6a0d7ae602d80135b388fa30075195b15a407970bca4876de",
+    "exterior": 9.0,
     "interior": 8.7,
     "status": "official",
-    "finding": "Vertical siding and segmented door hardware strengthen the field elevation. Fitted cases and uniform racks read clearly, but room allocation and rear openings remain uncertain.",
+    "finding": "The west ribs meet both loading and pedestrian openings with flashed heads and sharper jambs. The field-side band wraps the corner. Rear openings remain uncertain.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_hull_all_american_marching_band_complex_665bcb7/)",
     "views": [
-      "audit/campus_photo_review/revisions/181/storage/ext_01_sw_hero_photo_match.jpg",
-      "audit/campus_photo_review/revisions/181/storage/ext_02_south_hero_medallion.jpg",
-      "audit/campus_photo_review/revisions/181/storage/ext_03_se_oblique.jpg",
-      "audit/campus_photo_review/revisions/181/storage/ext_04_west_hull_field_elev.jpg",
-      "audit/campus_photo_review/revisions/181/storage/ext_05_nw_oblique_connector.jpg",
-      "audit/campus_photo_review/revisions/181/storage/ext_06_north_trec_connector.jpg",
-      "audit/campus_photo_review/revisions/181/storage/ext_07_ne_oblique.jpg",
-      "audit/campus_photo_review/revisions/181/storage/ext_08_east_parking_elev.jpg",
-      "audit/campus_photo_review/revisions/181/storage/ext_09_west_entry_closeup.jpg",
-      "audit/campus_photo_review/revisions/181/storage/ext_10_south_medallion_closeup.jpg",
-      "audit/campus_photo_review/revisions/181/storage/ext_11_aerial_sw_oblique.jpg",
-      "audit/campus_photo_review/revisions/181/storage/ext_12_aerial_roof_top.jpg",
-      "audit/campus_photo_review/revisions/181/storage/in_cases.jpg",
-      "audit/campus_photo_review/revisions/181/storage/in_int_01_highbay_hero_big_drum.jpg",
-      "audit/campus_photo_review/revisions/181/storage/in_int_02_highbay_north_to_south.jpg",
-      "audit/campus_photo_review/revisions/181/storage/in_int_03_highbay_drum_closeup.jpg",
-      "audit/campus_photo_review/revisions/181/storage/in_int_04_highbay_brass_percussion.jpg",
-      "audit/campus_photo_review/revisions/181/storage/in_int_05_highbay_cart_overhead.jpg",
-      "audit/campus_photo_review/revisions/181/storage/in_int_06_directors_field_office.jpg",
-      "audit/campus_photo_review/revisions/181/storage/in_int_07_uniform_shako_room.jpg",
-      "audit/campus_photo_review/revisions/181/storage/in_int_08_band_locker_room.jpg",
-      "audit/campus_photo_review/revisions/181/storage/in_int_09_ada_restroom_south.jpg",
-      "audit/campus_photo_review/revisions/181/storage/in_int_10_trec_transfer_vestibule.jpg",
-      "audit/campus_photo_review/revisions/181/storage/in_int_11_mep_mechanical_closet.jpg",
-      "audit/campus_photo_review/revisions/181/storage/section.jpg"
+      "audit/campus_photo_review/revisions/181/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/181/exterior9/section.jpg"
     ],
     "references": [
       "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/sources/gsv_auto_3rd_w1.jpg",
@@ -6096,19 +6068,20 @@
       "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/sources/esri_world_imagery_fid431_z20_mosaic.jpg",
       "https://www.purdue.edu/vpsl/news/perspectives-stories/spring-2020/new-bands-building.php"
     ],
-    "report": "audit/campus_photo_review/revisions/181/storage/README.md"
+    "report": "audit/campus_photo_review/revisions/181/exterior9/README.md"
   },
   "modular/buildings/phi_kappa_sigma_fid829.blend": {
     "rank": 182,
     "name": "Phi Kappa Sigma",
-    "asset_sha256": "aa89d2bffaf453a50c16f41f37668984ab9373b8f03250d9db165762c45e6675",
-    "exterior": 8.9,
+    "asset_sha256": "c25cba9bd7dc391ab661202c0dc1031a0eae4879c1463be5265060d5a93dc7d5",
+    "exterior": 9.0,
     "interior": 8.7,
     "status": "official",
-    "finding": "The historic street view supports the shuttered front. The dark and gold hanging panels give the corridor a chapter identity. The photographed mural has a different graphic and its location remains unknown, so the panels cannot count as a match for it.",
+    "finding": "The shuttered bays now show raised pale sills, dark hardware and quieter glazing. The front pediment and paired columns remain distinct.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/phi_kappa_sigma_fid829/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/phi_kappa_sigma_fid829/)",
     "views": [
-      "audit/campus_photo_review/revisions/182/sweep8/views.jpg"
+      "audit/campus_photo_review/revisions/182/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/182/exterior9/section.jpg"
     ],
     "references": [
       "audit/phi_kappa_sigma_fid829/second_pass/sources/A7400306.jpg",
@@ -6116,7 +6089,7 @@
       "audit/phi_kappa_sigma_fid829/second_pass/sources/A7405666.jpg",
       "audit/phi_kappa_sigma_fid829/second_pass/sources/ortho_esri_z19.png"
     ],
-    "report": "audit/campus_photo_review/revisions/182/sweep8/README.md"
+    "report": "audit/campus_photo_review/revisions/182/exterior9/README.md"
   },
   "modular/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend": {
     "rank": 183,

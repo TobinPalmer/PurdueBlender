@@ -7,7 +7,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 rank, dest = sys.argv[sys.argv.index("--")+1:]
-expected = {"171":"b0cabca8a40d0c39", "170":"bf5f228d157a2de7", "162":"e3d302dab68e0a0f", "161":"c0aabe5ea8583f59", "155":"d39d3d91f606dcaa", "154":"1d006a8a1722b722", "148":"2cc2ddc114e4de12", "137":"7162d3a3870e9642", "136":"ecbc593f1a8bcb62", "104":"7ece32773900d8cb", "87":"3d5cecf95a95f17f", "76":"9588c726dc8c20fb", "57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
+expected = {"182":"aa89d2bffaf453a5", "181":"929215abcd8c7b3a", "178":"b4cbbddc0ea8e845", "176":"bfccd3fde3fd944e", "171":"b0cabca8a40d0c39", "170":"bf5f228d157a2de7", "162":"e3d302dab68e0a0f", "161":"c0aabe5ea8583f59", "155":"d39d3d91f606dcaa", "154":"1d006a8a1722b722", "148":"2cc2ddc114e4de12", "137":"7162d3a3870e9642", "136":"ecbc593f1a8bcb62", "104":"7ece32773900d8cb", "87":"3d5cecf95a95f17f", "76":"9588c726dc8c20fb", "57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
 assert hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest().startswith(expected[rank])
 collection = next(c for c in bpy.context.scene.collection.children if c.name.startswith("Asset_"))
 materials = bpy.data.materials
@@ -509,8 +509,112 @@ elif rank == '171':
             block(-.855+j*.254,y,.105,.245,.153,.136,'GEM_StoneBlock')
     block(-.713,0,.052,.618,4.84,.024,'GEM_Mulch')
 
+elif rank == '176':
+    name = "Sigma Chi • Littleton marker and balcony joinery"
+    origin = Vector((861.3872,-278.1862,0))
+    rotation = Matrix.Rotation(-math.atan2(13.116,26.7125),3,'Z')
+    reflective(materials['SC_Glass'],(.031,.044,.052),.55)
+    courses('SC_Brick',(.66,.49,.242),(.488,.352,.162),(.437,.335,.214))
+    # Recessed appearance of the splayed cross on the granite marker.
+    marker = bpy.data.objects['Ext_Trim.001']
+    granite = marker.data.materials.find('Campus finish granite')
+    for i in {i for f in marker.data.polygons if f.material_index==granite for i in f.vertices}:
+        v = marker.data.vertices[i]
+        p = rotation.transposed()@(marker.matrix_world@v.co-origin)
+        p.y = 11.46+(p.y-11.46)*(1.08-.21*p.z)
+        p.z += .087*(p.y-11.46)*p.z
+        v.co = marker.matrix_world.inverted()@(origin+rotation@p)
+    marker.data.update()
+    for j in range(4):
+        for n in range(9):
+            block(-2.519,11.46,.843+.0135*n,.008,.043+.011*n,.013,'SC_DarkBronze')
+            for p in vertices[-8:]:
+                q = rotation.transposed()@(p-origin)
+                center = Vector((-2.519,11.46,.843))
+                p.xyz = origin+rotation@(center+Matrix.Rotation(j*math.pi/2,3,'X')@(q-center))
+    for y in (11.43,18.33):
+        for z in (4.57,5.425,6.694):
+            block(-1.041,y,z,.208,.21,.101,'SC_DarkTimber')
+        for dy in (-.43,.43):
+            block(-1.06,y+dy,6.541,.122,.906,.108,'SC_DarkTimber')
+            for p in vertices[-8:]:
+                q = rotation.transposed()@(p-origin)
+                p.z += (q.y-y-dy)*(.72 if dy>0 else -.72)
+    for j in range(16):
+        block(-1.115,11.554+.442*j,4.38,.17,.114,.181,'SC_DarkTimber')
+    for y in (11.39,18.37):
+        for j in range(6):
+            block(-.15-j*.157,y,4.939,.038,.036,.891,'SC_DarkTimber')
+        block(-.585,y,5.421,1.051,.091,.083,'SC_DarkTimber')
+elif rank == '178':
+    name = "Beta Mu • rectangular gable sash and lintel"
+    origin = Vector((808.0693,-414.8311,0))
+    rotation = Matrix.Rotation(math.radians(-19.3596),3,'Z')
+    origin += rotation@Vector((-8.088,20.634,0))
+    rotation = rotation@Matrix.Rotation(-.05891,3,'Z')
+    # Preserve the arch backing behind a square-headed timber insert.
+    block(-.073,0,11.662,.118,1.546,.873,'BT_Brick')
+    block(-.144,0,11.258,.053,1.444,.097,'BT_Limestone')
+    for y in (-.588,.588):
+        block(-.053,y,10.711,.16,.08,1.136,'BT_CreamTrim')
+    for j in range(5):
+        block(-.077,-.394+.197*j,10.692,.047,.029,1.034,'BT_CreamTrim')
+    for z in (10.209,10.534,10.858,11.186):
+        block(-.083,0,z,.051,1.11,.032,'BT_CreamTrim')
+    for side in (-1,1):
+        for j in range(3):
+            block(-.094,side*(.684+.049*(j%2)),10.395+.343*j,.084,.133+.098*(j%2),.124,'BT_Limestone')
+    reflective(materials['BT_Glass'],(.078,.088,.097),.45)
+    tree = materials['BT_PortalMahogany'].node_tree
+    port = next(n for n in tree.nodes if n.type=='BSDF_PRINCIPLED').inputs[0]
+    if port.is_linked:
+        tone = tree.nodes.new('ShaderNodeHueSaturation')
+        tone.inputs['Value'].default_value = .34
+        tree.links.new(port.links[0].from_socket,tone.inputs['Color'])
+        tree.links.new(tone.outputs[0],port)
+    else:
+        port.default_value = (.079,.033,.015,1)
+
+elif rank == '181':
+    name = "Hull • field entrance flashing and cladding returns"
+    origin = Vector((-.050806,-2.013703,0))
+    rotation = Matrix.Rotation(math.radians(-1.446215),3,'Z')
+    reflective(materials['HULL_Glass_Exterior'],(.057,.091,.115),.62)
+    for y,z,w in [(-5.712,2.24,1.852),(-2.1,3.48,3.61)]:
+        block(-6.642,y,z+.054,.205,w+.195,.079,'HULL_Metal_SilverCoping')
+        block(-6.741,y,z+.019,.034,w+.202,.059,'HULL_Metal_CharcoalFlat')
+        for s in (-1,1):
+            block(-6.573,y+s*(w/2+.027),z/2+.042,.088,.071,z-.083,'HULL_Metal_CharcoalFlat')
+    for y in (-6.2,-5.22):
+        for z in (.78,1.298):
+            block(-6.645,y,z,.174,.037,.042,'HULL_Metal_Chrome')
+        block(-6.738,y,1.039,.034,.033,.556,'HULL_Metal_Chrome')
+    for i in range(76):
+        y = -7.88+i*.207
+        bottom = 3.64 if -3.99<y<-.21 else 2.42 if -6.79<y<-4.66 else .086
+        if bottom < 4.25:
+            block(-6.573,y,(4.25+bottom)/2,.025,.026,4.25-bottom,'HULL_Metal_CharcoalFlat')
+        block(-6.573,y,6.07,.025,.026,2.32,'HULL_Metal_CharcoalFlat')
+elif rank == '182':
+    name = "Phi Kappa Sigma • paired shutter hardware and raised sills"
+    origin = Vector((875.564,-209.969,0))
+    rotation = Matrix.Rotation(math.radians(-22.0016),3,'Z')
+    reflective(materials['PKS_Glass'],(.054,.068,.086),.53)
+    for y in (13,15.6,18.2,26.44,29.04,31.64):
+        for low,high in ((1.17,2.73),(4.51,6.05),(7.77,8.91)):
+            block(10.391,y,low-.103,.216,1.186,.074,'PKS_Limestone')
+            for s in (-1,1):
+                for z in (low+.123,high-.123):
+                    block(10.388,y+s*.789,z,.033,.351,.032,'PKS_DarkBronze')
+                    block(10.367,y+s*.625,z,.052,.051,.089,'PKS_DarkBronze')
+
 mesh = bpy.data.meshes.new(name)
 mesh.from_pydata(vertices,[],faces)
+if rank == '178':
+    uv = mesh.uv_layers.new(name='UVMap')
+    for loop in mesh.loops:
+        p = rotation.transposed()@(mesh.vertices[loop.vertex_index].co-origin)
+        uv.data[loop.index].uv = (p.y+20.634,p.z)
 for slot in slots:
     mesh.materials.append(materials[slot])
 for face,index in zip(mesh.polygons,indices):

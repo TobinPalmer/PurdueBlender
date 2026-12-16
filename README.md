@@ -55,15 +55,15 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 The totals include [Kyle’s eight libraries](#kyles-new-building-libraries). The **232** ranked buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**148 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
+**149 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
 
 | Owner | Buildings | Graded | Both ≥ 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
 | Tobin | 143 | 143 | 93 | 50 |
 | Rossen | 41 | 41 | 30 | 11 |
-| Tobin Mac | 48 | 48 | 21 | 27 |
+| Tobin Mac | 48 | 48 | 22 | 26 |
 | Kyle | 8 | 6 | 4 | 4 |
-| All buildings | 240 | 238 | 148 | 92 |
+| All buildings | 240 | 238 | 149 | 91 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -246,13 +246,13 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 173 | [Purdue Fire Department](modular/buildings/massing_purdue_fire_department_520430b.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-173) · official | No targets |
 | 174 | [First Street Towers, Central (FSTC)](modular/buildings/first_street_towers_central_fstc_929924d.blend) | Tobin Mac | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/174/55b9111fe54e/README.md) · official | Partial · 255 tested |
 | 175 | [David and Bonnie Brunner Farm Animal Hospital](modular/buildings/david_and_bonnie_brunner_farm_animal_hospital.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/175/02adb45cbbbb/README.md) · official | Partial · 24 tested |
-| 176 | [Sigma Chi](modular/buildings/sigma_chi_fid828.blend) | Tobin Mac | [8.8/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/176/sweep8/README.md) · official | Partial · 1 tested |
+| 176 | [Sigma Chi](modular/buildings/sigma_chi_fid828.blend) | Tobin Mac | [9.0/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/176/exterior9/README.md) · official | Partial · 1 tested |
 | 177 | [Marwood Cooperative](modular/buildings/massing_marwood_cooperative_fid827.blend) | Tobin | [9.3/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/177/sweep8/README.md) · official | Partial · 15 tested |
-| 178 | [Beta Theta Pi](modular/buildings/beta_theta_pi_fid826.blend) | Tobin Mac | [8.8/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/178/b4cbbddc0ea8/README.md) · official | Partial · 26 tested |
+| 178 | [Beta Theta Pi](modular/buildings/beta_theta_pi_fid826.blend) | Tobin Mac | [9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/178/exterior9/README.md) · official | Partial · 26 tested |
 | 179 | [Purdue Football Performance Complex (Kozuch Football Performance Center)](modular/buildings/massing_purdue_football_performance_complex_f106c29.blend) | Tobin | [9.2/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/179/weightroom/README.md) · official | Partial · 18 tested |
 | 180 | [Flex Lab](modular/buildings/flex_lab.blend) | Rossen | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-180) · official | Partial · 485 tested |
-| 181 | [Bob & Trudy Hull “All-American” Marching Band Complex](modular/buildings/massing_hull_all_american_marching_band_complex_665bcb7.blend) | Tobin | [8.7/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/181/storage/README.md) · official | Partial · 4 tested |
-| 182 | [Phi Kappa Sigma](modular/buildings/phi_kappa_sigma_fid829.blend) | Tobin Mac | [8.9/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/182/sweep8/README.md) · official | Partial · 57 tested |
+| 181 | [Bob & Trudy Hull “All-American” Marching Band Complex](modular/buildings/massing_hull_all_american_marching_band_complex_665bcb7.blend) | Tobin | [9.0/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/181/exterior9/README.md) · official | Partial · 4 tested |
+| 182 | [Phi Kappa Sigma](modular/buildings/phi_kappa_sigma_fid829.blend) | Tobin Mac | [9.0/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/182/exterior9/README.md) · official | Partial · 57 tested |
 | 183 | [West Lafayette Junior-Senior High School](modular/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-183) · official | No targets |
 | 184 | [Utility Plant Office Facility](modular/buildings/utility_plant_office_facility_e219ef5.blend) | Tobin Mac | [8.3/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/184/sweep8/README.md) · official | Partial · 59 tested |
 | 185 | [Hillenbrand Hall](modular/buildings/massing_hillenbrand_hall_a71e418.blend) | Tobin | [9.4/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/185/08858f91fb51/README.md) · official | Partial · 231 tested |

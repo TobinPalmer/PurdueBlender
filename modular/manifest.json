@@ -135939,9 +135939,10 @@
         "Hull_Glazing",
         "Hull_Interior_Band_Props",
         "Hull_Interior_Shell_Structure",
-        "Hull_Roof_System"
+        "Hull_Roof_System",
+        "Hull \u2022 field entrance flashing and cladding returns"
       ],
-      "object_count": 31,
+      "object_count": 32,
       "bounds_world_m": [
         [
           -900.5014,
@@ -135993,8 +135994,8 @@
       "local_coordinates": true,
       "local_bounds_m": [
         [
-          -7.11468,
-          6.98302
+          -7.1147,
+          6.983
         ],
         [
           -10.2493,
@@ -136009,7 +136010,7 @@
       "independent_grade": 8.4,
       "master_integration_status": "PASS: fresh-opened master marker and linked library match manifest; world bounds error <= 0.01 m",
       "master_integration_evidence": "audit/hull_all_american_marching_band_complex/master_integration_2026-10-26.json",
-      "asset_sha256": "929215abcd8c7b3a5185b71e969dce2dea091fe8326a78f5a9ed88f9e9da478d"
+      "asset_sha256": "ca4ffce56ecd06f6a0d7ae602d80135b388fa30075195b15a407970bca4876de"
     },
     {
       "id": "islamic_societyof_greater_lafayette_0130012",
@@ -199546,9 +199547,10 @@
         "Littleton | drip sill 104",
         "Littleton | drip sill 110",
         "Littleton | drip sill 116",
-        "SIGMA CHI | gable"
+        "SIGMA CHI | gable",
+        "Sigma Chi \u2022 Littleton marker and balcony joinery"
       ],
-      "object_count": 78,
+      "object_count": 79,
       "bounds_world_m": [
         [
           860.8793,
@@ -199597,7 +199599,7 @@
       "source_address": "202 Littleton St",
       "source_crosswalk_status": "Purdue BuildingShapesZip4 FID 828 names Sigma Chi at 202 Littleton St; the current Delta Delta chapter house page confirms the name and address. The complete transformed six-vertex GIS ring forms the wall-plan outline.",
       "independent_grade": 8.25,
-      "asset_sha256": "bfccd3fde3fd944e842260c72e8a7aac5b537c4b2d2d379c167a4da2271f0225"
+      "asset_sha256": "12637b4efbc41f1bf580d4b9abac6ed700befacd4f7ab8b12ac288633e6c7bf1"
     },
     {
       "id": "gamma_phi_beta",
@@ -206672,9 +206674,10 @@
         "LT_Corr_3F_N3",
         "LT_StairM_3F",
         "LT_StairN_3F",
-        "Photographic revision 178"
+        "Photographic revision 178",
+        "Beta Mu \u2022 rectangular gable sash and lintel"
       ],
-      "object_count": 75,
+      "object_count": 76,
       "bounds_world_m": [
         [
           805.9536,
@@ -206726,7 +206729,7 @@
       "independent_grade_file": "../audit/beta_theta_pi/independent_grade_revision_4/result.json",
       "evidence_file": "../audit/beta_theta_pi/evidence.json",
       "sha256": "34d0b02c5e76284e3751f1b533d6489074aced3c9eddb7f5bb006ae255957277",
-      "asset_sha256": "b4cbbddc0ea8e845b90b897af6ce7343445106cf321d8d07404860df93f893b7"
+      "asset_sha256": "0b4ac761b54109ea27325dd785b3814b5d9314905f48bb876bafe34eb852f8be"
     },
     {
       "id": "phi_kappa_sigma_fid829",
@@ -206805,9 +206808,10 @@
         "LT_3F_Bath_1",
         "LT_3F_Bath_2",
         "PHI KAPPA SIGMA | pennant",
-        "Photographic revision 182"
+        "Photographic revision 182",
+        "Phi Kappa Sigma \u2022 paired shutter hardware and raised sills"
       ],
-      "object_count": 71,
+      "object_count": 72,
       "bounds_world_m": [
         [
           875.564,
@@ -206852,7 +206856,7 @@
       ],
       "accuracy_status": "Independently verified 10.0/10.0 exterior + 10.0/10.0 interior (audit/phi_kappa_sigma_fid829/second_pass/review_r04/result.json); SHA-256 57bd05da72ffb51914f442aa02dfb443725bdc29300fa9c857d73d751619fcfa; fresh-open verified in Blender 5.3.1 with 5/5 packed RGBA textures and 0/0/0 SAT.",
       "placement_transform": "identity; object coordinates retained in campus world space",
-      "asset_sha256": "aa89d2bffaf453a50c16f41f37668984ab9373b8f03250d9db165762c45e6675"
+      "asset_sha256": "c25cba9bd7dc391ab661202c0dc1031a0eae4879c1463be5265060d5a93dc7d5"
     },
     {
       "id": "utility_plant_office_facility_e219ef5",
