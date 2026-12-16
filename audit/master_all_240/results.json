@@ -2784,9 +2784,9 @@
       "key": 76,
       "name": "Delta Gamma",
       "asset": "modular/buildings/massing_house_301840872_582df9d.blend",
-      "sha256": "9588c726dc8c20fb768dd6258a7a38ead58afda4464e8ec71e467f13a53120a9",
+      "sha256": "fcf0f614b520ba975909c4ad6744deb261949c4b1e5835b40ce6e32bd5f7b7f6",
       "collection": "Asset_massing_house_301840872_582df9d",
-      "object_count": 688,
+      "object_count": 689,
       "translation_m": [
         0,
         0,
@@ -2834,7 +2834,8 @@
           43.64157979249954
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675734.17146,4928226.65674,-9675656.95643,4928304.13119&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "9588c726dc8c20fb768dd6258a7a38ead58afda4464e8ec71e467f13a53120a9"
     },
     {
       "key": 77,
@@ -3232,9 +3233,9 @@
       "key": 87,
       "name": "Islamic Society of Greater Lafayette (ISGL)",
       "asset": "modular/buildings/islamic_societyof_greater_lafayette_0130012.blend",
-      "sha256": "3d5cecf95a95f17fba52467e564be9e5ad87129c5435edbdc89ee1d54ddecda1",
+      "sha256": "bd36dd49b3de4501b8f4f23a7e34d2aceb0072d4dfd91ea3dbcc1a14cba2e268",
       "collection": "Asset_islamic_societyof_greater_lafayette_0130012",
-      "object_count": 99,
+      "object_count": 100,
       "translation_m": [
         0,
         0,
@@ -3242,19 +3243,20 @@
       ],
       "world_bounds_m": [
         [
-          -444.9937,
+          -445.2079,
           -418.6686
         ],
         [
-          -227.5128,
+          -227.7432,
           -202.6094
         ],
         [
-          0.0,
+          -0.0247,
           9.65
         ]
       ],
-      "previous_status": "Verified"
+      "previous_status": "Verified",
+      "placement_audit_sha256": "3d5cecf95a95f17fba52467e564be9e5ad87129c5435edbdc89ee1d54ddecda1"
     },
     {
       "key": 88,
@@ -3792,9 +3794,9 @@
       "key": 104,
       "name": "Alpha Tau Omega",
       "asset": "modular/buildings/massing_house_301840870_c45a5f4.blend",
-      "sha256": "7ece32773900d8cb4482934fb8ea9a11587fabfb7f6a9782aca04ecdbf7b05d5",
+      "sha256": "914bea104ae14663a363efcc582f14d30aedbb35e549f9f88fe77c43e7e0d664",
       "collection": "Asset_massing_house_301840870_c45a5f4",
-      "object_count": 470,
+      "object_count": 471,
       "translation_m": [
         0,
         0,
@@ -3842,7 +3844,8 @@
           107.51311153411865
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675805.41659,4928280.69517,-9675698.22352,4928388.24912&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "7ece32773900d8cb4482934fb8ea9a11587fabfb7f6a9782aca04ecdbf7b05d5"
     },
     {
       "key": 105,

@@ -93838,9 +93838,10 @@
         "Tudor arch.046",
         "Tudor arch.047",
         "Wax",
-        "Wax.001"
+        "Wax.001",
+        "ATO \u2022 Russell downpipes and scuppers"
       ],
-      "object_count": 470,
+      "object_count": 471,
       "bounds_world_m": [
         [
           -449.925,
@@ -93885,7 +93886,7 @@
           13.890000343322754
         ]
       ],
-      "asset_sha256": "7ece32773900d8cb4482934fb8ea9a11587fabfb7f6a9782aca04ecdbf7b05d5"
+      "asset_sha256": "914bea104ae14663a363efcc582f14d30aedbb35e549f9f88fe77c43e7e0d664"
     },
     {
       "id": "massing_house_301840871_5d1bc06",
@@ -94669,9 +94670,10 @@
         "Vent cap",
         "Vent cap.001",
         "Vent cap.002",
-        "\u0394 \u0393"
+        "\u0394 \u0393",
+        "Waldron \u2022 terrace irons and lantern frames"
       ],
-      "object_count": 688,
+      "object_count": 689,
       "bounds_world_m": [
         [
           -403.0325,
@@ -94716,7 +94718,7 @@
           16.0
         ]
       ],
-      "asset_sha256": "9588c726dc8c20fb768dd6258a7a38ead58afda4464e8ec71e467f13a53120a9"
+      "asset_sha256": "fcf0f614b520ba975909c4ad6744deb261949c4b1e5835b40ce6e32bd5f7b7f6"
     },
     {
       "id": "massing_house_301840873_a67ad63",
@@ -136113,20 +136115,21 @@
         "ISGL_Notice_Whiteboard",
         "ISGL_Sconce_Charcoal",
         "ISGL_Sconce_WarmGlow",
-        "ISGL_ShoeStorage_Walnut"
+        "ISGL_ShoeStorage_Walnut",
+        "ISGL \u2022 Russell garden enclosure and First Street shrubs"
       ],
-      "object_count": 99,
+      "object_count": 100,
       "bounds_world_m": [
         [
-          -444.9937,
+          -445.2079,
           -418.6686
         ],
         [
-          -227.5128,
+          -227.7432,
           -202.6094
         ],
         [
-          0.0,
+          -0.0247,
           9.65
         ]
       ],
@@ -136160,7 +136163,7 @@
           8.149999618530273
         ]
       ],
-      "asset_sha256": "3d5cecf95a95f17fba52467e564be9e5ad87129c5435edbdc89ee1d54ddecda1"
+      "asset_sha256": "bd36dd49b3de4501b8f4f23a7e34d2aceb0072d4dfd91ea3dbcc1a14cba2e268"
     },
     {
       "id": "jimmy_john_s_12edba1",

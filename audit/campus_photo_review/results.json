@@ -2547,33 +2547,15 @@
   "modular/buildings/massing_house_301840872_582df9d.blend": {
     "rank": 76,
     "name": "Delta Gamma",
-    "asset_sha256": "9588c726dc8c20fb768dd6258a7a38ead58afda4464e8ec71e467f13a53120a9",
-    "exterior": 8.9,
+    "asset_sha256": "fcf0f614b520ba975909c4ad6744deb261949c4b1e5835b40ce6e32bd5f7b7f6",
+    "exterior": 9.1,
     "interior": 8.6,
     "status": "official",
-    "finding": "Fourteen west openings now admit views through the masonry. Artwork sits inside between lights. Dining finishes, dark stairs and uncertain residential coverage remain deductions.",
+    "finding": "The Waldron terrace now has pitched iron rails, a legible glazed transom and framed coach lights. The side door panels still read too dark.",
     "previous": "[9.19/10 ext · 9.08/10 int (solo)](audit/grade9/76.md)",
     "views": [
-      "audit/campus_photo_review/revisions/76/house/approach.jpg",
-      "audit/campus_photo_review/revisions/76/house/front.jpg",
-      "audit/campus_photo_review/revisions/76/house/in_bedroom.jpg",
-      "audit/campus_photo_review/revisions/76/house/in_dining.jpg",
-      "audit/campus_photo_review/revisions/76/house/in_gallery.jpg",
-      "audit/campus_photo_review/revisions/76/house/in_parlor.jpg",
-      "audit/campus_photo_review/revisions/76/house/in_reverse.jpg",
-      "audit/campus_photo_review/revisions/76/house/in_small_dining.jpg",
-      "audit/campus_photo_review/revisions/76/house/in_stair.jpg",
-      "audit/campus_photo_review/revisions/76/house/in_tables.jpg",
-      "audit/campus_photo_review/revisions/76/house/in_twin_room.jpg",
-      "audit/campus_photo_review/revisions/76/house/in_upper_lounge.jpg",
-      "audit/campus_photo_review/revisions/76/house/in_upper_west.jpg",
-      "audit/campus_photo_review/revisions/76/house/in_west.jpg",
-      "audit/campus_photo_review/revisions/76/house/lights.jpg",
-      "audit/campus_photo_review/revisions/76/house/reverse.jpg",
-      "audit/campus_photo_review/revisions/76/house/roof.jpg",
-      "audit/campus_photo_review/revisions/76/house/section.jpg",
-      "audit/campus_photo_review/revisions/76/house/side_entry.jpg",
-      "audit/campus_photo_review/revisions/76/house/west.jpg"
+      "audit/campus_photo_review/revisions/76/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/76/exterior9/section.jpg"
     ],
     "references": [
       "audit/massing_house_301840872_582df9d/second_pass/sources/s04_purdue_news_2020_elevated_se_hero.jpg",
@@ -2587,7 +2569,7 @@
       "https://purdue.deltagamma.org/the-house",
       "https://cvanzelst.wordpress.com/2015/02/15/31/"
     ],
-    "report": "audit/campus_photo_review/revisions/76/house/README.md"
+    "report": "audit/campus_photo_review/revisions/76/exterior9/README.md"
   },
   "modular/buildings/mackey_arena.blend": {
     "rank": 77,
@@ -2965,37 +2947,15 @@
   "modular/buildings/islamic_societyof_greater_lafayette_0130012.blend": {
     "rank": 87,
     "name": "Islamic Society of Greater Lafayette (ISGL)",
-    "asset_sha256": "3d5cecf95a95f17fba52467e564be9e5ad87129c5435edbdc89ee1d54ddecda1",
-    "exterior": 8.7,
+    "asset_sha256": "bd36dd49b3de4501b8f4f23a7e34d2aceb0072d4dfd91ea3dbcc1a14cba2e268",
+    "exterior": 9.0,
     "interior": 8.6,
     "status": "official",
-    "finding": "First Street now has its notice board, racks and recessed paired doors. The solid shoe cabinet is open shelving. Prayer spaces still repeat and the full boundary and planting are incomplete.",
+    "finding": "Smoked glazing, west timber enclosure and low plantings restore the contrast and garden edge at the dome. Landscaping and the rear return remain approximate.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/islamic_societyof_greater_lafayette_0130012/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/islamic_societyof_greater_lafayette_0130012/)",
     "views": [
-      "audit/campus_photo_review/revisions/87/mosque/corner.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/in_int_L1_annex_iftar_kitchen.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/in_int_L1_foyer_shoe_stair.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/in_int_L1_foyer_sw_corner.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/in_int_L1_main_prayer_hall.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/in_int_L1_prayer_sw_beams.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/in_int_L1_restroom.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/in_int_L1_wudu_room.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/in_int_L2_classroom.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/in_int_L2_imam_office.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/in_int_L2_library_imam.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/in_int_L2_mashrabiya_niche.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/in_int_L2_womens_gallery.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/in_rack.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/loggia.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/matched_nw_oblique.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/matched_roof_aerial.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/matched_se_oblique.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/matched_south_front.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/matched_sw_gazebo.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/matched_west_russell.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/northeast.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/open.jpg",
-      "audit/campus_photo_review/revisions/87/mosque/section.jpg"
+      "audit/campus_photo_review/revisions/87/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/87/exterior9/section.jpg"
     ],
     "references": [
       "audit/islamic_societyof_greater_lafayette_0130012/second_pass/sources/isgl_exterior_homeofpurdue.jpg",
@@ -3004,7 +2964,7 @@
       "audit/islamic_societyof_greater_lafayette_0130012/second_pass/sources/sv_south_front_first_st.jpg",
       "https://www.masjidisgl.org/"
     ],
-    "report": "audit/campus_photo_review/revisions/87/mosque/README.md"
+    "report": "audit/campus_photo_review/revisions/87/exterior9/README.md"
   },
   "modular/buildings/rawls_hall.blend": {
     "rank": 88,
@@ -3616,35 +3576,15 @@
   "modular/buildings/massing_house_301840870_c45a5f4.blend": {
     "rank": 104,
     "name": "Alpha Tau Omega",
-    "asset_sha256": "7ece32773900d8cb4482934fb8ea9a11587fabfb7f6a9782aca04ecdbf7b05d5",
-    "exterior": 8.6,
+    "asset_sha256": "914bea104ae14663a363efcc582f14d30aedbb35e549f9f88fe77c43e7e0d664",
+    "exterior": 9.0,
     "interior": 8.8,
     "status": "official",
-    "finding": "Restored flagstone, turned oak balusters and continuous stair landings. Removed former bedroom geometry intersecting the new stairs. The addition window rhythm and current room allocations remain uncertain.",
+    "finding": "Raised sash divisions, slimmer limestone returns, paired dark downpipes and the extended louver screen bring the Russell corner closer to the July street view. The rear elevation remains less certain.",
     "previous": "[9.08/10 ext · 9.05/10 int (solo)](audit/grade9/104.md) · [Earlier review](audit/massing_house_301840870_c45a5f4/second_pass/review_r06/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/104/return/01_ext_hero_west_russell.jpg",
-      "audit/campus_photo_review/revisions/104/return/02_ext_nw_tower_dormers_gsv.jpg",
-      "audit/campus_photo_review/revisions/104/return/03_ext_sw_tower_1963_gsv.jpg",
-      "audit/campus_photo_review/revisions/104/return/09_ext_closeup_gothic_tower.jpg",
-      "audit/campus_photo_review/revisions/104/return/10_ext_closeup_nw_monument.jpg",
-      "audit/campus_photo_review/revisions/104/return/in_11_int_f1_foyer_flagstone_stair.jpg",
-      "audit/campus_photo_review/revisions/104/return/in_12_int_f1_living_inglenook.jpg",
-      "audit/campus_photo_review/revisions/104/return/in_13_int_f1_billiards_lounge.jpg",
-      "audit/campus_photo_review/revisions/104/return/in_18_int_f2_oriel_study_lounge.jpg",
-      "audit/campus_photo_review/revisions/104/return/in_19_int_f2_chapter_suite_nw.jpg",
-      "audit/campus_photo_review/revisions/104/return/in_addition.jpg",
-      "audit/campus_photo_review/revisions/104/return/in_down.jpg",
-      "audit/campus_photo_review/revisions/104/return/in_flagstone.jpg",
-      "audit/campus_photo_review/revisions/104/return/in_kitchen_cabinetry.jpg",
-      "audit/campus_photo_review/revisions/104/return/in_landing.jpg",
-      "audit/campus_photo_review/revisions/104/return/in_newel.jpg",
-      "audit/campus_photo_review/revisions/104/return/in_rail.jpg",
-      "audit/campus_photo_review/revisions/104/return/in_south_return.jpg",
-      "audit/campus_photo_review/revisions/104/return/in_stair_return.jpg",
-      "audit/campus_photo_review/revisions/104/return/in_study_nook.jpg",
-      "audit/campus_photo_review/revisions/104/return/in_washroom_partitions.jpg",
-      "audit/campus_photo_review/revisions/104/return/section.jpg"
+      "audit/campus_photo_review/revisions/104/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/104/exterior9/section.jpg"
     ],
     "references": [
       "audit/massing_house_301840870_c45a5f4/second_pass/sources/gsv_01_north_4th_w_2023-07.jpg",
@@ -3657,9 +3597,10 @@
       "audit/massing_house_301840870_c45a5f4/second_pass/sources/NPS-2000-P11_north_elevation_4th_st_1480.jpg",
       "https://www.purdueato.org/history",
       "https://d3n9y02raazwpg.cloudfront.net/westlafayette/36f23a6b-6e51-4baf-8570-898afd9ac898-5fd149e8-d309-4736-aa96-e0f287e9c718-1677000287.pdf#page=67",
-      "https://www.evergreencampusrentals.com/revive"
+      "https://www.evergreencampusrentals.com/revive",
+      "audit/massing_house_301840870_c45a5f4/second_pass/sources/gsv_05_west_russell_sw_2023-07.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/104/return/README.md"
+    "report": "audit/campus_photo_review/revisions/104/exterior9/README.md"
   },
   "modular/buildings/horticulture_building.blend": {
     "rank": 105,

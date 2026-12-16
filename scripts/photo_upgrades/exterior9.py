@@ -1,4 +1,4 @@
-"""Facade corrections for queue rows 57, 58 and 60. Run Blender -P … -- RANK OUTPUT."""
+"""Facade corrections for campus libraries. Run Blender -P … -- RANK OUTPUT."""
 from pathlib import Path
 import hashlib
 import math
@@ -7,7 +7,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 rank, dest = sys.argv[sys.argv.index("--")+1:]
-expected = {"57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
+expected = {"104":"7ece32773900d8cb", "87":"3d5cecf95a95f17f", "76":"9588c726dc8c20fb", "57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
 assert hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest().startswith(expected[rank])
 collection = next(c for c in bpy.context.scene.collection.children if c.name.startswith("Asset_"))
 materials = bpy.data.materials
@@ -116,6 +116,135 @@ elif rank == '60':
                 block(a-.007 if side=='West' else b+.007,(c+d)/2,z,.017,d-c,.014,'Warm gray sage clapboard')
             else:
                 block((a+b)/2,c-.007 if side=='South' else d+.007,z,b-a,.017,.014,'Warm gray sage clapboard')
+
+elif rank == '76':
+    name = "Waldron • terrace irons and lantern frames"
+    iron = 'Bronze frames.002'
+    for y in (13.19,15.22):
+        for j in range(6):
+            x = -370.847+j*.317
+            foot = 1.02-.17*j
+            w = .044 if j in (0,5) else .022
+            block(x,y,foot+.45,w,w,.91,iron)
+            block(x,y,foot+.022,w+.036,w+.036,.05,iron)
+            block(x,y,foot+.72,w+.018,w+.018,.041,iron)
+        for level in (.9,.17):
+            block(-370.0545,y,.595+level,1.68,.055,.046,iron)
+            for point in vertices[-8:]:
+                point.z -= (point.x+370.0545)*.17/.317
+    for y in (12.984,15.429):
+        for z in (2.84,3.1):
+            block(-378.821,y,z,.018,.242,.018,iron)
+        block(-378.819,y,2.984,.015,.014,.495,iron)
+        block(-378.96,y,3.297,.119,.111,.107,iron)
+    # Recessed, divided fanlight under the projecting central cornice.
+    block(-378.968,14.206,3.374,.022,1.76,.39,'Low iron blue glass')
+    for j in range(7):
+        block(-378.945,13.336+.29*j,3.374,.032,.032,.396,'Painted warm white.001')
+    for z in (3.18,3.566):
+        block(-378.94,14.206,z,.042,1.79,.038,'Painted warm white.001')
+
+elif rank == '87':
+    name = "ISGL • Russell garden enclosure and First Street shrubs"
+    origin = Vector((-441.815911,-224.345195,0))
+    rotation = Matrix.Rotation(math.atan2(-.029810,.999556),3,'Z')
+    glazing = bpy.data.objects['ISGL_ExtTrim_Glass'].material_slots[0]
+    glazing.material = glazing.material.copy()
+    glazing.material.name = 'ISGL Russell smoke glass'
+    reflective(glazing.material,(.038,.042,.05),.62)
+    for i in range(7):
+        v = 12.6 - (i+1)*1.54
+        block(-2.82,v,.76,.1,.1,1.52,'ISGL_Walnut')
+        block(-2.82,v,1.523,.137,.137,.047,'ISGL_Oak')
+        for z in (.362,1.182):
+            block(-2.82,v+.77,z,.06,1.44,.084,'ISGL_Walnut')
+        for j in range(11):
+            y = v+.109+j*.13
+            block(-2.884,y,.65,.038,.095,1.14,'ISGL_Oak')
+            for p in vertices[-4:]:
+                p.z += .095 if p.y > (origin+rotation@Vector((-2.884,y,0))).y else 0
+    for y in (1.82,20.3):
+        for z in (.362,1.182):
+            block(-1.41,y,z,2.74,.061,.084,'ISGL_Walnut')
+        for i in range(21):
+            block(-2.71+i*.13,y-.05,.65,.096,.036,1.14,'ISGL_Oak')
+    import bmesh
+    foliage = 'ISGL_Evergreen'
+    slots.append(foliage)
+    for i,(x,y,height) in enumerate([(-2.91,-2.81,.93),(-.56,-3.06,.61),
+                                     (-.22,-2.75,.53),(8.19,-.61,.75),(8.94,-.52,.65),
+                                     (9.64,-.57,.54),(10.32,-.51,.61)]):
+        bm = bmesh.new()
+        bmesh.ops.create_icosphere(bm,subdivisions=2,radius=1)
+        bm.verts.index_update()
+        start = len(vertices)
+        for v in bm.verts:
+            a,b,c = v.co*(1+.12*math.sin(42*v.index+i))
+            vertices.append(origin+rotation@Vector((x+.42*a,y+.37*b,height*(.51+.5*c))))
+        for f in bm.faces:
+            faces.append(tuple(start+v.index for v in f.verts))
+            indices.append(slots.index(foliage))
+        bm.free()
+
+elif rank == '104':
+    name = "ATO • Russell downpipes and scuppers"
+    origin = Vector((-425.2839,65.0183,0))
+    rotation = Matrix.Rotation(math.radians(1.4017),3,'Z')
+    # Move the meeting rails and both adjoining edges of the glass together.
+    for key,mat in [('Trim','ATO_Alum_White'),('Glass','ATO_Glass_Revive')]:
+        obj = bpy.data.objects['ATO_Exterior_'+key]
+        mesh = obj.data
+        slot = mesh.materials.find(mat)
+        moved = 0
+        for i in {i for f in mesh.polygons if f.material_index==slot for i in f.vertices}:
+            v = mesh.vertices[i]
+            u,y,z = rotation.transposed() @ (obj.matrix_world @ v.co-origin)
+            if (u < -22.20 or y < -18.6) and any(abs(z-h)<.042 for h in (2.79,5.84,8.89,11.94)):
+                v.co += obj.matrix_world.inverted().to_3x3() @ Vector((0,0,.396))
+                moved += 1
+        print(key,moved)
+        assert moved > 100
+        mesh.update()
+    reflective(materials['ATO_Glass_Revive'],(.083,.14,.132),.48)
+    tree = materials['ATO_Brick_Revive'].node_tree
+    base = next(n for n in tree.nodes if n.type=='BSDF_PRINCIPLED').inputs[0]
+    hsv = tree.nodes.new('ShaderNodeHueSaturation')
+    hsv.inputs['Value'].default_value = 1.56
+    hsv.inputs['Saturation'].default_value = .81
+    tree.links.new(base.links[0].from_socket,hsv.inputs['Color'])
+    tree.links.new(hsv.outputs[0],base)
+    for y in (-13.03,-14.06):
+        block(-22.504,y,6.6,.113,.114,13.14,'ATO_Iron_Black')
+        block(-22.526,y,13.22,.2,.23,.26,'ATO_Alum_Dark')
+        for j in range(5):
+            block(-22.491,y,.46+j*3.055,.166,.16,.047,'ATO_Alum_Dark')
+    # The two Russell corners use narrower alternating returns than the alley.
+    trim = bpy.data.objects['ATO_Exterior_Trim']
+    transform = trim.matrix_world
+    for v in trim.data.vertices:
+        pos = rotation.transposed() @ (transform @ v.co-origin)
+        for y,sign in [(-19.3,-1),(-5.53,1)]:
+            for length in (.45,.75):
+                if abs(pos.x+22.4+length)<.002 and min(abs(pos.y-y-sign*d) for d in (.006,.066))<.002:
+                    pos.x = -22.4 + length*.58
+                if abs(pos.y-y+sign*length)<.002 and min(abs(pos.x+22.4+d) for d in (.006,.066))<.002:
+                    pos.y = y-sign*length*.58
+        v.co = transform.inverted() @ (origin+rotation @ pos)
+    trim.data.update()
+    stone = materials['ATO_Limestone_Trim'].node_tree
+    shader = next(n for n in stone.nodes if n.type=='BSDF_PRINCIPLED')
+    shader.inputs[0].default_value = (.52,.458,.39,1)
+
+    # Continue the south screen toward Russell on the existing fence line.
+    for j in range(5):
+        x = -22.1+j*2.32
+        block(x,-21.6,1.24,.10,.13,2.52,'ATO_Galvanized')
+        block(x,-21.6,.06,.24,.23,.12,'ATO_Concrete_Pad')
+    for j in range(14):
+        block(-16.325,-21.6,.2025+.158*j,11.55,.10,.025,'ATO_Galvanized')
+        for i,p in enumerate(vertices[-8:]):
+            p.z += .03 if i%4 >= 2 else -.03
+    block(-16.325,-21.6,2.43,11.55,.06,.06,'ATO_Galvanized')
 
 mesh = bpy.data.meshes.new(name)
 mesh.from_pydata(vertices,[],faces)
