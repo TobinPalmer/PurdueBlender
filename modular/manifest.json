@@ -153152,9 +153152,10 @@
         "Smalley approach 1",
         "Smalley approach 2",
         "Smalley approach 3",
-        "Smalley approach 4"
+        "Smalley approach 4",
+        "Smalley \u2022 west directory trim and bronze glazing beads"
       ],
-      "object_count": 82,
+      "object_count": 83,
       "bounds_world_m": [
         [
           -836.9808,
@@ -153199,7 +153200,7 @@
           3.799999952316284
         ]
       ],
-      "asset_sha256": "e3d302dab68e0a0f85045360d60e698ebd2a489ef77d2fa353086587e9d621b7"
+      "asset_sha256": "b5e205af1f73108903044bff788300f544bdc95dba83a4a6237f9092bae4ef24"
     },
     {
       "id": "massing_smith_hall_4c2018f",
@@ -164309,9 +164310,10 @@
         "VMIF_Roofs",
         "VMIF_Sign_NorthHeader",
         "VMIF_Sign_WestReceiving",
-        "West pair | formed flashing and end dams"
+        "West pair | formed flashing and end dams",
+        "VMIF \u2022 roof apron and central flashing"
       ],
-      "object_count": 42,
+      "object_count": 43,
       "bounds_world_m": [
         [
           -140.7435,
@@ -164356,7 +164358,7 @@
           16.0
         ]
       ],
-      "asset_sha256": "bf5f228d157a2de70808c7c9b508d61febd68e87cc8e90198956e31b9f8b6b0b"
+      "asset_sha256": "04b4bf3d9346444794393af0d784c6edad6235ff8e1ccb035f5c3c9f77513b5d"
     },
     {
       "id": "massing_village_bottle_shoppe_6a17e23",
@@ -205272,16 +205274,17 @@
         "L_3F_Bath",
         "L_3F_Loft",
         "L_3F_NorthBay",
-        "L_3F_South"
+        "L_3F_South",
+        "Gemini \u2022 Littleton wall joints and uplights"
       ],
-      "object_count": 112,
+      "object_count": 113,
       "bounds_world_m": [
         [
           811.0108,
           854.3444
         ],
         [
-          -361.2644,
+          -361.2643,
           -309.9343
         ],
         [
@@ -205318,19 +205321,19 @@
       "independent_grade_file": "../audit/gemini/independent_grade_goal_r3/result.json",
       "local_bounds_m": [
         [
-          -21.85417,
-          21.47943
+          -21.8542,
+          21.4794
         ],
         [
-          -25.59526,
-          25.73484
+          -25.5952,
+          25.7348
         ],
         [
           -0.08,
           13.61
         ]
       ],
-      "asset_sha256": "b0cabca8a40d0c3937f00094b0efcae05f86fc8258f7e200afad63d0ff238573"
+      "asset_sha256": "048eeee754addbecf35f2dccd735880b34b3d597023270e1a6b46c2aa970740c"
     },
     {
       "id": "massing_marwood_cooperative_fid827",

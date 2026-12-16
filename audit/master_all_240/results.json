@@ -6209,9 +6209,9 @@
       "key": 162,
       "name": "Smalley Center",
       "asset": "modular/buildings/smalley_center_1902608.blend",
-      "sha256": "e3d302dab68e0a0f85045360d60e698ebd2a489ef77d2fa353086587e9d621b7",
+      "sha256": "b5e205af1f73108903044bff788300f544bdc95dba83a4a6237f9092bae4ef24",
       "collection": "Asset_smalley_center_1902608",
-      "object_count": 82,
+      "object_count": 83,
       "translation_m": [
         0,
         0,
@@ -6231,7 +6231,8 @@
           8.29
         ]
       ],
-      "previous_status": "Verified"
+      "previous_status": "Verified",
+      "placement_audit_sha256": "e3d302dab68e0a0f85045360d60e698ebd2a489ef77d2fa353086587e9d621b7"
     },
     {
       "key": 163,
@@ -6461,9 +6462,9 @@
       "key": 170,
       "name": "Veterinary Medicine Isolation Facility",
       "asset": "modular/buildings/veterinary_medicine_isolation_facility_66d1305.blend",
-      "sha256": "bf5f228d157a2de70808c7c9b508d61febd68e87cc8e90198956e31b9f8b6b0b",
+      "sha256": "04b4bf3d9346444794393af0d784c6edad6235ff8e1ccb035f5c3c9f77513b5d",
       "collection": "Asset_veterinary_medicine_isolation_facility_66d1305",
-      "object_count": 42,
+      "object_count": 43,
       "translation_m": [
         0,
         0,
@@ -6483,15 +6484,16 @@
           6.77
         ]
       ],
-      "previous_status": "Verified"
+      "previous_status": "Verified",
+      "placement_audit_sha256": "bf5f228d157a2de70808c7c9b508d61febd68e87cc8e90198956e31b9f8b6b0b"
     },
     {
       "key": 171,
       "name": "Gemini Cooperative",
       "asset": "modular/buildings/massing_gemini_cooperative_fid825.blend",
-      "sha256": "b0cabca8a40d0c3937f00094b0efcae05f86fc8258f7e200afad63d0ff238573",
+      "sha256": "048eeee754addbecf35f2dccd735880b34b3d597023270e1a6b46c2aa970740c",
       "collection": "Asset_massing_gemini_cooperative_fid825",
-      "object_count": 112,
+      "object_count": 113,
       "translation_m": [
         832.864968388057,
         -335.6691437738087,
@@ -6503,7 +6505,7 @@
           854.3444
         ],
         [
-          -361.2644,
+          -361.2643,
           -309.9343
         ],
         [
@@ -6539,7 +6541,8 @@
           -294.181575012207
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9674150.24643,4927750.14743,-9674041.51933,4927859.2347&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "b0cabca8a40d0c3937f00094b0efcae05f86fc8258f7e200afad63d0ff238573"
     },
     {
       "key": 172,

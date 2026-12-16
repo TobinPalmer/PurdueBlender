@@ -7,7 +7,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 rank, dest = sys.argv[sys.argv.index("--")+1:]
-expected = {"161":"c0aabe5ea8583f59", "155":"d39d3d91f606dcaa", "154":"1d006a8a1722b722", "148":"2cc2ddc114e4de12", "137":"7162d3a3870e9642", "136":"ecbc593f1a8bcb62", "104":"7ece32773900d8cb", "87":"3d5cecf95a95f17f", "76":"9588c726dc8c20fb", "57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
+expected = {"171":"b0cabca8a40d0c39", "170":"bf5f228d157a2de7", "162":"e3d302dab68e0a0f", "161":"c0aabe5ea8583f59", "155":"d39d3d91f606dcaa", "154":"1d006a8a1722b722", "148":"2cc2ddc114e4de12", "137":"7162d3a3870e9642", "136":"ecbc593f1a8bcb62", "104":"7ece32773900d8cb", "87":"3d5cecf95a95f17f", "76":"9588c726dc8c20fb", "57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
 assert hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest().startswith(expected[rank])
 collection = next(c for c in bpy.context.scene.collection.children if c.name.startswith("Asset_"))
 materials = bpy.data.materials
@@ -442,6 +442,72 @@ elif rank in ('155','161'):
                         (15.42,33.065,2.86,.126),(16.834,33.98,.126,1.73)]:
             block(x,y,4.638,w,d,.168,'AHF_Anodized_DarkBronze')
             block(x,y,4.736,w+.05,d+.05,.03,'AHF_Galvanized_Steel')
+
+elif rank == '162':
+    name = "Smalley • west directory trim and bronze glazing beads"
+    origin = Vector((-830.4545,-51.4028,0))
+    rotation = Matrix.Rotation(math.radians(-1.572394),3,'Z')
+    reflective(materials['SM_Glass'],(.042,.066,.083),.49)
+    courses('SM_Brick',(.26,.078,.046),(.133,.033,.022),(.225,.157,.112))
+    for y in (10.708,12.352):
+        block(-4.81,y,1.167,.149,.016,1.146,'Campus finish coal')
+        for z in (.591,1.734):
+            block(-4.81,y,z,.153,.023,.081,'Campus finish gold')
+    for y in (10.93,12.13):
+        block(-4.81,y,.078,.152,.152,.123,'SM_BronzeFrame')
+    # The exterior bank uses three lights per bay. Keep the meeting rail clear.
+    obj = bpy.data.objects['SM_Glazing']
+    for i in range(0,len(obj.data.vertices),8):
+        vs = [rotation.transposed()@(obj.matrix_world@v.co-origin) for v in obj.data.vertices[i:i+8]]
+        (a,b),(c,d),(e,f) = [(min(q),max(q)) for q in zip(*vs)]
+        if not (.89<b-a<1.18 and d-c<.03 and 1.20<f-e<1.39):
+            continue
+        y = c-.018 if c<6 else d+.018
+        block((a+b)/2,y,e+.019,b-a,.039,.038,'SM_BronzeFrame')
+        for x in (a+.009,b-.009):
+            block(x,y,(e+f)/2,.021,.031,f-e,'SM_BronzeFrame')
+
+    obj = bpy.data.objects['Photographic revision 162']
+    for v in obj.data.vertices:
+        p = rotation.transposed()@(obj.matrix_world@v.co-origin)
+        if -6.77<p.x<-1.65 and 12.67<p.y<14.94 and abs(p.z-.03)<.001:
+            p.z += .12*(p.x+6.754)/5.088
+            v.co = obj.matrix_world.inverted()@(origin+rotation@p)
+    block(-1.643,13.8,.075,.046,2.25,.15,'SM_Concrete')
+    block(-3.41,17.26,.009,6.7,4.66,.018,'Campus finish turf')
+elif rank == '170':
+    name = "VMIF • roof apron and central flashing"
+    origin = Vector((-121.479,-1042.459,0))
+    rotation = Matrix.Rotation(-.02047,3,'Z')
+    for side in (-1,1):
+        block(side*1.663,0,4.29,.137,2.56,.08,'VM_GalvSteel')
+        block(0,side*1.266,4.29,3.21,.116,.08,'VM_GalvSteel')
+    for j in range(11):
+        x = -4.28+.823*j
+        for y,l in [(-7.81,6.37),(5.157,6.36)]:
+            block(x,y,4.254,.035,l,.012,'VM_StandingSeam')
+    reflective(materials['VM_Glass'],(.10,.134,.155),.37)
+elif rank == '171':
+    name = "Gemini • Littleton wall joints and uplights"
+    origin = Vector((-16.6875,-9.417,0))
+    rotation = Matrix.Rotation(-.3567,3,'Z')
+    reflective(materials['GEM_Glass_Ext'],(.046,.055,.066),.52)
+    for y in (-1.825,1.825):
+        for j in range(1,8):
+            block(-.399,y,.059+.176*j,.018,.733,.012,'GEM_Limestone')
+            block(-.4,y+(-.107 if j%2 else .146),.146+.176*j,.021,.011,.162,'GEM_Limestone')
+        block(-.84,y,.155,.078,.074,.213,'GEM_Charcoal')
+        block(-.84,y,.27,.171,.158,.124,'GEM_Charcoal')
+        block(-.797,y,.332,.082,.128,.014,'GEM_Limestone')
+    for i in range(18):
+        block(-1.055,-2.274+i*.267,.103,.161,.265,.14,'GEM_StoneBlock')
+
+    courses('GEM_StoneBlock',(.43,.33,.21),(.275,.19,.116),(.15,.112,.079))
+    courses('GEM_CreamSiding',(.86,.697,.481),(.78,.634,.423),(.55,.43,.291))
+    for y in (-2.435,2.435):
+        for j in range(4):
+            block(-.855+j*.254,y,.105,.245,.153,.136,'GEM_StoneBlock')
+    block(-.713,0,.052,.618,4.84,.024,'GEM_Mulch')
 
 mesh = bpy.data.meshes.new(name)
 mesh.from_pydata(vertices,[],faces)

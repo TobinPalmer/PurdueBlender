@@ -14052,7 +14052,7 @@
       "objects": []
     },
     "modular/buildings/massing_gemini_cooperative_fid825.blend": {
-      "sha256": "b0cabca8a40d0c3937f00094b0efcae05f86fc8258f7e200afad63d0ff238573",
+      "sha256": "048eeee754addbecf35f2dccd735880b34b3d597023270e1a6b46c2aa970740c",
       "objects": [
         {
           "object": "GEMINI | rota",
@@ -47244,7 +47244,7 @@
       ]
     },
     "modular/buildings/smalley_center_1902608.blend": {
-      "sha256": "e3d302dab68e0a0f85045360d60e698ebd2a489ef77d2fa353086587e9d621b7",
+      "sha256": "b5e205af1f73108903044bff788300f544bdc95dba83a4a6237f9092bae4ef24",
       "objects": [
         {
           "object": "SMALLEY CENTER | directory",
@@ -47264,6 +47264,18 @@
             -31.42521,
             1.7
           ]
+        },
+        {
+          "object": "Smalley • west directory trim and bronze glazing beads",
+          "bounds": [
+            -836.8023,
+            -56.2803,
+            0.0,
+            -788.0249,
+            -24.034,
+            5.958
+          ],
+          "candidate": "information"
         }
       ]
     },
@@ -48264,7 +48276,7 @@
       ]
     },
     "modular/buildings/veterinary_medicine_isolation_facility_66d1305.blend": {
-      "sha256": "bf5f228d157a2de70808c7c9b508d61febd68e87cc8e90198956e31b9f8b6b0b",
+      "sha256": "04b4bf3d9346444794393af0d784c6edad6235ff8e1ccb035f5c3c9f77513b5d",
       "objects": [
         {
           "object": "Office | files",
