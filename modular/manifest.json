@@ -100468,9 +100468,10 @@
         "Theta.028",
         "Theta.029",
         "Theta.030",
-        "Theta.031"
+        "Theta.031",
+        "Theta Chi \u2022 white divided lights and sill returns"
       ],
-      "object_count": 399,
+      "object_count": 400,
       "bounds_world_m": [
         [
           -1100.1072,
@@ -100515,7 +100516,7 @@
           16.0
         ]
       ],
-      "asset_sha256": "0c616515d93c5987835c38936dd29d1d47d483e66039d5d0ada432da1b147514"
+      "asset_sha256": "db34ec9f50a6d9599c8c3799448aecdc146784a4e9a5e83709699244b6902b6b"
     },
     {
       "id": "massing_house_301841329_bed5cb6",
@@ -147435,13 +147436,14 @@
         "SCHO_Light_F2_SouthSuite",
         "SCHO_Light_F2_WestHall",
         "SCHO_Site_Foliage",
-        "SCHO_Site_Ground"
+        "SCHO_Site_Ground",
+        "Schowe \u2022 bronze casement rails and projecting limestone"
       ],
-      "object_count": 27,
+      "object_count": 28,
       "bounds_world_m": [
         [
           -410.927,
-          -370.8354
+          -370.8355
         ],
         [
           1302.4095,
@@ -147489,19 +147491,19 @@
       ],
       "local_bounds_m": [
         [
-          -17.83052,
-          22.26108
+          -17.8305,
+          22.261
         ],
         [
-          -17.88133,
-          18.25417
+          -17.8813,
+          18.2542
         ],
         [
           -0.12,
           10.9694
         ]
       ],
-      "asset_sha256": "88b389a77c472bb114880121d78db765eb041e916eddf0cf2760707e866910a2"
+      "asset_sha256": "b48d043fc0eb54bae901de160055c8824b5b3e99011a34f594c66ca2a19b69f2"
     },
     {
       "id": "massing_purdue_fire_department_520430b",
@@ -199815,16 +199817,17 @@
         "LT_3F_Center",
         "LT_3F_Study_E",
         "LT_3F_Study_NE",
-        "ALPHA CHI OMEGA | music"
+        "ALPHA CHI OMEGA | music",
+        "Alpha Chi \u2022 dark sash rails and limestone stool profiles"
       ],
-      "object_count": 72,
+      "object_count": 73,
       "bounds_world_m": [
         [
           -1098.322,
-          -1061.2031
+          -1061.203
         ],
         [
-          797.1982,
+          797.1983,
           834.3447
         ],
         [
@@ -199859,10 +199862,10 @@
       "local_bounds_m": [
         [
           -17.2355,
-          19.8834
+          19.8835
         ],
         [
-          -20.0415,
+          -20.0414,
           17.105
         ],
         [
@@ -199870,7 +199873,7 @@
           12.14
         ]
       ],
-      "asset_sha256": "8b20ccb5f868a1ad55209a04f44e08d4e47e967b8b2c61c4449e92257441910e"
+      "asset_sha256": "04a5156bc84c59677732b01a823021a5273d7131edf9e5f9e3bee2a77704c8d8"
     },
     {
       "id": "chi_psi",
@@ -208489,16 +208492,17 @@
         "LT_2F_Bath_E1",
         "LT_2F_Bath_E2",
         "EVANS SCHOLARS | board",
-        "Photographic revision 216"
+        "Photographic revision 216",
+        "Evans \u2022 parking court lintels and paired sash heads"
       ],
-      "object_count": 55,
+      "object_count": 56,
       "bounds_world_m": [
         [
           -839.7431,
           -780.9
         ],
         [
-          845.0805,
+          845.0806,
           886.3251
         ],
         [
@@ -208538,12 +208542,12 @@
       ],
       "local_bounds_m": [
         [
-          -27.78368,
-          31.05942
+          -27.7837,
+          31.0594
         ],
         [
-          -20.05686,
-          21.18774
+          -20.0568,
+          21.1877
         ],
         [
           0.0,
@@ -208565,7 +208569,7 @@
         "evidence_file": "audit/evans_scholars_house/source_record.json"
       },
       "independent_grade": 10.0,
-      "asset_sha256": "038a416c714f4a5768706227e90456ad8d97a5cd029b2c78c8e71816b0b32cf3"
+      "asset_sha256": "15c9a7dba288933ae024e4d15a1048c95fe4a8acc42c7eedf907e7d2eae44b30"
     },
     {
       "id": "purdue_university_daniel_turf_center_e69b7da",

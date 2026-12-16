@@ -6619,22 +6619,24 @@
   "modular/buildings/alpha_chi_omega_fid765.blend": {
     "rank": 202,
     "name": "Alpha Chi Omega",
-    "asset_sha256": "8b20ccb5f868a1ad55209a04f44e08d4e47e967b8b2c61c4449e92257441910e",
-    "exterior": 8.9,
+    "asset_sha256": "04a5156bc84c59677732b01a823021a5273d7131edf9e5f9e3bee2a77704c8d8",
+    "exterior": 9.1,
     "interior": 8.5,
     "status": "official",
-    "finding": "A raised music staff and notes beside the stair tie the corridor to the piano room. The newsletter supports the arches and dormers. The sequence and finishes of the private rooms remain uncertain.",
+    "finding": "Darker rails and sills bring out the two-story window rhythm against the heritage brick. The upper mansard and arched porch remain distinct.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/alpha_chi_omega_fid765/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/alpha_chi_omega_fid765/)",
     "views": [
-      "audit/campus_photo_review/revisions/202/sweep8/views.jpg"
+      "audit/campus_photo_review/revisions/202/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/202/exterior9/section.jpg"
     ],
     "references": [
       "audit/alpha_chi_omega_fid765/second_pass/sources/newsletter_fall2015_page2.jpg",
       "audit/alpha_chi_omega_fid765/sources/newsletter_spring2016_page0.jpg",
       "audit/alpha_chi_omega_fid765/sources/newsletter_fall2015_page3.jpg",
-      "audit/alpha_chi_omega_fid765/second_pass/sources/axo_2015_ext_crop.png"
+      "audit/alpha_chi_omega_fid765/second_pass/sources/axo_2015_ext_crop.png",
+      "https://www.purduepanhellenic.com/cost/alpha-chi-omega"
     ],
-    "report": "audit/campus_photo_review/revisions/202/sweep8/README.md"
+    "report": "audit/campus_photo_review/revisions/202/exterior9/README.md"
   },
   "modular/buildings/massing_house_301841608_d56a4c4.blend": {
     "rank": 203,
@@ -6992,14 +6994,15 @@
   "modular/buildings/house_301841610_b6ad6ed.blend": {
     "rank": 216,
     "name": "Evans Scholars House",
-    "asset_sha256": "038a416c714f4a5768706227e90456ad8d97a5cd029b2c78c8e71816b0b32cf3",
-    "exterior": 8.9,
+    "asset_sha256": "15c9a7dba288933ae024e4d15a1048c95fe4a8acc42c7eedf907e7d2eae44b30",
+    "exterior": 9.0,
     "interior": 8.6,
     "status": "official",
-    "finding": "The opposing roof wings remain consistent with the overhead evidence. A study-group planner with a tray and pinned cards breaks up the upper corridor. The aerial does not verify this placement or the room layout.",
+    "finding": "Stone heads and sill edges now separate the shuttered windows from the parking court wall. Exact secondary trim remains uncertain.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/house_301841610_b6ad6ed/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301841610_b6ad6ed/)",
     "views": [
-      "audit/campus_photo_review/revisions/216/sweep8/views.jpg"
+      "audit/campus_photo_review/revisions/216/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/216/exterior9/section.jpg"
     ],
     "references": [
       "audit/house_301841610_b6ad6ed/second_pass/sources/closeup_south_parking_facade.jpg",
@@ -7011,7 +7014,7 @@
       "audit/house_301841610_b6ad6ed/second_pass/sources/closeup_west_wing_hip.jpg",
       "https://purdueevansscholars.weebly.com/gallery.html"
     ],
-    "report": "audit/campus_photo_review/revisions/216/sweep8/README.md"
+    "report": "audit/campus_photo_review/revisions/216/exterior9/README.md"
   },
   "modular/buildings/massing_the_pete_dye_clubhouse_a3a9641.blend": {
     "rank": 217,
@@ -7060,14 +7063,15 @@
   "modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend": {
     "rank": 219,
     "name": "Purdue Center for Regional Development (Schowe House)",
-    "asset_sha256": "88b389a77c472bb114880121d78db765eb041e916eddf0cf2760707e866910a2",
-    "exterior": 8.8,
+    "asset_sha256": "b48d043fc0eb54bae901de160055c8824b5b3e99011a34f594c66ca2a19b69f2",
+    "exterior": 9.0,
     "interior": 8.6,
     "status": "official",
-    "finding": "The tall gables and house scale read against the wooded approach. Report, map and guide pockets beside the meeting table give the office a clearer regional development function. Window proportions and room uses need closer references.",
+    "finding": "Bronze divisions, cooler pane reflections and pale projecting sills strengthen the dark windows under the Schowe gables. The tree cover remains sparse.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_purdue_center_for_regional_development_scho_a2375c9/)",
     "views": [
-      "audit/campus_photo_review/revisions/219/sweep8/views.jpg"
+      "audit/campus_photo_review/revisions/219/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/219/exterior9/section.jpg"
     ],
     "references": [
       "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/sources/pcrd_official_photo_2025.png",
@@ -7075,19 +7079,20 @@
       "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/sources/gsv_05_ne_northwestern_north_2023-09.jpg",
       "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/sources/gsv_04_south_cherry_east_2023-09.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/219/sweep8/README.md"
+    "report": "audit/campus_photo_review/revisions/219/exterior9/README.md"
   },
   "modular/buildings/massing_house_301841328_39f169f.blend": {
     "rank": 220,
     "name": "Theta Chi",
-    "asset_sha256": "0c616515d93c5987835c38936dd29d1d47d483e66039d5d0ada432da1b147514",
-    "exterior": 8.9,
+    "asset_sha256": "db34ec9f50a6d9599c8c3799448aecdc146784a4e9a5e83709699244b6902b6b",
+    "exterior": 9.1,
     "interior": 8.5,
     "status": "official",
-    "finding": "The event picture shows a chapter graphic in the hall. The new red banner and two flanking panels add that identity, although the reference has a larger painted crest and a different mounting. The arched facade is retained.",
+    "finding": "White pane divisions and redder brick restore the contrast around Theta Chi’s pale lettered bay. Rear openings remain less certain.",
     "previous": "[9.18/10 ext · 9.1/10 int (solo)](audit/grade9/220.md) · [Earlier review](audit/massing_house_301841328_39f169f/second_pass/review_r01/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/220/sweep8/views.jpg"
+      "audit/campus_photo_review/revisions/220/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/220/exterior9/section.jpg"
     ],
     "references": [
       "audit/massing_house_301841328_39f169f/second_pass/sources/about_img1.jpg",
@@ -7096,7 +7101,7 @@
       "audit/massing_house_301841328_39f169f/second_pass/sources/esri_aerial_fid760.jpg",
       "https://web.ics.purdue.edu/~thetachi/index_files/Page1616.htm"
     ],
-    "report": "audit/campus_photo_review/revisions/220/sweep8/README.md"
+    "report": "audit/campus_photo_review/revisions/220/exterior9/README.md"
   },
   "modular/buildings/massing_house_301841332_9b3bd1f.blend": {
     "rank": 221,

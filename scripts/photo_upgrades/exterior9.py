@@ -7,7 +7,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 rank, dest = sys.argv[sys.argv.index("--")+1:]
-expected = {"200":"ec31fbfe2345881c", "194":"6eeaf27bb57f7dc9", "189":"b61269d44e6f7034", "184":"859e7af8c476ceb1", "182":"aa89d2bffaf453a5", "181":"929215abcd8c7b3a", "178":"b4cbbddc0ea8e845", "176":"bfccd3fde3fd944e", "171":"b0cabca8a40d0c39", "170":"bf5f228d157a2de7", "162":"e3d302dab68e0a0f", "161":"c0aabe5ea8583f59", "155":"d39d3d91f606dcaa", "154":"1d006a8a1722b722", "148":"2cc2ddc114e4de12", "137":"7162d3a3870e9642", "136":"ecbc593f1a8bcb62", "104":"7ece32773900d8cb", "87":"3d5cecf95a95f17f", "76":"9588c726dc8c20fb", "57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
+expected = {"220":"0c616515d93c5987", "219":"88b389a77c472bb1", "216":"038a416c714f4a57", "202":"8b20ccb5f868a1ad", "200":"ec31fbfe2345881c", "194":"6eeaf27bb57f7dc9", "189":"b61269d44e6f7034", "184":"859e7af8c476ceb1", "182":"aa89d2bffaf453a5", "181":"929215abcd8c7b3a", "178":"b4cbbddc0ea8e845", "176":"bfccd3fde3fd944e", "171":"b0cabca8a40d0c39", "170":"bf5f228d157a2de7", "162":"e3d302dab68e0a0f", "161":"c0aabe5ea8583f59", "155":"d39d3d91f606dcaa", "154":"1d006a8a1722b722", "148":"2cc2ddc114e4de12", "137":"7162d3a3870e9642", "136":"ecbc593f1a8bcb62", "104":"7ece32773900d8cb", "87":"3d5cecf95a95f17f", "76":"9588c726dc8c20fb", "57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
 assert hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest().startswith(expected[rank])
 collection = next(c for c in bpy.context.scene.collection.children if c.name.startswith("Asset_"))
 materials = bpy.data.materials
@@ -54,6 +54,28 @@ def reflective(material, tint, strength):
     link(original,mix.inputs[1])
     link(pane.outputs[0],mix.inputs[2])
     link(mix.outputs[0],output.inputs[0])
+
+
+def panes(key, material):
+    """Yield the local horizontal axis, center and size of upright glazed faces."""
+    obj = bpy.data.objects[key]
+    mesh = obj.data
+    seen = set()
+    for f in mesh.polygons:
+        if mesh.materials[f.material_index].name != material or len(f.vertices)!=4:
+            continue
+        pts = [obj.matrix_world@mesh.vertices[i].co for i in f.vertices]
+        top = max(v.z for v in pts)
+        low = min(v.z for v in pts)
+        bottom = [v for v in pts if abs(v.z-low)<.001]
+        if len(bottom)!=2 or top-low<.4:
+            continue
+        edge = bottom[1]-bottom[0]
+        center = sum(pts,Vector())/4
+        if edge.length<.4 or any((center-other).length<.032 for other in seen):
+            continue
+        seen.add(center.copy().freeze())
+        yield center,Matrix.Rotation(math.atan2(edge.y,edge.x),3,'Z'),edge.length,top-low
 
 
 def specimen(x,y,z,height,width,bark,leaf,shade,seed):
@@ -726,6 +748,47 @@ elif rank == '200':
                 f.material_index = silver
 
     specimen(26.35,29.82,.14,4.85,1.43,'Mat_Walnut_Dark','Mat_Shrub_Foliage','Mat_Shrub_Dark',601)
+
+elif rank == '202':
+    name = "Alpha Chi • dark sash rails and limestone stool profiles"
+    reflective(materials['AXO_Glass_Exterior'],(.065,.079,.086),.42)
+    courses('AXO_Brick_HeritageRed',(.262,.07,.036),(.152,.039,.026),(.314,.231,.167))
+    for origin,rotation,w,h in panes('AXO_ExteriorGlazing','AXO_Glass_Exterior'):
+        if 1.86<h<2 and w<1.3:
+            block(0,0,.051,w,.073,.053,'AXO_Window_BlackFrame')
+            block(0,0,-h/2-.087,w+.23,.435,.052,'AXO_IndianaLimestone')
+            for x in (-w/2+.017,w/2-.017):
+                block(x,0,0,.028,.081,h,'AXO_Window_BlackFrame')
+elif rank == '216':
+    name = "Evans • parking court lintels and paired sash heads"
+    rotation = Matrix.Rotation(math.radians(-21.8),3,'Z')
+    reflective(materials['ES_Glass'],(.082,.125,.153),.47)
+    for x in (-12.2,-8.8,-5.6,1.4,5.2,9):
+        for z,w,h in ((1.78,1.044,1.484),(5.06,.964,1.284)):
+            block(x,-8.017,z+h/2+.113,w+.304,.177,.087,'ES_Limestone')
+            block(x,-8.059,z-h/2-.085,w+.249,.218,.062,'ES_Limestone')
+            block(x,-7.86,z,w,.054,.041,'ES_WhiteTrim')
+elif rank == '219':
+    name = "Schowe • bronze casement rails and projecting limestone"
+    reflective(materials['SCHO_Glass_Arch'],(.038,.049,.044),.59)
+    reflective(materials['SCHO_Glass_Frosted'],(.131,.156,.169),.77)
+    for origin,rotation,w,h in panes('SCHO_Exterior_Glass','SCHO_Glass_Arch'):
+        if 1.2<h<1.7 and .72<w<1.82:
+            block(0,0,-h/2-.067,w+.192,.397,.081,'SCHO_Limestone_Trim')
+            block(0,0,.11*h,w,.053,.034,'SCHO_Bronze_Frame')
+            if w>1.22:
+                block(0,0,0,.039,.063,h,'SCHO_Bronze_Frame')
+elif rank == '220':
+    name = "Theta Chi • white divided lights and sill returns"
+    courses('TC_Brick_Red',(.493,.102,.041),(.276,.061,.021),(.416,.269,.182))
+    reflective(materials['TC_Glass_Clear'],(.076,.112,.151),.56)
+    for origin,rotation,w,h in panes('TC_Ext_Glazing','TC_Glass_Clear'):
+        if 1.15<h<1.76 and .9<w<1.4 and origin.z>1.35:
+            for j in range(1,4 if w>1.34 else 3):
+                block(w*(j/(4 if w>1.34 else 3)-.5),0,0,.022,.049,h,'TC_Trim_White')
+            for j in (-1,0,1):
+                block(0,0,j*h/4,w,.049,.022,'TC_Trim_White')
+            block(0,0,-h/2-.061,w+.118,.34,.048,'TC_Limestone_Trim')
 
 mesh = bpy.data.meshes.new(name)
 mesh.from_pydata(vertices,[],faces)

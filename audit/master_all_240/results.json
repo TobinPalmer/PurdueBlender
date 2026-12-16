@@ -7816,9 +7816,9 @@
       "key": 202,
       "name": "Alpha Chi Omega",
       "asset": "modular/buildings/alpha_chi_omega_fid765.blend",
-      "sha256": "8b20ccb5f868a1ad55209a04f44e08d4e47e967b8b2c61c4449e92257441910e",
+      "sha256": "04a5156bc84c59677732b01a823021a5273d7131edf9e5f9e3bee2a77704c8d8",
       "collection": "Asset_alpha_chi_omega_fid765",
-      "object_count": 72,
+      "object_count": 73,
       "translation_m": [
         -1081.086543521541,
         817.2396545775244,
@@ -7827,11 +7827,11 @@
       "world_bounds_m": [
         [
           -1098.322,
-          -1061.2031
+          -1061.203
         ],
         [
-          797.1982,
-          834.3448
+          797.1983,
+          834.3447
         ],
         [
           0.0,
@@ -7866,7 +7866,8 @@
           847.4026428222656
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676647.60426,4929279.40204,-9676564.56831,4929362.7259&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "8b20ccb5f868a1ad55209a04f44e08d4e47e967b8b2c61c4449e92257441910e"
     },
     {
       "key": 203,
@@ -8460,9 +8461,9 @@
       "key": 216,
       "name": "Evans Scholars House",
       "asset": "modular/buildings/house_301841610_b6ad6ed.blend",
-      "sha256": "038a416c714f4a5768706227e90456ad8d97a5cd029b2c78c8e71816b0b32cf3",
+      "sha256": "15c9a7dba288933ae024e4d15a1048c95fe4a8acc42c7eedf907e7d2eae44b30",
       "collection": "Asset_house_301841610_b6ad6ed",
-      "object_count": 55,
+      "object_count": 56,
       "translation_m": [
         -811.9594174329835,
         865.1373550740957,
@@ -8474,7 +8475,7 @@
           -780.9
         ],
         [
-          845.0805,
+          845.0806,
           886.3251
         ],
         [
@@ -8510,7 +8511,8 @@
           912.3045135498047
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676313.59508,4929325.44933,-9676191.25943,4929448.20998&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "038a416c714f4a5768706227e90456ad8d97a5cd029b2c78c8e71816b0b32cf3"
     },
     {
       "key": 217,
@@ -8600,9 +8602,9 @@
       "key": 219,
       "name": "Purdue Center for Regional Development (Schowe House)",
       "asset": "modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend",
-      "sha256": "88b389a77c472bb114880121d78db765eb041e916eddf0cf2760707e866910a2",
+      "sha256": "b48d043fc0eb54bae901de160055c8824b5b3e99011a34f594c66ca2a19b69f2",
       "collection": "Asset_massing_purdue_center_for_regional_development_scho_a2375c9",
-      "object_count": 27,
+      "object_count": 28,
       "translation_m": [
         -393.0964813232422,
         1320.2908325195312,
@@ -8611,7 +8613,7 @@
       "world_bounds_m": [
         [
           -410.927,
-          -370.8354
+          -370.8355
         ],
         [
           1302.4095,
@@ -8650,15 +8652,16 @@
           1354.1405084228516
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675746.06939,4929941.50158,-9675657.69903,4930030.18434&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "88b389a77c472bb114880121d78db765eb041e916eddf0cf2760707e866910a2"
     },
     {
       "key": 220,
       "name": "Theta Chi",
       "asset": "modular/buildings/massing_house_301841328_39f169f.blend",
-      "sha256": "0c616515d93c5987835c38936dd29d1d47d483e66039d5d0ada432da1b147514",
+      "sha256": "db34ec9f50a6d9599c8c3799448aecdc146784a4e9a5e83709699244b6902b6b",
       "collection": "Asset_massing_house_301841328_39f169f",
-      "object_count": 399,
+      "object_count": 400,
       "translation_m": [
         0,
         0,
@@ -8706,7 +8709,8 @@
           715.2269274902344
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676650.96704,4929097.7496,-9676560.3932,4929188.63585&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "0c616515d93c5987835c38936dd29d1d47d483e66039d5d0ada432da1b147514"
     },
     {
       "key": 221,
