@@ -7056,9 +7056,9 @@
       "key": 184,
       "name": "Utility Plant Office Facility",
       "asset": "modular/buildings/utility_plant_office_facility_e219ef5.blend",
-      "sha256": "859e7af8c476ceb1c32d108bbfe29cd52cd683f3f78ec31156538e5743c66ea2",
+      "sha256": "25b230606c1feb0591d77a80f17da4d5366c9a6caa0cef3c24711e6823662990",
       "collection": "Asset_utility_plant_office_facility_e219ef5",
-      "object_count": 62,
+      "object_count": 63,
       "translation_m": [
         0,
         0,
@@ -7066,12 +7066,12 @@
       ],
       "world_bounds_m": [
         [
-          95.5729,
+          95.5097,
           116.7578
         ],
         [
-          -1064.2106,
-          -1040.1313
+          -1064.2313,
+          -1040.1106
         ],
         [
           0.0,
@@ -7106,7 +7106,8 @@
           -1029.5562951660156
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/197687/135568 (mosaic)"
-      }
+      },
+      "placement_audit_sha256": "859e7af8c476ceb1c32d108bbfe29cd52cd683f3f78ec31156538e5743c66ea2"
     },
     {
       "key": 185,
@@ -7280,9 +7281,9 @@
       "key": 189,
       "name": "Purdue Village Administration Building",
       "asset": "modular/buildings/massing_purdue_village_administration_building_3faae6c.blend",
-      "sha256": "b61269d44e6f70340ce33b9f0e4823fc32f04cecde3699b5418651e5be4ef95d",
+      "sha256": "7b8d986c750517133cbe9cb0096eb80d7f8a9cbbdf2c948a4dd85719a761fbe2",
       "collection": "Asset_massing_purdue_village_administration_building_3faae6c",
-      "object_count": 38,
+      "object_count": 39,
       "translation_m": [
         0,
         0,
@@ -7294,7 +7295,7 @@
           -831.451
         ],
         [
-          -832.8484,
+          -832.8483,
           -759.1399
         ],
         [
@@ -7330,7 +7331,8 @@
           -739.1352783203125
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676402.96996,4927123.53606,-9676253.70797,4927273.28326&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "b61269d44e6f70340ce33b9f0e4823fc32f04cecde3699b5418651e5be4ef95d"
     },
     {
       "key": 190,
@@ -7448,9 +7450,9 @@
       "key": 194,
       "name": "Delta Delta Delta",
       "asset": "modular/buildings/house_301841333_affe21e.blend",
-      "sha256": "6eeaf27bb57f7dc95dfcebcdc5e377ade8bf034090966422160e150a30db7b21",
+      "sha256": "e8350ed46e14c1a137078732d810cab428055c1526f30fe30c4e3105dc8b1c65",
       "collection": "Asset_house_301841333_affe21e",
-      "object_count": 59,
+      "object_count": 60,
       "translation_m": [
         -855.1682348028055,
         694.7302276340654,
@@ -7498,7 +7500,8 @@
           741.0299755859374
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676373.08277,4929098.25323,-9676249.14263,4929222.62108&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "6eeaf27bb57f7dc95dfcebcdc5e377ade8bf034090966422160e150a30db7b21"
     },
     {
       "key": 195,
@@ -7728,9 +7731,9 @@
       "key": 200,
       "name": "Alpha Phi",
       "asset": "modular/buildings/house_301841331_735e92f.blend",
-      "sha256": "ec31fbfe2345881c7e25b5f2fcbd9c6ee038525daed60e1b1abfa7db492c9af4",
+      "sha256": "9d1e976aa668c3450a676b0db8407b386e4825d00a0cac879f32b587cf706291",
       "collection": "Asset_house_301841331_735e92f",
-      "object_count": 98,
+      "object_count": 99,
       "translation_m": [
         0,
         0,
@@ -7743,7 +7746,7 @@
         ],
         [
           750.4143,
-          781.8496
+          781.8495
         ],
         [
           -0.1,
@@ -7778,7 +7781,8 @@
           802.2999169921875
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676701.46311,4929208.04605,-9676606.51747,4929303.32027&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "ec31fbfe2345881c7e25b5f2fcbd9c6ee038525daed60e1b1abfa7db492c9af4"
     },
     {
       "key": 201,

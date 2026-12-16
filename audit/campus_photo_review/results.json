@@ -6113,21 +6113,22 @@
   "modular/buildings/utility_plant_office_facility_e219ef5.blend": {
     "rank": 184,
     "name": "Utility Plant Office Facility",
-    "asset_sha256": "859e7af8c476ceb1c32d108bbfe29cd52cd683f3f78ec31156538e5743c66ea2",
-    "exterior": 8.3,
+    "asset_sha256": "25b230606c1feb0591d77a80f17da4d5366c9a6caa0cef3c24711e6823662990",
+    "exterior": 8.4,
     "interior": 8.5,
     "status": "official",
-    "finding": "The aerial establishes a rectangular roof. The directory beside the lobby opening distinguishes reception and meeting spaces. Repeated partitions and the canopy finish lack a matched ground view.",
+    "finding": "The bright perimeter folds now follow the sloped metal roof and darker glass separates window rows. The aerial cannot establish the entry and window positions.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/utility_plant_office_facility_e219ef5/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/utility_plant_office_facility_e219ef5/)",
     "views": [
-      "audit/campus_photo_review/revisions/184/sweep8/views.jpg"
+      "audit/campus_photo_review/revisions/184/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/184/exterior9/section.jpg"
     ],
     "references": [
       "audit/utility_plant_office_facility_e219ef5/second_pass/sources/esri_closeup_clean.png",
       "audit/utility_plant_office_facility_e219ef5/second_pass/sources/esri_world_imagery_z19.png",
       "https://www.purdue.edu/operations/emergency-preparedness/upof/"
     ],
-    "report": "audit/campus_photo_review/revisions/184/sweep8/README.md"
+    "report": "audit/campus_photo_review/revisions/184/exterior9/README.md"
   },
   "modular/buildings/massing_hillenbrand_hall_a71e418.blend": {
     "rank": 185,
@@ -6257,14 +6258,15 @@
   "modular/buildings/massing_purdue_village_administration_building_3faae6c.blend": {
     "rank": 189,
     "name": "Purdue Village Administration Building",
-    "asset_sha256": "b61269d44e6f70340ce33b9f0e4823fc32f04cecde3699b5418651e5be4ef95d",
-    "exterior": 8.4,
+    "asset_sha256": "7b8d986c750517133cbe9cb0096eb80d7f8a9cbbdf2c948a4dd85719a761fbe2",
+    "exterior": 8.6,
     "interior": 8.6,
     "status": "official",
-    "finding": "The low office and warehouse retain their aerial footprint. Housing and mail pockets give the counter approach a specific use. Trees obscure the photographed facade and no view establishes the historic office fittings.",
+    "finding": "The office glazing has a deeper bronze transom and continuous pale head. Tree cover still prevents a close comparison of the entrance.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r01)](audit/massing_purdue_village_administration_building_3faae6c/second_pass/review_r01/result.json)** · [Gallery](finished_buildings/massing_purdue_village_administration_building_3faae6c/)",
     "views": [
-      "audit/campus_photo_review/revisions/189/sweep8/views.jpg"
+      "audit/campus_photo_review/revisions/189/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/189/exterior9/section.jpg"
     ],
     "references": [
       "audit/massing_purdue_village_administration_building_3faae6c/second_pass/sources/ndhm_2018_pvab_heightmap.png",
@@ -6275,7 +6277,7 @@
       "audit/massing_purdue_village_administration_building_3faae6c/second_pass/sources/sv_05_ne_harrison_zoom.jpg",
       "https://archives.lib.purdue.edu/agents/corporate_entities/900"
     ],
-    "report": "audit/campus_photo_review/revisions/189/sweep8/README.md"
+    "report": "audit/campus_photo_review/revisions/189/exterior9/README.md"
   },
   "modular/buildings/mccutcheon_hall.blend": {
     "rank": 190,
@@ -6404,14 +6406,15 @@
   "modular/buildings/house_301841333_affe21e.blend": {
     "rank": 194,
     "name": "Delta Delta Delta",
-    "asset_sha256": "6eeaf27bb57f7dc95dfcebcdc5e377ade8bf034090966422160e150a30db7b21",
-    "exterior": 8.5,
+    "asset_sha256": "e8350ed46e14c1a137078732d810cab428055c1526f30fe30c4e3105dc8b1c65",
+    "exterior": 9.0,
     "interior": 8.4,
     "status": "official",
-    "finding": "The repeated wings and recessed entry follow the aerial. Three blue and ochre prints frame the seating group near the arched window. The chapter photograph establishes the arched opening but gives little evidence for the furniture or wall treatment.",
+    "finding": "The lower windows now have light rectangular grids and slatted blinds beneath dark radial fanlights. The curved entrance and rear wings retain the aerial profile.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/house_301841333_affe21e/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301841333_affe21e/)",
     "views": [
-      "audit/campus_photo_review/revisions/194/sweep8/views.jpg"
+      "audit/campus_photo_review/revisions/194/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/194/exterior9/section.jpg"
     ],
     "references": [
       "audit/house_301841333_affe21e/second_pass/sources/panhellenic_ddd_exterior_arched_windows.jpg",
@@ -6420,7 +6423,7 @@
       "audit/house_301841333_affe21e/second_pass/sources/bing_birdseye_z21_east_closeup.jpg",
       "audit/house_301841333_affe21e/second_pass/sources/esri_z19_aerial.png"
     ],
-    "report": "audit/campus_photo_review/revisions/194/sweep8/README.md"
+    "report": "audit/campus_photo_review/revisions/194/exterior9/README.md"
   },
   "modular/buildings/massing_house_301841601_7ae6159.blend": {
     "rank": 195,
@@ -6562,14 +6565,15 @@
   "modular/buildings/house_301841331_735e92f.blend": {
     "rank": 200,
     "name": "Alpha Phi",
-    "asset_sha256": "ec31fbfe2345881c7e25b5f2fcbd9c6ee038525daed60e1b1abfa7db492c9af4",
-    "exterior": 8.5,
+    "asset_sha256": "9d1e976aa668c3450a676b0db8407b386e4825d00a0cac879f32b587cf706291",
+    "exterior": 9.0,
     "interior": 8.5,
     "status": "official",
-    "finding": "The lettered corner and terrace follow the design image. Bordeaux hanging panels now carry the chapter name down the upper hall near the railing. A build photograph and room survey are still needed to confirm the terrace and interior divisions.",
+    "finding": "The pale terrace rail, deeper precast shadow lines and darker glass now separate the long frontage from its lettered corner. Planting and rear bays remain approximate.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/house_301841331_735e92f/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301841331_735e92f/)",
     "views": [
-      "audit/campus_photo_review/revisions/200/sweep8/views.jpg"
+      "audit/campus_photo_review/revisions/200/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/200/exterior9/section.jpg"
     ],
     "references": [
       "audit/house_301841331_735e92f/second_pass/sources/hplegacy_alpha_phi_exterior.png",
@@ -6578,7 +6582,7 @@
       "audit/house_301841331_735e92f/second_pass/sources/bing_birdseye_z21_east_looking_west.jpg",
       "audit/house_301841331_735e92f/second_pass/sources/bing_z19_aerial.png"
     ],
-    "report": "audit/campus_photo_review/revisions/200/sweep8/README.md"
+    "report": "audit/campus_photo_review/revisions/200/exterior9/README.md"
   },
   "modular/buildings/massing_3rd_and_west_ffa3d05.blend": {
     "rank": 201,

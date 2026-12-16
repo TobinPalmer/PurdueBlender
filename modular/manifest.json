@@ -148774,16 +148774,17 @@
         "PVAB_Int_Warehouse_Arch",
         "PVAB_Int_Warehouse_Furn",
         "Photographic revision 189",
-        "Purdue Village | files"
+        "Purdue Village | files",
+        "Purdue Village \u2022 office transom and connector flashing"
       ],
-      "object_count": 38,
+      "object_count": 39,
       "bounds_world_m": [
         [
           -904.8613,
           -831.451
         ],
         [
-          -832.8484,
+          -832.8483,
           -759.1399
         ],
         [
@@ -148821,7 +148822,7 @@
           16.0
         ]
       ],
-      "asset_sha256": "b61269d44e6f70340ce33b9f0e4823fc32f04cecde3699b5418651e5be4ef95d"
+      "asset_sha256": "7b8d986c750517133cbe9cb0096eb80d7f8a9cbbdf2c948a4dd85719a761fbe2"
     },
     {
       "id": "massing_r_b_wetherill_laboratory_of_chemistry_wthr_1577024",
@@ -206926,17 +206927,18 @@
         "UPOF_Furniture_F1",
         "UPOF_Furniture_F2",
         "Photographic revision 184",
-        "UPOF | directory"
+        "UPOF | directory",
+        "UPOF \u2022 roof edge folds and west drainage"
       ],
-      "object_count": 62,
+      "object_count": 63,
       "bounds_world_m": [
         [
-          95.5729,
+          95.5097,
           116.7578
         ],
         [
-          -1064.2106,
-          -1040.1313
+          -1064.2313,
+          -1040.1106
         ],
         [
           0.0,
@@ -206973,7 +206975,7 @@
           16.0
         ]
       ],
-      "asset_sha256": "859e7af8c476ceb1c32d108bbfe29cd52cd683f3f78ec31156538e5743c66ea2"
+      "asset_sha256": "25b230606c1feb0591d77a80f17da4d5366c9a6caa0cef3c24711e6823662990"
     },
     {
       "id": "sigma_alpha_epsilon_fid849",
@@ -207618,9 +207620,10 @@
         "LT_2F_CorrE_N",
         "LT_2F_EastStair",
         "Delta Delta Delta | art",
-        "Photographic revision 194"
+        "Photographic revision 194",
+        "Tri Delta \u2022 slatted blinds beneath the fanlights"
       ],
-      "object_count": 59,
+      "object_count": 60,
       "bounds_world_m": [
         [
           -884.8965,
@@ -207694,7 +207697,7 @@
         "evidence_file": "audit/delta_delta_delta/evidence.json",
         "panorama_address_conflict": "Panorama viewpoint card says 898 Tower Dr; parcel/address crosswalk remains uncertain."
       },
-      "asset_sha256": "6eeaf27bb57f7dc95dfcebcdc5e377ade8bf034090966422160e150a30db7b21"
+      "asset_sha256": "e8350ed46e14c1a137078732d810cab428055c1526f30fe30c4e3105dc8b1c65"
     },
     {
       "id": "faith_west_community_center_84aa829",
@@ -208077,9 +208080,10 @@
         "L4_SW_Stair",
         "L4_SE_Stair",
         "ALPHA PHI | pennant",
-        "Photographic revision 200"
+        "Photographic revision 200",
+        "Alpha Phi \u2022 precast bay drips and terrace mullion caps"
       ],
-      "object_count": 98,
+      "object_count": 99,
       "bounds_world_m": [
         [
           -1138.1199,
@@ -208125,7 +208129,7 @@
         ]
       ],
       "independent_grade_file": "../audit/house_301841331_735e92f/second_pass/review_r02/result.json",
-      "asset_sha256": "ec31fbfe2345881c7e25b5f2fcbd9c6ee038525daed60e1b1abfa7db492c9af4"
+      "asset_sha256": "9d1e976aa668c3450a676b0db8407b386e4825d00a0cac879f32b587cf706291"
     },
     {
       "id": "fairway_cooperative_2101b77",

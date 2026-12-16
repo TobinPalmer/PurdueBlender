@@ -7,7 +7,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 rank, dest = sys.argv[sys.argv.index("--")+1:]
-expected = {"182":"aa89d2bffaf453a5", "181":"929215abcd8c7b3a", "178":"b4cbbddc0ea8e845", "176":"bfccd3fde3fd944e", "171":"b0cabca8a40d0c39", "170":"bf5f228d157a2de7", "162":"e3d302dab68e0a0f", "161":"c0aabe5ea8583f59", "155":"d39d3d91f606dcaa", "154":"1d006a8a1722b722", "148":"2cc2ddc114e4de12", "137":"7162d3a3870e9642", "136":"ecbc593f1a8bcb62", "104":"7ece32773900d8cb", "87":"3d5cecf95a95f17f", "76":"9588c726dc8c20fb", "57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
+expected = {"200":"ec31fbfe2345881c", "194":"6eeaf27bb57f7dc9", "189":"b61269d44e6f7034", "184":"859e7af8c476ceb1", "182":"aa89d2bffaf453a5", "181":"929215abcd8c7b3a", "178":"b4cbbddc0ea8e845", "176":"bfccd3fde3fd944e", "171":"b0cabca8a40d0c39", "170":"bf5f228d157a2de7", "162":"e3d302dab68e0a0f", "161":"c0aabe5ea8583f59", "155":"d39d3d91f606dcaa", "154":"1d006a8a1722b722", "148":"2cc2ddc114e4de12", "137":"7162d3a3870e9642", "136":"ecbc593f1a8bcb62", "104":"7ece32773900d8cb", "87":"3d5cecf95a95f17f", "76":"9588c726dc8c20fb", "57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
 assert hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest().startswith(expected[rank])
 collection = next(c for c in bpy.context.scene.collection.children if c.name.startswith("Asset_"))
 materials = bpy.data.materials
@@ -54,6 +54,47 @@ def reflective(material, tint, strength):
     link(original,mix.inputs[1])
     link(pane.outputs[0],mix.inputs[2])
     link(mix.outputs[0],output.inputs[0])
+
+
+def specimen(x,y,z,height,width,bark,leaf,shade,seed):
+    """Compact branching crown, in the library's local frame."""
+    import bmesh
+    import random
+    rng = random.Random(seed)
+    bm = bmesh.new()
+    def assign(verts,mat):
+        if mat not in slots:
+            slots.append(mat)
+        for v in verts:
+            for f in v.link_faces:
+                f.material_index = slots.index(mat)
+    def limb(a,b,r):
+        axis = b-a
+        transform = Matrix.Translation((a+b)/2)@axis.to_track_quat('Z','Y').to_matrix().to_4x4()
+        assign(bmesh.ops.create_cone(bm,segments=7,cap_ends=True,radius1=r,radius2=r*.52,
+                                     depth=axis.length,matrix=transform)['verts'],bark)
+    root = Vector((x,y,z))
+    limb(root,root+Vector((0,0,height*.82)),height*.027)
+    for j in range(14):
+        t = j/14
+        a = 2.4*j
+        branch = root+Vector((0,0,height*(.31+.46*t)))
+        tip = branch+Vector((width*(1-.65*t)*math.cos(a),width*(1-.65*t)*math.sin(a),height*.215))
+        limb(branch,tip,height*.011*(1-.57*t))
+        for i in range(8):
+            pos = tip+Vector((rng.uniform(-.34,.34)*width,rng.uniform(-.34,.34)*width,rng.uniform(-.069,.078)*height))
+            group = bmesh.ops.create_icosphere(bm,subdivisions=1,radius=width*rng.uniform(.19,.36))['verts']
+            for v in group:
+                v.co.z *= .68
+                v.co = pos+v.co*rng.uniform(.8,1.21)
+            assign(group,leaf if i%3 else shade)
+    bm.verts.index_update()
+    first = len(vertices)
+    vertices.extend(origin+rotation@v.co for v in bm.verts)
+    for f in bm.faces:
+        faces.append(tuple(first+v.index for v in f.verts))
+        indices.append(f.material_index)
+    bm.free()
 
 
 if rank == '57':
@@ -607,6 +648,84 @@ elif rank == '182':
                 for z in (low+.123,high-.123):
                     block(10.388,y+s*.789,z,.033,.351,.032,'PKS_DarkBronze')
                     block(10.367,y+s*.625,z,.052,.051,.089,'PKS_DarkBronze')
+
+elif rank == '184':
+    name = "UPOF • roof edge folds and west drainage"
+    origin = Vector((95.6748,-1064.2407,0))
+    rotation = Matrix.Rotation(math.radians(.3147),3,'Z')
+    reflective(materials['Glazing_Clear'],(.087,.145,.18),.36)
+    for x,z in [(.065,8.266),(18.116,9.857)]:
+        block(x,12.02,z,.122,23.94,.069,'Ext_Soffit_Alum')
+        for i in range(1,10):
+            block(x,2.4*i,z,.133,.042,.084,'Ext_RTU_Galv')
+    for y in (.064,23.976):
+        block(9.09,y,9.068,18.055,.11,.115,'Ext_Soffit_Alum')
+        for p in vertices[-8:]:
+            p.z += ((rotation.transposed()@(p-origin)).x-9.09)*1.592/18.04
+    block(.036,12.02,8.15,.134,23.88,.035,'Ext_RTU_Galv')
+    block(-.021,12.02,8.199,.025,23.88,.104,'Ext_RTU_Galv')
+elif rank == '189':
+    name = "Purdue Village • office transom and connector flashing"
+    origin = Vector((-869.69233,-797.562046,0))
+    rotation = Matrix.Rotation(math.radians(45.292851),3,'Z')
+    reflective(materials['PVAB_Glass_Arch'],(.068,.106,.129),.53)
+    for y in (16.82,17.88,18.945):
+        block(16.302,y,2.249,.098,1.054,.05,'PVAB_BronzeFrame')
+        block(16.308,y,.16,.11,1.034,.099,'PVAB_SteelGalv')
+        for s in (-1,1):
+            block(16.299,y+s*.48,1.225,.065,.023,2.044,'PVAB_BronzeFrame')
+    for j in range(5):
+        block(16.368,16.818+j*1.061,2.951,.235,1.054,.047,'PVAB_TrimWhite')
+    for j in range(18):
+        block(-32.66+1.65*j,15.608,5.143,1.644,.092,.099,'PVAB_SteelGalv')
+elif rank == '194':
+    name = "Tri Delta • slatted blinds beneath the fanlights"
+    rotation = Matrix.Rotation(math.radians(-4.98),3,'Z')
+    reflective(materials['DDD_Glass'],(.038,.067,.082),.14)
+    courses('DDD_BuffBrickLower',(.55,.392,.295),(.496,.352,.26),(.43,.321,.259))
+    for x in (-19.20,-13.30,-8.35,-5.55,5.75,8.25,13.10,19.10):
+        y = -13.254 if abs(x)>10 else -6.884
+        # White slatted blinds behind the existing radial muntins.
+        for j in range(27 if abs(x)>10 else 19):
+            block(x,y+.066,2.458-.0615*j,1.305,.051,.026,'DDD_WhiteTrim')
+            for point in vertices[-8:]:
+                q = rotation.transposed()@point
+                point.z += .39*(q.y-y-.066)
+        for offset in (-.449,.449):
+            block(x+offset,y+.089,1.653,.014,.012,1.676,'DDD_WhiteTrim')
+        for offset in (-.331,0,.331):
+            block(x+offset,y,1.635,.021,.025,1.718,'DDD_WhiteTrim')
+        block(x,y-.193,.715,1.559,.215,.068,'DDD_Limestone')
+elif rank == '200':
+    name = "Alpha Phi • precast bay drips and terrace mullion caps"
+    origin = Vector((-1138.0775,757.0302,0))
+    rotation = Matrix.Rotation(math.atan2(-.60574477,.79565902),3,'Z')
+    reflective(materials['Mat_Glass_Arch'],(.032,.047,.059),.62)
+    shell = bpy.data.objects['Ext_Waffle_Trim']
+    for f in shell.data.polygons:
+        if f.normal.z>.1:
+            continue
+        pts = [rotation.transposed()@(shell.matrix_world@shell.data.vertices[i].co-origin) for i in f.vertices]
+        (a,b),(c,d),(e,g) = [(min(w),max(w)) for w in zip(*pts)]
+        if abs(d-c)<.004 and d>30.91 and b-a>.58 and g-e>.21:
+            block((a+b)/2,d+.015,e+.028,b-a,.037,.048,'Mat_Cream_Precast')
+        if abs(b-a)<.004 and a>28.1 and d-c>.58 and g-e>.21:
+            block(b+.015,(c+d)/2,e+.028,.037,d-c,.048,'Mat_Cream_Precast')
+
+    for x in (5.31,8.16,11.48,14.77,18.08,21.36,23.89):
+        block(x,33.166,3.303,.021,.039,.279,'Mat_Brushed_Aluminum')
+    block(14.605,33.179,3.174,18.807,.068,.061,'Mat_Cream_Precast')
+    terrace = bpy.data.objects['Ext_Terrace_Canopy']
+    railing = terrace.data.materials.find('Mat_Bronze_Aluminum')
+    silver = len(terrace.data.materials)
+    terrace.data.materials.append(materials['Mat_Brushed_Aluminum'])
+    for f in terrace.data.polygons:
+        if f.material_index == railing:
+            center = rotation.transposed()@(terrace.matrix_world@f.center-origin)
+            if center.z>3.48 and center.y>30.9 and center.x<24.05:
+                f.material_index = silver
+
+    specimen(26.35,29.82,.14,4.85,1.43,'Mat_Walnut_Dark','Mat_Shrub_Foliage','Mat_Shrub_Dark',601)
 
 mesh = bpy.data.meshes.new(name)
 mesh.from_pydata(vertices,[],faces)
