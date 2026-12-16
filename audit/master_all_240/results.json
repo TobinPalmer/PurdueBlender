@@ -2025,9 +2025,9 @@
       "key": 57,
       "name": "Delta Sigma Phi",
       "asset": "modular/buildings/house_860826641_2c90f97.blend",
-      "sha256": "427c1623b5b4a969e5d67d930fac7c9a2642ed5c950ec57deeb5379eaa979502",
+      "sha256": "f4da9cbe3b55f690847db699d836096ae9267fa1ce4110510e2c3ba9052866bb",
       "collection": "Asset_house_860826641_2c90f97",
-      "object_count": 54,
+      "object_count": 55,
       "translation_m": [
         357.7400581596961,
         -73.82974158000164,
@@ -2036,7 +2036,7 @@
       "world_bounds_m": [
         [
           337.6618,
-          378.2584
+          378.2585
         ],
         [
           -90.2195,
@@ -2047,15 +2047,16 @@
           12.18
         ]
       ],
-      "previous_status": "Verified"
+      "previous_status": "Verified",
+      "placement_audit_sha256": "427c1623b5b4a969e5d67d930fac7c9a2642ed5c950ec57deeb5379eaa979502"
     },
     {
       "key": 58,
       "name": "The Church of Jesus Christ of Latter-day Saints Institute of Religion",
       "asset": "modular/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451.blend",
-      "sha256": "f3e2124a7a0a9563ad111c0879820fa253a541d48ca66c4d3118285cfa459910",
+      "sha256": "2ad7c7e44e15d075a53343f1e06030b7229c445a10089f89d3ec5ce19ecf9c18",
       "collection": "Asset_massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451",
-      "object_count": 339,
+      "object_count": 340,
       "translation_m": [
         0,
         0,
@@ -2067,11 +2068,11 @@
           -316.9101
         ],
         [
-          -307.9602,
-          -272.5774
+          -307.9601,
+          -272.5775
         ],
         [
-          -0.0756,
+          -0.0944,
           4.53
         ]
       ],
@@ -2103,7 +2104,8 @@
           -259.854658203125
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675661.34259,4927824.33456,-9675581.50147,4927904.44065&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "f3e2124a7a0a9563ad111c0879820fa253a541d48ca66c4d3118285cfa459910"
     },
     {
       "key": 59,
@@ -2137,9 +2139,9 @@
       "key": 60,
       "name": "Twin Pines Cooperative",
       "asset": "modular/buildings/massing_twin_pines_cooperative_8f606f9.blend",
-      "sha256": "f2edde379ca704ec9e66eabd89dacba8004339ef415c42040bad971dc4f184aa",
+      "sha256": "bb6a231b3066f78f1408d66d78bcad59907f231ab8ac14403fea4b55f99f9d97",
       "collection": "Asset_massing_twin_pines_cooperative_8f606f9",
-      "object_count": 1565,
+      "object_count": 1566,
       "translation_m": [
         0,
         0,
@@ -2187,7 +2189,8 @@
           97.26301681518555
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/197668/135561 (mosaic)"
-      }
+      },
+      "placement_audit_sha256": "f2edde379ca704ec9e66eabd89dacba8004339ef415c42040bad971dc4f184aa"
     },
     {
       "key": 61,

@@ -1914,35 +1914,15 @@
   "modular/buildings/house_860826641_2c90f97.blend": {
     "rank": 57,
     "name": "Delta Sigma Phi",
-    "asset_sha256": "427c1623b5b4a969e5d67d930fac7c9a2642ed5c950ec57deeb5379eaa979502",
-    "exterior": 8.9,
+    "asset_sha256": "f4da9cbe3b55f690847db699d836096ae9267fa1ce4110510e2c3ba9052866bb",
+    "exterior": 9.1,
     "interior": 8.6,
     "status": "official",
-    "finding": "The cedar screen matches the recent street view and the hinged entry clears the foyer. Stone accents, lettering and upstairs layout remain uncertain.",
+    "finding": "Lighter stepped stone heads and extended mullion profiles separate the two triple windows from the buff cross-gable. Pane reflections and dormitory finishes remain approximate.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/house_860826641_2c90f97/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_860826641_2c90f97/)",
     "views": [
-      "audit/campus_photo_review/revisions/57/house/closeup_ne_entrance.jpg",
-      "audit/campus_photo_review/revisions/57/house/fence.jpg",
-      "audit/campus_photo_review/revisions/57/house/int_chapter_gym.jpg",
-      "audit/campus_photo_review/revisions/57/house/int_dining_hall.jpg",
-      "audit/campus_photo_review/revisions/57/house/int_entry.jpg",
-      "audit/campus_photo_review/revisions/57/house/int_entry_foyer.jpg",
-      "audit/campus_photo_review/revisions/57/house/int_f2_bathroom.jpg",
-      "audit/campus_photo_review/revisions/57/house/int_f2_bedroom.jpg",
-      "audit/campus_photo_review/revisions/57/house/int_f3_dormitory.jpg",
-      "audit/campus_photo_review/revisions/57/house/int_kitchen.jpg",
-      "audit/campus_photo_review/revisions/57/house/int_living_parlor.jpg",
-      "audit/campus_photo_review/revisions/57/house/int_rec_lounge.jpg",
-      "audit/campus_photo_review/revisions/57/house/int_war_room_library.jpg",
-      "audit/campus_photo_review/revisions/57/house/matched_ne_full_facade.jpg",
-      "audit/campus_photo_review/revisions/57/house/matched_ne_street_v1.jpg",
-      "audit/campus_photo_review/revisions/57/house/matched_nw_full_walkway.jpg",
-      "audit/campus_photo_review/revisions/57/house/matched_nw_sw_v3.jpg",
-      "audit/campus_photo_review/revisions/57/house/matched_roof_aerial_a1.jpg",
-      "audit/campus_photo_review/revisions/57/house/matched_se_chimney.jpg",
-      "audit/campus_photo_review/revisions/57/house/matched_sw_courtyard_v4.jpg",
-      "audit/campus_photo_review/revisions/57/house/open.jpg",
-      "audit/campus_photo_review/revisions/57/house/section.jpg"
+      "audit/campus_photo_review/revisions/57/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/57/exterior9/section.jpg"
     ],
     "references": [
       "audit/house_860826641_2c90f97/second_pass/sources/streetview_2009-06_oblique.jpg",
@@ -1951,30 +1931,20 @@
       "research/second_pass/buildings/house_860826641_2c90f97/sources/streetview_2009-06_oblique.jpg",
       "https://web.ics.purdue.edu/~yitbos/?page_id=828"
     ],
-    "report": "audit/campus_photo_review/revisions/57/house/README.md"
+    "report": "audit/campus_photo_review/revisions/57/exterior9/README.md"
   },
   "modular/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451.blend": {
     "rank": 58,
     "name": "The Church of Jesus Christ of Latter-day Saints Institute of Religion",
-    "asset_sha256": "f3e2124a7a0a9563ad111c0879820fa253a541d48ca66c4d3118285cfa459910",
-    "exterior": 8.7,
+    "asset_sha256": "2ad7c7e44e15d075a53343f1e06030b7229c445a10089f89d3ec5ce19ecf9c18",
+    "exterior": 9.0,
     "interior": 8.7,
     "status": "official",
-    "finding": "The planted return frames the ramp and paired troffer banks illuminate the rear partition and seating. Present upholstery and secondary rooms remain uncertain.",
+    "finding": "Darker brick and framed sash returns improve the long Waldron frontage. Rear opening details, roof edges and the assembly-room layout remain estimates.",
     "previous": "[9.15/10 ext · 9.17/10 int (solo)](audit/grade9/58.md) · [Earlier review](audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/review_r01/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/58/institute/approach.jpg",
-      "audit/campus_photo_review/revisions/58/institute/extRamp.jpg",
-      "audit/campus_photo_review/revisions/58/institute/extRear.jpg",
-      "audit/campus_photo_review/revisions/58/institute/extWest.jpg",
-      "audit/campus_photo_review/revisions/58/institute/in_assembly.jpg",
-      "audit/campus_photo_review/revisions/58/institute/in_foyer.jpg",
-      "audit/campus_photo_review/revisions/58/institute/in_lounge.jpg",
-      "audit/campus_photo_review/revisions/58/institute/in_office.jpg",
-      "audit/campus_photo_review/revisions/58/institute/in_rear.jpg",
-      "audit/campus_photo_review/revisions/58/institute/in_rostrum.jpg",
-      "audit/campus_photo_review/revisions/58/institute/roof.jpg",
-      "audit/campus_photo_review/revisions/58/institute/section.jpg"
+      "audit/campus_photo_review/revisions/58/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/58/exterior9/section.jpg"
     ],
     "references": [
       "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref03_sv_2023_west_oblique_v1.jpg",
@@ -1987,7 +1957,7 @@
       "research/second_pass/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/sources/streetview_YOHVhoh0qFKfbkmSxmYq2A_yaw0.jpg",
       "https://www.yellowpages.com/west-lafayette-in/mip/institute-of-religion-the-church-of-jesus-christ-of-latter-day-saints-455775671"
     ],
-    "report": "audit/campus_photo_review/revisions/58/institute/README.md"
+    "report": "audit/campus_photo_review/revisions/58/exterior9/README.md"
   },
   "modular/buildings/lilly_hall_e7fc13e.blend": {
     "rank": 59,
@@ -2025,25 +1995,15 @@
   "modular/buildings/massing_twin_pines_cooperative_8f606f9.blend": {
     "rank": 60,
     "name": "Twin Pines Cooperative",
-    "asset_sha256": "f2edde379ca704ec9e66eabd89dacba8004339ef415c42040bad971dc4f184aa",
-    "exterior": 8.9,
+    "asset_sha256": "bb6a231b3066f78f1408d66d78bcad59907f231ab8ac14403fea4b55f99f9d97",
+    "exterior": 9.0,
     "interior": 8.8,
     "status": "official",
-    "finding": "Porch scrolls and address, turned oak balusters, lantern and script initials match the house photos. Secondary rooms and upper finishes remain inferred.",
+    "finding": "The horizontal siding courses now catch light around the shuttered upper windows and continue around the south wall. Rear dimensions and upstairs furnishings remain less certain.",
     "previous": "[9.12/10 ext · 9.01/10 int (solo)](audit/grade9/60.md) · [Earlier review](audit/massing_twin_pines_cooperative_8f606f9/second_pass/review_r01/result.json)",
     "views": [
-      "audit/campus_photo_review/revisions/60/foyer/front.jpg",
-      "audit/campus_photo_review/revisions/60/foyer/in_bedroom.jpg",
-      "audit/campus_photo_review/revisions/60/foyer/in_dining.jpg",
-      "audit/campus_photo_review/revisions/60/foyer/in_flight.jpg",
-      "audit/campus_photo_review/revisions/60/foyer/in_foyer.jpg",
-      "audit/campus_photo_review/revisions/60/foyer/in_kitchen.jpg",
-      "audit/campus_photo_review/revisions/60/foyer/in_stair.jpg",
-      "audit/campus_photo_review/revisions/60/foyer/in_upper.jpg",
-      "audit/campus_photo_review/revisions/60/foyer/porch.jpg",
-      "audit/campus_photo_review/revisions/60/foyer/rear.jpg",
-      "audit/campus_photo_review/revisions/60/foyer/section.jpg",
-      "audit/campus_photo_review/revisions/60/foyer/south.jpg"
+      "audit/campus_photo_review/revisions/60/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/60/exterior9/section.jpg"
     ],
     "references": [
       "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s05_wix_west_front_current.jpg",
@@ -2052,7 +2012,7 @@
       "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s12_sv_2026_4th_waldron_yaw90.jpg",
       "https://tpcooperative.wixsite.com/twinpines/contact-us"
     ],
-    "report": "audit/campus_photo_review/revisions/60/foyer/README.md"
+    "report": "audit/campus_photo_review/revisions/60/exterior9/README.md"
   },
   "modular/buildings/hillel_36d2ba1.blend": {
     "rank": 61,

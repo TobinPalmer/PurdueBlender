@@ -456,7 +456,7 @@
     "stale": false
   },
   "modular/buildings/house_860826641_2c90f97.blend": {
-    "sha256": "427c1623b5b4a969e5d67d930fac7c9a2642ed5c950ec57deeb5379eaa979502",
+    "sha256": "f4da9cbe3b55f690847db699d836096ae9267fa1ce4110510e2c3ba9052866bb",
     "authored": 1,
     "surfaces": 22,
     "stale": false
@@ -912,7 +912,7 @@
     "stale": false
   },
   "modular/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451.blend": {
-    "sha256": "f3e2124a7a0a9563ad111c0879820fa253a541d48ca66c4d3118285cfa459910",
+    "sha256": "2ad7c7e44e15d075a53343f1e06030b7229c445a10089f89d3ec5ce19ecf9c18",
     "authored": 0,
     "surfaces": 94,
     "stale": false
@@ -942,7 +942,7 @@
     "stale": false
   },
   "modular/buildings/massing_twin_pines_cooperative_8f606f9.blend": {
-    "sha256": "f2edde379ca704ec9e66eabd89dacba8004339ef415c42040bad971dc4f184aa",
+    "sha256": "bb6a231b3066f78f1408d66d78bcad59907f231ab8ac14403fea4b55f99f9d97",
     "authored": 0,
     "surfaces": 23,
     "stale": false

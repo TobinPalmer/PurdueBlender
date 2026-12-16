@@ -107115,13 +107115,14 @@
         "Delta Sig | Northwestern oak entry",
         "Delta Sig | cedar courtyard fence",
         "Delta Sig | courtyard lettering",
-        "Delta Sig | limestone threshold and courses"
+        "Delta Sig | limestone threshold and courses",
+        "DSP cross gable \u2022 stepped stone surrounds"
       ],
-      "object_count": 54,
+      "object_count": 55,
       "bounds_world_m": [
         [
           337.6618,
-          378.2584
+          378.2585
         ],
         [
           -90.2195,
@@ -107180,19 +107181,19 @@
       ],
       "local_bounds_m": [
         [
-          -20.07826,
-          20.51834
+          -20.0783,
+          20.5184
         ],
         [
-          -16.38976,
-          18.62394
+          -16.3898,
+          18.6239
         ],
         [
           0.0,
           12.18
         ]
       ],
-      "asset_sha256": "427c1623b5b4a969e5d67d930fac7c9a2642ed5c950ec57deeb5379eaa979502"
+      "asset_sha256": "f4da9cbe3b55f690847db699d836096ae9267fa1ce4110510e2c3ba9052866bb"
     },
     {
       "id": "massing_house_860866651_c70c8fa",
@@ -154646,20 +154647,21 @@
         "Weld.020",
         "Weld.021",
         "Weld.022",
-        "Weld.023"
+        "Weld.023",
+        "Institute \u2022 west and rear sash reveals"
       ],
-      "object_count": 339,
+      "object_count": 340,
       "bounds_world_m": [
         [
           -342.2494,
           -316.9101
         ],
         [
-          -307.9602,
-          -272.5774
+          -307.9601,
+          -272.5775
         ],
         [
-          -0.0756,
+          -0.0944,
           4.53
         ]
       ],
@@ -154693,7 +154695,7 @@
           0.0
         ]
       ],
-      "asset_sha256": "f3e2124a7a0a9563ad111c0879820fa253a541d48ca66c4d3118285cfa459910"
+      "asset_sha256": "2ad7c7e44e15d075a53343f1e06030b7229c445a10089f89d3ec5ce19ecf9c18"
     },
     {
       "id": "massing_the_moosehead_lounge_f81529e",
@@ -158109,9 +158111,10 @@
         "Wing north.041",
         "Wing north.042",
         "Wing north.043",
-        "Wing return"
+        "Wing return",
+        "Twin Pines \u2022 lap siding drip edges"
       ],
-      "object_count": 1565,
+      "object_count": 1566,
       "bounds_world_m": [
         [
           -343.275,
@@ -158156,7 +158159,7 @@
           16.0
         ]
       ],
-      "asset_sha256": "f2edde379ca704ec9e66eabd89dacba8004339ef415c42040bad971dc4f184aa"
+      "asset_sha256": "bb6a231b3066f78f1408d66d78bcad59907f231ab8ac14403fea4b55f99f9d97"
     },
     {
       "id": "massing_union_club_hotel_0d22460",
