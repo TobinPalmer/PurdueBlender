@@ -7258,15 +7258,15 @@
   "modular/buildings/massing_provenance_apartments_005_960f6b0.blend": {
     "rank": 227,
     "name": "Provenance Apartments 005",
-    "asset_sha256": "935ab1a9441b4d916236b147aef43ccc8baf192ebc8167468f80384f25a22c06",
-    "exterior": 8.9,
+    "asset_sha256": "ebdee5c34cc7f8873ceb071b4fb7198902a9dd98562df2166f68de3055f787bd",
+    "exterior": 9.0,
     "interior": 8.7,
     "status": "official",
-    "finding": "The operator gallery now confirms dark inset windows, Juliet guards, buff brick gables and cedar connectors across the development. The end return and exact sequence on 005 remain uncertain.",
+    "finding": "The county plan and FID 506 aerial place the four residential gables between adjoining buildings. Long louvered slots, valley downpipes and shorter street trees now match the Studio M street view more closely. The rear openings remain less certain.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_provenance_apartments_005_960f6b0/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_provenance_apartments_005_960f6b0/)",
     "views": [
-      "audit/campus_photo_review/revisions/227/exterior9/views.jpg",
-      "audit/campus_photo_review/revisions/227/exterior9/section.jpg"
+      "audit/campus_photo_review/revisions/227/calendar/views.jpg",
+      "audit/campus_photo_review/revisions/227/calendar/section.jpg"
     ],
     "references": [
       "audit/massing_provenance_apartments_005_960f6b0/second_pass/sources/official_gallery/prov_web_01.jpg",
@@ -7276,9 +7276,12 @@
       "https://www.housing.purdue.edu/my-housing/options/apartments/provenance.html",
       "https://www.provenanceapartments.com/gallery/",
       "https://www.provenanceapartments.com/wp-content/uploads/2026/05/imgi_13_provenance-apartments-gallery-exterior-1.webp",
-      "https://www.provenanceapartments.com/wp-content/uploads/2026/05/imgi_15_provenance-apartments-gallery-exterior-3.webp"
+      "https://www.provenanceapartments.com/wp-content/uploads/2026/05/imgi_15_provenance-apartments-gallery-exterior-3.webp",
+      "audit/massing_provenance_apartments_005_960f6b0/second_pass/sources/studio_m_photo_1.jpg",
+      "audit/massing_provenance_apartments_005_960f6b0/second_pass/sources/indiana_2025_fid506_overlay.jpg",
+      "audit/massing_provenance_apartments_005_960f6b0/second_pass/sources/official_purdue_fid506.json"
     ],
-    "report": "audit/campus_photo_review/revisions/227/exterior9/README.md"
+    "report": "audit/campus_photo_review/revisions/227/calendar/README.md"
   },
   "modular/buildings/massing_family_express_a07e1fb.blend": {
     "rank": 228,

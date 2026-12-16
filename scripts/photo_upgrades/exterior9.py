@@ -914,6 +914,37 @@ elif rank == '227':
             inside = 1 if (rotation.transposed()@(Vector((-1548,-453,0))-origin)).y>0 else -1
             block(0,inside*.089,(h-depth)/2,w-.059,.019,depth,'P05_Wall_White')
             block(0,inside*.089,h/2-depth,w-.04,.032,.027,'P05_Metal_Black')
+    # Building F lies between E and G on the county sheet. Only the four
+    # central residential gables belong here, not the corner storefronts.
+    origin = Vector((-1548.4065,-457.2112,0))
+    rotation = Matrix.Rotation(math.radians(-.09818),3,'Z')
+    site = bpy.data.objects['P05_Site_Hardscape']
+    # Keep the tree pits fixed. The young trees in the full street photograph
+    # clear the upper windows and sit well below the eaves.
+    tree_vertices = {i for f in site.data.polygons
+                     if site.data.materials[f.material_index].name.startswith(('P05_Bark','P05_Foliage'))
+                     for i in f.vertices}
+    for i in tree_vertices:
+        v = site.data.vertices[i]
+        p = rotation.transposed() @ (site.matrix_world @ v.co-origin)
+        x = min((-22.5,-13.6,-4.7,4.1,13.0),key=lambda dx:abs(p.x-dx))
+        y = -13.2 if x == -22.5 else -13.4
+        if p.z<.9 and (abs(p.y-y)>.24 or abs(p.x-x)>.25):
+            continue
+        base = Vector((x,y,0))
+        v.co = site.matrix_world.inverted() @ (origin+rotation @ (base+(p-base)*.626))
+    for x in (-10.775,-1.925,6.925,15.775):
+        # Narrow recessed slots beneath the south ridge caps.
+        block(x,-9.634,10.22,.448,.039,1.489,'P05_Metal_Black')
+        for j in range(17):
+            block(x,-9.673,9.56+j*.082,.411,.061,.019,'P05_Door_Charcoal')
+        for side in (-1,1):
+            block(x+side*.235,-9.652,10.22,.031,.099,1.509,'P05_Metal_Black')
+    for x in (-6.35,2.50,11.35):
+        block(x,-9.731,4.53,.103,.119,8.905,'P05_Metal_Black')
+        block(x,-9.747,8.906,.289,.201,.19,'P05_Metal_Black')
+        for z in (.365,3.01,6.01,8.55):
+            block(x,-9.503 if x==2.50 else -9.617,z,.149,.513 if x==2.50 else .325,.043,'P05_Door_Charcoal')
 elif rank == '228':
     name = "Family Express • storefront head channels and sill pans"
     reflective(materials['Mat_Glass_ClearVision'],(.047,.095,.125),.58)
