@@ -882,7 +882,7 @@
     "stale": false
   },
   "modular/buildings/massing_purdue_village_administration_building_3faae6c.blend": {
-    "sha256": "7b8d986c750517133cbe9cb0096eb80d7f8a9cbbdf2c948a4dd85719a761fbe2",
+    "sha256": "4acf7fbcd16f595de205bc5bbcb151b71556f75c3f2c1ebf08133c4b2a0dcf91",
     "authored": 1,
     "surfaces": 0,
     "stale": false
@@ -1146,7 +1146,7 @@
     "stale": false
   },
   "modular/buildings/purdue_adm_agricultural_innovation_center.blend": {
-    "sha256": "0d246cc8110680699e0c0db4ff283d686a4af8855c8a56ba8d745000add042d7",
+    "sha256": "eb18a738e7eef7309ab7c866d0a2bd10563408a2ef9f52c6794a231762c6258b",
     "authored": 1,
     "surfaces": 72,
     "stale": false

@@ -690,7 +690,7 @@ elif rank == '189':
     name = "Purdue Village • office transom and connector flashing"
     origin = Vector((-869.69233,-797.562046,0))
     rotation = Matrix.Rotation(math.radians(45.292851),3,'Z')
-    reflective(materials['PVAB_Glass_Arch'],(.068,.106,.129),.53)
+    reflective(materials['PVAB_Glass_Arch'],(.027,.036,.034),.8)
     for y in (16.82,17.88,18.945):
         block(16.302,y,2.249,.098,1.054,.05,'PVAB_BronzeFrame')
         block(16.308,y,.16,.11,1.034,.099,'PVAB_SteelGalv')
@@ -700,6 +700,37 @@ elif rank == '189':
         block(16.368,16.818+j*1.061,2.951,.235,1.054,.047,'PVAB_TrimWhite')
     for j in range(18):
         block(-32.66+1.65*j,15.608,5.143,1.644,.092,.099,'PVAB_SteelGalv')
+    # The office photo shows a shaded, glazed entrance at the end of a
+    # narrow walk, pale fluted panels, a lawn and low pink/cream borders.
+    # Keep the existing monument outside the documented clear sight line.
+    shell = bpy.data.objects['PVAB_Exterior_Shell']
+    shift = shell.matrix_world.inverted().to_3x3() @ (rotation @ Vector((0,5.6,0)))
+    for v in shell.data.vertices:
+        q = rotation.transposed() @ (shell.matrix_world @ v.co-origin)
+        if 22.15 < q.x < 23.47 and 22.11 < q.y < 24.72 and q.z<1.66:
+            v.co += shift
+    block(17.53,19.30,2.931,2.442,6.13,.053,'PVAB_TrimWhite')
+    lawn = materials.new('PVAB • fescue')
+    next(n for n in lawn.node_tree.nodes if n.type=='BSDF_PRINCIPLED').inputs[0].default_value=(.154,.243,.048,1)
+    block(24.19,27.091,-.036,7.8,10.47,.084,lawn.name)
+    block(24.65,17.51,-.036,6.68,3.66,.084,lawn.name)
+    block(19.451,22.105,-.006,1.854,.493,.062,'PVAB_Mulch')
+    for j in range(24):
+        y=22.25+.391*j
+        for i in range(3):
+            x=19.51+.26*i
+            z=.155+.053*math.sin(j*5+i)
+            block(x,y,z/2,.029,.028,z,'PVAB_FoliageDark')
+            block(x,y,z,.16,.166,.111,'PVAB_FoliageMid')
+            for dx,dy in [(-.051,.046),(.056,-.039),(.036,.058)]:
+                block(x+dx,y+dy,z+.068,.061,.065,.048,'PVAB_FlowerPink' if j<12 else 'PVAB_FlowerCream')
+    for j,(x,y,h,w) in enumerate([(20.2,16.4,6.65,2.22),(21.8,17.64,1.64,.91),(20.52,17.2,1.28,.745),(19.29,28.3,1.14,.63)]):
+        specimen(x,y,.01,h,w,'PVAB_PineBark','PVAB_FoliageMid','PVAB_FoliageDark',189+j)
+    for j in range(6):
+        block(17.47+j*1.873,20.6,.031,.011,2.494,.007,'PVAB_SteelDark')
+    for j in range(15):
+        block(16.767,16.036+.423*j,3.546,.049,.045,1.067,'PVAB_MetalPale')
+    block(16.79,20.49,3.46,.18,.491,.069,'PVAB_BronzeFrame')
 elif rank == '194':
     name = "Tri Delta • slatted blinds beneath the fanlights"
     rotation = Matrix.Rotation(math.radians(-4.98),3,'Z')
@@ -935,21 +966,121 @@ elif rank == '232':
             block(x,j*1.48,.014,1.481,1.471,.117,'Limestone trim')
 
 elif rank == '808':
-    name = "ADM • sign flashing, classroom reveals and sill pans"
+    name = "ADM • corrugated teaching wing and recessed entry"
     prefix = 'purdue_adm_agricultural_innovation_center | '
     rotation = Matrix.Rotation(math.radians(-.106),3,'Z')
-    reflective(materials[prefix+'Glass'],(.055,.081,.083),.48)
+    reflective(materials[prefix+'Glass'],(.017,.017,.016),.82)
     block(11.373,-19.837,2.467,2.616,.304,.043,prefix+'Graphite')
     block(11.373,-19.978,2.426,2.6,.034,.056,prefix+'Graphite')
     for x in (10.293,12.453):
         block(x,-19.837,.083,.225,.225,.166,prefix+'Concrete')
         block(x,-19.837,.181,.191,.207,.03,prefix+'Graphite')
-    for x in (-7.836,-4.334,-.833,2.668,6.17,9.671,13.173,19.665,23.047,26.43,29.812):
-        block(x,-15.765,1.299,2.463,.397,.082,prefix+'Limestone')
-        block(x,-15.932,1.249,2.445,.046,.022,prefix+'Graphite')
-        for dx in (-1.088,1.088):
-            block(x+dx,-15.65,2.225,.066,.109,1.75,prefix+'Graphite')
-        block(x,-15.642,3.065,2.16,.098,.066,prefix+'Graphite')
+    # The Purdue calendar shows a ribbed teaching range with a flush eave,
+    # recessed entry and isolated square lights. Retain the vestibule and slab.
+    import bmesh
+    front = bpy.data.objects['Front range | classroom and conference suite']
+    bm = bmesh.new()
+    bm.from_mesh(front.data)
+    to_local = rotation.transposed() @ front.matrix_world.to_3x3()
+    offset = rotation.transposed() @ front.matrix_world.translation
+    remove = []
+    original_verts = list(bm.verts)
+    for i in range(0,len(original_verts),8):
+        group = original_verts[i:i+8]
+        pts = [to_local @ v.co + offset for v in group]
+        if max(p.y for p in pts)<-15.39 or min(p.y for p in pts)<-16.4:
+            remove.extend(group)
+    bmesh.ops.delete(bm,geom=remove,context='VERTS')
+    bm.to_mesh(front.data)
+    bm.free()
+    def enamel(key,color):
+        m=materials[prefix+key]
+        next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED').inputs[0].default_value=(*color,1)
+        m.diffuse_color=(*color,1)
+    enamel('Brick',(.52,.386,.286))
+    enamel('Limestone',(.467,.346,.268))
+    enamel('Metal roof',(.321,.164,.12))
+    # Sign stands in the verge, away from the recessed entry walk.
+    move = rotation @ Vector((6.95,-9.6,0))
+    sign = bpy.data.objects['Approach | freestanding identification and concrete walk']
+    for v in list(sign.data.vertices)[8:]:
+        v.co += sign.matrix_world.inverted().to_3x3() @ move
+    for label in ('PURDUE UNIVERSITY','ADM','AGRICULTURAL','INNOVATION','CENTER','Research Machining Services'):
+        bpy.data.objects[label].location += move
+    for j,v in enumerate(vertices):
+        vertices[j] = v+move
+    siding = prefix+'Brick'
+    shadow = prefix+'Limestone'
+    dark = prefix+'Graphite'
+    glass = prefix+'Glass'
+    def sheet(a,b,low,high):
+        block((a+b)/2,-15.59,(low+high)/2,b-a,.254,high-low,siding)
+        for j in range(150):
+            x = -9.51+j*.306
+            if a+.02<x<b-.02:
+                block(x,-15.736,(low+high)/2,.036,.048,high-low,shadow)
+    for start,end,centers in [(-9.59,14.923,(-6.9,-1.1,4.7,10.5)),(17.973,31.51,(21.1,25.55,29.9))]:
+        cursor=start
+        for x in centers:
+            sheet(cursor,x-.86,0,4.02)
+            sheet(x-.86,x+.86,0,1.17)
+            sheet(x-.86,x+.86,2.88,4.02)
+            block(x,-15.625,2.025,1.72,.051,1.71,glass)
+            for side in (-1,1):
+                block(x+side*.833,-15.643,2.025,.054,.19,1.71,dark)
+                block(x,-15.643,2.025+side*.829,1.66,.19,.053,dark)
+            block(x,-15.742,1.139,1.79,.174,.052,shadow)
+            cursor=x+.86
+        sheet(cursor,end,0,4.02)
+    sheet(14.923,17.973,2.913,4.02)
+    # The lower roof meets the ribbed high-bay wall below its eave.
+    roof = bpy.data.objects['Roof | main span']
+    for v in roof.data.vertices:
+        world = roof.matrix_world @ v.co
+        local = rotation.transposed() @ world
+        if local.y < -7.95:
+            world.z -= .117 * max(0,local.y+15.91)
+            v.co = roof.matrix_world.inverted() @ world
+    for x in (-9.493,31.416):
+        block(x,-11.88,4.049,.183,7.512,.105,shadow)
+    for j in range(299):
+        block(-45.58+j*.306,-8.43,4.875,.035,.078,1.54,shadow)
+    for x in (5.28,21.28,28.11):
+        block(x,-15.866,3.464,.52,.322,.154,dark)
+        block(x,-15.91,3.382,.467,.249,.032,prefix+'Lighting')
+    block(10.96,-15.792,4.052,41.28,.19,.104,prefix+'Metal roof')
+    for x in (-3.9,1.6,7.28,13.05,18.95,24.68,30.38):
+        block(x,-16.47,.077,1.89,.196,.154,prefix+'Concrete')
+    for x in (-3.85,12.58,24.155):
+        block(x,-15.825,1.983,.134,.134,3.966,shadow)
+    block(-3.13,-16.09,.428,.88,.631,.856,prefix+'Porcelain')
+    for j in range(11):
+        block(-3.13,-16.413,.154+j*.045,.693,.026,.024,dark)
+    # Separate the grassy sign verge and gravel apron from the entry path.
+    for key,light,deep,scale in [('Verge',(.189,.278,.052),(.077,.108,.024),8),
+                                 ('Gravel',(.48,.445,.411),(.25,.225,.206),34)]:
+        mat = materials.new(prefix+key)
+        tree = mat.node_tree
+        bsdf = next(n for n in tree.nodes if n.type=='BSDF_PRINCIPLED')
+        noise = tree.nodes.new('ShaderNodeTexNoise')
+        tree.links.new(tree.nodes.new('ShaderNodeNewGeometry').outputs['Position'],noise.inputs[0])
+        noise.inputs['Scale'].default_value=scale
+        blend = tree.nodes.new('ShaderNodeMixRGB')
+        blend.inputs[1].default_value=(*light,1)
+        blend.inputs[2].default_value=(*deep,1)
+        tree.links.new(noise.outputs['Fac'],blend.inputs[0])
+        tree.links.new(blend.outputs[0],bsdf.inputs[0])
+    block(10.97,-22.082,-.044,41.09,12.706,.102,prefix+'Gravel')
+    block(10.97,-29.89,-.047,41.09,2.904,.117,prefix+'Verge')
+    for x in (7.39,24.03):
+        block(x,-16.001,.011,6.84,.493,.021,prefix+'Verge')
+    for x in (19.14,19.692):
+        block(x,-16.416,1.39,.044,.042,2.78,dark)
+    block(19.416,-16.442,2.312,.681,.047,1.017,dark)
+    for z in (2.112,2.554):
+        block(19.416,-16.472,z,.592,.023,.367,prefix+'Porcelain')
+        for i in range(3):
+            block(19.416,-16.49,z+.089-i*.067,.423-.041*i,.013,.024,dark)
 elif rank == '811':
     name = "Crew • north roll-up guides, door hardware and awning sash"
     prefix = 'purdue_crew_boathouse | '

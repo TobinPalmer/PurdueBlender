@@ -148791,11 +148791,11 @@
         ],
         [
           -832.8483,
-          -759.1399
+          -754.8574
         ],
         [
-          -0.048,
-          7.0142
+          -0.078,
+          7.3082
         ]
       ],
       "exterior_bounds_world_m": [
@@ -148828,7 +148828,7 @@
           16.0
         ]
       ],
-      "asset_sha256": "7b8d986c750517133cbe9cb0096eb80d7f8a9cbbdf2c948a4dd85719a761fbe2"
+      "asset_sha256": "4acf7fbcd16f595de205bc5bbcb151b71556f75c3f2c1ebf08133c4b2a0dcf91"
     },
     {
       "id": "massing_r_b_wetherill_laboratory_of_chemistry_wthr_1577024",
@@ -209296,7 +209296,7 @@
         "Roof | main span",
         "Roof | standing seams",
         "Shop | frames, drop cords and task lighting",
-        "ADM \u2022 sign flashing, classroom reveals and sill pans"
+        "ADM \u2022 corrugated teaching wing and recessed entry"
       ],
       "object_count": 19,
       "placement_origin_xy_m": [
@@ -209307,18 +209307,18 @@
       "local_coordinates": true,
       "placement_transform": "linked collection instance; geometry stored in local coordinates",
       "evidence_file": "audit/purdue_adm_agricultural_innovation_center/placement.json",
-      "asset_sha256": "0d246cc8110680699e0c0db4ff283d686a4af8855c8a56ba8d745000add042d7",
+      "asset_sha256": "eb18a738e7eef7309ab7c866d0a2bd10563408a2ef9f52c6794a231762c6258b",
       "bounds_world_m": [
         [
           -556.7307,
           -464.5451
         ],
         [
-          -1252.9566,
+          -1262.2367,
           -1214.7556
         ],
         [
-          0.0,
+          -0.1055,
           8.57
         ]
       ],
@@ -209328,11 +209328,11 @@
           46.0931
         ],
         [
-          -22.1202,
+          -31.4003,
           16.0808
         ],
         [
-          0.0,
+          -0.1055,
           8.57
         ]
       ]

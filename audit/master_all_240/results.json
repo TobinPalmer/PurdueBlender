@@ -7281,7 +7281,7 @@
       "key": 189,
       "name": "Purdue Village Administration Building",
       "asset": "modular/buildings/massing_purdue_village_administration_building_3faae6c.blend",
-      "sha256": "7b8d986c750517133cbe9cb0096eb80d7f8a9cbbdf2c948a4dd85719a761fbe2",
+      "sha256": "4acf7fbcd16f595de205bc5bbcb151b71556f75c3f2c1ebf08133c4b2a0dcf91",
       "collection": "Asset_massing_purdue_village_administration_building_3faae6c",
       "object_count": 39,
       "translation_m": [
@@ -7296,11 +7296,11 @@
         ],
         [
           -832.8483,
-          -759.1399
+          -754.8574
         ],
         [
-          -0.048,
-          7.0142
+          -0.078,
+          7.3082
         ]
       ],
       "previous_status": "Pending",
@@ -9507,7 +9507,7 @@
       "key": 808,
       "name": "ADM Agricultural Innovation Center",
       "asset": "modular/buildings/purdue_adm_agricultural_innovation_center.blend",
-      "sha256": "0d246cc8110680699e0c0db4ff283d686a4af8855c8a56ba8d745000add042d7",
+      "sha256": "eb18a738e7eef7309ab7c866d0a2bd10563408a2ef9f52c6794a231762c6258b",
       "collection": "Asset_purdue_adm_agricultural_innovation_center",
       "object_count": 19,
       "translation_m": [
@@ -9521,11 +9521,11 @@
           -464.5451
         ],
         [
-          -1252.9566,
+          -1262.2367,
           -1214.7556
         ],
         [
-          0.0,
+          -0.1055,
           8.57
         ]
       ],

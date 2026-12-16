@@ -6258,15 +6258,15 @@
   "modular/buildings/massing_purdue_village_administration_building_3faae6c.blend": {
     "rank": 189,
     "name": "Purdue Village Administration Building",
-    "asset_sha256": "7b8d986c750517133cbe9cb0096eb80d7f8a9cbbdf2c948a4dd85719a761fbe2",
-    "exterior": 8.6,
+    "asset_sha256": "4acf7fbcd16f595de205bc5bbcb151b71556f75c3f2c1ebf08133c4b2a0dcf91",
+    "exterior": 9.0,
     "interior": 8.6,
     "status": "official",
-    "finding": "The office glazing has a deeper bronze transom and continuous pale head. Tree cover still prevents a close comparison of the entrance.",
+    "finding": "Purdue’s entrance photograph resolves the dark glazed recess, white fluted return, square lamp, walk and planted edge. The service doors and location of the freestanding monument remain approximate.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r01)](audit/massing_purdue_village_administration_building_3faae6c/second_pass/review_r01/result.json)** · [Gallery](finished_buildings/massing_purdue_village_administration_building_3faae6c/)",
     "views": [
-      "audit/campus_photo_review/revisions/189/exterior9/views.jpg",
-      "audit/campus_photo_review/revisions/189/exterior9/section.jpg"
+      "audit/campus_photo_review/revisions/189/calendar/views.jpg",
+      "audit/campus_photo_review/revisions/189/calendar/section.jpg"
     ],
     "references": [
       "audit/massing_purdue_village_administration_building_3faae6c/second_pass/sources/ndhm_2018_pvab_heightmap.png",
@@ -6275,9 +6275,11 @@
       "audit/massing_purdue_village_administration_building_3faae6c/second_pass/sources/sv_05_ne_harrison_wide.jpg",
       "audit/massing_purdue_village_administration_building_3faae6c/second_pass/sources/esri_z19_pvab_current.jpg",
       "audit/massing_purdue_village_administration_building_3faae6c/second_pass/sources/sv_05_ne_harrison_zoom.jpg",
-      "https://archives.lib.purdue.edu/agents/corporate_entities/900"
+      "https://archives.lib.purdue.edu/agents/corporate_entities/900",
+      "https://events.purdue.edu/purdue_village_administration_building",
+      "https://localist-images.azureedge.net/photos/40247414415771/huge/7c786aea6c1a728d430f851ea831b53d6fdb1fb6.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/189/exterior9/README.md"
+    "report": "audit/campus_photo_review/revisions/189/calendar/README.md"
   },
   "modular/buildings/mccutcheon_hall.blend": {
     "rank": 190,
@@ -7384,11 +7386,11 @@
   "modular/buildings/purdue_adm_agricultural_innovation_center.blend": {
     "name": "ADM Agricultural Innovation Center",
     "rank": 808,
-    "asset_sha256": "0d246cc8110680699e0c0db4ff283d686a4af8855c8a56ba8d745000add042d7",
-    "exterior": 8.3,
+    "asset_sha256": "eb18a738e7eef7309ab7c866d0a2bd10563408a2ef9f52c6794a231762c6258b",
+    "exterior": 9.0,
     "interior": 8.5,
     "status": "official",
-    "finding": "The capped sign, lower band and metal surround now match the ABE close-up more closely. The window reveals read clearly. The window count and loading elevations are unverified.",
+    "finding": "Purdue’s calendar photograph confirms tan ribbed metal, dark square windows, a deep doorway and a separate lawn sign. The distant service openings remain uncertain.",
     "references": [
       "https://npr.brightspotcdn.com/dims4/default/2963fc7/2147483647/strip/true/crop/608x374+0+53/resize/880x542!/quality/90/?url=https%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Flegacy%2Fsites%2Fwbaa%2Ffiles%2F201201%2FADM_bldg_teaching_lab.JPG",
       "https://npr.brightspotcdn.com/dims4/default/a59c83a/2147483647/strip/true/crop/640x394+0+43/resize/880x542!/quality/90/?url=https%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Flegacy%2Fsites%2Fwbaa%2Ffiles%2F201201%2FADM_bldg_conf_rm.JPG",
@@ -7398,13 +7400,15 @@
       "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675935.004153356,4926549.811670238,-9675783.004153356,4926701.811670238&bboxSR=3857&imageSR=3857&size=500,500&format=jpg&f=image",
       "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D808&outFields=*&outSR=4326&f=json",
       "https://engineering.purdue.edu/ABE/research/facilities",
-      "https://www.wbaa.org/education/2012-01-18/purdue-dedicates-new-adm-agricultural-innovation-center"
+      "https://www.wbaa.org/education/2012-01-18/purdue-dedicates-new-adm-agricultural-innovation-center",
+      "https://events.purdue.edu/adm_agricultural_innovation_center",
+      "https://localist-images.azureedge.net/photos/40051540894972/huge/a36e1b96ac258088c2c4edbb7ca0b539e371cd11.jpg"
     ],
     "views": [
-      "audit/campus_photo_review/revisions/808/exterior9/views.jpg",
-      "audit/campus_photo_review/revisions/808/exterior9/section.jpg"
+      "audit/campus_photo_review/revisions/808/calendar/views.jpg",
+      "audit/campus_photo_review/revisions/808/calendar/section.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/808/exterior9/README.md"
+    "report": "audit/campus_photo_review/revisions/808/calendar/README.md"
   },
   "modular/buildings/purdue_crew_boathouse.blend": {
     "name": "Purdue Crew Boathouse",
