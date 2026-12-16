@@ -8488,7 +8488,7 @@
       "objects": []
     },
     "modular/buildings/felix_haas_hall.blend": {
-      "sha256": "ecfb53569abfb24ba5f4b4484109bb1540509eb14667e4426c892f30f1a8f9de",
+      "sha256": "039fbfa8b08a99b88364007b684fede52e3cb3ad6d0ebebd08c46635a783dab3",
       "objects": [
         {
           "object": "HAAS_Detail_Entry_PlaqueBorder",

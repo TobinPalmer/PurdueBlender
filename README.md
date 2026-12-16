@@ -302,7 +302,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 229 | [West Lafayette Intermediate School](modular/buildings/massing_west_lafayette_intermediate_school_d72f0fa.blend) | Tobin | [9.2/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-229) · official | Partial · 34 tested |
 | 230 | [Village Bottle Shoppe](modular/buildings/massing_village_bottle_shoppe_6a17e23.blend) | Tobin Mac | [9.2/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/230/sweep8/README.md) · official | Partial · 2 tested |
 | 231 | [Horizon Bank](modular/buildings/massing_horizon_bank_debc8f2.blend) | Tobin | [9.0/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/231/sweep8/README.md) · official | Partial · 21 tested |
-| 232 | [Felix Haas Hall](modular/buildings/felix_haas_hall.blend) | Rossen | [8.9/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/232/classroom/README.md) · official | Partial · 456 tested |
+| 232 | [Felix Haas Hall](modular/buildings/felix_haas_hall.blend) | Rossen | [9.0/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/232/exterior9/README.md) · official | Partial · 456 tested |
 <!-- building-upgrades-table:end -->
 
 ---

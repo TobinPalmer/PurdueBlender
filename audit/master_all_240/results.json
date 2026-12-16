@@ -9338,9 +9338,9 @@
       "key": 232,
       "name": "Felix Haas Hall",
       "asset": "modular/buildings/felix_haas_hall.blend",
-      "sha256": "ecfb53569abfb24ba5f4b4484109bb1540509eb14667e4426c892f30f1a8f9de",
+      "sha256": "039fbfa8b08a99b88364007b684fede52e3cb3ad6d0ebebd08c46635a783dab3",
       "collection": "Asset_felix_haas_hall",
-      "object_count": 1994,
+      "object_count": 1995,
       "translation_m": [
         -214.84998321533203,
         -64.0199966430664,
@@ -9348,7 +9348,7 @@
       ],
       "world_bounds_m": [
         [
-          -246.0806,
+          -249.2616,
           -196.125
         ],
         [
@@ -9388,7 +9388,8 @@
           -20.223208122253418
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675536.01305,4928105.69296,-9675422.06478,4928220.02286&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "ecfb53569abfb24ba5f4b4484109bb1540509eb14667e4426c892f30f1a8f9de"
     },
     {
       "key": 689,

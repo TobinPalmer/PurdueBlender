@@ -7,7 +7,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 rank, dest = sys.argv[sys.argv.index("--")+1:]
-expected = {"228":"9eb13705409f4a75", "227":"871dcbd7bd0bcad4", "226":"d6f61a323624fb24", "225":"872e0da2d194ae86", "224":"f9b94708ea081eac", "223":"0fabc2a7f26f94d8", "220":"0c616515d93c5987", "219":"88b389a77c472bb1", "216":"038a416c714f4a57", "202":"8b20ccb5f868a1ad", "200":"ec31fbfe2345881c", "194":"6eeaf27bb57f7dc9", "189":"b61269d44e6f7034", "184":"859e7af8c476ceb1", "182":"aa89d2bffaf453a5", "181":"929215abcd8c7b3a", "178":"b4cbbddc0ea8e845", "176":"bfccd3fde3fd944e", "171":"b0cabca8a40d0c39", "170":"bf5f228d157a2de7", "162":"e3d302dab68e0a0f", "161":"c0aabe5ea8583f59", "155":"d39d3d91f606dcaa", "154":"1d006a8a1722b722", "148":"2cc2ddc114e4de12", "137":"7162d3a3870e9642", "136":"ecbc593f1a8bcb62", "104":"7ece32773900d8cb", "87":"3d5cecf95a95f17f", "76":"9588c726dc8c20fb", "57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
+expected = {"232":"ecfb53569abfb24b", "228":"9eb13705409f4a75", "227":"871dcbd7bd0bcad4", "226":"d6f61a323624fb24", "225":"872e0da2d194ae86", "224":"f9b94708ea081eac", "223":"0fabc2a7f26f94d8", "220":"0c616515d93c5987", "219":"88b389a77c472bb1", "216":"038a416c714f4a57", "202":"8b20ccb5f868a1ad", "200":"ec31fbfe2345881c", "194":"6eeaf27bb57f7dc9", "189":"b61269d44e6f7034", "184":"859e7af8c476ceb1", "182":"aa89d2bffaf453a5", "181":"929215abcd8c7b3a", "178":"b4cbbddc0ea8e845", "176":"bfccd3fde3fd944e", "171":"b0cabca8a40d0c39", "170":"bf5f228d157a2de7", "162":"e3d302dab68e0a0f", "161":"c0aabe5ea8583f59", "155":"d39d3d91f606dcaa", "154":"1d006a8a1722b722", "148":"2cc2ddc114e4de12", "137":"7162d3a3870e9642", "136":"ecbc593f1a8bcb62", "104":"7ece32773900d8cb", "87":"3d5cecf95a95f17f", "76":"9588c726dc8c20fb", "57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
 assert hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest().startswith(expected[rank])
 collection = next(c for c in bpy.context.scene.collection.children if c.name.startswith("Asset_"))
 materials = bpy.data.materials
@@ -892,6 +892,47 @@ elif rank == '228':
             block(0,0,h/2+.022,w,.117,.05,'Mat_Metal_DarkCharcoal')
             for x in (-w/2+.012,w/2-.012):
                 block(x,0,0,.022,.083,h,'Mat_Metal_Aluminum')
+
+elif rank == '232':
+    import bmesh
+    import random
+    name = "Haas • west areaway planting and scored walk"
+    origin = Vector((-26.224,11.965,0))
+    rotation = Matrix.Rotation(.0071,3,'Z')
+    rng = random.Random(232)
+    for key,color in [('Haas • Boxwood',(.083,.184,.025)),('Haas • Soil',(.071,.041,.029))]:
+        m = materials.new(key)
+        next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED').inputs[0].default_value=(*color,1)
+    for side in (-1,1):
+        # The existing limestone cheeks fall a metre towards the street.
+        block(-2.5,side*4.22,.3,4.98,4.59,.6,'Haas • Soil')
+        for v in vertices[-4:]:
+            v.z += .97*(v.x+31.27)/5.1
+        block(-5.08,side*4.22,.325,.19,4.62,.65,'Limestone trim')
+        block(-5.08,side*4.22,.686,.23,4.68,.082,'HAAS_New_Bedford_Limestone')
+        for row in range(4):
+            for j in range(4):
+                x = -4.38+row*1.09
+                y = side*(2.52+j*1.108)
+                center = Vector((x,y,.88+.19*(x+5)))
+                bm = bmesh.new()
+                bmesh.ops.create_icosphere(bm,subdivisions=2,radius=.76)
+                bm.verts.index_update()
+                start = len(vertices)
+                for v in bm.verts:
+                    p = v.co*rng.uniform(.93,1.08)
+                    p.z = min(p.z,.42)*.87
+                    vertices.append(origin+rotation@(center+p))
+                for f in bm.faces:
+                    faces.append(tuple(start+v.index for v in f.verts))
+                    mat = 'Haas • Boxwood' if rng.random()<.32 else 'Haas • Foliage'
+                    if mat not in slots:
+                        slots.append(mat)
+                    indices.append(slots.index(mat))
+                bm.free()
+    for x in (-5.91,-7.40):
+        for j in range(-4,5):
+            block(x,j*1.48,.014,1.481,1.471,.117,'Limestone trim')
 
 mesh = bpy.data.meshes.new(name)
 mesh.from_pydata(vertices,[],faces)

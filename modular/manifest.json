@@ -15514,12 +15514,13 @@
         "West railing",
         "West railing.001",
         "West railing.002",
-        "West railing.003"
+        "West railing.003",
+        "Haas \u2022 west areaway planting and scored walk"
       ],
-      "object_count": 1994,
+      "object_count": 1995,
       "bounds_world_m": [
         [
-          -246.0806,
+          -249.2616,
           -196.125
         ],
         [
@@ -15563,8 +15564,8 @@
       ],
       "local_bounds_m": [
         [
-          -31.23062,
-          18.72498
+          -34.4116,
+          18.725
         ],
         [
           -26.7162,
@@ -15580,7 +15581,7 @@
         -64.0199966430664
       ],
       "local_coordinates": true,
-      "asset_sha256": "ecfb53569abfb24ba5f4b4484109bb1540509eb14667e4426c892f30f1a8f9de"
+      "asset_sha256": "039fbfa8b08a99b88364007b684fede52e3cb3ad6d0ebebd08c46635a783dab3"
     },
     {
       "id": "frieda_parker_hall",
