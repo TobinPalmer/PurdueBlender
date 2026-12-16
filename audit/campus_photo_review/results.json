@@ -5350,33 +5350,21 @@
   "modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend": {
     "rank": 155,
     "name": "Veterinary Animal Isolation Building 2 (VA2)",
-    "asset_sha256": "d39d3d91f606dcaa871b97e306aacb693c3c462f0a1b3ed2fac4e2b48a182bc0",
-    "exterior": 8.5,
+    "asset_sha256": "5770c2af7525ffbea030634082c38892632622b9733df5ffccd528e170988f12",
+    "exterior": 8.6,
     "interior": 8.5,
     "status": "official",
-    "finding": "Canopy posts now meet the fascia and the lockers open with their original hardware. Only the footprint has photographic support. Elevations and room finishes remain inferred.",
+    "finding": "The roof now has a weathered central field and distinct apron transitions. The aerial cannot verify the wall openings or the canopy design. Exterior remains below target.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_veterinary_animal_isolation_building_2_ebb4142/)",
     "views": [
-      "audit/campus_photo_review/revisions/155/entry/ext_09_east_entry_plaque_close.jpg",
-      "audit/campus_photo_review/revisions/155/entry/in_detail.jpg",
-      "audit/campus_photo_review/revisions/155/entry/in_int_01_corridor_biosecurity.jpg",
-      "audit/campus_photo_review/revisions/155/entry/in_int_02_south_vestibule_gowning.jpg",
-      "audit/campus_photo_review/revisions/155/entry/in_int_03_shelter_restroom.jpg",
-      "audit/campus_photo_review/revisions/155/entry/in_lockers.jpg",
-      "audit/campus_photo_review/revisions/155/entry/in_open.jpg",
-      "audit/campus_photo_review/revisions/155/entry/north.jpg",
-      "audit/campus_photo_review/revisions/155/entry/northwest.jpg",
-      "audit/campus_photo_review/revisions/155/entry/roof.jpg",
-      "audit/campus_photo_review/revisions/155/entry/section.jpg",
-      "audit/campus_photo_review/revisions/155/entry/south.jpg",
-      "audit/campus_photo_review/revisions/155/entry/southeast.jpg",
-      "audit/campus_photo_review/revisions/155/entry/southwest.jpg"
+      "audit/campus_photo_review/revisions/155/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/155/exterior9/section.jpg"
     ],
     "references": [
       "audit/veterinary_animal_isolation_building_2/sources/esri_world_imagery_va2_2026-10-26.jpg",
       "https://www.purdue.edu/operations/emergency-preparedness/va2/"
     ],
-    "report": "audit/campus_photo_review/revisions/155/entry/README.md"
+    "report": "audit/campus_photo_review/revisions/155/exterior9/README.md"
   },
   "modular/buildings/massing_mann_hall_2b4ebda.blend": {
     "rank": 156,
@@ -5539,21 +5527,22 @@
   "modular/buildings/massing_animal_holding_facility_4733f46.blend": {
     "rank": 161,
     "name": "Animal Holding Facility",
-    "asset_sha256": "c0aabe5ea8583f59686e9f0f3072a9bcc5d43d3e85bb4f5f45ee4af087697e2c",
-    "exterior": 8.3,
+    "asset_sha256": "0388481e874b630421cda901d254755daba562fe5f8d545fff60acbf676dd1bd",
+    "exterior": 8.4,
     "interior": 8.5,
     "status": "official",
-    "finding": "The stepped roof and recessed yard agree with the aerial. The three-pocket reception file holder gives the long blank wall a purpose, but the image cannot establish the high glazing, room finishes or equipment.",
+    "finding": "The darker yard wing now has mottled membrane, seam lines and a capped return. The high glazing and entrance remain unverified.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/massing_animal_holding_facility_4733f46/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_animal_holding_facility_4733f46/)",
     "views": [
-      "audit/campus_photo_review/revisions/161/sweep8/views.jpg"
+      "audit/campus_photo_review/revisions/161/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/161/exterior9/section.jpg"
     ],
     "references": [
       "audit/massing_animal_holding_facility_4733f46/second_pass/sources/esri_aerial_ahf_context.jpg",
       "audit/massing_animal_holding_facility_4733f46/second_pass/sources/esri_aerial_ahf_roof_zoom.jpg",
       "https://www.purdue.edu/campus-map/graphics/campusmap.pdf#page=1"
     ],
-    "report": "audit/campus_photo_review/revisions/161/sweep8/README.md"
+    "report": "audit/campus_photo_review/revisions/161/exterior9/README.md"
   },
   "modular/buildings/smalley_center_1902608.blend": {
     "rank": 162,

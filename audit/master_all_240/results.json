@@ -5899,9 +5899,9 @@
       "key": 155,
       "name": "Veterinary Animal Isolation Building 2 (VA2)",
       "asset": "modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend",
-      "sha256": "d39d3d91f606dcaa871b97e306aacb693c3c462f0a1b3ed2fac4e2b48a182bc0",
+      "sha256": "5770c2af7525ffbea030634082c38892632622b9733df5ffccd528e170988f12",
       "collection": "Asset_massing_veterinary_animal_isolation_building_2_ebb4142",
-      "object_count": 73,
+      "object_count": 74,
       "translation_m": [
         -201.170017,
         -948.4519,
@@ -5910,7 +5910,7 @@
       "world_bounds_m": [
         [
           -209.6847,
-          -191.8556
+          -191.8555
         ],
         [
           -969.8914,
@@ -5921,7 +5921,8 @@
           6.902
         ]
       ],
-      "previous_status": "Verified"
+      "previous_status": "Verified",
+      "placement_audit_sha256": "d39d3d91f606dcaa871b97e306aacb693c3c462f0a1b3ed2fac4e2b48a182bc0"
     },
     {
       "key": 156,
@@ -6151,9 +6152,9 @@
       "key": 161,
       "name": "Animal Holding Facility",
       "asset": "modular/buildings/massing_animal_holding_facility_4733f46.blend",
-      "sha256": "c0aabe5ea8583f59686e9f0f3072a9bcc5d43d3e85bb4f5f45ee4af087697e2c",
+      "sha256": "0388481e874b630421cda901d254755daba562fe5f8d545fff60acbf676dd1bd",
       "collection": "Asset_massing_animal_holding_facility_4733f46",
-      "object_count": 81,
+      "object_count": 82,
       "translation_m": [
         0,
         0,
@@ -6201,7 +6202,8 @@
           -932.9308782958984
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675326.80768,4926859.71263,-9675168.94106,4927018.08827&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "c0aabe5ea8583f59686e9f0f3072a9bcc5d43d3e85bb4f5f45ee4af087697e2c"
     },
     {
       "key": 162,

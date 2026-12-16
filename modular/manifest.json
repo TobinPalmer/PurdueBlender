@@ -19680,9 +19680,10 @@
         "AHF_Win_Frames",
         "AssetRoot_massing_animal_holding_facility_4733f46",
         "Photographic revision 161",
-        "Reception | files"
+        "Reception | files",
+        "AHF \u2022 south yard edge and membrane laps"
       ],
-      "object_count": 81,
+      "object_count": 82,
       "bounds_world_m": [
         [
           -68.0968,
@@ -19727,7 +19728,7 @@
           16.0
         ]
       ],
-      "asset_sha256": "c0aabe5ea8583f59686e9f0f3072a9bcc5d43d3e85bb4f5f45ee4af087697e2c"
+      "asset_sha256": "0388481e874b630421cda901d254755daba562fe5f8d545fff60acbf676dd1bd"
     },
     {
       "id": "massing_asian_american_and_asian_resource_and_cultural_center_aacc_da08bb2",
@@ -164191,17 +164192,18 @@
         "VA2 locker-4",
         "VA2 locker-5",
         "VA2_L2_Interstitial_NEnd",
-        "VA2_L2_Interstitial_SEnd"
+        "VA2_L2_Interstitial_SEnd",
+        "VA2 \u2022 apron upstands and cap strips"
       ],
-      "object_count": 73,
+      "object_count": 74,
       "bounds_world_m": [
         [
-          -209.685,
-          -191.856
+          -209.6847,
+          -191.8555
         ],
         [
-          -969.8919,
-          -927.0299
+          -969.8914,
+          -927.03
         ],
         [
           -0.22,
@@ -164245,19 +164247,19 @@
       ],
       "local_bounds_m": [
         [
-          -8.515,
-          9.314
+          -8.5147,
+          9.3145
         ],
         [
-          -21.44,
-          21.422
+          -21.4395,
+          21.4219
         ],
         [
           -0.22,
           6.902
         ]
       ],
-      "asset_sha256": "d39d3d91f606dcaa871b97e306aacb693c3c462f0a1b3ed2fac4e2b48a182bc0"
+      "asset_sha256": "5770c2af7525ffbea030634082c38892632622b9733df5ffccd528e170988f12"
     },
     {
       "id": "veterinary_medicine_isolation_facility_66d1305",

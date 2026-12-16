@@ -7,7 +7,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 rank, dest = sys.argv[sys.argv.index("--")+1:]
-expected = {"154":"1d006a8a1722b722", "148":"2cc2ddc114e4de12", "137":"7162d3a3870e9642", "136":"ecbc593f1a8bcb62", "104":"7ece32773900d8cb", "87":"3d5cecf95a95f17f", "76":"9588c726dc8c20fb", "57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
+expected = {"161":"c0aabe5ea8583f59", "155":"d39d3d91f606dcaa", "154":"1d006a8a1722b722", "148":"2cc2ddc114e4de12", "137":"7162d3a3870e9642", "136":"ecbc593f1a8bcb62", "104":"7ece32773900d8cb", "87":"3d5cecf95a95f17f", "76":"9588c726dc8c20fb", "57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
 assert hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest().startswith(expected[rank])
 collection = next(c for c in bpy.context.scene.collection.children if c.name.startswith("Asset_"))
 materials = bpy.data.materials
@@ -399,6 +399,49 @@ elif rank == '154':
         block(-.01,0,z,.029,5.68,.026,'BRES_Bronze_Aluminum')
         for j in range(9):
             block(-.029,-2.77+j*.6925,z,.012,.029,.023,'BRES_Brushed_Stainless')
+
+elif rank in ('155','161'):
+    va = rank == '155'
+    name = 'VA2 • apron upstands and cap strips' if va else 'AHF • south yard edge and membrane laps'
+    prefix = 'VA2_' if va else 'AHF_'
+    # Broad mottling across the field membrane, fine texture left intact.
+    tree = materials[prefix+'Roof_EPDM_Charcoal'].node_tree
+    port = next(n for n in tree.nodes if n.type=='BSDF_PRINCIPLED').inputs[0]
+    noise = tree.nodes.new('ShaderNodeTexNoise')
+    noise.inputs['Scale'].default_value = .51 if va else .27
+    noise.inputs['Detail'].default_value = 5
+    geo = tree.nodes.new('ShaderNodeNewGeometry')
+    tree.links.new(geo.outputs['Position'],noise.inputs[0])
+    gain = tree.nodes.new('ShaderNodeMapRange')
+    for key,val in zip(('From Min','From Max','To Min','To Max'),(.32,.7,.54 if va else 1.29,2.32 if va else 2.59)):
+        gain.inputs[key].default_value = val
+    tree.links.new(noise.outputs[0],gain.inputs[0])
+    mix = tree.nodes.new('ShaderNodeVectorMath')
+    mix.operation = 'SCALE'
+    tree.links.new(port.links[0].from_socket,mix.inputs[0])
+    tree.links.new(gain.outputs[0],mix.inputs['Scale'])
+    tree.links.new(mix.outputs[0],port)
+    if va:
+        rotation = Matrix.Rotation(-.0221,3,'Z')
+        for side in (-1,1):
+            block(side*4.55,0,5.294,.106,36.23,.092,'VA2_Anodized_DarkBronze')
+            block(side*4.55,0,5.35,.146,36.23,.022,'VA2_Galvanized_Steel')
+            for i in range(18):
+                block(side*5.32,i*2.03-17.25,5.269,1.37,.037,.016,'VA2_Galvanized_Steel')
+        for x in (-3.08,3.08):
+            for y in (-16.96,14.93):
+                block(x,y,5.272,.551,.541,.041,'VA2_Galvanized_Steel')
+                block(x,y,5.309,.321,.318,.036,'VA2_Anodized_DarkBronze')
+    else:
+        origin = Vector((-55.768,-1029.724,0))
+        rotation = Matrix.Rotation(-.02246,3,'Z')
+        for i in range(1,20):
+            length = 18.99 if i<10 else 33.02 if i<13 else 34.79
+            block(1.5*i,length/2,4.554,.061,length,.013,'AHF_Roof_EPDM_Charcoal')
+        for x,y,w,d in [(6.94,18.98,13.87,.126),(13.99,26.04,.126,13.94),
+                        (15.42,33.065,2.86,.126),(16.834,33.98,.126,1.73)]:
+            block(x,y,4.638,w,d,.168,'AHF_Anodized_DarkBronze')
+            block(x,y,4.736,w+.05,d+.05,.03,'AHF_Galvanized_Steel')
 
 mesh = bpy.data.meshes.new(name)
 mesh.from_pydata(vertices,[],faces)
