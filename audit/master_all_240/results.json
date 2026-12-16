@@ -764,9 +764,9 @@
       "key": 24,
       "name": "Psychological Sciences Building",
       "asset": "modular/buildings/psychological_sciences.blend",
-      "sha256": "dbff957d37c0743c192dbcff87ebebf0000eee8948a58796025adb769629ccf6",
+      "sha256": "80133cad37385544a6176559ed2f0cc6c95fa390e05fc55fde2a3431bb6c20fc",
       "collection": "Asset_psychological_sciences",
-      "object_count": 578,
+      "object_count": 579,
       "translation_m": [
         -106.6966,
         -48.275,
@@ -774,7 +774,7 @@
       ],
       "world_bounds_m": [
         [
-          -145.6148,
+          -145.6147,
           -67.7885
         ],
         [
@@ -814,7 +814,8 @@
           11.647303581237786
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675407.24026,4928104.74948,-9675250.51952,4928261.99544&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "dbff957d37c0743c192dbcff87ebebf0000eee8948a58796025adb769629ccf6"
     },
     {
       "key": 25,
