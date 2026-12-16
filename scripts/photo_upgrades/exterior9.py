@@ -7,7 +7,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 rank, dest = sys.argv[sys.argv.index("--")+1:]
-expected = {"232":"ecfb53569abfb24b", "228":"9eb13705409f4a75", "227":"871dcbd7bd0bcad4", "226":"d6f61a323624fb24", "225":"872e0da2d194ae86", "224":"f9b94708ea081eac", "223":"0fabc2a7f26f94d8", "220":"0c616515d93c5987", "219":"88b389a77c472bb1", "216":"038a416c714f4a57", "202":"8b20ccb5f868a1ad", "200":"ec31fbfe2345881c", "194":"6eeaf27bb57f7dc9", "189":"b61269d44e6f7034", "184":"859e7af8c476ceb1", "182":"aa89d2bffaf453a5", "181":"929215abcd8c7b3a", "178":"b4cbbddc0ea8e845", "176":"bfccd3fde3fd944e", "171":"b0cabca8a40d0c39", "170":"bf5f228d157a2de7", "162":"e3d302dab68e0a0f", "161":"c0aabe5ea8583f59", "155":"d39d3d91f606dcaa", "154":"1d006a8a1722b722", "148":"2cc2ddc114e4de12", "137":"7162d3a3870e9642", "136":"ecbc593f1a8bcb62", "104":"7ece32773900d8cb", "87":"3d5cecf95a95f17f", "76":"9588c726dc8c20fb", "57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
+expected = {"811":"40a8d41bbba3fb14", "808":"d5045e10606434fb", "232":"ecfb53569abfb24b", "228":"9eb13705409f4a75", "227":"871dcbd7bd0bcad4", "226":"d6f61a323624fb24", "225":"872e0da2d194ae86", "224":"f9b94708ea081eac", "223":"0fabc2a7f26f94d8", "220":"0c616515d93c5987", "219":"88b389a77c472bb1", "216":"038a416c714f4a57", "202":"8b20ccb5f868a1ad", "200":"ec31fbfe2345881c", "194":"6eeaf27bb57f7dc9", "189":"b61269d44e6f7034", "184":"859e7af8c476ceb1", "182":"aa89d2bffaf453a5", "181":"929215abcd8c7b3a", "178":"b4cbbddc0ea8e845", "176":"bfccd3fde3fd944e", "171":"b0cabca8a40d0c39", "170":"bf5f228d157a2de7", "162":"e3d302dab68e0a0f", "161":"c0aabe5ea8583f59", "155":"d39d3d91f606dcaa", "154":"1d006a8a1722b722", "148":"2cc2ddc114e4de12", "137":"7162d3a3870e9642", "136":"ecbc593f1a8bcb62", "104":"7ece32773900d8cb", "87":"3d5cecf95a95f17f", "76":"9588c726dc8c20fb", "57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
 assert hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest().startswith(expected[rank])
 collection = next(c for c in bpy.context.scene.collection.children if c.name.startswith("Asset_"))
 materials = bpy.data.materials
@@ -933,6 +933,45 @@ elif rank == '232':
     for x in (-5.91,-7.40):
         for j in range(-4,5):
             block(x,j*1.48,.014,1.481,1.471,.117,'Limestone trim')
+
+elif rank == '808':
+    name = "ADM • sign flashing, classroom reveals and sill pans"
+    prefix = 'purdue_adm_agricultural_innovation_center | '
+    rotation = Matrix.Rotation(math.radians(-.106),3,'Z')
+    reflective(materials[prefix+'Glass'],(.055,.081,.083),.48)
+    block(11.373,-19.837,2.467,2.616,.304,.043,prefix+'Graphite')
+    block(11.373,-19.978,2.426,2.6,.034,.056,prefix+'Graphite')
+    for x in (10.293,12.453):
+        block(x,-19.837,.083,.225,.225,.166,prefix+'Concrete')
+        block(x,-19.837,.181,.191,.207,.03,prefix+'Graphite')
+    for x in (-7.836,-4.334,-.833,2.668,6.17,9.671,13.173,19.665,23.047,26.43,29.812):
+        block(x,-15.765,1.299,2.463,.397,.082,prefix+'Limestone')
+        block(x,-15.932,1.249,2.445,.046,.022,prefix+'Graphite')
+        for dx in (-1.088,1.088):
+            block(x+dx,-15.65,2.225,.066,.109,1.75,prefix+'Graphite')
+        block(x,-15.642,3.065,2.16,.098,.066,prefix+'Graphite')
+elif rank == '811':
+    name = "Crew • north roll-up guides, door hardware and awning sash"
+    prefix = 'purdue_crew_boathouse | '
+    rotation = Matrix.Rotation(math.radians(-.331),3,'Z')
+    for x in (-16.299,-8.679,-1.069,6.041,15.681):
+        for s in (-1,1):
+            block(x+s*2.347,19.446,2.08,.046,.111,3.74,prefix+'Graphite')
+        for i in range(1,39):
+            block(x,19.398,.218+i*.096,4.647,.017,.013,prefix+'Metal roof')
+    bronze = materials.new('Crew • bronze door enamel')
+    next(n for n in bronze.node_tree.nodes if n.type=='BSDF_PRINCIPLED').inputs[0].default_value=(.185,.134,.114,1)
+    for a,b in [(-20.464,-18.734),(-13.864,-11.114),(-6.244,-3.504),(1.366,3.606),(8.476,13.246),(18.116,20.966)]:
+        block((a+b)/2,19.612,4.457,b-a,.176,.073,prefix+'Limestone')
+    for x in (9.746,11.936):
+        block(x,19.608,1.402,1.113,.037,2.405,bronze.name)
+        block(x,19.635,.339,1.097,.027,.224,prefix+'Concrete')
+        block(x+.437,19.665,1.14,.096,.065,.254,prefix+'Graphite')
+        block(x+.375,19.713,1.14,.182,.052,.038,prefix+'Porcelain')
+        block(x,19.692,2.882,.118,.106,.214,prefix+'Graphite')
+    for x in (-12.875,-4.824,2.396,10.826):
+        block(x,19.715,6.138,.86,.086,.064,prefix+'Graphite')
+        block(x,19.749,5.678,1.027,.237,.072,prefix+'Metal roof')
 
 mesh = bpy.data.meshes.new(name)
 mesh.from_pydata(vertices,[],faces)

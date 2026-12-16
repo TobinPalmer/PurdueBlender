@@ -9507,9 +9507,9 @@
       "key": 808,
       "name": "ADM Agricultural Innovation Center",
       "asset": "modular/buildings/purdue_adm_agricultural_innovation_center.blend",
-      "sha256": "d5045e10606434fb3a687465f15e2fedd82ac1459e8382ac0135dd3d168f7c30",
+      "sha256": "0d246cc8110680699e0c0db4ff283d686a4af8855c8a56ba8d745000add042d7",
       "collection": "Asset_purdue_adm_agricultural_innovation_center",
-      "object_count": 18,
+      "object_count": 19,
       "translation_m": [
         -510.6381650068779,
         -1230.8363504120348,
@@ -9521,8 +9521,8 @@
           -464.5451
         ],
         [
-          -1252.9565,
-          -1214.7555
+          -1252.9566,
+          -1214.7556
         ],
         [
           0.0,
@@ -9557,7 +9557,8 @@
           -1164.2479486083985
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675950.43793,4926530.17911,-9675767.7076,4926713.49271&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "d5045e10606434fb3a687465f15e2fedd82ac1459e8382ac0135dd3d168f7c30"
     },
     {
       "key": 810,
@@ -9619,9 +9620,9 @@
       "key": 811,
       "name": "Purdue Crew Boathouse",
       "asset": "modular/buildings/purdue_crew_boathouse.blend",
-      "sha256": "40a8d41bbba3fb145194309a6de207e5f3a5bc549400d1af7f5830bc7b7b0914",
+      "sha256": "8a0822fe844693a68cf8a123ab4e27a169496a6c52bcdaab33fd3a143e097275",
       "collection": "Asset_purdue_crew_boathouse",
-      "object_count": 26,
+      "object_count": 27,
       "translation_m": [
         1325.3191722929046,
         -482.48681783305415,
@@ -9629,12 +9630,12 @@
       ],
       "world_bounds_m": [
         [
-          1304.449,
-          1346.7025
+          1304.4489,
+          1346.7026
         ],
         [
           -501.8062,
-          -462.4324
+          -462.4325
         ],
         [
           -14.3,
@@ -9669,7 +9670,8 @@
           -446.96436584472656
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9673495.06486,4927565.44365,-9673402.77852,4927658.03389&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "40a8d41bbba3fb145194309a6de207e5f3a5bc549400d1af7f5830bc7b7b0914"
     },
     {
       "key": 814,

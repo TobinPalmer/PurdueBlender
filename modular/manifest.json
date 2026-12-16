@@ -209295,9 +209295,10 @@
         "Reynolds | framed whiteboard and display",
         "Roof | main span",
         "Roof | standing seams",
-        "Shop | frames, drop cords and task lighting"
+        "Shop | frames, drop cords and task lighting",
+        "ADM \u2022 sign flashing, classroom reveals and sill pans"
       ],
-      "object_count": 18,
+      "object_count": 19,
       "placement_origin_xy_m": [
         -510.6381650068779,
         -1230.8363504120348
@@ -209306,15 +209307,15 @@
       "local_coordinates": true,
       "placement_transform": "linked collection instance; geometry stored in local coordinates",
       "evidence_file": "audit/purdue_adm_agricultural_innovation_center/placement.json",
-      "asset_sha256": "d5045e10606434fb3a687465f15e2fedd82ac1459e8382ac0135dd3d168f7c30",
+      "asset_sha256": "0d246cc8110680699e0c0db4ff283d686a4af8855c8a56ba8d745000add042d7",
       "bounds_world_m": [
         [
           -556.7307,
           -464.5451
         ],
         [
-          -1252.9565,
-          -1214.7555
+          -1252.9566,
+          -1214.7556
         ],
         [
           0.0,
@@ -209323,12 +209324,12 @@
       ],
       "local_bounds_m": [
         [
-          -46.09253,
-          46.09307
+          -46.0925,
+          46.0931
         ],
         [
-          -22.12015,
-          16.08085
+          -22.1202,
+          16.0808
         ],
         [
           0.0,
@@ -209423,9 +209424,10 @@
         "Team history | framed regatta gallery and oars",
         "Training | flywheels, footrests and floor tiles",
         "Upper level | monitor bank and mirrors",
-        "Upper level | training rooms"
+        "Upper level | training rooms",
+        "Crew \u2022 north roll-up guides, door hardware and awning sash"
       ],
-      "object_count": 26,
+      "object_count": 27,
       "placement_origin_xy_m": [
         1325.3191722929046,
         -482.48681783305415
@@ -209434,15 +209436,15 @@
       "local_coordinates": true,
       "placement_transform": "linked collection instance; geometry stored in local coordinates",
       "evidence_file": "audit/purdue_crew_boathouse/placement.json",
-      "asset_sha256": "40a8d41bbba3fb145194309a6de207e5f3a5bc549400d1af7f5830bc7b7b0914",
+      "asset_sha256": "8a0822fe844693a68cf8a123ab4e27a169496a6c52bcdaab33fd3a143e097275",
       "bounds_world_m": [
         [
-          1304.449,
-          1346.7025
+          1304.4489,
+          1346.7026
         ],
         [
           -501.8062,
-          -462.4324
+          -462.4325
         ],
         [
           -14.3,
@@ -209451,12 +209453,12 @@
       ],
       "local_bounds_m": [
         [
-          -20.87017,
-          21.38333
+          -20.8703,
+          21.3834
         ],
         [
-          -19.31938,
-          20.05442
+          -19.3194,
+          20.0543
         ],
         [
           0.0,

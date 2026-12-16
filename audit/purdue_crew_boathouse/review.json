@@ -1,23 +1,24 @@
 {
   "method": "photo-v1",
   "date": "2026-12-15",
-  "asset_sha256": "40a8d41bbba3fb145194309a6de207e5f3a5bc549400d1af7f5830bc7b7b0914",
+  "asset_sha256": "8a0822fe844693a68cf8a123ab4e27a169496a6c52bcdaab33fd3a143e097275",
   "revision_hashes": [
     "6c7620dbf84a18502dac88cf75befa3771f340e93a14fdfd2904d35112b10d29",
     "441581ae3fdf5a26f4abd4132e1af9d894f1cbab26174b4f1db451221405bd02",
-    "40a8d41bbba3fb145194309a6de207e5f3a5bc549400d1af7f5830bc7b7b0914"
+    "40a8d41bbba3fb145194309a6de207e5f3a5bc549400d1af7f5830bc7b7b0914",
+    "8a0822fe844693a68cf8a123ab4e27a169496a6c52bcdaab33fd3a143e097275"
   ],
   "criteria": {
     "Exterior": {
       "Openings": {
-        "points": 2.5,
+        "points": 2.6,
         "possible": 3,
-        "finding": "Parks plan page 82 and community view. The narrow high windows and paired side doors match. The repeated side glazing remains inferred."
+        "finding": "Narrow horizontal slats and a lower sash rail now distinguish the shutters and high lights."
       },
       "Entrances": {
-        "points": 2.3,
+        "points": 2.4,
         "possible": 2.5,
-        "finding": "Community and entry. The sign, lamps and solid roll-up doors agree with the city photo. The south canopy needs direct evidence."
+        "finding": "The city parks plan on page 82 shows a signed community bay, a pair of bronze doors with bright levers, and a lit board above the adjacent opening."
       },
       "Proportions and roof": {
         "points": 1.9,
@@ -27,7 +28,7 @@
       "Materials": {
         "points": 1.3,
         "possible": 1.5,
-        "finding": "The city photograph on page 82 shows a thin door base, projecting dark lamp hoods, warm lenses and a contrasting name board over the adjacent bay. These now read beside the two personnel doors. The board uses a generic Crew Bay label because the dedication text is unclear. Crossed oars complement the team gallery. Rowers are still less dense than in the team photos."
+        "finding": "The revised parks and hardware views separate the bronze enamel, dark lever plates, kick strips and metal guides."
       },
       "Elevation consistency": {
         "points": 0.8,
@@ -72,16 +73,17 @@
     "https://www.westlafayette.in.gov/Home/Components/FacilityDirectory/FacilityDirectory/10/450",
     "https://github.com/TobinPalmer/PurdueBlender/tree/d1c19cd/audit/purdue_crew_boathouse"
   ],
-  "changes": "The city photograph on page 82 shows a thin door base, projecting dark lamp hoods, warm lenses and a contrasting name board over the adjacent bay. These now read beside the two personnel doors. The board uses a generic Crew Bay label because the dedication text is unclear. Crossed oars complement the team gallery. Rowers are still less dense than in the team photos.",
+  "changes": "The city parks plan on page 82 shows a signed community bay, a pair of bronze doors with bright levers, and a lit board above the adjacent opening. The revised parks and hardware views separate the bronze enamel, dark lever plates, kick strips and metal guides. Narrow horizontal slats and a lower sash rail now distinguish the shutters and high lights. The team bay board still substitutes generic lettering for the indistinct dedication. The south canopy and repeated side windows lack matching close views.",
   "limitations": "Four team bays plus the city bay reconcile Purdue Crew’s description with the five openings in the archives. The south entrance, locker and support spaces, side openings and stair position need more documentation. The exercise room is less dense than the photographs.",
   "status": "official",
   "reviewer": "Codex, solo",
-  "previous_sha256": "441581ae3fdf5a26f4abd4132e1af9d894f1cbab26174b4f1db451221405bd02",
-  "exterior": 8.8,
+  "previous_sha256": "40a8d41bbba3fb145194309a6de207e5f3a5bc549400d1af7f5830bc7b7b0914",
+  "exterior": 9.0,
   "interior": 8.9,
   "accepted": false,
   "views": [
-    "../campus_photo_review/revisions/811/sweep8/views.jpg"
+    "../campus_photo_review/revisions/811/exterior9/views.jpg",
+    "../campus_photo_review/revisions/811/exterior9/section.jpg"
   ],
   "photos": [
     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9673493.189526267,4927567.254726356,-9673405.189526267,4927655.254726356&bboxSR=3857&imageSR=3857&size=500,500&format=jpg&f=image",

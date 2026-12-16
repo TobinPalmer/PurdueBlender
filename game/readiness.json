@@ -1146,7 +1146,7 @@
     "stale": false
   },
   "modular/buildings/purdue_adm_agricultural_innovation_center.blend": {
-    "sha256": "d5045e10606434fb3a687465f15e2fedd82ac1459e8382ac0135dd3d168f7c30",
+    "sha256": "0d246cc8110680699e0c0db4ff283d686a4af8855c8a56ba8d745000add042d7",
     "authored": 1,
     "surfaces": 72,
     "stale": false
@@ -1170,7 +1170,7 @@
     "stale": false
   },
   "modular/buildings/purdue_crew_boathouse.blend": {
-    "sha256": "40a8d41bbba3fb145194309a6de207e5f3a5bc549400d1af7f5830bc7b7b0914",
+    "sha256": "8a0822fe844693a68cf8a123ab4e27a169496a6c52bcdaab33fd3a143e097275",
     "authored": 1,
     "surfaces": 0,
     "stale": false
