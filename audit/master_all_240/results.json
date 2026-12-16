@@ -5027,9 +5027,9 @@
       "key": 136,
       "name": "Henni's Hair Shop",
       "asset": "modular/buildings/henni_s_hair_shop_57f732b.blend",
-      "sha256": "ecbc593f1a8bcb62e8e57c39d0a197edf58f8212f6c2b263b2d074620df62cb9",
+      "sha256": "c838896916b97df52e13a9fb056637b9422ffcd2636c9595d1cc79e68d0d9736",
       "collection": "Asset_henni_s_hair_shop_57f732b",
-      "object_count": 31,
+      "object_count": 32,
       "translation_m": [
         0,
         0,
@@ -5037,7 +5037,7 @@
       ],
       "world_bounds_m": [
         [
-          462.0974,
+          462.0975,
           475.7145
         ],
         [
@@ -5077,15 +5077,16 @@
           -290.7963577270508
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/197674/135575 (mosaic)"
-      }
+      },
+      "placement_audit_sha256": "ecbc593f1a8bcb62e8e57c39d0a197edf58f8212f6c2b263b2d074620df62cb9"
     },
     {
       "key": 137,
       "name": "Maclure Cooperative",
       "asset": "modular/buildings/maclure_cooperative.blend",
-      "sha256": "7162d3a3870e96422bb323e70740035f714b972d5ca310fbc8aa2b98044a4efb",
+      "sha256": "36c6462ae92876b843bed48e7a93b648df96ad2da983c750d8ca7dceb9c8e0c8",
       "collection": "Asset_maclure_cooperative",
-      "object_count": 46,
+      "object_count": 47,
       "translation_m": [
         588.724845,
         -56.856275,
@@ -5133,7 +5134,8 @@
           -35.66330093383789
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/197670/135577 (mosaic)"
-      }
+      },
+      "placement_audit_sha256": "7162d3a3870e96422bb323e70740035f714b972d5ca310fbc8aa2b98044a4efb"
     },
     {
       "key": 138,
@@ -5559,9 +5561,9 @@
       "key": 148,
       "name": "National Soil Erosion Laboratory",
       "asset": "modular/buildings/national_soil_erosion_laboratory.blend",
-      "sha256": "2cc2ddc114e4de12bd0d4c40362bfe44bb939911767e6e33f414a2f67699672e",
+      "sha256": "4936a329b24f381e0040ee6b47b5f025e446cd072aa19366182734355e6f1456",
       "collection": "Asset_national_soil_erosion_laboratory",
-      "object_count": 41,
+      "object_count": 42,
       "translation_m": [
         -548.283,
         -674.398,
@@ -5570,14 +5572,14 @@
       "world_bounds_m": [
         [
           -580.7432,
-          -515.8186
+          -512.4049
         ],
         [
           -699.9849,
           -648.8113
         ],
         [
-          0.0,
+          -0.1648,
           13.1
         ]
       ],
@@ -5609,7 +5611,8 @@
           -623.6001129150391
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675975.15738,4927291.63899,-9675841.80599,4927425.42606&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "2cc2ddc114e4de12bd0d4c40362bfe44bb939911767e6e33f414a2f67699672e"
     },
     {
       "key": 149,

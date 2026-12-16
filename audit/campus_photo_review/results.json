@@ -4722,23 +4722,15 @@
   "modular/buildings/henni_s_hair_shop_57f732b.blend": {
     "rank": 136,
     "name": "Henni's Hair Shop",
-    "asset_sha256": "ecbc593f1a8bcb62e8e57c39d0a197edf58f8212f6c2b263b2d074620df62cb9",
-    "exterior": 8.9,
+    "asset_sha256": "c838896916b97df52e13a9fb056637b9422ffcd2636c9595d1cc79e68d0d9736",
+    "exterior": 9.1,
     "interior": 8.9,
     "status": "official",
-    "finding": "The oval sign, glazed swing door, bowed waiting chairs and retail display match shop photos more closely. Sill contrast, product variety and loft evidence remain limited.",
+    "finding": "Two dark rowlock courses and metal drip edges now separate the storefront glass from the cream brick. Street reflections are simplified.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/henni_s_hair_shop_57f732b/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/henni_s_hair_shop_57f732b/)",
     "views": [
-      "audit/campus_photo_review/revisions/136/salon/alley.jpg",
-      "audit/campus_photo_review/revisions/136/salon/front.jpg",
-      "audit/campus_photo_review/revisions/136/salon/gable.jpg",
-      "audit/campus_photo_review/revisions/136/salon/in_loft.jpg",
-      "audit/campus_photo_review/revisions/136/salon/in_retail.jpg",
-      "audit/campus_photo_review/revisions/136/salon/in_salon.jpg",
-      "audit/campus_photo_review/revisions/136/salon/in_waiting.jpg",
-      "audit/campus_photo_review/revisions/136/salon/in_wash.jpg",
-      "audit/campus_photo_review/revisions/136/salon/roof.jpg",
-      "audit/campus_photo_review/revisions/136/salon/section.jpg"
+      "audit/campus_photo_review/revisions/136/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/136/exterior9/section.jpg"
     ],
     "references": [
       "audit/henni_s_hair_shop_57f732b/second_pass/sources/s04_official_2025_se_oblique_storefront_closeup.jpg",
@@ -4747,43 +4739,36 @@
       "audit/henni_s_hair_shop_57f732b/sources/henni_hairshop_storefront.jpg",
       "https://www.hennishairshop.com/assets/images/storefront.png",
       "https://www.hennishairshop.com/assets/images/croppedlounge.jpg",
-      "https://www.hennishairshop.com/assets/images/croppedlargeshelf.jpg"
+      "https://www.hennishairshop.com/assets/images/croppedlargeshelf.jpg",
+      "https://hennishairshop.com/contact/"
     ],
-    "report": "audit/campus_photo_review/revisions/136/salon/README.md"
+    "report": "audit/campus_photo_review/revisions/136/exterior9/README.md"
   },
   "modular/buildings/maclure_cooperative.blend": {
     "rank": 137,
     "name": "Maclure Cooperative",
-    "asset_sha256": "7162d3a3870e96422bb323e70740035f714b972d5ca310fbc8aa2b98044a4efb",
-    "exterior": 8.7,
+    "asset_sha256": "36c6462ae92876b843bed48e7a93b648df96ad2da983c750d8ca7dceb9c8e0c8",
+    "exterior": 9.0,
     "interior": 8.8,
     "status": "official",
-    "finding": "PC ’20 coffee station, working refrigerator doors, blinds and countertop appliances now match the tour more closely. The sink wall and range surrounds still differ.",
+    "finding": "The Wiggins porch has warmer cedar, stepped post caps and a curved bed framing the Maclure marker. Rear opening spacing remains uncertain.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/maclure_cooperative/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/maclure_cooperative/)",
     "views": [
-      "audit/campus_photo_review/revisions/137/kitchen/front.jpg",
-      "audit/campus_photo_review/revisions/137/kitchen/in_blinds.jpg",
-      "audit/campus_photo_review/revisions/137/kitchen/in_coffee.jpg",
-      "audit/campus_photo_review/revisions/137/kitchen/in_fridge.jpg",
-      "audit/campus_photo_review/revisions/137/kitchen/in_hall.jpg",
-      "audit/campus_photo_review/revisions/137/kitchen/in_island.jpg",
-      "audit/campus_photo_review/revisions/137/kitchen/in_kitchen.jpg",
-      "audit/campus_photo_review/revisions/137/kitchen/in_open.jpg",
-      "audit/campus_photo_review/revisions/137/kitchen/in_sink.jpg",
-      "audit/campus_photo_review/revisions/137/kitchen/in_stair.jpg",
-      "audit/campus_photo_review/revisions/137/kitchen/in_stove.jpg",
-      "audit/campus_photo_review/revisions/137/kitchen/roof.jpg",
-      "audit/campus_photo_review/revisions/137/kitchen/section.jpg",
-      "audit/campus_photo_review/revisions/137/kitchen/side.jpg"
+      "audit/campus_photo_review/revisions/137/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/137/exterior9/section.jpg"
     ],
     "references": [
       "audit/maclure_cooperative/second_pass/sources/tour/33_BSM_laundry-room.jpg",
       "audit/maclure_cooperative/second_pass/sources/tour/01_1F_img-8297.jpg",
       "audit/maclure_cooperative/second_pass/sources/tour/20_2F_img-8525.jpg",
       "audit/maclure_cooperative/second_pass/sources/tour/21_2F_img-8505.jpg",
-      "https://maclurecooperativepurdue.weebly.com/our-home.html"
+      "https://maclurecooperativepurdue.weebly.com/our-home.html",
+      "audit/maclure/sources/img-6426.jpg",
+      "audit/maclure/sources/img-6427.jpg",
+      "audit/maclure/sources/img-8619.jpg",
+      "https://maclurecooperativepurdue.weebly.com/"
     ],
-    "report": "audit/campus_photo_review/revisions/137/kitchen/README.md"
+    "report": "audit/campus_photo_review/revisions/137/exterior9/README.md"
   },
   "modular/buildings/ray_w_herrick_laboratories.blend": {
     "rank": 138,
@@ -5163,36 +5148,25 @@
   "modular/buildings/national_soil_erosion_laboratory.blend": {
     "rank": 148,
     "name": "National Soil Erosion Laboratory",
-    "asset_sha256": "2cc2ddc114e4de12bd0d4c40362bfe44bb939911767e6e33f414a2f67699672e",
-    "exterior": 8.9,
+    "asset_sha256": "4936a329b24f381e0040ee6b47b5f025e446cd072aa19366182734355e6f1456",
+    "exterior": 9.0,
     "interior": 8.7,
     "status": "official",
-    "finding": "Aligned cast lettering and recessed entry read clearly. Hinged oak storage and an open sink improve the break room, whose finishes and layout remain inferred.",
+    "finding": "The east approach now includes a jointed path, low groundcover and the angled plaque beside the entry. The south elevation remains uniform.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/national_soil_erosion_laboratory/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/national_soil_erosion_laboratory/)",
     "views": [
-      "audit/campus_photo_review/revisions/148/breakroom/east.jpg",
-      "audit/campus_photo_review/revisions/148/breakroom/in_basin.jpg",
-      "audit/campus_photo_review/revisions/148/breakroom/in_break.jpg",
-      "audit/campus_photo_review/revisions/148/breakroom/in_counter.jpg",
-      "audit/campus_photo_review/revisions/148/breakroom/in_high.jpg",
-      "audit/campus_photo_review/revisions/148/breakroom/in_kitchen.jpg",
-      "audit/campus_photo_review/revisions/148/breakroom/in_lobby.jpg",
-      "audit/campus_photo_review/revisions/148/breakroom/in_open.jpg",
-      "audit/campus_photo_review/revisions/148/breakroom/in_stairs.jpg",
-      "audit/campus_photo_review/revisions/148/breakroom/in_study.jpg",
-      "audit/campus_photo_review/revisions/148/breakroom/letters.jpg",
-      "audit/campus_photo_review/revisions/148/breakroom/roof.jpg",
-      "audit/campus_photo_review/revisions/148/breakroom/section.jpg",
-      "audit/campus_photo_review/revisions/148/breakroom/south.jpg"
+      "audit/campus_photo_review/revisions/148/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/148/exterior9/section.jpg"
     ],
     "references": [
       "audit/national_soil_erosion_laboratory/second_pass/sources/s01_east_main_entrance_2018_closeup.jpg",
       "audit/national_soil_erosion_laboratory/second_pass/sources/s03_usda_ars_official_east_pavilion_and_drop_tower.jpg",
       "audit/national_soil_erosion_laboratory/second_pass/sources/s04_repo_hockmeyer_street_views_north_west_sw.jpg",
       "audit/national_soil_erosion_laboratory/second_pass/sources/s02_east_entrance_photogrammetric_calibration.jpg",
-      "https://www.ars.usda.gov/ARSUserFiles/50201000/lab2.jpg"
+      "https://www.ars.usda.gov/ARSUserFiles/50201000/lab2.jpg",
+      "https://topsoil.nserl.purdue.edu/~flanagan/erosymp2023/Presentations/23002-Dennis_Flanagan.pdf#page=23"
     ],
-    "report": "audit/campus_photo_review/revisions/148/breakroom/README.md"
+    "report": "audit/campus_photo_review/revisions/148/exterior9/README.md"
   },
   "modular/buildings/owen_hall.blend": {
     "rank": 149,

@@ -7,7 +7,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 rank, dest = sys.argv[sys.argv.index("--")+1:]
-expected = {"104":"7ece32773900d8cb", "87":"3d5cecf95a95f17f", "76":"9588c726dc8c20fb", "57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
+expected = {"148":"2cc2ddc114e4de12", "137":"7162d3a3870e9642", "136":"ecbc593f1a8bcb62", "104":"7ece32773900d8cb", "87":"3d5cecf95a95f17f", "76":"9588c726dc8c20fb", "57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
 assert hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest().startswith(expected[rank])
 collection = next(c for c in bpy.context.scene.collection.children if c.name.startswith("Asset_"))
 materials = bpy.data.materials
@@ -245,6 +245,123 @@ elif rank == '104':
         for i,p in enumerate(vertices[-8:]):
             p.z += .03 if i%4 >= 2 else -.03
     block(-16.325,-21.6,2.43,11.55,.06,.06,'ATO_Galvanized')
+
+elif rank == '136':
+    name = "Henni • glazed rowlock and sill flashing"
+    reflective(materials['HENNI_Storefront_Glass'],(.062,.073,.078),.30)
+    origin = Vector((474.244,-309.205,0))
+    rotation = Matrix.Rotation(-.0067,3,'Z')
+    for j,rgb in enumerate([(.061,.059,.065),(.091,.085,.093),(.049,.049,.059)]):
+        tile = bpy.data.materials.new('Henni fired sill '+str(j))
+        tile.diffuse_color = (*rgb,1)
+        tile.use_nodes = True
+        shader = next(n for n in tile.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
+        shader.inputs[0].default_value = (*rgb,1)
+        shader.inputs['Roughness'].default_value = .34
+    for start,length,h,count in [(0,2.337,.405,30),(3.324,2.04,.435,26)]:
+        pitch = length/count
+        block(.004,start+length/2,h,.012,length,.11,'HENNI_Galv_Metal')
+        for i in range(count):
+            block(.014,start+(i+.5)*pitch,h,.019,pitch-.007,.11,'Henni fired sill '+str((i*7+i//4)%3))
+        block(-.006,start+length/2,h+.064,.069,length,.017,'HENNI_Galv_Metal')
+
+elif rank == '137':
+    name = "Maclure • Wiggins window caps and porch millwork"
+    reflective(materials['MC_Glass_Exterior'],(.061,.072,.078),.41)
+    for mat in ['MC_Deck_Cedar','MC_Deck_DarkRail']:
+        tree = materials[mat].node_tree
+        port = next(n for n in tree.nodes if n.type=='BSDF_PRINCIPLED').inputs[0]
+        tone = tree.nodes.new('ShaderNodeHueSaturation')
+        tone.inputs['Value'].default_value = 1.38
+        tone.inputs['Hue'].default_value = .524
+        tree.links.new(port.links[0].from_socket,tone.inputs['Color'])
+        tree.links.new(tone.outputs[0],port)
+    for x,y,z,w in [(2.38,-9.51,3.265,1.185),(2.38,-9.51,6.305,1.185),
+                    (-1.964,-9.077,3.265,1.45),(-.934,-9.077,6.305,.85),
+                    (-2.734,-9.074,6.305,.85)]:
+        block(x,y,z+.019,w+.096,.108,.041,'MC_Trim_White')
+        block(x,y-.014,z+.049,w+.121,.13,.019,'MC_Flashing_Dark')
+        block(x,y-.066,z+.038,w+.121,.018,.024,'MC_Trim_White')
+    for x in (-5.54,-2.50,.60,4.02):
+        block(x,-11.86,1.649,.173,.174,.04,'MC_Deck_Cedar')
+        block(x,-11.86,1.678,.14,.14,.019,'MC_Deck_DarkRail')
+        for z in (.773,1.465):
+            block(x,-11.938,z,.024,.015,.024,'MC_Stainless')
+    for y in (-9.38,-6.2):
+        for z,w,h in [(.754,.204,.174),(.871,.222,.06),(3.008,.21,.07),(3.094,.264,.106)]:
+            block(6.1,y,z,w,w,h,'MC_Deck_Cedar')
+    for j in range(17):
+        block(5.146,-9.368+.37*j,.664,2.052,.009,.009,'MC_Deck_DarkRail')
+
+    # The edging bows out in front of the inscribed stone (img-6427).
+    garden = bpy.data.objects['MC_Site_Boulder_And_Garden'].data
+    edge = garden.materials.find('MC_Edging_Stone')
+    for idx in {i for p in garden.polygons if p.material_index==edge for i in p.vertices}:
+        v = garden.vertices[idx].co
+        if v.y < -13 and v.x > 1.6:
+            v.y -= .31*math.sin(math.pi*min(1,(v.x-1.6)/2.48))**2
+    garden.update()
+    for j in range(11):
+        x = 1.74+.21*j
+        depth = .31*math.sin(math.pi*(x-1.6)/2.48)**2
+        block(x,-13.042-depth/2,.044,.212,.19+depth,.053,'MC_Mulch_Dark')
+        for i in range(5):
+            h = .107+.09*math.sin(i*2+j)**2
+            block(x-.078+i*.038,-13.099-depth/2,.064+h/2,.026,.021,h,'MC_Foliage_Green')
+            for p in vertices[-4:]:
+                p.x += .031*(i-2)
+                p.y += .05*math.sin(j+i)
+    sign = materials['MC_Boulder_Stone'].node_tree
+    port = next(n for n in sign.nodes if n.type=='BSDF_PRINCIPLED').inputs[0]
+    brighten = sign.nodes.new('ShaderNodeHueSaturation')
+    brighten.inputs['Value'].default_value = 1.46
+    sign.links.new(port.links[0].from_socket,brighten.inputs['Color'])
+    sign.links.new(brighten.outputs[0],port)
+
+elif rank == '148':
+    name = "NSERL • Russell walk, dedication plaque and foundation planting"
+    origin = Vector((32.236,6.282,0))
+    rotation = Matrix.Rotation(-.03465,3,'Z')
+    for j in range(3):
+        block(.6+1.2*j,0,.041,1.195,2.697,.106,'NSERL_Broom_Concrete')
+    import random
+    import bmesh
+    rng = random.Random(275)
+    for i,color in enumerate([(.061,.125,.026),(.124,.191,.037),(.196,.218,.044),
+                              (.043,.077,.02),(.235,.137,.056)]):
+        mat = bpy.data.materials.new('Russell planting '+str(i))
+        mat.diffuse_color = (*color,1)
+        shader = next(n for n in mat.node_tree.nodes if n.type=="BSDF_PRINCIPLED")
+        shader.inputs[0].default_value = (*color,1)
+        shader.inputs["Roughness"].default_value = .84
+        slots.append(mat.name)
+    def crown(x,y,z,rx,ry,rz,slot):
+        bm = bmesh.new()
+        bmesh.ops.create_icosphere(bm,subdivisions=1,radius=1)
+        bm.verts.index_update()
+        start = len(vertices)
+        for v in bm.verts:
+            a,b,c = v.co*rng.uniform(.81,1.16)
+            vertices.append(origin+rotation@Vector((x+a*rx,y+b*ry,z+c*rz)))
+        for f in bm.faces:
+            faces.append(tuple(start+v.index for v in f.verts))
+            indices.append(slots.index('Russell planting '+str(slot)))
+        bm.free()
+    for sign,length in [(-1,7.1),(1,3.95)]:
+        for j in range(int(length*6)):
+            for i in range(9):
+                crown(.16+i*.19,sign*(1.56+j*.166),.096,.173,.2,rng.uniform(.118,.235),rng.choice([0,1,3]))
+    for x,y,h,w in [(.76,-3.72,1.41,1.14),(.74,2.79,1.28,.99),(.78,-7.32,1.05,1.17)]:
+        block(x,y,.46,.093,.094,.92,'NSERL_Dark_Bronze_Metal')
+        for j in range(125):
+            angle = j*2.39996
+            r = math.sqrt(rng.random())
+            crown(x+.6*r*math.cos(angle),y+w*r*math.sin(angle),
+                  h*(.83-.24*r*r)+rng.uniform(-.21,.21),.182,.247,.204,rng.choice([0,1,2,4]))
+    block(1.51,-3.12,.257,.062,.067,.51,'NSERL_Dark_Bronze_Metal')
+    block(1.51,-3.12,.527,.384,.614,.037,'NSERL_Brushed_Cast_Aluminum')
+    for p in vertices[-8:]:
+        p.z -= .51*((rotation.transposed()@(p-origin)).x-1.51)
 
 mesh = bpy.data.meshes.new(name)
 mesh.from_pydata(vertices,[],faces)

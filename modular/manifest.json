@@ -196635,20 +196635,21 @@
         "NSERL cupboard-4",
         "NSERL cupboard-5",
         "NSERL oak wall cabinet",
-        "NSERL sink supports and lower pulls"
+        "NSERL sink supports and lower pulls",
+        "NSERL \u2022 Russell walk, dedication plaque and foundation planting"
       ],
-      "object_count": 41,
+      "object_count": 42,
       "bounds_world_m": [
         [
           -580.7432,
-          -515.8186
+          -512.4049
         ],
         [
           -699.9849,
           -648.8113
         ],
         [
-          0.0,
+          -0.1648,
           13.1
         ]
       ],
@@ -196682,14 +196683,14 @@
       "local_bounds_m": [
         [
           -32.4602,
-          32.4644
+          35.8781
         ],
         [
           -25.5869,
           25.5867
         ],
         [
-          0.0,
+          -0.1648,
           13.1
         ]
       ],
@@ -196708,7 +196709,7 @@
         ]
       ],
       "independent_grade_file": "../audit/national_soil_erosion_laboratory/second_pass/review_r02/result.json",
-      "asset_sha256": "2cc2ddc114e4de12bd0d4c40362bfe44bb939911767e6e33f414a2f67699672e"
+      "asset_sha256": "4936a329b24f381e0040ee6b47b5f025e446cd072aa19366182734355e6f1456"
     },
     {
       "id": "native_american_educational_and_cultural_center_nacc",
@@ -204966,21 +204967,22 @@
         "Maclure refrigerator cabinet",
         "Maclure refrigerator-north",
         "Maclure refrigerator-south",
-        "Maclure sink appliances"
+        "Maclure sink appliances",
+        "Maclure \u2022 Wiggins window caps and porch millwork"
       ],
-      "object_count": 46,
+      "object_count": 47,
       "bounds_world_m": [
         [
-          581.224845,
-          595.9248448092651
+          581.2248,
+          595.9248
         ],
         [
-          -71.05627480926513,
-          -46.356275
+          -71.0563,
+          -46.3563
         ],
         [
-          -2.172072649002075,
-          13.145000457763672
+          -2.1721,
+          13.145
         ]
       ],
       "accuracy_status": "Independently graded 8.8/10 PASS on exact SHA-256 1215ba68bcb8e2cd466b2efb7e498fa64a5c484ada087a1e2fe51317f2c2ccce. Official Purdue GIS FID 822 matches all 12 evaluated wall-base vertices at 0.0000 m under the documented project local transform. Entry and porch/stairs follow official gallery photos; roof, height, facade dimensions and schematic room layout remain estimated.",
@@ -205013,18 +205015,18 @@
       "local_bounds_m": [
         [
           -7.5,
-          7.199999809265137
+          7.2
         ],
         [
-          -14.199999809265137,
+          -14.2,
           10.5
         ],
         [
-          -2.172072649002075,
-          13.145000457763672
+          -2.1721,
+          13.145
         ]
       ],
-      "asset_sha256": "7162d3a3870e96422bb323e70740035f714b972d5ca310fbc8aa2b98044a4efb"
+      "asset_sha256": "36c6462ae92876b843bed48e7a93b648df96ad2da983c750d8ca7dceb9c8e0c8"
     },
     {
       "id": "phi_kappa_psi_fid856",
@@ -205715,9 +205717,10 @@
         "Henni retail planter 1",
         "Henni waiting 1",
         "Henni waiting 2",
-        "Henni waiting 3"
+        "Henni waiting 3",
+        "Henni \u2022 glazed rowlock and sill flashing"
       ],
-      "object_count": 31,
+      "object_count": 32,
       "bounds_world_m": [
         [
           462.0975,
@@ -205764,7 +205767,7 @@
       ],
       "independent_grade": 10.0,
       "independent_grade_file": "../audit/henni_s_hair_shop_57f732b/second_pass/review_r02/result.json",
-      "asset_sha256": "ecbc593f1a8bcb62e8e57c39d0a197edf58f8212f6c2b263b2d074620df62cb9"
+      "asset_sha256": "c838896916b97df52e13a9fb056637b9422ffcd2636c9595d1cc79e68d0d9736"
     },
     {
       "id": "veterinary_pathology_building_48b5a5b",

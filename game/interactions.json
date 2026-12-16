@@ -9961,7 +9961,7 @@
       ]
     },
     "modular/buildings/henni_s_hair_shop_57f732b.blend": {
-      "sha256": "ecbc593f1a8bcb62e8e57c39d0a197edf58f8212f6c2b263b2d074620df62cb9",
+      "sha256": "c838896916b97df52e13a9fb056637b9422ffcd2636c9595d1cc79e68d0d9736",
       "objects": [
         {
           "object": "Henni entry Exterior_Trim_Windows",
@@ -13846,7 +13846,7 @@
       "objects": []
     },
     "modular/buildings/maclure_cooperative.blend": {
-      "sha256": "7162d3a3870e96422bb323e70740035f714b972d5ca310fbc8aa2b98044a4efb",
+      "sha256": "36c6462ae92876b843bed48e7a93b648df96ad2da983c750d8ca7dceb9c8e0c8",
       "objects": [
         {
           "object": "Maclure refrigerator-north",
@@ -40136,7 +40136,7 @@
       ]
     },
     "modular/buildings/national_soil_erosion_laboratory.blend": {
-      "sha256": "2cc2ddc114e4de12bd0d4c40362bfe44bb939911767e6e33f414a2f67699672e",
+      "sha256": "4936a329b24f381e0040ee6b47b5f025e446cd072aa19366182734355e6f1456",
       "objects": [
         {
           "object": "NSERL cupboard-1",
@@ -40242,6 +40242,18 @@
           ],
           "axis": "Z",
           "open_deg": 90.0
+        },
+        {
+          "object": "NSERL • Russell walk, dedication plaque and foundation planting",
+          "bounds": [
+            31.9424,
+            -2.3464,
+            -0.1648,
+            35.8781,
+            11.6771,
+            1.5495
+          ],
+          "candidate": "exhibit"
         }
       ]
     },
