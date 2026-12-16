@@ -55,15 +55,15 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 The totals include [Kyle’s eight libraries](#kyles-new-building-libraries). The **232** ranked buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**149 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
+**150 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
 
 | Owner | Buildings | Graded | Both ≥ 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
-| Tobin | 143 | 143 | 93 | 50 |
+| Tobin | 143 | 143 | 94 | 49 |
 | Rossen | 41 | 41 | 30 | 11 |
 | Tobin Mac | 48 | 48 | 22 | 26 |
 | Kyle | 8 | 6 | 4 | 4 |
-| All buildings | 240 | 238 | 149 | 91 |
+| All buildings | 240 | 238 | 150 | 90 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -293,12 +293,12 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 220 | [Theta Chi](modular/buildings/massing_house_301841328_39f169f.blend) | Tobin Mac | [9.1/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/220/exterior9/README.md) · official | Partial · 25 tested |
 | 221 | [Zeta Beta Tau](modular/buildings/massing_house_301841332_9b3bd1f.blend) | Tobin | [9.1/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/221/sweep8/README.md) · official | Partial · 93 tested |
 | 222 | [Purdue University Daniel Turf Center](modular/buildings/purdue_university_daniel_turf_center_e69b7da.blend) | Tobin Mac | [9.0/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/222/sweep8/README.md) · official | Partial · 82 tested |
-| 223 | [Joyful Journeys](modular/buildings/massing_joyful_journeys_abaf5c3.blend) | Tobin | [8.8/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/223/0fabc2a7f26f/README.md) · official | Partial · 5 tested |
-| 224 | [Zundo Family Dentistry](modular/buildings/zundo_family_dentistry.blend) | Tobin Mac | [8.5/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/224/sweep8/README.md) · official | Partial · 9 tested |
-| 225 | [Riverside Covenant Church](modular/buildings/massing_riverside_covenannt_church_3a60684.blend) | Tobin | [8.9/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/225/sweep8/README.md) · official | Partial · 40 tested |
-| 226 | [The Caretaker’s Cottage](modular/buildings/the_caretaker_s_cottage_6b24af9.blend) | Tobin Mac | [8.5/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/226/sweep8/README.md) · official | Partial · 2 tested |
-| 227 | [Provenance Apartments 005](modular/buildings/massing_provenance_apartments_005_960f6b0.blend) | Tobin | [8.5/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/227/sweep8/README.md) · official | Partial · 28 tested |
-| 228 | [Family Express](modular/buildings/massing_family_express_a07e1fb.blend) | Tobin Mac | [8.9/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/228/sweep8/README.md) · official | Partial · 22 tested |
+| 223 | [Joyful Journeys](modular/buildings/massing_joyful_journeys_abaf5c3.blend) | Tobin | [9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/223/exterior9/README.md) · official | Partial · 5 tested |
+| 224 | [Zundo Family Dentistry](modular/buildings/zundo_family_dentistry.blend) | Tobin Mac | [8.6/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/224/exterior9/README.md) · official | Partial · 9 tested |
+| 225 | [Riverside Covenant Church](modular/buildings/massing_riverside_covenannt_church_3a60684.blend) | Tobin | [9.0/10 ext · 8.6/10 int](audit/campus_photo_review/revisions/225/exterior9/README.md) · official | Partial · 40 tested |
+| 226 | [The Caretaker’s Cottage](modular/buildings/the_caretaker_s_cottage_6b24af9.blend) | Tobin Mac | [9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/226/exterior9/README.md) · official | Partial · 2 tested |
+| 227 | [Provenance Apartments 005](modular/buildings/massing_provenance_apartments_005_960f6b0.blend) | Tobin | [8.9/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/227/exterior9/README.md) · official | Partial · 28 tested |
+| 228 | [Family Express](modular/buildings/massing_family_express_a07e1fb.blend) | Tobin Mac | [9.0/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/228/exterior9/README.md) · official | Partial · 22 tested |
 | 229 | [West Lafayette Intermediate School](modular/buildings/massing_west_lafayette_intermediate_school_d72f0fa.blend) | Tobin | [9.2/10 ext · 8.9/10 int](audit/campus_photo_review/README.md#rank-229) · official | Partial · 34 tested |
 | 230 | [Village Bottle Shoppe](modular/buildings/massing_village_bottle_shoppe_6a17e23.blend) | Tobin Mac | [9.2/10 ext · 8.7/10 int](audit/campus_photo_review/revisions/230/sweep8/README.md) · official | Partial · 2 tested |
 | 231 | [Horizon Bank](modular/buildings/massing_horizon_bank_debc8f2.blend) | Tobin | [9.0/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/231/sweep8/README.md) · official | Partial · 21 tested |

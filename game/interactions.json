@@ -14024,7 +14024,7 @@
       "objects": []
     },
     "modular/buildings/massing_family_express_a07e1fb.blend": {
-      "sha256": "9eb13705409f4a75e83ed33a167b94a28dd390166fab1a9490f274c242bea52d",
+      "sha256": "817c44ef37375324b1baf38e5c308e1cda7e39837da9c9067afab1e1624f1d06",
       "objects": [
         {
           "object": "FAMILY EXPRESS | menu",
@@ -16317,7 +16317,7 @@
       "objects": []
     },
     "modular/buildings/massing_joyful_journeys_abaf5c3.blend": {
-      "sha256": "0fabc2a7f26f94d84348ad86d40432bc7c36b639b5e3865a1beb80251f519747",
+      "sha256": "da722aa95a8274045be9bcc5a83d34f47400351777a8d2ffbbcb7557f53e5783",
       "objects": []
     },
     "modular/buildings/massing_kappa_sigma_c1b36ec.blend": {
@@ -23256,7 +23256,7 @@
       ]
     },
     "modular/buildings/massing_provenance_apartments_005_960f6b0.blend": {
-      "sha256": "871dcbd7bd0bcad41b92cf9ea9692c0809970b0c6e5c309e3010e6beb8e09f30",
+      "sha256": "935ab1a9441b4d916236b147aef43ccc8baf192ebc8167468f80384f25a22c06",
       "objects": [
         {
           "object": "Provenance | art",
@@ -23865,7 +23865,7 @@
       ]
     },
     "modular/buildings/massing_riverside_covenannt_church_3a60684.blend": {
-      "sha256": "872e0da2d194ae86924ac2e4e0a7d41bedc93be61428ba27fe7debfda6f320a9",
+      "sha256": "2be5c83c6f5549a38d3f418248d50e03d2ae3daf163db8f92ae73cbdae8a1b71",
       "objects": [
         {
           "object": "Int_Lining_E_DoorHead",
@@ -48034,7 +48034,7 @@
       ]
     },
     "modular/buildings/the_caretaker_s_cottage_6b24af9.blend": {
-      "sha256": "d6f61a323624fb244c0159006a550a6b39b8073f731f7ed14b5f7ed5da0be818",
+      "sha256": "85d8ae3c85f0fc46bf9e84e8808cdf271a9b331f142f4bf165ddd05e88d08b93",
       "objects": [
         {
           "object": "Caretaker's Cottage | exhibit",
@@ -49145,7 +49145,7 @@
       ]
     },
     "modular/buildings/zundo_family_dentistry.blend": {
-      "sha256": "f9b94708ea081eacc2aa19eb0dee6a34b372991a8f6b6d19dec00664302ee71e",
+      "sha256": "c2fedc8df4252ed7a69c00d27acaf6a4d43d687a4699a7ad16c31a5d843cccc8",
       "objects": [
         {
           "object": "Zundo Family Dentistry | files",

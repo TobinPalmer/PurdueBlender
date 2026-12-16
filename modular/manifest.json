@@ -26180,16 +26180,17 @@
         "Spout.005",
         "Spout.006",
         "Spout.007",
-        "Spout.008"
+        "Spout.008",
+        "Family Express \u2022 storefront head channels and sill pans"
       ],
-      "object_count": 431,
+      "object_count": 432,
       "bounds_world_m": [
         [
           -611.854,
           -551.7617
         ],
         [
-          1966.1868,
+          1966.1869,
           2020.6622
         ],
         [
@@ -26231,7 +26232,7 @@
       "independent_grade_file": "audit/family_express_independent_grade/result.json",
       "evidence_file": "audit/family_express/fresh_open_validation.json",
       "sha256": "a2614d71fa198caf826a495aca4a0076c4ec3a82756e43b195d0e779481953d2",
-      "asset_sha256": "9eb13705409f4a75e83ed33a167b94a28dd390166fab1a9490f274c242bea52d"
+      "asset_sha256": "817c44ef37375324b1baf38e5c308e1cda7e39837da9c9067afab1e1624f1d06"
     },
     {
       "id": "farmhouse_fraternity_purdue_chapter_0b8908b",
@@ -137957,16 +137958,17 @@
         "JJ_Light_OMA_S",
         "JJ_Light_Porch",
         "JJ_Roof",
-        "Photographic revision 223"
+        "Photographic revision 223",
+        "Joyful Journey \u2022 sidelights and painted entry millwork"
       ],
-      "object_count": 23,
+      "object_count": 24,
       "bounds_world_m": [
         [
           -105.5507,
           -59.2799
         ],
         [
-          2045.6274,
+          2045.6273,
           2080.5752
         ],
         [
@@ -138004,7 +138006,7 @@
           8.760000228881836
         ]
       ],
-      "asset_sha256": "0fabc2a7f26f94d84348ad86d40432bc7c36b639b5e3865a1beb80251f519747"
+      "asset_sha256": "da722aa95a8274045be9bcc5a83d34f47400351777a8d2ffbbcb7557f53e5783"
     },
     {
       "id": "massing_kappa_sigma_c1b36ec",
@@ -147219,9 +147221,10 @@
         "P05_Interior_L2_Ceilings",
         "P05_Interior_L3_Floors",
         "P05_Interior_L3_Ceilings",
-        "Provenance | art"
+        "Provenance | art",
+        "Provenance 005 \u2022 black meeting rails and roller shades"
       ],
-      "object_count": 39,
+      "object_count": 40,
       "bounds_world_m": [
         [
           -1575.6058,
@@ -147285,7 +147288,7 @@
           11.4676
         ]
       ],
-      "asset_sha256": "871dcbd7bd0bcad41b92cf9ea9692c0809970b0c6e5c309e3010e6beb8e09f30"
+      "asset_sha256": "935ab1a9441b4d916236b147aef43ccc8baf192ebc8167468f80384f25a22c06"
     },
     {
       "id": "massing_provenance_apartments_d913384",
@@ -152129,9 +152132,10 @@
         "Site_Walk_WEntry",
         "Site_YardPost_Cap",
         "Site_YardPost_Head",
-        "Site_YardPost_Pole"
+        "Site_YardPost_Pole",
+        "Riverside \u2022 five road bays and stepped sill caps"
       ],
-      "object_count": 2320,
+      "object_count": 2321,
       "bounds_world_m": [
         [
           -163.0389,
@@ -152139,7 +152143,7 @@
         ],
         [
           1993.699,
-          2023.5834
+          2023.5835
         ],
         [
           -0.04,
@@ -152176,7 +152180,7 @@
           16.0
         ]
       ],
-      "asset_sha256": "872e0da2d194ae86924ac2e4e0a7d41bedc93be61428ba27fe7debfda6f320a9"
+      "asset_sha256": "2be5c83c6f5549a38d3f418248d50e03d2ae3daf163db8f92ae73cbdae8a1b71"
     },
     {
       "id": "schleman_hall_schm_ad4b05b",
@@ -208709,17 +208713,18 @@
         "LT_112_BrkA",
         "LT_112_BrkB",
         "Photographic revision 224",
-        "Zundo Family Dentistry | files"
+        "Zundo Family Dentistry | files",
+        "Zundo \u2022 operatory sill pans and bronze glazing stops"
       ],
-      "object_count": 36,
+      "object_count": 37,
       "bounds_world_m": [
         [
           -710.0478,
           -691.5778
         ],
         [
-          2025.0012,
-          2052.4011
+          2025.0013,
+          2052.4013
         ],
         [
           -0.0431,
@@ -208774,7 +208779,7 @@
         -702.407752,
         2039.75127
       ],
-      "asset_sha256": "f9b94708ea081eacc2aa19eb0dee6a34b372991a8f6b6d19dec00664302ee71e",
+      "asset_sha256": "c2fedc8df4252ed7a69c00d27acaf6a4d43d687a4699a7ad16c31a5d843cccc8",
       "independent_grade_score": 10.0,
       "independent_grade_file": "../audit/zundo_family_dentistry/second_pass/review_r02/result.json",
       "evidence_file": "../audit/zundo_family_dentistry/fresh_reopen_validation_r2.json",
@@ -208784,8 +208789,8 @@
           10.83
         ],
         [
-          -14.7501,
-          12.6498
+          -14.75,
+          12.65
         ],
         [
           -0.0431,
@@ -208819,9 +208824,10 @@
         "COTT_Interior_Museum_Exhibits",
         "COTT_Interior_Furnishings_Restroom",
         "COTT_Site_Walks_Landscaping",
-        "Caretaker's Cottage | exhibit"
+        "Caretaker's Cottage | exhibit",
+        "Grand View \u2022 ash sash liners and limestone drip profiles"
       ],
-      "object_count": 19,
+      "object_count": 20,
       "bounds_world_m": [
         [
           382.6534,
@@ -208866,7 +208872,7 @@
           5.550000190734863
         ]
       ],
-      "asset_sha256": "d6f61a323624fb244c0159006a550a6b39b8073f731f7ed14b5f7ed5da0be818"
+      "asset_sha256": "85d8ae3c85f0fc46bf9e84e8808cdf271a9b331f142f4bf165ddd05e88d08b93"
     },
     {
       "id": "purdue_softball_clubhouse",

@@ -8828,9 +8828,9 @@
       "key": 223,
       "name": "Joyful Journeys",
       "asset": "modular/buildings/massing_joyful_journeys_abaf5c3.blend",
-      "sha256": "0fabc2a7f26f94d84348ad86d40432bc7c36b639b5e3865a1beb80251f519747",
+      "sha256": "da722aa95a8274045be9bcc5a83d34f47400351777a8d2ffbbcb7557f53e5783",
       "collection": "Asset_massing_joyful_journeys_abaf5c3",
-      "object_count": 23,
+      "object_count": 24,
       "translation_m": [
         0,
         0,
@@ -8842,7 +8842,7 @@
           -59.2799
         ],
         [
-          2045.6274,
+          2045.6273,
           2080.5752
         ],
         [
@@ -8878,15 +8878,16 @@
           2101.0281687927245
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675346.78394,4930914.11791,-9675247.22097,4931014.04279&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "0fabc2a7f26f94d84348ad86d40432bc7c36b639b5e3865a1beb80251f519747"
     },
     {
       "key": 224,
       "name": "Zundo Family Dentistry",
       "asset": "modular/buildings/zundo_family_dentistry.blend",
-      "sha256": "f9b94708ea081eacc2aa19eb0dee6a34b372991a8f6b6d19dec00664302ee71e",
+      "sha256": "c2fedc8df4252ed7a69c00d27acaf6a4d43d687a4699a7ad16c31a5d843cccc8",
       "collection": "Asset_zundo_family_dentistry",
-      "object_count": 36,
+      "object_count": 37,
       "translation_m": [
         -702.407752,
         2039.75127,
@@ -8898,8 +8899,8 @@
           -691.5778
         ],
         [
-          2025.0012,
-          2052.4011
+          2025.0013,
+          2052.4013
         ],
         [
           -0.0431,
@@ -8934,15 +8935,16 @@
           2063.6071044921873
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/197634/135555 (mosaic)"
-      }
+      },
+      "placement_audit_sha256": "f9b94708ea081eacc2aa19eb0dee6a34b372991a8f6b6d19dec00664302ee71e"
     },
     {
       "key": 225,
       "name": "Riverside Covenant Church",
       "asset": "modular/buildings/massing_riverside_covenannt_church_3a60684.blend",
-      "sha256": "872e0da2d194ae86924ac2e4e0a7d41bedc93be61428ba27fe7debfda6f320a9",
+      "sha256": "2be5c83c6f5549a38d3f418248d50e03d2ae3daf163db8f92ae73cbdae8a1b71",
       "collection": "Asset_massing_riverside_covenannt_church_3a60684",
-      "object_count": 2320,
+      "object_count": 2321,
       "translation_m": [
         0,
         0,
@@ -8955,7 +8957,7 @@
         ],
         [
           1993.699,
-          2023.5834
+          2023.5835
         ],
         [
           -0.04,
@@ -8990,15 +8992,16 @@
           2043.560245513916
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675421.15387,4930846.33839,-9675329.48672,4930938.33808&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "872e0da2d194ae86924ac2e4e0a7d41bedc93be61428ba27fe7debfda6f320a9"
     },
     {
       "key": 226,
       "name": "The Caretaker\u2019s Cottage",
       "asset": "modular/buildings/the_caretaker_s_cottage_6b24af9.blend",
-      "sha256": "d6f61a323624fb244c0159006a550a6b39b8073f731f7ed14b5f7ed5da0be818",
+      "sha256": "85d8ae3c85f0fc46bf9e84e8808cdf271a9b331f142f4bf165ddd05e88d08b93",
       "collection": "Asset_the_caretaker_s_cottage_6b24af9",
-      "object_count": 19,
+      "object_count": 20,
       "translation_m": [
         0,
         0,
@@ -9046,15 +9049,16 @@
           1494.6868103027343
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/197644/135573 (mosaic)"
-      }
+      },
+      "placement_audit_sha256": "d6f61a323624fb244c0159006a550a6b39b8073f731f7ed14b5f7ed5da0be818"
     },
     {
       "key": 227,
       "name": "Provenance Apartments 005",
       "asset": "modular/buildings/massing_provenance_apartments_005_960f6b0.blend",
-      "sha256": "871dcbd7bd0bcad41b92cf9ea9692c0809970b0c6e5c309e3010e6beb8e09f30",
+      "sha256": "935ab1a9441b4d916236b147aef43ccc8baf192ebc8167468f80384f25a22c06",
       "collection": "Asset_massing_provenance_apartments_005_960f6b0",
-      "object_count": 39,
+      "object_count": 40,
       "translation_m": [
         0.0,
         0.0,
@@ -9102,15 +9106,16 @@
           -408.40545654296875
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9677278.49618,4927593.12034,-9677163.18467,4927708.81202&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "871dcbd7bd0bcad41b92cf9ea9692c0809970b0c6e5c309e3010e6beb8e09f30"
     },
     {
       "key": 228,
       "name": "Family Express",
       "asset": "modular/buildings/massing_family_express_a07e1fb.blend",
-      "sha256": "9eb13705409f4a75e83ed33a167b94a28dd390166fab1a9490f274c242bea52d",
+      "sha256": "817c44ef37375324b1baf38e5c308e1cda7e39837da9c9067afab1e1624f1d06",
       "collection": "Asset_massing_family_express_a07e1fb",
-      "object_count": 431,
+      "object_count": 432,
       "translation_m": [
         0,
         0,
@@ -9122,7 +9127,7 @@
           -551.7617
         ],
         [
-          1966.1868,
+          1966.1869,
           2020.6622
         ],
         [
@@ -9158,7 +9163,8 @@
           2040.8881762695312
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9676014.7872,4930809.76794,-9675890.18881,4930934.81808&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "9eb13705409f4a75e83ed33a167b94a28dd390166fab1a9490f274c242bea52d"
     },
     {
       "key": 229,

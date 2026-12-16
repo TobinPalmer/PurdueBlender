@@ -7,7 +7,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 rank, dest = sys.argv[sys.argv.index("--")+1:]
-expected = {"220":"0c616515d93c5987", "219":"88b389a77c472bb1", "216":"038a416c714f4a57", "202":"8b20ccb5f868a1ad", "200":"ec31fbfe2345881c", "194":"6eeaf27bb57f7dc9", "189":"b61269d44e6f7034", "184":"859e7af8c476ceb1", "182":"aa89d2bffaf453a5", "181":"929215abcd8c7b3a", "178":"b4cbbddc0ea8e845", "176":"bfccd3fde3fd944e", "171":"b0cabca8a40d0c39", "170":"bf5f228d157a2de7", "162":"e3d302dab68e0a0f", "161":"c0aabe5ea8583f59", "155":"d39d3d91f606dcaa", "154":"1d006a8a1722b722", "148":"2cc2ddc114e4de12", "137":"7162d3a3870e9642", "136":"ecbc593f1a8bcb62", "104":"7ece32773900d8cb", "87":"3d5cecf95a95f17f", "76":"9588c726dc8c20fb", "57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
+expected = {"228":"9eb13705409f4a75", "227":"871dcbd7bd0bcad4", "226":"d6f61a323624fb24", "225":"872e0da2d194ae86", "224":"f9b94708ea081eac", "223":"0fabc2a7f26f94d8", "220":"0c616515d93c5987", "219":"88b389a77c472bb1", "216":"038a416c714f4a57", "202":"8b20ccb5f868a1ad", "200":"ec31fbfe2345881c", "194":"6eeaf27bb57f7dc9", "189":"b61269d44e6f7034", "184":"859e7af8c476ceb1", "182":"aa89d2bffaf453a5", "181":"929215abcd8c7b3a", "178":"b4cbbddc0ea8e845", "176":"bfccd3fde3fd944e", "171":"b0cabca8a40d0c39", "170":"bf5f228d157a2de7", "162":"e3d302dab68e0a0f", "161":"c0aabe5ea8583f59", "155":"d39d3d91f606dcaa", "154":"1d006a8a1722b722", "148":"2cc2ddc114e4de12", "137":"7162d3a3870e9642", "136":"ecbc593f1a8bcb62", "104":"7ece32773900d8cb", "87":"3d5cecf95a95f17f", "76":"9588c726dc8c20fb", "57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
 assert hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest().startswith(expected[rank])
 collection = next(c for c in bpy.context.scene.collection.children if c.name.startswith("Asset_"))
 materials = bpy.data.materials
@@ -789,6 +789,109 @@ elif rank == '220':
             for j in (-1,0,1):
                 block(0,0,j*h/4,w,.049,.022,'TC_Trim_White')
             block(0,0,-h/2-.061,w+.118,.34,.048,'TC_Limestone_Trim')
+
+elif rank == '223':
+    name = "Joyful Journey • sidelights and painted entry millwork"
+    origin = Vector((-82.486,2060.834,0))
+    rotation = Matrix.Rotation(math.radians(17.875),3,'Z')
+    reflective(materials['JJ_Glass'],(.035,.062,.071),.63)
+    for key,color in [('JJ_BarnRedShutter',(.219,.022,.035)),('JJ_WhiteTrim',(.87,.861,.785)),
+                      ('JJ_WarmWoodDoor',(.074,.019,.014))]:
+        tree = materials[key].node_tree
+        next(n for n in tree.nodes if n.type=='BSDF_PRINCIPLED').inputs[0].default_value=(*color,1)
+    for x in (-.742,.742):
+        block(x,-.061,1.208,.119,.118,2.157,'JJ_WhiteTrim')
+        block(x,-.074,.249,.16,.15,.214,'JJ_WhiteTrim')
+        block(x,-.078,2.18,.157,.155,.106,'JJ_WhiteTrim')
+    block(0,-.071,2.298,1.654,.159,.088,'JJ_WhiteTrim')
+    for x in (-.354,.354):
+        for dx in (-.255,.255):
+            block(x+dx,-.058,.58,.028,.031,.644,'JJ_WarmWoodDoor')
+        for z in (.258,.902):
+            block(x,-.058,z,.538,.031,.032,'JJ_WarmWoodDoor')
+elif rank == '224':
+    name = "Zundo • operatory sill pans and bronze glazing stops"
+    reflective(materials['Zundo_Glass_Clear'],(.065,.104,.11),.51)
+    for origin,rotation,w,h in panes('Zundo_Exterior_Glazing','Zundo_Glass_Clear'):
+        if 1.12<h<1.18:
+            block(0,0,-h/2-.084,w+.232,.431,.061,'Zundo_Limestone')
+            for x in (-w/2+.019,w/2-.019):
+                block(x,0,0,.039,.055,h,'Zundo_Bronze_Window_Frame')
+            block(0,0,h/2-.018,w,.053,.035,'Zundo_Bronze_Window_Frame')
+elif rank == '225':
+    name = "Riverside • five road bays and stepped sill caps"
+    reflective(materials['Mat_RCC_ClearGlass'],(.057,.085,.109),.49)
+    for i in range(5):
+        for level in ('Low','Up_Bot','Up_Top'):
+            key = f'Glazing_N{i}_{level}'
+            for origin,rotation,w,h in panes(key,'Mat_RCC_ClearGlass'):
+                if level != 'Up_Top':
+                    block(0,0,-h/2-.058,w+.185,.382,.069,'Mat_RCC_Limestone')
+                block(0,0,h/2-.021,w,.076,.044,'Mat_RCC_WhiteTrim')
+                for s in (-1,1):
+                    block(s*(w/2-.017),0,0,.032,.072,h,'Mat_RCC_WhiteTrim')
+elif rank == '226':
+    name = "Grand View • ash sash liners and limestone drip profiles"
+    reflective(materials['COTT_Window_ClearGlass'],(.081,.105,.099),.37)
+    for origin,rotation,w,h in panes('COTT_Exterior_Windows_Doors_Trim','COTT_Window_ClearGlass'):
+        if origin.z>1.3 and h<1.38:
+            block(0,0,h/2-.016,w,.062,.034,'COTT_Blonde_Ash_HorizMillwork')
+            for x in (-w/2+.013,w/2-.013):
+                block(x,0,0,.031,.061,h,'COTT_Blonde_Ash_Millwork')
+            if origin.z<1.8:
+                block(0,0,-h/2-.081,w+.188,.431,.058,'COTT_Bedford_Limestone')
+    # Library board report, page 24. The freestanding sign faces the ramp approach.
+    origin = Vector((394.065,1472.939,0))
+    rotation = Matrix.Rotation(math.radians(36.65),3,'Z')
+    origin += rotation @ Vector((10.25,-4.65,0))
+    rotation = rotation @ Matrix.Rotation(math.radians(70),3,'Z')
+    enamel = bpy.data.materials.new("Grand View • green sign enamel")
+    next(n for n in enamel.node_tree.nodes if n.type=='BSDF_PRINCIPLED').inputs[0].default_value=(.019,.19,.144,1)
+    for x in (-.68,.68):
+        block(x,0,.666,.097,.097,1.332,enamel.name)
+        for i in range(4):
+            block(x,0,1.351+i*.031,.091-.019*i,.091-.019*i,.032,enamel.name)
+    block(0,0,.819,1.269,.057,.78,enamel.name)
+    for x in (-.59,.59):
+        block(x,-.032,.82,.025,.012,.77,'COTT_White_EaveSoffit')
+    for label,z,size in [("CARETAKER’S",1.054,.139),("COTTAGE",.88,.142),("W. L. History Center",.555,.087)]:
+        font = bpy.data.curves.new(label,'FONT')
+        font.body, font.size, font.align_x = label,size,'CENTER'
+        ob = bpy.data.objects.new(label,font)
+        collection.objects.link(ob)
+        bpy.context.view_layer.update()
+        lettering = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+        start = len(vertices)
+        vertices.extend(origin+rotation@Vector((v.co.x,-.038,z+v.co.y)) for v in lettering.vertices)
+        for poly in lettering.polygons:
+            faces.append(tuple(start+i for i in poly.vertices))
+            indices.append(slots.index('COTT_White_EaveSoffit'))
+        bpy.data.objects.remove(ob,do_unlink=True)
+        bpy.data.meshes.remove(lettering)
+        bpy.data.curves.remove(font)
+elif rank == '227':
+    name = "Provenance 005 • black meeting rails and roller shades"
+    reflective(materials['P05_Glass_Ext'],(.063,.082,.09),.39)
+    for j,(origin,rotation,w,h) in enumerate(panes('P05_Exterior_Glazing','P05_Glass_Ext')):
+        if h<.72 or w<.81:
+            continue
+        block(0,0,h/2-.019,w,.075,.038,'P05_Metal_Black')
+        for x in (-w/2+.016,w/2-.016):
+            block(x,0,0,.032,.072,h,'P05_Metal_Black')
+        if 1.74 < origin.z%3 < 2.45:
+            depth = .156+.095*((j//4)%5)
+            inside = 1 if (rotation.transposed()@(Vector((-1548,-453,0))-origin)).y>0 else -1
+            block(0,inside*.089,(h-depth)/2,w-.059,.019,depth,'P05_Wall_White')
+            block(0,inside*.089,h/2-depth,w-.04,.032,.027,'P05_Metal_Black')
+elif rank == '228':
+    name = "Family Express • storefront head channels and sill pans"
+    reflective(materials['Mat_Glass_ClearVision'],(.047,.095,.125),.58)
+    for origin,rotation,w,h in panes('FEXP_Exterior_StorefrontGlazingAndDoors','Mat_Glass_ClearVision'):
+        if 1.57<h<1.91:
+            block(0,0,-h/2-.024,w+.02,.146,.054,'Mat_Metal_Aluminum')
+            block(0,0,h/2+.022,w,.117,.05,'Mat_Metal_DarkCharcoal')
+            for x in (-w/2+.012,w/2-.012):
+                block(x,0,0,.022,.083,h,'Mat_Metal_Aluminum')
 
 mesh = bpy.data.meshes.new(name)
 mesh.from_pydata(vertices,[],faces)
