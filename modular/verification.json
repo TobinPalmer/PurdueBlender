@@ -1,13 +1,13 @@
 {
   "status": "PASS",
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "blender_version": "5.3.1",
-  "master_blend_sha256": "de6e1b5383751d1692effd2df372270f611f941256a28c6c3037a19a7d9483c7",
-  "asset_count": 1998,
-  "building_count": 1997,
-  "detailed_asset_count": 117,
-  "master_placement_markers": 117,
-  "library_count": 847,
+  "master_blend_sha256": "6ec89d0b4678ab1895830320a49df3b2862a62231f061b5cb9936dc24b2a0894",
+  "asset_count": 2002,
+  "building_count": 2001,
+  "detailed_asset_count": 121,
+  "master_placement_markers": 121,
+  "library_count": 846,
   "missing_library_count": 0,
   "site_realism_modules_linked": 18,
   "site_realism_collections": [
@@ -57,7 +57,9 @@
       "file": "site/roads/roads_parking_service.blend",
       "collection": "Roads_Parking_Service",
       "group_collection": "Site_01_Roads_Corridors",
-      "sha256": "f2678b2e58da83f47eccbc68f410642ae639022e0fa41d64a5c644126ddd5f8d"
+      "sha256": "f2678b2e58da83f47eccbc68f410642ae639022e0fa41d64a5c644126ddd5f8d",
+      "master_collection": "Roads_Parking_Service_MasterFit",
+      "master_mesh_override": "RPS_Asphalt_Service_Drives_MasterFit"
     },
     {
       "module_id": "precinct_centennial_walc",
@@ -153,12 +155,12 @@
   },
   "errors": [],
   "positional_review": {
-    "scope": "Both official scores strictly above 9",
-    "building_count": 90,
-    "integration_audit": "audit/master_above_9/results.json",
-    "clearance_exceptions": [
-      "ross_ade: east embankment projects onto asphalt"
-    ]
+    "scope": "All 240 README buildings",
+    "building_count": 240,
+    "placements_reviewed_this_pass": 106,
+    "prior_verified": 134,
+    "integration_audit": "audit/master_all_240/results.json",
+    "limitations": "See audit/master_all_240/README.md for historical footprints, connected structures and clearance scope."
   },
   "site_review": "audit/site_review_2026_12_14/README.md"
 }
