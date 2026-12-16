@@ -7,7 +7,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 rank, dest = sys.argv[sys.argv.index("--")+1:]
-expected = {"148":"2cc2ddc114e4de12", "137":"7162d3a3870e9642", "136":"ecbc593f1a8bcb62", "104":"7ece32773900d8cb", "87":"3d5cecf95a95f17f", "76":"9588c726dc8c20fb", "57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
+expected = {"154":"1d006a8a1722b722", "148":"2cc2ddc114e4de12", "137":"7162d3a3870e9642", "136":"ecbc593f1a8bcb62", "104":"7ece32773900d8cb", "87":"3d5cecf95a95f17f", "76":"9588c726dc8c20fb", "57":"427c1623b5b4a969", "58":"f3e2124a7a0a9563", "60":"f2edde379ca704ec"}
 assert hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest().startswith(expected[rank])
 collection = next(c for c in bpy.context.scene.collection.children if c.name.startswith("Asset_"))
 materials = bpy.data.materials
@@ -362,6 +362,43 @@ elif rank == '148':
     block(1.51,-3.12,.527,.384,.614,.037,'NSERL_Brushed_Cast_Aluminum')
     for p in vertices[-8:]:
         p.z -= .51*((rotation.transposed()@(p-origin)).x-1.51)
+
+elif rank == '154':
+    name = "Brees • west banner stays and bronze hems"
+    # Rectify just the Champions panel from the repository's west survey.
+    import numpy as np
+    src = Path('audit/brees_student_athletic_academic_center/second_pass/sources/S01_purdue_west_facade_sign_banner_ivy.jpg')
+    if not src.exists():
+        src = Path(bpy.data.filepath).parent / src.name
+    img = bpy.data.images.load(str(src.resolve()))
+    assert tuple(img.size)==(956,620)
+    pixels = np.empty(956*620*4,dtype=np.float32)
+    img.pixels.foreach_get(pixels)
+    pixels = pixels.reshape(620,956,4)[::-1]
+    v,u = np.mgrid[1:0:156j,0:1:300j]
+    x = (1-v)*(205+254*u)+v*(200+255*u)
+    y = (1-v)*(165+26*u)+v*(308+5*u)
+    texture = bpy.data.images.new('Brees west survey • Champions',300,156,alpha=False)
+    texture.pixels.foreach_set(pixels[y.astype(int),x.astype(int)].ravel())
+    texture.update()
+    texture.pack()
+    bpy.data.images.remove(img)
+    tree = materials['BRES_Champions_Banner'].node_tree
+    next(n for n in tree.nodes if n.type=='TEX_IMAGE').image = texture
+    for key,gain in [('BRES_Boston_Ivy_Bright',2.17),('BRES_Boston_Ivy_Deep',1.76),
+                     ('BRES_Bronze_Fascia_Ribbed',1.56),('BRES_Brick_Flashed',1.22)]:
+        tree = materials[key].node_tree
+        port = next(n for n in tree.nodes if n.type=='BSDF_PRINCIPLED').inputs[0]
+        adjust = tree.nodes.new('ShaderNodeHueSaturation')
+        adjust.inputs['Value'].default_value = gain
+        tree.links.new(port.links[0].from_socket,adjust.inputs['Color'])
+        tree.links.new(adjust.outputs[0],port)
+    origin = Vector((-32.7097,9.6502,0))
+    rotation = Matrix.Rotation(.04773,3,'Z')
+    for z in (5.963,8.237):
+        block(-.01,0,z,.029,5.68,.026,'BRES_Bronze_Aluminum')
+        for j in range(9):
+            block(-.029,-2.77+j*.6925,z,.012,.029,.023,'BRES_Brushed_Stainless')
 
 mesh = bpy.data.meshes.new(name)
 mesh.from_pydata(vertices,[],faces)

@@ -55,15 +55,15 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 The totals include [Kyle’s eight libraries](#kyles-new-building-libraries). The **232** ranked buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**147 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
+**148 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
 
 | Owner | Buildings | Graded | Both ≥ 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
 | Tobin | 143 | 143 | 93 | 50 |
 | Rossen | 41 | 41 | 30 | 11 |
-| Tobin Mac | 48 | 48 | 20 | 28 |
+| Tobin Mac | 48 | 48 | 21 | 27 |
 | Kyle | 8 | 6 | 4 | 4 |
-| All buildings | 240 | 238 | 147 | 93 |
+| All buildings | 240 | 238 | 148 | 92 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -224,7 +224,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 | 151 | [Slayter Center for Performing Arts](modular/buildings/slayter_center_for_performing_arts_f45259b.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/151/46aafc67c1bd/README.md) · official | Partial · 100 tested |
 | 152 | [Hanley Hall](modular/buildings/hanley_hall_c8a4551.blend) | Tobin Mac | [9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/152/school/README.md) · official | Partial · 32 tested |
 | 153 | [Hockmeyer Hall of Structural Biology (HOCK)](modular/buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/153/atrium/README.md) · official | No targets |
-| 154 | [Drew and Brittany Brees Student Athletic Academic Center](modular/buildings/brees_student_athletic_academic_center.blend) | Tobin Mac | [8.9/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/154/facade/README.md) · official | Partial · 262 tested |
+| 154 | [Drew and Brittany Brees Student Athletic Academic Center](modular/buildings/brees_student_athletic_academic_center.blend) | Tobin Mac | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/154/exterior9/README.md) · official | Partial · 262 tested |
 | 155 | [Veterinary Animal Isolation Building 2 (VA2)](modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend) | Tobin | [8.5/10 ext · 8.5/10 int](audit/campus_photo_review/revisions/155/entry/README.md) · official | Partial · 18 tested |
 | 156 | [Mann Hall](modular/buildings/massing_mann_hall_2b4ebda.blend) | Tobin Mac | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/156/lobby/README.md) · official | Partial · 90 tested |
 | 157 | [Burton D. Morgan Center for Entrepreneurship](modular/buildings/burton_morgan_center.blend) | Tobin | [9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/157/commons/README.md) · official | Partial · 89 tested |

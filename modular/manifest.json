@@ -191437,9 +191437,10 @@
         "BRES arc2-seat2",
         "BRES arc2-seat3",
         "BRES arc2-seat4",
-        "BRES arc2-seat5"
+        "BRES arc2-seat5",
+        "Brees \u2022 west banner stays and bronze hems"
       ],
-      "object_count": 78,
+      "object_count": 79,
       "bounds_world_m": [
         [
           -283.1074,
@@ -191499,12 +191500,12 @@
       "evidence_file": "audit/batch_b_buildings/brees_student_athletic_academic_center_evidence.json",
       "local_bounds_m": [
         [
-          -39.75469,
-          40.14071
+          -39.7547,
+          40.1407
         ],
         [
-          -38.74564,
-          41.00036
+          -38.7456,
+          41.0004
         ],
         [
           0.0,
@@ -191525,7 +191526,7 @@
           16.799999
         ]
       ],
-      "asset_sha256": "1d006a8a1722b722e015669f52eb1613c1306a5b1a57d8aa9fb889c73e552da8",
+      "asset_sha256": "15f24cf0d5ce22f3df8ec17a40ca25c710195c5d6bdfa4834d8a3b57ada1c332",
       "independent_grade_file": "../audit/brees_student_athletic_academic_center/second_pass/review_r02/result.json"
     },
     {

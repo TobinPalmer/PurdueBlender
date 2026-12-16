@@ -5842,9 +5842,9 @@
       "key": 154,
       "name": "Drew and Brittany Brees Student Athletic Academic Center",
       "asset": "modular/buildings/brees_student_athletic_academic_center.blend",
-      "sha256": "1d006a8a1722b722e015669f52eb1613c1306a5b1a57d8aa9fb889c73e552da8",
+      "sha256": "15f24cf0d5ce22f3df8ec17a40ca25c710195c5d6bdfa4834d8a3b57ada1c332",
       "collection": "Asset_brees_student_athletic_academic_center",
-      "object_count": 78,
+      "object_count": 79,
       "translation_m": [
         -243.35271339058767,
         745.9921385884661,
@@ -5892,7 +5892,8 @@
           808.2473229980469
         ],
         "aerial": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675588.22432,4929150.13022,-9675427.75577,4929311.15369&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
-      }
+      },
+      "placement_audit_sha256": "1d006a8a1722b722e015669f52eb1613c1306a5b1a57d8aa9fb889c73e552da8"
     },
     {
       "key": 155,

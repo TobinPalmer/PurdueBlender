@@ -5325,28 +5325,15 @@
   "modular/buildings/brees_student_athletic_academic_center.blend": {
     "rank": 154,
     "name": "Drew and Brittany Brees Student Athletic Academic Center",
-    "asset_sha256": "1d006a8a1722b722e015669f52eb1613c1306a5b1a57d8aa9fb889c73e552da8",
-    "exterior": 8.9,
+    "asset_sha256": "15f24cf0d5ce22f3df8ec17a40ca25c710195c5d6bdfa4834d8a3b57ada1c332",
+    "exterior": 9.1,
     "interior": 9.0,
     "status": "official",
-    "finding": "Rounded Vanguard study carrels follow Garmong photographs. The planted grade improves the west approach but the banner and entrance details remain uncertain.",
+    "finding": "The Champions montage and hem now match the west survey. North stairs and vestibule detailing remain less certain.",
     "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/brees_student_athletic_academic_center/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/brees_student_athletic_academic_center/)",
     "views": [
-      "audit/campus_photo_review/revisions/154/facade/aerial.jpg",
-      "audit/campus_photo_review/revisions/154/facade/banner.jpg",
-      "audit/campus_photo_review/revisions/154/facade/in_carrels.jpg",
-      "audit/campus_photo_review/revisions/154/facade/in_circle.jpg",
-      "audit/campus_photo_review/revisions/154/facade/in_gym.jpg",
-      "audit/campus_photo_review/revisions/154/facade/in_hoods.jpg",
-      "audit/campus_photo_review/revisions/154/facade/in_lounge.jpg",
-      "audit/campus_photo_review/revisions/154/facade/in_open.jpg",
-      "audit/campus_photo_review/revisions/154/facade/in_study.jpg",
-      "audit/campus_photo_review/revisions/154/facade/in_vanguard.jpg",
-      "audit/campus_photo_review/revisions/154/facade/north_entry.jpg",
-      "audit/campus_photo_review/revisions/154/facade/northwest.jpg",
-      "audit/campus_photo_review/revisions/154/facade/section.jpg",
-      "audit/campus_photo_review/revisions/154/facade/slope.jpg",
-      "audit/campus_photo_review/revisions/154/facade/west.jpg"
+      "audit/campus_photo_review/revisions/154/exterior9/views.jpg",
+      "audit/campus_photo_review/revisions/154/exterior9/section.jpg"
     ],
     "references": [
       "audit/brees_student_athletic_academic_center/second_pass/sources/S02_west_facade_brick_and_fascia_calibration.jpg",
@@ -5355,9 +5342,10 @@
       "audit/brees_student_athletic_academic_center/second_pass/sources/S11_int_holloway_gymnasium_belin_court.jpg",
       "https://garmong.net/wp-content/uploads/2024/04/Purdue-University-Brees-Academic-Center-banner-image.jpg",
       "https://garmong.net/wp-content/uploads/2024/04/Purdue-University-Brees-Academic-Center-banner-image-2.jpg",
-      "https://garmong.net/project/purdue-university-brees-academic-center/"
+      "https://garmong.net/project/purdue-university-brees-academic-center/",
+      "audit/brees_student_athletic_academic_center/second_pass/sources/S01_purdue_west_facade_sign_banner_ivy.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/154/facade/README.md"
+    "report": "audit/campus_photo_review/revisions/154/exterior9/README.md"
   },
   "modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend": {
     "rank": 155,
