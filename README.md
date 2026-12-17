@@ -69,7 +69,9 @@ The totals include [Kyle’s eight libraries](#kyles-new-building-libraries). Th
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
 
 
-**Strict public-evidence grades** for the three current focus buildings are recorded in [audit/strict_grade_20261217.md](audit/strict_grade_20261217.md). These grades apply a photographic and plan-evidence standard and remain separate from the project’s official photo-review scores.
+**Strict public-evidence grades** for the three current focus buildings are recorded in [audit/strict_grade_20261217.md](audit/strict_grade_20261217.md).
+
+The [strict top-50 queue](audit/strict_top50/README.md) follows the [strict grading standard](STRICT_GRADING_STANDARD.md). The first screening pass covers all 50 rows, with completed strict scores published only when every evidence and exact-file gate passes. These grades apply a photographic and plan-evidence standard and remain separate from the project’s official photo-review scores.
 
 <!-- building-upgrades-table:start -->
 | Rank | Building / asset | Owner | Exterior and interior scores | Strict public grade | [Full game readiness](game/README.md#full-game-readiness) |

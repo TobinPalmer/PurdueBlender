@@ -1,0 +1,2819 @@
+{
+  "standard": "STRICT_GRADING_STANDARD.md",
+  "generated_at": "2026-12-17",
+  "scope": "README ranks 1-50",
+  "goal": "complete every record with passing gates and evidence-backed component scores",
+  "records": [
+    {
+      "rank": 1,
+      "name": "Walc",
+      "owner": "Tobin",
+      "asset": "modular/buildings/walc.blend",
+      "official_cell": "[9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/1/777e526b3c8c/README.md) · official",
+      "strict_cell": "[8.7/10](audit/strict_grade_20261217.md#walc)",
+      "game_cell": "Partial · 2014 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "7fc60250c5440d5655b5e2b4be0e385c5c9171af4ead1a649627214780a00b17",
+      "official_baseline": "[9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/1/777e526b3c8c/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/1/777e526b3c8c/README.md",
+        "report_exists": true,
+        "public_url_count": 1,
+        "public_urls": [
+          "https://blog"
+        ],
+        "local_source_count": 2,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/1/777e526b3c8c/section.jpg",
+          "audit/campus_photo_review/revisions/1/777e526b3c8c/views.jpg"
+        ]
+      },
+      "status": "completed",
+      "strict_exterior": 8.9,
+      "strict_interior": 8.5,
+      "strict_combined": 8.7,
+      "gates": {
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
+      },
+      "limitations": [
+        "See the dated building report for criterion-level findings and remaining evidence gaps."
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Mechanical Engineering",
+      "owner": "Rossen",
+      "asset": "modular/buildings/mechanical_engineering.blend",
+      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/2/d6188e71b099/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 1195 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "d6188e71b0992277bcc1291b4810f93c625bb46819946b5f61d48197bacea598",
+      "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/2/d6188e71b099/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/2/d6188e71b099/README.md",
+        "report_exists": true,
+        "public_url_count": 1,
+        "public_urls": [
+          "https://engineering.purdue.edu/ME/New"
+        ],
+        "local_source_count": 4,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/2/d6188e71b099/section.jpg",
+          "audit/campus_photo_review/revisions/2/d6188e71b099/views_1.jpg",
+          "audit/campus_photo_review/revisions/2/d6188e71b099/views_2.jpg",
+          "audit/campus_photo_review/revisions/2/d6188e71b099/views_3.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Bell Tower",
+      "owner": "Tobin",
+      "asset": "modular/buildings/bell_tower.blend",
+      "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/3/13f52ccb99ff/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 7 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "13f52ccb99ff2e040a3e768176e46d30e2579b468d2b06b96aac418f0bad79a6",
+      "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/3/13f52ccb99ff/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/3/13f52ccb99ff/README.md",
+        "report_exists": true,
+        "public_url_count": 2,
+        "public_urls": [
+          "https://care.purdue.edu/image",
+          "https://ontour.admi"
+        ],
+        "local_source_count": 2,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/3/13f52ccb99ff/section.jpg",
+          "audit/campus_photo_review/revisions/3/13f52ccb99ff/views.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "R. B. Wetherill Laboratory of Chemistry",
+      "owner": "Rossen",
+      "asset": "modular/buildings/wetherill_laboratory_of_chemistry.blend",
+      "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-4) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 711 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "744115ff56a901079f793d5ec81a0b15341d2207830398cc70a428584a363ed8",
+      "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-4) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/README.md",
+        "report_exists": true,
+        "public_url_count": 10,
+        "public_urls": [
+          "https://birck.re",
+          "https://pb",
+          "https://www.addl.purdue.edu/New",
+          "https://www.ar",
+          "https://www.fortyninedegree",
+          "https://www.hou",
+          "https://www.peppercon",
+          "https://www.purdue.edu/f",
+          "https://www.purdueforlife.org/app/upload",
+          "https://www.wrtv.com/new"
+        ],
+        "local_source_count": 2910,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/1/777e526b3c8c/section.jpg",
+          "audit/campus_photo_review/revisions/1/777e526b3c8c/views.jpg",
+          "audit/campus_photo_review/revisions/1/ab6d6ecfda2b/section.jpg",
+          "audit/campus_photo_review/revisions/1/ab6d6ecfda2b/views_1.jpg",
+          "audit/campus_photo_review/revisions/1/ab6d6ecfda2b/views_2.jpg",
+          "audit/campus_photo_review/revisions/1/ab6d6ecfda2b/views_3.jpg",
+          "audit/campus_photo_review/revisions/10/247ce87bbb7d/section.jpg",
+          "audit/campus_photo_review/revisions/10/247ce87bbb7d/views_1.jpg",
+          "audit/campus_photo_review/revisions/10/247ce87bbb7d/views_2.jpg",
+          "audit/campus_photo_review/revisions/10/247ce87bbb7d/views_3.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/ext_01_sw_fowler_hero.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/ext_02_se_fowler_corner.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/ext_03_nw_west_gable.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/ext_04_ne_salisbury_rear.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/ext_05_south_fowler_elev.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/ext_06_east_salisbury_elev.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/ext_09_narthex_entry_close.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/ext_10_aerial_roof_esri.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_aisle.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_balcony.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_int_01_sanctuary_nave.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_int_02_chancel_tree_close.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_int_03_nave_to_balcony.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_int_04_piano_and_baptism.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_int_05_balcony_organ.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_int_06_narthex_banners.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_int_07_fellowship_hall.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_int_08_kitchenette.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_int_09_pastors_study.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_int_10_ada_restroom.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_rack.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_relay.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/section.jpg",
+          "audit/campus_photo_review/revisions/101/39de50bdd0aa/section.jpg",
+          "audit/campus_photo_review/revisions/101/39de50bdd0aa/views_1.jpg",
+          "audit/campus_photo_review/revisions/101/39de50bdd0aa/views_2.jpg",
+          "audit/campus_photo_review/revisions/101/39de50bdd0aa/views_3.jpg",
+          "audit/campus_photo_review/revisions/101/39de50bdd0aa/views_4.jpg",
+          "audit/campus_photo_review/revisions/102/0f69d2c98e3e/section.jpg",
+          "audit/campus_photo_review/revisions/102/0f69d2c98e3e/views_1.jpg",
+          "audit/campus_photo_review/revisions/102/0f69d2c98e3e/views_2.jpg",
+          "audit/campus_photo_review/revisions/102/0f69d2c98e3e/views_3.jpg",
+          "audit/campus_photo_review/revisions/102/0f69d2c98e3e/views_4.jpg",
+          "audit/campus_photo_review/revisions/102/0f69d2c98e3e/views_5.jpg",
+          "audit/campus_photo_review/revisions/102/0f69d2c98e3e/views_6.jpg",
+          "audit/campus_photo_review/revisions/102/0f69d2c98e3e/views_7.jpg",
+          "audit/campus_photo_review/revisions/103/716c45fe345b/section.jpg",
+          "audit/campus_photo_review/revisions/103/716c45fe345b/views_1.jpg",
+          "audit/campus_photo_review/revisions/103/716c45fe345b/views_2.jpg",
+          "audit/campus_photo_review/revisions/103/716c45fe345b/views_3.jpg",
+          "audit/campus_photo_review/revisions/103/716c45fe345b/views_4.jpg",
+          "audit/campus_photo_review/revisions/103/716c45fe345b/views_5.jpg",
+          "audit/campus_photo_review/revisions/103/716c45fe345b/views_6.jpg",
+          "audit/campus_photo_review/revisions/104/5953a35ed600/section.jpg",
+          "audit/campus_photo_review/revisions/104/5953a35ed600/views_1.jpg",
+          "audit/campus_photo_review/revisions/104/5953a35ed600/views_2.jpg",
+          "audit/campus_photo_review/revisions/104/5953a35ed600/views_3.jpg",
+          "audit/campus_photo_review/revisions/104/5953a35ed600/views_4.jpg",
+          "audit/campus_photo_review/revisions/104/exterior9/section.jpg",
+          "audit/campus_photo_review/revisions/104/exterior9/views.jpg",
+          "audit/campus_photo_review/revisions/104/return/01_ext_hero_west_russell.jpg",
+          "audit/campus_photo_review/revisions/104/return/02_ext_nw_tower_dormers_gsv.jpg",
+          "audit/campus_photo_review/revisions/104/return/03_ext_sw_tower_1963_gsv.jpg",
+          "audit/campus_photo_review/revisions/104/return/09_ext_closeup_gothic_tower.jpg",
+          "audit/campus_photo_review/revisions/104/return/10_ext_closeup_nw_monument.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_11_int_f1_foyer_flagstone_stair.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_12_int_f1_living_inglenook.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_13_int_f1_billiards_lounge.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_18_int_f2_oriel_study_lounge.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_19_int_f2_chapter_suite_nw.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_addition.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_down.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_flagstone.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_kitchen_cabinetry.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_landing.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_newel.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_rail.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_south_return.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_stair_return.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_study_nook.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_washroom_partitions.jpg",
+          "audit/campus_photo_review/revisions/104/return/section.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/section.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/views_1.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/views_10.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/views_2.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/views_3.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/views_4.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/views_5.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/views_6.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/views_7.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/views_8.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/views_9.jpg",
+          "audit/campus_photo_review/revisions/106/df41375d97e6/section.jpg",
+          "audit/campus_photo_review/revisions/106/df41375d97e6/views_1.jpg",
+          "audit/campus_photo_review/revisions/106/df41375d97e6/views_2.jpg",
+          "audit/campus_photo_review/revisions/106/df41375d97e6/views_3.jpg",
+          "audit/campus_photo_review/revisions/106/df41375d97e6/views_4.jpg",
+          "audit/campus_photo_review/revisions/107/07b3a4667290/section.jpg",
+          "audit/campus_photo_review/revisions/107/07b3a4667290/views_1.jpg",
+          "audit/campus_photo_review/revisions/107/07b3a4667290/views_2.jpg",
+          "audit/campus_photo_review/revisions/107/07b3a4667290/views_3.jpg",
+          "audit/campus_photo_review/revisions/107/07b3a4667290/views_4.jpg",
+          "audit/campus_photo_review/revisions/107/dining/ext_01_east_front_match.jpg",
+          "audit/campus_photo_review/revisions/107/dining/ext_02_east_portico_close.jpg",
+          "audit/campus_photo_review/revisions/107/dining/ext_03_ne_corner_match.jpg",
+          "audit/campus_photo_review/revisions/107/dining/ext_11_north_detail_probe.jpg",
+          "audit/campus_photo_review/revisions/107/dining/ext_12_west_balconies_probe.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_chair.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_dinner.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_int_01_f1_grand_foyer.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_int_02_f1_formal_parlor.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_int_03_f1_dining_hall.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_int_04_f1_commercial_kitchen.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_int_05_f2_study_lounge.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_int_06_f2_community_bath.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_int_07_f2_chapter_suite.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_int_08_f3_cold_air_dorm.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_int_09_f3_stair_landing.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_setting.jpg",
+          "audit/campus_photo_review/revisions/107/dining/roof.jpg",
+          "audit/campus_photo_review/revisions/107/dining/section.jpg",
+          "audit/campus_photo_review/revisions/107/dining/southwest.jpg",
+          "audit/campus_photo_review/revisions/108/2b7ea1bad604/section.jpg",
+          "audit/campus_photo_review/revisions/108/2b7ea1bad604/views_1.jpg",
+          "audit/campus_photo_review/revisions/108/2b7ea1bad604/views_2.jpg",
+          "audit/campus_photo_review/revisions/108/2b7ea1bad604/views_3.jpg",
+          "audit/campus_photo_review/revisions/108/2b7ea1bad604/views_4.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/east_front.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/ext_02_se_university_oblique.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/ext_03_ne_stadium_university.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/ext_09_high_se_aerial.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/ext_10_portico_closeup.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_board.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_crest.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_gallery.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_int_01_f1_marble_foyer_stair.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_int_02_f1_brotherhood_great_room.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_int_03_f1_chapter_library.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_int_04_f1_chapter_dining_hall.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_int_05_f1_commercial_kitchen.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_int_06_f1_ada_restroom.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_int_07_f2_billiards_rec_lounge.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_int_08_f2_chapter_corridor.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_int_09_f2_brother_suite.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_rec.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_screen.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/section.jpg",
+          "audit/campus_photo_review/revisions/109/668e8fb8ef78/section.jpg",
+          "audit/campus_photo_review/revisions/109/668e8fb8ef78/views_1.jpg",
+          "audit/campus_photo_review/revisions/109/668e8fb8ef78/views_2.jpg",
+          "audit/campus_photo_review/revisions/109/668e8fb8ef78/views_3.jpg",
+          "audit/campus_photo_review/revisions/109/668e8fb8ef78/views_4.jpg",
+          "audit/campus_photo_review/revisions/109/668e8fb8ef78/views_5.jpg",
+          "audit/campus_photo_review/revisions/11/19e5b5029ffb/section.jpg",
+          "audit/campus_photo_review/revisions/11/19e5b5029ffb/views.jpg",
+          "audit/campus_photo_review/revisions/11/765eb9b7684d/section.jpg",
+          "audit/campus_photo_review/revisions/11/765eb9b7684d/views_1.jpg",
+          "audit/campus_photo_review/revisions/11/765eb9b7684d/views_2.jpg",
+          "audit/campus_photo_review/revisions/11/765eb9b7684d/views_3.jpg",
+          "audit/campus_photo_review/revisions/110/def68494bbc0/section.jpg",
+          "audit/campus_photo_review/revisions/110/def68494bbc0/views_1.jpg",
+          "audit/campus_photo_review/revisions/110/def68494bbc0/views_2.jpg",
+          "audit/campus_photo_review/revisions/110/def68494bbc0/views_3.jpg",
+          "audit/campus_photo_review/revisions/110/def68494bbc0/views_4.jpg",
+          "audit/campus_photo_review/revisions/110/def68494bbc0/views_5.jpg",
+          "audit/campus_photo_review/revisions/110/def68494bbc0/views_6.jpg",
+          "audit/campus_photo_review/revisions/110/def68494bbc0/views_7.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/ext_01_south_courtyard_hero.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/ext_02_se_harrison_univ.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/ext_03_east_university_st.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/ext_04_ne_clinic_univ.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/ext_05_north_clinic_main.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/ext_06_nw_clinic_garage.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/ext_07_sw_playground_block.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/ext_08_south_atrium_close.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/ext_10_se_monument_shrubs.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/ext_11_east_entry_doors.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_cardio.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_ergometer.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_free_weights.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_int_01_central_atrium_hero.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_int_02_atrium_stair_bridges.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_int_03_audiology_sound_booths.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_int_04_pediatric_speech_clinic.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_int_05_ismail_fitness_nursing.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_int_06_tiled_ada_restroom.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_int_07_2f_courtyard_lounge.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_int_08_2f_seminar_classroom.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_int_09_3f_iusm_simulation.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_int_10_switchback_stairwell.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_probe_01_atrium_l2_balcony.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_probe_02_1f_nursing_exams.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_probe_04_2f_west_slhs_labs.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_row.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/section.jpg",
+          "audit/campus_photo_review/revisions/111/ismail/ext_01_south_courtyard_hero.jpg",
+          "audit/campus_photo_review/revisions/111/ismail/ext_02_se_harrison_univ.jpg",
+          "audit/campus_photo_review/revisions/111/ismail/ext_03_east_university_st.jpg",
+          "audit/campus_photo_review/revisions/111/ismail/ext_04_ne_clinic_univ.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "University Hall",
+      "owner": "Tobin",
+      "asset": "modular/buildings/university_hall.blend",
+      "official_cell": "[9.3/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/5/ad41554a5e97/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 197 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "ad41554a5e97f65251de8139f0dc0d9df1e8377a462cb47c247774ae778e0577",
+      "official_baseline": "[9.3/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/5/ad41554a5e97/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/5/ad41554a5e97/README.md",
+        "report_exists": true,
+        "public_url_count": 0,
+        "public_urls": [],
+        "local_source_count": 2,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/5/ad41554a5e97/section.jpg",
+          "audit/campus_photo_review/revisions/5/ad41554a5e97/views.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Hovde Hall",
+      "owner": "Rossen",
+      "asset": "modular/buildings/hovde_hall.blend",
+      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/6/c79d58be5ebb/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 303 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "c79d58be5ebb98722d56449d02989c90ab6a76e8f4df8c22ec18645a8f9989dc",
+      "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/6/c79d58be5ebb/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/6/c79d58be5ebb/README.md",
+        "report_exists": true,
+        "public_url_count": 0,
+        "public_urls": [],
+        "local_source_count": 2,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/6/c79d58be5ebb/section.jpg",
+          "audit/campus_photo_review/revisions/6/c79d58be5ebb/views.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Electrical Engineering",
+      "owner": "Tobin",
+      "asset": "modular/buildings/electrical_engineering.blend",
+      "official_cell": "[9.4/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/7/221a4315b179/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 628 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "221a4315b179f82abe7cd500e284714f9b6a49d4ad21fd5b6301ac2531b0b9af",
+      "official_baseline": "[9.4/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/7/221a4315b179/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/7/221a4315b179/README.md",
+        "report_exists": true,
+        "public_url_count": 0,
+        "public_urls": [],
+        "local_source_count": 4,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/7/221a4315b179/section.jpg",
+          "audit/campus_photo_review/revisions/7/221a4315b179/views_1.jpg",
+          "audit/campus_photo_review/revisions/7/221a4315b179/views_2.jpg",
+          "audit/campus_photo_review/revisions/7/221a4315b179/views_3.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Potter Engineering",
+      "owner": "Rossen",
+      "asset": "modular/buildings/potter_engineering.blend",
+      "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/8/402523711586/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 88 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "40252371158681260567f8b7ad8d6a4230a3c50a8af9de20d21d341dccbdb3e2",
+      "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/8/402523711586/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/8/402523711586/README.md",
+        "report_exists": true,
+        "public_url_count": 0,
+        "public_urls": [],
+        "local_source_count": 4,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/8/402523711586/section.jpg",
+          "audit/campus_photo_review/revisions/8/402523711586/views_1.jpg",
+          "audit/campus_photo_review/revisions/8/402523711586/views_2.jpg",
+          "audit/campus_photo_review/revisions/8/402523711586/views_3.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Stanley Coulter Hall",
+      "owner": "Tobin",
+      "asset": "modular/buildings/stanley_coulter_hall.blend",
+      "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/9/ad6c53efe074/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 472 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "ad6c53efe074f17c8c40eb7eccafc5ac04f767a717a2c22cf49788e78a269d30",
+      "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/9/ad6c53efe074/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/9/ad6c53efe074/README.md",
+        "report_exists": true,
+        "public_url_count": 2,
+        "public_urls": [
+          "https://engineering.purdue.edu/~fro",
+          "https://www.cla.purdue.edu/academic/"
+        ],
+        "local_source_count": 4,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/9/ad6c53efe074/section.jpg",
+          "audit/campus_photo_review/revisions/9/ad6c53efe074/views_1.jpg",
+          "audit/campus_photo_review/revisions/9/ad6c53efe074/views_2.jpg",
+          "audit/campus_photo_review/revisions/9/ad6c53efe074/views_3.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 10,
+      "name": "Lambertus Hall",
+      "owner": "Rossen",
+      "asset": "modular/buildings/lambertus_hall.blend",
+      "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/10/247ce87bbb7d/README.md) · official",
+      "strict_cell": "[7.9/10](audit/strict_grade_20261217.md#lambertus-hall)",
+      "game_cell": "Partial · 1211 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "380a16c2253fb365bc61ed89a4f726cfaa14a97789bb699bc739c4eb0d3eaebd",
+      "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/10/247ce87bbb7d/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/10/247ce87bbb7d/README.md",
+        "report_exists": true,
+        "public_url_count": 0,
+        "public_urls": [],
+        "local_source_count": 4,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/10/247ce87bbb7d/section.jpg",
+          "audit/campus_photo_review/revisions/10/247ce87bbb7d/views_1.jpg",
+          "audit/campus_photo_review/revisions/10/247ce87bbb7d/views_2.jpg",
+          "audit/campus_photo_review/revisions/10/247ce87bbb7d/views_3.jpg"
+        ]
+      },
+      "status": "completed",
+      "strict_exterior": 8.1,
+      "strict_interior": 7.6,
+      "strict_combined": 7.9,
+      "gates": {
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
+      },
+      "limitations": [
+        "See the dated building report for criterion-level findings and remaining evidence gaps."
+      ]
+    },
+    {
+      "rank": 11,
+      "name": "Beering Hall",
+      "owner": "Tobin",
+      "asset": "modular/buildings/beering_hall.blend",
+      "official_cell": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/11/19e5b5029ffb/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 1663 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "19e5b5029ffbe4cddbe9567ae3531f643008e8c1b892fc1274dba21d83b804fe",
+      "official_baseline": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/11/19e5b5029ffb/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/11/19e5b5029ffb/README.md",
+        "report_exists": true,
+        "public_url_count": 1,
+        "public_urls": [
+          "https://www.purdue.edu/regi"
+        ],
+        "local_source_count": 2,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/11/19e5b5029ffb/section.jpg",
+          "audit/campus_photo_review/revisions/11/19e5b5029ffb/views.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 12,
+      "name": "Materials Science and Electrical Engineering",
+      "owner": "Rossen",
+      "asset": "modular/buildings/materials_science_and_electrical_engineering_msee.blend",
+      "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/12/b012/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 479 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "a51e1693b37293c881e8642f94d4f4412832a718cb1f0b953923cb5f6dc694c7",
+      "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/12/b012/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/12/b012/README.md",
+        "report_exists": true,
+        "public_url_count": 3,
+        "public_urls": [
+          "https://engineering.purdue.edu/~ip",
+          "https://www.math.purdue.edu/academic/file",
+          "https://www.purdue.edu/regi"
+        ],
+        "local_source_count": 16,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/12/b012/e_NE.jpg",
+          "audit/campus_photo_review/revisions/12/b012/e_SW.jpg",
+          "audit/campus_photo_review/revisions/12/b012/in_ascending.jpg",
+          "audit/campus_photo_review/revisions/12/b012/in_doorway.jpg",
+          "audit/campus_photo_review/revisions/12/b012/in_front.jpg",
+          "audit/campus_photo_review/revisions/12/b012/in_i_atrium_gallery.jpg",
+          "audit/campus_photo_review/revisions/12/b012/in_lab.jpg",
+          "audit/campus_photo_review/revisions/12/b012/in_landing.jpg",
+          "audit/campus_photo_review/revisions/12/b012/in_lectern.jpg",
+          "audit/campus_photo_review/revisions/12/b012/in_passage.jpg",
+          "audit/campus_photo_review/revisions/12/b012/in_rear.jpg",
+          "audit/campus_photo_review/revisions/12/b012/in_studio.jpg",
+          "audit/campus_photo_review/revisions/12/b012/in_tablet.jpg",
+          "audit/campus_photo_review/revisions/12/b012/in_well.jpg",
+          "audit/campus_photo_review/revisions/12/b012/m_M04.jpg",
+          "audit/campus_photo_review/revisions/12/b012/section.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 13,
+      "name": "Purdue Memorial Union",
+      "owner": "Tobin",
+      "asset": "modular/buildings/purdue_memorial_union.blend",
+      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/13/7e58bc76059c/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 89 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "7e58bc76059c702c66808632f6fec9d1021cd913be496cdd36424a4addc97325",
+      "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/13/7e58bc76059c/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/13/7e58bc76059c/README.md",
+        "report_exists": true,
+        "public_url_count": 2,
+        "public_urls": [
+          "https://www.cla.purdue.edu/academic/rueff",
+          "https://www.purdue.edu/un"
+        ],
+        "local_source_count": 2,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/13/7e58bc76059c/section.jpg",
+          "audit/campus_photo_review/revisions/13/7e58bc76059c/views.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 14,
+      "name": "Forney Hall of Chemical Engineering",
+      "owner": "Rossen",
+      "asset": "modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend",
+      "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/14/155f34b32cd2/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 449 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "155f34b32cd2380176ae682bd7dd805f67fad04ad25d136f42ca2468fab288d0",
+      "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/14/155f34b32cd2/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/14/155f34b32cd2/README.md",
+        "report_exists": true,
+        "public_url_count": 0,
+        "public_urls": [],
+        "local_source_count": 4,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/14/155f34b32cd2/section.jpg",
+          "audit/campus_photo_review/revisions/14/155f34b32cd2/views_1.jpg",
+          "audit/campus_photo_review/revisions/14/155f34b32cd2/views_2.jpg",
+          "audit/campus_photo_review/revisions/14/155f34b32cd2/views_3.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 15,
+      "name": "Dudley Hall",
+      "owner": "Tobin",
+      "asset": "modular/buildings/dudley_hall.blend",
+      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/15/055770dc84c6/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 298 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "055770dc84c600ef16271f233c5fecb25ec327aa054796b18994efece559aea0",
+      "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/15/055770dc84c6/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/15/055770dc84c6/README.md",
+        "report_exists": true,
+        "public_url_count": 0,
+        "public_urls": [],
+        "local_source_count": 4,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/15/055770dc84c6/section.jpg",
+          "audit/campus_photo_review/revisions/15/055770dc84c6/views_1.jpg",
+          "audit/campus_photo_review/revisions/15/055770dc84c6/views_2.jpg",
+          "audit/campus_photo_review/revisions/15/055770dc84c6/views_3.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 16,
+      "name": "Stewart Center",
+      "owner": "Rossen",
+      "asset": "modular/buildings/stewart_center.blend",
+      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/16/8d4f3b87f730/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 1551 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "8d4f3b87f73046d0cf8eb634748f52b9360818809178f1dfb73f75708d6c1c81",
+      "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/16/8d4f3b87f730/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/16/8d4f3b87f730/README.md",
+        "report_exists": true,
+        "public_url_count": 0,
+        "public_urls": [],
+        "local_source_count": 2,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/16/8d4f3b87f730/section.jpg",
+          "audit/campus_photo_review/revisions/16/8d4f3b87f730/views.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 17,
+      "name": "Armory",
+      "owner": "Tobin",
+      "asset": "modular/buildings/armory.blend",
+      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/17/066fe8d29ded/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 2 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "066fe8d29dede24db1303327c93906ee7cdb9cbbd7df14ed94fdf56ec7a32331",
+      "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/17/066fe8d29ded/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/17/066fe8d29ded/README.md",
+        "report_exists": true,
+        "public_url_count": 1,
+        "public_urls": [
+          "https://www.purdue.edu/un"
+        ],
+        "local_source_count": 4,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/17/066fe8d29ded/section.jpg",
+          "audit/campus_photo_review/revisions/17/066fe8d29ded/views_1.jpg",
+          "audit/campus_photo_review/revisions/17/066fe8d29ded/views_2.jpg",
+          "audit/campus_photo_review/revisions/17/066fe8d29ded/views_3.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 18,
+      "name": "Neil Armstrong Hall",
+      "owner": "Rossen",
+      "asset": "modular/buildings/neil_armstrong_hall.blend",
+      "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/18/0981b3ac7934/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 1210 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "0981b3ac7934697b5b3d4178512548b1f68b35e5f93def3ce3e2d88475d5974f",
+      "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/18/0981b3ac7934/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/18/0981b3ac7934/README.md",
+        "report_exists": true,
+        "public_url_count": 1,
+        "public_urls": [
+          "https://upload.wikimedia.org/wikipedia/common"
+        ],
+        "local_source_count": 2,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/18/0981b3ac7934/section.jpg",
+          "audit/campus_photo_review/revisions/18/0981b3ac7934/views.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 19,
+      "name": "Stone Hall (STON)",
+      "owner": "Tobin",
+      "asset": "modular/buildings/stone_hall_ston_d3f479a.blend",
+      "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/19/connex/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 205 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "9ed912746d17ffae7d221c0bd6b223196476fa263c5818d91cd699331d21d228",
+      "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/19/connex/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/19/connex/README.md",
+        "report_exists": true,
+        "public_url_count": 1,
+        "public_urls": [
+          "https://www.purdue.edu/hh"
+        ],
+        "local_source_count": 20,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/19/connex/front.jpg",
+          "audit/campus_photo_review/revisions/19/connex/in_hub.jpg",
+          "audit/campus_photo_review/revisions/19/connex/in_int_east_stairwell.jpg",
+          "audit/campus_photo_review/revisions/19/connex/in_int_f1_lobby.jpg",
+          "audit/campus_photo_review/revisions/19/connex/in_int_f1_lobby_south_out.jpg",
+          "audit/campus_photo_review/revisions/19/connex/in_int_f1_metabolic_kitchen.jpg",
+          "audit/campus_photo_review/revisions/19/connex/in_int_f1_ston122_lounge.jpg",
+          "audit/campus_photo_review/revisions/19/connex/in_int_f2_corridor_mediums.jpg",
+          "audit/campus_photo_review/revisions/19/connex/in_int_f2_ston215_classroom.jpg",
+          "audit/campus_photo_review/revisions/19/connex/in_int_f3_corridor_fieldsights.jpg",
+          "audit/campus_photo_review/revisions/19/connex/in_prep.jpg",
+          "audit/campus_photo_review/revisions/19/connex/in_tables.jpg",
+          "audit/campus_photo_review/revisions/19/connex/in_weighing.jpg",
+          "audit/campus_photo_review/revisions/19/connex/match_1371_east_mall.jpg",
+          "audit/campus_photo_review/revisions/19/connex/match_1372_southeast.jpg",
+          "audit/campus_photo_review/revisions/19/connex/match_1373_portal_closeup.jpg",
+          "audit/campus_photo_review/revisions/19/connex/match_1374_south_oblique.jpg",
+          "audit/campus_photo_review/revisions/19/connex/match_nw_annex_dock.jpg",
+          "audit/campus_photo_review/revisions/19/connex/roof.jpg",
+          "audit/campus_photo_review/revisions/19/connex/section.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 20,
+      "name": "Knoy Hall",
+      "owner": "Rossen",
+      "asset": "modular/buildings/knoy_hall.blend",
+      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/20/53de42aeb24d/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 7 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "53de42aeb24d08b69733722d0161b26b37d9ecfa1abe1f44157537b06974e3c8",
+      "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/20/53de42aeb24d/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/20/53de42aeb24d/README.md",
+        "report_exists": true,
+        "public_url_count": 2,
+        "public_urls": [
+          "https://hi",
+          "https://polytechnic.purdue.edu/"
+        ],
+        "local_source_count": 4,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/20/53de42aeb24d/section.jpg",
+          "audit/campus_photo_review/revisions/20/53de42aeb24d/views_1.jpg",
+          "audit/campus_photo_review/revisions/20/53de42aeb24d/views_2.jpg",
+          "audit/campus_photo_review/revisions/20/53de42aeb24d/views_3.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 21,
+      "name": "Hall of Data Science and AI",
+      "owner": "Tobin",
+      "asset": "modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend",
+      "official_cell": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/21/aa9c0a411216/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 157 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "aa9c0a4112166f6e75c1d33958633e16d22e619cbb1dd2b09b6dc7864386efa2",
+      "official_baseline": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/21/aa9c0a411216/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/21/aa9c0a411216/README.md",
+        "report_exists": true,
+        "public_url_count": 0,
+        "public_urls": [],
+        "local_source_count": 5,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/21/aa9c0a411216/section.jpg",
+          "audit/campus_photo_review/revisions/21/aa9c0a411216/views_1.jpg",
+          "audit/campus_photo_review/revisions/21/aa9c0a411216/views_2.jpg",
+          "audit/campus_photo_review/revisions/21/aa9c0a411216/views_3.jpg",
+          "audit/campus_photo_review/revisions/21/aa9c0a411216/views_4.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 22,
+      "name": "American Railway Building",
+      "owner": "Rossen",
+      "asset": "modular/buildings/american_railway_building.blend",
+      "official_cell": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/22/studio/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 37 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "02b7bb8900a72deb954ca093e56b3bd318003e881a37072002cf937f9c5ec6be",
+      "official_baseline": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/22/studio/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/22/studio/README.md",
+        "report_exists": true,
+        "public_url_count": 1,
+        "public_urls": [
+          "https://www."
+        ],
+        "local_source_count": 17,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/22/studio/S21a_graduate_studio.jpg",
+          "audit/campus_photo_review/revisions/22/studio/S21b_graduate_studio.jpg",
+          "audit/campus_photo_review/revisions/22/studio/S21c_from_teaming_room.jpg",
+          "audit/campus_photo_review/revisions/22/studio/S21d_cafe_and_stair.jpg",
+          "audit/campus_photo_review/revisions/22/studio/S22a_glass_pods.jpg",
+          "audit/campus_photo_review/revisions/22/studio/S22b_northwest_aisle.jpg",
+          "audit/campus_photo_review/revisions/22/studio/cafe.jpg",
+          "audit/campus_photo_review/revisions/22/studio/east.jpg",
+          "audit/campus_photo_review/revisions/22/studio/entry.jpg",
+          "audit/campus_photo_review/revisions/22/studio/first_floor_cut.jpg",
+          "audit/campus_photo_review/revisions/22/studio/nw.jpg",
+          "audit/campus_photo_review/revisions/22/studio/roof.jpg",
+          "audit/campus_photo_review/revisions/22/studio/se.jpg",
+          "audit/campus_photo_review/revisions/22/studio/second_floor_cut.jpg",
+          "audit/campus_photo_review/revisions/22/studio/section.jpg",
+          "audit/campus_photo_review/revisions/22/studio/task.jpg",
+          "audit/campus_photo_review/revisions/22/studio/west_entry.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 23,
+      "name": "Brown Laboratory of Chemistry",
+      "owner": "Tobin",
+      "asset": "modular/buildings/brown_laboratory_of_chemistry.blend",
+      "official_cell": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/23/ric/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 352 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "ac570ba12a91dd6b88161d528dda3de0b5e70c27a8d3f7046b1075a9eda277a5",
+      "official_baseline": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/23/ric/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/23/ric/README.md",
+        "report_exists": true,
+        "public_url_count": 2,
+        "public_urls": [
+          "https://www.chem.purdue.edu/ric/in",
+          "https://www.chem.purdue.edu/ric/index.html"
+        ],
+        "local_source_count": 21,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/23/ric/ext_ne.jpg",
+          "audit/campus_photo_review/revisions/23/ric/ext_north_crown_closeup.jpg",
+          "audit/campus_photo_review/revisions/23/ric/ext_north_portico.jpg",
+          "audit/campus_photo_review/revisions/23/ric/ext_roof_ortho.jpg",
+          "audit/campus_photo_review/revisions/23/ric/ext_south_portico.jpg",
+          "audit/campus_photo_review/revisions/23/ric/ext_sw_oblique.jpg",
+          "audit/campus_photo_review/revisions/23/ric/in_directory.jpg",
+          "audit/campus_photo_review/revisions/23/ric/in_int_f1_chem_lab.jpg",
+          "audit/campus_photo_review/revisions/23/ric/in_int_f1_nobel_lobby.jpg",
+          "audit/campus_photo_review/revisions/23/ric/in_int_f1_spine_corridor.jpg",
+          "audit/campus_photo_review/revisions/23/ric/in_int_f2_bridge_office.jpg",
+          "audit/campus_photo_review/revisions/23/ric/in_int_f3_laser_lab.jpg",
+          "audit/campus_photo_review/revisions/23/ric/in_int_f4_bridge_conf.jpg",
+          "audit/campus_photo_review/revisions/23/ric/in_int_f5_research_lab.jpg",
+          "audit/campus_photo_review/revisions/23/ric/in_int_west_stairwell.jpg",
+          "audit/campus_photo_review/revisions/23/ric/in_microscope.jpg",
+          "audit/campus_photo_review/revisions/23/ric/in_optics.jpg",
+          "audit/campus_photo_review/revisions/23/ric/in_shared_instrumentation.jpg",
+          "audit/campus_photo_review/revisions/23/ric/in_workstations.jpg",
+          "audit/campus_photo_review/revisions/23/ric/north_entrance.jpg",
+          "audit/campus_photo_review/revisions/23/ric/section.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 24,
+      "name": "Psychological Sciences Building",
+      "owner": "Rossen",
+      "asset": "modular/buildings/psychological_sciences.blend",
+      "official_cell": "[9.1/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/24/exterior9/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 202 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "80133cad37385544a6176559ed2f0cc6c95fa390e05fc55fde2a3431bb6c20fc",
+      "official_baseline": "[9.1/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/24/exterior9/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/24/exterior9/README.md",
+        "report_exists": true,
+        "public_url_count": 4,
+        "public_urls": [
+          "https://care.purdue.edu/document",
+          "https://education.purdue.edu/re",
+          "https://hh",
+          "https://web.ic"
+        ],
+        "local_source_count": 2,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/24/exterior9/section.jpg",
+          "audit/campus_photo_review/revisions/24/exterior9/views.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 25,
+      "name": "Class Of 1950",
+      "owner": "Tobin",
+      "asset": "modular/buildings/class_of_1950.blend",
+      "official_cell": "[9.3/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/25/ba2e2cb8325e/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 483 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "ba2e2cb8325e21122c8e1f29715aa7a75086a2f53e59d638b629aabb7a42f0af",
+      "official_baseline": "[9.3/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/25/ba2e2cb8325e/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/25/ba2e2cb8325e/README.md",
+        "report_exists": true,
+        "public_url_count": 0,
+        "public_urls": [],
+        "local_source_count": 0,
+        "local_sources": []
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 26,
+      "name": "Lawson Hall",
+      "owner": "Rossen",
+      "asset": "modular/buildings/lawson_hall.blend",
+      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/26/64dee9c336e7/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 174 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "64dee9c336e7b119dc54eedf08992590e597c9d4e25b647c7e60d20dec222342",
+      "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/26/64dee9c336e7/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/26/64dee9c336e7/README.md",
+        "report_exists": true,
+        "public_url_count": 0,
+        "public_urls": [],
+        "local_source_count": 2,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/26/64dee9c336e7/section.jpg",
+          "audit/campus_photo_review/revisions/26/64dee9c336e7/views.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 27,
+      "name": "Grissom Hall",
+      "owner": "Tobin",
+      "asset": "modular/buildings/grissom_hall_01fd0e0.blend",
+      "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/27/learning/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 4 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "2d42854d9728eb1edf9961e6836e29f012090589cc980001d0ef6873a89dfd99",
+      "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/27/learning/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/27/learning/README.md",
+        "report_exists": true,
+        "public_url_count": 3,
+        "public_urls": [
+          "https://engineering.purdue.edu/IE/aboutu",
+          "https://engineering.purdue.edu/IE/image",
+          "https://engineering.purdue.edu/IE/new"
+        ],
+        "local_source_count": 20,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/27/learning/in_int_f1_advising_hightop.jpg",
+          "audit/campus_photo_review/revisions/27/learning/in_int_f1_corridor_alcove.jpg",
+          "audit/campus_photo_review/revisions/27/learning/in_int_f1_gris103_class.jpg",
+          "audit/campus_photo_review/revisions/27/learning/in_int_f1_restroom.jpg",
+          "audit/campus_photo_review/revisions/27/learning/in_int_f1_student_center.jpg",
+          "audit/campus_photo_review/revisions/27/learning/in_int_f1_work_cafe.jpg",
+          "audit/campus_photo_review/revisions/27/learning/in_int_f2_courtyard_team.jpg",
+          "audit/campus_photo_review/revisions/27/learning/in_int_f2_grad_hub.jpg",
+          "audit/campus_photo_review/revisions/27/learning/in_int_f2_gris225_conf.jpg",
+          "audit/campus_photo_review/revisions/27/learning/in_int_f3_faculty_corridor.jpg",
+          "audit/campus_photo_review/revisions/27/learning/in_tompkins.jpg",
+          "audit/campus_photo_review/revisions/27/learning/in_wall_east.jpg",
+          "audit/campus_photo_review/revisions/27/learning/in_wall_west.jpg",
+          "audit/campus_photo_review/revisions/27/learning/matched_east_colonnade.jpg",
+          "audit/campus_photo_review/revisions/27/learning/matched_nw_courtyard.jpg",
+          "audit/campus_photo_review/revisions/27/learning/matched_se_grant_hero.jpg",
+          "audit/campus_photo_review/revisions/27/learning/matched_south_1906.jpg",
+          "audit/campus_photo_review/revisions/27/learning/matched_sw_oblique.jpg",
+          "audit/campus_photo_review/revisions/27/learning/roof.jpg",
+          "audit/campus_photo_review/revisions/27/learning/section.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 28,
+      "name": "Hicks Library",
+      "owner": "Rossen",
+      "asset": "modular/buildings/hicks_library.blend",
+      "official_cell": "[9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/28/6e392804038c/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 60 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "6e392804038c61d6d24a0ba44c7dc7baa0a0a6bf83dcceeb38c6d83e462bf14c",
+      "official_baseline": "[9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/28/6e392804038c/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/28/6e392804038c/README.md",
+        "report_exists": true,
+        "public_url_count": 2,
+        "public_urls": [
+          "https://i0.wp.com/blog",
+          "https://i1.wp.com/blog"
+        ],
+        "local_source_count": 4,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/28/6e392804038c/section.jpg",
+          "audit/campus_photo_review/revisions/28/6e392804038c/views_1.jpg",
+          "audit/campus_photo_review/revisions/28/6e392804038c/views_2.jpg",
+          "audit/campus_photo_review/revisions/28/6e392804038c/views_3.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 29,
+      "name": "Helen B. Schleman Hall",
+      "owner": "Tobin",
+      "asset": "modular/buildings/schleman_hall_schm_ad4b05b.blend",
+      "official_cell": "[9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/29/teaching/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 113 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "ac65b922c1b1b76128eb91427b341b9068f697bbfcdb301c045906ab2ffd81ba",
+      "official_baseline": "[9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/29/teaching/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/29/teaching/README.md",
+        "report_exists": true,
+        "public_url_count": 3,
+        "public_urls": [
+          "https://event",
+          "https://www.purdue.edu/academic",
+          "https://www.purdue.edu/re"
+        ],
+        "local_source_count": 24,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/29/teaching/ext_01_se_oval_hero.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/ext_02_east_portal_detail.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/ext_03_south_end.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/ext_04_west_founders_hero.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/ext_05_sw_arch_detail.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/ext_06_ne_north_oblique.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/in_audience.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/in_hall.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/in_int_01_f1_east_vestibule.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/in_int_02_f1_corridor.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/in_int_03_f1_classroom_112.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/in_int_04_f1_sw_lounge_108.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/in_int_05_west_arched_stairwell.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/in_int_06_f2_odos_207.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/in_int_07_f2_osrr_216.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/in_int_08_f2_sls_library.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/in_int_09_f3_classroom_and_hub.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/in_int_10_f3_corridor_and_hub.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/in_rear.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/in_seminar.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/in_sls.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/planter.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/roof.jpg",
+          "audit/campus_photo_review/revisions/29/teaching/section.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 30,
+      "name": "Math Sciences",
+      "owner": "Rossen",
+      "asset": "modular/buildings/math_sciences.blend",
+      "official_cell": "[9.3/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-30) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 218 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "8e162052be4e88b155f4cf32d7f042b3f8b70c635be08fcfeaddc91643951ac5",
+      "official_baseline": "[9.3/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-30) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/README.md",
+        "report_exists": true,
+        "public_url_count": 10,
+        "public_urls": [
+          "https://birck.re",
+          "https://pb",
+          "https://www.addl.purdue.edu/New",
+          "https://www.ar",
+          "https://www.fortyninedegree",
+          "https://www.hou",
+          "https://www.peppercon",
+          "https://www.purdue.edu/f",
+          "https://www.purdueforlife.org/app/upload",
+          "https://www.wrtv.com/new"
+        ],
+        "local_source_count": 2910,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/1/777e526b3c8c/section.jpg",
+          "audit/campus_photo_review/revisions/1/777e526b3c8c/views.jpg",
+          "audit/campus_photo_review/revisions/1/ab6d6ecfda2b/section.jpg",
+          "audit/campus_photo_review/revisions/1/ab6d6ecfda2b/views_1.jpg",
+          "audit/campus_photo_review/revisions/1/ab6d6ecfda2b/views_2.jpg",
+          "audit/campus_photo_review/revisions/1/ab6d6ecfda2b/views_3.jpg",
+          "audit/campus_photo_review/revisions/10/247ce87bbb7d/section.jpg",
+          "audit/campus_photo_review/revisions/10/247ce87bbb7d/views_1.jpg",
+          "audit/campus_photo_review/revisions/10/247ce87bbb7d/views_2.jpg",
+          "audit/campus_photo_review/revisions/10/247ce87bbb7d/views_3.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/ext_01_sw_fowler_hero.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/ext_02_se_fowler_corner.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/ext_03_nw_west_gable.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/ext_04_ne_salisbury_rear.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/ext_05_south_fowler_elev.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/ext_06_east_salisbury_elev.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/ext_09_narthex_entry_close.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/ext_10_aerial_roof_esri.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_aisle.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_balcony.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_int_01_sanctuary_nave.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_int_02_chancel_tree_close.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_int_03_nave_to_balcony.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_int_04_piano_and_baptism.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_int_05_balcony_organ.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_int_06_narthex_banners.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_int_07_fellowship_hall.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_int_08_kitchenette.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_int_09_pastors_study.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_int_10_ada_restroom.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_rack.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/in_relay.jpg",
+          "audit/campus_photo_review/revisions/100/sanctuary/section.jpg",
+          "audit/campus_photo_review/revisions/101/39de50bdd0aa/section.jpg",
+          "audit/campus_photo_review/revisions/101/39de50bdd0aa/views_1.jpg",
+          "audit/campus_photo_review/revisions/101/39de50bdd0aa/views_2.jpg",
+          "audit/campus_photo_review/revisions/101/39de50bdd0aa/views_3.jpg",
+          "audit/campus_photo_review/revisions/101/39de50bdd0aa/views_4.jpg",
+          "audit/campus_photo_review/revisions/102/0f69d2c98e3e/section.jpg",
+          "audit/campus_photo_review/revisions/102/0f69d2c98e3e/views_1.jpg",
+          "audit/campus_photo_review/revisions/102/0f69d2c98e3e/views_2.jpg",
+          "audit/campus_photo_review/revisions/102/0f69d2c98e3e/views_3.jpg",
+          "audit/campus_photo_review/revisions/102/0f69d2c98e3e/views_4.jpg",
+          "audit/campus_photo_review/revisions/102/0f69d2c98e3e/views_5.jpg",
+          "audit/campus_photo_review/revisions/102/0f69d2c98e3e/views_6.jpg",
+          "audit/campus_photo_review/revisions/102/0f69d2c98e3e/views_7.jpg",
+          "audit/campus_photo_review/revisions/103/716c45fe345b/section.jpg",
+          "audit/campus_photo_review/revisions/103/716c45fe345b/views_1.jpg",
+          "audit/campus_photo_review/revisions/103/716c45fe345b/views_2.jpg",
+          "audit/campus_photo_review/revisions/103/716c45fe345b/views_3.jpg",
+          "audit/campus_photo_review/revisions/103/716c45fe345b/views_4.jpg",
+          "audit/campus_photo_review/revisions/103/716c45fe345b/views_5.jpg",
+          "audit/campus_photo_review/revisions/103/716c45fe345b/views_6.jpg",
+          "audit/campus_photo_review/revisions/104/5953a35ed600/section.jpg",
+          "audit/campus_photo_review/revisions/104/5953a35ed600/views_1.jpg",
+          "audit/campus_photo_review/revisions/104/5953a35ed600/views_2.jpg",
+          "audit/campus_photo_review/revisions/104/5953a35ed600/views_3.jpg",
+          "audit/campus_photo_review/revisions/104/5953a35ed600/views_4.jpg",
+          "audit/campus_photo_review/revisions/104/exterior9/section.jpg",
+          "audit/campus_photo_review/revisions/104/exterior9/views.jpg",
+          "audit/campus_photo_review/revisions/104/return/01_ext_hero_west_russell.jpg",
+          "audit/campus_photo_review/revisions/104/return/02_ext_nw_tower_dormers_gsv.jpg",
+          "audit/campus_photo_review/revisions/104/return/03_ext_sw_tower_1963_gsv.jpg",
+          "audit/campus_photo_review/revisions/104/return/09_ext_closeup_gothic_tower.jpg",
+          "audit/campus_photo_review/revisions/104/return/10_ext_closeup_nw_monument.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_11_int_f1_foyer_flagstone_stair.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_12_int_f1_living_inglenook.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_13_int_f1_billiards_lounge.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_18_int_f2_oriel_study_lounge.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_19_int_f2_chapter_suite_nw.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_addition.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_down.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_flagstone.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_kitchen_cabinetry.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_landing.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_newel.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_rail.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_south_return.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_stair_return.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_study_nook.jpg",
+          "audit/campus_photo_review/revisions/104/return/in_washroom_partitions.jpg",
+          "audit/campus_photo_review/revisions/104/return/section.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/section.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/views_1.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/views_10.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/views_2.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/views_3.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/views_4.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/views_5.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/views_6.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/views_7.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/views_8.jpg",
+          "audit/campus_photo_review/revisions/105/791626273c04/views_9.jpg",
+          "audit/campus_photo_review/revisions/106/df41375d97e6/section.jpg",
+          "audit/campus_photo_review/revisions/106/df41375d97e6/views_1.jpg",
+          "audit/campus_photo_review/revisions/106/df41375d97e6/views_2.jpg",
+          "audit/campus_photo_review/revisions/106/df41375d97e6/views_3.jpg",
+          "audit/campus_photo_review/revisions/106/df41375d97e6/views_4.jpg",
+          "audit/campus_photo_review/revisions/107/07b3a4667290/section.jpg",
+          "audit/campus_photo_review/revisions/107/07b3a4667290/views_1.jpg",
+          "audit/campus_photo_review/revisions/107/07b3a4667290/views_2.jpg",
+          "audit/campus_photo_review/revisions/107/07b3a4667290/views_3.jpg",
+          "audit/campus_photo_review/revisions/107/07b3a4667290/views_4.jpg",
+          "audit/campus_photo_review/revisions/107/dining/ext_01_east_front_match.jpg",
+          "audit/campus_photo_review/revisions/107/dining/ext_02_east_portico_close.jpg",
+          "audit/campus_photo_review/revisions/107/dining/ext_03_ne_corner_match.jpg",
+          "audit/campus_photo_review/revisions/107/dining/ext_11_north_detail_probe.jpg",
+          "audit/campus_photo_review/revisions/107/dining/ext_12_west_balconies_probe.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_chair.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_dinner.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_int_01_f1_grand_foyer.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_int_02_f1_formal_parlor.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_int_03_f1_dining_hall.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_int_04_f1_commercial_kitchen.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_int_05_f2_study_lounge.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_int_06_f2_community_bath.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_int_07_f2_chapter_suite.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_int_08_f3_cold_air_dorm.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_int_09_f3_stair_landing.jpg",
+          "audit/campus_photo_review/revisions/107/dining/in_setting.jpg",
+          "audit/campus_photo_review/revisions/107/dining/roof.jpg",
+          "audit/campus_photo_review/revisions/107/dining/section.jpg",
+          "audit/campus_photo_review/revisions/107/dining/southwest.jpg",
+          "audit/campus_photo_review/revisions/108/2b7ea1bad604/section.jpg",
+          "audit/campus_photo_review/revisions/108/2b7ea1bad604/views_1.jpg",
+          "audit/campus_photo_review/revisions/108/2b7ea1bad604/views_2.jpg",
+          "audit/campus_photo_review/revisions/108/2b7ea1bad604/views_3.jpg",
+          "audit/campus_photo_review/revisions/108/2b7ea1bad604/views_4.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/east_front.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/ext_02_se_university_oblique.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/ext_03_ne_stadium_university.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/ext_09_high_se_aerial.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/ext_10_portico_closeup.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_board.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_crest.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_gallery.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_int_01_f1_marble_foyer_stair.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_int_02_f1_brotherhood_great_room.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_int_03_f1_chapter_library.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_int_04_f1_chapter_dining_hall.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_int_05_f1_commercial_kitchen.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_int_06_f1_ada_restroom.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_int_07_f2_billiards_rec_lounge.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_int_08_f2_chapter_corridor.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_int_09_f2_brother_suite.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_rec.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/in_screen.jpg",
+          "audit/campus_photo_review/revisions/108/foyer/section.jpg",
+          "audit/campus_photo_review/revisions/109/668e8fb8ef78/section.jpg",
+          "audit/campus_photo_review/revisions/109/668e8fb8ef78/views_1.jpg",
+          "audit/campus_photo_review/revisions/109/668e8fb8ef78/views_2.jpg",
+          "audit/campus_photo_review/revisions/109/668e8fb8ef78/views_3.jpg",
+          "audit/campus_photo_review/revisions/109/668e8fb8ef78/views_4.jpg",
+          "audit/campus_photo_review/revisions/109/668e8fb8ef78/views_5.jpg",
+          "audit/campus_photo_review/revisions/11/19e5b5029ffb/section.jpg",
+          "audit/campus_photo_review/revisions/11/19e5b5029ffb/views.jpg",
+          "audit/campus_photo_review/revisions/11/765eb9b7684d/section.jpg",
+          "audit/campus_photo_review/revisions/11/765eb9b7684d/views_1.jpg",
+          "audit/campus_photo_review/revisions/11/765eb9b7684d/views_2.jpg",
+          "audit/campus_photo_review/revisions/11/765eb9b7684d/views_3.jpg",
+          "audit/campus_photo_review/revisions/110/def68494bbc0/section.jpg",
+          "audit/campus_photo_review/revisions/110/def68494bbc0/views_1.jpg",
+          "audit/campus_photo_review/revisions/110/def68494bbc0/views_2.jpg",
+          "audit/campus_photo_review/revisions/110/def68494bbc0/views_3.jpg",
+          "audit/campus_photo_review/revisions/110/def68494bbc0/views_4.jpg",
+          "audit/campus_photo_review/revisions/110/def68494bbc0/views_5.jpg",
+          "audit/campus_photo_review/revisions/110/def68494bbc0/views_6.jpg",
+          "audit/campus_photo_review/revisions/110/def68494bbc0/views_7.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/ext_01_south_courtyard_hero.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/ext_02_se_harrison_univ.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/ext_03_east_university_st.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/ext_04_ne_clinic_univ.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/ext_05_north_clinic_main.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/ext_06_nw_clinic_garage.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/ext_07_sw_playground_block.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/ext_08_south_atrium_close.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/ext_10_se_monument_shrubs.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/ext_11_east_entry_doors.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_cardio.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_ergometer.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_free_weights.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_int_01_central_atrium_hero.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_int_02_atrium_stair_bridges.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_int_03_audiology_sound_booths.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_int_04_pediatric_speech_clinic.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_int_05_ismail_fitness_nursing.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_int_06_tiled_ada_restroom.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_int_07_2f_courtyard_lounge.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_int_08_2f_seminar_classroom.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_int_09_3f_iusm_simulation.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_int_10_switchback_stairwell.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_probe_01_atrium_l2_balcony.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_probe_02_1f_nursing_exams.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_probe_04_2f_west_slhs_labs.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/in_row.jpg",
+          "audit/campus_photo_review/revisions/111/clinic/section.jpg",
+          "audit/campus_photo_review/revisions/111/ismail/ext_01_south_courtyard_hero.jpg",
+          "audit/campus_photo_review/revisions/111/ismail/ext_02_se_harrison_univ.jpg",
+          "audit/campus_photo_review/revisions/111/ismail/ext_03_east_university_st.jpg",
+          "audit/campus_photo_review/revisions/111/ismail/ext_04_ne_clinic_univ.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 31,
+      "name": "Physics Building",
+      "owner": "Tobin",
+      "asset": "modular/buildings/physics_building_phys_3bf42f3.blend",
+      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/31/80f7301ec7c8/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 555 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "80f7301ec7c8c91bced31922f91ef05cd9734bd7c064179eae2c078459c55506",
+      "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/31/80f7301ec7c8/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/31/80f7301ec7c8/README.md",
+        "report_exists": true,
+        "public_url_count": 1,
+        "public_urls": [
+          "https://www.phy"
+        ],
+        "local_source_count": 4,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/31/80f7301ec7c8/section.jpg",
+          "audit/campus_photo_review/revisions/31/80f7301ec7c8/views_1.jpg",
+          "audit/campus_photo_review/revisions/31/80f7301ec7c8/views_2.jpg",
+          "audit/campus_photo_review/revisions/31/80f7301ec7c8/views_3.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 32,
+      "name": "Union Club Hotel",
+      "owner": "Rossen",
+      "asset": "modular/buildings/massing_union_club_hotel_0d22460.blend",
+      "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/32/5e1cfbc254d8/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 217 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "5e1cfbc254d8083978f5bd14e4fef27d4d882cb2bb3459d29829ab8aef7d0549",
+      "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/32/5e1cfbc254d8/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/32/5e1cfbc254d8/README.md",
+        "report_exists": true,
+        "public_url_count": 0,
+        "public_urls": [],
+        "local_source_count": 2,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/32/5e1cfbc254d8/section.jpg",
+          "audit/campus_photo_review/revisions/32/5e1cfbc254d8/views.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 33,
+      "name": "Hampton Hall of Civil Engineering (HAMP)",
+      "owner": "Tobin",
+      "asset": "modular/buildings/hampton_hall_of_civil_engineering_hamp_9715f0e.blend",
+      "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/33/7905e7a54f39/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 271 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "7905e7a54f398457fb620f6898cadbc7bfff0ee5214950c5c273e567c21c37c3",
+      "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/33/7905e7a54f39/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/33/7905e7a54f39/README.md",
+        "report_exists": true,
+        "public_url_count": 1,
+        "public_urls": [
+          "https://engineering.purdue.edu/CCE/Media/Impact/2019-Spring/new-renovation"
+        ],
+        "local_source_count": 4,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/33/7905e7a54f39/section.jpg",
+          "audit/campus_photo_review/revisions/33/7905e7a54f39/views_1.jpg",
+          "audit/campus_photo_review/revisions/33/7905e7a54f39/views_2.jpg",
+          "audit/campus_photo_review/revisions/33/7905e7a54f39/views_3.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 34,
+      "name": "Peirce Hall",
+      "owner": "Rossen",
+      "asset": "modular/buildings/peirce_hall.blend",
+      "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/34/lounge/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 51 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "1763d8579a1e7826917a2b6a64aec2bc5ee51cfe6d543ee293e49a63b98bcfa9",
+      "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/34/lounge/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/34/lounge/README.md",
+        "report_exists": true,
+        "public_url_count": 1,
+        "public_urls": [
+          "https://www.ba"
+        ],
+        "local_source_count": 14,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/34/lounge/classroom_277.jpg",
+          "audit/campus_photo_review/revisions/34/lounge/east_exit.jpg",
+          "audit/campus_photo_review/revisions/34/lounge/first_floor.jpg",
+          "audit/campus_photo_review/revisions/34/lounge/lounge.jpg",
+          "audit/campus_photo_review/revisions/34/lounge/lounge_south.jpg",
+          "audit/campus_photo_review/revisions/34/lounge/northeast.jpg",
+          "audit/campus_photo_review/revisions/34/lounge/roof.jpg",
+          "audit/campus_photo_review/revisions/34/lounge/second_floor.jpg",
+          "audit/campus_photo_review/revisions/34/lounge/section.jpg",
+          "audit/campus_photo_review/revisions/34/lounge/south.jpg",
+          "audit/campus_photo_review/revisions/34/lounge/stair.jpg",
+          "audit/campus_photo_review/revisions/34/lounge/third_floor.jpg",
+          "audit/campus_photo_review/revisions/34/lounge/waiting_171.jpg",
+          "audit/campus_photo_review/revisions/34/lounge/west.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 35,
+      "name": "Wang Hall",
+      "owner": "Tobin",
+      "asset": "modular/buildings/wang_hall_wang_0dac5ab.blend",
+      "official_cell": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/35/2f972661e09f/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 339 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "2f972661e09f1baaf5cd0546154aef977e7cca36414f9ae640424f1e8a9c9cc0",
+      "official_baseline": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/35/2f972661e09f/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/35/2f972661e09f/README.md",
+        "report_exists": true,
+        "public_url_count": 0,
+        "public_urls": [],
+        "local_source_count": 5,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/35/2f972661e09f/section.jpg",
+          "audit/campus_photo_review/revisions/35/2f972661e09f/views_1.jpg",
+          "audit/campus_photo_review/revisions/35/2f972661e09f/views_2.jpg",
+          "audit/campus_photo_review/revisions/35/2f972661e09f/views_3.jpg",
+          "audit/campus_photo_review/revisions/35/2f972661e09f/views_4.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 36,
+      "name": "Matthews Hall (MTHW)",
+      "owner": "Rossen",
+      "asset": "modular/buildings/massing_matthews_hall_mthw_9326885.blend",
+      "official_cell": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/36/center/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 357 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "2f294bec3fbb1f2cbc899fc73ad38cbfd33645b6f1057c1364dd54eb73e999c0",
+      "official_baseline": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/36/center/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/36/center/README.md",
+        "report_exists": true,
+        "public_url_count": 5,
+        "public_urls": [
+          "https://hh",
+          "https://purdue.ilab.agilent.com/",
+          "https://www.cla.purdue.edu/academic/hi",
+          "https://www.purdue.edu/operation",
+          "https://www.purdue.edu/pro"
+        ],
+        "local_source_count": 20,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/36/center/auditorium.jpg",
+          "audit/campus_photo_review/revisions/36/center/auditorium_reverse.jpg",
+          "audit/campus_photo_review/revisions/36/center/camera.jpg",
+          "audit/campus_photo_review/revisions/36/center/computer_301.jpg",
+          "audit/campus_photo_review/revisions/36/center/console.jpg",
+          "audit/campus_photo_review/revisions/36/center/east_portal.jpg",
+          "audit/campus_photo_review/revisions/36/center/floor_2.jpg",
+          "audit/campus_photo_review/revisions/36/center/floor_3.jpg",
+          "audit/campus_photo_review/revisions/36/center/instructor.jpg",
+          "audit/campus_photo_review/revisions/36/center/northeast.jpg",
+          "audit/campus_photo_review/revisions/36/center/portrait.jpg",
+          "audit/campus_photo_review/revisions/36/center/roof.jpg",
+          "audit/campus_photo_review/revisions/36/center/section.jpg",
+          "audit/campus_photo_review/revisions/36/center/selling.jpg",
+          "audit/campus_photo_review/revisions/36/center/south_east.jpg",
+          "audit/campus_photo_review/revisions/36/center/south_portico.jpg",
+          "audit/campus_photo_review/revisions/36/center/southwest.jpg",
+          "audit/campus_photo_review/revisions/36/center/stair.jpg",
+          "audit/campus_photo_review/revisions/36/center/tablet.jpg",
+          "audit/campus_photo_review/revisions/36/center/vestibule.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 37,
+      "name": "Heine Pharmacy",
+      "owner": "Tobin",
+      "asset": "modular/buildings/heine_pharmacy.blend",
+      "official_cell": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/37/hall/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 420 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "d44756531a6712ba9dc22b125c9db5f3fbdeec8dcca30d5fab85bedf9e04f36d",
+      "official_baseline": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/37/hall/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/37/hall/README.md",
+        "report_exists": true,
+        "public_url_count": 1,
+        "public_urls": [
+          "https://de"
+        ],
+        "local_source_count": 17,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/37/hall/ext_entry.jpg",
+          "audit/campus_photo_review/revisions/37/hall/ext_ne_facade.jpg",
+          "audit/campus_photo_review/revisions/37/hall/ext_roof_full.jpg",
+          "audit/campus_photo_review/revisions/37/hall/ext_se_mall.jpg",
+          "audit/campus_photo_review/revisions/37/hall/ext_sw_auditorium.jpg",
+          "audit/campus_photo_review/revisions/37/hall/ext_west_wing.jpg",
+          "audit/campus_photo_review/revisions/37/hall/probe_01_commons_atrium.jpg",
+          "audit/campus_photo_review/revisions/37/hall/probe_02_commons_branding.jpg",
+          "audit/campus_photo_review/revisions/37/hall/probe_02_commons_front.jpg",
+          "audit/campus_photo_review/revisions/37/hall/probe_03_f2_classroom.jpg",
+          "audit/campus_photo_review/revisions/37/hall/probe_04_f1_lobby.jpg",
+          "audit/campus_photo_review/revisions/37/hall/probe_05_f1_pharmacy_118.jpg",
+          "audit/campus_photo_review/revisions/37/hall/probe_06_f1_auditorium_172.jpg",
+          "audit/campus_photo_review/revisions/37/hall/probe_07_f1_lecture_164.jpg",
+          "audit/campus_photo_review/revisions/37/hall/probe_08_f4_chem_lab.jpg",
+          "audit/campus_photo_review/revisions/37/hall/probe_09_stairwell_1s03.jpg",
+          "audit/campus_photo_review/revisions/37/hall/section.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 38,
+      "name": "Agricultural Administration Building",
+      "owner": "Rossen",
+      "asset": "modular/buildings/agricultural_administration_building.blend",
+      "official_cell": "[9.3/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/38/hageman/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 155 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "cc16a76beac5a47f4d0688fc250be5e372aae78f2e8cf520b88e3d52a162e697",
+      "official_baseline": "[9.3/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/38/hageman/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/38/hageman/README.md",
+        "report_exists": true,
+        "public_url_count": 3,
+        "public_urls": [
+          "https://ag.purdue.edu/department/agry/",
+          "https://ag.purdue.edu/department/oap/",
+          "https://ag.purdue.edu/department/oap/_media/agad-building_"
+        ],
+        "local_source_count": 24,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/38/hageman/01_north_hero.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/03_north_portal.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/04_east_AGAD3.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/05_south_courtyard.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/06_west_terrace.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/approach.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/in_08_formal_vestibule.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/in_08a_formal_gallery.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/in_09_arched_conference_room.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/in_10_hageman_center.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/in_12_dean_suite.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/in_advising.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/in_center_stair.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/in_crossing.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/in_dean_counter.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/in_east_stair.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/in_gallery.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/in_hovde.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/in_meeting.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/in_portrait.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/in_reception.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/in_transom.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/roof.jpg",
+          "audit/campus_photo_review/revisions/38/hageman/section.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 39,
+      "name": "University Lutheran Church",
+      "owner": "Tobin",
+      "asset": "modular/buildings/university_lutheran_church_20903f1.blend",
+      "official_cell": "[9.2/10 ext · 9.4/10 int](audit/campus_photo_review/revisions/39/1d20bba4e6b9/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 5 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "1d20bba4e6b9932a30b6e62ca26cb4296e27e3c23fa8c72b9bcf3a758191f19b",
+      "official_baseline": "[9.2/10 ext · 9.4/10 int](audit/campus_photo_review/revisions/39/1d20bba4e6b9/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/39/1d20bba4e6b9/README.md",
+        "report_exists": true,
+        "public_url_count": 0,
+        "public_urls": [],
+        "local_source_count": 5,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/39/1d20bba4e6b9/section.jpg",
+          "audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_1.jpg",
+          "audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_2.jpg",
+          "audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_3.jpg",
+          "audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_4.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 40,
+      "name": "Yue-Kong Pao Hall",
+      "owner": "Rossen",
+      "asset": "modular/buildings/massing_yue_kong_pao_hall_a3cb766.blend",
+      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/40/bc97ebbaa8c7/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 426 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "bc97ebbaa8c7953bcfa9e58b2d05e964c56bb47d503069db741a6e0864a30b40",
+      "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/40/bc97ebbaa8c7/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/40/bc97ebbaa8c7/README.md",
+        "report_exists": true,
+        "public_url_count": 0,
+        "public_urls": [],
+        "local_source_count": 2,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/40/bc97ebbaa8c7/section.jpg",
+          "audit/campus_photo_review/revisions/40/bc97ebbaa8c7/views.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 41,
+      "name": "Marriott Hall",
+      "owner": "Tobin",
+      "asset": "modular/buildings/marriot_hall_7cd3eb5.blend",
+      "official_cell": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/41/coffee/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 44 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "8f5609bb30cf75ec4f6cf40a112d08e405552ef9f09ccb48c3d720a5467bcd76",
+      "official_baseline": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/41/coffee/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/41/coffee/README.md",
+        "report_exists": true,
+        "public_url_count": 2,
+        "public_urls": [
+          "https://archive",
+          "https://www.c"
+        ],
+        "local_source_count": 21,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/41/coffee/case.jpg",
+          "audit/campus_photo_review/revisions/41/coffee/doors.jpg",
+          "audit/campus_photo_review/revisions/41/coffee/doors_open.jpg",
+          "audit/campus_photo_review/revisions/41/coffee/ext_ne_north_dock.jpg",
+          "audit/campus_photo_review/revisions/41/coffee/ext_roof_aerial.jpg",
+          "audit/campus_photo_review/revisions/41/coffee/ext_se_entry_closeup.jpg",
+          "audit/campus_photo_review/revisions/41/coffee/ext_se_oblique.jpg",
+          "audit/campus_photo_review/revisions/41/coffee/ext_west_jpr.jpg",
+          "audit/campus_photo_review/revisions/41/coffee/pier.jpg",
+          "audit/campus_photo_review/revisions/41/coffee/prep.jpg",
+          "audit/campus_photo_review/revisions/41/coffee/probe_01_atrium_i10.jpg",
+          "audit/campus_photo_review/revisions/41/coffee/probe_02_bistro_i4.jpg",
+          "audit/campus_photo_review/revisions/41/coffee/probe_03_lavazza_i9.jpg",
+          "audit/campus_photo_review/revisions/41/coffee/probe_04_jpr_i7.jpg",
+          "audit/campus_photo_review/revisions/41/coffee/probe_05_demo_aud_i5.jpg",
+          "audit/campus_photo_review/revisions/41/coffee/probe_06_f2_conf_i6.jpg",
+          "audit/campus_photo_review/revisions/41/coffee/probe_07_kitchen.jpg",
+          "audit/campus_photo_review/revisions/41/coffee/probe_08_f2_commons.jpg",
+          "audit/campus_photo_review/revisions/41/coffee/section.jpg",
+          "audit/campus_photo_review/revisions/41/coffee/serving.jpg",
+          "audit/campus_photo_review/revisions/41/coffee/stair.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 42,
+      "name": "Purdue Graduate Student Center",
+      "owner": "Rossen",
+      "asset": "modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend",
+      "official_cell": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/42/study/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 53 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "d139d58b5c55f44e71a083b48cd4c58227093a31679cc427d356616969fedbf2",
+      "official_baseline": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/42/study/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/42/study/README.md",
+        "report_exists": true,
+        "public_url_count": 1,
+        "public_urls": [
+          "https://www.purdue.edu/academic"
+        ],
+        "local_source_count": 24,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/42/study/approach.jpg",
+          "audit/campus_photo_review/revisions/42/study/arcade.jpg",
+          "audit/campus_photo_review/revisions/42/study/entrance_front.jpg",
+          "audit/campus_photo_review/revisions/42/study/front.jpg",
+          "audit/campus_photo_review/revisions/42/study/front_ref02.jpg",
+          "audit/campus_photo_review/revisions/42/study/in_basement_door.jpg",
+          "audit/campus_photo_review/revisions/42/study/in_basement_mural.jpg",
+          "audit/campus_photo_review/revisions/42/study/in_boardroom.jpg",
+          "audit/campus_photo_review/revisions/42/study/in_chair.jpg",
+          "audit/campus_photo_review/revisions/42/study/in_conference.jpg",
+          "audit/campus_photo_review/revisions/42/study/in_conference_reverse.jpg",
+          "audit/campus_photo_review/revisions/42/study/in_kitchen.jpg",
+          "audit/campus_photo_review/revisions/42/study/in_kitchen_service.jpg",
+          "audit/campus_photo_review/revisions/42/study/in_kitchen_vending.jpg",
+          "audit/campus_photo_review/revisions/42/study/in_lounge.jpg",
+          "audit/campus_photo_review/revisions/42/study/in_lounge_prints.jpg",
+          "audit/campus_photo_review/revisions/42/study/in_meeting_112.jpg",
+          "audit/campus_photo_review/revisions/42/study/in_reception.jpg",
+          "audit/campus_photo_review/revisions/42/study/in_stair.jpg",
+          "audit/campus_photo_review/revisions/42/study/in_study_area.jpg",
+          "audit/campus_photo_review/revisions/42/study/in_study_exit.jpg",
+          "audit/campus_photo_review/revisions/42/study/reverse.jpg",
+          "audit/campus_photo_review/revisions/42/study/roof.jpg",
+          "audit/campus_photo_review/revisions/42/study/section.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 43,
+      "name": "Student Health Center (PUSH)",
+      "owner": "Tobin",
+      "asset": "modular/buildings/student_health_center_push_1200c3b.blend",
+      "official_cell": "[9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/43/lobby/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 21 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "9cfc91b9d29a3ac83fdad86b6528e5b0f36365b754819faadcd287897a188542",
+      "official_baseline": "[9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/43/lobby/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/43/lobby/README.md",
+        "report_exists": true,
+        "public_url_count": 3,
+        "public_urls": [
+          "https://bloximage",
+          "https://www.purdue.edu/pu",
+          "https://www.purdue.edu/rx/"
+        ],
+        "local_source_count": 25,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/43/lobby/aerial.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/entrance.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/ext_ne_entrance_plaza.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/ext_nw_end_oblique.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/ext_sw_ramp_se_wing.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/ext_sw_tower_facade.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/in_caps_checkin.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/in_caps_desk.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/in_caps_entrance.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/in_exam_counter.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/in_int_f1_exam_room.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/in_int_f1_spine_corridor.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/in_int_f2_caps_lounge.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/in_int_f3_boardroom.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/in_int_nw_glassblock_stairwell.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/in_int_se_labcorp.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/in_int_se_main_lobby.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/in_int_se_radiology_xray.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/in_lab_approach.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/in_lab_reception.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/in_main_checkin.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/in_waiting_seats.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/in_welcome.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/plaza.jpg",
+          "audit/campus_photo_review/revisions/43/lobby/section.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 44,
+      "name": "Ralph & Bettye Bailey Hall (BALY)",
+      "owner": "Rossen",
+      "asset": "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend",
+      "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/44/reception/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 28 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "2276b8842df23c5f796db69009a4add173c4d7b8c872d18fc7b1cc959ce7b226",
+      "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/44/reception/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/44/reception/README.md",
+        "report_exists": true,
+        "public_url_count": 1,
+        "public_urls": [
+          "https://archive"
+        ],
+        "local_source_count": 18,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/44/reception/01_northwest_hero.jpg",
+          "audit/campus_photo_review/revisions/44/reception/02_west_entrance.jpg",
+          "audit/campus_photo_review/revisions/44/reception/03_north_curtainwall.jpg",
+          "audit/campus_photo_review/revisions/44/reception/04_south_canopy.jpg",
+          "audit/campus_photo_review/revisions/44/reception/05_east_high_bay.jpg",
+          "audit/campus_photo_review/revisions/44/reception/in_07_deufel_lobby.jpg",
+          "audit/campus_photo_review/revisions/44/reception/in_07a_reception_desk.jpg",
+          "audit/campus_photo_review/revisions/44/reception/in_08_hazleton_stair.jpg",
+          "audit/campus_photo_review/revisions/44/reception/in_09_smith_rehearsal.jpg",
+          "audit/campus_photo_review/revisions/44/reception/in_10_rohrman_rehearsal.jpg",
+          "audit/campus_photo_review/revisions/44/reception/in_11_luhman_handbells.jpg",
+          "audit/campus_photo_review/revisions/44/reception/in_12_stewart_lounge.jpg",
+          "audit/campus_photo_review/revisions/44/reception/in_13_history_gallery.jpg",
+          "audit/campus_photo_review/revisions/44/reception/in_lounge_cafe.jpg",
+          "audit/campus_photo_review/revisions/44/reception/in_reception_front.jpg",
+          "audit/campus_photo_review/revisions/44/reception/in_upper_hall.jpg",
+          "audit/campus_photo_review/revisions/44/reception/roof_overview.jpg",
+          "audit/campus_photo_review/revisions/44/reception/section.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 45,
+      "name": "Krannert Building",
+      "owner": "Tobin",
+      "asset": "modular/buildings/krannert_building.blend",
+      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/45/57539a671a14/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 206 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "57539a671a1423b3d47e4e3d880e823987223b52be2785c83ed50ca43b838f54",
+      "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/45/57539a671a14/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/45/57539a671a14/README.md",
+        "report_exists": true,
+        "public_url_count": 1,
+        "public_urls": [
+          "https://cdn."
+        ],
+        "local_source_count": 2,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/45/57539a671a14/section.jpg",
+          "audit/campus_photo_review/revisions/45/57539a671a14/views.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 46,
+      "name": "Triangle",
+      "owner": "Rossen",
+      "asset": "modular/buildings/massing_triangle_fraternity_8477ad9.blend",
+      "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/46/lounge/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 7 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "331676ee470d0300d231d9a2dfb2f0779005a55534047be94801b86dd2a66d62",
+      "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/46/lounge/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/46/lounge/README.md",
+        "report_exists": true,
+        "public_url_count": 1,
+        "public_urls": [
+          "https://www.purduetriangle.com/about"
+        ],
+        "local_source_count": 18,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/46/lounge/art.jpg",
+          "audit/campus_photo_review/revisions/46/lounge/bedroom.jpg",
+          "audit/campus_photo_review/revisions/46/lounge/courtyard.jpg",
+          "audit/campus_photo_review/revisions/46/lounge/dining.jpg",
+          "audit/campus_photo_review/revisions/46/lounge/east.jpg",
+          "audit/campus_photo_review/revisions/46/lounge/floor_1.jpg",
+          "audit/campus_photo_review/revisions/46/lounge/floor_2.jpg",
+          "audit/campus_photo_review/revisions/46/lounge/floor_3.jpg",
+          "audit/campus_photo_review/revisions/46/lounge/foyer.jpg",
+          "audit/campus_photo_review/revisions/46/lounge/hearth.jpg",
+          "audit/campus_photo_review/revisions/46/lounge/lounge.jpg",
+          "audit/campus_photo_review/revisions/46/lounge/lounge_courtyard.jpg",
+          "audit/campus_photo_review/revisions/46/lounge/north.jpg",
+          "audit/campus_photo_review/revisions/46/lounge/piano.jpg",
+          "audit/campus_photo_review/revisions/46/lounge/roof.jpg",
+          "audit/campus_photo_review/revisions/46/lounge/seating.jpg",
+          "audit/campus_photo_review/revisions/46/lounge/section.jpg",
+          "audit/campus_photo_review/revisions/46/lounge/west.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 47,
+      "name": "St. Thomas Aquinas Center",
+      "owner": "Tobin",
+      "asset": "modular/buildings/st_thomas_aquinas_5535390.blend",
+      "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/47/nave/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 104 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "751e8578e16f4661084cd1eb8c8cf9e262583b24a38fece443b4d09749f64d9a",
+      "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/47/nave/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/47/nave/README.md",
+        "report_exists": true,
+        "public_url_count": 3,
+        "public_urls": [
+          "https://boilercatholic",
+          "https://image",
+          "https://www.heathercorbinphotography.com/photographer-in-lafayette-indiana/a-faith-filled-purdue-wedding-carrie-and-paul"
+        ],
+        "local_source_count": 24,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/47/nave/east_wall.jpg",
+          "audit/campus_photo_review/revisions/47/nave/entry_steps.jpg",
+          "audit/campus_photo_review/revisions/47/nave/ext_01_north_homeofpurdue.jpg",
+          "audit/campus_photo_review/revisions/47/nave/ext_02_north_wbaa_closeup.jpg",
+          "audit/campus_photo_review/revisions/47/nave/ext_03_nw_pinola_corner.jpg",
+          "audit/campus_photo_review/revisions/47/nave/ext_05_south_wing.jpg",
+          "audit/campus_photo_review/revisions/47/nave/ext_06_roof_aerial.jpg",
+          "audit/campus_photo_review/revisions/47/nave/in_approach.jpg",
+          "audit/campus_photo_review/revisions/47/nave/in_int_01_sanctuary_east_altar.jpg",
+          "audit/campus_photo_review/revisions/47/nave/in_int_02_nave_from_altar.jpg",
+          "audit/campus_photo_review/revisions/47/nave/in_int_03_west_nave_organ.jpg",
+          "audit/campus_photo_review/revisions/47/nave/in_int_04_baptistry_chapel.jpg",
+          "audit/campus_photo_review/revisions/47/nave/in_int_05_north_gather_space.jpg",
+          "audit/campus_photo_review/revisions/47/nave/in_int_06_newman_hall.jpg",
+          "audit/campus_photo_review/revisions/47/nave/in_int_07_library_study.jpg",
+          "audit/campus_photo_review/revisions/47/nave/in_int_08_l1_restroom.jpg",
+          "audit/campus_photo_review/revisions/47/nave/in_int_09_l2_classroom.jpg",
+          "audit/campus_photo_review/revisions/47/nave/in_manuals.jpg",
+          "audit/campus_photo_review/revisions/47/nave/in_pew_detail.jpg",
+          "audit/campus_photo_review/revisions/47/nave/in_screen.jpg",
+          "audit/campus_photo_review/revisions/47/nave/in_transept.jpg",
+          "audit/campus_photo_review/revisions/47/nave/in_west_bays.jpg",
+          "audit/campus_photo_review/revisions/47/nave/section.jpg",
+          "audit/campus_photo_review/revisions/47/nave/west_panes.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 48,
+      "name": "Native American Educational and Cultural Center",
+      "owner": "Rossen",
+      "asset": "modular/buildings/native_american_educational_and_cultural_center_nacc.blend",
+      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/48/7bf314e1d359/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 23 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "7bf314e1d359b0796682d29f6ad089c5bcba62ae998e19af9bec685e086bfd4f",
+      "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/48/7bf314e1d359/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/48/7bf314e1d359/README.md",
+        "report_exists": true,
+        "public_url_count": 1,
+        "public_urls": [
+          "https://www.youtube.com/watch?v=DDTBffO3YEo"
+        ],
+        "local_source_count": 6,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/48/7bf314e1d359/section.jpg",
+          "audit/campus_photo_review/revisions/48/7bf314e1d359/views_1.jpg",
+          "audit/campus_photo_review/revisions/48/7bf314e1d359/views_2.jpg",
+          "audit/campus_photo_review/revisions/48/7bf314e1d359/views_3.jpg",
+          "audit/campus_photo_review/revisions/48/7bf314e1d359/views_4.jpg",
+          "audit/campus_photo_review/revisions/48/7bf314e1d359/views_5.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 49,
+      "name": "Pi Kappa Phi (Omega)",
+      "owner": "Tobin",
+      "asset": "modular/buildings/pi_kappa_phi_50e4645.blend",
+      "official_cell": "[9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/49/lounge/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 72 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "977670a82e7082f1b7c1e79089109373b502cd4326b2d770b74e000f4e1ae867",
+      "official_baseline": "[9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/49/lounge/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/49/lounge/README.md",
+        "report_exists": true,
+        "public_url_count": 2,
+        "public_urls": [
+          "https://purduepikapp",
+          "https://web.ic"
+        ],
+        "local_source_count": 20,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/49/lounge/int_L1_chapter_great_room.jpg",
+          "audit/campus_photo_review/revisions/49/lounge/int_L1_commercial_kitchen.jpg",
+          "audit/campus_photo_review/revisions/49/lounge/int_L1_dining_room.jpg",
+          "audit/campus_photo_review/revisions/49/lounge/int_L1_foyer_stair.jpg",
+          "audit/campus_photo_review/revisions/49/lounge/int_L1_rec_game_room.jpg",
+          "audit/campus_photo_review/revisions/49/lounge/int_L1_study_library.jpg",
+          "audit/campus_photo_review/revisions/49/lounge/int_L2_dorm_suite.jpg",
+          "audit/campus_photo_review/revisions/49/lounge/int_L2_gang_bathroom.jpg",
+          "audit/campus_photo_review/revisions/49/lounge/int_L3_commons.jpg",
+          "audit/campus_photo_review/revisions/49/lounge/int_archive.jpg",
+          "audit/campus_photo_review/revisions/49/lounge/int_descent.jpg",
+          "audit/campus_photo_review/revisions/49/lounge/int_dining.jpg",
+          "audit/campus_photo_review/revisions/49/lounge/int_landing.jpg",
+          "audit/campus_photo_review/revisions/49/lounge/int_tables.jpg",
+          "audit/campus_photo_review/revisions/49/lounge/matched_east_rear.jpg",
+          "audit/campus_photo_review/revisions/49/lounge/matched_roof_aerial_a1.jpg",
+          "audit/campus_photo_review/revisions/49/lounge/matched_sw_oblique_v4.jpg",
+          "audit/campus_photo_review/revisions/49/lounge/matched_west_front_v2.jpg",
+          "audit/campus_photo_review/revisions/49/lounge/matched_west_low_v1.jpg",
+          "audit/campus_photo_review/revisions/49/lounge/section.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    },
+    {
+      "rank": 50,
+      "name": "Johnson Hall of Nursing (JNSN)",
+      "owner": "Rossen",
+      "asset": "modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend",
+      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/50/9b2278d4687e/README.md) · official",
+      "strict_cell": "—",
+      "game_cell": "Partial · 38 tested",
+      "reviewed_at": "2026-12-17",
+      "model_exists": true,
+      "asset_sha256": "9b2278d4687efebab3ff0bc728eb2aeeba8d37e9eee85f4f9c1829db0b5ac947",
+      "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/50/9b2278d4687e/README.md) · official",
+      "evidence": {
+        "report": "audit/campus_photo_review/revisions/50/9b2278d4687e/README.md",
+        "report_exists": true,
+        "public_url_count": 1,
+        "public_urls": [
+          "https://www.purdue.edu/hh"
+        ],
+        "local_source_count": 4,
+        "local_sources": [
+          "audit/campus_photo_review/revisions/50/9b2278d4687e/section.jpg",
+          "audit/campus_photo_review/revisions/50/9b2278d4687e/views_1.jpg",
+          "audit/campus_photo_review/revisions/50/9b2278d4687e/views_2.jpg",
+          "audit/campus_photo_review/revisions/50/9b2278d4687e/views_3.jpg"
+        ]
+      },
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
+      "gates": {
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
+      },
+      "limitations": [
+        "Strict criterion-by-criterion review has not yet been completed."
+      ]
+    }
+  ],
+  "summary": {
+    "total": 50,
+    "completed": 2,
+    "queued": 48
+  }
+}
