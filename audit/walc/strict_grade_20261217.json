@@ -1,0 +1,11 @@
+{
+  "building_id": "walc",
+  "review_date": "2026-12-17",
+  "asset": "modular/buildings/walc.blend",
+  "exterior_score": 8.9,
+  "interior_score": 8.5,
+  "combined_score": 8.7,
+  "method": "strict public-image, official floor-plan, registrar, GIS, LiDAR, and aerial comparison",
+  "findings": ["GIS and LiDAR agreement are strong", "major atrium, reading-room, theater, stacks, and walkway spaces are present", "fine facade and service details remain simplified", "official Registrar counts support the main classroom capacities", "basement mechanical and some service-zone details remain estimated", "render lighting is cleaner and less varied than public photographs"],
+  "sources": ["https://www.purdue.edu/registrar/faculty-staff/scheduling/classroom-database/", "https://www.bsadesign.com/project/active-learning-center/", "https://www.turnerconstruction.com/projects/purdue-university-wilmeth-active-learning-center", "https://www.purdue.edu/activelearning/walcrooms1/index.php"]
+}

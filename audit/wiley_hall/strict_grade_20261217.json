@@ -1,0 +1,11 @@
+{
+  "building_id": "wiley_hall",
+  "review_date": "2026-12-17",
+  "asset": "modular/buildings/wiley_hall.blend",
+  "exterior_score": 8.7,
+  "interior_score": 7.2,
+  "combined_score": 8.0,
+  "method": "strict public-image, plan, GIS, LiDAR, and housing-source comparison",
+  "findings": ["exterior H-plan, coral spandrels, limestone base, stair towers, and links are strong", "interior is a visual interpretation rather than a fully as-built room plan", "public photographs show richer and more occupied lounge/corridor finishes than the sparse render suite", "WAR room placement is coherent but its 24-seat capacity is an unsupported estimate", "Purdue public sources do not establish the full bathroom/service layout"],
+  "sources": ["https://www.housing.purdue.edu/my-housing/options/residence-halls/wiley.html", "https://www.purdue.edu/asc/", "https://www.housing.purdue.edu/images/measurements/layouts/svgs/wiley_rmlayout_1.svg"]
+}

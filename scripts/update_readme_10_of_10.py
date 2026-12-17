@@ -356,10 +356,24 @@ def game_status(asset, digest, results):
 
 def game_header(start, rows):
     title, separator = rows[:2]
+    # Keep the strict public-evidence column in the main ranked table when
+    # this generator refreshes photographic and gameplay cells.
+    if "Exterior and interior scores" in title and "Strict public grade" not in title:
+        title = title.replace(" | [Full game readiness]", " | Strict public grade | [Full game readiness]")
+        separator = separator.replace(" | --- |", " | --- | --- |", 1)
     if "Full game readiness" not in title:
         title += " [Full game readiness](game/README.md#full-game-readiness) |"
         separator += " --- |"
     return [start, title, separator]
+
+
+def strict_public_grade(asset: str) -> str:
+    grades = {
+        "modular/buildings/lambertus_hall.blend": "[7.9/10](audit/strict_grade_20261217.md#lambertus-hall)",
+        "modular/buildings/wiley_hall.blend": "[8.0/10](audit/strict_grade_20261217.md#wiley-hall)",
+        "modular/buildings/walc.blend": "[8.7/10](audit/strict_grade_20261217.md#walc)",
+    }
+    return grades.get(asset, "—")
 
 
 def update_standalone_reviews(text: str, seen: set[str], counts: dict) -> str:
@@ -431,7 +445,7 @@ def update_photo_progress(text: str, git_files: set[str], git_dirs: set[str]) ->
                 label = f"[{ext}/10 ext · {interior}/10 int]({link}) · {status}"
                 if status == "verified":
                     label += f" · [Review]({record['review']})"
-        output.append(f"| {rank} | {cell} | {owner} | {label} | {game_status(asset, digest, readiness)} |")
+        output.append(f"| {rank} | {cell} | {owner} | {label} | {strict_public_grade(asset)} | {game_status(asset, digest, readiness)} |")
         for group in (owner, "All buildings"):
             totals = counts.setdefault(group, [0, 0, 0])
             totals[0] += 1

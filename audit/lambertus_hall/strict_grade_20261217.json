@@ -1,0 +1,11 @@
+{
+  "building_id": "lambertus_hall",
+  "review_date": "2026-12-17",
+  "asset": "modular/buildings/lambertus_hall.blend",
+  "exterior_score": 8.1,
+  "interior_score": 7.6,
+  "combined_score": 7.9,
+  "method": "strict public-image, plan, GIS, and aerial comparison",
+  "findings": ["West L1 storefront mullion rhythm remains mismatched to the photographed upper rhythm", "spandrels read too dark and matte", "north/east facade details lack direct ground-level public photographs", "L3 and L5 interiors are plan-derived with limited direct photography", "high-bay ceiling and roof equipment remain simplified"],
+  "sources": ["https://ennead.com/work/purdue-university-dudley-and-lambertus-hall/", "https://www.bsadesign.com/project/dudley-hall-and-lambertus-hall/", "https://engineering.purdue.edu/IE/Research/Gateway%20Labs/lambertus", "https://boiler.tools/rooms/lmbs"]
+}
