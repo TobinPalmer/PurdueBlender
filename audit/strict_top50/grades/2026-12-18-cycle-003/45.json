@@ -1,0 +1,450 @@
+{
+  "rank": 45,
+  "asset": "modular/buildings/krannert_building.blend",
+  "asset_sha256": "adba1ca3871c354358a6f6fdfdc8e2a888226f8fa96f73cd034be8cf9aef1d54",
+  "identity": "Krannert Building · 403 Mitch Daniels Blvd · Purdue GIS 54",
+  "identity_source": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+  "phase": "Round 3 · Parrish Library booths",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin",
+  "status": "completed",
+  "exterior": 8.3,
+  "interior": 8.5,
+  "combined": 8.4,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.6,
+        "maximum": 3,
+        "basis": "Tall vertical strips align with the long pale piers. Model glazing is muted against the dark continuous slots in A.",
+        "sources": [
+          "A"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      },
+      "Entry and character": {
+        "score": 2.0,
+        "maximum": 2.5,
+        "basis": "The thin canopy is legible. The podium reads as separate dark bays and the setback beneath the tower is less clear.",
+        "sources": [
+          "A"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Massing and roof": {
+        "score": 1.8,
+        "maximum": 2,
+        "basis": "Slender tower over a broader podium agrees with A. Roof enclosures lack close support.",
+        "sources": [
+          "A",
+          "G"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      },
+      "Materials and relief": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "The pale stone and warmer base are distinguishable. Pier edges have little of the deep shade visible in A.",
+        "sources": [
+          "A"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.7,
+        "maximum": 1,
+        "basis": "Four modeled elevations repeat the vertical grid. The end returns lack comparable source angles.",
+        "sources": [
+          "A"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.5,
+        "maximum": 3,
+        "basis": "Spiral stair, desk and stack zones align with the plan. Peripheral partitions and connections beyond the library are less certain.",
+        "sources": [
+          "C"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      },
+      "Distinctive rooms": {
+        "score": 2.3,
+        "maximum": 2.5,
+        "basis": "Four opposing pairs of curved seats now follow plan C. The high red backs and inset dark cushions match B. Larger study groups beyond the service desk are still missing.",
+        "sources": [
+          "B",
+          "C"
+        ],
+        "views": [
+          "S",
+          "K",
+          "L",
+          "M"
+        ]
+      },
+      "Equipment and furnishings": {
+        "score": 1.7,
+        "maximum": 2,
+        "basis": "The booth tables measure 48 inches across as marked in C. The four nearby gathering groups have slender frames and red shells. The rolling task chairs remain simplified.",
+        "sources": [
+          "B",
+          "C"
+        ],
+        "views": [
+          "K",
+          "L",
+          "S",
+          "V"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.3,
+        "maximum": 1.5,
+        "basis": "The fluted red screens and patterned navy upholstery follow B. The floor changes color abruptly near the desk and the dark ceiling extends closer to the tables than in B.",
+        "sources": [
+          "B"
+        ],
+        "views": [
+          "K",
+          "L",
+          "V",
+          "M"
+        ]
+      },
+      "Walkthrough consistency": {
+        "score": 0.7,
+        "maximum": 1,
+        "basis": "The stair and library views support a partial route. Upper floor circulation and trading room placement are unverified.",
+        "sources": [
+          "B",
+          "C"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "A": "audit/krannert_building/second_pass/sources/photos/Krannert_School_of_Management.JPG",
+    "B": "https://cdn.shopify.com/s/files/1/0676/0949/3720/files/Krannert_Library_-_Purdue_University.webp?v=1736375050",
+    "C": "https://lib.purdue.edu/wp-content/uploads/2024/04/schematic.pdf",
+    "G": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json"
+  },
+  "publishers": {
+    "A": "Wikimedia Commons, Krannert School of Management. Attribution in Krannert second_pass/sources/source_index.json.",
+    "B": "Krannert Library furniture photograph hosted on Shopify CDN. Publisher not confirmed. Used only as corroborating visual evidence.",
+    "C": "McGee Designhouse, Krannert MEL renovation Phase III furniture plan, Purdue Libraries page 1, consulted 2026-12-18.",
+    "G": "Purdue GIS snapshot. Repository sources checked 2026-12-18."
+  },
+  "views": {
+    "V": "audit/strict_top50/grades/2026-12-18-cycle-003/45/views.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18-cycle-003/45/section.jpg",
+    "K": "audit/strict_top50/grades/2026-12-18-cycle-003/45/12.jpg",
+    "L": "audit/strict_top50/grades/2026-12-18-cycle-003/45/13.jpg",
+    "M": "audit/strict_top50/grades/2026-12-18-cycle-003/45/comparison.jpg"
+  },
+  "limitations": [
+    "Only the principal tower face is directly photographed. Rear entrances and roof screen are estimates.",
+    "The MEL plan does not locate trading workstations or document the entire tower.",
+    "C is a schematic furniture plan without a scale. Cluster centers, finish boundaries and the chair perforation pattern are estimates.",
+    "The booth centers, back heights, upholstery pattern and arc lengths are estimates. The plan supplies the table diameter."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "A"
+      ],
+      "views": [
+        "V"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Compare pier recesses against A at matching sun angle before changing the pale stone color."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "B",
+        "C"
+      ],
+      "views": [
+        "K",
+        "V",
+        "S"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Check rolling chair frames, privacy screens and outlet positions against B. Locate the larger study groups beyond the desk using C."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "B"
+      ],
+      "views": [
+        "K",
+        "L",
+        "V"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Trace the floor transition and the extent of light ceiling tiles around the circular desk. Check the screen rib spacing against a closer image."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/krannert_building.blend",
+    "sha256": "adba1ca3871c354358a6f6fdfdc8e2a888226f8fa96f73cd034be8cf9aef1d54",
+    "version": "5.3.1",
+    "meshes": 573,
+    "faces": 287832,
+    "invalid": [],
+    "bounds": [
+      [
+        -38.53,
+        -25.4,
+        -0.2
+      ],
+      [
+        40.94,
+        24.4,
+        37.0
+      ]
+    ],
+    "external": [],
+    "libraries": [],
+    "collection": "Asset_krannert_building",
+    "views": [
+      [
+        "hero_oblique_ne",
+        [
+          76.0,
+          88.0,
+          56.0
+        ],
+        [
+          2.0,
+          2.0,
+          14.5
+        ],
+        32.0
+      ],
+      [
+        "hero_oblique_sw",
+        [
+          -74.0,
+          -80.0,
+          54.0
+        ],
+        [
+          0.0,
+          -4.0,
+          14.5
+        ],
+        32.0
+      ],
+      [
+        "north approach",
+        [
+          2.9,
+          39,
+          2.1
+        ],
+        [
+          2.9,
+          18,
+          3.3
+        ],
+        32
+      ],
+      [
+        "match_aerial_roof",
+        [
+          1.5,
+          0.5,
+          165.0
+        ],
+        [
+          1.5,
+          0.5,
+          0.0
+        ],
+        35.0
+      ],
+      [
+        "in int_01_1f_drawing_room",
+        [
+          31.0,
+          13.8,
+          1.85
+        ],
+        [
+          15.0,
+          11.2,
+          1.35
+        ],
+        21.0
+      ],
+      [
+        "in int_02_1f_helical_stair",
+        [
+          8.8,
+          7.2,
+          1.75
+        ],
+        [
+          4.6,
+          0.2,
+          2.45
+        ],
+        21.0
+      ],
+      [
+        "in int_04_2f_parrish_winding_table",
+        [
+          -2.8,
+          14.2,
+          6.45
+        ],
+        [
+          12.5,
+          7.5,
+          5.75
+        ],
+        21.0
+      ],
+      [
+        "in int_06_2f_bloomberg_lab",
+        [
+          -13.0,
+          6.2,
+          6.35
+        ],
+        [
+          -22.0,
+          13.5,
+          6.1
+        ],
+        21.0
+      ],
+      [
+        "in int_08_3f_case_study_classroom",
+        [
+          12.6,
+          14.8,
+          11.45
+        ],
+        [
+          1.6,
+          11.8,
+          10.25
+        ],
+        21.0
+      ],
+      [
+        "in study pods",
+        [
+          8.25,
+          -2.97,
+          6.16
+        ],
+        [
+          16.8,
+          -1.18,
+          5.49
+        ],
+        21
+      ],
+      [
+        "north door",
+        [
+          3.88,
+          20.7,
+          1.54
+        ],
+        [
+          2.9,
+          17.11,
+          1.23
+        ],
+        33
+      ],
+      [
+        "in keyboard",
+        [
+          -16.72,
+          7.37,
+          5.98
+        ],
+        [
+          -16.03,
+          7.99,
+          5.48
+        ],
+        36
+      ],
+      [
+        "in booth row",
+        [
+          7.85,
+          -2.23,
+          6.36
+        ],
+        [
+          14.4,
+          -1.15,
+          5.3
+        ],
+        23
+      ],
+      [
+        "in booth",
+        [
+          13.03,
+          0.43,
+          6.06
+        ],
+        [
+          12.85,
+          -1.6,
+          5.26
+        ],
+        21
+      ]
+    ],
+    "stable": true,
+    "lighting": "Review world RGB 0.70 0.76 0.84, sun 2.6 at Euler XYZ (0.83,-0.35,-0.15), 37 W camera fill for interior views only. Cycles 8 samples, denoised."
+  },
+  "portability": "Blender 5.3.1 reopened the saved file. Mesh copies validated, bounds and asset collection remained unchanged, and no external paths or linked libraries were found.",
+  "section_reading": "The 6.05 m section shows four pairs of curved seats along the window wall. The gathering tables remain between the booths and the service desk.",
+  "previous_sha256": "d8b796997eb11d7c1a221a37a4e283e059ebc66900920734c321b4f02b28ddaa"
+}
