@@ -1,0 +1,30 @@
+{
+  "rank": 21,
+  "name": "Hall of Data Science and AI",
+  "asset_sha256": "aa9c0a4112166f6e75c1d33958633e16d22e619cbb1dd2b09b6dc7864386efa2",
+  "exterior": 9.2,
+  "interior": 9.2,
+  "status": "official",
+  "finding": "The Purdue southwest view and design photographs show grouped punched windows, broad limestone piers, recessed entries and a shallow roof overhang. The revised joints break up the tall corner piers. From above, both wings and the planted terrace are legible. Upper window recesses and the entrance lettering remain simplified. The landing and overhead photographs establish the angled oak seating, staggered teal, blue, charcoal and purple pads and illuminated graphic wall. The new seating follows the angled front and wraps over each riser. The blue cafe counter now faces a row of upper cabinets as in the architect photograph. The high exposed ceiling is less detailed and the data aisle arrangement is inferred. The reference set covers public spaces much better than the private research rooms. The revised camera looks along the rack aisle and the two new stair views show the seat layout from both levels.",
+  "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/hall_of_data_science_and_ai_dsai_c8a41cc/)",
+  "views": [
+    "audit/campus_photo_review/revisions/21/aa9c0a411216/views_1.jpg",
+    "audit/campus_photo_review/revisions/21/aa9c0a411216/views_2.jpg",
+    "audit/campus_photo_review/revisions/21/aa9c0a411216/views_3.jpg",
+    "audit/campus_photo_review/revisions/21/aa9c0a411216/views_4.jpg",
+    "audit/campus_photo_review/revisions/21/aa9c0a411216/section.jpg"
+  ],
+  "references": [
+    "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/crops/sw_facade_dsc.jpg",
+    "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/msktd_stair_landing.jpg",
+    "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/msktd_blog_01.jpg",
+    "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/purdue_dsai_study_area_6993.jpg",
+    "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/msktd_blog_09.jpg",
+    "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/msktd_exterior_design_article.jpg",
+    "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/msktd_partII_image10.jpg",
+    "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/msktd_partII_image12.jpg",
+    "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/purdue_dsai_atrium_stair_7015.jpg",
+    "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/purdue_dsai_exterior_DSC_7263.jpg"
+  ],
+  "report": "audit/campus_photo_review/revisions/21/aa9c0a411216/README.md"
+}

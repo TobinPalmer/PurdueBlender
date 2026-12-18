@@ -1159,12 +1159,12 @@
       "name": "Hall of Data Science and AI",
       "owner": "Tobin",
       "asset": "modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend",
-      "official_cell": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/21/aa9c0a411216/README.md) · official",
-      "strict_cell": "[8.5/10](audit/strict_top50/reviews/rank-21-hall-of-data-science-and-ai.md)",
-      "game_cell": "Partial · 157 tested",
+      "official_cell": "[8.7/10 ext · 8.4/10 int](audit/strict_top50/reviews/rank-21-hall-of-data-science-and-ai.md) · official",
+      "strict_cell": "[8.6/10](audit/strict_top50/reviews/rank-21-hall-of-data-science-and-ai.md)",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "aa9c0a4112166f6e75c1d33958633e16d22e619cbb1dd2b09b6dc7864386efa2",
+      "asset_sha256": "d0125962570445e0ed9c615f6862205c3ff9210391991d0f697f1f1208511498",
       "official_baseline": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/21/aa9c0a411216/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/21/aa9c0a411216/README.md",
@@ -1182,8 +1182,8 @@
       },
       "status": "completed",
       "strict_exterior": 8.7,
-      "strict_interior": 8.3,
-      "strict_combined": 8.5,
+      "strict_interior": 8.4,
+      "strict_combined": 8.6,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -1197,7 +1197,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/21.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/21.json",
       "review_packet": "audit/strict_top50/reviews/rank-21-hall-of-data-science-and-ai.md"
     },
     {

@@ -621,32 +621,39 @@
   "modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend": {
     "rank": 21,
     "name": "Hall of Data Science and AI",
-    "asset_sha256": "aa9c0a4112166f6e75c1d33958633e16d22e619cbb1dd2b09b6dc7864386efa2",
-    "exterior": 9.2,
-    "interior": 9.2,
+    "asset_sha256": "d0125962570445e0ed9c615f6862205c3ff9210391991d0f697f1f1208511498",
+    "exterior": 8.7,
+    "interior": 8.4,
     "status": "official",
-    "finding": "The Purdue southwest view and design photographs show grouped punched windows, broad limestone piers, recessed entries and a shallow roof overhang. The revised joints break up the tall corner piers. From above, both wings and the planted terrace are legible. Upper window recesses and the entrance lettering remain simplified. The landing and overhead photographs establish the angled oak seating, staggered teal, blue, charcoal and purple pads and illuminated graphic wall. The new seating follows the angled front and wraps over each riser. The blue cafe counter now faces a row of upper cabinets as in the architect photograph. The high exposed ceiling is less detailed and the data aisle arrangement is inferred. The reference set covers public spaces much better than the private research rooms. The revised camera looks along the rack aisle and the two new stair views show the seat layout from both levels.",
-    "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/hall_of_data_science_and_ai_dsai_c8a41cc/)",
+    "finding": "R1 and R6 support the projecting cap, corner piers and broad stone bands in 02 and 05. Upper lights look more isolated than in the near-continuous dark band in the photograph. Verify sill depth and roof projection. R2 and R9 support the mottled field visible in 06 and 13. Light clusters are still more uniform and the right-hand wall repeats the rear pattern. The exposed ceiling services of R2 and R4 remain sparse. Check dark seams at the upper landing in 14 and counter end in 15.",
+    "previous": "audit/campus_photo_review/revisions/21/aa9c0a411216/README.md",
     "views": [
-      "audit/campus_photo_review/revisions/21/aa9c0a411216/views_1.jpg",
-      "audit/campus_photo_review/revisions/21/aa9c0a411216/views_2.jpg",
-      "audit/campus_photo_review/revisions/21/aa9c0a411216/views_3.jpg",
-      "audit/campus_photo_review/revisions/21/aa9c0a411216/views_4.jpg",
-      "audit/campus_photo_review/revisions/21/aa9c0a411216/section.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-001/21/00.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/21/01.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/21/02.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/21/03.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/21/04.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/21/05.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/21/06.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/21/07.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/21/08.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/21/09.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/21/10.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/21/11.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/21/12.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/21/13.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/21/14.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/21/15.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/21/section.jpg"
     ],
     "references": [
       "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/crops/sw_facade_dsc.jpg",
-      "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/msktd_stair_landing.jpg",
-      "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/msktd_blog_01.jpg",
-      "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/purdue_dsai_study_area_6993.jpg",
-      "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/msktd_blog_09.jpg",
       "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/msktd_exterior_design_article.jpg",
-      "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/msktd_partII_image10.jpg",
-      "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/msktd_partII_image12.jpg",
-      "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/purdue_dsai_atrium_stair_7015.jpg",
-      "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/purdue_dsai_exterior_DSC_7263.jpg"
+      "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/msktd_stair_landing.jpg",
+      "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/purdue_dsai_study_area_6993.jpg",
+      "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/purdue_dsai_atrium_stair_7015.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/21/aa9c0a411216/README.md"
+    "report": "audit/strict_top50/reviews/rank-21-hall-of-data-science-and-ai.md"
   },
   "modular/buildings/american_railway_building.blend": {
     "rank": 22,

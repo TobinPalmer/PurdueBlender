@@ -1,0 +1,563 @@
+{
+  "rank": 21,
+  "asset": "modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend",
+  "asset_sha256": "d0125962570445e0ed9c615f6862205c3ff9210391991d0f697f1f1208511498",
+  "identity": "DSAI · Hall of Data Science and AI · 475 Stadium Mall Drive",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D197&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.7,
+  "interior": 8.4,
+  "combined": 8.6,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.7,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R6"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "section"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R6"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "section"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R6"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "section"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R6"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "section"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R6"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "section"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.6,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R2",
+          "R4",
+          "R9"
+        ],
+        "views": [
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "section"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R2",
+          "R4",
+          "R9"
+        ],
+        "views": [
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "section"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.6,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R2",
+          "R4",
+          "R9"
+        ],
+        "views": [
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "section"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R2",
+          "R4",
+          "R9"
+        ],
+        "views": [
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "section"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R2",
+          "R4",
+          "R9"
+        ],
+        "views": [
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "section"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R1": "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/crops/sw_facade_dsc.jpg",
+    "R6": "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/msktd_exterior_design_article.jpg",
+    "R2": "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/msktd_stair_landing.jpg",
+    "R4": "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/purdue_dsai_study_area_6993.jpg",
+    "R9": "audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/purdue_dsai_atrium_stair_7015.jpg"
+  },
+  "publishers": "MSKTD and Purdue",
+  "views": {
+    "00": "audit/strict_top50/grades/2026-12-18-cycle-001/21/00.jpg",
+    "01": "audit/strict_top50/grades/2026-12-18-cycle-001/21/01.jpg",
+    "02": "audit/strict_top50/grades/2026-12-18-cycle-001/21/02.jpg",
+    "03": "audit/strict_top50/grades/2026-12-18-cycle-001/21/03.jpg",
+    "04": "audit/strict_top50/grades/2026-12-18-cycle-001/21/04.jpg",
+    "05": "audit/strict_top50/grades/2026-12-18-cycle-001/21/05.jpg",
+    "06": "audit/strict_top50/grades/2026-12-18-cycle-001/21/06.jpg",
+    "07": "audit/strict_top50/grades/2026-12-18-cycle-001/21/07.jpg",
+    "08": "audit/strict_top50/grades/2026-12-18-cycle-001/21/08.jpg",
+    "09": "audit/strict_top50/grades/2026-12-18-cycle-001/21/09.jpg",
+    "10": "audit/strict_top50/grades/2026-12-18-cycle-001/21/10.jpg",
+    "11": "audit/strict_top50/grades/2026-12-18-cycle-001/21/11.jpg",
+    "12": "audit/strict_top50/grades/2026-12-18-cycle-001/21/12.jpg",
+    "13": "audit/strict_top50/grades/2026-12-18-cycle-001/21/13.jpg",
+    "14": "audit/strict_top50/grades/2026-12-18-cycle-001/21/14.jpg",
+    "15": "audit/strict_top50/grades/2026-12-18-cycle-001/21/15.jpg",
+    "section": "audit/strict_top50/grades/2026-12-18-cycle-001/21/section.jpg"
+  },
+  "limitations": [
+    "The courtyard roof and server aisles are estimates. Multiple copies of the same stair photograph contribute one viewpoint."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R1",
+        "R6"
+      ],
+      "views": [
+        "00",
+        "01",
+        "02",
+        "03",
+        "04",
+        "05"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "R1 and R6 support the projecting cap, corner piers and broad stone bands in 02 and 05. Upper lights look more isolated than in the near-continuous dark band in the photograph. Verify sill depth and roof projection."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R2",
+        "R4",
+        "R9"
+      ],
+      "views": [
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "R2 and R9 support the mottled field visible in 06 and 13. Light clusters are still more uniform and the right-hand wall repeats the rear pattern. The exposed ceiling services of R2 and R4 remain sparse. Check dark seams at the upper landing in 14 and counter end in 15."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend",
+    "sha256": "d0125962570445e0ed9c615f6862205c3ff9210391991d0f697f1f1208511498",
+    "version": "5.3.1",
+    "collection": "Asset_hall_of_data_science_and_ai_dsai_c8a41cc",
+    "meshes": 103,
+    "bounds": [
+      [
+        -131.1525,
+        138.366,
+        0.0
+      ],
+      [
+        -64.6043,
+        212.2318,
+        17.64
+      ]
+    ],
+    "packed": 4,
+    "libraries": [],
+    "unpacked": [],
+    "missing": [],
+    "invalid": [],
+    "views": [
+      [
+        "ext_match_nw_junction.png",
+        [
+          -124.11340873903546,
+          199.48462531181335,
+          2.0
+        ],
+        [
+          -101.68910651142863,
+          196.14536347647487,
+          6.2
+        ],
+        28.0
+      ],
+      [
+        "ext_match_greenroof.png",
+        [
+          -95.54616699720461,
+          160.13474984487195,
+          6.6
+        ],
+        [
+          -83.90069158311114,
+          173.47352424058553,
+          7.6
+        ],
+        24.0
+      ],
+      [
+        "ext_match_west_corner.png",
+        [
+          -155.4311636616969,
+          165.26185180345908,
+          2.2
+        ],
+        [
+          -108.57031199572027,
+          165.50798416487322,
+          6.2
+        ],
+        28.0
+      ],
+      [
+        "roof",
+        [
+          -99.2111768268648,
+          175.35209859386543,
+          99
+        ],
+        [
+          -99.14675577426962,
+          175.27561377195593,
+          0
+        ],
+        26
+      ],
+      [
+        "east",
+        [
+          -44.44127079731527,
+          193.37312502174447,
+          8
+        ],
+        [
+          -98.74792284062782,
+          172.4736622572001,
+          6
+        ],
+        28
+      ],
+      [
+        "front",
+        [
+          -95.07805603583995,
+          107.57734435213621,
+          6
+        ],
+        [
+          -96.81529126277235,
+          170.17911759991495,
+          5
+        ],
+        30
+      ],
+      [
+        "in int_native_lobby.png",
+        [
+          -94.20152930475292,
+          160.0905969736382,
+          2.05
+        ],
+        [
+          -100.4703967390907,
+          166.4467987554179,
+          1.55
+        ],
+        22.0
+      ],
+      [
+        "in int_colloquium_doors.png",
+        [
+          -95.53507462291583,
+          170.21144955059071,
+          2.1
+        ],
+        [
+          -88.77134979793445,
+          167.14844016569972,
+          1.8
+        ],
+        22.0
+      ],
+      [
+        "in data aisle",
+        [
+          -92.97321047349945,
+          196.81853229334803,
+          2.01
+        ],
+        [
+          -98.29168524549101,
+          200.18362160860988,
+          1.7
+        ],
+        21
+      ],
+      [
+        "in int_greenroof_lounge.png",
+        [
+          -94.2871899337351,
+          171.523998141123,
+          6.75
+        ],
+        [
+          -95.49815476870371,
+          163.1823218006942,
+          6.25
+        ],
+        21.0
+      ],
+      [
+        "in int_neighborhood_l2.png",
+        [
+          -112.70869679088068,
+          163.59127571359926,
+          6.75
+        ],
+        [
+          -122.37112613388891,
+          167.6121536266145,
+          6.35
+        ],
+        22.0
+      ],
+      [
+        "in int_work_cafe_l3.png",
+        [
+          -94.97145112489707,
+          170.16319447333342,
+          10.75
+        ],
+        [
+          -103.73174288281638,
+          170.62933642181207,
+          10.25
+        ],
+        22.0
+      ],
+      [
+        "in int_east_stair_l3.png",
+        [
+          -89.63851031886233,
+          183.54563604276794,
+          10.85
+        ],
+        [
+          -88.07696762750922,
+          188.5217373704221,
+          11.4
+        ],
+        20.0
+      ],
+      [
+        "in stair seats",
+        [
+          -101.98083709384566,
+          161.73600583545976,
+          2.12
+        ],
+        [
+          -103.50407238646761,
+          168.4807633732302,
+          1.78
+        ],
+        22
+      ],
+      [
+        "in atrium overhead",
+        [
+          -107.13985416929091,
+          168.870110040983,
+          6.73
+        ],
+        [
+          -102.8205344970078,
+          169.004190496785,
+          1.55
+        ],
+        21
+      ],
+      [
+        "in cafe bar",
+        [
+          -99.08023242662789,
+          170.16722120244657,
+          10.71
+        ],
+        [
+          -104.84207631693818,
+          170.67471995485283,
+          10.15
+        ],
+        23
+      ]
+    ],
+    "stable": true,
+    "lighting": "Cycles 3 spp denoised, AgX, world RGB .82 .88 1, 1.4m camera fill 550W interior / 60W detail / off exterior"
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The section and overhead view retain the atrium opening and stepped seating. The closer wall palette and finer linework earn 0.1 for finishes. No change to spatial or furnishing scores.",
+  "change": "Replaced the atrium wall graphic with a packed procedural print using blue and rose clouds, light points and fine connecting trails. The separate upstairs stair retains its prior finish.",
+  "previous_report": "audit/strict_top50/grades/2026-12-18/21.json",
+  "cycle": 1
+}

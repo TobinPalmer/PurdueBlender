@@ -5740,6 +5740,48 @@ elif rank=="21":
             box(-.382,y,z,.012,.87,.018,"mortar_joint")
             for side in (-1,1):
                 box(-.19,y+side*.441,z,.38,.01,.018,"mortar_joint")
+    # R2/R9 show a cloudy blue and rose field behind small points of light.
+    # Replace the atrium print only, leaving the separate stair finish intact.
+    import numpy as np
+    wall = bpy.data.objects["DSAI_IntAtrium_NeuralWall"]
+    mat = wall.data.materials[0]
+    if mat.name != "DSAI_Atrium_Print":
+        mat = mat.copy()
+        mat.name = "DSAI_Atrium_Print"
+        wall.data.materials[0] = mat
+    tex = next(n for n in mat.node_tree.nodes if n.type == 'TEX_IMAGE')
+    w, h = 1024, 512
+    art = bpy.data.images.get("Atrium star field") or bpy.data.images.new("Atrium star field", w, h)
+    rng = np.random.default_rng(21)
+    y, x = np.mgrid[:h,:w]
+    cloud = np.zeros((h,w))
+    for step in (128,64,32,16,8,4,2):
+        noise = rng.normal(size=(h//step+1,w//step+1))
+        i,j = y//step,x//step
+        a,b = (y%step)/step,(x%step)/step
+        cloud += (step/128)**.31 * ((1-a)*((1-b)*noise[i,j]+b*noise[i,j+1])
+                                    + a*((1-b)*noise[i+1,j]+b*noise[i+1,j+1]))
+    rgba = np.ones((h,w,4),dtype=np.float32)
+    rgb = rgba[:,:,:3]
+    rgb[:] = [.32,.36,.54] + cloud[:,:,None]*[.088,.054,.05]
+    rgb += np.exp(-((y-270-100*np.sin(x*.009))/102)**2)[:,:,None]*[.23,.067,.029]
+    for u,v in rng.integers([20,20],[w-20,h-20],(640,2)):
+        r = rng.random()**6*2.6+.36
+        dist = np.arange(-19,20)**2
+        d = (dist[:,None]+dist)/(r*r)
+        rgb[v-19:v+20,u-19:u+20] += (np.exp(-d)+.32*np.exp(-d/25))[:,:,None]*[.97,.84,.71]
+    # Thin light trails link some of the larger nodes in the landing photo.
+    points = rng.integers([0,0],[w,h],(50,2))
+    for u,v in points:
+        for ix in np.argsort(((points-[u,v])**2).sum(axis=1))[1:4]:
+            pu,pv = points[ix]
+            t = np.linspace(0,1,400)
+            xx,yy = np.rint(u+t*(pu-u)).astype(int),np.rint(v+t*(pv-v)).astype(int)
+            rgb[yy,xx] += [.115,.155,.18]
+    art.pixels.foreach_set(rgba.clip(0,1).ravel())
+    art.update()
+    art.pack()
+    tex.image = art
 elif rank=="23":
     frame(0,0,.49207)
     # BRWN 3154 is the shared instrumentation center. Remove the third-floor
