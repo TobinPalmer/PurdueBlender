@@ -1,28 +1,28 @@
-# Stanley Coulter Hall · Round 1
+# Stanley Coulter Hall · Round 2
 
-**8.8 exterior · 7.5 interior · 8.2 combined** · 2026-12-18 · Codex, Tobin
+**8.9 exterior · 7.5 interior · 8.2 combined** · 2026-12-18 · Codex, Tobin
 
 SC · Stanley Coulter Hall · 640 Oval Drive · FID 56
 
-[Library](../../../modular/buildings/stanley_coulter_hall.blend) · SHA-256 `602a3aab22d0611f529a990e488fa58fa652ad74d833a58cd96db94d87327872`
+[Library](../../../modular/buildings/stanley_coulter_hall.blend) · SHA-256 `5be3f0cc2b3706f06633d30ab7b67a270553b405b78d9ffb3e6993bc737c22ee`
 
-[Score record](../grades/2026-12-18-cycle-001/09.json) · [Baseline](../grades/2026-12-18/09.json) · [Inspection](../grades/2026-12-18-cycle-001/09/inspection.json) · [Section settings](../grades/2026-12-18-cycle-001/09/sections.json)
+[Score record](../grades/2026-12-18-cycle-002/09.json) · [Round 1](../grades/2026-12-18-cycle-001/09.json) · [Baseline](../grades/2026-12-18/09.json) · [Inspection](../grades/2026-12-18-cycle-002/09/inspection.json) · [Section settings](../grades/2026-12-18-cycle-002/09/sections.json)
 
-The Purdue English photograph shows a fine bar bisecting each lower light of the south gallery. Fifteen new bars follow the existing primary divisions. The five upper bays use cooler, darker transmission with the existing angle-dependent reflections. Tint and bar sizes are estimates. The low camera also confirms the stepped transom surround. Both comparisons use identical cameras and lighting.
+In photo A, the two wall lamps sit on brick strips between the jambs and narrow limestone edging. The previous solid stone backing hid this contrast. The revised surround uses the existing brick material, two repositioned sconces and stone corner blocks. Both columns now have neck rings, flared lips and stepped caps. These profiles are estimates from an oblique photograph. The comparison keeps camera positions and lighting fixed. Only the existing portico mesh changed, with one new masonry mesh. The new evaluated mesh has 2,692 faces, zero inconsistent or open edges and zero degenerate faces.
 
 Blender 5.3.1 reopened the saved file. Mesh copies validated, bounds and asset collection remained unchanged, and no external paths or linked libraries were found.
 The 4.21 m cut distinguishes the central court and large north rooms. The pair of deep rooms south of the court agrees with the position of 231 and 239 on page 14.
 
 ## Comparison
 
-![Earlier and revised entry and gallery glazing](../grades/2026-12-18-cycle-001/09/comparison.jpg)
+![Earlier and revised portico and capital](../grades/2026-12-18-cycle-002/09/comparison.jpg)
 
 ## Exterior
 
 | Criterion | Award | Sources → views | Assessment |
 |---|---:|---|---|
-| Openings and glazing | 2.8/3 | A,B → V,L,M | The five gallery bays now show secondary bars beneath the transoms. Darker glass keeps the mullions readable. The lamp glow and reflected sky still differ from A. |
-| Entry and character | 2.2/2.5 | A,D → K,V | Low view confirms the stepped arch, colonnade and three rails. The jambs and capitals look heavier and simpler than in A. |
+| Openings and glazing | 2.8/3 | A,B → V | The five gallery bays now show secondary bars beneath the transoms. Darker glass keeps the mullions readable. The lamp glow and reflected sky still differ from A. |
+| Entry and character | 2.3/2.5 | A,D → K,L,M,V | The red brick field, narrow stone edging and flared capitals now separate the surround from the columns as in A. Jambs still appear heavy and the arch underside remains stepped. |
 | Massing and roof | 1.8/2 | B,E,F → V,S | Low wings enclosing the court and the north block agree with the plans. Roof materials cannot be judged from plan. |
 | Materials and relief | 1.2/1.5 | A,C → V | Brick and limestone courses track the sill lines. The surround and base read almost white against the warmer stone in A and C. |
 | Elevation consistency | 0.8/1 | A,B,D → V,S | The front and long rear are consistent with opposite approaches. The west wall is only partly constrained. |
@@ -39,8 +39,8 @@ The 4.21 m cut distinguishes the central court and large north rooms. The pair o
 
 ## Remaining findings
 
-- Moderate · medium confidence · A,B → L,M · The gallery now has narrow bars and darker glazing. Check the transom heights against A and compare daylight reflectance in the campus context.
-- Moderate · medium confidence · A,D → K,V · Stepped arch blocks are visible above the doors. Measure the surround relative to door width and refine the capital mouldings in A.
+- Moderate · medium confidence · A,B → V · The gallery now has narrow bars and darker glazing. Check the transom heights against A and compare daylight reflectance in the campus context.
+- Moderate · medium confidence · A,D → K,L,M,V · Compare the heavy jambs and inscription height with a rectified frontal view. Trace the curved inner arch in A and check the lower terminations of the stone outline. A does not resolve the capital carving.
 - Moderate · low confidence · F → V · Obtain room-specific photographs for 231 and 239 before changing row spacing or workstation density. The plan establishes the footprint only.
 - Moderate · low confidence · A,E,F → V · Verify upholstery and pendant lights with an interior photograph before assigning finishes. Retain the plan-supported partitions.
 
@@ -61,11 +61,11 @@ Plans establish room boundaries and doors. The lecture seating, lab workstation 
 
 ### Views
 
-- [V · views.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/09/views.jpg)
-- [S · section.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/09/section.jpg)
-- [K · 11.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/09/11.jpg)
-- [L · 12.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/09/12.jpg)
-- [M · comparison.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/09/comparison.jpg)
+- [V · views.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-002/09/views.jpg)
+- [S · section.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-002/09/section.jpg)
+- [K · 11.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-002/09/11.jpg)
+- [L · 12.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-002/09/12.jpg)
+- [M · comparison.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-002/09/comparison.jpg)
 
 - Purdue English department, south entrance.
 - Google Street View, 2017 north and 2019 south.
