@@ -1,0 +1,319 @@
+{
+  "rank": 22,
+  "asset": "modular/buildings/american_railway_building.blend",
+  "asset_sha256": "02b7bb8900a72deb954ca093e56b3bd318003e881a37072002cf937f9c5ec6be",
+  "identity": "RAIL · American Railway Building · 500 3rd Street",
+  "identity_source": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+  "phase": "Renovated graduate workspace, compared to 2018 photographs and 2023 roof imagery.",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin",
+  "status": "completed",
+  "exterior": 8.8,
+  "interior": 8.5,
+  "combined": 8.7,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.7,
+        "maximum": 3,
+        "basis": "Arched upper glazing and shorter lower openings repeat at the expected intervals. The glazing reads as uniformly opaque blue.",
+        "sources": [
+          "A",
+          "D",
+          "H"
+        ],
+        "views": [
+          "1",
+          "8",
+          "11",
+          "17"
+        ]
+      },
+      "Entry and character": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "The narrow framed end door sits below the arch as photographed. The entry recess and wall light detail are less distinct.",
+        "sources": [
+          "A",
+          "B"
+        ],
+        "views": [
+          "9",
+          "11",
+          "17"
+        ]
+      },
+      "Massing and roof": {
+        "score": 1.9,
+        "maximum": 2,
+        "basis": "Rectangular parapet and flat roof match the overhead outline. Small vents are estimates.",
+        "sources": [
+          "B",
+          "C",
+          "G"
+        ],
+        "views": [
+          "8",
+          "12",
+          "13"
+        ]
+      },
+      "Materials and relief": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "The pale cornice and square accents are recognizable. Scattered dark bricks create a much coarser pattern than the even masonry in A.",
+        "sources": [
+          "A"
+        ],
+        "views": [
+          "11",
+          "17"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "The two long walls and roof read consistently. The fenced service corner has limited close coverage.",
+        "sources": [
+          "A",
+          "B",
+          "C"
+        ],
+        "views": [
+          "8",
+          "11",
+          "13",
+          "15"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.6,
+        "maximum": 3,
+        "basis": "The café and stair adjoin the meeting zone, with open desks above. The precise pod depths are inferred.",
+        "sources": [
+          "E",
+          "F",
+          "H",
+          "I"
+        ],
+        "views": [
+          "3",
+          "4",
+          "10",
+          "14"
+        ]
+      },
+      "Distinctive rooms": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "The graduated screens and paired desk aisles are convincing. The team-room view looks onto a long table without the round foreground grouping in E.",
+        "sources": [
+          "D",
+          "E",
+          "F",
+          "H"
+        ],
+        "views": [
+          "1",
+          "2",
+          "5",
+          "7"
+        ]
+      },
+      "Equipment and furnishings": {
+        "score": 1.7,
+        "maximum": 2,
+        "basis": "Task arms and teal seats are present. Café stools have blocky orange seats and straight legs compared with the thin frames in F.",
+        "sources": [
+          "D",
+          "E",
+          "F"
+        ],
+        "views": [
+          "3",
+          "6",
+          "7",
+          "16"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "The ceiling has alternating blades and the café has a turquoise pier. Ceiling, carpet and glass are darker and more uniform than the photographs.",
+        "sources": [
+          "D",
+          "F",
+          "H"
+        ],
+        "views": [
+          "1",
+          "4",
+          "7",
+          "16"
+        ]
+      },
+      "Walkthrough consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "Studio aisles and meeting area connect plausibly. The stair transition and lower service access lack continuous documentation.",
+        "sources": [
+          "E",
+          "F",
+          "H",
+          "I"
+        ],
+        "views": [
+          "3",
+          "4",
+          "10",
+          "14"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "A": "audit/american_railway_building/second_pass/sources/photo_flickr_2018_sw_nw_alley.jpg",
+    "B": "audit/american_railway_building/second_pass/sources/photo_elevated_obliques_ecn_walc.jpg",
+    "C": "audit/american_railway_building/second_pass/sources/ortho_indiana_2023_3in.jpg",
+    "D": "audit/american_railway_building/second_pass/sources/interior_structurepoint_00_2f_looking_sw.jpg",
+    "E": "audit/american_railway_building/second_pass/sources/interior_structurepoint_01_1f_teaming_to_sw.jpg",
+    "F": "audit/american_railway_building/second_pass/sources/interior_structurepoint_03_1f_work_cafe_stair.jpg",
+    "H": "audit/american_railway_building/second_pass/sources/interior_structurepoint_04_2f_looking_wsw.jpg",
+    "I": "audit/american_railway_building/second_pass/sources/interior_purdue_reenvisioning_2018_pods_and_2f.jpg",
+    "G": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json"
+  },
+  "publishers": {
+    "A, B, C": "Flickr 2018, Purdue ECN and WALC obliques, and Indiana 2023 orthophoto. See second_pass/reference_index.json.",
+    "D, E, F, H": "American Structurepoint renovation gallery, retrieved 2026-12-14.",
+    "I": "Purdue 2018 graduate space photographs. The reconstructed floor diagram was excluded as independent evidence.",
+    "G": "Purdue GIS snapshot. Repository sources checked 2026-12-18."
+  },
+  "views": {
+    "1": "audit/campus_photo_review/revisions/22/studio/S21a_graduate_studio.jpg",
+    "2": "audit/campus_photo_review/revisions/22/studio/S21b_graduate_studio.jpg",
+    "3": "audit/campus_photo_review/revisions/22/studio/S21c_from_teaming_room.jpg",
+    "4": "audit/campus_photo_review/revisions/22/studio/S21d_cafe_and_stair.jpg",
+    "5": "audit/campus_photo_review/revisions/22/studio/S22a_glass_pods.jpg",
+    "6": "audit/campus_photo_review/revisions/22/studio/S22b_northwest_aisle.jpg",
+    "7": "audit/campus_photo_review/revisions/22/studio/cafe.jpg",
+    "8": "audit/campus_photo_review/revisions/22/studio/east.jpg",
+    "9": "audit/campus_photo_review/revisions/22/studio/entry.jpg",
+    "10": "audit/campus_photo_review/revisions/22/studio/first_floor_cut.jpg",
+    "11": "audit/campus_photo_review/revisions/22/studio/nw.jpg",
+    "12": "audit/campus_photo_review/revisions/22/studio/roof.jpg",
+    "13": "audit/campus_photo_review/revisions/22/studio/se.jpg",
+    "14": "audit/campus_photo_review/revisions/22/studio/second_floor_cut.jpg",
+    "15": "audit/campus_photo_review/revisions/22/studio/section.jpg",
+    "16": "audit/campus_photo_review/revisions/22/studio/task.jpg",
+    "17": "audit/campus_photo_review/revisions/22/studio/west_entry.jpg"
+  },
+  "limitations": [
+    "The alley view has better detail than the service end. Roof hardware is below the useful resolution of the orthophoto.",
+    "The two floor cuts do not verify basement access or hidden utility spaces."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "A"
+      ],
+      "views": [
+        "11",
+        "17"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "Reduce the contrast of individual dark bricks on the end wall using A. Retain the pale inset accents and cornice."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "D",
+        "E",
+        "F",
+        "H"
+      ],
+      "views": [
+        "1",
+        "2",
+        "5",
+        "7"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Match the camera inside the round-table pod to E. The floor cut already shows a circular table, so check viewpoint before moving furniture."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "D",
+        "E",
+        "F"
+      ],
+      "views": [
+        "3",
+        "6",
+        "7",
+        "16"
+      ],
+      "severity": "minor",
+      "confidence": "high",
+      "observation_and_action": "Refine the café stool profiles and metal foot rails from F. Preserve knee clearance beneath the worktop."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "D",
+        "F",
+        "H"
+      ],
+      "views": [
+        "1",
+        "4",
+        "7",
+        "16"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "Compare the white blades and exposed soffit against D in daylight. Balance light through the arches before tuning the carpet color."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/american_railway_building.blend",
+    "sha256": "02b7bb8900a72deb954ca093e56b3bd318003e881a37072002cf937f9c5ec6be",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 364,
+    "bounds": [
+      [
+        -9.9487,
+        -9.5651,
+        -2.4169
+      ],
+      [
+        11.455,
+        9.9122,
+        9.66
+      ]
+    ],
+    "libraries": [],
+    "external": [],
+    "collections": [
+      "Asset_american_railway_building"
+    ],
+    "rank": 22,
+    "lfs_match": true
+  },
+  "portability": "No linked libraries or external paths. Blender and LFS digests agree. The perspective and section records match the saved file.",
+  "section_reading": "The two cuts show a stair beside the café and parallel workstation groups upstairs. The photographs locate these features relative to windows and partitions, without establishing exact offsets."
+}

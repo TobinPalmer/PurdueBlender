@@ -2,7 +2,7 @@
 
 [Strict grading assignments](assignments.json) cover the 47 carried-over scores. Tobin Mac has 24 reviews and Tobin has 23. Grading assignments leave model ownership unchanged. WALC and Lambertus have separate reports.
 
-**Status** · 32 independent reviews complete · 2 prior reports · 15 queued for Tobin · 1 agricultural building excluded
+**Status** · 34 independent reviews complete · 2 prior reports · 13 queued for Tobin · 1 agricultural building excluded
 
 ## Tobin Mac review · December 18
 
@@ -33,9 +33,9 @@ The reviewer reopened isolated copies in Blender 5.3.1, checked dependencies and
 | 17 | [Armory](../../modular/buildings/armory.blend) | Tobin Mac | [9.1/10 ext · 9.1/10 int](../campus_photo_review/revisions/17/066fe8d29ded/README.md) · official | 8.3 ext · 7.3 int · **7.8** | 4 references · 5 views | [correction packet](reviews/rank-17-armory.md) | completed |
 | 18 | [Neil Armstrong Hall](../../modular/buildings/neil_armstrong_hall.blend) | Tobin | [9.2/10 ext · 9.1/10 int](../campus_photo_review/revisions/18/0981b3ac7934/README.md) · official | 8.8 ext · 7.9 int · **8.4** | 9 references · 2 sheets | [correction packet](reviews/rank-18-neil-armstrong-hall.md) | completed |
 | 19 | [Stone Hall (STON)](../../modular/buildings/stone_hall_ston_d3f479a.blend) | Tobin Mac | [9.1/10 ext · 9.0/10 int](../campus_photo_review/revisions/19/connex/README.md) · official | 9.1 ext · 8.3 int · **8.7** | 4 references · 21 views | [correction packet](reviews/rank-19-stone-hall-ston.md) | completed |
-| 20 | [Knoy Hall](../../modular/buildings/knoy_hall.blend) | Tobin | [9.1/10 ext · 9.1/10 int](../campus_photo_review/revisions/20/53de42aeb24d/README.md) · official | Pending | 2 public URLs · 4 local sources | [correction packet](reviews/rank-20-knoy-hall.md) | queued |
+| 20 | [Knoy Hall](../../modular/buildings/knoy_hall.blend) | Tobin | [9.1/10 ext · 9.1/10 int](../campus_photo_review/revisions/20/53de42aeb24d/README.md) · official | 8.7 ext · 7.4 int · **8.1** | 9 references · 4 sheets | [correction packet](reviews/rank-20-knoy-hall.md) | completed |
 | 21 | [Hall of Data Science and AI](../../modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend) | Tobin Mac | [9.2/10 ext · 9.2/10 int](../campus_photo_review/revisions/21/aa9c0a411216/README.md) · official | 8.7 ext · 8.3 int · **8.5** | 5 references · 6 views | [correction packet](reviews/rank-21-hall-of-data-science-and-ai.md) | completed |
-| 22 | [American Railway Building](../../modular/buildings/american_railway_building.blend) | Tobin | [9.0/10 ext · 9.0/10 int](../campus_photo_review/revisions/22/studio/README.md) · official | Pending | 1 public URLs · 17 local sources | [correction packet](reviews/rank-22-american-railway-building.md) | queued |
+| 22 | [American Railway Building](../../modular/buildings/american_railway_building.blend) | Tobin | [9.0/10 ext · 9.0/10 int](../campus_photo_review/revisions/22/studio/README.md) · official | 8.8 ext · 8.5 int · **8.7** | 9 references · 17 sheets | [correction packet](reviews/rank-22-american-railway-building.md) | completed |
 | 23 | [Brown Laboratory of Chemistry](../../modular/buildings/brown_laboratory_of_chemistry.blend) | Tobin Mac | [9.2/10 ext · 9.0/10 int](../campus_photo_review/revisions/23/ric/README.md) · official | 8.9 ext · 7.3 int · **8.1** | 4 references · 22 views | [correction packet](reviews/rank-23-brown-laboratory-of-chemistry.md) | completed |
 | 24 | [Psychological Sciences Building](../../modular/buildings/psychological_sciences.blend) | Tobin | [9.1/10 ext · 8.8/10 int](../campus_photo_review/revisions/24/exterior9/README.md) · official | Pending | 4 public URLs · 2 local sources | [correction packet](reviews/rank-24-psychological-sciences-building.md) | queued |
 | 25 | [Class Of 1950](../../modular/buildings/class_of_1950.blend) | Tobin Mac | [9.3/10 ext · 9.3/10 int](../campus_photo_review/revisions/25/ba2e2cb8325e/README.md) · official | 8.7 ext · 8.1 int · **8.4** | 4 references · 5 views | [correction packet](reviews/rank-25-class-of-1950.md) | completed |

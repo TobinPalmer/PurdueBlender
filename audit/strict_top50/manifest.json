@@ -1111,9 +1111,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/knoy_hall.blend",
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/20/53de42aeb24d/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.1/10](audit/strict_top50/reviews/rank-20-knoy-hall.md)",
       "game_cell": "Partial · 7 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "53de42aeb24d08b69733722d0161b26b37d9ecfa1abe1f44157537b06974e3c8",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/20/53de42aeb24d/README.md) · official",
@@ -1133,24 +1133,26 @@
           "audit/campus_photo_review/revisions/20/53de42aeb24d/views_3.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.7,
+      "strict_interior": 7.4,
+      "strict_combined": 8.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Northwest access conditions may have changed after the 2020 photograph.",
+        "The lab montage supports equipment types. It does not place every workstation or establish the finish of the stair."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-20-knoy-hall.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-20-knoy-hall.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/20.json"
     },
     {
       "rank": 21,
@@ -1204,9 +1206,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/american_railway_building.blend",
       "official_cell": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/22/studio/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.7/10](audit/strict_top50/reviews/rank-22-american-railway-building.md)",
       "game_cell": "Partial · 37 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "02b7bb8900a72deb954ca093e56b3bd318003e881a37072002cf937f9c5ec6be",
       "official_baseline": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/22/studio/README.md) · official",
@@ -1238,24 +1240,26 @@
           "audit/campus_photo_review/revisions/22/studio/west_entry.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.8,
+      "strict_interior": 8.5,
+      "strict_combined": 8.7,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "The alley view has better detail than the service end. Roof hardware is below the useful resolution of the orthophoto.",
+        "The two floor cuts do not verify basement access or hidden utility spaces."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-22-american-railway-building.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-22-american-railway-building.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/22.json"
     },
     {
       "rank": 23,
@@ -2931,9 +2935,9 @@
   ],
   "summary": {
     "total": 49,
-    "completed": 34,
-    "queued": 15,
-    "not_started": 15,
+    "completed": 36,
+    "queued": 13,
+    "not_started": 13,
     "excluded_agricultural": 1
   }
 }
