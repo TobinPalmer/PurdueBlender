@@ -910,12 +910,12 @@
       "name": "Stewart Center",
       "owner": "Rossen",
       "asset": "modular/buildings/stewart_center.blend",
-      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/16/8d4f3b87f730/README.md) · official",
-      "strict_cell": "[8.1/10](audit/strict_top50/reviews/rank-16-stewart-center.md)",
-      "game_cell": "Partial · 1551 tested",
+      "official_cell": "[8.4/10 ext · 8.0/10 int](audit/strict_top50/reviews/rank-16-stewart-center.md) · official",
+      "strict_cell": "[8.2/10](audit/strict_top50/reviews/rank-16-stewart-center.md)",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "8d4f3b87f73046d0cf8eb634748f52b9360818809178f1dfb73f75708d6c1c81",
+      "asset_sha256": "f80e8cf244028bf6ddff67620e8e4ca6cd272479019372759d304e5cb2cad7a5",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/16/8d4f3b87f730/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/16/8d4f3b87f730/README.md",
@@ -930,8 +930,8 @@
       },
       "status": "completed",
       "strict_exterior": 8.4,
-      "strict_interior": 7.8,
-      "strict_combined": 8.1,
+      "strict_interior": 8.0,
+      "strict_combined": 8.2,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -947,7 +947,7 @@
       "grader": "Tobin",
       "grade_basis": "independent_strict_review",
       "review_packet": "audit/strict_top50/reviews/rank-16-stewart-center.md",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/16.json"
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-005/16.json"
     },
     {
       "rank": 17,

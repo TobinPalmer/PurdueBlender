@@ -78,5 +78,6 @@ The assignment clarification came after ranks 3, 5, 7, 9, 39 and 41. They keep t
 | 41 | [Marriott Hall](../reviews/rank-41-marriott-hall.md) | 8.8 | 8.9 | 8.8 | [8.9](../grades/2026-12-18-cycle-005/41.json) | [Images](../grades/2026-12-18-cycle-005/41/comparison.jpg) | Letter spacing and sheen, canopy edge, upper glazing, auditorium desks and camera leads |
 | 12 | [Materials Science and Electrical Engineering](../reviews/rank-12-materials-science-and-electrical-engineering.md) | 8.0 | 8.3 | 7.8 | [8.1](../grades/2026-12-18-cycle-005/12.json) | [Images](../grades/2026-12-18-cycle-005/12/comparison.jpg) | Rice studio lettering exposure, basement route, Registrar seating and lectern evidence |
 | 14 | [Forney Hall of Chemical Engineering](../reviews/rank-14-forney-hall-of-chemical-engineering.md) | 8.3 | 8.7 | 8.1 | [8.4](../grades/2026-12-18-cycle-005/14.json) | [Images](../grades/2026-12-18-cycle-005/14/comparison.jpg) | Remaining high-bay instruments, tubing, stair approach, history panels and northeast window returns |
+| 16 | [Stewart Center](../reviews/rank-16-stewart-center.md) | 8.1 | 8.4 | 8.0 | [8.2](../grades/2026-12-18-cycle-005/16.json) | [Images](../grades/2026-12-18-cycle-005/16/comparison.jpg) | Verify Loeb patterned upholstery, student organizations stair, admissions desk, window reveals and roof details |
 
-8 of 23 complete in round 5. Next in order are 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 43, 45, 47, 49.
+9 of 23 complete in round 5. Next in order are 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 43, 45, 47, 49.

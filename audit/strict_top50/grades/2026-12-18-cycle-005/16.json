@@ -1,0 +1,468 @@
+{
+  "rank": 16,
+  "asset": "modular/buildings/stewart_center.blend",
+  "asset_sha256": "f80e8cf244028bf6ddff67620e8e4ca6cd272479019372759d304e5cb2cad7a5",
+  "identity": "STEW · Stewart Center · 128 Memorial Mall · FID 262",
+  "identity_source": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+  "phase": "Round 5 · Loeb dark arm finish",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin",
+  "status": "completed",
+  "exterior": 8.4,
+  "interior": 8.0,
+  "combined": 8.2,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.6,
+        "maximum": 3,
+        "basis": "The long facade has grouped vertical glazing and a smaller upper row. The dark recesses and paired mullions in the drone photo read faintly.",
+        "sources": [
+          "A",
+          "B"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      },
+      "Entry and character": {
+        "score": 2.0,
+        "maximum": 2.5,
+        "basis": "The projecting stone bays are legible. The reviewed west doors have plain glazing. The Loeb sign and central poster are not verified from this angle.",
+        "sources": [
+          "A",
+          "B",
+          "D"
+        ],
+        "views": [
+          "1"
+        ]
+      },
+      "Massing and roof": {
+        "score": 1.8,
+        "maximum": 2,
+        "basis": "The taller stage volume and long pitched roof match the main envelope. The service roof is approximate.",
+        "sources": [
+          "A",
+          "B",
+          "C"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      },
+      "Materials and relief": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "White bands separate the red brick levels but the relief around the tall paired openings is shallow.",
+        "sources": [
+          "A",
+          "B"
+        ],
+        "views": [
+          "1"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "The long frontage is well supported. The reverse is largely inferred from plan.",
+        "sources": [
+          "A",
+          "B",
+          "C"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.5,
+        "maximum": 3,
+        "basis": "Auditorium, library and public circulation align broadly. The glass-railed stair and east office divisions are difficult to trace.",
+        "sources": [
+          "C",
+          "H"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      },
+      "Distinctive rooms": {
+        "score": 2.0,
+        "maximum": 2.5,
+        "basis": "The curved ceiling and rows identify Loeb. The welcome area reads less distinctly than the strongly branded admissions counter in F.",
+        "sources": [
+          "C",
+          "E",
+          "F"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      },
+      "Equipment and furnishings": {
+        "score": 1.7,
+        "maximum": 2,
+        "basis": "The Loeb rows now show dark individual arm caps matching D while preserving the curved burgundy seating. The exact upholstery pattern and several rear rows remain approximate.",
+        "sources": [
+          "D",
+          "E"
+        ],
+        "views": [
+          "1",
+          "2",
+          "3",
+          "K",
+          "L",
+          "M"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "The angular floor motif is recognizable. Warm slatted wood, dark rails and contrasting soffits are less apparent in the public hall.",
+        "sources": [
+          "E",
+          "F",
+          "H"
+        ],
+        "views": [
+          "1"
+        ]
+      },
+      "Walkthrough consistency": {
+        "score": 0.7,
+        "maximum": 1,
+        "basis": "The section supports the long central route. Connections to the upper student spaces and theater balcony remain uncertain.",
+        "sources": [
+          "C",
+          "H"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "A": "audit/stewart_center/second_pass/sources/ea_1328_facade_1958.jpg",
+    "B": "audit/stewart_center/second_pass/sources/pmu_stewart_1_se_drone.jpg",
+    "C": "audit/stewart_center/second_pass/sources/pmu_plan_first.jpg",
+    "D": "audit/stewart_center/second_pass/sources/conv_loeb_front_seats_2015.jpg",
+    "E": "audit/stewart_center/second_pass/sources/conv_loeb_house.jpg",
+    "F": "audit/stewart_center/second_pass/sources/wa_admissions_desk.jpg",
+    "H": "audit/stewart_center/second_pass/sources/wa_stair_studorgs.jpg",
+    "G": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json"
+  },
+  "publishers": {
+    "A": "Purdue Archives, 1958.",
+    "B, C": "Purdue Memorial Union drone photograph and first-floor plan.",
+    "D, E": "Purdue Convocations, Loeb entrance and auditorium.",
+    "F, H": "Workshop Architects renovation photographs, see Stewart Center second_pass/reference_index.json for project credits.",
+    "G": "Purdue GIS snapshot. Repository sources checked 2026-12-18."
+  },
+  "views": {
+    "1": "audit/strict_top50/grades/2026-12-18-cycle-005/16/views_1.jpg",
+    "2": "audit/strict_top50/grades/2026-12-18-cycle-005/16/views_2.jpg",
+    "3": "audit/strict_top50/grades/2026-12-18-cycle-005/16/views_3.jpg",
+    "4": "audit/strict_top50/grades/2026-12-18-cycle-005/16/section.jpg",
+    "K": "audit/strict_top50/grades/2026-12-18-cycle-005/16/11.jpg",
+    "L": "audit/strict_top50/grades/2026-12-18-cycle-005/16/12.jpg",
+    "M": "audit/strict_top50/grades/2026-12-18-cycle-005/16/comparison.jpg"
+  },
+  "limitations": [
+    "The archival photograph cannot verify modern doors. Current west service details and the roof remain weakly documented.",
+    "The stair and admissions desk lack matched close views. Their absence from the review angle does not establish missing geometry."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "A",
+        "B"
+      ],
+      "views": [
+        "1"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Compare the projecting stone surrounds and deep window reveals on the south range against B before adjusting trim depth."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "D",
+        "E"
+      ],
+      "views": [
+        "1",
+        "2",
+        "3",
+        "K",
+        "L",
+        "M"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "The dark arm finish now separates individual seats. Verify the patterned red upholstery and cushion seams against D before adding textile detail."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "C",
+        "H"
+      ],
+      "views": [
+        "1",
+        "2"
+      ],
+      "severity": "moderate",
+      "confidence": "low",
+      "observation_and_action": "Capture the student organizations stair from H and verify its connection to the upper level before revising the landing."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "C",
+        "E",
+        "F"
+      ],
+      "views": [
+        "1",
+        "2"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Frame the admissions desk from F. Check the striped front and slatted overhead lighting independently from the welcome center."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/stewart_center.blend",
+    "sha256": "f80e8cf244028bf6ddff67620e8e4ca6cd272479019372759d304e5cb2cad7a5",
+    "version": "5.3.1",
+    "meshes": 1695,
+    "faces": 132008,
+    "invalid": [],
+    "bounds": [
+      [
+        -74.31,
+        -58.025,
+        -0.0
+      ],
+      [
+        64.25,
+        42.16,
+        24.0
+      ]
+    ],
+    "external": [],
+    "libraries": [],
+    "collection": "Asset_stewart_center",
+    "views": [
+      [
+        "approach",
+        [
+          117.53,
+          -169.05,
+          19
+        ],
+        [
+          0.0,
+          0.0,
+          7.9799999999999995
+        ],
+        31
+      ],
+      [
+        "reverse",
+        [
+          -132.01999999999998,
+          146.51,
+          26.599999999999998
+        ],
+        [
+          0.0,
+          0.0,
+          7.9799999999999995
+        ],
+        32
+      ],
+      [
+        "south",
+        [
+          -34,
+          -108,
+          6
+        ],
+        [
+          -7,
+          -48,
+          7
+        ],
+        29
+      ],
+      [
+        "west",
+        [
+          -101,
+          20,
+          4
+        ],
+        [
+          -74,
+          22,
+          4
+        ],
+        31
+      ],
+      [
+        "in persp",
+        [
+          -63.5,
+          22.0,
+          3.0
+        ],
+        [
+          -38.0,
+          22.0,
+          4.8
+        ],
+        16.0
+      ],
+      [
+        "in persp",
+        [
+          -44.4,
+          -40.5,
+          2.4
+        ],
+        [
+          -66.0,
+          -40.5,
+          3.6
+        ],
+        16.0
+      ],
+      [
+        "in persp",
+        [
+          -50.0,
+          -25.0,
+          2.8
+        ],
+        [
+          -27.4,
+          -10.5,
+          2.0
+        ],
+        16.0
+      ],
+      [
+        "in ticket lobby",
+        [
+          -71.2,
+          22.1,
+          2.9
+        ],
+        [
+          -68,
+          22.5,
+          2.6
+        ],
+        20
+      ],
+      [
+        "in persp",
+        [
+          40.8,
+          -38.0,
+          2.7
+        ],
+        [
+          59.0,
+          -41.0,
+          2.3
+        ],
+        16.0
+      ],
+      [
+        "in persp",
+        [
+          -69.0,
+          -31.0,
+          2.7
+        ],
+        [
+          -57.5,
+          -17.0,
+          4.0
+        ],
+        16.0
+      ],
+      [
+        "west detail",
+        [
+          -79,
+          18,
+          1.7
+        ],
+        [
+          -74,
+          16,
+          1.7
+        ],
+        30
+      ],
+      [
+        "in row",
+        [
+          -46,
+          21.3,
+          1.95
+        ],
+        [
+          -44.1,
+          23.7,
+          0.92
+        ],
+        33
+      ],
+      [
+        "in gallery",
+        [
+          -40.35,
+          -22.12,
+          3.12
+        ],
+        [
+          -37,
+          -23,
+          2.46
+        ],
+        19
+      ]
+    ],
+    "stable": true,
+    "lighting": "Review world RGB 0.70 0.76 0.84, sun 2.6, 37 W interior fill, Cycles 8 samples, denoised."
+  },
+  "portability": "Blender 5.3.1 reopened the saved file. The arm material changed on the existing Loeb arm mesh. Bounds and the Asset_stewart_center collection were unchanged, with no external paths or linked libraries.",
+  "section_reading": "The 2.70 m cut places Loeb at the upper left, the library in the center and the long public hall across the lower part of the plan. The diagram shows more subdivisions on the admissions side.",
+  "previous_sha256": "8d4f3b87f73046d0cf8eb634748f52b9360818809178f1dfb73f75708d6c1c81"
+}
