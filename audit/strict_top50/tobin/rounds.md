@@ -1,0 +1,22 @@
+# Tobin · Sequential improvement rounds
+
+The target is a verified strict 10.0/10 for every assigned building. Each round visits each remaining building once in rank order. The [grading assignments](../assignments.json) give Tobin 23 reviews. Ten also list Tobin as model owner in the [project roster](../../../README.md). The other thirteen remain with Rossen for model changes.
+
+## Round 1 · 2026-12-18
+
+All ten models reopened in Blender. Each comparison uses matching cameras and lighting for the earlier and revised files. Game interactions need retesting after each library change. The component scores are strict photographic assessments. A rounded combined score can stay unchanged when one component improves.
+
+| Rank | Building and review | Baseline | Exterior | Interior | Combined | Comparison | Next check |
+|---:|---|---:|---:|---:|---:|---|---|
+| 3 | [Bell Tower](../reviews/rank-03-bell-tower.md) | [8.0](../grades/2026-12-18/03.json) | 8.5 | 7.7 | [8.1](../grades/2026-12-18-cycle-001/03.json) | [Images](../grades/2026-12-18-cycle-001/03/comparison.jpg) | Bell lettering and casting wear |
+| 5 | [University Hall](../reviews/rank-05-university-hall.md) | [8.4](../grades/2026-12-18/05.json) | 8.8 | 8.2 | [8.5](../grades/2026-12-18-cycle-001/05.json) | [Images](../grades/2026-12-18-cycle-001/05/comparison.jpg) | Commons furniture and lectern hardware |
+| 7 | [Electrical Engineering](../reviews/rank-07-electrical-engineering.md) | [8.2](../grades/2026-12-18/07.json) | 8.6 | 7.9 | [8.3](../grades/2026-12-18-cycle-001/07.json) | [Images](../grades/2026-12-18-cycle-001/07/comparison.jpg) | Bench instruments and chair backs |
+| 9 | [Stanley Coulter Hall](../reviews/rank-09-stanley-coulter-hall.md) | [8.1](../grades/2026-12-18/09.json) | 8.8 | 7.5 | [8.2](../grades/2026-12-18-cycle-001/09.json) | [Images](../grades/2026-12-18-cycle-001/09/comparison.jpg) | Main entrance capitals and jamb widths |
+| 39 | [University Lutheran Church](../reviews/rank-39-university-lutheran-church.md) | [8.2](../grades/2026-12-18/39.json) | 8.5 | 8.1 | [8.3](../grades/2026-12-18-cycle-001/39.json) | [Images](../grades/2026-12-18-cycle-001/39/comparison.jpg) | Café backrest pattern and lighting |
+| 41 | [Marriott Hall](../reviews/rank-41-marriott-hall.md) | [8.6](../grades/2026-12-18/41.json) | 8.8 | 8.4 | [8.6](../grades/2026-12-18-cycle-001/41.json) | [Images](../grades/2026-12-18-cycle-001/41/comparison.jpg) | Demonstration mixer and counter lip |
+| 43 | [Student Health Center (PUSH)](../reviews/rank-43-student-health-center-push.md) | [7.9](../grades/2026-12-18/43.json) | 8.8 | 7.1 | [8.0](../grades/2026-12-18-cycle-001/43.json) | [Images](../grades/2026-12-18-cycle-001/43/comparison.jpg) | Lab floor and check-in route |
+| 45 | [Krannert Building](../reviews/rank-45-krannert-building.md) | [8.2](../grades/2026-12-18/45.json) | 8.3 | 8.1 | [8.2](../grades/2026-12-18-cycle-001/45.json) | [Images](../grades/2026-12-18-cycle-001/45/comparison.jpg) | Study seating and floor finishes |
+| 47 | [St. Thomas Aquinas Center](../reviews/rank-47-st-thomas-aquinas-center.md) | [8.2](../grades/2026-12-18/47.json) | 8.8 | 7.7 | [8.3](../grades/2026-12-18-cycle-001/47.json) | [Images](../grades/2026-12-18-cycle-001/47/comparison.jpg) | Ramp route and plaque positions |
+| 49 | [Pi Kappa Phi (Omega)](../reviews/rank-49-pi-kappa-phi-omega.md) | [7.8](../grades/2026-12-18/49.json) | 8.6 | 7.0 | [7.8](../grades/2026-12-18-cycle-001/49.json) | [Images](../grades/2026-12-18-cycle-001/49/comparison.jpg) | Front marker placement and stair evidence |
+
+Round 2 starts with Bell Tower. All ten buildings remain below target.

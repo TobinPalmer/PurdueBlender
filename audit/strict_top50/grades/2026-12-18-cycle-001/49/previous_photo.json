@@ -1,0 +1,42 @@
+{
+  "rank": 49,
+  "name": "Pi Kappa Phi (Omega)",
+  "asset_sha256": "977670a82e7082f1b7c1e79089109373b502cd4326b2d770b74e000f4e1ae867",
+  "exterior": 9.0,
+  "interior": 8.8,
+  "status": "official",
+  "finding": "A traversable foyer stair now serves the documented basement dining room. The archive composite matches the chapter layout, while room dimensions and upper furnishings remain inferred.",
+  "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/pi_kappa_phi_50e4645/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/pi_kappa_phi_50e4645/)",
+  "views": [
+    "audit/campus_photo_review/revisions/49/lounge/int_L1_chapter_great_room.jpg",
+    "audit/campus_photo_review/revisions/49/lounge/int_L1_commercial_kitchen.jpg",
+    "audit/campus_photo_review/revisions/49/lounge/int_L1_dining_room.jpg",
+    "audit/campus_photo_review/revisions/49/lounge/int_L1_foyer_stair.jpg",
+    "audit/campus_photo_review/revisions/49/lounge/int_L1_rec_game_room.jpg",
+    "audit/campus_photo_review/revisions/49/lounge/int_L1_study_library.jpg",
+    "audit/campus_photo_review/revisions/49/lounge/int_L2_dorm_suite.jpg",
+    "audit/campus_photo_review/revisions/49/lounge/int_L2_gang_bathroom.jpg",
+    "audit/campus_photo_review/revisions/49/lounge/int_L3_commons.jpg",
+    "audit/campus_photo_review/revisions/49/lounge/int_archive.jpg",
+    "audit/campus_photo_review/revisions/49/lounge/int_descent.jpg",
+    "audit/campus_photo_review/revisions/49/lounge/int_dining.jpg",
+    "audit/campus_photo_review/revisions/49/lounge/int_landing.jpg",
+    "audit/campus_photo_review/revisions/49/lounge/int_tables.jpg",
+    "audit/campus_photo_review/revisions/49/lounge/matched_east_rear.jpg",
+    "audit/campus_photo_review/revisions/49/lounge/matched_roof_aerial_a1.jpg",
+    "audit/campus_photo_review/revisions/49/lounge/matched_sw_oblique_v4.jpg",
+    "audit/campus_photo_review/revisions/49/lounge/matched_west_front_v2.jpg",
+    "audit/campus_photo_review/revisions/49/lounge/matched_west_low_v1.jpg",
+    "audit/campus_photo_review/revisions/49/lounge/section.jpg"
+  ],
+  "references": [
+    "audit/pi_kappa_phi_50e4645/second_pass/sources/chapter_house_front_2019.jpg",
+    "audit/pi_kappa_phi_50e4645/second_pass/sources/recruitment_event_house_context_2023.jpg",
+    "research/second_pass/buildings/pi_kappa_phi_50e4645/sources/chapter_house_front_snow_undated.jpg",
+    "audit/pi_kappa_phi_50e4645/second_pass/sources/recruitment_wide_view_2023.jpg",
+    "https://purduepikapps.com/alumni/upcoming-alumni-events/",
+    "https://web.ics.purdue.edu/~pikapps/pictures/19992000/composite.jpg",
+    "https://web.ics.purdue.edu/~pikapps/pictures/20032004/pikapp100a.jpg"
+  ],
+  "report": "audit/campus_photo_review/revisions/49/lounge/README.md"
+}

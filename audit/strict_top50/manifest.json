@@ -2851,12 +2851,12 @@
       "name": "Pi Kappa Phi (Omega)",
       "owner": "Tobin",
       "asset": "modular/buildings/pi_kappa_phi_50e4645.blend",
-      "official_cell": "[9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/49/lounge/README.md) · official",
+      "official_cell": "[8.6/10 ext · 7.0/10 int](audit/strict_top50/reviews/rank-49-pi-kappa-phi-omega.md) · official",
       "strict_cell": "[7.8/10](audit/strict_top50/reviews/rank-49-pi-kappa-phi-omega.md)",
-      "game_cell": "Partial · 72 tested",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "977670a82e7082f1b7c1e79089109373b502cd4326b2d770b74e000f4e1ae867",
+      "asset_sha256": "b8197229fe02aa261c650bbbf2c488e34183c58964e5b0af69f36b9af9ac30ce",
       "official_baseline": "[9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/49/lounge/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/49/lounge/README.md",
@@ -2891,7 +2891,7 @@
         ]
       },
       "status": "completed",
-      "strict_exterior": 8.5,
+      "strict_exterior": 8.6,
       "strict_interior": 7.0,
       "strict_combined": 7.8,
       "gates": {
@@ -2909,7 +2909,7 @@
       "grader": "Tobin",
       "grade_basis": "independent_strict_review",
       "review_packet": "audit/strict_top50/reviews/rank-49-pi-kappa-phi-omega.md",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/49.json"
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/49.json"
     },
     {
       "rank": 50,
