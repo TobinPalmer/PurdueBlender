@@ -1,0 +1,453 @@
+{
+  "rank": 9,
+  "asset": "modular/buildings/stanley_coulter_hall.blend",
+  "asset_sha256": "602a3aab22d0611f529a990e488fa58fa652ad74d833a58cd96db94d87327872",
+  "identity": "SC · Stanley Coulter Hall · 640 Oval Drive · FID 56",
+  "identity_source": "audit/stanley_coulter_hall/second_pass/sources/purdue_footprint.json",
+  "phase": "Round 1 · South gallery glass and glazing bars",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin",
+  "status": "completed",
+  "exterior": 8.8,
+  "interior": 7.5,
+  "combined": 8.2,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.8,
+        "maximum": 3,
+        "basis": "The five gallery bays now show secondary bars beneath the transoms. Darker glass keeps the mullions readable. The lamp glow and reflected sky still differ from A.",
+        "sources": [
+          "A",
+          "B"
+        ],
+        "views": [
+          "V",
+          "L",
+          "M"
+        ]
+      },
+      "Entry and character": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "Low view confirms the stepped arch, colonnade and three rails. The jambs and capitals look heavier and simpler than in A.",
+        "sources": [
+          "A",
+          "D"
+        ],
+        "views": [
+          "K",
+          "V"
+        ]
+      },
+      "Massing and roof": {
+        "score": 1.8,
+        "maximum": 2,
+        "basis": "Low wings enclosing the court and the north block agree with the plans. Roof materials cannot be judged from plan.",
+        "sources": [
+          "B",
+          "E",
+          "F"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      },
+      "Materials and relief": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "Brick and limestone courses track the sill lines. The surround and base read almost white against the warmer stone in A and C.",
+        "sources": [
+          "A",
+          "C"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "The front and long rear are consistent with opposite approaches. The west wall is only partly constrained.",
+        "sources": [
+          "A",
+          "B",
+          "D"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.6,
+        "maximum": 3,
+        "basis": "Perimeter circulation and two deep second-floor rooms fit the plan. The cut offers limited evidence for corner stair connections.",
+        "sources": [
+          "E",
+          "F"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      },
+      "Distinctive rooms": {
+        "score": 1.9,
+        "maximum": 2.5,
+        "basis": "The paired teaching rooms have distinct lecture and workstation uses. Rake and reading area arrangement are estimates.",
+        "sources": [
+          "E",
+          "F"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      },
+      "Equipment and furnishings": {
+        "score": 1.3,
+        "maximum": 2,
+        "basis": "The paired rooms contain tablet desks and computer rows. No furniture schedule confirms row count or equipment.",
+        "sources": [
+          "F"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.0,
+        "maximum": 1.5,
+        "basis": "The internal vestibule carries the stepped opening through. The red chairs, yellow sofa and ceiling fixtures have weak support.",
+        "sources": [
+          "A",
+          "E",
+          "F"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Walkthrough consistency": {
+        "score": 0.7,
+        "maximum": 1,
+        "basis": "Gallery and stair landing are plausible relative to the court. Views do not establish a continuous route to every level.",
+        "sources": [
+          "E",
+          "F"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "A": "audit/stanley_coulter_hall/second_pass/sources/purdue_english_front.jpg",
+    "B": "audit/stanley_coulter_hall/second_pass/sources/streetview_north_close_2017.png",
+    "C": "audit/stanley_coulter_hall/second_pass/sources/garden_southward_2004.jpg",
+    "D": "audit/stanley_coulter_hall/second_pass/sources/streetview_south_front_2019.png",
+    "E": "audit/stanley_coulter_hall/second_pass/sources/plan_p13_img1_Im1.png",
+    "F": "audit/stanley_coulter_hall/second_pass/sources/plan_p14_img1_Im1.png",
+    "G": "audit/stanley_coulter_hall/second_pass/sources/purdue_footprint.json"
+  },
+  "publishers": {
+    "A": "Purdue English department, south entrance.",
+    "B, D": "Google Street View, 2017 north and 2019 south.",
+    "C": "MensetManus.net, 2004 garden approach.",
+    "E, F": "Purdue trustees, 2022 Exhibit C, pages 13–14. Source inventory compiled 2026-12-06.",
+    "G": "Purdue GIS snapshot. Repository sources checked 2026-12-18."
+  },
+  "views": {
+    "V": "audit/strict_top50/grades/2026-12-18-cycle-001/09/views.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18-cycle-001/09/section.jpg",
+    "K": "audit/strict_top50/grades/2026-12-18-cycle-001/09/11.jpg",
+    "L": "audit/strict_top50/grades/2026-12-18-cycle-001/09/12.jpg",
+    "M": "audit/strict_top50/grades/2026-12-18-cycle-001/09/comparison.jpg"
+  },
+  "limitations": [
+    "The west wall and inner court lack close photographic coverage.",
+    "Plans establish room boundaries and doors. The lecture seating, lab workstation count, bookcases and color scheme remain estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "A",
+        "B"
+      ],
+      "views": [
+        "L",
+        "M"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "The gallery now has narrow bars and darker glazing. Check the transom heights against A and compare daylight reflectance in the campus context."
+    },
+    {
+      "side": "Exterior",
+      "sources": [
+        "A",
+        "D"
+      ],
+      "views": [
+        "K",
+        "V"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Stepped arch blocks are visible above the doors. Measure the surround relative to door width and refine the capital mouldings in A."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "F"
+      ],
+      "views": [
+        "V"
+      ],
+      "severity": "moderate",
+      "confidence": "low",
+      "observation_and_action": "Obtain room-specific photographs for 231 and 239 before changing row spacing or workstation density. The plan establishes the footprint only."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "A",
+        "E",
+        "F"
+      ],
+      "views": [
+        "V"
+      ],
+      "severity": "moderate",
+      "confidence": "low",
+      "observation_and_action": "Verify upholstery and pendant lights with an interior photograph before assigning finishes. Retain the plan-supported partitions."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/stanley_coulter_hall.blend",
+    "sha256": "602a3aab22d0611f529a990e488fa58fa652ad74d833a58cd96db94d87327872",
+    "version": "5.3.1",
+    "meshes": 16,
+    "faces": 97408,
+    "invalid": [],
+    "bounds": [
+      [
+        -29.1778,
+        -25.8965,
+        -0.2
+      ],
+      [
+        29.291,
+        31.5346,
+        16.25
+      ]
+    ],
+    "external": [],
+    "libraries": [],
+    "collection": "Asset_stanley_coulter_hall",
+    "views": [
+      [
+        "se",
+        [
+          47.41639000000001,
+          -55.6495,
+          33.16667
+        ],
+        [
+          0.05649999999999977,
+          2.8194999999999997,
+          8.025
+        ],
+        32
+      ],
+      [
+        "nw",
+        [
+          -49.64215,
+          61.2885,
+          26.735080000000004
+        ],
+        [
+          0.05649999999999977,
+          2.8194999999999997,
+          8.025
+        ],
+        32
+      ],
+      [
+        "front",
+        [
+          0.05649999999999977,
+          -63.25047,
+          13.8719
+        ],
+        [
+          0.05649999999999977,
+          2.8194999999999997,
+          8.025
+        ],
+        34
+      ],
+      [
+        "roof",
+        [
+          1.8105699999999998,
+          5.74295,
+          116.19265000000001
+        ],
+        [
+          0.05649999999999977,
+          2.8194999999999997,
+          8.025
+        ],
+        32
+      ],
+      [
+        "int_01_lobby_1h02",
+        [
+          0.4864523035632473,
+          -11.993888616973146,
+          4.2
+        ],
+        [
+          0.6340890587012633,
+          -21.492741357622002,
+          3.6
+        ],
+        22.0
+      ],
+      [
+        "int_03_lecture_sc239",
+        [
+          9.831485108910014,
+          -14.819001334546153,
+          8.78
+        ],
+        [
+          3.0695709073755415,
+          -4.452834428158507,
+          7.4
+        ],
+        20.0
+      ],
+      [
+        "int_04_lab_sc231",
+        [
+          -9.167929850605088,
+          -15.00428812887783,
+          8.18
+        ],
+        [
+          -3.421873770166413,
+          -5.053788668023931,
+          7.5
+        ],
+        20.0
+      ],
+      [
+        "int_05_sc136_lounge",
+        [
+          4.424833101076467,
+          -14.432977933455659,
+          4.15
+        ],
+        [
+          9.509703191234717,
+          -19.854610175337623,
+          3.8
+        ],
+        22.0
+      ],
+      [
+        "south entrance",
+        [
+          4.543441830781683,
+          -34.93361041075347,
+          2
+        ],
+        [
+          0.4263428559961287,
+          -20.995909881906545,
+          3.55
+        ],
+        33
+      ],
+      [
+        "in basement rotunda",
+        [
+          0.06388354135048684,
+          3.611428926774625,
+          1.81
+        ],
+        [
+          0.3178995446246224,
+          7.2158117962934325,
+          2.43
+        ],
+        17
+      ],
+      [
+        "in upper gallery",
+        [
+          -12.695386200341456,
+          -19.699674343099677,
+          8
+        ],
+        [
+          11.30171546024513,
+          -19.326697277487845,
+          7.9
+        ],
+        22
+      ],
+      [
+        "entry",
+        [
+          -2,
+          -32,
+          1.6
+        ],
+        [
+          0.33,
+          -21.9,
+          3.55
+        ],
+        38
+      ],
+      [
+        "gallery",
+        [
+          3,
+          -32,
+          5.3
+        ],
+        [
+          0.33,
+          -21.6,
+          8.28
+        ],
+        35
+      ]
+    ],
+    "stable": true,
+    "lighting": "Review world RGB 0.70 0.76 0.84, sun 2.6 at Euler XYZ (0.83,-0.35,-0.15), 37 W camera fill for interior views only. Cycles 8 samples, denoised."
+  },
+  "portability": "Blender 5.3.1 reopened the saved file. Mesh copies validated, bounds and asset collection remained unchanged, and no external paths or linked libraries were found.",
+  "section_reading": "The 4.21 m cut distinguishes the central court and large north rooms. The pair of deep rooms south of the court agrees with the position of 231 and 239 on page 14.",
+  "previous_sha256": "ad6c53efe074f17c8c40eb7eccafc5ac04f767a717a2c22cf49788e78a269d30"
+}

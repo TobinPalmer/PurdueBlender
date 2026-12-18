@@ -243,29 +243,29 @@
   "modular/buildings/stanley_coulter_hall.blend": {
     "rank": 9,
     "name": "Stanley Coulter Hall",
-    "asset_sha256": "ad6c53efe074f17c8c40eb7eccafc5ac04f767a717a2c22cf49788e78a269d30",
-    "exterior": 9.2,
-    "interior": 9.1,
+    "asset_sha256": "602a3aab22d0611f529a990e488fa58fa652ad74d833a58cd96db94d87327872",
+    "exterior": 8.8,
+    "interior": 7.5,
     "status": "official",
-    "finding": "The closer view confirms the recessed central doors, inscription, three handrails, stone surround and alignment of the upper gallery. The courtyard also reads from the rotunda. The new sequence shows the skylight ribs, gallery benches, lecture tiers, computer lab and reading shelves. Added desktop inserts in the lecture rows. The room pair agrees with the floor plan for 231 and 239. The portico is pale and the upper transom appears less curved than in the entrance photo. The study furnishings are inferred.",
-    "previous": "**[10.0/10 ext · 10.0/10 int (r05)](audit/stanley_coulter_hall/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/stanley_coulter_hall/)",
+    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. The gallery divisions and glass improved. Capital profiles and teaching room details remain uncertain.",
+    "previous": "audit/campus_photo_review/revisions/9/ad6c53efe074/README.md",
     "views": [
-      "audit/campus_photo_review/revisions/9/ad6c53efe074/views_1.jpg",
-      "audit/campus_photo_review/revisions/9/ad6c53efe074/views_2.jpg",
-      "audit/campus_photo_review/revisions/9/ad6c53efe074/views_3.jpg",
-      "audit/campus_photo_review/revisions/9/ad6c53efe074/section.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-001/09/views.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/09/section.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/09/11.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/09/12.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/09/comparison.jpg"
     ],
     "references": [
       "audit/stanley_coulter_hall/second_pass/sources/purdue_english_front.jpg",
-      "audit/stanley_coulter_hall/second_pass/sources/garden_northward_2004.jpg",
       "audit/stanley_coulter_hall/second_pass/sources/streetview_north_close_2017.png",
-      "research/second_pass/buildings/stanley_coulter_hall/sources/purdue_english_front.jpg",
-      "https://www.cla.purdue.edu/academic/slc/images/about-us/about-us-2.jpeg",
       "audit/stanley_coulter_hall/second_pass/sources/garden_southward_2004.jpg",
       "audit/stanley_coulter_hall/second_pass/sources/streetview_south_front_2019.png",
-      "https://engineering.purdue.edu/~frosch/Renderings/Masterplans/2015.02663%20--%20Potter%20Engineering%20Center%20Study%20--%20SUPPLEMENTAL%20--%20spreads.pdf#page=33"
+      "audit/stanley_coulter_hall/second_pass/sources/plan_p13_img1_Im1.png",
+      "audit/stanley_coulter_hall/second_pass/sources/plan_p14_img1_Im1.png",
+      "audit/stanley_coulter_hall/second_pass/sources/purdue_footprint.json"
     ],
-    "report": "audit/campus_photo_review/revisions/9/ad6c53efe074/README.md"
+    "report": "audit/strict_top50/reviews/rank-09-stanley-coulter-hall.md"
   },
   "modular/buildings/lambertus_hall.blend": {
     "rank": 10,

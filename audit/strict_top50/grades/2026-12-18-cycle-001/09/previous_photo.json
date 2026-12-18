@@ -1,0 +1,27 @@
+{
+  "rank": 9,
+  "name": "Stanley Coulter Hall",
+  "asset_sha256": "ad6c53efe074f17c8c40eb7eccafc5ac04f767a717a2c22cf49788e78a269d30",
+  "exterior": 9.2,
+  "interior": 9.1,
+  "status": "official",
+  "finding": "The closer view confirms the recessed central doors, inscription, three handrails, stone surround and alignment of the upper gallery. The courtyard also reads from the rotunda. The new sequence shows the skylight ribs, gallery benches, lecture tiers, computer lab and reading shelves. Added desktop inserts in the lecture rows. The room pair agrees with the floor plan for 231 and 239. The portico is pale and the upper transom appears less curved than in the entrance photo. The study furnishings are inferred.",
+  "previous": "**[10.0/10 ext · 10.0/10 int (r05)](audit/stanley_coulter_hall/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/stanley_coulter_hall/)",
+  "views": [
+    "audit/campus_photo_review/revisions/9/ad6c53efe074/views_1.jpg",
+    "audit/campus_photo_review/revisions/9/ad6c53efe074/views_2.jpg",
+    "audit/campus_photo_review/revisions/9/ad6c53efe074/views_3.jpg",
+    "audit/campus_photo_review/revisions/9/ad6c53efe074/section.jpg"
+  ],
+  "references": [
+    "audit/stanley_coulter_hall/second_pass/sources/purdue_english_front.jpg",
+    "audit/stanley_coulter_hall/second_pass/sources/garden_northward_2004.jpg",
+    "audit/stanley_coulter_hall/second_pass/sources/streetview_north_close_2017.png",
+    "research/second_pass/buildings/stanley_coulter_hall/sources/purdue_english_front.jpg",
+    "https://www.cla.purdue.edu/academic/slc/images/about-us/about-us-2.jpeg",
+    "audit/stanley_coulter_hall/second_pass/sources/garden_southward_2004.jpg",
+    "audit/stanley_coulter_hall/second_pass/sources/streetview_south_front_2019.png",
+    "https://engineering.purdue.edu/~frosch/Renderings/Masterplans/2015.02663%20--%20Potter%20Engineering%20Center%20Study%20--%20SUPPLEMENTAL%20--%20spreads.pdf#page=33"
+  ],
+  "report": "audit/campus_photo_review/revisions/9/ad6c53efe074/README.md"
+}
