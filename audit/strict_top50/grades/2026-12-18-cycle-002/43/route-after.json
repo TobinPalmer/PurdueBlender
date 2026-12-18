@@ -1,0 +1,691 @@
+{
+  "sha256": "fadc5d51bbd14fe9603f92fa8c4ab884ab040d89a7089c8623732a738a183cb8",
+  "origin": [
+    -205.40750122070312,
+    330.6138916015625,
+    0.0
+  ],
+  "rotation_degrees": -50.6569950969,
+  "method": "Vertical rays down from 3.40 m at <= 10 mm spacing. Three lines per segment. Flag misses, unexpected surface heights and adjacent changes above 185 mm.",
+  "routes": {
+    "steps": [
+      {
+        "start": [
+          26.65,
+          10.19
+        ],
+        "end": [
+          27.52,
+          10.19
+        ],
+        "offset": -0.2,
+        "count": 89,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 0.56
+      },
+      {
+        "start": [
+          26.65,
+          10.19
+        ],
+        "end": [
+          27.52,
+          10.19
+        ],
+        "offset": 0,
+        "count": 89,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 0.56
+      },
+      {
+        "start": [
+          26.65,
+          10.19
+        ],
+        "end": [
+          27.52,
+          10.19
+        ],
+        "offset": 0.2,
+        "count": 89,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 0.56
+      },
+      {
+        "start": [
+          27.52,
+          10.19
+        ],
+        "end": [
+          27.52,
+          8.62
+        ],
+        "offset": -0.2,
+        "count": 158,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 0.56
+      },
+      {
+        "start": [
+          27.52,
+          10.19
+        ],
+        "end": [
+          27.52,
+          8.62
+        ],
+        "offset": 0,
+        "count": 158,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 0.56
+      },
+      {
+        "start": [
+          27.52,
+          10.19
+        ],
+        "end": [
+          27.52,
+          8.62
+        ],
+        "offset": 0.2,
+        "count": 158,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 0.56
+      },
+      {
+        "start": [
+          27.52,
+          8.62
+        ],
+        "end": [
+          20.6,
+          8.62
+        ],
+        "offset": -0.2,
+        "count": 694,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 0.56
+      },
+      {
+        "start": [
+          27.52,
+          8.62
+        ],
+        "end": [
+          20.6,
+          8.62
+        ],
+        "offset": 0,
+        "count": 694,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 0.56
+      },
+      {
+        "start": [
+          27.52,
+          8.62
+        ],
+        "end": [
+          20.6,
+          8.62
+        ],
+        "offset": 0.2,
+        "count": 694,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 0.56
+      },
+      {
+        "start": [
+          20.6,
+          8.62
+        ],
+        "end": [
+          20.6,
+          5.45
+        ],
+        "offset": -0.2,
+        "count": 319,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 1.408
+      },
+      {
+        "start": [
+          20.6,
+          8.62
+        ],
+        "end": [
+          20.6,
+          5.45
+        ],
+        "offset": 0,
+        "count": 319,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 1.408
+      },
+      {
+        "start": [
+          20.6,
+          8.62
+        ],
+        "end": [
+          20.6,
+          5.45
+        ],
+        "offset": 0.2,
+        "count": 319,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 1.408
+      },
+      {
+        "start": [
+          20.6,
+          5.45
+        ],
+        "end": [
+          28.73,
+          5.45
+        ],
+        "offset": -0.2,
+        "count": 814,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 1.4,
+        "max_z": 1.42
+      },
+      {
+        "start": [
+          20.6,
+          5.45
+        ],
+        "end": [
+          28.73,
+          5.45
+        ],
+        "offset": 0,
+        "count": 814,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 1.4,
+        "max_z": 1.42
+      },
+      {
+        "start": [
+          20.6,
+          5.45
+        ],
+        "end": [
+          28.73,
+          5.45
+        ],
+        "offset": 0.2,
+        "count": 814,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 1.4,
+        "max_z": 1.42
+      },
+      {
+        "start": [
+          28.73,
+          5.45
+        ],
+        "end": [
+          28.73,
+          3.6
+        ],
+        "offset": -0.2,
+        "count": 186,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 1.42,
+        "max_z": 1.42
+      },
+      {
+        "start": [
+          28.73,
+          5.45
+        ],
+        "end": [
+          28.73,
+          3.6
+        ],
+        "offset": 0,
+        "count": 186,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 1.42,
+        "max_z": 1.42
+      },
+      {
+        "start": [
+          28.73,
+          5.45
+        ],
+        "end": [
+          28.73,
+          3.6
+        ],
+        "offset": 0.2,
+        "count": 186,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 1.42,
+        "max_z": 1.42
+      }
+    ],
+    "slope": [
+      {
+        "start": [
+          26.65,
+          10.19
+        ],
+        "end": [
+          27.52,
+          10.19
+        ],
+        "offset": -0.2,
+        "count": 89,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 0.56
+      },
+      {
+        "start": [
+          26.65,
+          10.19
+        ],
+        "end": [
+          27.52,
+          10.19
+        ],
+        "offset": 0,
+        "count": 89,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 0.56
+      },
+      {
+        "start": [
+          26.65,
+          10.19
+        ],
+        "end": [
+          27.52,
+          10.19
+        ],
+        "offset": 0.2,
+        "count": 89,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 0.56
+      },
+      {
+        "start": [
+          27.52,
+          10.19
+        ],
+        "end": [
+          27.52,
+          8.62
+        ],
+        "offset": -0.2,
+        "count": 158,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 0.56
+      },
+      {
+        "start": [
+          27.52,
+          10.19
+        ],
+        "end": [
+          27.52,
+          8.62
+        ],
+        "offset": 0,
+        "count": 158,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 0.56
+      },
+      {
+        "start": [
+          27.52,
+          10.19
+        ],
+        "end": [
+          27.52,
+          8.62
+        ],
+        "offset": 0.2,
+        "count": 158,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 0.56
+      },
+      {
+        "start": [
+          27.52,
+          8.62
+        ],
+        "end": [
+          24.75,
+          8.62
+        ],
+        "offset": -0.2,
+        "count": 279,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 0.56
+      },
+      {
+        "start": [
+          27.52,
+          8.62
+        ],
+        "end": [
+          24.75,
+          8.62
+        ],
+        "offset": 0,
+        "count": 279,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 0.56
+      },
+      {
+        "start": [
+          27.52,
+          8.62
+        ],
+        "end": [
+          24.75,
+          8.62
+        ],
+        "offset": 0.2,
+        "count": 279,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 0.56
+      },
+      {
+        "start": [
+          24.75,
+          8.62
+        ],
+        "end": [
+          24.75,
+          5.45
+        ],
+        "offset": -0.2,
+        "count": 319,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 1.4
+      },
+      {
+        "start": [
+          24.75,
+          8.62
+        ],
+        "end": [
+          24.75,
+          5.45
+        ],
+        "offset": 0,
+        "count": 319,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 1.4
+      },
+      {
+        "start": [
+          24.75,
+          8.62
+        ],
+        "end": [
+          24.75,
+          5.45
+        ],
+        "offset": 0.2,
+        "count": 319,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 0.56,
+        "max_z": 1.4
+      },
+      {
+        "start": [
+          24.75,
+          5.45
+        ],
+        "end": [
+          28.73,
+          5.45
+        ],
+        "offset": -0.2,
+        "count": 399,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 1.4,
+        "max_z": 1.42
+      },
+      {
+        "start": [
+          24.75,
+          5.45
+        ],
+        "end": [
+          28.73,
+          5.45
+        ],
+        "offset": 0,
+        "count": 399,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 1.4,
+        "max_z": 1.42
+      },
+      {
+        "start": [
+          24.75,
+          5.45
+        ],
+        "end": [
+          28.73,
+          5.45
+        ],
+        "offset": 0.2,
+        "count": 399,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 1.4,
+        "max_z": 1.42
+      },
+      {
+        "start": [
+          28.73,
+          5.45
+        ],
+        "end": [
+          28.73,
+          3.6
+        ],
+        "offset": -0.2,
+        "count": 186,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 1.42,
+        "max_z": 1.42
+      },
+      {
+        "start": [
+          28.73,
+          5.45
+        ],
+        "end": [
+          28.73,
+          3.6
+        ],
+        "offset": 0,
+        "count": 186,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 1.42,
+        "max_z": 1.42
+      },
+      {
+        "start": [
+          28.73,
+          5.45
+        ],
+        "end": [
+          28.73,
+          3.6
+        ],
+        "offset": 0.2,
+        "count": 186,
+        "misses": 0,
+        "flagged": 0,
+        "examples": [],
+        "min_z": 1.42,
+        "max_z": 1.42
+      }
+    ]
+  },
+  "samples": 11070,
+  "flags": 0,
+  "core_seams": {
+    "lab": [
+      [
+        28.4,
+        4.0,
+        1.4
+      ],
+      [
+        28.4,
+        4.5,
+        1.4
+      ],
+      [
+        28.4,
+        5,
+        1.4
+      ],
+      [
+        28.4,
+        5.5,
+        1.4
+      ],
+      [
+        28.4,
+        6,
+        1.4
+      ]
+    ],
+    "landing": [
+      [
+        18.8,
+        6.295,
+        1.4
+      ],
+      [
+        20.6,
+        6.295,
+        1.4
+      ],
+      [
+        22.4,
+        6.295,
+        1.4
+      ],
+      [
+        23.5,
+        6.295,
+        1.4
+      ],
+      [
+        24.75,
+        6.295,
+        1.4
+      ],
+      [
+        26,
+        6.295,
+        1.4
+      ]
+    ]
+  }
+}
