@@ -1,0 +1,26 @@
+{
+  "rank": 25,
+  "name": "Class Of 1950",
+  "asset_sha256": "ba2e2cb8325e21122c8e1f29715aa7a75086a2f53e59d638b629aabb7a42f0af",
+  "exterior": 9.3,
+  "interior": 9.3,
+  "status": "official",
+  "finding": "The curved glass front follows the colonnade. Pale stone collars, roundels and benches align with the entrance imagery. The rear brick returns are less detailed. The two views of room 224 confirm the steep seating rake, twin screens, green boards, lecterns and lighting. The curved concourse retains the sculpture and plaque. The seminar room has simpler furniture. Projector housings and the spacing of the acoustic battens are approximations. The sculpture represents the composition without portrait detail. Only the artwork group changed in the site review. Building scores carry forward from the previous review.",
+  "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/class_of_1950/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/class_of_1950/)",
+  "views": [
+    "audit/campus_photo_review/revisions/25/524b68982416/views_1.jpg",
+    "audit/campus_photo_review/revisions/25/524b68982416/views_2.jpg",
+    "audit/campus_photo_review/revisions/25/524b68982416/views_3.jpg",
+    "audit/campus_photo_review/revisions/25/524b68982416/section.jpg",
+    "finished_site/regrade_2026_12_14/Class.jpg",
+    "finished_site/regrade_2026_12_14/detail_pass/Class.jpg"
+  ],
+  "references": [
+    "audit/class_of_1950/second_pass/sources/slideshare_slide1.jpg",
+    "audit/class_of_1950/second_pass/sources/slideshare_slide4.webp",
+    "audit/class_of_1950/second_pass/sources/slideshare_slide5.webp",
+    "audit/class_of_1950/second_pass/sources/aerial_cl50_crop.png",
+    "research/second_pass/buildings/class_of_1950/sources/aerial_world_imagery.png"
+  ],
+  "report": "audit/campus_photo_review/revisions/25/ba2e2cb8325e/README.md"
+}

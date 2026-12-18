@@ -1314,6 +1314,23 @@ elif rank == "25":
         box(x,13.71,7.19,.134,.47,.123,"steel")
         box(x,13.45,7.07,.334,.263,.249,"coal",radius=.025)
         box(x,13.45,6.939,.263,.211,.026,"paper")
+    # Trace tonal marks radiating from the drain locations in the aerial.
+    # Thin surface overlays only. There is no evidence for raised pipes.
+    palette.update(runoff="b9b5ad",wash="cecac3")
+    for x,y in ((-26.2,-9),(-26.2,4.5),(-15.5,-11.5),(-1.8,-11.5),
+                (-15.5,13.5),(-1.8,13.5),(8.4,-9),(8.4,4.5)):
+        central = -20 < x < 3
+        for sx in (-1,1):
+            for sy in (-1,1):
+                if y>10 and sy>0:
+                    continue
+                dx = sx*(5 if central and y<0 and sy>0 else 2.1)
+                dy = sy*(2.8 if central else 1.95)
+                length = math.hypot(dx,dy)
+                angle = math.degrees(math.atan2(dy,dx))
+                for start,end,width,color in ((.38,.64,.27,"runoff"),(.64,length,.19,"wash")):
+                    t=(start+end)/(2*length)
+                    box(x+t*dx,y+t*dy,10.181,end-start,width,.002,color,angle)
 elif rank == "19":
     # Preserve the interactive artwork object and its local coordinates.
     art = collection.all_objects['STON_122_Connex_profiles']

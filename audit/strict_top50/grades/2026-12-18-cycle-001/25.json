@@ -1,0 +1,535 @@
+{
+  "rank": 25,
+  "asset": "modular/buildings/class_of_1950.blend",
+  "asset_sha256": "3ebbaf54772e80506142b915a197e355a383a5bd3719c58a228305cc61719eef",
+  "identity": "CL50 · Class of 1950 Lecture Hall · 648 Oval Drive",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D231&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.8,
+  "interior": 8.1,
+  "combined": 8.5,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.7,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "section"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "section"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "section"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.3,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "section"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "section"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.5,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "views": [
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "section"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "views": [
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "section"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.6,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "views": [
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "section"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "views": [
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "section"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "views": [
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "section"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R1": "audit/class_of_1950/second_pass/sources/slideshare_slide1.jpg",
+    "R4": "audit/class_of_1950/second_pass/sources/aerial_cl50_crop.png",
+    "R2": "audit/class_of_1950/second_pass/sources/slideshare_slide4.webp",
+    "R3": "audit/class_of_1950/second_pass/sources/slideshare_slide5.webp"
+  },
+  "publishers": "Class of 1950 SlideShare presentation and aerial imagery",
+  "views": {
+    "00": "audit/strict_top50/grades/2026-12-18-cycle-001/25/00.jpg",
+    "01": "audit/strict_top50/grades/2026-12-18-cycle-001/25/01.jpg",
+    "02": "audit/strict_top50/grades/2026-12-18-cycle-001/25/02.jpg",
+    "03": "audit/strict_top50/grades/2026-12-18-cycle-001/25/03.jpg",
+    "04": "audit/strict_top50/grades/2026-12-18-cycle-001/25/04.jpg",
+    "05": "audit/strict_top50/grades/2026-12-18-cycle-001/25/05.jpg",
+    "06": "audit/strict_top50/grades/2026-12-18-cycle-001/25/06.jpg",
+    "07": "audit/strict_top50/grades/2026-12-18-cycle-001/25/07.jpg",
+    "08": "audit/strict_top50/grades/2026-12-18-cycle-001/25/08.jpg",
+    "09": "audit/strict_top50/grades/2026-12-18-cycle-001/25/09.jpg",
+    "10": "audit/strict_top50/grades/2026-12-18-cycle-001/25/10.jpg",
+    "11": "audit/strict_top50/grades/2026-12-18-cycle-001/25/11.jpg",
+    "12": "audit/strict_top50/grades/2026-12-18-cycle-001/25/12.jpg",
+    "13": "audit/strict_top50/grades/2026-12-18-cycle-001/25/13.jpg",
+    "14": "audit/strict_top50/grades/2026-12-18-cycle-001/25/14.jpg",
+    "section": "audit/strict_top50/grades/2026-12-18-cycle-001/25/section.jpg"
+  },
+  "limitations": [
+    "Low-resolution presentation slides limit finish judgments. Back-of-house circulation, accessible routes and room capacity are estimates. Separate site sculpture renders do not establish model contents."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R1",
+        "R4"
+      ],
+      "views": [
+        "00",
+        "01",
+        "02",
+        "03",
+        "04",
+        "05"
+      ],
+      "severity": "minor",
+      "confidence": "low",
+      "observation_and_action": "The curved colonnade in 00–01 follows R1. The stepped wings, two long seams and branching marks in 04–05 follow R4. The streaks are too regular and faint at the perimeter. Verify finer patterns and roof access details from higher resolution overhead imagery."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R2",
+        "R3"
+      ],
+      "views": [
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "severity": "moderate",
+      "confidence": "low",
+      "observation_and_action": "The bronze bench and figures in 08–09 match the grouping in R2. Views 06–07 and 13 show the raked rows and writing surfaces of R3. The lighting reads cooler under review fill. Confirm actual fixture temperatures and seat finishes before adjusting them. Views 10 and 14 show stair flights but do not verify the full accessible route."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/class_of_1950.blend",
+    "sha256": "3ebbaf54772e80506142b915a197e355a383a5bd3719c58a228305cc61719eef",
+    "version": "5.3.1",
+    "collection": "Asset_class_of_1950",
+    "meshes": 67,
+    "bounds": [
+      [
+        -30.5225,
+        -18.37,
+        0.0
+      ],
+      [
+        13.2025,
+        19.03,
+        10.96
+      ]
+    ],
+    "packed": 1,
+    "libraries": [],
+    "unpacked": [],
+    "missing": [],
+    "invalid": [],
+    "views": [
+      [
+        "south",
+        [
+          -8,
+          -66,
+          4
+        ],
+        [
+          -8,
+          -12,
+          5
+        ],
+        32
+      ],
+      [
+        "entry",
+        [
+          -27,
+          -33,
+          2
+        ],
+        [
+          -10,
+          -16,
+          4
+        ],
+        23
+      ],
+      [
+        "north east",
+        [
+          34,
+          46,
+          12
+        ],
+        [
+          -9,
+          3,
+          5
+        ],
+        27
+      ],
+      [
+        "west",
+        [
+          -67,
+          -3,
+          8
+        ],
+        [
+          -10,
+          0,
+          4
+        ],
+        32
+      ],
+      [
+        "roof",
+        [
+          -8.66,
+          -0.1,
+          72
+        ],
+        [
+          -8.66,
+          0,
+          10
+        ],
+        32
+      ],
+      [
+        "south drains",
+        [
+          -8.66,
+          -18,
+          26
+        ],
+        [
+          -8.66,
+          -10,
+          10
+        ],
+        24
+      ],
+      [
+        "in rear",
+        [
+          -9,
+          -5.4,
+          5.91
+        ],
+        [
+          -9,
+          12,
+          3
+        ],
+        22
+      ],
+      [
+        "in stage",
+        [
+          -9,
+          11.6,
+          2
+        ],
+        [
+          -9,
+          -4,
+          4
+        ],
+        22
+      ],
+      [
+        "in bench",
+        [
+          -12,
+          -12,
+          5.9
+        ],
+        [
+          -8.66,
+          -15.2,
+          5.2
+        ],
+        29
+      ],
+      [
+        "in bronze",
+        [
+          -8.5,
+          -12.6,
+          5.55
+        ],
+        [
+          -8.66,
+          -15.2,
+          5.2
+        ],
+        32
+      ],
+      [
+        "in west stair",
+        [
+          -28.4,
+          -8.15,
+          1.86
+        ],
+        [
+          -28.4,
+          -5,
+          2.7
+        ],
+        18
+      ],
+      [
+        "in board",
+        [
+          -5,
+          10.8,
+          1.9
+        ],
+        [
+          -12,
+          13.6,
+          2
+        ],
+        22
+      ],
+      [
+        "in lobby",
+        [
+          -16,
+          -11,
+          5.9
+        ],
+        [
+          -4,
+          -13,
+          5.6
+        ],
+        22
+      ],
+      [
+        "in aisle",
+        [
+          -17,
+          4,
+          3.8
+        ],
+        [
+          -7,
+          1,
+          3.2
+        ],
+        24
+      ],
+      [
+        "in east landing",
+        [
+          10.65,
+          -4.4,
+          3.8
+        ],
+        [
+          9.7,
+          -9,
+          4.78
+        ],
+        20
+      ]
+    ],
+    "stable": true,
+    "lighting": "Cycles 3 spp denoised, AgX, world RGB .82 .88 1, 1.4m camera fill 550W interior / 60W detail / off exterior"
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The cut shows a central hall with flanking rooms and curved concourse. The restored roof surface pattern earns one tenth for materials. No interior change.",
+  "change": "Added thin tonal markings around eight roof drains using R4. The marks approximate surface variation only. Their construction and cause are unverified.",
+  "previous_report": "audit/strict_top50/grades/2026-12-18/25.json",
+  "cycle": 1
+}

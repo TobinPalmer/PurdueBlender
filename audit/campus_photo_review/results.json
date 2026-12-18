@@ -764,28 +764,37 @@
   "modular/buildings/class_of_1950.blend": {
     "rank": 25,
     "name": "Class Of 1950",
-    "asset_sha256": "ba2e2cb8325e21122c8e1f29715aa7a75086a2f53e59d638b629aabb7a42f0af",
-    "exterior": 9.3,
-    "interior": 9.3,
+    "asset_sha256": "3ebbaf54772e80506142b915a197e355a383a5bd3719c58a228305cc61719eef",
+    "exterior": 8.8,
+    "interior": 8.1,
     "status": "official",
-    "finding": "The curved glass front follows the colonnade. Pale stone collars, roundels and benches align with the entrance imagery. The rear brick returns are less detailed. The two views of room 224 confirm the steep seating rake, twin screens, green boards, lecterns and lighting. The curved concourse retains the sculpture and plaque. The seminar room has simpler furniture. Projector housings and the spacing of the acoustic battens are approximations. The sculpture represents the composition without portrait detail. Only the artwork group changed in the site review. Building scores carry forward from the previous review.",
-    "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/class_of_1950/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/class_of_1950/)",
+    "finding": "The curved colonnade in 00–01 follows R1. The stepped wings, two long seams and branching marks in 04–05 follow R4. The streaks are too regular and faint at the perimeter. Verify finer patterns and roof access details from higher resolution overhead imagery. The bronze bench and figures in 08–09 match the grouping in R2. Views 06–07 and 13 show the raked rows and writing surfaces of R3. The lighting reads cooler under review fill. Confirm actual fixture temperatures and seat finishes before adjusting them. Views 10 and 14 show stair flights but do not verify the full accessible route.",
+    "previous": "audit/campus_photo_review/revisions/25/ba2e2cb8325e/README.md",
     "views": [
-      "audit/campus_photo_review/revisions/25/524b68982416/views_1.jpg",
-      "audit/campus_photo_review/revisions/25/524b68982416/views_2.jpg",
-      "audit/campus_photo_review/revisions/25/524b68982416/views_3.jpg",
-      "audit/campus_photo_review/revisions/25/524b68982416/section.jpg",
-      "finished_site/regrade_2026_12_14/Class.jpg",
-      "finished_site/regrade_2026_12_14/detail_pass/Class.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-001/25/00.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/25/01.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/25/02.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/25/03.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/25/04.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/25/05.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/25/06.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/25/07.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/25/08.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/25/09.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/25/10.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/25/11.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/25/12.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/25/13.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/25/14.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/25/section.jpg"
     ],
     "references": [
       "audit/class_of_1950/second_pass/sources/slideshare_slide1.jpg",
-      "audit/class_of_1950/second_pass/sources/slideshare_slide4.webp",
-      "audit/class_of_1950/second_pass/sources/slideshare_slide5.webp",
       "audit/class_of_1950/second_pass/sources/aerial_cl50_crop.png",
-      "research/second_pass/buildings/class_of_1950/sources/aerial_world_imagery.png"
+      "audit/class_of_1950/second_pass/sources/slideshare_slide4.webp",
+      "audit/class_of_1950/second_pass/sources/slideshare_slide5.webp"
     ],
-    "report": "audit/campus_photo_review/revisions/25/ba2e2cb8325e/README.md"
+    "report": "audit/strict_top50/reviews/rank-25-class-of-1950.md"
   },
   "modular/buildings/lawson_hall.blend": {
     "rank": 26,

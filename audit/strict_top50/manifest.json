@@ -1380,12 +1380,12 @@
       "name": "Class Of 1950",
       "owner": "Tobin",
       "asset": "modular/buildings/class_of_1950.blend",
-      "official_cell": "[9.3/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/25/ba2e2cb8325e/README.md) · official",
-      "strict_cell": "[8.4/10](audit/strict_top50/reviews/rank-25-class-of-1950.md)",
-      "game_cell": "Partial · 483 tested",
+      "official_cell": "[8.8/10 ext · 8.1/10 int](audit/strict_top50/reviews/rank-25-class-of-1950.md) · official",
+      "strict_cell": "[8.5/10](audit/strict_top50/reviews/rank-25-class-of-1950.md)",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "ba2e2cb8325e21122c8e1f29715aa7a75086a2f53e59d638b629aabb7a42f0af",
+      "asset_sha256": "3ebbaf54772e80506142b915a197e355a383a5bd3719c58a228305cc61719eef",
       "official_baseline": "[9.3/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/25/ba2e2cb8325e/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/25/ba2e2cb8325e/README.md",
@@ -1396,9 +1396,9 @@
         "local_sources": []
       },
       "status": "completed",
-      "strict_exterior": 8.7,
+      "strict_exterior": 8.8,
       "strict_interior": 8.1,
-      "strict_combined": 8.4,
+      "strict_combined": 8.5,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -1412,7 +1412,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/25.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/25.json",
       "review_packet": "audit/strict_top50/reviews/rank-25-class-of-1950.md"
     },
     {
