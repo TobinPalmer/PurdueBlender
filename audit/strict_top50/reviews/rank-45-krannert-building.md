@@ -1,21 +1,21 @@
-# Krannert Building · Round 3
+# Krannert Building · Round 4
 
-**8.3 exterior · 8.5 interior · 8.4 combined** · 2026-12-18 · Codex, Tobin
+**8.3 exterior · 8.6 interior · 8.5 combined** · 2026-12-18 · Codex, Tobin
 
 Krannert Building · 403 Mitch Daniels Blvd · Purdue GIS 54
 
-[Library](../../../modular/buildings/krannert_building.blend) · SHA-256 `adba1ca3871c354358a6f6fdfdc8e2a888226f8fa96f73cd034be8cf9aef1d54`
+[Library](../../../modular/buildings/krannert_building.blend) · SHA-256 `ded402abce4dd917cc47b7fa7f99f2fe1783d79bd745173079289f85aace7c6c`
 
-[Score record](../grades/2026-12-18-cycle-003/45.json) · [Round 2](../grades/2026-12-18-cycle-002/45.json) · [Baseline](../grades/2026-12-18/45.json) · [Inspection](../grades/2026-12-18-cycle-003/45/inspection.json) · [Section settings](../grades/2026-12-18-cycle-003/45/sections.json)
+[Score record](../grades/2026-12-18-cycle-004/45.json) · [Round 3](../grades/2026-12-18-cycle-003/45.json) · [Baseline](../grades/2026-12-18/45.json) · [Inspection](../grades/2026-12-18-cycle-004/45/inspection.json) · [Section settings](../grades/2026-12-18-cycle-004/45/sections.json)
 
-Plan C shows four round booth tables with opposed arcs. The previous model had three tables with separate chairs. The revised row has four tables with paired curved benches and ribbed red backs as in B. Both comparisons use matched cameras and lights. After reopening the file, all four booth assemblies and 20 adjacent furniture pieces reached floor level. No intersections appeared in 276 pair checks. All 32 height samples hit the expected tabletop, seat, cushion or screen.
+In B the winding table has pale dividers, dark outlets and light task chairs. The revision places 16 gray seats with curved backs on the existing five-spoke bases. Sixteen divider panels flank the eight existing lamps. After reopening, upward rays from all 16 stems met the seat undersides within 0.1 mm. All 16 cushion tops were at z 5.138 m. Every corner of each screen base met the tabletop at z 5.38 m. The comparison uses matched lighting and cameras.
 
 Blender 5.3.1 reopened the saved file. Mesh copies validated, bounds and asset collection remained unchanged, and no external paths or linked libraries were found.
 The 6.05 m section shows four pairs of curved seats along the window wall. The gathering tables remain between the booths and the service desk.
 
 ## Comparison
 
-![Earlier and revised study seating and finishes](../grades/2026-12-18-cycle-003/45/comparison.jpg)
+![Earlier and revised study seating and finishes](../grades/2026-12-18-cycle-004/45/comparison.jpg)
 
 ## Exterior
 
@@ -32,16 +32,16 @@ The 6.05 m section shows four pairs of curved seats along the window wall. The g
 | Criterion | Award | Sources → views | Assessment |
 |---|---:|---|---|
 | Layout and circulation | 2.5/3 | C → V,S | Spiral stair, desk and stack zones align with the plan. Peripheral partitions and connections beyond the library are less certain. |
-| Distinctive rooms | 2.3/2.5 | B,C → S,K,L,M | Four opposing pairs of curved seats now follow plan C. The high red backs and inset dark cushions match B. Larger study groups beyond the service desk are still missing. |
-| Equipment and furnishings | 1.7/2 | B,C → K,L,S,V | The booth tables measure 48 inches across as marked in C. The four nearby gathering groups have slender frames and red shells. The rolling task chairs remain simplified. |
-| Finishes and lighting | 1.3/1.5 | B → K,L,V,M | The fluted red screens and patterned navy upholstery follow B. The floor changes color abruptly near the desk and the dark ceiling extends closer to the tables than in B. |
+| Distinctive rooms | 2.3/2.5 | B,C → S,V | Four opposing pairs of curved seats now follow plan C. The high red backs and inset dark cushions match B. Larger study groups beyond the service desk are still missing. |
+| Equipment and furnishings | 1.8/2 | B,C → K,L,S,V,M | The pale frames, curved gray backs, privacy screens and outlet plates now follow B. The straight screen segments approximate the winding table and individual caster shapes are simplified. |
+| Finishes and lighting | 1.3/1.5 | B → V,K | The fluted red screens and patterned navy upholstery follow B. The floor changes color abruptly near the desk and the dark ceiling extends closer to the tables than in B. |
 | Walkthrough consistency | 0.7/1 | B,C → V,S | The stair and library views support a partial route. Upper floor circulation and trading room placement are unverified. |
 
 ## Remaining findings
 
 - Moderate · medium confidence · A → V · Compare pier recesses against A at matching sun angle before changing the pale stone color.
-- Moderate · medium confidence · B,C → K,V,S · Check rolling chair frames, privacy screens and outlet positions against B. Locate the larger study groups beyond the desk using C.
-- Moderate · medium confidence · B → K,L,V · Trace the floor transition and the extent of light ceiling tiles around the circular desk. Check the screen rib spacing against a closer image.
+- Moderate · medium confidence · B,C → K,L,V,S · Verify divider curvature and power plate spacing in B. Check the larger study groups beyond the desk against C and refine the caster housings.
+- Moderate · medium confidence · B → V,K · Trace the floor transition and the extent of light ceiling tiles around the circular desk. Check the screen rib spacing against a closer image.
 
 ## Evidence and views
 
@@ -49,6 +49,7 @@ Only the principal tower face is directly photographed. Rear entrances and roof 
 The MEL plan does not locate trading workstations or document the entire tower.
 C is a schematic furniture plan without a scale. Cluster centers, finish boundaries and the chair perforation pattern are estimates.
 The booth centers, back heights, upholstery pattern and arc lengths are estimates. The plan supplies the table diameter.
+Chair back rake, screen spacing and outlet locations are estimates. The view does not establish the exact furniture model.
 
 ### Sources
 
@@ -59,11 +60,11 @@ The booth centers, back heights, upholstery pattern and arc lengths are estimate
 
 ### Views
 
-- [V · views.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-003/45/views.jpg)
-- [S · section.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-003/45/section.jpg)
-- [K · 12.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-003/45/12.jpg)
-- [L · 13.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-003/45/13.jpg)
-- [M · comparison.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-003/45/comparison.jpg)
+- [V · views.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-004/45/views.jpg)
+- [S · section.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-004/45/section.jpg)
+- [K · 12.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-004/45/12.jpg)
+- [L · 13.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-004/45/13.jpg)
+- [M · comparison.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-004/45/comparison.jpg)
 
 - Wikimedia Commons, Krannert School of Management. Attribution in Krannert second_pass/sources/source_index.json.
 - Krannert Library furniture photograph hosted on Shopify CDN. Publisher not confirmed. Used only as corroborating visual evidence.

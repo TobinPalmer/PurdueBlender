@@ -2625,12 +2625,12 @@
       "name": "Krannert Building",
       "owner": "Tobin",
       "asset": "modular/buildings/krannert_building.blend",
-      "official_cell": "[8.3/10 ext · 8.5/10 int](audit/strict_top50/reviews/rank-45-krannert-building.md) · official",
-      "strict_cell": "[8.4/10](audit/strict_top50/reviews/rank-45-krannert-building.md)",
+      "official_cell": "[8.3/10 ext · 8.6/10 int](audit/strict_top50/reviews/rank-45-krannert-building.md) · official",
+      "strict_cell": "[8.5/10](audit/strict_top50/reviews/rank-45-krannert-building.md)",
       "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "adba1ca3871c354358a6f6fdfdc8e2a888226f8fa96f73cd034be8cf9aef1d54",
+      "asset_sha256": "ded402abce4dd917cc47b7fa7f99f2fe1783d79bd745173079289f85aace7c6c",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/45/57539a671a14/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/45/57539a671a14/README.md",
@@ -2647,8 +2647,8 @@
       },
       "status": "completed",
       "strict_exterior": 8.3,
-      "strict_interior": 8.5,
-      "strict_combined": 8.4,
+      "strict_interior": 8.6,
+      "strict_combined": 8.5,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -2664,7 +2664,7 @@
       "grader": "Tobin",
       "grade_basis": "independent_strict_review",
       "review_packet": "audit/strict_top50/reviews/rank-45-krannert-building.md",
-      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-003/45.json"
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-004/45.json"
     },
     {
       "rank": 46,

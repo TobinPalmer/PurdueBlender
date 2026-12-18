@@ -1485,18 +1485,18 @@
   "modular/buildings/krannert_building.blend": {
     "rank": 45,
     "name": "Krannert Building",
-    "asset_sha256": "adba1ca3871c354358a6f6fdfdc8e2a888226f8fa96f73cd034be8cf9aef1d54",
+    "asset_sha256": "ded402abce4dd917cc47b7fa7f99f2fe1783d79bd745173079289f85aace7c6c",
     "exterior": 8.3,
-    "interior": 8.5,
+    "interior": 8.6,
     "status": "official",
-    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Four paired booths match the plan. Rolling chairs, ceiling transitions and pier recesses still need review.",
-    "previous": "audit/strict_top50/grades/2026-12-18-cycle-003/45/prior.md",
+    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Task chairs, screens and power plates improved. Ceiling transitions, caster housings and pier recesses still need review.",
+    "previous": "audit/strict_top50/grades/2026-12-18-cycle-004/45/prior.md",
     "views": [
-      "audit/strict_top50/grades/2026-12-18-cycle-003/45/views.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-003/45/section.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-003/45/12.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-003/45/13.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-003/45/comparison.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-004/45/views.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-004/45/section.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-004/45/12.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-004/45/13.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-004/45/comparison.jpg"
     ],
     "references": [
       "audit/krannert_building/second_pass/sources/photos/Krannert_School_of_Management.JPG",
