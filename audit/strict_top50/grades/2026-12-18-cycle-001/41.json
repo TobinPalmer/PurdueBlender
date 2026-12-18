@@ -1,0 +1,565 @@
+{
+  "rank": 41,
+  "asset": "modular/buildings/marriot_hall_7cd3eb5.blend",
+  "asset_sha256": "ee5dfd68e118934d4868801fecada33ec0771970deaa80e2653156d3f3f50fbe",
+  "identity": "Marriott Hall · 900 Mitch Daniels Blvd · GIS 862",
+  "identity_source": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+  "phase": "Round 1 · Demonstration auditorium seating",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin",
+  "status": "completed",
+  "exterior": 8.8,
+  "interior": 8.4,
+  "combined": 8.6,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.7,
+        "maximum": 3,
+        "basis": "The glazed corner wraps across both levels. Upper mullions are less distinct in the bright model.",
+        "sources": [
+          "B",
+          "I",
+          "K"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Entry and character": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "The deep porch and tall piers frame the entry. The wall lettering is difficult to read compared with L.",
+        "sources": [
+          "B",
+          "K",
+          "L"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Massing and roof": {
+        "score": 1.9,
+        "maximum": 2,
+        "basis": "The hipped front roof and lower flat service roof agree with A. Individual vents are approximate.",
+        "sources": [
+          "A",
+          "I",
+          "B"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Materials and relief": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "The red eave and pale bands are recognizable. The photograph shows deeper shade under the roof.",
+        "sources": [
+          "I",
+          "K",
+          "L"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "The principal sides agree. The dock has no close matching photo.",
+        "sources": [
+          "A",
+          "B",
+          "I",
+          "K"
+        ],
+        "views": [
+          "V"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.5,
+        "maximum": 3,
+        "basis": "The café, open atrium, upper conference room and stair correspond broadly. Back-of-house movement is uncertain.",
+        "sources": [
+          "C",
+          "E",
+          "J"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      },
+      "Distinctive rooms": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "The teaching wall, fireplace and red café portal are present. The teaching station lacks the strong metal equipment silhouettes in D.",
+        "sources": [
+          "D",
+          "F",
+          "H"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Equipment and furnishings": {
+        "score": 1.7,
+        "maximum": 2,
+        "basis": "The swept upper edges and concave chair backs follow D more closely. The desk runs still appear straighter and the seats less closely grouped than in the photograph.",
+        "sources": [
+          "C",
+          "D",
+          "E"
+        ],
+        "views": [
+          "K",
+          "L",
+          "V",
+          "M"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "The atrium seating and blue counter pattern match. The warm dining ceiling has less tonal variation than F.",
+        "sources": [
+          "C",
+          "F",
+          "J"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Walkthrough consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "Glass entry and atrium lead naturally to coffee. The full upper route lacks a matching sequence.",
+        "sources": [
+          "C",
+          "H",
+          "J"
+        ],
+        "views": [
+          "V"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "A": "audit/marriot_hall_7cd3eb5/second_pass/sources/aerial_zoom_clean.png",
+    "B": "audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_01.jpg",
+    "C": "audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_04.jpg",
+    "D": "audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_05.jpg",
+    "E": "audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_06.jpg",
+    "F": "audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_07.jpg",
+    "H": "audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_08.jpg",
+    "I": "audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_09.jpg",
+    "J": "audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_10.jpg",
+    "K": "audit/marriot_hall_7cd3eb5/second_pass/sources/purdue_events_marriott_hall.jpg",
+    "L": "audit/marriot_hall_7cd3eb5/second_pass/sources/purdue_stories_marriott_2022.jpg",
+    "G": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json"
+  },
+  "publishers": {
+    "A": "Esri overhead.",
+    "B–J": "CSO Architects Marriott Hall project photographs, images 01 and 04–10.",
+    "K, L": "Purdue Events and Purdue Stories 2022 exterior.",
+    "G": "Purdue GIS snapshot. Repository sources checked 2026-12-18."
+  },
+  "views": {
+    "V": "audit/strict_top50/grades/2026-12-18-cycle-001/41/views.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18-cycle-001/41/section.jpg",
+    "K": "audit/strict_top50/grades/2026-12-18-cycle-001/41/19.jpg",
+    "L": "audit/strict_top50/grades/2026-12-18-cycle-001/41/20.jpg",
+    "M": "audit/strict_top50/grades/2026-12-18-cycle-001/41/comparison.jpg"
+  },
+  "limitations": [
+    "Equipment behind the teaching counter and loading area has limited close coverage.",
+    "Seating and café menu content can change."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "B",
+        "K",
+        "L"
+      ],
+      "views": [
+        "V"
+      ],
+      "severity": "minor",
+      "confidence": "medium",
+      "observation_and_action": "Check the building name against the brick strip in L from across the street before adjusting letter contrast."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "D",
+        "F",
+        "H"
+      ],
+      "views": [
+        "K",
+        "V"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "Reproduce the mixer, exposed equipment and counter lip visible in D. Preserve the sightlines to the demonstration surface."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "C",
+        "D",
+        "E"
+      ],
+      "views": [
+        "K",
+        "L",
+        "M"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "The new backs and rails curve together. Check the projecting center support, measure the desk sweep and verify seat pitch and aisle clearances before moving rows."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/marriot_hall_7cd3eb5.blend",
+    "sha256": "ee5dfd68e118934d4868801fecada33ec0771970deaa80e2653156d3f3f50fbe",
+    "version": "5.3.1",
+    "meshes": 22,
+    "faces": 83649,
+    "invalid": [],
+    "bounds": [
+      [
+        -300.0321,
+        -344.0524,
+        -0.02
+      ],
+      [
+        -260.5763,
+        -277.1624,
+        12.16
+      ]
+    ],
+    "external": [],
+    "libraries": [],
+    "collection": "Asset_marriot_hall_7cd3eb5",
+    "views": [
+      [
+        "doors.jpg",
+        [
+          -263.4343566894531,
+          -339.46099853515625,
+          1.5
+        ],
+        [
+          -267.9883117675781,
+          -338.49945068359375,
+          1.4700000286102295
+        ],
+        27.0
+      ],
+      [
+        "ext_se_oblique.jpg",
+        [
+          -244.28929138183594,
+          -362.8534851074219,
+          2.799999952316284
+        ],
+        [
+          -279.4432067871094,
+          -324.9958190917969,
+          5.199999809265137
+        ],
+        28.0
+      ],
+      [
+        "ext_se_entry_closeup.jpg",
+        [
+          -252.86631774902344,
+          -343.88812255859375,
+          2.0999999046325684
+        ],
+        [
+          -265.9209899902344,
+          -330.4410095214844,
+          4.300000190734863
+        ],
+        24.0
+      ],
+      [
+        "ext_west_jpr.jpg",
+        [
+          -320.3616943359375,
+          -345.16204833984375,
+          6.0
+        ],
+        [
+          -292.4836730957031,
+          -315.0486755371094,
+          4.5
+        ],
+        26.0
+      ],
+      [
+        "ext_ne_north_dock.jpg",
+        [
+          -246.7031707763672,
+          -260.8624572753906,
+          10.5
+        ],
+        [
+          -281.5486755371094,
+          -299.004150390625,
+          4.800000190734863
+        ],
+        28.0
+      ],
+      [
+        "ext_roof_aerial.jpg",
+        [
+          -280.49188232421875,
+          -312.9999694824219,
+          151.0
+        ],
+        [
+          -280.5,
+          -311.0,
+          5.0
+        ],
+        42.0
+      ],
+      [
+        "in pier.jpg",
+        [
+          -266.0809631347656,
+          -337.8417053222656,
+          1.6100000143051147
+        ],
+        [
+          -267.4721374511719,
+          -335.08734130859375,
+          1.899999976158142
+        ],
+        32
+      ],
+      [
+        "in case.jpg",
+        [
+          -267.2839050292969,
+          -332.1865539550781,
+          1.4600000381469727
+        ],
+        [
+          -265.302001953125,
+          -330.1884765625,
+          1.0199999809265137
+        ],
+        27
+      ],
+      [
+        "in prep.jpg",
+        [
+          -298.293212890625,
+          -315.1722412109375,
+          1.4800000190734863
+        ],
+        [
+          -296.2176818847656,
+          -314.0638122558594,
+          0.8199999928474426
+        ],
+        27
+      ],
+      [
+        "in stair.jpg",
+        [
+          -277.7575378417969,
+          -326.3890075683594,
+          1.600000023841858
+        ],
+        [
+          -277.56781005859375,
+          -321.38818359375,
+          2.559999942779541
+        ],
+        24.0
+      ],
+      [
+        "in serving.jpg",
+        [
+          -282.7124938964844,
+          -327.6391296386719,
+          1.5099999904632568
+        ],
+        [
+          -285.0939636230469,
+          -324.8187561035156,
+          1.1299999952316284
+        ],
+        27.0
+      ],
+      [
+        "in probe_01_atrium_i10.jpg",
+        [
+          -285.18145751953125,
+          -340.21923828125,
+          1.649999976158142
+        ],
+        [
+          -274.9290466308594,
+          -328.4775390625,
+          2.9000000953674316
+        ],
+        21.0
+      ],
+      [
+        "in probe_02_bistro_i4.jpg",
+        [
+          -281.41802978515625,
+          -331.2038879394531,
+          1.600000023841858
+        ],
+        [
+          -284.6488342285156,
+          -323.616943359375,
+          1.850000023841858
+        ],
+        21.0
+      ],
+      [
+        "in probe_03_lavazza_i9.jpg",
+        [
+          -270.19781494140625,
+          -336.1584167480469,
+          1.649999976158142
+        ],
+        [
+          -264.8197937011719,
+          -330.7365417480469,
+          1.9500000476837158
+        ],
+        22.0
+      ],
+      [
+        "in probe_04_jpr_i7.jpg",
+        [
+          -292.0264587402344,
+          -329.14691162109375,
+          1.600000023841858
+        ],
+        [
+          -298.8263854980469,
+          -329.1745300292969,
+          1.649999976158142
+        ],
+        21.0
+      ],
+      [
+        "in probe_05_demo_aud_i5.jpg",
+        [
+          -274.7601013183594,
+          -296.17657470703125,
+          3.0999999046325684
+        ],
+        [
+          -286.0275573730469,
+          -304.2223815917969,
+          2.3499999046325684
+        ],
+        20.0
+      ],
+      [
+        "in probe_06_f2_conf_i6.jpg",
+        [
+          -272.6497497558594,
+          -323.3682556152344,
+          6.349999904632568
+        ],
+        [
+          -265.6222229003906,
+          -330.1397705078125,
+          6.300000190734863
+        ],
+        20.0
+      ],
+      [
+        "in probe_07_kitchen.jpg",
+        [
+          -297.9653625488281,
+          -319.5709533691406,
+          1.7000000476837158
+        ],
+        [
+          -293.0100402832031,
+          -308.5507507324219,
+          1.4500000476837158
+        ],
+        22.0
+      ],
+      [
+        "in probe_08_f2_commons.jpg",
+        [
+          -285.21881103515625,
+          -331.0193176269531,
+          6.349999904632568
+        ],
+        [
+          -282.28173828125,
+          -315.50726318359375,
+          6.150000095367432
+        ],
+        21.0
+      ],
+      [
+        "in probe_05_demo_aud_i5.jpg",
+        [
+          -274.7601013183594,
+          -296.17657470703125,
+          3.0999999046325684
+        ],
+        [
+          -286.0275573730469,
+          -304.2223815917969,
+          2.3499999046325684
+        ],
+        20.0
+      ],
+      [
+        "in chair backs",
+        [
+          -288.47,
+          -300.67,
+          1.54
+        ],
+        [
+          -289.12,
+          -299.81,
+          0.84
+        ],
+        36
+      ]
+    ],
+    "stable": true,
+    "lighting": "Review world RGB 0.70 0.76 0.84, sun 2.6 at Euler XYZ (0.83,-0.35,-0.15), 37 W camera fill for interior views only. Cycles 8 samples, denoised."
+  },
+  "portability": "Blender 5.3.1 reopened the saved file. Mesh copies validated, bounds and asset collection remained unchanged, and no external paths or linked libraries were found.",
+  "section_reading": "Section S shows an open corner and adjoining teaching areas. The stair behind the food counter in C supports the vertical connection, though the service corridor remains approximate.",
+  "previous_sha256": "8f5609bb30cf75ec4f6cf40a112d08e405552ef9f09ccb48c3d720a5467bcd76"
+}

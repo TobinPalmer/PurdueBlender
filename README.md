@@ -55,15 +55,15 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 The totals include [Kyle’s eight libraries](#kyles-new-building-libraries). The **232** ranked buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**129 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
+**128 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
 
 | Owner | Buildings | Graded | Both ≥ 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
-| Tobin | 143 | 143 | 77 | 66 |
+| Tobin | 143 | 143 | 76 | 67 |
 | Rossen | 41 | 41 | 26 | 15 |
 | Tobin Mac | 48 | 48 | 22 | 26 |
 | Kyle | 8 | 6 | 4 | 4 |
-| All buildings | 240 | 238 | 129 | 111 |
+| All buildings | 240 | 238 | 128 | 112 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -116,7 +116,7 @@ The [strict top-50 queue](audit/strict_top50/README.md) follows the [strict grad
 | 38 | [Agricultural Administration Building](modular/buildings/agricultural_administration_building.blend) | Rossen | [9.3/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/38/hageman/README.md) · official | — | Partial · 155 tested |
 | 39 | [University Lutheran Church](modular/buildings/university_lutheran_church_20903f1.blend) | Tobin | [8.5/10 ext · 8.1/10 int](audit/strict_top50/reviews/rank-39-university-lutheran-church.md) · official | [8.3/10](audit/strict_top50/reviews/rank-39-university-lutheran-church.md) | Retest required |
 | 40 | [Yue-Kong Pao Hall](modular/buildings/massing_yue_kong_pao_hall_a3cb766.blend) | Rossen | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/40/bc97ebbaa8c7/README.md) · official | [8.5/10](audit/strict_top50/reviews/rank-40-yue-kong-pao-hall.md) | Partial · 426 tested |
-| 41 | [Marriott Hall](modular/buildings/marriot_hall_7cd3eb5.blend) | Tobin | [9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/41/coffee/README.md) · official | [8.6/10](audit/strict_top50/reviews/rank-41-marriott-hall.md) | Partial · 44 tested |
+| 41 | [Marriott Hall](modular/buildings/marriot_hall_7cd3eb5.blend) | Tobin | [8.8/10 ext · 8.4/10 int](audit/strict_top50/reviews/rank-41-marriott-hall.md) · official | [8.6/10](audit/strict_top50/reviews/rank-41-marriott-hall.md) | Retest required |
 | 42 | [Purdue Graduate Student Center](modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend) | Rossen | [9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/42/study/README.md) · official | [8.2/10](audit/strict_top50/reviews/rank-42-purdue-graduate-student-center.md) | Partial · 53 tested |
 | 43 | [Student Health Center (PUSH)](modular/buildings/student_health_center_push_1200c3b.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/43/lobby/README.md) · official | [7.9/10](audit/strict_top50/reviews/rank-43-student-health-center-push.md) | Partial · 21 tested |
 | 44 | [Ralph & Bettye Bailey Hall (BALY)](modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend) | Rossen | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/44/reception/README.md) · official | [8.7/10](audit/strict_top50/reviews/rank-44-ralph-bettye-bailey-hall-baly.md) | Partial · 28 tested |

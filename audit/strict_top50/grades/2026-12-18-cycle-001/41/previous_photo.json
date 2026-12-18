@@ -1,0 +1,42 @@
+{
+  "rank": 41,
+  "name": "Marriott Hall",
+  "asset_sha256": "8f5609bb30cf75ec4f6cf40a112d08e405552ef9f09ccb48c3d720a5467bcd76",
+  "exterior": 9.0,
+  "interior": 9.0,
+  "status": "official",
+  "finding": "The Lavazza corner now has the photographed curved case, stocked illuminated shelves and cup sign. Prep stations include tableware. Service routes remain approximate.",
+  "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/marriot_hall_7cd3eb5/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/marriot_hall_7cd3eb5/)",
+  "views": [
+    "audit/campus_photo_review/revisions/41/coffee/case.jpg",
+    "audit/campus_photo_review/revisions/41/coffee/doors.jpg",
+    "audit/campus_photo_review/revisions/41/coffee/doors_open.jpg",
+    "audit/campus_photo_review/revisions/41/coffee/ext_ne_north_dock.jpg",
+    "audit/campus_photo_review/revisions/41/coffee/ext_roof_aerial.jpg",
+    "audit/campus_photo_review/revisions/41/coffee/ext_se_entry_closeup.jpg",
+    "audit/campus_photo_review/revisions/41/coffee/ext_se_oblique.jpg",
+    "audit/campus_photo_review/revisions/41/coffee/ext_west_jpr.jpg",
+    "audit/campus_photo_review/revisions/41/coffee/pier.jpg",
+    "audit/campus_photo_review/revisions/41/coffee/prep.jpg",
+    "audit/campus_photo_review/revisions/41/coffee/probe_01_atrium_i10.jpg",
+    "audit/campus_photo_review/revisions/41/coffee/probe_02_bistro_i4.jpg",
+    "audit/campus_photo_review/revisions/41/coffee/probe_03_lavazza_i9.jpg",
+    "audit/campus_photo_review/revisions/41/coffee/probe_04_jpr_i7.jpg",
+    "audit/campus_photo_review/revisions/41/coffee/probe_05_demo_aud_i5.jpg",
+    "audit/campus_photo_review/revisions/41/coffee/probe_06_f2_conf_i6.jpg",
+    "audit/campus_photo_review/revisions/41/coffee/probe_07_kitchen.jpg",
+    "audit/campus_photo_review/revisions/41/coffee/probe_08_f2_commons.jpg",
+    "audit/campus_photo_review/revisions/41/coffee/section.jpg",
+    "audit/campus_photo_review/revisions/41/coffee/serving.jpg",
+    "audit/campus_photo_review/revisions/41/coffee/stair.jpg"
+  ],
+  "references": [
+    "audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_01.jpg",
+    "research/second_pass/buildings/marriot_hall_7cd3eb5/sources/cso_marriott_01.jpg",
+    "research/second_pass/buildings/marriot_hall_7cd3eb5/sources/cso_marriott_04.jpg",
+    "audit/marriot_hall_7cd3eb5/second_pass/sources/aerial_zoom_clean.png",
+    "https://www.csoinc.net/projects/marriott-hall/",
+    "https://archives.lib.purdue.edu/agents/corporate_entities/718"
+  ],
+  "report": "audit/campus_photo_review/revisions/41/coffee/README.md"
+}
