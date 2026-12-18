@@ -1,0 +1,570 @@
+{
+  "rank": 46,
+  "asset": "modular/buildings/massing_triangle_fraternity_8477ad9.blend",
+  "asset_sha256": "3062a52e7013801ae3b144d657390043aeae5fd7486d616a35c906b8338c0260",
+  "identity": "SOTRI · Triangle · 103 University St",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D645&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Post-2023 exterior and summer 2026 chapter lounge",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.4,
+  "interior": 7.6,
+  "combined": 8.0,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.6,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R7"
+        ],
+        "views": [
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "section"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R7"
+        ],
+        "views": [
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "section"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.7,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R7"
+        ],
+        "views": [
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "section"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R7"
+        ],
+        "views": [
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "section"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R7"
+        ],
+        "views": [
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "section"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.2,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R4",
+          "R5",
+          "R6"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "section"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.0,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R5",
+          "R6"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "section"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.6,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R5",
+          "R6"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "section"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R5",
+          "R6"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "section"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.7,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R4",
+          "R5",
+          "R6"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "section"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R1": "audit/massing_triangle_fraternity_8477ad9/second_pass/sources/photo_courtyard_hc2023_glazing_and_entry.jpg",
+    "R3": "audit/massing_triangle_fraternity_8477ad9/second_pass/sources/archival_debris_1969_perspective.jpg",
+    "R4": "audit/massing_triangle_fraternity_8477ad9/second_pass/sources/interior_lounge_west_wall_and_piano_nw.jpg",
+    "R5": "audit/massing_triangle_fraternity_8477ad9/second_pass/review_r02/comparisons/current_lounge.jpg",
+    "R6": "https://www.purduetriangle.com/about",
+    "R7": "audit/massing_triangle_fraternity_8477ad9/second_pass/sources/photo_se_corner_dusk_no_banner.jpg"
+  },
+  "publishers": "Triangle chapter and archival perspective and Purdue Triangle chapter. R5 refers only to the photograph on the left, R6 dates the furniture update, R7 shows the unbannered courtyard",
+  "views": {
+    "00": "audit/strict_top50/grades/2026-12-18-cycle-001/46/00.jpg",
+    "01": "audit/strict_top50/grades/2026-12-18-cycle-001/46/01.jpg",
+    "02": "audit/strict_top50/grades/2026-12-18-cycle-001/46/02.jpg",
+    "03": "audit/strict_top50/grades/2026-12-18-cycle-001/46/03.jpg",
+    "04": "audit/strict_top50/grades/2026-12-18-cycle-001/46/04.jpg",
+    "05": "audit/strict_top50/grades/2026-12-18-cycle-001/46/05.jpg",
+    "06": "audit/strict_top50/grades/2026-12-18-cycle-001/46/06.jpg",
+    "07": "audit/strict_top50/grades/2026-12-18-cycle-001/46/07.jpg",
+    "08": "audit/strict_top50/grades/2026-12-18-cycle-001/46/08.jpg",
+    "09": "audit/strict_top50/grades/2026-12-18-cycle-001/46/09.jpg",
+    "10": "audit/strict_top50/grades/2026-12-18-cycle-001/46/10.jpg",
+    "11": "audit/strict_top50/grades/2026-12-18-cycle-001/46/11.jpg",
+    "12": "audit/strict_top50/grades/2026-12-18-cycle-001/46/12.jpg",
+    "13": "audit/strict_top50/grades/2026-12-18-cycle-001/46/13.jpg",
+    "14": "audit/strict_top50/grades/2026-12-18-cycle-001/46/14.jpg",
+    "15": "audit/strict_top50/grades/2026-12-18-cycle-001/46/15.jpg",
+    "section": "audit/strict_top50/grades/2026-12-18-cycle-001/46/section.jpg"
+  },
+  "limitations": [
+    "Courtyard photo partly occluded. The historic perspective cannot establish current roof services. Bedrooms, dining and stair positions are estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R1",
+        "R3",
+        "R7"
+      ],
+      "views": [
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "severity": "minor",
+      "confidence": "low",
+      "observation_and_action": "The eight glazed bays and perpendicular masonry wing in 06–07 agree with R3 and R7. The banner in R1 is absent in R7 and should not be treated as a permanent omission. Check the recessed doorway trim, courtyard steps and railing positions against the dusk photograph."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "views": [
+        "00",
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "The chapter photograph on the left of R5 supersedes R4 for seating. Views 02 and 11 confirm two ivory sofas and round ottomans. R4 still supports the fireplace position. The dark surround and mantel objects now read in 01 and 15. Upholstery remains angular and the herringbone border is sparse. Check the study chairs and missing instruments next."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/massing_triangle_fraternity_8477ad9.blend",
+    "sha256": "3062a52e7013801ae3b144d657390043aeae5fd7486d616a35c906b8338c0260",
+    "version": "5.3.1",
+    "collection": "Asset_massing_triangle_fraternity_8477ad9",
+    "meshes": 526,
+    "bounds": [
+      [
+        -301.5574,
+        -236.1362,
+        0.0
+      ],
+      [
+        -264.1135,
+        -203.4872,
+        11.45
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": [],
+    "invalid": [],
+    "views": [
+      [
+        "in art",
+        [
+          -291.9371055758,
+          -227.7593669544,
+          2.94
+        ],
+        [
+          -293.0204734376,
+          -231.61178360559998,
+          2.44
+        ],
+        27
+      ],
+      [
+        "in hearth",
+        [
+          -293.7882656362,
+          -228.90029045070003,
+          2.68
+        ],
+        [
+          -299.14148828609996,
+          -226.10619252624002,
+          2.49
+        ],
+        25
+      ],
+      [
+        "in seating",
+        [
+          -284.600040186,
+          -224.97450225699998,
+          3.14
+        ],
+        [
+          -292.145643915,
+          -228.82417292710002,
+          1.94
+        ],
+        25
+      ],
+      [
+        "in piano",
+        [
+          -289.83236186498,
+          -231.7250469572,
+          2.87
+        ],
+        [
+          -287.06507083747,
+          -231.07778939009,
+          2.157
+        ],
+        24
+      ],
+      [
+        "in bedroom",
+        [
+          -284.8232909886,
+          -212.37403167590003,
+          5.77
+        ],
+        [
+          -286.54106428295,
+          -214.84899751344,
+          5.04
+        ],
+        20
+      ],
+      [
+        "in stair",
+        [
+          -292.2239658578,
+          -213.7967092233,
+          2.7
+        ],
+        [
+          -291.740439328,
+          -210.6785203128,
+          2.48
+        ],
+        21
+      ],
+      [
+        "courtyard",
+        [
+          -243.56078515000002,
+          -253.98190722,
+          22
+        ],
+        [
+          -282.66435297000004,
+          -219.92444136999998,
+          5
+        ],
+        56
+      ],
+      [
+        "east",
+        [
+          -244.661893394,
+          -220.34045126,
+          3.73
+        ],
+        [
+          -279.81189063,
+          -218.000004158,
+          4.6
+        ],
+        35
+      ],
+      [
+        "west",
+        [
+          -332.51282817,
+          -213.58965512,
+          15
+        ],
+        [
+          -284.63690681,
+          -218.8713358,
+          4.5
+        ],
+        50
+      ],
+      [
+        "north",
+        [
+          -293.21656593,
+          -165.62296075,
+          20
+        ],
+        [
+          -283.12407710499997,
+          -218.411611665,
+          4.8
+        ],
+        49
+      ],
+      [
+        "roof",
+        [
+          -283.6642629346,
+          -219.9077063365,
+          54
+        ],
+        [
+          -283.66399562000004,
+          -219.89770991,
+          0
+        ],
+        53
+      ],
+      [
+        "in lounge",
+        [
+          -282.3663484703,
+          -225.61444077899998,
+          2.8
+        ],
+        [
+          -296.0715663835,
+          -228.6191540243,
+          2.74
+        ],
+        23
+      ],
+      [
+        "in lounge_courtyard",
+        [
+          -296.3280984713,
+          -226.2414468766,
+          2.85
+        ],
+        [
+          -283.465682373,
+          -223.704371418,
+          2.71
+        ],
+        23
+      ],
+      [
+        "in foyer",
+        [
+          -283.3368924778,
+          -219.6363604617,
+          2.77
+        ],
+        [
+          -283.622394631,
+          -216.0974639524,
+          2.73
+        ],
+        24
+      ],
+      [
+        "in dining",
+        [
+          -297.7359793248,
+          -222.402440302,
+          2.66
+        ],
+        [
+          -290.7968440508,
+          -218.7866414184,
+          2.62
+        ],
+        24
+      ],
+      [
+        "in detail mantel",
+        [
+          -296.4132046027,
+          -227.17950708,
+          2.49
+        ],
+        [
+          -299.2466819084,
+          -226.523529682,
+          2.48
+        ],
+        23
+      ]
+    ],
+    "stable": true,
+    "lighting": "Cycles 3 spp denoised, AgX, world RGB .82 .88 1, 1.4m camera fill 550W interior / 60W detail / off exterior"
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The section shows the perpendicular wings. The newer evidence supports two tenths for furniture and one for the lounge identity. The hearth detailing adds one tenth for finish. Upper-floor layouts remain estimates.",
+  "change": "Added dark fireplace side pieces, metal edging and pulls, mantel books, greenery and a gold bench pillow. Retained the summer 2026 ivory seating after checking the newer chapter photograph.",
+  "previous_report": "audit/strict_top50/grades/2026-12-18/46.json",
+  "cycle": 1
+}

@@ -2671,12 +2671,12 @@
       "name": "Triangle",
       "owner": "Rossen",
       "asset": "modular/buildings/massing_triangle_fraternity_8477ad9.blend",
-      "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/46/lounge/README.md) · official",
-      "strict_cell": "[7.8/10](audit/strict_top50/reviews/rank-46-triangle.md)",
-      "game_cell": "Partial · 7 tested",
+      "official_cell": "[8.4/10 ext · 7.6/10 int](audit/strict_top50/reviews/rank-46-triangle.md) · official",
+      "strict_cell": "[8.0/10](audit/strict_top50/reviews/rank-46-triangle.md)",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "331676ee470d0300d231d9a2dfb2f0779005a55534047be94801b86dd2a66d62",
+      "asset_sha256": "3062a52e7013801ae3b144d657390043aeae5fd7486d616a35c906b8338c0260",
       "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/46/lounge/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/46/lounge/README.md",
@@ -2709,8 +2709,8 @@
       },
       "status": "completed",
       "strict_exterior": 8.4,
-      "strict_interior": 7.2,
-      "strict_combined": 7.8,
+      "strict_interior": 7.6,
+      "strict_combined": 8.0,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -2724,7 +2724,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/46.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/46.json",
       "review_packet": "audit/strict_top50/reviews/rank-46-triangle.md"
     },
     {

@@ -4567,6 +4567,37 @@ elif rank=="40":
             if abs(f.normal.y)<.45:
                 f.material_index=1
         letters['plaza_returns']=True
+elif rank=="46":
+    # Summer 2026 chapter photo, left side of current_lounge.jpg.
+    frame(-300.005787,-232.465361,math.degrees(math.atan2(-.02673146,.99964265)))
+    palette.update(iron46="242221",brass46="90704c",fern46="355133",sage46="657347")
+    # Recessed firebox, substantial dark cheeks and inset metal door borders.
+    for y in (4.832,7.066):
+        box(.663,y,2.075,.248,.372,.986,"iron46",radius=.009)
+        for offset in (-.124,.124):
+            box(.791,y+offset,2.075,.009,.014,.937,"brass46")
+    for z in (1.64,2.412):
+        box(.657,5.94,z,.049,1.844,.045,"iron46")
+    for y in (5.118,5.662,6.238,6.778):
+        box(.656,y,2.026,.032,.031,.741,"iron46")
+    for y in (5.74,6.16):
+        box(.694,y,2.055,.063,.023,.139,"brass46",radius=.009)
+    for i in range(6):
+        h=(.184,.235,.17,.251,.192,.226)[i]
+        box(.686,6.532+i*.056,2.681+h/2,.153,.051,h,
+            ("walnut","gold","coal","oak","rust","cream")[i])
+    box(.694,4.985,2.762,.174,.254,.164,"coal",radius=.032)
+    for i in range(22):
+        a=i*2.4
+        tr=pose @ Matrix.Translation((.70+.12*math.cos(a),4.98+.208*math.sin(a),
+                                      2.85+.068*math.cos(3*a))) @ Matrix.Rotation(a,4,'Z')
+        vs=bmesh.ops.create_icosphere(bm,subdivisions=2,radius=1,
+             matrix=tr @ Matrix.Diagonal((.092,.039,.056,1)))['verts']
+        ink=finish_slot("fern46" if i%3 else "sage46")
+        for v in vs:
+            for f in v.link_faces:
+                f.material_index=ink
+    box(.62,8.67,1.859,.24,.493,.491,"gold",radius=.084,tilt=-10)
 elif rank=="151":
     frame(-750.4582,495.4768,33.0383)
     # Two wheeled equipment trunks beside the rehearsal room piano.
