@@ -2851,12 +2851,12 @@
       "name": "Pi Kappa Phi (Omega)",
       "owner": "Tobin",
       "asset": "modular/buildings/pi_kappa_phi_50e4645.blend",
-      "official_cell": "[8.6/10 ext · 7.0/10 int](audit/strict_top50/reviews/rank-49-pi-kappa-phi-omega.md) · official",
-      "strict_cell": "[7.8/10](audit/strict_top50/reviews/rank-49-pi-kappa-phi-omega.md)",
+      "official_cell": "[8.7/10 ext · 7.0/10 int](audit/strict_top50/reviews/rank-49-pi-kappa-phi-omega.md) · official",
+      "strict_cell": "[7.9/10](audit/strict_top50/reviews/rank-49-pi-kappa-phi-omega.md)",
       "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "b8197229fe02aa261c650bbbf2c488e34183c58964e5b0af69f36b9af9ac30ce",
+      "asset_sha256": "d6b9bc95480e3440661cd312bf4709561c7727fa608e35bd79739bc20202ee85",
       "official_baseline": "[9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/49/lounge/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/49/lounge/README.md",
@@ -2891,9 +2891,9 @@
         ]
       },
       "status": "completed",
-      "strict_exterior": 8.6,
+      "strict_exterior": 8.7,
       "strict_interior": 7.0,
-      "strict_combined": 7.8,
+      "strict_combined": 7.9,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -2909,7 +2909,7 @@
       "grader": "Tobin",
       "grade_basis": "independent_strict_review",
       "review_packet": "audit/strict_top50/reviews/rank-49-pi-kappa-phi-omega.md",
-      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/49.json"
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-002/49.json"
     },
     {
       "rank": 50,

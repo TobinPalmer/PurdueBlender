@@ -17,7 +17,7 @@ All ten models reopened in Blender. Each comparison uses matching cameras and li
 | 43 | [Student Health Center (PUSH)](../grades/2026-12-18-cycle-002/43/prior.md) | [7.9](../grades/2026-12-18/43.json) | 8.8 | 7.1 | [8.0](../grades/2026-12-18-cycle-001/43.json) | [Images](../grades/2026-12-18-cycle-001/43/comparison.jpg) | Lab floor and check-in route |
 | 45 | [Krannert Building](../grades/2026-12-18-cycle-002/45/prior.md) | [8.2](../grades/2026-12-18/45.json) | 8.3 | 8.1 | [8.2](../grades/2026-12-18-cycle-001/45.json) | [Images](../grades/2026-12-18-cycle-001/45/comparison.jpg) | Study seating and floor finishes |
 | 47 | [St. Thomas Aquinas Center](../grades/2026-12-18-cycle-002/47/prior.md) | [8.2](../grades/2026-12-18/47.json) | 8.8 | 7.7 | [8.3](../grades/2026-12-18-cycle-001/47.json) | [Images](../grades/2026-12-18-cycle-001/47/comparison.jpg) | Ramp route and plaque positions |
-| 49 | [Pi Kappa Phi (Omega)](../reviews/rank-49-pi-kappa-phi-omega.md) | [7.8](../grades/2026-12-18/49.json) | 8.6 | 7.0 | [7.8](../grades/2026-12-18-cycle-001/49.json) | [Images](../grades/2026-12-18-cycle-001/49/comparison.jpg) | Front marker placement and stair evidence |
+| 49 | [Pi Kappa Phi (Omega)](../grades/2026-12-18-cycle-002/49/prior.md) | [7.8](../grades/2026-12-18/49.json) | 8.6 | 7.0 | [7.8](../grades/2026-12-18-cycle-001/49.json) | [Images](../grades/2026-12-18-cycle-001/49/comparison.jpg) | Front marker placement and stair evidence |
 
 ## Round 2 · 2026-12-18
 
@@ -32,5 +32,6 @@ All ten models reopened in Blender. Each comparison uses matching cameras and li
 | 43 | [Student Health Center (PUSH)](../reviews/rank-43-student-health-center-push.md) | 8.0 | 8.8 | 7.2 | [8.0](../grades/2026-12-18-cycle-002/43.json) | [Images](../grades/2026-12-18-cycle-002/43/comparison.jpg) | Confirm actual levels and accessible route, check steep slope |
 | 45 | [Krannert Building](../reviews/rank-45-krannert-building.md) | 8.2 | 8.3 | 8.4 | [8.4](../grades/2026-12-18-cycle-002/45.json) | [Images](../grades/2026-12-18-cycle-002/45/comparison.jpg) | Booth count, rolling seats and pier recesses |
 | 47 | [St. Thomas Aquinas Center](../reviews/rank-47-st-thomas-aquinas-center.md) | 8.3 | 8.8 | 7.9 | [8.4](../grades/2026-12-18-cycle-002/47.json) | [Images](../grades/2026-12-18-cycle-002/47/comparison.jpg) | Ramp landing, plaque height and count, canopy projection |
+| 49 | [Pi Kappa Phi (Omega)](../reviews/rank-49-pi-kappa-phi-omega.md) | 7.8 | 8.7 | 7.0 | [7.9](../grades/2026-12-18-cycle-002/49.json) | [Images](../grades/2026-12-18-cycle-002/49/comparison.jpg) | Dormer surrounds, marker setback and basement circulation |
 
-Pi Kappa Phi (Omega) is next. All ten buildings remain below target.
+Round 2 is complete. Bell Tower is next in round 3. All ten buildings remain below target.
