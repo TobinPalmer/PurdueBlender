@@ -1,0 +1,30 @@
+{
+  "rank": 20,
+  "name": "Knoy Hall",
+  "asset_sha256": "53de42aeb24d08b69733722d0161b26b37d9ecfa1abe1f44157537b06974e3c8",
+  "exterior": 9.1,
+  "interior": 9.1,
+  "status": "official",
+  "finding": "The stepped brick returns and continuous bands meet the recessed entrance at the angle visible in the approach photos. The new lights follow the canopy ribs above the ramp. The west service door has less trim. Blue handrails and lockers connect the brick lobby to the stair. The ground-floor mechanics benches retain clear space around the presses. Separate upper lab stations now have monitors, keyboards and mice. Trainer bays remain sparse. The photographs constrain the entry better than the upper workstations. Screen content and trainer fittings are representative.",
+  "previous": "[9.08/10 ext · 9.32/10 int (r05)](audit/knoy_hall/second_pass/review_r05/result.json)",
+  "views": [
+    "audit/campus_photo_review/revisions/20/53de42aeb24d/views_1.jpg",
+    "audit/campus_photo_review/revisions/20/53de42aeb24d/views_2.jpg",
+    "audit/campus_photo_review/revisions/20/53de42aeb24d/views_3.jpg",
+    "audit/campus_photo_review/revisions/20/53de42aeb24d/section.jpg"
+  ],
+  "references": [
+    "audit/knoy_hall/second_pass/sources/psd4198_knoy_hallway_2009.jpg",
+    "audit/knoy_hall/second_pass/sources/flickr_69087768_knoy_west_nw_entrance.jpg",
+    "audit/knoy_hall/second_pass/sources/gateway2018_p38_knoy_hall_1984_entrance.jpg",
+    "audit/knoy_hall/second_pass/sources/archives_pbuildings_cdm4_interior_construction.jpg",
+    "audit/knoy_hall/second_pass/sources/polytechnic_knoy_interior_labs_sheet.jpg",
+    "audit/knoy_hall/second_pass/r02/exterior/e.jpg",
+    "audit/knoy_hall/second_pass/r04/exterior/n.jpg",
+    "audit/knoy_hall/second_pass/r04/exterior/ne.jpg",
+    "audit/knoy_hall/second_pass/sources/hist152_2018_knoy_main_entrance.jpg",
+    "https://polytechnic.purdue.edu/sites/default/files/styles/featured_image/public/article-images/Knoy-featured.jpg?itok=wcvG00BW",
+    "https://hist152purdue.wordpress.com/wp-content/uploads/2018/08/knoy-hall.jpg?w=1200"
+  ],
+  "report": "audit/campus_photo_review/revisions/20/53de42aeb24d/README.md"
+}

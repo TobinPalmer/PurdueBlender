@@ -80,5 +80,6 @@ The assignment clarification came after ranks 3, 5, 7, 9, 39 and 41. They keep t
 | 14 | [Forney Hall of Chemical Engineering](../reviews/rank-14-forney-hall-of-chemical-engineering.md) | 8.3 | 8.7 | 8.1 | [8.4](../grades/2026-12-18-cycle-005/14.json) | [Images](../grades/2026-12-18-cycle-005/14/comparison.jpg) | Remaining high-bay instruments, tubing, stair approach, history panels and northeast window returns |
 | 16 | [Stewart Center](../reviews/rank-16-stewart-center.md) | 8.1 | 8.4 | 7.8 | [8.1](../grades/2026-12-18-cycle-005/16.json) | [Images](../grades/2026-12-18-cycle-005/16/comparison.jpg) | Check arm sheen, Loeb patterned upholstery, student organizations stair, admissions desk, window reveals and roof details |
 | 18 | [Neil Armstrong Hall](../reviews/rank-18-neil-armstrong-hall.md) | 8.4 | 8.8 | 8.0 | [8.4](../grades/2026-12-18-cycle-005/18.json) | [Images](../grades/2026-12-18-cycle-005/18/comparison.jpg) | Verify far bridge slab edges, capsule clearance, teaching rooms, west brick return and roof equipment |
+| 20 | [Knoy Hall](../reviews/rank-20-knoy-hall.md) | 8.1 | 8.7 | 7.6 | [8.2](../grades/2026-12-18-cycle-005/20.json) | [Images](../grades/2026-12-18-cycle-005/20/comparison.jpg) | Match remaining test stations, northwest frame widths, entrance blocks, lab contrast and stair route |
 
-10 of 23 complete in round 5. Next in order are 20, 22, 24, 26, 28, 30, 32, 34, 36, 43, 45, 47, 49.
+11 of 23 complete in round 5. Next in order are 22, 24, 26, 28, 30, 32, 34, 36, 43, 45, 47, 49.

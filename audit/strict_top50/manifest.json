@@ -1110,12 +1110,12 @@
       "name": "Knoy Hall",
       "owner": "Rossen",
       "asset": "modular/buildings/knoy_hall.blend",
-      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/20/53de42aeb24d/README.md) · official",
-      "strict_cell": "[8.1/10](audit/strict_top50/reviews/rank-20-knoy-hall.md)",
-      "game_cell": "Partial · 7 tested",
+      "official_cell": "[8.7/10 ext · 7.6/10 int](audit/strict_top50/reviews/rank-20-knoy-hall.md) · official",
+      "strict_cell": "[8.2/10](audit/strict_top50/reviews/rank-20-knoy-hall.md)",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "53de42aeb24d08b69733722d0161b26b37d9ecfa1abe1f44157537b06974e3c8",
+      "asset_sha256": "11c3cfc4e6d08311253e381fae9b3515fa9c9c7d1d6a9c3d5961e81bc8637537",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/20/53de42aeb24d/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/20/53de42aeb24d/README.md",
@@ -1135,8 +1135,8 @@
       },
       "status": "completed",
       "strict_exterior": 8.7,
-      "strict_interior": 7.4,
-      "strict_combined": 8.1,
+      "strict_interior": 7.6,
+      "strict_combined": 8.2,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -1152,7 +1152,7 @@
       "grader": "Tobin",
       "grade_basis": "independent_strict_review",
       "review_packet": "audit/strict_top50/reviews/rank-20-knoy-hall.md",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/20.json"
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-005/20.json"
     },
     {
       "rank": 21,
