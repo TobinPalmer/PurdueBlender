@@ -1,0 +1,29 @@
+{
+  "rank": 14,
+  "name": "Forney Hall of Chemical Engineering",
+  "asset_sha256": "155f34b32cd2380176ae682bd7dd805f67fad04ad25d136f42ca2468fab288d0",
+  "exterior": 9.2,
+  "interior": 9.1,
+  "status": "official",
+  "finding": "The entrance views confirm the layered round arch and roundel at the southwest portal and scrolls, glass block and lights on the southeast. Both brick ranges retain their roofline. Facing the auditorium from the front reveals the full stepped seating behind the continuous desks and overhead light strips. Updated desk fittings and inspected the galleries, tall framed teaching space and history wall. The wood acoustic treatment is inferred. Gallery rail details and the wall displays have less variation than the photographs.",
+  "previous": "**[10.0/10 ext · 10.0/10 int (r05)](audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/forney_hall_of_chemical_engineering_frny_d94ba3a/)",
+  "views": [
+    "audit/campus_photo_review/revisions/14/155f34b32cd2/views_1.jpg",
+    "audit/campus_photo_review/revisions/14/155f34b32cd2/views_2.jpg",
+    "audit/campus_photo_review/revisions/14/155f34b32cd2/views_3.jpg",
+    "audit/campus_photo_review/revisions/14/155f34b32cd2/section.jpg"
+  ],
+  "references": [
+    "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/D09_F02_D06_SE_entrance_and_plaza_piers.jpg",
+    "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/F02_commons_ForneyHall-April2021.jpg",
+    "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I07_che_yip_2011_12_G014_unit_ops_highbay.jpg",
+    "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I04_che_impact_2007_henson_atrium_balconies.jpg",
+    "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I01_che_about_leadership_interior.jpg",
+    "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I02_che_about_corridor_interior.jpg",
+    "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I03_che_news_li_dedication_henson_atrium.jpg",
+    "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I05_che_yip_2010_11_henson_atrium_lobby.jpg",
+    "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I06_che_yip_2012_13_G014_unit_ops_stair.jpg",
+    "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I08_che_fall_2019_G140_auditorium_2004_dedication.jpg"
+  ],
+  "report": "audit/campus_photo_review/revisions/14/155f34b32cd2/README.md"
+}

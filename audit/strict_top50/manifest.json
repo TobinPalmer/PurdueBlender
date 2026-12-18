@@ -819,12 +819,12 @@
       "name": "Forney Hall of Chemical Engineering",
       "owner": "Rossen",
       "asset": "modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend",
-      "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/14/155f34b32cd2/README.md) · official",
-      "strict_cell": "[8.3/10](audit/strict_top50/reviews/rank-14-forney-hall-of-chemical-engineering.md)",
-      "game_cell": "Partial · 449 tested",
+      "official_cell": "[8.7/10 ext · 8.1/10 int](audit/strict_top50/reviews/rank-14-forney-hall-of-chemical-engineering.md) · official",
+      "strict_cell": "[8.4/10](audit/strict_top50/reviews/rank-14-forney-hall-of-chemical-engineering.md)",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "155f34b32cd2380176ae682bd7dd805f67fad04ad25d136f42ca2468fab288d0",
+      "asset_sha256": "86145f7d0272633fab148bea2cfece951174799c083cdea0baf2237dbd595944",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/14/155f34b32cd2/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/14/155f34b32cd2/README.md",
@@ -841,8 +841,8 @@
       },
       "status": "completed",
       "strict_exterior": 8.7,
-      "strict_interior": 7.9,
-      "strict_combined": 8.3,
+      "strict_interior": 8.1,
+      "strict_combined": 8.4,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -858,7 +858,7 @@
       "grader": "Tobin",
       "grade_basis": "independent_strict_review",
       "review_packet": "audit/strict_top50/reviews/rank-14-forney-hall-of-chemical-engineering.md",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/14.json"
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-005/14.json"
     },
     {
       "rank": 15,

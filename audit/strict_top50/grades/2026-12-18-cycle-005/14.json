@@ -1,0 +1,497 @@
+{
+  "rank": 14,
+  "asset": "modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend",
+  "asset_sha256": "86145f7d0272633fab148bea2cfece951174799c083cdea0baf2237dbd595944",
+  "identity": "FRNY · Forney Hall of Chemical Engineering · 480 Stadium Mall Drive · FID 52",
+  "identity_source": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+  "phase": "Round 5 · G014 instrument panel",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin",
+  "status": "completed",
+  "exterior": 8.7,
+  "interior": 8.1,
+  "combined": 8.4,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.6,
+        "maximum": 3,
+        "basis": "Original window stacks and arched portal align. The addition reads as broad plain panels beside its glass seam, unlike the punched openings in B.",
+        "sources": [
+          "A",
+          "B",
+          "D"
+        ],
+        "views": [
+          "1",
+          "3",
+          "4"
+        ]
+      },
+      "Entry and character": {
+        "score": 2.3,
+        "maximum": 2.5,
+        "basis": "Layered arch, roundel and second pediment identify both entries. The plaza connection is hard to evaluate in isolation.",
+        "sources": [
+          "A",
+          "D",
+          "E"
+        ],
+        "views": [
+          "1",
+          "3"
+        ]
+      },
+      "Massing and roof": {
+        "score": 1.8,
+        "maximum": 2,
+        "basis": "Hipped perimeter ranges enclose the flat addition. The roof equipment blocks simplify the staggered light roofscape.",
+        "sources": [
+          "B",
+          "C"
+        ],
+        "views": [
+          "1",
+          "4"
+        ]
+      },
+      "Materials and relief": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "Brick and contrasting trim are present. Joints look pale and the deeper shadow under the historic cornice is weak.",
+        "sources": [
+          "A",
+          "D"
+        ],
+        "views": [
+          "1",
+          "3"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "The main ranges are coherent around the corner. The northeast return needs another close match.",
+        "sources": [
+          "A",
+          "B",
+          "D",
+          "E"
+        ],
+        "views": [
+          "1",
+          "4"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.4,
+        "maximum": 3,
+        "basis": "Stacked bridges, teaching tiers and the tall framed volume are legible. The stair to the high bay is less clear.",
+        "sources": [
+          "H",
+          "J",
+          "K"
+        ],
+        "views": [
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "Distinctive rooms": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "The atrium bridges and research timeline remain recognizable. The exhibit case lacks the dense hierarchy visible in I.",
+        "sources": [
+          "F",
+          "H",
+          "I"
+        ],
+        "views": [
+          "2",
+          "3"
+        ]
+      },
+      "Equipment and furnishings": {
+        "score": 1.6,
+        "maximum": 2,
+        "basis": "The end rail now carries the sloping panel and round controls seen in F. The other bays still lack equipment and tubing. Desk tiers agree with K.",
+        "sources": [
+          "F",
+          "J",
+          "K"
+        ],
+        "views": [
+          "2",
+          "3",
+          "K",
+          "L",
+          "M"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "The pale panel contrasts with the frame as in F. Most of the lab still lacks the varied finishes in that photograph. Atrium lighting is unchanged.",
+        "sources": [
+          "F",
+          "H"
+        ],
+        "views": [
+          "2",
+          "3",
+          "L"
+        ]
+      },
+      "Walkthrough consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "Floor-to-floor views support the atrium connection. The lab approach and upper corridor transitions are less certain.",
+        "sources": [
+          "H",
+          "J",
+          "K"
+        ],
+        "views": [
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "A": "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/P02_purdue_campusdb_253_forney.jpg",
+    "B": "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/P03_purdue_che_2005_addition_NE_crescent.jpg",
+    "C": "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/D07_esri_aerial_roofs_2x.jpg",
+    "D": "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/F01_purdue_events_forney_exterior.jpg",
+    "E": "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/F02_commons_ForneyHall-April2021.jpg",
+    "F": "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I07_che_yip_2011_12_G014_unit_ops_highbay.jpg",
+    "H": "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I04_che_impact_2007_henson_atrium_balconies.jpg",
+    "I": "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I03_che_news_li_dedication_henson_atrium.jpg",
+    "J": "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I06_che_yip_2012_13_G014_unit_ops_stair.jpg",
+    "K": "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I08_che_fall_2019_G140_auditorium_2004_dedication.jpg",
+    "G": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json"
+  },
+  "publishers": {
+    "A, B, D": "Purdue campus database, Chemical Engineering and Purdue Events.",
+    "C, E": "Esri roof crop and Wikimedia Commons April 2021 approach.",
+    "F, H, I, J, K": "Purdue Chemical Engineering publications, including Henson Atrium, G014 and G140. Source identifiers and dates in second_pass/reference_index.json, compiled 2026-12-07.",
+    "G": "Purdue GIS snapshot. Repository sources checked 2026-12-18."
+  },
+  "views": {
+    "1": "audit/strict_top50/grades/2026-12-18-cycle-005/14/views_1.jpg",
+    "2": "audit/strict_top50/grades/2026-12-18-cycle-005/14/views_2.jpg",
+    "3": "audit/strict_top50/grades/2026-12-18-cycle-005/14/views_3.jpg",
+    "4": "audit/strict_top50/grades/2026-12-18-cycle-005/14/section.jpg",
+    "K": "audit/strict_top50/grades/2026-12-18-cycle-005/14/12.jpg",
+    "L": "audit/strict_top50/grades/2026-12-18-cycle-005/14/13.jpg",
+    "M": "audit/strict_top50/grades/2026-12-18-cycle-005/14/comparison.jpg"
+  },
+  "limitations": [
+    "The 2005 northeast photograph may predate changes to the addition.",
+    "Auditorium photographs support desk tiers more strongly than current seating hardware. The exact lab equipment inventory is unknown.",
+    "Enclosure count, projection, paint and lead paths are estimates from F. The panel is visual only."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "A",
+        "B",
+        "D"
+      ],
+      "views": [
+        "1",
+        "3",
+        "4"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Match the northeast curtain wall corner against B. Check which masonry return should carry the upper punched windows before cutting openings."
+    },
+    {
+      "side": "Exterior",
+      "sources": [
+        "A",
+        "D"
+      ],
+      "views": [
+        "1",
+        "3"
+      ],
+      "severity": "minor",
+      "confidence": "medium",
+      "observation_and_action": "Sample historic mortar contrast from D and check the cornice projection at the same camera height as A."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "F",
+        "J",
+        "K"
+      ],
+      "views": [
+        "2",
+        "3",
+        "K",
+        "L",
+        "M"
+      ],
+      "severity": "major",
+      "confidence": "high",
+      "observation_and_action": "Match the remaining bays to F, including vertical instrument supports and tubing. Verify the stair approach against J before extending the installation."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "F",
+        "H",
+        "I"
+      ],
+      "views": [
+        "2",
+        "3"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "Increase the width and hierarchy of the history panels relative to the research heading, matching I at eye level."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend",
+    "sha256": "86145f7d0272633fab148bea2cfece951174799c083cdea0baf2237dbd595944",
+    "version": "5.3.1",
+    "meshes": 574,
+    "faces": 150804,
+    "invalid": [],
+    "bounds": [
+      [
+        -70.7331,
+        191.8682,
+        0.0
+      ],
+      [
+        18.535,
+        279.1117,
+        27.505
+      ]
+    ],
+    "external": [],
+    "libraries": [],
+    "collection": "Asset_forney_hall_of_chemical_engineering_frny_d94ba3a",
+    "views": [
+      [
+        "se",
+        [
+          46.208079999999995,
+          146.222,
+          52.13774
+        ],
+        [
+          -26.099000000000004,
+          235.49,
+          13.7525
+        ],
+        32
+      ],
+      [
+        "nw",
+        [
+          -101.9768,
+          324.75800000000004,
+          42.31826
+        ],
+        [
+          -26.099000000000004,
+          235.49,
+          13.7525
+        ],
+        32
+      ],
+      [
+        "front",
+        [
+          -26.099000000000004,
+          134.61716,
+          22.679299999999998
+        ],
+        [
+          -26.099000000000004,
+          235.49,
+          13.7525
+        ],
+        34
+      ],
+      [
+        "roof",
+        [
+          -23.420960000000004,
+          239.95340000000002,
+          178.8983
+        ],
+        [
+          -26.099000000000004,
+          235.49,
+          13.7525
+        ],
+        32
+      ],
+      [
+        "in atrium gallery",
+        [
+          -47.42626032588734,
+          239.0369073218544,
+          5
+        ],
+        [
+          -25.862044770903758,
+          217.28662899034325,
+          6
+        ],
+        18
+      ],
+      [
+        "int_auditorium",
+        [
+          -16.161645173288477,
+          258.336747719119,
+          5.55
+        ],
+        [
+          -28.969020433913517,
+          247.77591730984105,
+          1.9
+        ],
+        18.0
+      ],
+      [
+        "int_unitops",
+        [
+          -41.30980498867825,
+          260.54130161948405,
+          2.0
+        ],
+        [
+          -39.499753201748234,
+          241.6846393345347,
+          3.6
+        ],
+        16.0
+      ],
+      [
+        "int_lobby_display",
+        [
+          -25.61603606184473,
+          237.57947205668233,
+          1.6
+        ],
+        [
+          -32.10522101212395,
+          245.44906408429532,
+          1.7
+        ],
+        24.0
+      ],
+      [
+        "in atrium looking upward",
+        [
+          -34.88513154081101,
+          225.39982226689747,
+          1.5
+        ],
+        [
+          -38.79842372048017,
+          231.2458589000824,
+          14
+        ],
+        14
+      ],
+      [
+        "SW portal",
+        [
+          -58.95798726607594,
+          210.26749867695995,
+          1.7
+        ],
+        [
+          -48.156586443862054,
+          219.17422311851965,
+          5.6
+        ],
+        35
+      ],
+      [
+        "SE entrance",
+        [
+          2.8447553362247078,
+          202.07411678461702,
+          1.7
+        ],
+        [
+          -4.7895798993979035,
+          211.33246034651464,
+          4.6
+        ],
+        35
+      ],
+      [
+        "in front of auditorium",
+        [
+          -27.03678433904406,
+          247.5546399416272,
+          2.06
+        ],
+        [
+          -18.794328365247157,
+          256.8139282252924,
+          3.54
+        ],
+        22
+      ],
+      [
+        "in end bay",
+        [
+          -43.07,
+          259.22,
+          1.75
+        ],
+        [
+          -41.35,
+          257.14,
+          1.4
+        ],
+        27
+      ],
+      [
+        "in panel",
+        [
+          -42.18,
+          259.02,
+          1.52
+        ],
+        [
+          -40.93,
+          257.81,
+          1.07
+        ],
+        35
+      ]
+    ],
+    "stable": true,
+    "lighting": "Review world RGB 0.70 0.76 0.84, sun 2.6 at Euler XYZ (0.83,-0.35,-0.15), 37 W camera fill for interior views only. Cycles 8 samples, denoised."
+  },
+  "portability": "Blender 5.3.1 reopened the library with unchanged bounds and collection. Mesh copies validated and no external paths or linked libraries were found.",
+  "section_reading": "The 1.86 m section separates perimeter rooms from the auditorium fan and a rectangular frame grid. It cannot confirm high-bay equipment heights.",
+  "previous_sha256": "155f34b32cd2380176ae682bd7dd805f67fad04ad25d136f42ca2468fab288d0"
+}
