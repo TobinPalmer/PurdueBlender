@@ -4,7 +4,11 @@
 
 **Status** · 47 independent reviews complete · 2 prior reports · 0 queued for Tobin · 1 agricultural building excluded
 
-## Tobin Mac review · December 18
+## Tobin Mac · First revision cycle
+
+All 24 buildings received a model change and a fresh saved-file review. Exterior grades range from 8.2 to 9.1 and interior grades from 6.9 to 8.5. Five exteriors reached 9.0. All 24 remain in rotation for 10.0 on both sides. The [cycle records](grades/2026-12-18-cycle-001) retain model hashes, views and previous reports.
+
+## Tobin Mac · Original December 18 review
 
 Five of 24 exteriors reached 9.0. Interior scores range from 7.0 to 8.4, so none meet the two-sided target. The lowest interior scores are Hampton (7.0), Physics (7.1), Schleman and Triangle (7.2 each). Each packet identifies the visual discrepancy, confidence, and proposed follow-up.
 
@@ -62,7 +66,7 @@ The reviewer reopened isolated copies in Blender 5.3.1, checked dependencies and
 | 47 | [St. Thomas Aquinas Center](../../modular/buildings/st_thomas_aquinas_5535390.blend) | Tobin | [8.9/10 ext · 7.9/10 int](reviews/rank-47-st-thomas-aquinas-center.md) · official | 8.9 ext · 7.9 int · **8.4** | 8 references · 5 views | [correction packet](reviews/rank-47-st-thomas-aquinas-center.md) | Round 4 |
 | 48 | [Native American Educational and Cultural Center](../../modular/buildings/native_american_educational_and_cultural_center_nacc.blend) | Tobin Mac | [9.1/10 ext · 9.1/10 int](../campus_photo_review/revisions/48/7bf314e1d359/README.md) · official | 9.0 ext · 8.5 int · **8.8** | 7 references · 21 views | [correction packet](reviews/rank-48-native-american-educational-and-cultural-center.md) | Cycle 1 |
 | 49 | [Pi Kappa Phi (Omega)](../../modular/buildings/pi_kappa_phi_50e4645.blend) | Tobin | [8.9/10 ext · 7.0/10 int](reviews/rank-49-pi-kappa-phi-omega.md) · official | 8.9 ext · 7.0 int · **8.0** | 8 references · 5 views | [correction packet](reviews/rank-49-pi-kappa-phi-omega.md) | Round 4 |
-| 50 | [Johnson Hall of Nursing (JNSN)](../../modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend) | Tobin Mac | [9.1/10 ext · 9.1/10 int](../campus_photo_review/revisions/50/9b2278d4687e/README.md) · official | 8.4 ext · 7.5 int · **8.0** | 4 references · 5 views | [correction packet](reviews/rank-50-johnson-hall-of-nursing-jnsn.md) | completed |
+| 50 | [Johnson Hall of Nursing (JNSN)](../../modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend) | Tobin Mac | [9.1/10 ext · 9.1/10 int](../campus_photo_review/revisions/50/9b2278d4687e/README.md) · official | 8.4 ext · 7.6 int · **8.0** | 4 references · 14 views | [correction packet](reviews/rank-50-johnson-hall-of-nursing-jnsn.md) | Cycle 1 |
 
 ## Exclusion
 

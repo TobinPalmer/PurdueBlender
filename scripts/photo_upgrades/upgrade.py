@@ -103,6 +103,32 @@ if rank == "50":
                 box(u, side, .941, .57, .043, .034, "steel", radius=.014)
         box(1.105, 0, .822, .06, .976, .31, "cream", radius=.024)
         box(1.138, 0, .89, .012, .396, .066, "teal")
+    # R8. Work from the wall monitors, whose offset from the beds varies.
+    palette.update(black50="10141b")
+    for room in range(1,6):
+        monitor=collection.all_objects[f"JNSN Simulation {room} wall mounted monitor"]
+        center=monitor.matrix_world @ (sum((Vector(v) for v in monitor.bound_box),Vector())/8)
+        frame(center.x,center.y,39.2)
+        # Use the existing round socket and the outer display casing.
+        box(.135,.25,1.34,.082,.05,.048,"black50",radius=.008)
+        box(.108,-.025,1.763,.032,.046,.032,"coal",radius=.004)
+        def wire(t):
+            return Vector((.174+.14*math.sin(math.pi*t)-.066*t,
+                           .25-.275*t,1.34+.423*t-1.98*t*(1-t)))
+        for j in range(32):
+            a,b=wire(j/32),wire((j+1)/32)
+            tr=pose @ Matrix.Translation((a+b)/2) @ (b-a).to_track_quat('Z','Y').to_matrix().to_4x4()
+            vs=bmesh.ops.create_cone(bm,cap_ends=True,segments=8,radius1=.006,radius2=.006,
+                                     depth=(b-a).length+.002,matrix=tr)['verts']
+            for v in vs:
+                for face in v.link_faces:
+                    face.material_index=slots["black50"]
+        for z in (1.82,1.92,2.02,2.12):
+            box(.12,.295,z,.014,.021,.021,"steel",radius=.004)
+        for z in (1.80,2.20):
+            box(.119,-.062,z,.012,.722,.023,"black50")
+        for y in (-.425,.305):
+            box(.119,y,2.0,.012,.018,.38,"black50")
     # Oval debrief tables, aligned with the two separate seating groups.
     for o in collection.all_objects:
         if o.name != "L1 Tabletop Walnut":

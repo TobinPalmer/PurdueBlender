@@ -2916,12 +2916,12 @@
       "name": "Johnson Hall of Nursing (JNSN)",
       "owner": "Rossen",
       "asset": "modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend",
-      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/50/9b2278d4687e/README.md) · official",
+      "official_cell": "[8.4/10 ext · 7.6/10 int](audit/strict_top50/reviews/rank-50-johnson-hall-of-nursing-jnsn.md) · official",
       "strict_cell": "[8.0/10](audit/strict_top50/reviews/rank-50-johnson-hall-of-nursing-jnsn.md)",
-      "game_cell": "Partial · 38 tested",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "9b2278d4687efebab3ff0bc728eb2aeeba8d37e9eee85f4f9c1829db0b5ac947",
+      "asset_sha256": "8f0492594be2e834f368492f6ea7380d7eefdd7414c5e5be90307929cf8f902a",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/50/9b2278d4687e/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/50/9b2278d4687e/README.md",
@@ -2940,7 +2940,7 @@
       },
       "status": "completed",
       "strict_exterior": 8.4,
-      "strict_interior": 7.5,
+      "strict_interior": 7.6,
       "strict_combined": 8.0,
       "gates": {
         "identity": true,
@@ -2955,7 +2955,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/50.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/50.json",
       "review_packet": "audit/strict_top50/reviews/rank-50-johnson-hall-of-nursing-jnsn.md"
     }
   ],

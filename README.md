@@ -55,15 +55,15 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 The totals include [Kyle’s eight libraries](#kyles-new-building-libraries). The **232** ranked buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**120 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
+**119 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
 
 | Owner | Buildings | Graded | Both ≥ 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
 | Tobin | 143 | 143 | 73 | 70 |
-| Rossen | 41 | 41 | 21 | 20 |
+| Rossen | 41 | 41 | 20 | 21 |
 | Tobin Mac | 48 | 48 | 22 | 26 |
 | Kyle | 8 | 6 | 4 | 4 |
-| All buildings | 240 | 238 | 120 | 120 |
+| All buildings | 240 | 238 | 119 | 121 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -125,7 +125,7 @@ The [strict top-50 queue](audit/strict_top50/README.md) follows the [strict grad
 | 47 | [St. Thomas Aquinas Center](modular/buildings/st_thomas_aquinas_5535390.blend) | Tobin | [8.9/10 ext · 7.9/10 int](audit/strict_top50/reviews/rank-47-st-thomas-aquinas-center.md) · official | [8.4/10](audit/strict_top50/reviews/rank-47-st-thomas-aquinas-center.md) | Retest required |
 | 48 | [Native American Educational and Cultural Center](modular/buildings/native_american_educational_and_cultural_center_nacc.blend) | Rossen | [9.0/10 ext · 8.5/10 int](audit/strict_top50/reviews/rank-48-native-american-educational-and-cultural-center.md) · official | [8.8/10](audit/strict_top50/reviews/rank-48-native-american-educational-and-cultural-center.md) | Retest required |
 | 49 | [Pi Kappa Phi (Omega)](modular/buildings/pi_kappa_phi_50e4645.blend) | Tobin | [8.9/10 ext · 7.0/10 int](audit/strict_top50/reviews/rank-49-pi-kappa-phi-omega.md) · official | [8.0/10](audit/strict_top50/reviews/rank-49-pi-kappa-phi-omega.md) | Retest required |
-| 50 | [Johnson Hall of Nursing (JNSN)](modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend) | Rossen | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/50/9b2278d4687e/README.md) · official | [8.0/10](audit/strict_top50/reviews/rank-50-johnson-hall-of-nursing-jnsn.md) | Partial · 38 tested |
+| 50 | [Johnson Hall of Nursing (JNSN)](modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend) | Rossen | [8.4/10 ext · 7.6/10 int](audit/strict_top50/reviews/rank-50-johnson-hall-of-nursing-jnsn.md) · official | [8.0/10](audit/strict_top50/reviews/rank-50-johnson-hall-of-nursing-jnsn.md) | Retest required |
 | 51 | [Delta Tau Delta](modular/buildings/delta_tau_delta_e06b0b5.blend) | Tobin | [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/51/library/README.md) · official | — | No targets |
 | 52 | [University Church](modular/buildings/massing_university_church_84b2a1b.blend) | Rossen | [9.3/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/52/sanctuary/README.md) · official | — | Partial · 318 tested |
 | 53 | [Shoemaker Cooperative](modular/buildings/shoemaker_cooperative_2159ea4.blend) | Tobin | [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/53/cbae289d091c/README.md) · official | — | Partial · 13 tested |

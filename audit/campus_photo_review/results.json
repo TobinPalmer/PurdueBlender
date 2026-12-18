@@ -1646,32 +1646,35 @@
   "modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend": {
     "rank": 50,
     "name": "Johnson Hall of Nursing (JNSN)",
-    "asset_sha256": "9b2278d4687efebab3ff0bc728eb2aeeba8d37e9eee85f4f9c1829db0b5ac947",
-    "exterior": 9.1,
-    "interior": 9.1,
+    "asset_sha256": "8f0492594be2e834f368492f6ea7380d7eefdd7414c5e5be90307929cf8f902a",
+    "exterior": 8.4,
+    "interior": 7.6,
     "status": "official",
-    "finding": "The dedicated facade detail shows the increased projection of the concrete fins, narrow glazing, brick base and window groups from the exterior photographs. Replaced the rectangular debrief tops with oval walnut tops and checked the new profile from above. The blue wall, presentation screen, bed rails, curtains, clinical casework and monitor positions correspond closely to the teaching photographs. The reference shows one seating group. The two modeled groups and fabric patterns remain approximate. The back elevation is less well documented.",
-    "previous": "[9.18/10 ext · 9.07/10 int (solo)](audit/grade9/50.md) · [Earlier review](audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/review_r04/result.json)",
+    "finding": "The pale overhang and brick base in 00–02 correspond to R3 and R9. The fins read too shallow and the glazing looks like a continuous ribbon in 09. Verify depth from a closer return view. Roof penetrations in 12 are estimates. View 11 now shows the suspended loop and dark monitor frame visible in R8. The raised display traces and oversized sockets still differ. Confirm the simulator and bed equipment in a wider training photograph. The blue presentation wall and table in 06 and 10 follow R4.",
+    "previous": "audit/campus_photo_review/revisions/50/9b2278d4687e/README.md",
     "views": [
-      "audit/campus_photo_review/revisions/50/9b2278d4687e/views_1.jpg",
-      "audit/campus_photo_review/revisions/50/9b2278d4687e/views_2.jpg",
-      "audit/campus_photo_review/revisions/50/9b2278d4687e/views_3.jpg",
-      "audit/campus_photo_review/revisions/50/9b2278d4687e/section.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-001/50/00.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/50/01.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/50/02.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/50/03.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/50/04.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/50/05.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/50/06.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/50/07.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/50/08.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/50/09.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/50/10.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/50/11.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/50/12.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/50/section.jpg"
     ],
     "references": [
-      "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/hhs_2022_cnes_sim_room_mirror_door.jpg",
-      "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2001_cnerp_room134_core_column_ceiling.jpg",
       "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2001_jnsn1_ese_entry.jpg",
-      "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2017_debriefing_room_av_accent_wall.jpg",
-      "https://www.purdue.edu/hhs/nur/nurse-online/images/2017spring/larger/Main-616x399.jpg",
-      "https://www.purdue.edu/hhs/nur/nurse-online/images/2017spring/fillinggap/Main.jpg",
-      "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2018_cnes_room_cabinet_floor_base.jpg",
-      "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2018_cnes_sim_headwall_monitors.jpg",
       "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2006_cne_johnsonhall_sw_oblique.jpg",
-      "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2009_hc09_8634_lobby_directory.jpg",
-      "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2015_cnes1_wood_headwall_sim.jpg"
+      "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2017_debriefing_room_av_accent_wall.jpg",
+      "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2018_cnes_sim_headwall_monitors.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/50/9b2278d4687e/README.md"
+    "report": "audit/strict_top50/reviews/rank-50-johnson-hall-of-nursing-jnsn.md"
   },
   "modular/buildings/delta_tau_delta_e06b0b5.blend": {
     "rank": 51,

@@ -1,0 +1,493 @@
+{
+  "rank": 50,
+  "asset": "modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend",
+  "asset_sha256": "8f0492594be2e834f368492f6ea7380d7eefdd7414c5e5be90307929cf8f902a",
+  "identity": "JNSN · Helen R. Johnson Hall Of Nursing · 502 N University Street",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D219&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.4,
+  "interior": 7.6,
+  "combined": 8.0,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.6,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R3",
+          "R9"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "09",
+          "12",
+          "section"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R3",
+          "R9"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "09",
+          "12",
+          "section"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.7,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R3",
+          "R9"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "09",
+          "12",
+          "section"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R3",
+          "R9"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "09",
+          "12",
+          "section"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R3",
+          "R9"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "09",
+          "12",
+          "section"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.3,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R4",
+          "R8"
+        ],
+        "views": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "10",
+          "11",
+          "section"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.0,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R8"
+        ],
+        "views": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "10",
+          "11",
+          "section"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.5,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R8"
+        ],
+        "views": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "10",
+          "11",
+          "section"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R8"
+        ],
+        "views": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "10",
+          "11",
+          "section"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.7,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R4",
+          "R8"
+        ],
+        "views": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "10",
+          "11",
+          "section"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R3": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2001_jnsn1_ese_entry.jpg",
+    "R9": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2006_cne_johnsonhall_sw_oblique.jpg",
+    "R4": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2017_debriefing_room_av_accent_wall.jpg",
+    "R8": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2018_cnes_sim_headwall_monitors.jpg"
+  },
+  "publishers": "Purdue campus archive and Purdue Nurse",
+  "views": {
+    "00": "audit/strict_top50/grades/2026-12-18-cycle-001/50/00.jpg",
+    "01": "audit/strict_top50/grades/2026-12-18-cycle-001/50/01.jpg",
+    "02": "audit/strict_top50/grades/2026-12-18-cycle-001/50/02.jpg",
+    "03": "audit/strict_top50/grades/2026-12-18-cycle-001/50/03.jpg",
+    "04": "audit/strict_top50/grades/2026-12-18-cycle-001/50/04.jpg",
+    "05": "audit/strict_top50/grades/2026-12-18-cycle-001/50/05.jpg",
+    "06": "audit/strict_top50/grades/2026-12-18-cycle-001/50/06.jpg",
+    "07": "audit/strict_top50/grades/2026-12-18-cycle-001/50/07.jpg",
+    "08": "audit/strict_top50/grades/2026-12-18-cycle-001/50/08.jpg",
+    "09": "audit/strict_top50/grades/2026-12-18-cycle-001/50/09.jpg",
+    "10": "audit/strict_top50/grades/2026-12-18-cycle-001/50/10.jpg",
+    "11": "audit/strict_top50/grades/2026-12-18-cycle-001/50/11.jpg",
+    "12": "audit/strict_top50/grades/2026-12-18-cycle-001/50/12.jpg",
+    "section": "audit/strict_top50/grades/2026-12-18-cycle-001/50/section.jpg"
+  },
+  "limitations": [
+    "Trees obscure the entrance. The old research floor and newer simulation rooms represent different dates. Central rooms, stairs and service circulation are estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R3",
+        "R9"
+      ],
+      "views": [
+        "00",
+        "01",
+        "02",
+        "09",
+        "12"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "The pale overhang and brick base in 00–02 correspond to R3 and R9. The fins read too shallow and the glazing looks like a continuous ribbon in 09. Verify depth from a closer return view. Roof penetrations in 12 are estimates."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R4",
+        "R8"
+      ],
+      "views": [
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "10",
+        "11"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "View 11 now shows the suspended loop and dark monitor frame visible in R8. The raised display traces and oversized sockets still differ. Confirm the simulator and bed equipment in a wider training photograph. The blue presentation wall and table in 06 and 10 follow R4."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend",
+    "sha256": "8f0492594be2e834f368492f6ea7380d7eefdd7414c5e5be90307929cf8f902a",
+    "version": "5.3.1",
+    "collection": "Asset_massing_johnson_hall_of_nursing_jnsn_823fca7",
+    "meshes": 1552,
+    "bounds": [
+      [
+        -179.6305,
+        201.3965,
+        0.0
+      ],
+      [
+        -133.6564,
+        244.1645,
+        9.1
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": [],
+    "invalid": [],
+    "views": [
+      [
+        "extSW",
+        [
+          -174.20401044299308,
+          177.85550521836285,
+          3.3
+        ],
+        [
+          -160.21412692677507,
+          217.65855986499332,
+          4.25
+        ],
+        37
+      ],
+      [
+        "extNW",
+        [
+          -201.22044811580622,
+          226.79538768114574,
+          4
+        ],
+        [
+          -168.77789909594978,
+          231.32098301150978,
+          3.45
+        ],
+        31
+      ],
+      [
+        "extNE",
+        [
+          -136.15068211026139,
+          265.6788745616152,
+          15
+        ],
+        [
+          -154.01501228043927,
+          222.71533528037264,
+          4.15
+        ],
+        34
+      ],
+      [
+        "in patient",
+        [
+          -155.68158277684608,
+          238.64866333136396,
+          1.62
+        ],
+        [
+          -159.68713439795602,
+          241.05946324231124,
+          1.21
+        ],
+        19
+      ],
+      [
+        "in headwall",
+        [
+          -150.90831916576764,
+          235.81879504835956,
+          1.61
+        ],
+        [
+          -154.94107678487276,
+          236.0006355981535,
+          1.25
+        ],
+        17
+      ],
+      [
+        "in faculty",
+        [
+          -167.56034948447243,
+          225.81001458993526,
+          5.15
+        ],
+        [
+          -171.04063060846246,
+          222.75167463204986,
+          4.75
+        ],
+        20
+      ],
+      [
+        "in debrief",
+        [
+          -152.1664899866934,
+          219.00957418047366,
+          1.62
+        ],
+        [
+          -149.07490979495822,
+          220.89910637603705,
+          1.35
+        ],
+        17
+      ],
+      [
+        "in home",
+        [
+          -141.62481287145562,
+          220.21408387245282,
+          1.6
+        ],
+        [
+          -141.77190982210112,
+          223.52684140766587,
+          1.09
+        ],
+        18
+      ],
+      [
+        "in control",
+        [
+          -159.62822542335002,
+          235.1969953547479,
+          1.57
+        ],
+        [
+          -160.74635226962826,
+          238.46615309882083,
+          1.21
+        ],
+        17
+      ],
+      [
+        "entry fins",
+        [
+          -176,
+          204,
+          1.75
+        ],
+        [
+          -162,
+          212,
+          3.65
+        ],
+        33
+      ],
+      [
+        "in debrief table",
+        [
+          -151.96,
+          218.86,
+          2.04
+        ],
+        [
+          -150.4,
+          220.02,
+          0.92
+        ],
+        22
+      ],
+      [
+        "in detail headwall",
+        [
+          -159.88628001504705,
+          241.16833530794733,
+          1.58
+        ],
+        [
+          -161.36922063570717,
+          240.4234278535638,
+          1.55
+        ],
+        23
+      ],
+      [
+        "roof",
+        [
+          -157,
+          226,
+          61
+        ],
+        [
+          -157,
+          225,
+          0
+        ],
+        26
+      ]
+    ],
+    "stable": true,
+    "lighting": "Cycles 3 spp denoised, AgX, world RGB .82 .88 1, 1.4m camera fill 550W interior / 60W detail / off exterior"
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The cut retains the central rooms and perimeter simulation bays. Equipment gains one tenth for the connected monitor assembly. The stairs and service links remain unverified.",
+  "change": "Added inset monitor edging, side controls, a plug and a hanging lead between the wall screen and socket in each simulation bay. The visible cable loop follows R8. Repetition across the rooms is estimated.",
+  "previous_report": "audit/strict_top50/grades/2026-12-18/50.json",
+  "cycle": 1
+}
