@@ -1086,28 +1086,40 @@
   "modular/buildings/wang_hall_wang_0dac5ab.blend": {
     "rank": 35,
     "name": "Wang Hall",
-    "asset_sha256": "2f972661e09f1baaf5cd0546154aef977e7cca36414f9ae640424f1e8a9c9cc0",
-    "exterior": 9.2,
-    "interior": 9.2,
+    "asset_sha256": "cba0b33fd727c5927940ed8173bfe908afe8603dd7ff71775ff8b679f4b28391",
+    "exterior": 8.9,
+    "interior": 8.1,
     "status": "official",
-    "finding": "The approach views show the pale base, repeated brick piers, projecting glazed entrance and narrow stair strip beside the rooftop radome. Finer joints articulate the canopy edge. Rear details remain less distinct. The seminar view confirms four rows of long white tables with dark task chairs and suspended displays, consistent with the classroom photograph. New desk joints and power modules break up the continuous tops. The reception counter now has terminals. The wood plaque, striped kitchen and maker benches provide separate checks on the other levels. The seminar table subdivisions and loose devices are inferred. The photographs establish teaching and circulation spaces more directly than the power lab.",
-    "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/wang_hall_wang_0dac5ab/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/wang_hall_wang_0dac5ab/)",
+    "finding": "R2 and views 00–03 show the projecting frame, brick bays and pale vertical glazing. The upper frame remains shallow and entry glazing too bright relative to R2. The west service side and full roof remain estimates. R3 supports the dark plaque and patterned carpet in 10 and 16. The plaque text remains white and denser than the photograph’s silver lettering. The classroom rows in 06, 12 and 17 remain clean approximations. The stair view in 15 is limited.",
+    "previous": "audit/campus_photo_review/revisions/35/2f972661e09f/README.md",
     "views": [
-      "audit/campus_photo_review/revisions/35/2f972661e09f/views_1.jpg",
-      "audit/campus_photo_review/revisions/35/2f972661e09f/views_2.jpg",
-      "audit/campus_photo_review/revisions/35/2f972661e09f/views_3.jpg",
-      "audit/campus_photo_review/revisions/35/2f972661e09f/views_4.jpg",
-      "audit/campus_photo_review/revisions/35/2f972661e09f/section.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-001/35/00.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/35/01.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/35/02.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/35/03.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/35/04.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/35/05.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/35/06.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/35/07.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/35/08.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/35/09.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/35/10.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/35/11.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/35/12.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/35/13.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/35/14.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/35/15.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/35/16.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/35/17.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/35/section.jpg"
     ],
     "references": [
-      "audit/wang_hall_wang_0dac5ab/second_pass/sources/purdue_wang_ribbon_atrium_2014.jpg",
       "audit/wang_hall_wang_0dac5ab/second_pass/sources/cso_wang_photo_01.jpg",
+      "audit/wang_hall_wang_0dac5ab/second_pass/sources/Wang_plans4.jpg",
       "audit/wang_hall_wang_0dac5ab/second_pass/sources/cso_wang_photo_06.jpg",
-      "audit/wang_hall_wang_0dac5ab/second_pass/sources/cso_wang_photo_07.jpg",
-      "audit/wang_hall_wang_0dac5ab/second_pass/sources/Wang_plans12.jpg",
-      "audit/wang_hall_wang_0dac5ab/second_pass/sources/Wang_plans4.jpg"
+      "audit/wang_hall_wang_0dac5ab/second_pass/sources/cso_wang_photo_07.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/35/2f972661e09f/README.md"
+    "report": "audit/strict_top50/reviews/rank-35-wang-hall.md"
   },
   "modular/buildings/massing_matthews_hall_mthw_9326885.blend": {
     "rank": 36,

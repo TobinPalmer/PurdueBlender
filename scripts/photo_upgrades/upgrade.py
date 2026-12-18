@@ -1910,6 +1910,41 @@ elif rank == "35":
     # Project the review's architectural grid into library coordinates.
     angle=math.degrees(math.atan2(-.770834,.637036))
     frame(-52.833*.637036-19.067*.770834,52.833*.770834-19.067*.637036,angle)
+    # CSO photographs 06 and 07. Isolate the plaque from the oak doors.
+    wall=collection.all_objects['WANG_IntWall_OakGrain']
+    if not wall.data.materials.get('WANG_ProfEd_Oak'):
+        oak=bpy.data.materials['WANG_OakGrain'].copy()
+        oak.name='WANG_ProfEd_Oak'
+        wall.data.materials.append(oak)
+        local=pose.inverted() @ wall.matrix_world
+        faces=[f for f in wall.data.polygons
+               if all(30.78 < p.x < 34.82 and 23.41 < p.y < 23.51 and 4.97 < p.z < 7.48
+                      for p in (local @ wall.data.vertices[v].co for v in f.vertices))]
+        assert len(faces) in (6,12),len(faces)
+        for f in faces:
+            f.material_index=len(wall.data.materials)-1
+        ramp=next(n for n in oak.node_tree.nodes if n.type=='VALTORGB').color_ramp
+        ramp.elements[0].color=(.045,.014,.004,1)
+        ramp.elements[1].color=(.235,.106,.027,1)
+        next(n for n in oak.node_tree.nodes if n.type=='BSDF_PRINCIPLED').inputs["Roughness"].default_value=.52
+    # Add small staggered tufts while retaining the existing tile grid.
+    nt=bpy.data.materials["WANG_Carpet"].node_tree
+    if not nt.nodes.get("Wang tuft pattern"):
+        tiles=next(n for n in nt.nodes if n.type=='TEX_BRICK')
+        tufts=nt.nodes.new('ShaderNodeTexBrick')
+        tufts.name="Wang tuft pattern"
+        tufts.offset=.34
+        for key,value in {'Scale':9.6,'Brick Width':.86,'Row Height':.63,'Mortar Size':.043,
+                          'Color1':(.048,.043,.037,1),'Color2':(.35,.325,.29,1),
+                          'Mortar':(.086,.078,.067,1)}.items():
+            tufts.inputs[key].default_value=value
+        nt.links.new(tiles.inputs['Vector'].links[0].from_socket,tufts.inputs['Vector'])
+        mix=nt.nodes.new('ShaderNodeMixRGB')
+        mix.inputs[0].default_value=.62
+        socket=next(n for n in nt.nodes if n.type=='BSDF_PRINCIPLED').inputs["Base Color"]
+        nt.links.new(socket.links[0].from_socket,mix.inputs[1])
+        nt.links.new(tufts.outputs['Color'],mix.inputs[2])
+        nt.links.new(mix.outputs[0],socket)
     for row in range(4):
         y=4.8+row*2.8
         for j in range(10):

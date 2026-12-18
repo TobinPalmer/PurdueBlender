@@ -1,0 +1,26 @@
+{
+  "rank": 35,
+  "name": "Wang Hall",
+  "asset_sha256": "2f972661e09f1baaf5cd0546154aef977e7cca36414f9ae640424f1e8a9c9cc0",
+  "exterior": 9.2,
+  "interior": 9.2,
+  "status": "official",
+  "finding": "The approach views show the pale base, repeated brick piers, projecting glazed entrance and narrow stair strip beside the rooftop radome. Finer joints articulate the canopy edge. Rear details remain less distinct. The seminar view confirms four rows of long white tables with dark task chairs and suspended displays, consistent with the classroom photograph. New desk joints and power modules break up the continuous tops. The reception counter now has terminals. The wood plaque, striped kitchen and maker benches provide separate checks on the other levels. The seminar table subdivisions and loose devices are inferred. The photographs establish teaching and circulation spaces more directly than the power lab.",
+  "previous": "**[10.0/10 ext · 10.0/10 int (r02)](audit/wang_hall_wang_0dac5ab/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/wang_hall_wang_0dac5ab/)",
+  "views": [
+    "audit/campus_photo_review/revisions/35/2f972661e09f/views_1.jpg",
+    "audit/campus_photo_review/revisions/35/2f972661e09f/views_2.jpg",
+    "audit/campus_photo_review/revisions/35/2f972661e09f/views_3.jpg",
+    "audit/campus_photo_review/revisions/35/2f972661e09f/views_4.jpg",
+    "audit/campus_photo_review/revisions/35/2f972661e09f/section.jpg"
+  ],
+  "references": [
+    "audit/wang_hall_wang_0dac5ab/second_pass/sources/purdue_wang_ribbon_atrium_2014.jpg",
+    "audit/wang_hall_wang_0dac5ab/second_pass/sources/cso_wang_photo_01.jpg",
+    "audit/wang_hall_wang_0dac5ab/second_pass/sources/cso_wang_photo_06.jpg",
+    "audit/wang_hall_wang_0dac5ab/second_pass/sources/cso_wang_photo_07.jpg",
+    "audit/wang_hall_wang_0dac5ab/second_pass/sources/Wang_plans12.jpg",
+    "audit/wang_hall_wang_0dac5ab/second_pass/sources/Wang_plans4.jpg"
+  ],
+  "report": "audit/campus_photo_review/revisions/35/2f972661e09f/README.md"
+}
