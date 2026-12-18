@@ -9,8 +9,8 @@
   "reviewer": "Codex · Tobin",
   "status": "completed",
   "exterior": 8.4,
-  "interior": 8.0,
-  "combined": 8.2,
+  "interior": 7.8,
+  "combined": 8.1,
   "criteria": {
     "exterior": {
       "Openings and glazing": {
@@ -23,7 +23,7 @@
         ],
         "views": [
           "1",
-          "2"
+          "4"
         ]
       },
       "Entry and character": {
@@ -50,7 +50,7 @@
         ],
         "views": [
           "1",
-          "2"
+          "4"
         ]
       },
       "Materials and relief": {
@@ -76,7 +76,7 @@
         ],
         "views": [
           "1",
-          "2"
+          "4"
         ]
       }
     },
@@ -90,8 +90,9 @@
           "H"
         ],
         "views": [
-          "1",
-          "2"
+          "2",
+          "3",
+          "4"
         ]
       },
       "Distinctive rooms": {
@@ -104,24 +105,22 @@
           "F"
         ],
         "views": [
-          "1",
-          "2"
+          "2",
+          "3",
+          "4"
         ]
       },
       "Equipment and furnishings": {
-        "score": 1.7,
+        "score": 1.5,
         "maximum": 2,
-        "basis": "The Loeb rows now show dark individual arm caps matching D while preserving the curved burgundy seating. The exact upholstery pattern and several rear rows remain approximate.",
+        "basis": "The darker caps separate the rows in K. D shows dark supports with reddish highlights on the caps. Continuous backs and plain fabric still differ, so the score holds.",
         "sources": [
           "D",
           "E"
         ],
         "views": [
-          "1",
           "2",
-          "3",
           "K",
-          "L",
           "M"
         ]
       },
@@ -135,7 +134,8 @@
           "H"
         ],
         "views": [
-          "1"
+          "2",
+          "3"
         ]
       },
       "Walkthrough consistency": {
@@ -147,8 +147,9 @@
           "H"
         ],
         "views": [
-          "1",
-          "2"
+          "2",
+          "3",
+          "4"
         ]
       }
     }
@@ -212,16 +213,13 @@
         "E"
       ],
       "views": [
-        "1",
         "2",
-        "3",
         "K",
-        "L",
         "M"
       ],
       "severity": "moderate",
       "confidence": "high",
-      "observation_and_action": "The dark arm finish now separates individual seats. Verify the patterned red upholstery and cushion seams against D before adding textile detail."
+      "observation_and_action": "Restore the reddish sheen visible on the arm tops in D while keeping the dark supports. Separate the backs and reproduce the patterned red fabric."
     },
     {
       "side": "Interior",
@@ -230,8 +228,8 @@
         "H"
       ],
       "views": [
-        "1",
-        "2"
+        "3",
+        "4"
       ],
       "severity": "moderate",
       "confidence": "low",
@@ -245,8 +243,9 @@
         "F"
       ],
       "views": [
-        "1",
-        "2"
+        "2",
+        "3",
+        "4"
       ],
       "severity": "moderate",
       "confidence": "medium",

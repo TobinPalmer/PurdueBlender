@@ -1,6 +1,6 @@
 # Stewart Center · Round 5
 
-**8.4 exterior · 8.0 interior · 8.2 combined** · 2026-12-18 · Codex, Tobin
+**8.4 exterior · 7.8 interior · 8.1 combined** · 2026-12-18 · Codex, Tobin
 
 STEW · Stewart Center · 128 Memorial Mall · FID 262
 
@@ -8,7 +8,7 @@ STEW · Stewart Center · 128 Memorial Mall · FID 262
 
 [Score record](../grades/2026-12-18-cycle-005/16.json) · [Baseline](../grades/2026-12-18/16.json) · [Inspection](../grades/2026-12-18-cycle-005/16/inspection.json) · [Section settings](../grades/2026-12-18-cycle-005/16/sections.json)
 
-Source D shows Loeb seats with dark arms separating the burgundy cushions. The saved model already carried curved rows, but its arm finish rendered reddish. The revised file applies a dark finish to the existing Loeb arm mesh. K and L show matched close views. M compares both views with unchanged cameras and lighting. The stair connection and admissions desk remain unverified.
+K shows the Loeb row and M compares the same camera before and after the arm finish change. L documents the separate gallery. D shows red highlights on the arm tops, so the darker finish alone does not justify an increase.
 
 Blender 5.3.1 reopened the saved file. The arm material changed on the existing Loeb arm mesh. Bounds and the Asset_stewart_center collection were unchanged, with no external paths or linked libraries.
 The 2.70 m cut places Loeb at the upper left, the library in the center and the long public hall across the lower part of the plan. The diagram shows more subdivisions on the admissions side.
@@ -21,28 +21,28 @@ The 2.70 m cut places Loeb at the upper left, the library in the center and the 
 
 | Criterion | Award | Sources → views | Assessment |
 |---|---:|---|---|
-| Openings and glazing | 2.6/3 | A,B → 1,2 | The long facade has grouped vertical glazing and a smaller upper row. The dark recesses and paired mullions in the drone photo read faintly. |
+| Openings and glazing | 2.6/3 | A,B → 1,4 | The long facade has grouped vertical glazing and a smaller upper row. The dark recesses and paired mullions in the drone photo read faintly. |
 | Entry and character | 2.0/2.5 | A,B,D → 1 | The projecting stone bays are legible. The reviewed west doors have plain glazing. The Loeb sign and central poster are not verified from this angle. |
-| Massing and roof | 1.8/2 | A,B,C → 1,2 | The taller stage volume and long pitched roof match the main envelope. The service roof is approximate. |
+| Massing and roof | 1.8/2 | A,B,C → 1,4 | The taller stage volume and long pitched roof match the main envelope. The service roof is approximate. |
 | Materials and relief | 1.2/1.5 | A,B → 1 | White bands separate the red brick levels but the relief around the tall paired openings is shallow. |
-| Elevation consistency | 0.8/1 | A,B,C → 1,2 | The long frontage is well supported. The reverse is largely inferred from plan. |
+| Elevation consistency | 0.8/1 | A,B,C → 1,4 | The long frontage is well supported. The reverse is largely inferred from plan. |
 
 ## Interior
 
 | Criterion | Award | Sources → views | Assessment |
 |---|---:|---|---|
-| Layout and circulation | 2.5/3 | C,H → 1,2 | Auditorium, library and public circulation align broadly. The glass-railed stair and east office divisions are difficult to trace. |
-| Distinctive rooms | 2.0/2.5 | C,E,F → 1,2 | The curved ceiling and rows identify Loeb. The welcome area reads less distinctly than the strongly branded admissions counter in F. |
-| Equipment and furnishings | 1.7/2 | D,E → 1,2,3,K,L,M | The Loeb rows now show dark individual arm caps matching D while preserving the curved burgundy seating. The exact upholstery pattern and several rear rows remain approximate. |
-| Finishes and lighting | 1.1/1.5 | E,F,H → 1 | The angular floor motif is recognizable. Warm slatted wood, dark rails and contrasting soffits are less apparent in the public hall. |
-| Walkthrough consistency | 0.7/1 | C,H → 1,2 | The section supports the long central route. Connections to the upper student spaces and theater balcony remain uncertain. |
+| Layout and circulation | 2.5/3 | C,H → 2,3,4 | Auditorium, library and public circulation align broadly. The glass-railed stair and east office divisions are difficult to trace. |
+| Distinctive rooms | 2.0/2.5 | C,E,F → 2,3,4 | The curved ceiling and rows identify Loeb. The welcome area reads less distinctly than the strongly branded admissions counter in F. |
+| Equipment and furnishings | 1.5/2 | D,E → 2,K,M | The darker caps separate the rows in K. D shows dark supports with reddish highlights on the caps. Continuous backs and plain fabric still differ, so the score holds. |
+| Finishes and lighting | 1.1/1.5 | E,F,H → 2,3 | The angular floor motif is recognizable. Warm slatted wood, dark rails and contrasting soffits are less apparent in the public hall. |
+| Walkthrough consistency | 0.7/1 | C,H → 2,3,4 | The section supports the long central route. Connections to the upper student spaces and theater balcony remain uncertain. |
 
 ## Remaining findings
 
 - Moderate · medium confidence · A,B → 1 · Compare the projecting stone surrounds and deep window reveals on the south range against B before adjusting trim depth.
-- Moderate · high confidence · D,E → 1,2,3,K,L,M · The dark arm finish now separates individual seats. Verify the patterned red upholstery and cushion seams against D before adding textile detail.
-- Moderate · low confidence · C,H → 1,2 · Capture the student organizations stair from H and verify its connection to the upper level before revising the landing.
-- Moderate · medium confidence · C,E,F → 1,2 · Frame the admissions desk from F. Check the striped front and slatted overhead lighting independently from the welcome center.
+- Moderate · high confidence · D,E → 2,K,M · Restore the reddish sheen visible on the arm tops in D while keeping the dark supports. Separate the backs and reproduce the patterned red fabric.
+- Moderate · low confidence · C,H → 3,4 · Capture the student organizations stair from H and verify its connection to the upper level before revising the landing.
+- Moderate · medium confidence · C,E,F → 2,3,4 · Frame the admissions desk from F. Check the striped front and slatted overhead lighting independently from the welcome center.
 
 ## Evidence and views
 

@@ -3,6 +3,7 @@
 import hashlib
 import sys
 from pathlib import Path
+
 import bpy
 
 src, dst = map(Path, sys.argv[-2:])
