@@ -1,0 +1,28 @@
+{
+  "rank": 47,
+  "name": "St. Thomas Aquinas Center",
+  "asset_sha256": "6b4d53681174b01d14c6d44ede5f7bc5cb01faab476a80c6197d8418505f07f9",
+  "exterior": 8.8,
+  "interior": 7.9,
+  "status": "official",
+  "finding": "Fresh photographic review uses the conservative component scores in the linked packet. The lit plaque row improved. The ramp ends above the floor without a landing.",
+  "previous": "audit/strict_top50/grades/2026-12-18-cycle-002/47/prior.md",
+  "views": [
+    "audit/strict_top50/grades/2026-12-18-cycle-002/47/views.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-002/47/section.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-002/47/23.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-002/47/24.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-002/47/comparison.jpg"
+  ],
+  "references": [
+    "audit/st_thomas_aquinas_5535390/second_pass/sources/homeofpurdue_exterior_2020.jpg",
+    "audit/st_thomas_aquinas_5535390/second_pass/sources/indiana_2023_ortho_st_thomas_overlay.jpg",
+    "audit/st_thomas_aquinas_5535390/second_pass/sources/indiana_architect_p-13.png",
+    "audit/st_thomas_aquinas_5535390/second_pass/sources/pinola_photo_2025-01-03.jpg",
+    "audit/st_thomas_aquinas_5535390/second_pass/sources/wbaa_exterior_2017.jpg",
+    "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+    "audit/st_thomas_aquinas_5535390/second_pass/sources/project_renewal_page_snapshot_2026-10-30.md",
+    "https://images.squarespace-cdn.com/content/v1/6207dafb38f3ab7b7536bd01/1750888189414-NMVQUKG8S2Q95BY5YN0C/St.+Thomas+church+wedding+mass+ceremony+pictures+west+lafayette+Indiana+heather+corbin+photography-3.jpg"
+  ],
+  "report": "audit/strict_top50/reviews/rank-47-st-thomas-aquinas-center.md"
+}
