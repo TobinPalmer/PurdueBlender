@@ -1,49 +1,54 @@
-# University Lutheran Church · Strict review · Rank 39
+# University Lutheran Church · Round 1
 
-8.5 ext · 7.9 int · **8.2** combined
-
-Codex · Tobin · 2026-12-18 · [Score record](../grades/2026-12-18/39.json) · [Blender inspection](../tobin/2026-12-18/inspection.json)
+**8.5 exterior · 8.1 interior · 8.3 combined** · 2026-12-18 · Codex, Tobin
 
 University Lutheran Church · 460 Northwestern Avenue
-Three-story street frontage shared with Fuel Coffee. Church source register identifies the building.
 
-[Saved model](../../../modular/buildings/university_lutheran_church_20903f1.blend) · SHA-256 `1d20bba4e6b9932a30b6e62ca26cb4296e27e3c23fa8c72b9bcf3a758191f19b`
+[Library](../../../modular/buildings/university_lutheran_church_20903f1.blend) · SHA-256 `bf58d3f3e410d4258ca4aaf9eeec1b587503d4b13812b3a036befa24394b820c`
 
-No linked libraries or external paths. Blender and LFS digests agree. The perspective and section records match the saved file.
+[Score record](../grades/2026-12-18-cycle-001/39.json) · [Baseline](../grades/2026-12-18/39.json) · [Inspection](../grades/2026-12-18-cycle-001/39/inspection.json) · [Section settings](../grades/2026-12-18-cycle-001/39/sections.json)
+
+The sanctuary photograph B shows dark shells and thin legs. The new finish is limited to the frames and backrests of 75 chairs. Each leg narrows around its own axis. In the café, the sofa and two chairs in one group now use mustard upholstery above the existing bases, with separate patterned backs and a cream group nearby. Dimensions and colors are estimates. Both comparisons use identical cameras and lighting.
+
+Blender 5.3.1 reopened the saved file. Mesh copies validated, bounds and asset collection remained unchanged, and no external paths or linked libraries were found.
 The cut shows an open main floor with repeated small table groups, service rooms and a perimeter stair. It cannot locate every upper worship feature.
 
-## Findings for the next pass
+## Comparison
 
-- **Exterior** · moderate severity · medium confidence · H,J,L → 1,2 · Compare the upper sign span against the left window group in L. Check lettering height before adjusting the recess.
-- **Interior** · moderate severity · high confidence · B,D,I → 2,3 · Match the dark sanctuary chair shells and thin legs in B. Restore the alternating yellow and patterned cushions in D.
-- **Interior** · moderate severity · high confidence · C,E,F,K → 2,3 · Match the central lounge ceiling insert and pendant spacing to E. Preserve the distinct curved sanctuary soffit.
+![Earlier and revised sanctuary and café seating](../grades/2026-12-18-cycle-001/39/comparison.jpg)
 
 ## Exterior
 
-| Criterion | Points | Sources → views | Assessment |
+| Criterion | Award | Sources → views | Assessment |
 |---|---:|---|---|
-| Openings and glazing | 2.6/3 | J,L → 1,2 | The three large window groups and narrow horizontal bands read clearly. Glazing is much brighter and less recessed than J. |
-| Entry and character | 2.1/2.5 | H,J,L → 1,2 | The recessed side door and awning are recognizable. The upper sign appears undersized against the bay width in L. |
-| Massing and roof | 1.8/2 | A,J → 1,5 | The stepped parapet and three levels match J. Roof detail is difficult to verify from A. |
-| Materials and relief | 1.2/1.5 | H,J → 1,2 | Brick piers and pale courses are present. The wall reads more gray than the warm street elevation. |
-| Elevation consistency | 0.8/1 | A,H,J → 1,5 | The front corner is coherent. The back elevation remains an estimate. |
+| Openings and glazing | 2.6/3 | J,L → V | The three large window groups and narrow horizontal bands read clearly. Glazing is much brighter and less recessed than J. |
+| Entry and character | 2.1/2.5 | H,J,L → V | The recessed side door and awning are recognizable. The upper sign appears undersized against the bay width in L. |
+| Massing and roof | 1.8/2 | A,J → V,S | The stepped parapet and three levels match J. Roof detail is difficult to verify from A. |
+| Materials and relief | 1.2/1.5 | H,J → V | Brick piers and pale courses are present. The wall reads more gray than the warm street elevation. |
+| Elevation consistency | 0.8/1 | A,H,J → V,S | The front corner is coherent. The back elevation remains an estimate. |
 
 ## Interior
 
-| Criterion | Points | Sources → views | Assessment |
+| Criterion | Award | Sources → views | Assessment |
 |---|---:|---|---|
-| Layout and circulation | 2.3/3 | B,D,E → 2,3,4,5 | The worship aisle and open lounge are legible. The stair destination and the mix of café and meeting rooms are less certain. |
-| Distinctive rooms | 2.2/2.5 | B,C,F,I → 2 | The relief wall, cross and altar rail match the sanctuary. The stone and cross have little separation in the bright render. |
-| Equipment and furnishings | 1.5/2 | B,D,I → 2,3 | Rows of brown chairs differ from the black independent chairs in B. The lounge lacks much of the yellow seating contrast in D. |
-| Finishes and lighting | 1.1/1.5 | C,E,F,K → 2,3 | The timber ceiling is clear. The central lounge ceiling lacks the textured inset and warm lighting in E. |
-| Walkthrough consistency | 0.8/1 | B,D,E → 2,3,4 | The worship and lounge sequences are plausible. The stair view does not show their full connection. |
+| Layout and circulation | 2.3/3 | B,D,E → V,S | The worship aisle and open lounge are legible. The stair destination and the mix of café and meeting rooms are less certain. |
+| Distinctive rooms | 2.2/2.5 | B,C,F,I → V | The relief wall, cross and altar rail match the sanctuary. The stone and cross have little separation in the bright render. |
+| Equipment and furnishings | 1.7/2 | B,D,I → K,L,V,M | Dark backs and thinner legs now read as individual chairs in the sanctuary. The café has a yellow group with patterned backs alongside cream seating. The backs are too angular and the check pattern differs from D. |
+| Finishes and lighting | 1.1/1.5 | C,E,F,K → V | The timber ceiling and reflective café inserts are present. The inset pattern and warm pools of light are understated compared with E. |
+| Walkthrough consistency | 0.8/1 | B,D,E → V | The worship and lounge sequences are plausible. The stair view does not show their full connection. |
 
-## Limits
+## Remaining findings
+
+- Moderate · medium confidence · H,J,L → V · Compare the upper sign span against the left window group in L. Check lettering height before adjusting the recess.
+- Moderate · high confidence · B,D,I → K,L,M · Round the outer corners of the chair backs and compare the splay of the legs in B. Match the large organic backrest motifs in D and verify table spacing.
+- Moderate · high confidence · C,E,F,K → L,V · The café has ceiling inserts but their square texture reads faintly. Compare surface relief, pendant spacing and warm light with E. Preserve the curved sanctuary soffit.
+
+## Evidence and views
 
 No comparable close photographs of rear doors or the whole upper circulation route.
 The stained glass is interpreted and the street-level coffee layout is uncertain.
 
-## Evidence and model views
+### Sources
 
 - [A · aerial_esri_z19_clean.jpg](../../../audit/university_lutheran_church_20903f1/second_pass/sources/aerial_esri_z19_clean.jpg)
 - [B · cc_lutheran_1.jpg](../../../audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_1.jpg)
@@ -57,13 +62,16 @@ The stained glass is interpreted and the street-level coffee layout is uncertain
 - [K · ulu_gallery_img_7629.jpg](../../../audit/university_lutheran_church_20903f1/second_pass/sources/ulu_gallery_img_7629.jpg)
 - [L · ulu_visit_banner.jpg](../../../audit/university_lutheran_church_20903f1/second_pass/sources/ulu_visit_banner.jpg)
 - [G · source_index.json](../../../audit/university_lutheran_church_20903f1/second_pass/sources/source_index.json)
-- [1 · views_1.jpg](../../../audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_1.jpg)
-- [2 · views_2.jpg](../../../audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_2.jpg)
-- [3 · views_3.jpg](../../../audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_3.jpg)
-- [4 · views_4.jpg](../../../audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_4.jpg)
-- [5 · section.jpg](../../../audit/campus_photo_review/revisions/39/1d20bba4e6b9/section.jpg)
 
-- A · Esri World Imagery.
-- B–F · Cordogan Clark church interiors.
-- G · Church address and source inventory retrieved 2026-12-07.
-- H–L · Fuel West entrance and University Lutheran communion, building, window and visit photographs.
+### Views
+
+- [V · views.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/39/views.jpg)
+- [S · section.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/39/section.jpg)
+- [K · 13.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/39/13.jpg)
+- [L · 14.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/39/14.jpg)
+- [M · comparison.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/39/comparison.jpg)
+
+- Esri World Imagery.
+- Cordogan Clark church interiors.
+- Church address and source inventory retrieved 2026-12-07.
+- Fuel West entrance and University Lutheran communion, building, window and visit photographs.

@@ -1,0 +1,28 @@
+{
+  "rank": 39,
+  "name": "University Lutheran Church",
+  "asset_sha256": "1d20bba4e6b9932a30b6e62ca26cb4296e27e3c23fa8c72b9bcf3a758191f19b",
+  "exterior": 9.2,
+  "interior": 9.4,
+  "status": "official",
+  "finding": "The north door view matches the recessed entry, paired plaques and white cornice. New soffit lamps and a bicycle rack mark the approach. The front oblique preserves two upper bands of windows above the staggered storefronts. Rear openings have less photographic coverage. The upper sanctuary views show the curved timber ceiling, rows of individual chairs, hanging linear lights and font seen in the worship photograph. The chancel now includes an open book and candle pair. The ground-floor café, student floor and fellowship room establish distinct uses. The sanctuary surfaces appear brighter than in the source. The rack position and small furnishings are approximate. A temporary ground plane hides the basement in exterior perspectives only.",
+  "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/university_lutheran_church_20903f1/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/university_lutheran_church_20903f1/)",
+  "views": [
+    "audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_1.jpg",
+    "audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_2.jpg",
+    "audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_3.jpg",
+    "audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_4.jpg",
+    "audit/campus_photo_review/revisions/39/1d20bba4e6b9/section.jpg"
+  ],
+  "references": [
+    "audit/university_lutheran_church_20903f1/second_pass/sources/fuelwest_entrance.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_1.jpg",
+    "research/second_pass/buildings/university_lutheran_church_20903f1/sources/fuelwest_entrance.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/ulu_full_building.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/aerial_esri_z19_clean.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/aerial_wayback_2021_clean.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/ulu_communion.jpg",
+    "research/second_pass/buildings/university_lutheran_church_20903f1/sources/ulu_full_building.jpg"
+  ],
+  "report": "audit/campus_photo_review/revisions/39/1d20bba4e6b9/README.md"
+}
