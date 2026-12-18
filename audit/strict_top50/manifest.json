@@ -2317,12 +2317,12 @@
       "name": "Yue-Kong Pao Hall",
       "owner": "Rossen",
       "asset": "modular/buildings/massing_yue_kong_pao_hall_a3cb766.blend",
-      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/40/bc97ebbaa8c7/README.md) · official",
+      "official_cell": "[8.9/10 ext · 8.1/10 int](audit/strict_top50/reviews/rank-40-yue-kong-pao-hall.md) · official",
       "strict_cell": "[8.5/10](audit/strict_top50/reviews/rank-40-yue-kong-pao-hall.md)",
-      "game_cell": "Partial · 426 tested",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "bc97ebbaa8c7953bcfa9e58b2d05e964c56bb47d503069db741a6e0864a30b40",
+      "asset_sha256": "6b370356acd4c9e49c4c2865c58cbc86e968878e0e1f3a0f558485889d16e1c8",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/40/bc97ebbaa8c7/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/40/bc97ebbaa8c7/README.md",
@@ -2336,7 +2336,7 @@
         ]
       },
       "status": "completed",
-      "strict_exterior": 8.8,
+      "strict_exterior": 8.9,
       "strict_interior": 8.1,
       "strict_combined": 8.5,
       "gates": {
@@ -2352,7 +2352,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/40.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/40.json",
       "review_packet": "audit/strict_top50/reviews/rank-40-yue-kong-pao-hall.md"
     },
     {

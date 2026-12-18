@@ -4541,6 +4541,32 @@ elif rank=="37":
         bpy.data.meshes.remove(letters)
         bpy.data.objects.remove(ob,do_unlink=True)
         bpy.data.curves.remove(font)
+elif rank=="40":
+    # South plaza views R5/R6 show bright faces with dark returns.
+    # Match extrusion pairs along each chord, including split cap vertices.
+    letters=collection.all_objects["YKPAO_South_Lettering"].data
+    if not letters.get("plaza_returns"):
+        front={}
+        for edge in letters.edges:
+            a,b=sorted((letters.vertices[i].co for i in edge.vertices),key=lambda p:p.y)
+            if .049 < b.y-a.y < .051 and abs(a.z-b.z)<.0001:
+                front[tuple(a)]=(a-b).normalized()
+        assert len(front)>1800
+        for v in letters.vertices:
+            direction=front.get(tuple(v.co))
+            if direction is not None:
+                v.co+=.024*direction
+        letters.update()
+        side=letters.materials[0].copy()
+        side.name="Pao brushed metal returns"
+        bs=next(n for n in side.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
+        bs.inputs['Base Color'].default_value=(.16,.175,.19,1)
+        bs.inputs['Roughness'].default_value=.5
+        letters.materials.append(side)
+        for f in letters.polygons:
+            if abs(f.normal.y)<.45:
+                f.material_index=1
+        letters['plaza_returns']=True
 elif rank=="151":
     frame(-750.4582,495.4768,33.0383)
     # Two wheeled equipment trunks beside the rehearsal room piano.
