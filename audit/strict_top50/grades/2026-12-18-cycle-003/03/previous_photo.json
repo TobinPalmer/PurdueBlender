@@ -1,0 +1,27 @@
+{
+  "rank": 3,
+  "name": "Bell Tower",
+  "asset_sha256": "a495d282652591b88afc87bcf67bb74f4c79822e84869cd614ffd407a72d3977",
+  "exterior": 8.6,
+  "interior": 7.8,
+  "status": "official",
+  "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Clock rims and casting finishes improved. Lettering, service circulation and nighttime illumination remain uncertain.",
+  "previous": "audit/strict_top50/grades/2026-12-18-cycle-002/03/prior.md",
+  "views": [
+    "audit/strict_top50/grades/2026-12-18-cycle-002/03/views.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-002/03/section.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-002/03/11.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-002/03/12.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-002/03/13.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-002/03/comparison.jpg"
+  ],
+  "references": [
+    "research/second_pass/buildings/bell_tower/sources/purdue_base_arch.webp",
+    "research/second_pass/buildings/bell_tower/sources/purdue_belfry_close.webp",
+    "research/second_pass/buildings/bell_tower/sources/alumnus_four_bells.jpg",
+    "research/second_pass/buildings/bell_tower/sources/purdue_elevated_ese.webp",
+    "research/second_pass/buildings/bell_tower/sources/purdue_footprint.json",
+    "research/second_pass/buildings/bell_tower/sources/commons_2024.jpg"
+  ],
+  "report": "audit/strict_top50/reviews/rank-03-bell-tower.md"
+}

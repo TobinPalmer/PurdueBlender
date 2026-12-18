@@ -1,0 +1,468 @@
+{
+  "rank": 3,
+  "asset": "modular/buildings/bell_tower.blend",
+  "asset_sha256": "ec22d6730e044eddf9f08de95a7302f6945d1605e5e84348c4e723dd43291c77",
+  "identity": "BELL · Bell Tower · 325 Centennial Mall Drive · Purdue GIS FID 290",
+  "identity_source": "research/second_pass/buildings/bell_tower/sources/purdue_footprint.json",
+  "phase": "Round 3 · Roman strokes and hand profiles",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin",
+  "status": "completed",
+  "exterior": 8.7,
+  "interior": 7.8,
+  "combined": 8.3,
+  "criteria": {
+    "exterior": {
+      "Openings and clock faces": {
+        "score": 2.8,
+        "maximum": 3,
+        "basis": "Slimmer Roman strokes and short tails now match the negative space around the hub in E more closely. The minute hand still blends into II and the cast hub profile is uncertain.",
+        "sources": [
+          "A",
+          "B",
+          "E"
+        ],
+        "views": [
+          "K",
+          "V",
+          "M"
+        ]
+      },
+      "Entry and crown": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "The taller crown view resolves the needle above the cap. The prior short-tip finding was ambiguous at a distance. The precise taper and dark clock rim remain uncertain.",
+        "sources": [
+          "A",
+          "B"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2,
+        "basis": "The square ribbed roof and stepped brick shaft read correctly at distance. Roof pitch is a visual estimate.",
+        "sources": [
+          "B",
+          "D"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      },
+      "Materials and relief": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "Granite remains darker near the foot. Course joints and rain streaks are still simplified.",
+        "sources": [
+          "A",
+          "D"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "Four consistent elevations and two obliques. D establishes only part of the perimeter.",
+        "sources": [
+          "B",
+          "D"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      }
+    },
+    "interior": {
+      "Access and circulation": {
+        "score": 2.0,
+        "maximum": 3,
+        "basis": "The public walk passes between four piers and the belfry sits above the clocks. The service stair route is an estimate with no direct photographic confirmation.",
+        "sources": [
+          "A",
+          "B",
+          "C"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      },
+      "Belfry and clock spaces": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "The section shows four unequal bells and the two upward views confirm suspensions. The room behind the dials is less certain.",
+        "sources": [
+          "B",
+          "C"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      },
+      "Fixtures and hardware": {
+        "score": 1.7,
+        "maximum": 2,
+        "basis": "Raised shoulder bands and clappers read in the close and upward views. Raised lettering and individual striker connections remain uncertain.",
+        "sources": [
+          "C"
+        ],
+        "views": [
+          "L",
+          "N",
+          "V"
+        ]
+      },
+      "Lighting and finishes": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "Uneven cool oxidation and finer bronze grain are closer to C, though the bright shoulder in C is more localized. Shaft lighting and evening luminance are unverified.",
+        "sources": [
+          "C",
+          "D"
+        ],
+        "views": [
+          "L",
+          "N",
+          "V"
+        ]
+      },
+      "Walkthrough consistency": {
+        "score": 0.7,
+        "maximum": 1,
+        "basis": "Pavilion, lower stair, clock and bell views form a plausible sequence. No source follows the hidden transitions.",
+        "sources": [
+          "A",
+          "B",
+          "C"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "A": "research/second_pass/buildings/bell_tower/sources/purdue_base_arch.webp",
+    "B": "research/second_pass/buildings/bell_tower/sources/purdue_belfry_close.webp",
+    "C": "research/second_pass/buildings/bell_tower/sources/alumnus_four_bells.jpg",
+    "D": "research/second_pass/buildings/bell_tower/sources/purdue_elevated_ese.webp",
+    "G": "research/second_pass/buildings/bell_tower/sources/purdue_footprint.json",
+    "E": "research/second_pass/buildings/bell_tower/sources/commons_2024.jpg"
+  },
+  "publishers": {
+    "A, B, D": "Purdue News, retrieved 2026-10-28. See research/second_pass/buildings/bell_tower/sources/download_index.json",
+    "C": "Charles Jischke / Purdue Alumnus, retrieved 2026-10-29. See research/second_pass/buildings/bell_tower/sources/reference_download_index.json",
+    "G": "Purdue University GIS, local snapshot consulted 2026-12-18",
+    "E": "A Hazy, Purdue University Bell Tower, June 23, 2024. Wikimedia Commons, CC BY-SA 4.0. See research/second_pass/buildings/bell_tower/sources/download_index.json."
+  },
+  "views": {
+    "V": "audit/strict_top50/grades/2026-12-18-cycle-003/03/views.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18-cycle-003/03/section.jpg",
+    "K": "audit/strict_top50/grades/2026-12-18-cycle-003/03/11.jpg",
+    "L": "audit/strict_top50/grades/2026-12-18-cycle-003/03/12.jpg",
+    "N": "audit/strict_top50/grades/2026-12-18-cycle-003/03/13.jpg",
+    "M": "audit/strict_top50/grades/2026-12-18-cycle-003/03/comparison.jpg"
+  },
+  "limitations": [
+    "No direct service stair, clock drive or electrical room photographs. Treat hidden routing and finishes as estimates.",
+    "Oblique daylight renders do not verify nighttime illumination or all four clock rims."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "B",
+        "E"
+      ],
+      "views": [
+        "K",
+        "M",
+        "V"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Check the hub and the minute hand tip against a perpendicular dial photograph. Verify the crown needle taper against B."
+    },
+    {
+      "side": "Exterior",
+      "sources": [
+        "A"
+      ],
+      "views": [
+        "V"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "Compare each plinth with close ground-level photography before placing individual rain streaks and weathered joints."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "C"
+      ],
+      "views": [
+        "L",
+        "N"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "Weathering varies across all four bells. Obtain a legible photograph of each inscription and verify which bell carries it before modeling the lettering."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "B",
+        "D"
+      ],
+      "views": [
+        "V"
+      ],
+      "severity": "moderate",
+      "confidence": "low",
+      "observation_and_action": "Lower and stair views show yellow rails and strip fixtures beyond the public sightline. Obtain service photographs before changing their routing or claiming an exact match."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/bell_tower.blend",
+    "sha256": "ec22d6730e044eddf9f08de95a7302f6945d1605e5e84348c4e723dd43291c77",
+    "version": "5.3.1",
+    "meshes": 1177,
+    "faces": 56455,
+    "invalid": [],
+    "bounds": [
+      [
+        -4.2547,
+        -4.2547,
+        0.0
+      ],
+      [
+        4.2547,
+        4.2547,
+        48.768
+      ]
+    ],
+    "external": [],
+    "libraries": [],
+    "collection": "Asset_bell_tower",
+    "views": [
+      [
+        "approach",
+        [
+          35,
+          -62,
+          20
+        ],
+        [
+          0,
+          0,
+          24
+        ],
+        30
+      ],
+      [
+        "reverse",
+        [
+          -48,
+          58,
+          36
+        ],
+        [
+          0,
+          0,
+          24
+        ],
+        31
+      ],
+      [
+        "crown",
+        [
+          12,
+          -17,
+          40
+        ],
+        [
+          0,
+          0,
+          38
+        ],
+        22
+      ],
+      [
+        "in pavilion",
+        [
+          1.5,
+          -1.7,
+          1.55
+        ],
+        [
+          0,
+          0,
+          0.45
+        ],
+        17
+      ],
+      [
+        "in lower",
+        [
+          -1.45,
+          -1.35,
+          8.95
+        ],
+        [
+          1.15,
+          0.45,
+          8.55
+        ],
+        17
+      ],
+      [
+        "in stairs",
+        [
+          0,
+          0,
+          12.8
+        ],
+        [
+          0.15,
+          0.15,
+          25
+        ],
+        16
+      ],
+      [
+        "in clock",
+        [
+          -1.55,
+          -1.55,
+          33.15
+        ],
+        [
+          0.85,
+          0.75,
+          33.45
+        ],
+        17
+      ],
+      [
+        "in bells",
+        [
+          -1.51,
+          -1.56,
+          36.65
+        ],
+        [
+          0.12,
+          0.15,
+          37.88
+        ],
+        16
+      ],
+      [
+        "in bell lips",
+        [
+          1.52,
+          -1.55,
+          36.2
+        ],
+        [
+          0,
+          0,
+          37.69
+        ],
+        23
+      ],
+      [
+        "roof",
+        [
+          2,
+          -3,
+          72
+        ],
+        [
+          0,
+          0,
+          38
+        ],
+        30
+      ],
+      [
+        "entry",
+        [
+          7,
+          -9,
+          1.67
+        ],
+        [
+          0,
+          0,
+          3
+        ],
+        24
+      ],
+      [
+        "clock",
+        [
+          5.36,
+          -6.54,
+          33.78
+        ],
+        [
+          0,
+          0,
+          33.78
+        ],
+        56
+      ],
+      [
+        "in casting",
+        [
+          -0.076,
+          -1.91,
+          37.32
+        ],
+        [
+          -0.076,
+          -0.774,
+          37.33
+        ],
+        30
+      ],
+      [
+        "in belfry",
+        [
+          -1.5,
+          -1.62,
+          36.7
+        ],
+        [
+          0.05,
+          0.15,
+          37.55
+        ],
+        21
+      ]
+    ],
+    "stable": true,
+    "lighting": "Review world RGB 0.70 0.76 0.84, sun 2.6 at Euler XYZ (0.83,-0.35,-0.15), 68 W fill for 12 and 13, otherwise 37 W camera fill for interior views only. Cycles 8 samples, denoised."
+  },
+  "portability": "Blender 5.3.1 reopened the saved file. Mesh copies validated, bounds and asset collection remained unchanged, and no external paths or linked libraries were found.",
+  "section_reading": "At 37.95 m the four differently sized bell sections sit within the square frame. This cut does not verify stair landings.",
+  "previous_sha256": "a495d282652591b88afc87bcf67bb74f4c79822e84869cd614ffd407a72d3977"
+}

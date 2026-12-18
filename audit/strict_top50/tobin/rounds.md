@@ -23,7 +23,7 @@ All ten models reopened in Blender. Each comparison uses matching cameras and li
 
 | Rank | Building and review | Round 1 | Exterior | Interior | Combined | Comparison | Next check |
 |---:|---|---:|---:|---:|---:|---|---|
-| 3 | [Bell Tower](../reviews/rank-03-bell-tower.md) | 8.1 | 8.6 | 7.8 | [8.2](../grades/2026-12-18-cycle-002/03.json) | [Images](../grades/2026-12-18-cycle-002/03/comparison.jpg) | Numeral weights, inscriptions and night lighting |
+| 3 | [Bell Tower](../grades/2026-12-18-cycle-003/03/prior.md) | 8.1 | 8.6 | 7.8 | [8.2](../grades/2026-12-18-cycle-002/03.json) | [Images](../grades/2026-12-18-cycle-002/03/comparison.jpg) | Numeral weights, inscriptions and night lighting |
 | 5 | [University Hall](../reviews/rank-05-university-hall.md) | 8.5 | 8.8 | 8.4 | [8.6](../grades/2026-12-18-cycle-002/05.json) | [Images](../grades/2026-12-18-cycle-002/05/comparison.jpg) | Commons furniture, lectern orientation and window trim |
 | 7 | [Electrical Engineering](../reviews/rank-07-electrical-engineering.md) | 8.3 | 8.6 | 8.0 | [8.3](../grades/2026-12-18-cycle-002/07.json) | [Images](../grades/2026-12-18-cycle-002/07/comparison.jpg) | Chair backs, caster bases and monitor variety |
 | 9 | [Stanley Coulter Hall](../reviews/rank-09-stanley-coulter-hall.md) | 8.2 | 8.9 | 7.5 | [8.2](../grades/2026-12-18-cycle-002/09.json) | [Images](../grades/2026-12-18-cycle-002/09/comparison.jpg) | Arch curvature, jamb widths and room-specific photographs |
@@ -34,4 +34,10 @@ All ten models reopened in Blender. Each comparison uses matching cameras and li
 | 47 | [St. Thomas Aquinas Center](../reviews/rank-47-st-thomas-aquinas-center.md) | 8.3 | 8.8 | 7.9 | [8.4](../grades/2026-12-18-cycle-002/47.json) | [Images](../grades/2026-12-18-cycle-002/47/comparison.jpg) | Ramp landing, plaque height and count, canopy projection |
 | 49 | [Pi Kappa Phi (Omega)](../reviews/rank-49-pi-kappa-phi-omega.md) | 7.8 | 8.7 | 7.0 | [7.9](../grades/2026-12-18-cycle-002/49.json) | [Images](../grades/2026-12-18-cycle-002/49/comparison.jpg) | Dormer surrounds, marker setback and basement circulation |
 
-Round 2 is complete. Bell Tower is next in round 3. All ten buildings remain below target.
+## Round 3 · 2026-12-18
+
+| Rank | Building and review | Round 2 | Exterior | Interior | Combined | Comparison | Next check |
+|---:|---|---:|---:|---:|---:|---|---|
+| 3 | [Bell Tower](../reviews/rank-03-bell-tower.md) | 8.2 | 8.7 | 7.8 | [8.3](../grades/2026-12-18-cycle-003/03.json) | [Images](../grades/2026-12-18-cycle-003/03/comparison.jpg) | Hub and tip profile, bell lettering, service route and night lighting |
+
+University Hall is next in round 3. All ten buildings remain below target.
