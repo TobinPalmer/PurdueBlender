@@ -1,0 +1,29 @@
+{
+  "rank": 43,
+  "name": "Student Health Center (PUSH)",
+  "asset_sha256": "fcd58399a8cb3c33a4e944d102139aa7886450c4dbdf253db9eb2f9b18dbaa1a",
+  "exterior": 8.9,
+  "interior": 7.2,
+  "status": "official",
+  "finding": "Fresh photographic review uses the conservative component scores in the linked packet. The southwest canopy fascia and wall joints improved. The slope, clinical furnishings and actual lab location remain uncertain.",
+  "previous": "audit/strict_top50/grades/2026-12-18-cycle-003/43/prior.md",
+  "views": [
+    "audit/strict_top50/grades/2026-12-18-cycle-003/43/views.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-003/43/section.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-003/43/24.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-003/43/25.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-003/43/comparison.jpg"
+  ],
+  "references": [
+    "audit/student_health_center_push_1200c3b/second_pass/sources/gsv_ne_nw_end.jpg",
+    "audit/student_health_center_push_1200c3b/second_pass/sources/gsv_nw_end_closeup.jpg",
+    "audit/student_health_center_push_1200c3b/second_pass/sources/gsv_sw_ramp_closeup.jpg",
+    "audit/student_health_center_push_1200c3b/second_pass/sources/gsv_sw_univ_mid.jpg",
+    "audit/student_health_center_push_1200c3b/second_pass/sources/indiana_2023_push_orthophoto.jpg",
+    "audit/student_health_center_push_1200c3b/second_pass/sources/purdue_push_exterior_2020.jpg",
+    "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+    "https://www.purdue.edu/push/appointments/",
+    "https://www.purdue.edu/push/services/purdue-community/clinical-lab.php"
+  ],
+  "report": "audit/strict_top50/reviews/rank-43-student-health-center-push.md"
+}
