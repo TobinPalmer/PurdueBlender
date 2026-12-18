@@ -1,0 +1,640 @@
+{
+  "rank": 23,
+  "asset": "modular/buildings/brown_laboratory_of_chemistry.blend",
+  "asset_sha256": "f1a12a3c978db2e77aaad8d04fecca31d752b10edbd0bd351116dcee77b3ea1b",
+  "identity": "BRWN · Herbert C. Brown Laboratory of Chemistry · 425 Central Drive",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D247&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.9,
+  "interior": 7.4,
+  "combined": 8.2,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.7,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "19",
+          "section"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.3,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "19",
+          "section"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "19",
+          "section"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "19",
+          "section"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.9,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "19",
+          "section"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.2,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R8",
+          "R11"
+        ],
+        "views": [
+          "00",
+          "01",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "section"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 1.9,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R8",
+          "R11"
+        ],
+        "views": [
+          "00",
+          "01",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "section"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.5,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R8",
+          "R11"
+        ],
+        "views": [
+          "00",
+          "01",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "section"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R8",
+          "R11"
+        ],
+        "views": [
+          "00",
+          "01",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "section"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.7,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R8",
+          "R11"
+        ],
+        "views": [
+          "00",
+          "01",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "section"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R4": "audit/brown_laboratory_of_chemistry/second_pass/sources/gsv_north_entrance.jpg",
+    "R5": "audit/brown_laboratory_of_chemistry/second_pass/sources/gsv_north_crown_center.jpg",
+    "R8": "audit/brown_laboratory_of_chemistry/second_pass/sources/purdue_chem_facilities4.jpg",
+    "R11": "https://www.chem.purdue.edu/images/facilities/ric/instrumentation/olybxs1_sm.jpg"
+  },
+  "publishers": "Street View, Purdue Chemistry and instrument catalogue",
+  "views": {
+    "00": "audit/strict_top50/grades/2026-12-18-cycle-001/23/00.jpg",
+    "01": "audit/strict_top50/grades/2026-12-18-cycle-001/23/01.jpg",
+    "02": "audit/strict_top50/grades/2026-12-18-cycle-001/23/02.jpg",
+    "03": "audit/strict_top50/grades/2026-12-18-cycle-001/23/03.jpg",
+    "04": "audit/strict_top50/grades/2026-12-18-cycle-001/23/04.jpg",
+    "05": "audit/strict_top50/grades/2026-12-18-cycle-001/23/05.jpg",
+    "06": "audit/strict_top50/grades/2026-12-18-cycle-001/23/06.jpg",
+    "07": "audit/strict_top50/grades/2026-12-18-cycle-001/23/07.jpg",
+    "08": "audit/strict_top50/grades/2026-12-18-cycle-001/23/08.jpg",
+    "09": "audit/strict_top50/grades/2026-12-18-cycle-001/23/09.jpg",
+    "10": "audit/strict_top50/grades/2026-12-18-cycle-001/23/10.jpg",
+    "11": "audit/strict_top50/grades/2026-12-18-cycle-001/23/11.jpg",
+    "12": "audit/strict_top50/grades/2026-12-18-cycle-001/23/12.jpg",
+    "13": "audit/strict_top50/grades/2026-12-18-cycle-001/23/13.jpg",
+    "14": "audit/strict_top50/grades/2026-12-18-cycle-001/23/14.jpg",
+    "15": "audit/strict_top50/grades/2026-12-18-cycle-001/23/15.jpg",
+    "16": "audit/strict_top50/grades/2026-12-18-cycle-001/23/16.jpg",
+    "17": "audit/strict_top50/grades/2026-12-18-cycle-001/23/17.jpg",
+    "18": "audit/strict_top50/grades/2026-12-18-cycle-001/23/18.jpg",
+    "19": "audit/strict_top50/grades/2026-12-18-cycle-001/23/19.jpg",
+    "section": "audit/strict_top50/grades/2026-12-18-cycle-001/23/section.jpg"
+  },
+  "limitations": [
+    "Product views cannot establish laboratory placement. Circuit of the upper floors, lab distribution and service roof are estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R4",
+        "R5"
+      ],
+      "views": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "19"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "The narrow glazing strips and projecting paired concrete piers in 04 and 06 follow R4 and R5. The pale alternating panes lack the dark reflections of the photograph. Check glazing and blind materials. R4 does not clearly establish the signage contrast suggested in the previous review."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R8",
+        "R11"
+      ],
+      "views": [
+        "00",
+        "01",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "The controller pair and cable loop in 01 and 18 match the group in R11. The articulated screen and keyboard platform are still missing. View 13 remains much more sparsely equipped than R8. Seek a room overview to verify placement before extrapolating."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/brown_laboratory_of_chemistry.blend",
+    "sha256": "f1a12a3c978db2e77aaad8d04fecca31d752b10edbd0bd351116dcee77b3ea1b",
+    "version": "5.3.1",
+    "collection": "Asset_brown_laboratory_of_chemistry",
+    "meshes": 8,
+    "bounds": [
+      [
+        -56.1502,
+        -19.7553,
+        0.0
+      ],
+      [
+        58.2663,
+        19.7068,
+        24.08
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": [],
+    "invalid": [],
+    "views": [
+      [
+        "in_directory.jpg",
+        [
+          10.62,
+          -0.82,
+          9.31
+        ],
+        [
+          11.61,
+          1.52,
+          9.25
+        ],
+        35
+      ],
+      [
+        "in_optics.jpg",
+        [
+          10.75,
+          10.14,
+          9.24
+        ],
+        [
+          11.42,
+          11.15,
+          8.97
+        ],
+        31
+      ],
+      [
+        "ext_ne.jpg",
+        [
+          87,
+          58,
+          19
+        ],
+        [
+          0,
+          0,
+          9
+        ],
+        29
+      ],
+      [
+        "ext_sw_oblique.jpg",
+        [
+          -86.0,
+          -56.0,
+          14.0
+        ],
+        [
+          0.0,
+          0.0,
+          9.5
+        ],
+        32.0
+      ],
+      [
+        "ext_north_portico.jpg",
+        [
+          6.0,
+          39.0,
+          2.2
+        ],
+        [
+          6.0,
+          16.5,
+          9.5
+        ],
+        24.0
+      ],
+      [
+        "ext_south_portico.jpg",
+        [
+          18.0,
+          -40.0,
+          2.2
+        ],
+        [
+          4.0,
+          -16.5,
+          9.5
+        ],
+        26.0
+      ],
+      [
+        "ext_north_crown_closeup.jpg",
+        [
+          -10.0,
+          35.0,
+          3.5
+        ],
+        [
+          1.0,
+          16.5,
+          16.5
+        ],
+        32.0
+      ],
+      [
+        "ext_roof_ortho.jpg",
+        [
+          0.0,
+          0.0,
+          120.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        35.0
+      ],
+      [
+        "in_int_f1_nobel_lobby.jpg",
+        [
+          3.4,
+          14.2,
+          1.65
+        ],
+        [
+          6.6,
+          6.8,
+          1.45
+        ],
+        24.0
+      ],
+      [
+        "in_int_f1_spine_corridor.jpg",
+        [
+          -16.0,
+          0.0,
+          1.65
+        ],
+        [
+          12.0,
+          0.0,
+          1.55
+        ],
+        24.0
+      ],
+      [
+        "in_int_f1_chem_lab.jpg",
+        [
+          -14.2,
+          3.2,
+          1.65
+        ],
+        [
+          -8.5,
+          11.8,
+          1.35
+        ],
+        22.0
+      ],
+      [
+        "in_int_west_stairwell.jpg",
+        [
+          -35.4,
+          -2.2,
+          1.55
+        ],
+        [
+          -34.2,
+          -7.8,
+          4.2
+        ],
+        20.0
+      ],
+      [
+        "in_int_f2_bridge_office.jpg",
+        [
+          -38.5,
+          6.6,
+          5.5
+        ],
+        [
+          -51.5,
+          3.8,
+          5.1
+        ],
+        22.0
+      ],
+      [
+        "in_shared_instrumentation.jpg",
+        [
+          9.2,
+          3.2,
+          9.35
+        ],
+        [
+          16.2,
+          11.4,
+          9
+        ],
+        22
+      ],
+      [
+        "in_int_f3_laser_lab.jpg",
+        [
+          49.5,
+          2.6,
+          9.35
+        ],
+        [
+          53.8,
+          6.2,
+          8.95
+        ],
+        22.0
+      ],
+      [
+        "in_int_f4_bridge_conf.jpg",
+        [
+          -54.8,
+          6.5,
+          13.2
+        ],
+        [
+          -41.5,
+          4.4,
+          12.6
+        ],
+        22.0
+      ],
+      [
+        "in_int_f5_research_lab.jpg",
+        [
+          23.2,
+          3.2,
+          17.05
+        ],
+        [
+          31.0,
+          11.5,
+          16.65
+        ],
+        22.0
+      ],
+      [
+        "in_workstations.jpg",
+        [
+          13.12,
+          8.24,
+          9.16
+        ],
+        [
+          14.74,
+          11.26,
+          8.91
+        ],
+        24
+      ],
+      [
+        "in_microscope.jpg",
+        [
+          10.33,
+          9.88,
+          9.25
+        ],
+        [
+          11.29,
+          11.16,
+          8.96
+        ],
+        32
+      ],
+      [
+        "north_entrance.jpg",
+        [
+          0.65,
+          26.52,
+          1.77
+        ],
+        [
+          3,
+          16.47,
+          1.96
+        ],
+        29
+      ]
+    ],
+    "stable": true,
+    "lighting": "Cycles 3 spp denoised, AgX, world RGB .82 .88 1, 1.4m camera fill 550W interior / 60W detail / off exterior"
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The ground cut retains the connecting spine and bridge. Equipment gains one tenth for the visible additions. Neither the bench photograph nor the cut confirms the third-floor layout.",
+  "change": "Modeled a vented controller, a second dark box and a raised camera cable at the shared microscope bench. Their relative positions follow R11. Dimensions and bench assignment are estimates.",
+  "previous_report": "audit/strict_top50/grades/2026-12-18/23.json",
+  "cycle": 1
+}

@@ -1266,12 +1266,12 @@
       "name": "Brown Laboratory of Chemistry",
       "owner": "Tobin",
       "asset": "modular/buildings/brown_laboratory_of_chemistry.blend",
-      "official_cell": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/23/ric/README.md) · official",
-      "strict_cell": "[8.1/10](audit/strict_top50/reviews/rank-23-brown-laboratory-of-chemistry.md)",
-      "game_cell": "Partial · 352 tested",
+      "official_cell": "[8.9/10 ext · 7.4/10 int](audit/strict_top50/reviews/rank-23-brown-laboratory-of-chemistry.md) · official",
+      "strict_cell": "[8.2/10](audit/strict_top50/reviews/rank-23-brown-laboratory-of-chemistry.md)",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "ac570ba12a91dd6b88161d528dda3de0b5e70c27a8d3f7046b1075a9eda277a5",
+      "asset_sha256": "f1a12a3c978db2e77aaad8d04fecca31d752b10edbd0bd351116dcee77b3ea1b",
       "official_baseline": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/23/ric/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/23/ric/README.md",
@@ -1308,8 +1308,8 @@
       },
       "status": "completed",
       "strict_exterior": 8.9,
-      "strict_interior": 7.3,
-      "strict_combined": 8.1,
+      "strict_interior": 7.4,
+      "strict_combined": 8.2,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -1323,7 +1323,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/23.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/23.json",
       "review_packet": "audit/strict_top50/reviews/rank-23-brown-laboratory-of-chemistry.md"
     },
     {

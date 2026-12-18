@@ -5857,6 +5857,29 @@ elif rank=="23":
         box(x,19.092,1.037,.291,.28,.019,"coal")
         for j in range(6):
             box(x-.175+j*.07,19.329,.553,.017,.024,.792,"steel")
+    # R11 shows a cream controller beside the display and a black unit
+    # linked to the camera by a high loop. Bench coordinates are estimated.
+    box(10.988,11.39,8.745,.293,.324,.267,"anodized",radius=.012)
+    box(11.009,11.327,8.739,.248,.259,.179,"cream",radius=.009)
+    for j in range(6):
+        box(10.981+.025*j,11.194,8.782,.009,.009,.045,"steel")
+    for x in (10.87,10.912):
+        box(x,11.217,8.729,.018,.026,.019,"moss")
+    box(12.098,11.384,8.76,.194,.283,.296,"coal",radius=.013)
+    box(12.098,11.239,8.763,.164,.012,.244,"anodized")
+    for z in (8.689,8.782):
+        box(12.099,11.225,z,.068,.021,.039,"steel",radius=.009)
+    box(12.046,11.225,8.844,.015,.019,.014,"moss")
+    path = [Vector((11.744+.352*t,11.28+.096*t,9.155-.25*t+1.025*t*(1-t)))
+            for t in (j/32 for j in range(33))]
+    for a,b in zip(path,path[1:]):
+        link = Matrix.Translation((a+b)/2) @ (b-a).to_track_quat('Z','Y').to_matrix().to_4x4()
+        cable = bmesh.ops.create_cone(bm,cap_ends=True,cap_tris=False,segments=8,
+                                     radius1=.008,radius2=.008,depth=(b-a).length+.002,
+                                     matrix=pose @ link)
+        for vert in cable["verts"]:
+            for face in vert.link_faces:
+                face.material_index = slots["coal"]
 elif rank=="38":
     frame()
     # Public-facing reception desks for AGAD 121 and the dean's suite.
