@@ -272,18 +272,51 @@ elif rank == "8":
                 box(x,y+side,5.639,.069,.041,.006,"steel")
             if (row+j)%3:
                 journal(x,y+.45,5.62,("navy","teal","rust")[j%3],90+row)
-    # Small project displays and storage trays on the Room 141 island.
-    for x in (17.87,19.72):
+    # Two bench printers from the POTR 141 SmartLab contact sheet.
+    palette.update(bed="bd6035", orange="ea6323", lcd="237ff1")
+    for side, x in enumerate((17.87,19.72)):
         box(x,28,1.40,.724,.604,.08,"coal",radius=.022)
-        for dx in (-.32,.32):
-            for dy in (-.26,.26):
-                box(x+dx,28+dy,1.759,.032,.032,.64,"steel")
-            box(x+dx,28,2.079,.039,.57,.04,"coal")
-        for dy in (-.26,.26):
-            box(x,28+dy,2.079,.68,.04,.042,"coal")
-        box(x,28,1.472,.48,.392,.056,"steel")
-        box(x,28,1.578,.22,.22,.159,"rust",radius=.025)
-        box(x,27.692,1.41,.153,.021,.053,"sky")
+        box(x,28.02,1.471,.55,.49,.062,"steel")
+        box(x,28.02,1.508,.51,.45,.012,"bed")
+        # Twin uprights, guide rails and X carriage.
+        for dx in (-.304,.304):
+            box(x+dx,28.04,1.744,.038,.055,.608,"coal")
+            box(x+dx,28.005,1.744,.013,.015,.608,"steel")
+            box(x+dx,28.04,1.995,.07,.078,.075,"coal")
+        box(x,28.04,2.069,.649,.063,.042,"coal")
+        z = 1.693+.062*side
+        box(x,27.992,z,.65,.035,.039,"coal")
+        for offset in (-.014,.014):
+            box(x,27.971,z+offset,.64,.008,.005,"steel")
+        u = x+.066-.154*side
+        box(u,27.952,z,.098,.051,.092,"coal")
+        box(u,27.952,z-.058,.051,.048,.024,"steel")
+        box(u,27.952,z-.082,.015,.019,.024,"gold")
+        # Open demonstration part and the front control fascia.
+        if side:
+            for i in range(7):
+                box(x-.05,27.968,1.523+i*.018,.16-i*.013,.135-i*.01,.018,"orange")
+        else:
+            for d in (-.06,.06):
+                box(x+d,27.958,1.566,.012,.132,.104,"rust")
+                box(x,27.958+d,1.566,.108,.012,.104,"rust")
+        box(x+.212,27.681,1.409,.18,.048,.084,"orange")
+        box(x+.19,27.655,1.41,.106,.006,.051,"lcd")
+        box(x+.277,27.65,1.409,.023,.018,.023,"coal")
+        box(x-.294,28.193,1.684,.092,.16,.488,"coal")
+        box(x-.294,28.1095,1.858,.047,.007,.055,"lcd")
+        # Spool supported by a bracket at the top crossbar.
+        box(x,28.093,2.184,.038,.043,.188,"coal")
+        box(x,28.026,2.254,.023,.14,.024,"steel")
+        for y,r,depth,mat in ((28.006,.127,.08,"cream"),(27.961,.141,.01,"steel"),
+                              (28.051,.141,.01,"steel"),(27.953,.03,.006,"coal")):
+            verts = bmesh.ops.create_cone(bm,cap_ends=True,segments=32,
+                radius1=r,radius2=r,depth=depth,
+                matrix=Matrix.Translation((x,y,2.254)) @ Matrix.Rotation(math.pi/2,4,'X'))['verts']
+            slot=finish_slot(mat)
+            for vert in verts:
+                for face in vert.link_faces:
+                    face.material_index=slot
     for x,y in ((54,8.6),(55.6,12.2)):
         journal(x,y,1.35,"navy",17)
         journal(x+.02,y,1.38,"gold",9)

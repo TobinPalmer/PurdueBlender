@@ -528,12 +528,12 @@
       "name": "Potter Engineering",
       "owner": "Rossen",
       "asset": "modular/buildings/potter_engineering.blend",
-      "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/8/402523711586/README.md) · official",
-      "strict_cell": "[8.5/10](audit/strict_top50/reviews/rank-08-potter-engineering.md)",
-      "game_cell": "Partial · 88 tested",
+      "official_cell": "[9.0/10 ext · 8.3/10 int](audit/strict_top50/reviews/rank-08-potter-engineering.md) · official",
+      "strict_cell": "[8.7/10](audit/strict_top50/reviews/rank-08-potter-engineering.md)",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "40252371158681260567f8b7ad8d6a4230a3c50a8af9de20d21d341dccbdb3e2",
+      "asset_sha256": "1a730777f5e6a179e8bd763b828143ee2a3ddedbf6490bf159cdee84b9580c27",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/8/402523711586/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/8/402523711586/README.md",
@@ -550,8 +550,8 @@
       },
       "status": "completed",
       "strict_exterior": 9.0,
-      "strict_interior": 8.0,
-      "strict_combined": 8.5,
+      "strict_interior": 8.3,
+      "strict_combined": 8.7,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -565,7 +565,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/08.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/08.json",
       "review_packet": "audit/strict_top50/reviews/rank-08-potter-engineering.md"
     },
     {

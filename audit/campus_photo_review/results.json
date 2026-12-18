@@ -202,32 +202,36 @@
   "modular/buildings/potter_engineering.blend": {
     "rank": 8,
     "name": "Potter Engineering",
-    "asset_sha256": "40252371158681260567f8b7ad8d6a4230a3c50a8af9de20d21d341dccbdb3e2",
-    "exterior": 9.2,
-    "interior": 9.1,
+    "asset_sha256": "1a730777f5e6a179e8bd763b828143ee2a3ddedbf6490bf159cdee84b9580c27",
+    "exterior": 9.0,
+    "interior": 8.3,
     "status": "official",
-    "finding": "The closer southeast and northeast views establish the brick curvature, canopy relief, entry stairs, handrails and screen fins. Both match the street approaches closely. The classroom, commons, arena, netting, pool and project island are now visible separately. Added tabletop project frames, trays and desk power inserts. The room 141 photo sheet supports these features. The project displays are simplified. The commons furniture grouping and finishes in distant perimeter rooms remain approximate.",
-    "previous": "[9.51/10 ext · 9.5/10 int (r09)](audit/potter_engineering/second_pass/review_r09/result.json)",
+    "finding": "R2 and R5 support the drum, hood and inset windows in the two entry views. The obliques retain the long pale panel bands. Recesses look shallow against the shadows in the street view. Field dimensions and window profiles would resolve the remaining depth question. The gantries, feed reels and colored control faces in views 00 and 11 match the equipment class seen in R6. The island remains unusually clear around the printers. Confirm positions of the wheeled cart and nearby storage before adding them. The pool and lab appear in 07–08, but ceiling services in R9 are poorly represented.",
+    "previous": "audit/campus_photo_review/revisions/8/402523711586/README.md",
     "views": [
-      "audit/campus_photo_review/revisions/8/402523711586/views_1.jpg",
-      "audit/campus_photo_review/revisions/8/402523711586/views_2.jpg",
-      "audit/campus_photo_review/revisions/8/402523711586/views_3.jpg",
-      "audit/campus_photo_review/revisions/8/402523711586/section.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-001/08/00.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/08/01.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/08/02.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/08/03.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/08/04.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/08/05.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/08/06.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/08/07.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/08/08.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/08/09.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/08/10.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/08/11.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/08/section.jpg"
     ],
     "references": [
-      "research/second_pass/buildings/potter_engineering/sources/streetview_north_entry_2017.png",
       "research/second_pass/buildings/potter_engineering/sources/streetview_north_panels_service_2017.png",
-      "research/second_pass/buildings/potter_engineering/sources/streetview_south_distant_2017.png",
-      "research/second_pass/buildings/potter_engineering/sources/streetview_northwest_loading_2017.png",
       "audit/potter_engineering/second_pass/sources/purdue_exterior_full_potr_dscf1157.jpg",
+      "research/second_pass/buildings/potter_engineering/sources/aerial_world_imagery.png",
       "audit/potter_engineering/second_pass/sources/smartlab_potr141_interior_sheet.jpg",
       "audit/potter_engineering/second_pass/sources/study2016_cad_evidence_sheet.jpg",
-      "audit/potter_engineering/second_pass/sources/study2016_p067_civil_and_p271_minutes.jpg",
-      "audit/potter_engineering/second_pass/sources/study2016_potr_labs_interior_sheet.jpg",
-      "research/second_pass/buildings/potter_engineering/sources/aerial_world_imagery.png",
-      "research/second_pass/buildings/potter_engineering/sources/purdue_exterior.jpg"
+      "audit/potter_engineering/second_pass/sources/study2016_potr_labs_interior_sheet.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/8/402523711586/README.md"
+    "report": "audit/strict_top50/reviews/rank-08-potter-engineering.md"
   },
   "modular/buildings/stanley_coulter_hall.blend": {
     "rank": 9,
