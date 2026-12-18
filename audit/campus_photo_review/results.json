@@ -118,18 +118,18 @@
   "modular/buildings/university_hall.blend": {
     "rank": 5,
     "name": "University Hall",
-    "asset_sha256": "fd8f0fc8c33200366b0fbeceb54c78e5500e94b985d2c851e126a01b34c6f1c9",
-    "exterior": 8.8,
+    "asset_sha256": "7ad427adfca1519b045a67c5a9129de1c2e2e2430a1fd7c1968627dd5b9b7bab",
+    "exterior": 8.9,
     "interior": 8.4,
     "status": "official",
-    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Chair shells and lectern fittings improved. The furniture layout, lounge seating and exterior relief remain uncertain.",
-    "previous": "audit/strict_top50/grades/2026-12-18-cycle-002/05/prior.md",
+    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Stepped eave brackets improved. The furniture layout, lounge seating and exterior relief remain uncertain.",
+    "previous": "audit/strict_top50/grades/2026-12-18-cycle-003/05/prior.md",
     "views": [
-      "audit/strict_top50/grades/2026-12-18-cycle-002/05/views.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-002/05/section.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-002/05/10.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-002/05/11.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-002/05/comparison.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-003/05/views.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-003/05/section.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-003/05/10.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-003/05/11.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-003/05/comparison.jpg"
     ],
     "references": [
       "audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v1-1.jpg",
