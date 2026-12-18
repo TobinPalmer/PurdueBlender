@@ -1,0 +1,28 @@
+{
+  "rank": 17,
+  "name": "Armory",
+  "asset_sha256": "066fe8d29dede24db1303327c93906ee7cdb9cbbd7df14ed94fdf56ec7a32331",
+  "exterior": 9.1,
+  "interior": 9.1,
+  "status": "official",
+  "finding": "The two obliques show the ornate headhouse, the arched end light and the long gable. Brick trim on the flanks has less relief than at the entrance. The exposed truss spacing, large clear floor and pendant lights match the historic hall views. The entry cases lead into the teaching wing. The headhouse classroom now includes reading materials and a fitted board tray. The conference room remains spare. Historical photographs establish the hall volume. Current classroom accessories and furniture positions are inferred.",
+  "previous": "**[10.0/10 ext · 10.0/10 int (r06)](audit/armory/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/armory/)",
+  "views": [
+    "audit/campus_photo_review/revisions/17/066fe8d29ded/views_1.jpg",
+    "audit/campus_photo_review/revisions/17/066fe8d29ded/views_2.jpg",
+    "audit/campus_photo_review/revisions/17/066fe8d29ded/views_3.jpg",
+    "audit/campus_photo_review/revisions/17/066fe8d29ded/section.jpg"
+  ],
+  "references": [
+    "audit/armory/second_pass/sources/gsv_ne_oblique.jpg",
+    "audit/armory/second_pass/sources/gsv_east_mid.jpg",
+    "audit/armory/second_pass/sources/gsv_south_center.jpg",
+    "audit/armory/second_pass/sources/gsv_west_2026_yaw130.jpg",
+    "audit/armory/second_pass/sources/earchives_138_ext.jpg",
+    "audit/armory/second_pass/sources/earchives_2400_int_1954.jpg",
+    "audit/armory/second_pass/sources/gsv_se_oblique.jpg",
+    "audit/armory/second_pass/sources/gsv_west_2026_yaw55.jpg",
+    "https://www.purdue.edu/uns/images/2018/pt-from-the-archives-3-12.jpg"
+  ],
+  "report": "audit/campus_photo_review/revisions/17/066fe8d29ded/README.md"
+}

@@ -1,0 +1,493 @@
+{
+  "rank": 17,
+  "asset": "modular/buildings/armory.blend",
+  "asset_sha256": "0d20e8c92ea08b6a786b31a2151fd7f847d5f5ba43673274397ac07c1fae1abf",
+  "identity": "AR · Armory · 812 3rd Street",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D256&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.5,
+  "interior": 7.3,
+  "combined": 7.9,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.6,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R5",
+          "R8"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "09",
+          "10",
+          "11",
+          "12",
+          "section"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R5",
+          "R8"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "09",
+          "10",
+          "11",
+          "12",
+          "section"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R4",
+          "R5",
+          "R8"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "09",
+          "10",
+          "11",
+          "12",
+          "section"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R5",
+          "R8"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "09",
+          "10",
+          "11",
+          "12",
+          "section"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R4",
+          "R5",
+          "R8"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "09",
+          "10",
+          "11",
+          "12",
+          "section"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.3,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R9"
+        ],
+        "views": [
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "section"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.0,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R9"
+        ],
+        "views": [
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "section"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.3,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R9"
+        ],
+        "views": [
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "section"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.0,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R9"
+        ],
+        "views": [
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "section"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.7,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R9"
+        ],
+        "views": [
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "section"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R4": "audit/armory/second_pass/sources/gsv_west_2026_yaw130.jpg",
+    "R5": "audit/armory/second_pass/sources/earchives_138_ext.jpg",
+    "R8": "audit/armory/second_pass/sources/gsv_west_2026_yaw55.jpg",
+    "R9": "https://www.purdue.edu/uns/images/2018/pt-from-the-archives-3-12.jpg"
+  },
+  "publishers": "Street View and Purdue Archives",
+  "views": {
+    "00": "audit/strict_top50/grades/2026-12-18-cycle-001/17/00.jpg",
+    "01": "audit/strict_top50/grades/2026-12-18-cycle-001/17/01.jpg",
+    "02": "audit/strict_top50/grades/2026-12-18-cycle-001/17/02.jpg",
+    "03": "audit/strict_top50/grades/2026-12-18-cycle-001/17/03.jpg",
+    "04": "audit/strict_top50/grades/2026-12-18-cycle-001/17/04.jpg",
+    "05": "audit/strict_top50/grades/2026-12-18-cycle-001/17/05.jpg",
+    "06": "audit/strict_top50/grades/2026-12-18-cycle-001/17/06.jpg",
+    "07": "audit/strict_top50/grades/2026-12-18-cycle-001/17/07.jpg",
+    "08": "audit/strict_top50/grades/2026-12-18-cycle-001/17/08.jpg",
+    "09": "audit/strict_top50/grades/2026-12-18-cycle-001/17/09.jpg",
+    "10": "audit/strict_top50/grades/2026-12-18-cycle-001/17/10.jpg",
+    "11": "audit/strict_top50/grades/2026-12-18-cycle-001/17/11.jpg",
+    "12": "audit/strict_top50/grades/2026-12-18-cycle-001/17/12.jpg",
+    "section": "audit/strict_top50/grades/2026-12-18-cycle-001/17/section.jpg"
+  },
+  "limitations": [
+    "Archive event seating is temporary. Present classroom fit-out, floor markings and office access cannot be verified from the historic hall."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R4",
+        "R5",
+        "R8"
+      ],
+      "views": [
+        "00",
+        "01",
+        "02",
+        "03",
+        "09",
+        "10",
+        "11",
+        "12"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "The west close views confirm the blind ribbon openings, stepped plinth, piers and blocked fifth doorway in R4 and R8. The black coplanar artifact at the sill is gone. The photographic portions of the anniversary panels and varied masonry aging still differ. Verify the display date and collect frontal photographs before completing the artwork."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R9"
+      ],
+      "views": [
+        "04",
+        "05",
+        "06",
+        "07",
+        "08"
+      ],
+      "severity": "moderate",
+      "confidence": "low",
+      "observation_and_action": "R9 supports the open drill floor and exposed trusses in 04 and 05. The historical backdrop below the fanlight is not reproduced in the current hall. Determine its date and permanence before adding a stage. Classroom accessories and wardroom furniture remain estimates."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/armory.blend",
+    "sha256": "0d20e8c92ea08b6a786b31a2151fd7f847d5f5ba43673274397ac07c1fae1abf",
+    "version": "5.3.1",
+    "collection": "Asset_armory",
+    "meshes": 5,
+    "bounds": [
+      [
+        -36.6851,
+        -44.8873,
+        0.0
+      ],
+      [
+        15.9988,
+        44.76,
+        18.74
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": [],
+    "invalid": [],
+    "views": [
+      [
+        "approach",
+        [
+          61.53999999999999,
+          -102.9,
+          18
+        ],
+        [
+          -10.0,
+          0.0,
+          7.56
+        ],
+        31
+      ],
+      [
+        "reverse",
+        [
+          -90.36,
+          89.18,
+          25.2
+        ],
+        [
+          -10.0,
+          0.0,
+          7.56
+        ],
+        32
+      ],
+      [
+        "front",
+        [
+          -10.0,
+          -139.07999999999998,
+          6.4799999999999995
+        ],
+        [
+          -10.0,
+          0.0,
+          7.56
+        ],
+        31
+      ],
+      [
+        "roof",
+        [
+          4.699999999999999,
+          -45.080000000000005,
+          181.3
+        ],
+        [
+          -10.0,
+          0.0,
+          7.56
+        ],
+        29
+      ],
+      [
+        "in hall",
+        [
+          -21.0,
+          -23.0,
+          2.2
+        ],
+        [
+          -6.0,
+          34.0,
+          6
+        ],
+        20
+      ],
+      [
+        "in balcony",
+        [
+          -16.0,
+          -27.0,
+          6.65
+        ],
+        [
+          -7.0,
+          32.0,
+          3.8
+        ],
+        20
+      ],
+      [
+        "in entry",
+        [
+          -10.4,
+          -40.87,
+          2.6
+        ],
+        [
+          -9.0,
+          -24.0,
+          2.4
+        ],
+        20
+      ],
+      [
+        "in classroom",
+        [
+          -33.84,
+          -35.37,
+          2.55
+        ],
+        [
+          -26.74,
+          -42.17,
+          2.2
+        ],
+        20
+      ],
+      [
+        "in wardroom",
+        [
+          7.14,
+          -35.37,
+          6.65
+        ],
+        [
+          14.0,
+          -42.17,
+          6.4
+        ],
+        20
+      ],
+      [
+        "west approach",
+        [
+          -40,
+          2,
+          1.7
+        ],
+        [
+          -35.24,
+          -6,
+          3.1
+        ],
+        27
+      ],
+      [
+        "infill",
+        [
+          -41,
+          1,
+          1.7
+        ],
+        [
+          -35.24,
+          9,
+          2.5
+        ],
+        23
+      ],
+      [
+        "west panel",
+        [
+          -41,
+          -1,
+          3.6
+        ],
+        [
+          -35.24,
+          -1,
+          3.4
+        ],
+        34
+      ],
+      [
+        "entrance",
+        [
+          -10,
+          -66,
+          2
+        ],
+        [
+          -10,
+          -42,
+          4
+        ],
+        22
+      ]
+    ],
+    "stable": true,
+    "lighting": "Cycles 3 spp denoised, AgX, world RGB .82 .88 1, 1.4m camera fill 550W interior / 60W detail / off exterior"
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The large clear span and smaller headhouse rooms remain separate. The verified infill sill improves opening accuracy by 0.1. Downpipe detailing and panel lettering add 0.1 to surface detail. No interior points changed.",
+  "change": "Removed a duplicate limestone solid at the blocked west door, added straps to the six downpipes and modeled the visible 250 numerals on two commemorative panels. The motifs approximate the photographed campaign. No montage imagery or speculative small lettering was added.",
+  "previous_report": "audit/strict_top50/grades/2026-12-18/17.json",
+  "cycle": 1
+}

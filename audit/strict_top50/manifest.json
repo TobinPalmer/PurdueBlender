@@ -954,12 +954,12 @@
       "name": "Armory",
       "owner": "Tobin",
       "asset": "modular/buildings/armory.blend",
-      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/17/066fe8d29ded/README.md) · official",
-      "strict_cell": "[7.8/10](audit/strict_top50/reviews/rank-17-armory.md)",
-      "game_cell": "Partial · 2 tested",
+      "official_cell": "[8.5/10 ext · 7.3/10 int](audit/strict_top50/reviews/rank-17-armory.md) · official",
+      "strict_cell": "[7.9/10](audit/strict_top50/reviews/rank-17-armory.md)",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "066fe8d29dede24db1303327c93906ee7cdb9cbbd7df14ed94fdf56ec7a32331",
+      "asset_sha256": "0d20e8c92ea08b6a786b31a2151fd7f847d5f5ba43673274397ac07c1fae1abf",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/17/066fe8d29ded/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/17/066fe8d29ded/README.md",
@@ -977,9 +977,9 @@
         ]
       },
       "status": "completed",
-      "strict_exterior": 8.3,
+      "strict_exterior": 8.5,
       "strict_interior": 7.3,
-      "strict_combined": 7.8,
+      "strict_combined": 7.9,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -993,7 +993,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/17.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/17.json",
       "review_packet": "audit/strict_top50/reviews/rank-17-armory.md"
     },
     {

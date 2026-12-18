@@ -1315,6 +1315,67 @@ elif rank == "25":
         box(x,13.45,7.07,.334,.263,.249,"coal",radius=.025)
         box(x,13.45,6.939,.263,.211,.026,"paper")
 elif rank == "17":
+    # The punched wall already includes the sill. Remove only the duplicate
+    # shallow box occupying its front 215 mm, which renders black in Cycles.
+    hall = collection.all_objects["Armory_Exterior_DrillHall"]
+    sill = bmesh.new()
+    sill.from_mesh(hall.data)
+    for island_start in list(sill.verts):
+        if not island_start.is_valid:
+            continue
+        p = hall.matrix_world @ island_start.co
+        if abs(p.x+35.100137)>.001 or abs(p.z-.136)>.001 or abs(p.y-7.239)>1.26:
+            continue
+        island = {island_start}
+        pending = [island_start]
+        while pending:
+            for edge in pending.pop().link_edges:
+                for v in edge.verts:
+                    if v not in island:
+                        island.add(v)
+                        pending.append(v)
+        assert len(island)==8
+        bmesh.ops.delete(sill, geom=list(island), context='VERTS')
+    sill.to_mesh(hall.data)
+    sill.free()
+    # University Street. Two anniversary numerals visible in the dated west
+    # view. Leave the illegible photo montage and small text unclaimed.
+    start = -29.661137
+    for i in (2,3):
+        y = start + (i+.5)*8.2 + 1.28
+        for rad,depth,color in ((.402,.008,"gold"),(.365,.014,"navy")):
+            verts=bmesh.ops.create_cone(bm,cap_ends=True,segments=64,radius1=rad,radius2=rad,
+                depth=.006,matrix=Matrix.Translation((-35.282137-depth,y,4.0)) @
+                Matrix.Rotation(math.pi/2,4,'Y'))['verts']
+            slot=finish_slot(color)
+            for v in verts:
+                for f in v.link_faces:
+                    f.material_index=slot
+        font = bpy.data.curves.new('Anniversary numerals','FONT')
+        font.body='250'
+        font.align_x=font.align_y='CENTER'
+        font.size=.304
+        font.extrude=.002
+        ob=bpy.data.objects.new('Numeral source',font)
+        collection.objects.link(ob)
+        bpy.context.view_layer.update()
+        glyph=ob.to_mesh()
+        pts=[bm.verts.new((-35.301-v.co.z,y-v.co.x,3.96+v.co.y)) for v in glyph.vertices]
+        for f in glyph.polygons:
+            bm.faces.new([pts[k] for k in f.vertices]).material_index=finish_slot("paper")
+        ob.to_mesh_clear()
+        bpy.data.objects.remove(ob,do_unlink=True)
+        bpy.data.curves.remove(font)
+        for k in range(5):
+            a=math.radians(54+18*k)
+            box(-35.301,y+.276*math.cos(a),4+.276*math.sin(a),.004,.027,.027,"gold")
+    for i in (1,2,4,5,7,8):
+        y=start+i*8.2+.62
+        for z in (.32,.895,1.04,2.81,4.81):
+            w=.144 if z<.95 else .11
+            box(-35.425137-w/2-.005,y,z,.01,w+.026,.04,"coal")
+            for side in (-1,1):
+                box(-35.425137,y+side*(w/2+.006),z,w,.012,.04,"coal")
     # Headhouse classroom, writing surfaces facing the east wall.
     for row, x in enumerate((-32.835, -30.685, -28.535)):
         for col, y in enumerate((-41.617, -39.217, -36.817)):

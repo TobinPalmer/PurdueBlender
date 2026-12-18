@@ -490,30 +490,35 @@
   "modular/buildings/armory.blend": {
     "rank": 17,
     "name": "Armory",
-    "asset_sha256": "066fe8d29dede24db1303327c93906ee7cdb9cbbd7df14ed94fdf56ec7a32331",
-    "exterior": 9.1,
-    "interior": 9.1,
+    "asset_sha256": "0d20e8c92ea08b6a786b31a2151fd7f847d5f5ba43673274397ac07c1fae1abf",
+    "exterior": 8.5,
+    "interior": 7.3,
     "status": "official",
-    "finding": "The two obliques show the ornate headhouse, the arched end light and the long gable. Brick trim on the flanks has less relief than at the entrance. The exposed truss spacing, large clear floor and pendant lights match the historic hall views. The entry cases lead into the teaching wing. The headhouse classroom now includes reading materials and a fitted board tray. The conference room remains spare. Historical photographs establish the hall volume. Current classroom accessories and furniture positions are inferred.",
-    "previous": "**[10.0/10 ext · 10.0/10 int (r06)](audit/armory/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/armory/)",
+    "finding": "The west close views confirm the blind ribbon openings, stepped plinth, piers and blocked fifth doorway in R4 and R8. The black coplanar artifact at the sill is gone. The photographic portions of the anniversary panels and varied masonry aging still differ. Verify the display date and collect frontal photographs before completing the artwork. R9 supports the open drill floor and exposed trusses in 04 and 05. The historical backdrop below the fanlight is not reproduced in the current hall. Determine its date and permanence before adding a stage. Classroom accessories and wardroom furniture remain estimates.",
+    "previous": "audit/campus_photo_review/revisions/17/066fe8d29ded/README.md",
     "views": [
-      "audit/campus_photo_review/revisions/17/066fe8d29ded/views_1.jpg",
-      "audit/campus_photo_review/revisions/17/066fe8d29ded/views_2.jpg",
-      "audit/campus_photo_review/revisions/17/066fe8d29ded/views_3.jpg",
-      "audit/campus_photo_review/revisions/17/066fe8d29ded/section.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-001/17/00.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/17/01.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/17/02.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/17/03.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/17/04.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/17/05.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/17/06.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/17/07.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/17/08.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/17/09.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/17/10.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/17/11.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/17/12.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/17/section.jpg"
     ],
     "references": [
-      "audit/armory/second_pass/sources/gsv_ne_oblique.jpg",
-      "audit/armory/second_pass/sources/gsv_east_mid.jpg",
-      "audit/armory/second_pass/sources/gsv_south_center.jpg",
       "audit/armory/second_pass/sources/gsv_west_2026_yaw130.jpg",
       "audit/armory/second_pass/sources/earchives_138_ext.jpg",
-      "audit/armory/second_pass/sources/earchives_2400_int_1954.jpg",
-      "audit/armory/second_pass/sources/gsv_se_oblique.jpg",
       "audit/armory/second_pass/sources/gsv_west_2026_yaw55.jpg",
       "https://www.purdue.edu/uns/images/2018/pt-from-the-archives-3-12.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/17/066fe8d29ded/README.md"
+    "report": "audit/strict_top50/reviews/rank-17-armory.md"
   },
   "modular/buildings/neil_armstrong_hall.blend": {
     "rank": 18,
