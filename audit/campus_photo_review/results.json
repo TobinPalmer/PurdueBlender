@@ -1324,18 +1324,18 @@
   "modular/buildings/marriot_hall_7cd3eb5.blend": {
     "rank": 41,
     "name": "Marriott Hall",
-    "asset_sha256": "ee5dfd68e118934d4868801fecada33ec0771970deaa80e2653156d3f3f50fbe",
+    "asset_sha256": "64a8fb5cef2f6716560cd17b49c8dd84b91d5b07db90bc67738d105f5e2eabd5",
     "exterior": 8.8,
-    "interior": 8.4,
+    "interior": 8.6,
     "status": "official",
-    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Curved auditorium chairs improved. Row pitch, demonstration equipment and lettering remain uncertain.",
-    "previous": "audit/campus_photo_review/revisions/41/coffee/README.md",
+    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. The mixer, cart and double sink improved. The hood, desk sweep and lettering still differ.",
+    "previous": "audit/strict_top50/grades/2026-12-18-cycle-002/41/prior.md",
     "views": [
-      "audit/strict_top50/grades/2026-12-18-cycle-001/41/views.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-001/41/section.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-001/41/19.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-001/41/20.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-001/41/comparison.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-002/41/views.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-002/41/section.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-002/41/19.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-002/41/20.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-002/41/comparison.jpg"
     ],
     "references": [
       "audit/marriot_hall_7cd3eb5/second_pass/sources/aerial_zoom_clean.png",

@@ -1,21 +1,21 @@
-# Marriott Hall · Round 1
+# Marriott Hall · Round 2
 
-**8.8 exterior · 8.4 interior · 8.6 combined** · 2026-12-18 · Codex, Tobin
+**8.8 exterior · 8.6 interior · 8.7 combined** · 2026-12-18 · Codex, Tobin
 
 Marriott Hall · 900 Mitch Daniels Blvd · GIS 862
 
-[Library](../../../modular/buildings/marriot_hall_7cd3eb5.blend) · SHA-256 `ee5dfd68e118934d4868801fecada33ec0771970deaa80e2653156d3f3f50fbe`
+[Library](../../../modular/buildings/marriot_hall_7cd3eb5.blend) · SHA-256 `64a8fb5cef2f6716560cd17b49c8dd84b91d5b07db90bc67738d105f5e2eabd5`
 
-[Score record](../grades/2026-12-18-cycle-001/41.json) · [Baseline](../grades/2026-12-18/41.json) · [Inspection](../grades/2026-12-18-cycle-001/41/inspection.json) · [Section settings](../grades/2026-12-18-cycle-001/41/sections.json)
+[Score record](../grades/2026-12-18-cycle-002/41.json) · [Round 1](../grades/2026-12-18-cycle-001/41.json) · [Baseline](../grades/2026-12-18/41.json) · [Inspection](../grades/2026-12-18-cycle-002/41/inspection.json) · [Section settings](../grades/2026-12-18-cycle-002/41/sections.json)
 
-CSO photograph D shows curved chair backs. All 40 auditorium chairs now have curved shells with rounded upper edges and fitted side rails. Seat widths, caster locations and desk spacing remain unchanged. Curvature is estimated. The interior score rose by one tenth. Rounding keeps the combined score at 8.6. The paired views use identical cameras and lighting.
+CSO photograph D shows a front attachment hub and open arms on a mixer without a bowl. The mixer now stands on a wheeled steel table. The projecting quartz surface surrounds two formed basins with drains. The camera pairs use fixed positions and lighting. Equipment sizes are estimates. Blender ray checks reached both basin floors at an elevation of 0.735 m, 0.209 m below the countertop. The two evaluated meshes have 3,050 and 7,128 faces with no open edges, inconsistent winding or degenerate faces.
 
 Blender 5.3.1 reopened the saved file. Mesh copies validated, bounds and asset collection remained unchanged, and no external paths or linked libraries were found.
 Section S shows an open corner and adjoining teaching areas. The stair behind the food counter in C supports the vertical connection, though the service corridor remains approximate.
 
 ## Comparison
 
-![Earlier and revised auditorium seating](../grades/2026-12-18-cycle-001/41/comparison.jpg)
+![Earlier and revised mixer and double sink](../grades/2026-12-18-cycle-002/41/comparison.jpg)
 
 ## Exterior
 
@@ -32,16 +32,16 @@ Section S shows an open corner and adjoining teaching areas. The stair behind th
 | Criterion | Award | Sources → views | Assessment |
 |---|---:|---|---|
 | Layout and circulation | 2.5/3 | C,E,J → V,S | The café, open atrium, upper conference room and stair correspond broadly. Back-of-house movement is uncertain. |
-| Distinctive rooms | 2.2/2.5 | D,F,H → V | The teaching wall, fireplace and red café portal are present. The teaching station lacks the strong metal equipment silhouettes in D. |
-| Equipment and furnishings | 1.7/2 | C,D,E → K,L,V,M | The swept upper edges and concave chair backs follow D more closely. The desk runs still appear straighter and the seats less closely grouped than in the photograph. |
+| Distinctive rooms | 2.3/2.5 | D,F,H → K,L,V,M | The open prep cart, mixer silhouette, projecting quartz edge and double sink distinguish the teaching kitchen in D. The suspended hood still lacks its panel divisions and cameras. |
+| Equipment and furnishings | 1.8/2 | C,D,E → K,L,V,M | The mixer has an exposed shaft and two support arms. Both basins are recessed with drains. D shows a denser equipment run, with a small lidded appliance and racks. The curved seats still follow straight desk runs. |
 | Finishes and lighting | 1.2/1.5 | C,F,J → V | The atrium seating and blue counter pattern match. The warm dining ceiling has less tonal variation than F. |
 | Walkthrough consistency | 0.8/1 | C,H,J → V | Glass entry and atrium lead naturally to coffee. The full upper route lacks a matching sequence. |
 
 ## Remaining findings
 
 - Minor · medium confidence · B,K,L → V · Check the building name against the brick strip in L from across the street before adjusting letter contrast.
-- Moderate · high confidence · D,F,H → K,V · Reproduce the mixer, exposed equipment and counter lip visible in D. Preserve the sightlines to the demonstration surface.
-- Moderate · high confidence · C,D,E → K,L,M · The new backs and rails curve together. Check the projecting center support, measure the desk sweep and verify seat pitch and aisle clearances before moving rows.
+- Moderate · high confidence · D,F,H → K,L,V,M · Match the seams and hanging cameras on the hood in D. Check the open appliance lid and wire rack against a second kitchen angle before finalizing their depth.
+- Moderate · high confidence · C,D,E → V · Measure desk sweep, seat pitch and aisle clearance against D. Verify the projecting center supports before moving seats.
 
 ## Evidence and views
 
@@ -65,11 +65,11 @@ Seating and café menu content can change.
 
 ### Views
 
-- [V · views.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/41/views.jpg)
-- [S · section.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/41/section.jpg)
-- [K · 19.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/41/19.jpg)
-- [L · 20.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/41/20.jpg)
-- [M · comparison.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/41/comparison.jpg)
+- [V · views.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-002/41/views.jpg)
+- [S · section.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-002/41/section.jpg)
+- [K · 19.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-002/41/19.jpg)
+- [L · 20.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-002/41/20.jpg)
+- [M · comparison.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-002/41/comparison.jpg)
 
 - Esri overhead.
 - CSO Architects Marriott Hall project photographs, images 01 and 04–10.
