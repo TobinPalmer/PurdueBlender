@@ -1,0 +1,29 @@
+{
+  "rank": 7,
+  "name": "Electrical Engineering",
+  "asset_sha256": "2e64dd8cd0003aeb4f93430201795f4a477b5900747d3343b441ea3332522c28",
+  "exterior": 8.7,
+  "interior": 8.1,
+  "status": "official",
+  "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Main eave brackets improved. Equipment variety, ducts and entrance fascia still differ.",
+  "previous": "audit/strict_top50/grades/2026-12-18-cycle-004/07/prior.md",
+  "views": [
+    "audit/strict_top50/grades/2026-12-18-cycle-004/07/views.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-004/07/section.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-004/07/10.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-004/07/11.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-004/07/comparison.jpg"
+  ],
+  "references": [
+    "research/second_pass/buildings/electrical_engineering/sources/msktd_2019_hero.jpg",
+    "research/second_pass/buildings/electrical_engineering/sources/streetview_northeast_front_2025.png",
+    "research/second_pass/buildings/electrical_engineering/sources/streetview_south_service_2017.png",
+    "research/second_pass/buildings/electrical_engineering/sources/streetview_southeast_entry_gap_2025.png",
+    "audit/electrical_engineering/second_pass/sources/msktd/msktd_2025_02.jpg",
+    "audit/electrical_engineering/second_pass/sources/msktd/msktd_2025_06.jpg",
+    "audit/electrical_engineering/second_pass/sources/msktd/msktd_2025_08.jpg",
+    "audit/electrical_engineering/second_pass/sources/msktd/msktd_2025_13.jpg",
+    "research/second_pass/buildings/electrical_engineering/sources/purdue_footprint.json"
+  ],
+  "report": "audit/strict_top50/reviews/rank-07-electrical-engineering.md"
+}
