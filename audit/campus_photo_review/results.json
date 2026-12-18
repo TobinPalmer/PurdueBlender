@@ -181,18 +181,18 @@
   "modular/buildings/electrical_engineering.blend": {
     "rank": 7,
     "name": "Electrical Engineering",
-    "asset_sha256": "53aff622457e8bae13501057cdc462d739b84d58317aafff92ee15d9cac2f51e",
+    "asset_sha256": "3f32b61dfab3af130ed3b02ca03c2d01b4231bc45cf210a23f80b6e28b2ec8e1",
     "exterior": 8.6,
-    "interior": 7.9,
+    "interior": 8.0,
     "status": "official",
-    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Lab feeds and lounge carpet improved. Instrument detail, chairs, ducts and the entrance fascia still differ.",
-    "previous": "audit/campus_photo_review/revisions/7/221a4315b179/README.md",
+    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Instrument faces improved. Equipment variety, chairs, ducts and entrance fascia still differ.",
+    "previous": "audit/strict_top50/grades/2026-12-18-cycle-002/07/prior.md",
     "views": [
-      "audit/strict_top50/grades/2026-12-18-cycle-001/07/views.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-001/07/section.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-001/07/10.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-001/07/11.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-001/07/comparison.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-002/07/views.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-002/07/section.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-002/07/10.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-002/07/11.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-002/07/comparison.jpg"
     ],
     "references": [
       "research/second_pass/buildings/electrical_engineering/sources/msktd_2019_hero.jpg",

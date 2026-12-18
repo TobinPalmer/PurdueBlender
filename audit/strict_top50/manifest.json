@@ -484,12 +484,12 @@
       "name": "Electrical Engineering",
       "owner": "Tobin",
       "asset": "modular/buildings/electrical_engineering.blend",
-      "official_cell": "[8.6/10 ext · 7.9/10 int](audit/strict_top50/reviews/rank-07-electrical-engineering.md) · official",
+      "official_cell": "[8.6/10 ext · 8.0/10 int](audit/strict_top50/reviews/rank-07-electrical-engineering.md) · official",
       "strict_cell": "[8.3/10](audit/strict_top50/reviews/rank-07-electrical-engineering.md)",
       "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "53aff622457e8bae13501057cdc462d739b84d58317aafff92ee15d9cac2f51e",
+      "asset_sha256": "3f32b61dfab3af130ed3b02ca03c2d01b4231bc45cf210a23f80b6e28b2ec8e1",
       "official_baseline": "[9.4/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/7/221a4315b179/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/7/221a4315b179/README.md",
@@ -506,7 +506,7 @@
       },
       "status": "completed",
       "strict_exterior": 8.6,
-      "strict_interior": 7.9,
+      "strict_interior": 8.0,
       "strict_combined": 8.3,
       "gates": {
         "identity": true,
@@ -523,7 +523,7 @@
       "grader": "Tobin",
       "grade_basis": "independent_strict_review",
       "review_packet": "audit/strict_top50/reviews/rank-07-electrical-engineering.md",
-      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/07.json"
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-002/07.json"
     },
     {
       "rank": 8,
