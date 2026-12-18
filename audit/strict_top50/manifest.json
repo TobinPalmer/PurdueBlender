@@ -2360,12 +2360,12 @@
       "name": "Marriott Hall",
       "owner": "Tobin",
       "asset": "modular/buildings/marriot_hall_7cd3eb5.blend",
-      "official_cell": "[8.8/10 ext · 8.7/10 int](audit/strict_top50/reviews/rank-41-marriott-hall.md) · official",
+      "official_cell": "[8.8/10 ext · 8.8/10 int](audit/strict_top50/reviews/rank-41-marriott-hall.md) · official",
       "strict_cell": "[8.8/10](audit/strict_top50/reviews/rank-41-marriott-hall.md)",
       "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "726f79b723072ff84a7c9629efc74b69863948520ae3e25bfd7d77f90cb92c54",
+      "asset_sha256": "781aa2f10e659e986905f556987793eede63302b606bae5da5d03200b75d7d84",
       "official_baseline": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/41/coffee/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/41/coffee/README.md",
@@ -2402,7 +2402,7 @@
       },
       "status": "completed",
       "strict_exterior": 8.8,
-      "strict_interior": 8.7,
+      "strict_interior": 8.8,
       "strict_combined": 8.8,
       "gates": {
         "identity": true,
@@ -2419,7 +2419,7 @@
       "grader": "Tobin",
       "grade_basis": "independent_strict_review",
       "review_packet": "audit/strict_top50/reviews/rank-41-marriott-hall.md",
-      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-003/41.json"
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-004/41.json"
     },
     {
       "rank": 42,
