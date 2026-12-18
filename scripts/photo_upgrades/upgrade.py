@@ -1314,6 +1314,58 @@ elif rank == "25":
         box(x,13.71,7.19,.134,.47,.123,"steel")
         box(x,13.45,7.07,.334,.263,.249,"coal",radius=.025)
         box(x,13.45,6.939,.263,.211,.026,"paper")
+elif rank == "19":
+    # Preserve the interactive artwork object and its local coordinates.
+    art = collection.all_objects['STON_122_Connex_profiles']
+    assert art.get('campus_action') == 'inspect'
+    # Tone-on-tone ornamental marks, estimated from the Purdue HHS Hub photo.
+    for idx in (1,2,4,6,7):
+        mat = art.data.materials[idx]
+        nt = mat.node_tree
+        if nt.nodes.get('Connex motif'):
+            continue
+        shader = next(node for node in nt.nodes if node.type=='BSDF_PRINCIPLED')
+        tex = nt.nodes.new('ShaderNodeTexCoord')
+        split = nt.nodes.new('ShaderNodeSeparateXYZ')
+        nt.links.new(tex.outputs['Object'],split.inputs[0])
+
+        def op(kind, a, b=0):
+            node=nt.nodes.new('ShaderNodeMath')
+            node.operation=kind
+            for k,s in enumerate((a,b)):
+                if isinstance(s,(float,int)):
+                    node.inputs[k].default_value=s
+                else:
+                    nt.links.new(s,node.inputs[k])
+            return node.outputs[0]
+
+        if idx==2:
+            u=op('ADD',split.outputs['Y'],2.45)
+            v=op('SUBTRACT',split.outputs['Z'],1.65)
+        else:
+            pitch={1: .66,4: .63,6: .204,7: .37}[idx]
+            u,v=[op('SUBTRACT',op('FRACT',op('DIVIDE',coord,pitch)),.5)
+                 for coord in (split.outputs['Y'],split.outputs['Z'])]
+        angle=op('ARCTAN2',v,u)
+        radius=op('SQRT',op('ADD',op('MULTIPLY',u,u),op('MULTIPLY',v,v)))
+        petal=op('COSINE',op('MULTIPLY',angle,{1:10,2:24,4:6,6:3,7:4}[idx]))
+        ring=op('SUBTRACT',radius,op('MULTIPLY',petal,.079))
+        mask=op('GREATER_THAN',petal,.98) if idx==2 else op('LESS_THAN',
+            op('ABSOLUTE',op('SUBTRACT',ring,.31)),.036)
+        ink=nt.nodes.new('ShaderNodeMixRGB')
+        ink.name='Connex motif'
+        ink.inputs[1].default_value=mat.diffuse_color
+        ink.inputs[2].default_value=(*(v*.64 for v in mat.diffuse_color[:3]),1)
+        nt.links.new(mask,ink.inputs[0])
+        nt.links.new(ink.outputs[0],shader.inputs['Base Color'])
+    # White outlines between successive profile layers, including the
+    # smaller figures whose existing margin was lost to overlap.
+    for v in art.data.vertices:
+        layer=round(-v.co.x/.0015)
+        if layer%3==0 and not art.get('margin_adjusted'):
+            mid=(-2.59,-1.82,-1.17,-.61,.09,.8,1.43,2.1,2.75)[layer//3]
+            v.co.y=(v.co.y+mid)*1.026-mid
+    art['margin_adjusted']=True
 elif rank == "17":
     # The punched wall already includes the sill. Remove only the duplicate
     # shallow box occupying its front 215 mm, which renders black in Cycles.
@@ -7593,6 +7645,9 @@ bm.to_mesh(mesh)
 bm.free()
 mesh.update()
 assert not mesh.validate()
-collection.objects.link(bpy.data.objects.new(name, mesh))
+if mesh.vertices:
+    collection.objects.link(bpy.data.objects.new(name, mesh))
+else:
+    bpy.data.meshes.remove(mesh)
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=str(Path(output).resolve()), compress=True)

@@ -1,0 +1,619 @@
+{
+  "rank": 19,
+  "asset": "modular/buildings/stone_hall_ston_d3f479a.blend",
+  "asset_sha256": "bd19bed2fc4934a65a1bd1742f06e52a73d962e7f8355e79f36da5aa959375a9",
+  "identity": "STON · Winthrop E. Stone Hall · 700 Mitch Daniels Blvd",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D240&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 9.1,
+  "interior": 8.4,
+  "combined": 8.8,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.8,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "views": [
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "section"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.3,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "views": [
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "section"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "views": [
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "section"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.3,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "views": [
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "section"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.9,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "views": [
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "section"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.5,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R11"
+        ],
+        "views": [
+          "00",
+          "01",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "section"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R11"
+        ],
+        "views": [
+          "00",
+          "01",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "section"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.6,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R11"
+        ],
+        "views": [
+          "00",
+          "01",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "section"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.3,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R11"
+        ],
+        "views": [
+          "00",
+          "01",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "section"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R11"
+        ],
+        "views": [
+          "00",
+          "01",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "section"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R1": "audit/stone_hall_ston_d3f479a/second_pass/sources/crops/1371_east_north_crop.png",
+    "R2": "audit/stone_hall_ston_d3f479a/second_pass/sources/stone_hall_earchives_1373_hi.jpg",
+    "R4": "audit/stone_hall_ston_d3f479a/second_pass/sources/stone_hall_earchives_1374_hi.jpg",
+    "R11": "https://www.purdue.edu/hhs/news/wp-content/uploads/2023/04/DSC09584-scaled-e1681222636782.jpg"
+  },
+  "publishers": "Purdue Archives and Purdue Health and Human Sciences",
+  "views": {
+    "00": "audit/strict_top50/grades/2026-12-18-cycle-001/19/00.jpg",
+    "01": "audit/strict_top50/grades/2026-12-18-cycle-001/19/01.jpg",
+    "02": "audit/strict_top50/grades/2026-12-18-cycle-001/19/02.jpg",
+    "03": "audit/strict_top50/grades/2026-12-18-cycle-001/19/03.jpg",
+    "04": "audit/strict_top50/grades/2026-12-18-cycle-001/19/04.jpg",
+    "05": "audit/strict_top50/grades/2026-12-18-cycle-001/19/05.jpg",
+    "06": "audit/strict_top50/grades/2026-12-18-cycle-001/19/06.jpg",
+    "07": "audit/strict_top50/grades/2026-12-18-cycle-001/19/07.jpg",
+    "08": "audit/strict_top50/grades/2026-12-18-cycle-001/19/08.jpg",
+    "09": "audit/strict_top50/grades/2026-12-18-cycle-001/19/09.jpg",
+    "10": "audit/strict_top50/grades/2026-12-18-cycle-001/19/10.jpg",
+    "11": "audit/strict_top50/grades/2026-12-18-cycle-001/19/11.jpg",
+    "12": "audit/strict_top50/grades/2026-12-18-cycle-001/19/12.jpg",
+    "13": "audit/strict_top50/grades/2026-12-18-cycle-001/19/13.jpg",
+    "14": "audit/strict_top50/grades/2026-12-18-cycle-001/19/14.jpg",
+    "15": "audit/strict_top50/grades/2026-12-18-cycle-001/19/15.jpg",
+    "16": "audit/strict_top50/grades/2026-12-18-cycle-001/19/16.jpg",
+    "17": "audit/strict_top50/grades/2026-12-18-cycle-001/19/17.jpg",
+    "18": "audit/strict_top50/grades/2026-12-18-cycle-001/19/18.jpg",
+    "section": "audit/strict_top50/grades/2026-12-18-cycle-001/19/section.jpg"
+  },
+  "limitations": [
+    "Archive elevations predate the Hub. Kitchen equipment, annex service openings and upper stair continuity are estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "views": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08"
+      ],
+      "severity": "minor",
+      "confidence": "medium",
+      "observation_and_action": "Views 03–05 retain the tall windows and tripartite entrance of R1, R2 and R4. The crown and zigzags still read as thin lines. Confirm relief depth from an oblique photograph. Rear service openings remain uncertain."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R11"
+      ],
+      "views": [
+        "00",
+        "01",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "View 00 now shows patterned faces and pale contour breaks like R11. The reference has a denser composition with more varied profiles, stronger greens and a second overlapping row. Trace those shapes next. The kitchen and upper corridors remain provisional."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/stone_hall_ston_d3f479a.blend",
+    "sha256": "bd19bed2fc4934a65a1bd1742f06e52a73d962e7f8355e79f36da5aa959375a9",
+    "version": "5.3.1",
+    "collection": "Asset_stone_hall_ston_d3f479a",
+    "meshes": 26,
+    "bounds": [
+      [
+        -171.8451,
+        -338.6902,
+        0.0
+      ],
+      [
+        -113.2672,
+        -273.7156,
+        14.51
+      ]
+    ],
+    "packed": 1,
+    "libraries": [],
+    "unpacked": [],
+    "missing": [],
+    "invalid": [],
+    "views": [
+      [
+        "in_hub.jpg",
+        [
+          -145.473876953125,
+          -327.8119812011719,
+          2.75
+        ],
+        [
+          -140.03408813476562,
+          -327.74371337890625,
+          2.549999952316284
+        ],
+        23
+      ],
+      [
+        "in_tables.jpg",
+        [
+          -140.57786560058594,
+          -324.354736328125,
+          2.759999990463257
+        ],
+        [
+          -144.3226318359375,
+          -329.2372741699219,
+          2.25
+        ],
+        21
+      ],
+      [
+        "match_1372_southeast.jpg",
+        [
+          -83.53256021871643,
+          -364.9243607789797,
+          2.2
+        ],
+        [
+          -134.5640925497748,
+          -318.02251957904235,
+          6.2
+        ],
+        34.0
+      ],
+      [
+        "match_1371_east_mall.jpg",
+        [
+          -58.66899396779781,
+          -312.37150097776447,
+          2.5
+        ],
+        [
+          -118.9591273015842,
+          -299.67899048557825,
+          6.4
+        ],
+        40.0
+      ],
+      [
+        "match_1373_portal_closeup.jpg",
+        [
+          -133.70118070514638,
+          -348.5109662949444,
+          1.8
+        ],
+        [
+          -134.05983070852898,
+          -332.0148646289424,
+          4.4
+        ],
+        36.0
+      ],
+      [
+        "match_1374_south_oblique.jpg",
+        [
+          -111.9606721408805,
+          -345.53770421986894,
+          1.8
+        ],
+        [
+          -142.2578933546633,
+          -332.1931028124417,
+          5.8
+        ],
+        28.0
+      ],
+      [
+        "match_nw_annex_dock.jpg",
+        [
+          -183.72651558921456,
+          -265.07862322742153,
+          14.0
+        ],
+        [
+          -138.95440204825329,
+          -300.11371776240566,
+          5.5
+        ],
+        32.0
+      ],
+      [
+        "front.jpg",
+        [
+          -140.73287006755285,
+          -402.3365266237568,
+          4.68
+        ],
+        [
+          -142.88824790606301,
+          -303.19995442977154,
+          5.46
+        ],
+        31
+      ],
+      [
+        "roof.jpg",
+        [
+          -131.5308544604026,
+          -335.62074581617156,
+          131.35
+        ],
+        [
+          -142.88824790606301,
+          -303.19995442977154,
+          5.46
+        ],
+        29
+      ],
+      [
+        "in_int_f1_lobby.jpg",
+        [
+          -134.1250398000531,
+          -329.01557341694206,
+          2.75
+        ],
+        [
+          -134.3076252563206,
+          -320.617558023341,
+          2.55
+        ],
+        24.0
+      ],
+      [
+        "in_int_f1_lobby_south_out.jpg",
+        [
+          -134.25980525586957,
+          -322.81703824547463,
+          2.7
+        ],
+        [
+          -134.05983070852898,
+          -332.0148646289424,
+          2.55
+        ],
+        24.0
+      ],
+      [
+        "in_int_f1_ston122_lounge.jpg",
+        [
+          -141.91668694203858,
+          -324.8839593479867,
+          2.8
+        ],
+        [
+          -154.79406552624593,
+          -330.6652326332586,
+          2.45
+        ],
+        24.0
+      ],
+      [
+        "in_int_f1_metabolic_kitchen.jpg",
+        [
+          -144.26618077448848,
+          -304.23014907648286,
+          2.85
+        ],
+        [
+          -136.00945174585635,
+          -297.5490993275479,
+          2.35
+        ],
+        24.0
+      ],
+      [
+        "in_int_f2_ston215_classroom.jpg",
+        [
+          -154.00295998185268,
+          -325.6468512191341,
+          6.5
+        ],
+        [
+          -164.32225194029166,
+          -329.47205885748474,
+          6.1
+        ],
+        24.0
+      ],
+      [
+        "in_int_f2_corridor_mediums.jpg",
+        [
+          -162.46401083059368,
+          -322.9301218371345,
+          6.45
+        ],
+        [
+          -138.4848965892797,
+          -321.7086144888083,
+          6.35
+        ],
+        24.0
+      ],
+      [
+        "in_int_f3_corridor_fieldsights.jpg",
+        [
+          -163.97017734574627,
+          -322.66279726169654,
+          10.05
+        ],
+        [
+          -140.458340427337,
+          -322.95180370129117,
+          9.95
+        ],
+        24.0
+      ],
+      [
+        "in_int_east_stairwell.jpg",
+        [
+          -121.2759184888395,
+          -321.93460727313675,
+          2.85
+        ],
+        [
+          -115.48163608507373,
+          -321.60858361539016,
+          3.8
+        ],
+        24.0
+      ],
+      [
+        "in_weighing.jpg",
+        [
+          -140.93675125552335,
+          -303.7076559394526,
+          2.66
+        ],
+        [
+          -139.23650408112232,
+          -302.3203709846069,
+          2.24
+        ],
+        28
+      ],
+      [
+        "in_prep.jpg",
+        [
+          -136.77948064727934,
+          -300.31649078720324,
+          2.74
+        ],
+        [
+          -138.83921566979944,
+          -298.51083532809594,
+          2.31
+        ],
+        26
+      ]
+    ],
+    "stable": true,
+    "lighting": "Cycles 3 spp denoised, AgX, world RGB .82 .88 1, 1.4m camera fill 550W interior / 60W detail / off exterior"
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The cut retains the two wings and internal circulation. The visible patterned finish earns one additional tenth. Layout and feature completeness remain unchanged.",
+  "change": "Added repeating motifs, rays and white silhouette borders to the Connex mural. Patterns are geometric approximations of R11.",
+  "previous_report": "audit/strict_top50/grades/2026-12-18/19.json",
+  "cycle": 1
+}

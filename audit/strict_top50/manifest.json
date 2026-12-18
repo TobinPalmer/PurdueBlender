@@ -1047,12 +1047,12 @@
       "name": "Stone Hall (STON)",
       "owner": "Tobin",
       "asset": "modular/buildings/stone_hall_ston_d3f479a.blend",
-      "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/19/connex/README.md) · official",
-      "strict_cell": "[8.7/10](audit/strict_top50/reviews/rank-19-stone-hall-ston.md)",
-      "game_cell": "Partial · 205 tested",
+      "official_cell": "[9.1/10 ext · 8.4/10 int](audit/strict_top50/reviews/rank-19-stone-hall-ston.md) · official",
+      "strict_cell": "[8.8/10](audit/strict_top50/reviews/rank-19-stone-hall-ston.md)",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "9ed912746d17ffae7d221c0bd6b223196476fa263c5818d91cd699331d21d228",
+      "asset_sha256": "bd19bed2fc4934a65a1bd1742f06e52a73d962e7f8355e79f36da5aa959375a9",
       "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/19/connex/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/19/connex/README.md",
@@ -1087,8 +1087,8 @@
       },
       "status": "completed",
       "strict_exterior": 9.1,
-      "strict_interior": 8.3,
-      "strict_combined": 8.7,
+      "strict_interior": 8.4,
+      "strict_combined": 8.8,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -1102,7 +1102,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/19.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/19.json",
       "review_packet": "audit/strict_top50/reviews/rank-19-stone-hall-ston.md"
     },
     {
