@@ -1,30 +1,30 @@
-# Bell Tower · Round 4
+# Bell Tower · Round 5
 
 **8.8 exterior · 7.8 interior · 8.3 combined** · 2026-12-18 · Codex, Tobin
 
 BELL · Bell Tower · 325 Centennial Mall Drive · Purdue GIS FID 290
 
-[Library](../../../modular/buildings/bell_tower.blend) · SHA-256 `151199aa55926ab87785b82f2f084875f41eec0b441c8cdd651bc7633bff1aa1`
+[Library](../../../modular/buildings/bell_tower.blend) · SHA-256 `00fa5fcff97d8ba9b3c0981879aa0d2b171562df992000cbe49e1092d81051f9`
 
-[Score record](../grades/2026-12-18-cycle-004/03.json) · [Round 3](../grades/2026-12-18-cycle-003/03.json) · [Baseline](../grades/2026-12-18/03.json) · [Inspection](../grades/2026-12-18-cycle-004/03/inspection.json) · [Section settings](../grades/2026-12-18-cycle-004/03/sections.json)
+[Score record](../grades/2026-12-18-cycle-005/03.json) · [Round 4](../grades/2026-12-18-cycle-004/03.json) · [Baseline](../grades/2026-12-18/03.json) · [Inspection](../grades/2026-12-18-cycle-005/03/inspection.json) · [Section settings](../grades/2026-12-18-cycle-005/03/sections.json)
 
-Purdue photograph A shows pale courses with vertical streaks below projecting edges and mottled granite feet. K and L show the new finish at approach and pier scale. The contrast and distribution are estimates. M compares identical cameras and lighting, including an unchanged belfry view. Reopening both files confirmed matching vertex positions, polygon loop counts and vertex indices for 1,177 mesh objects. Only 32 base objects changed material assignments.
+E shows both hands to the left of the hub with broad roots and narrow necks. K and L compare the frontal and oblique silhouettes. The static pose changed from 10:10 to approximately 7:51 to follow E. The time is a visual estimate. Reopening the file confirmed that only the eight hand meshes among 1,177 mesh objects changed vertex positions. All four hour hands measure 235.5 degrees clockwise from vertical and all minute hands 306 degrees. Their tip radii remain 0.650 and 0.975 m. All eight meshes have manifold edges and retain their original depths. M includes the unchanged belfry as a control. The pose alone cannot resolve the remaining casting uncertainty, so the grade holds.
 
 Blender 5.3.1 reopened the saved file. Mesh copies validated, bounds and asset collection remained unchanged, and no external paths or linked libraries were found.
 At 37.95 m the four differently sized bell sections sit within the square frame. This cut does not verify stair landings.
 
 ## Comparison
 
-![Earlier and revised masonry and belfry check](../grades/2026-12-18-cycle-004/03/comparison.jpg)
+![Earlier and revised clock hands and belfry check](../grades/2026-12-18-cycle-005/03/comparison.jpg)
 
 ## Exterior
 
 | Criterion | Award | Sources → views | Assessment |
 |---|---:|---|---|
-| Openings and clock faces | 2.8/3 | A,B,E → V | Slimmer Roman strokes and short tails now match the negative space around the hub in E more closely. The minute hand still blends into II and the cast hub profile is uncertain. |
+| Openings and clock faces | 2.8/3 | A,B,E → K,L,M,V | The hands now have fuller roots tapering to the leaf tips as in E. The long hand crosses X much as in the photograph. Its precise width against the numeral and the round hub profile remain uncertain. |
 | Entry and crown | 2.1/2.5 | A,B → V | The taller crown view resolves the needle above the cap. The prior short-tip finding was ambiguous at a distance. The precise taper and dark clock rim remain uncertain. |
 | Proportions and roof | 1.8/2 | B,D → V,S | The square ribbed roof and stepped brick shaft read correctly at distance. Roof pitch is a visual estimate. |
-| Materials and relief | 1.3/1.5 | A,D → K,L,M,V | The vertical marks on the limestone and stronger weathering under the caps approach A. The four piers still share one weathering pattern scale and the joints look uniform. |
+| Materials and relief | 1.3/1.5 | A,D → V | The vertical marks on the limestone and stronger weathering under the caps approach A. The four piers still share one weathering pattern scale and the joints look uniform. |
 | Elevation consistency | 0.8/1 | B,D → V,S | Four consistent elevations and two obliques. D establishes only part of the perimeter. |
 
 ## Interior
@@ -39,8 +39,8 @@ At 37.95 m the four differently sized bell sections sit within the square frame.
 
 ## Remaining findings
 
-- Moderate · medium confidence · B,E → V · Check the hub and the minute hand tip against a perpendicular dial photograph. Verify the crown needle taper against B.
-- Moderate · high confidence · A → K,L,M · Check the streak contrast on individual plinths and course joint depths against additional ground views.
+- Moderate · medium confidence · B,E → K,L,M,V · Check the hand width and hub casting against a sharper perpendicular photograph. Verify the crown taper against B.
+- Moderate · high confidence · A → V · Check the streak contrast on individual plinths and course joint depths against additional ground views.
 - Moderate · high confidence · C → N,V · Weathering varies across all four bells. Obtain a legible photograph of each inscription and verify which bell carries it before modeling the lettering.
 - Moderate · low confidence · B,D → V · Lower and stair views show yellow rails and strip fixtures beyond the public sightline. Obtain service photographs before changing their routing or claiming an exact match.
 
@@ -60,12 +60,12 @@ Oblique daylight renders do not verify nighttime illumination or all four clock 
 
 ### Views
 
-- [V · views.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-004/03/views.jpg)
-- [S · section.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-004/03/section.jpg)
-- [K · 11.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-004/03/11.jpg)
-- [L · 12.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-004/03/12.jpg)
-- [N · 13.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-004/03/13.jpg)
-- [M · comparison.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-004/03/comparison.jpg)
+- [V · views.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/03/views.jpg)
+- [S · section.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/03/section.jpg)
+- [K · 11.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/03/11.jpg)
+- [L · 12.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/03/12.jpg)
+- [N · 13.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/03/13.jpg)
+- [M · comparison.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/03/comparison.jpg)
 
 - Purdue News, retrieved 2026-10-28. See research/second_pass/buildings/bell_tower/sources/download_index.json
 - Charles Jischke / Purdue Alumnus, retrieved 2026-10-29. See research/second_pass/buildings/bell_tower/sources/reference_download_index.json

@@ -60,19 +60,19 @@
   "modular/buildings/bell_tower.blend": {
     "rank": 3,
     "name": "Bell Tower",
-    "asset_sha256": "151199aa55926ab87785b82f2f084875f41eec0b441c8cdd651bc7633bff1aa1",
+    "asset_sha256": "00fa5fcff97d8ba9b3c0981879aa0d2b171562df992000cbe49e1092d81051f9",
     "exterior": 8.8,
     "interior": 7.8,
     "status": "official",
-    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Lower pier and course weathering improved. Lettering, service circulation and nighttime illumination remain uncertain.",
-    "previous": "audit/strict_top50/grades/2026-12-18-cycle-004/03/prior.md",
+    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Clock hand tapers and orientation now follow the 2024 photograph. Lettering, service circulation and nighttime illumination remain uncertain.",
+    "previous": "audit/strict_top50/grades/2026-12-18-cycle-005/03/prior.md",
     "views": [
-      "audit/strict_top50/grades/2026-12-18-cycle-004/03/views.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-004/03/section.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-004/03/11.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-004/03/12.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-004/03/13.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-004/03/comparison.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-005/03/views.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/03/section.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/03/11.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/03/12.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/03/13.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/03/comparison.jpg"
     ],
     "references": [
       "research/second_pass/buildings/bell_tower/sources/purdue_base_arch.webp",

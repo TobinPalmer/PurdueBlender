@@ -53,7 +53,7 @@ All ten models reopened in Blender. Each comparison uses matching cameras and li
 
 | Rank | Building and review | Round 3 | Exterior | Interior | Combined | Comparison | Next check |
 |---:|---|---:|---:|---:|---:|---|---|
-| 3 | [Bell Tower](../reviews/rank-03-bell-tower.md) | 8.3 | 8.8 | 7.8 | [8.3](../grades/2026-12-18-cycle-004/03.json) | [Images](../grades/2026-12-18-cycle-004/03/comparison.jpg) | Course joints, clock hub, bell inscriptions and service route photographs |
+| 3 | [Bell Tower](../grades/2026-12-18-cycle-005/03/prior.md) | 8.3 | 8.8 | 7.8 | [8.3](../grades/2026-12-18-cycle-004/03.json) | [Images](../grades/2026-12-18-cycle-004/03/comparison.jpg) | Course joints, clock hub, bell inscriptions and service route photographs |
 | 5 | [University Hall](../reviews/rank-05-university-hall.md) | 8.7 | 8.9 | 8.5 | [8.7](../grades/2026-12-18-cycle-004/05.json) | [Images](../grades/2026-12-18-cycle-004/05/comparison.jpg) | Verify fixture spacing, gallery brightness, commons seating and fascia details |
 | 7 | [Electrical Engineering](../reviews/rank-07-electrical-engineering.md) | 8.4 | 8.7 | 8.1 | [8.4](../grades/2026-12-18-cycle-004/07.json) | [Images](../grades/2026-12-18-cycle-004/07/comparison.jpg) | Fascia layers, dentils, downpipe, instrument sizes, ducts and carpet |
 | 9 | [Stanley Coulter Hall](../reviews/rank-09-stanley-coulter-hall.md) | 8.3 | 9.1 | 7.5 | [8.3](../grades/2026-12-18-cycle-004/09.json) | [Images](../grades/2026-12-18-cycle-004/09/comparison.jpg) | Capital carving, jamb returns, stone color and teaching-room evidence |
@@ -64,4 +64,10 @@ All ten models reopened in Blender. Each comparison uses matching cameras and li
 | 47 | [St. Thomas Aquinas Center](../reviews/rank-47-st-thomas-aquinas-center.md) | 8.4 | 8.9 | 7.9 | [8.4](../grades/2026-12-18-cycle-004/47.json) | [Images](../grades/2026-12-18-cycle-004/47/comparison.jpg) | Ramp landing, confessionals, panel relief and daylight balance |
 | 49 | [Pi Kappa Phi (Omega)](../reviews/rank-49-pi-kappa-phi-omega.md) | 7.9 | 8.9 | 7.0 | [8.0](../grades/2026-12-18-cycle-004/49.json) | [Images](../grades/2026-12-18-cycle-004/49/comparison.jpg) | Dormer profile, crown seams and rear cladding evidence |
 
-Bell Tower is next in round 5. All ten buildings remain below target.
+## Round 5 · 2026-12-18
+
+| Rank | Building and review | Round 4 | Exterior | Interior | Combined | Comparison | Next check |
+|---:|---|---:|---:|---:|---:|---|---|
+| 3 | [Bell Tower](../reviews/rank-03-bell-tower.md) | 8.3 | 8.8 | 7.8 | [8.3](../grades/2026-12-18-cycle-005/03.json) | [Images](../grades/2026-12-18-cycle-005/03/comparison.jpg) | Hub casting, numeral contrast, crown taper and service stair evidence |
+
+University Hall is next in round 5. All ten buildings remain below target.
