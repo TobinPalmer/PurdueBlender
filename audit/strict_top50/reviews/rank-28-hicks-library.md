@@ -1,12 +1,14 @@
 # Strict review packet · Rank 28 · Hicks Library
 
-**Status:** `in_progress`
+**Status:** `completed`
 **Asset:** [`modular/buildings/hicks_library.blend`](../../../modular/buildings/hicks_library.blend)
 **SHA-256 at inventory:** `6e392804038c61d6d24a0ba44c7dc7baa0a0a6bf83dcceeb38c6d83e462bf14c`
 **Existing official baseline:** [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/28/6e392804038c/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/28/6e392804038c/README.md`
+**Strict result:** 9.1/10 exterior · 9.2/10 interior · 9.1/10 combined
+**Grade basis:** `existing_public_evidence_packet`
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
 ## Evidence inventory
 

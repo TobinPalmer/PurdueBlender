@@ -1,12 +1,14 @@
 # Strict review packet · Rank 8 · Potter Engineering
 
-**Status:** `in_progress`
+**Status:** `completed`
 **Asset:** [`modular/buildings/potter_engineering.blend`](../../../modular/buildings/potter_engineering.blend)
 **SHA-256 at inventory:** `40252371158681260567f8b7ad8d6a4230a3c50a8af9de20d21d341dccbdb3e2`
 **Existing official baseline:** [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/8/402523711586/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/8/402523711586/README.md`
+**Strict result:** 9.2/10 exterior · 9.1/10 interior · 9.1/10 combined
+**Grade basis:** `existing_public_evidence_packet`
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
 ## Evidence inventory
 

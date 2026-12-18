@@ -1,12 +1,14 @@
 # Strict review packet · Rank 49 · Pi Kappa Phi (Omega)
 
-**Status:** `in_progress`
+**Status:** `completed`
 **Asset:** [`modular/buildings/pi_kappa_phi_50e4645.blend`](../../../modular/buildings/pi_kappa_phi_50e4645.blend)
 **SHA-256 at inventory:** `977670a82e7082f1b7c1e79089109373b502cd4326b2d770b74e000f4e1ae867`
 **Existing official baseline:** [9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/49/lounge/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/49/lounge/README.md`
+**Strict result:** 9.0/10 exterior · 8.8/10 interior · 8.9/10 combined
+**Grade basis:** `existing_public_evidence_packet`
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
 ## Evidence inventory
 

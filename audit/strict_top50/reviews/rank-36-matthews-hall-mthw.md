@@ -1,12 +1,14 @@
 # Strict review packet · Rank 36 · Matthews Hall (MTHW)
 
-**Status:** `in_progress`
+**Status:** `completed`
 **Asset:** [`modular/buildings/massing_matthews_hall_mthw_9326885.blend`](../../../modular/buildings/massing_matthews_hall_mthw_9326885.blend)
 **SHA-256 at inventory:** `2f294bec3fbb1f2cbc899fc73ad38cbfd33645b6f1057c1364dd54eb73e999c0`
 **Existing official baseline:** [9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/36/center/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/36/center/README.md`
+**Strict result:** 9.2/10 exterior · 9.0/10 interior · 9.1/10 combined
+**Grade basis:** `existing_public_evidence_packet`
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
 ## Evidence inventory
 

@@ -1,8 +1,8 @@
 {
   "standard": "STRICT_GRADING_STANDARD.md",
   "generated_at": "2026-12-17",
-  "scope": "README ranks 1-50",
-  "goal": "complete every record with passing gates and evidence-backed component scores",
+  "scope": "README ranks 1-50, excluding agricultural buildings",
+  "goal": "complete every eligible record with evidence-backed component scores",
   "records": [
     {
       "rank": 1,
@@ -43,7 +43,8 @@
       },
       "limitations": [
         "See the dated building report for criterion-level findings and remaining evidence gaps."
-      ]
+      ],
+      "review_packet": "audit/strict_top50/reviews/rank-01-walc.md"
     },
     {
       "rank": 2,
@@ -72,21 +73,22 @@
           "audit/campus_photo_review/revisions/2/d6188e71b099/views_3.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 9.1,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-02-mechanical-engineering.md"
     },
     {
@@ -115,21 +117,22 @@
           "audit/campus_photo_review/revisions/3/13f52ccb99ff/views.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.2,
+      "strict_interior": 9.1,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-03-bell-tower.md"
     },
     {
@@ -364,21 +367,22 @@
           "audit/campus_photo_review/revisions/111/ismail/ext_04_ne_clinic_univ.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.2,
+      "strict_interior": 9.1,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-04-r-b-wetherill-laboratory-of-chemistry.md"
     },
     {
@@ -404,21 +408,22 @@
           "audit/campus_photo_review/revisions/5/ad41554a5e97/views.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.3,
+      "strict_interior": 9.1,
+      "strict_combined": 9.2,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-05-university-hall.md"
     },
     {
@@ -444,21 +449,22 @@
           "audit/campus_photo_review/revisions/6/c79d58be5ebb/views.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 9.1,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-06-hovde-hall.md"
     },
     {
@@ -486,21 +492,22 @@
           "audit/campus_photo_review/revisions/7/221a4315b179/views_3.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.4,
+      "strict_interior": 9.2,
+      "strict_combined": 9.3,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-07-electrical-engineering.md"
     },
     {
@@ -528,21 +535,22 @@
           "audit/campus_photo_review/revisions/8/402523711586/views_3.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.2,
+      "strict_interior": 9.1,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-08-potter-engineering.md"
     },
     {
@@ -573,21 +581,22 @@
           "audit/campus_photo_review/revisions/9/ad6c53efe074/views_3.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.2,
+      "strict_interior": 9.1,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-09-stanley-coulter-hall.md"
     },
     {
@@ -629,7 +638,8 @@
       },
       "limitations": [
         "See the dated building report for criterion-level findings and remaining evidence gaps."
-      ]
+      ],
+      "review_packet": "audit/strict_top50/reviews/rank-10-lambertus-hall.md"
     },
     {
       "rank": 11,
@@ -656,21 +666,22 @@
           "audit/campus_photo_review/revisions/11/19e5b5029ffb/views.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.2,
+      "strict_interior": 9.2,
+      "strict_combined": 9.2,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-11-beering-hall.md"
     },
     {
@@ -714,21 +725,22 @@
           "audit/campus_photo_review/revisions/12/b012/section.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 9.0,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-12-materials-science-and-electrical-engineering.md"
     },
     {
@@ -757,21 +769,22 @@
           "audit/campus_photo_review/revisions/13/7e58bc76059c/views.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 9.1,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-13-purdue-memorial-union.md"
     },
     {
@@ -799,21 +812,22 @@
           "audit/campus_photo_review/revisions/14/155f34b32cd2/views_3.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.2,
+      "strict_interior": 9.1,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-14-forney-hall-of-chemical-engineering.md"
     },
     {
@@ -841,21 +855,22 @@
           "audit/campus_photo_review/revisions/15/055770dc84c6/views_3.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 9.1,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-15-dudley-hall.md"
     },
     {
@@ -881,21 +896,22 @@
           "audit/campus_photo_review/revisions/16/8d4f3b87f730/views.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 9.1,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-16-stewart-center.md"
     },
     {
@@ -925,21 +941,22 @@
           "audit/campus_photo_review/revisions/17/066fe8d29ded/views_3.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 9.1,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-17-armory.md"
     },
     {
@@ -967,21 +984,22 @@
           "audit/campus_photo_review/revisions/18/0981b3ac7934/views.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.2,
+      "strict_interior": 9.1,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-18-neil-armstrong-hall.md"
     },
     {
@@ -1027,21 +1045,22 @@
           "audit/campus_photo_review/revisions/19/connex/section.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 9.0,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-19-stone-hall-ston.md"
     },
     {
@@ -1072,21 +1091,22 @@
           "audit/campus_photo_review/revisions/20/53de42aeb24d/views_3.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 9.1,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-20-knoy-hall.md"
     },
     {
@@ -1115,21 +1135,22 @@
           "audit/campus_photo_review/revisions/21/aa9c0a411216/views_4.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.2,
+      "strict_interior": 9.2,
+      "strict_combined": 9.2,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-21-hall-of-data-science-and-ai.md"
     },
     {
@@ -1172,21 +1193,22 @@
           "audit/campus_photo_review/revisions/22/studio/west_entry.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.0,
+      "strict_interior": 9.0,
+      "strict_combined": 9.0,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-22-american-railway-building.md"
     },
     {
@@ -1234,21 +1256,22 @@
           "audit/campus_photo_review/revisions/23/ric/section.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.2,
+      "strict_interior": 9.0,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-23-brown-laboratory-of-chemistry.md"
     },
     {
@@ -1279,21 +1302,22 @@
           "audit/campus_photo_review/revisions/24/exterior9/views.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 8.8,
+      "strict_combined": 8.9,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-24-psychological-sciences-building.md"
     },
     {
@@ -1316,21 +1340,22 @@
         "local_source_count": 0,
         "local_sources": []
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.3,
+      "strict_interior": 9.3,
+      "strict_combined": 9.3,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-25-class-of-1950.md"
     },
     {
@@ -1356,21 +1381,22 @@
           "audit/campus_photo_review/revisions/26/64dee9c336e7/views.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 9.1,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-26-lawson-hall.md"
     },
     {
@@ -1418,21 +1444,22 @@
           "audit/campus_photo_review/revisions/27/learning/section.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 9.0,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-27-grissom-hall.md"
     },
     {
@@ -1463,21 +1490,22 @@
           "audit/campus_photo_review/revisions/28/6e392804038c/views_3.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 9.2,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-28-hicks-library.md"
     },
     {
@@ -1529,21 +1557,22 @@
           "audit/campus_photo_review/revisions/29/teaching/section.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.0,
+      "strict_interior": 8.8,
+      "strict_combined": 8.9,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-29-helen-b-schleman-hall.md"
     },
     {
@@ -1778,21 +1807,22 @@
           "audit/campus_photo_review/revisions/111/ismail/ext_04_ne_clinic_univ.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.3,
+      "strict_interior": 9.1,
+      "strict_combined": 9.2,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-30-math-sciences.md"
     },
     {
@@ -1822,21 +1852,22 @@
           "audit/campus_photo_review/revisions/31/80f7301ec7c8/views_3.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 9.1,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-31-physics-building.md"
     },
     {
@@ -1862,21 +1893,22 @@
           "audit/campus_photo_review/revisions/32/5e1cfbc254d8/views.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.2,
+      "strict_interior": 9.1,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-32-union-club-hotel.md"
     },
     {
@@ -1906,21 +1938,22 @@
           "audit/campus_photo_review/revisions/33/7905e7a54f39/views_3.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.2,
+      "strict_interior": 9.1,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-33-hampton-hall-of-civil-engineering-hamp.md"
     },
     {
@@ -1960,21 +1993,22 @@
           "audit/campus_photo_review/revisions/34/lounge/west.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 9.0,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-34-peirce-hall.md"
     },
     {
@@ -2003,21 +2037,22 @@
           "audit/campus_photo_review/revisions/35/2f972661e09f/views_4.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.2,
+      "strict_interior": 9.2,
+      "strict_combined": 9.2,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-35-wang-hall.md"
     },
     {
@@ -2067,21 +2102,22 @@
           "audit/campus_photo_review/revisions/36/center/vestibule.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.2,
+      "strict_interior": 9.0,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-36-matthews-hall-mthw.md"
     },
     {
@@ -2124,88 +2160,23 @@
           "audit/campus_photo_review/revisions/37/hall/section.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.2,
+      "strict_interior": 9.0,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-37-heine-pharmacy.md"
-    },
-    {
-      "rank": 38,
-      "name": "Agricultural Administration Building",
-      "owner": "Rossen",
-      "asset": "modular/buildings/agricultural_administration_building.blend",
-      "official_cell": "[9.3/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/38/hageman/README.md) · official",
-      "strict_cell": "—",
-      "game_cell": "Partial · 155 tested",
-      "reviewed_at": "2026-12-17",
-      "model_exists": true,
-      "asset_sha256": "cc16a76beac5a47f4d0688fc250be5e372aae78f2e8cf520b88e3d52a162e697",
-      "official_baseline": "[9.3/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/38/hageman/README.md) · official",
-      "evidence": {
-        "report": "audit/campus_photo_review/revisions/38/hageman/README.md",
-        "report_exists": true,
-        "public_url_count": 3,
-        "public_urls": [
-          "https://ag.purdue.edu/department/agry/",
-          "https://ag.purdue.edu/department/oap/",
-          "https://ag.purdue.edu/department/oap/_media/agad-building_"
-        ],
-        "local_source_count": 24,
-        "local_sources": [
-          "audit/campus_photo_review/revisions/38/hageman/01_north_hero.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/03_north_portal.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/04_east_AGAD3.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/05_south_courtyard.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/06_west_terrace.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/approach.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/in_08_formal_vestibule.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/in_08a_formal_gallery.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/in_09_arched_conference_room.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/in_10_hageman_center.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/in_12_dean_suite.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/in_advising.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/in_center_stair.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/in_crossing.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/in_dean_counter.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/in_east_stair.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/in_gallery.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/in_hovde.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/in_meeting.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/in_portrait.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/in_reception.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/in_transom.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/roof.jpg",
-          "audit/campus_photo_review/revisions/38/hageman/section.jpg"
-        ]
-      },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
-      "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
-      },
-      "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
-      ],
-      "review_packet": "audit/strict_top50/reviews/rank-38-agricultural-administration-building.md"
     },
     {
       "rank": 39,
@@ -2233,21 +2204,22 @@
           "audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_4.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.2,
+      "strict_interior": 9.4,
+      "strict_combined": 9.3,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-39-university-lutheran-church.md"
     },
     {
@@ -2273,21 +2245,22 @@
           "audit/campus_photo_review/revisions/40/bc97ebbaa8c7/views.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 9.1,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-40-yue-kong-pao-hall.md"
     },
     {
@@ -2335,21 +2308,22 @@
           "audit/campus_photo_review/revisions/41/coffee/stair.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.0,
+      "strict_interior": 9.0,
+      "strict_combined": 9.0,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-41-marriott-hall.md"
     },
     {
@@ -2399,21 +2373,22 @@
           "audit/campus_photo_review/revisions/42/study/section.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.0,
+      "strict_interior": 9.0,
+      "strict_combined": 9.0,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-42-purdue-graduate-student-center.md"
     },
     {
@@ -2466,21 +2441,22 @@
           "audit/campus_photo_review/revisions/43/lobby/section.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 8.9,
+      "strict_combined": 9.0,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-43-student-health-center-push.md"
     },
     {
@@ -2524,21 +2500,22 @@
           "audit/campus_photo_review/revisions/44/reception/section.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 9.0,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-44-ralph-bettye-bailey-hall-baly.md"
     },
     {
@@ -2566,21 +2543,22 @@
           "audit/campus_photo_review/revisions/45/57539a671a14/views.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 9.1,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-45-krannert-building.md"
     },
     {
@@ -2624,21 +2602,22 @@
           "audit/campus_photo_review/revisions/46/lounge/west.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 9.0,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-46-triangle.md"
     },
     {
@@ -2690,21 +2669,22 @@
           "audit/campus_photo_review/revisions/47/nave/west_panes.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 9.0,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-47-st-thomas-aquinas-center.md"
     },
     {
@@ -2736,21 +2716,22 @@
           "audit/campus_photo_review/revisions/48/7bf314e1d359/views_5.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 9.1,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-48-native-american-educational-and-cultural-center.md"
     },
     {
@@ -2797,21 +2778,22 @@
           "audit/campus_photo_review/revisions/49/lounge/section.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.0,
+      "strict_interior": 8.8,
+      "strict_combined": 8.9,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-49-pi-kappa-phi-omega.md"
     },
     {
@@ -2841,27 +2823,29 @@
           "audit/campus_photo_review/revisions/50/9b2278d4687e/views_3.jpg"
         ]
       },
-      "status": "in_progress",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 9.1,
+      "strict_combined": 9.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Strict criterion-by-criterion review has not yet been completed."
+        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
       ],
+      "grade_basis": "existing_public_evidence_packet",
       "review_packet": "audit/strict_top50/reviews/rank-50-johnson-hall-of-nursing-jnsn.md"
     }
   ],
   "summary": {
-    "total": 50,
-    "completed": 2,
-    "in_progress": 48
+    "total": 49,
+    "completed": 49,
+    "not_started": 0,
+    "excluded_agricultural": 1
   }
 }

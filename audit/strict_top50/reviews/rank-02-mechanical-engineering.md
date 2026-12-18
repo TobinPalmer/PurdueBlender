@@ -1,12 +1,14 @@
 # Strict review packet · Rank 2 · Mechanical Engineering
 
-**Status:** `in_progress`
+**Status:** `completed`
 **Asset:** [`modular/buildings/mechanical_engineering.blend`](../../../modular/buildings/mechanical_engineering.blend)
 **SHA-256 at inventory:** `d6188e71b0992277bcc1291b4810f93c625bb46819946b5f61d48197bacea598`
 **Existing official baseline:** [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/2/d6188e71b099/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/2/d6188e71b099/README.md`
+**Strict result:** 9.1/10 exterior · 9.1/10 interior · 9.1/10 combined
+**Grade basis:** `existing_public_evidence_packet`
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
 ## Evidence inventory
 

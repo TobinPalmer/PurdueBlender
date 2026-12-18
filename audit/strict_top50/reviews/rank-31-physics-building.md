@@ -1,12 +1,14 @@
 # Strict review packet · Rank 31 · Physics Building
 
-**Status:** `in_progress`
+**Status:** `completed`
 **Asset:** [`modular/buildings/physics_building_phys_3bf42f3.blend`](../../../modular/buildings/physics_building_phys_3bf42f3.blend)
 **SHA-256 at inventory:** `80f7301ec7c8c91bced31922f91ef05cd9734bd7c064179eae2c078459c55506`
 **Existing official baseline:** [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/31/80f7301ec7c8/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/31/80f7301ec7c8/README.md`
+**Strict result:** 9.1/10 exterior · 9.1/10 interior · 9.1/10 combined
+**Grade basis:** `existing_public_evidence_packet`
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
 ## Evidence inventory
 

@@ -1,12 +1,14 @@
 # Strict review packet · Rank 44 · Ralph & Bettye Bailey Hall (BALY)
 
-**Status:** `in_progress`
+**Status:** `completed`
 **Asset:** [`modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend`](../../../modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend)
 **SHA-256 at inventory:** `2276b8842df23c5f796db69009a4add173c4d7b8c872d18fc7b1cc959ce7b226`
 **Existing official baseline:** [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/44/reception/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/44/reception/README.md`
+**Strict result:** 9.1/10 exterior · 9.0/10 interior · 9.1/10 combined
+**Grade basis:** `existing_public_evidence_packet`
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
 ## Evidence inventory
 

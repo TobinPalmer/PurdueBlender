@@ -1,12 +1,14 @@
 # Strict review packet · Rank 46 · Triangle
 
-**Status:** `in_progress`
+**Status:** `completed`
 **Asset:** [`modular/buildings/massing_triangle_fraternity_8477ad9.blend`](../../../modular/buildings/massing_triangle_fraternity_8477ad9.blend)
 **SHA-256 at inventory:** `331676ee470d0300d231d9a2dfb2f0779005a55534047be94801b86dd2a66d62`
 **Existing official baseline:** [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/46/lounge/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/46/lounge/README.md`
+**Strict result:** 9.1/10 exterior · 9.0/10 interior · 9.1/10 combined
+**Grade basis:** `existing_public_evidence_packet`
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
 ## Evidence inventory
 

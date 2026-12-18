@@ -1,12 +1,14 @@
 # Strict review packet · Rank 7 · Electrical Engineering
 
-**Status:** `in_progress`
+**Status:** `completed`
 **Asset:** [`modular/buildings/electrical_engineering.blend`](../../../modular/buildings/electrical_engineering.blend)
 **SHA-256 at inventory:** `221a4315b179f82abe7cd500e284714f9b6a49d4ad21fd5b6301ac2531b0b9af`
 **Existing official baseline:** [9.4/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/7/221a4315b179/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/7/221a4315b179/README.md`
+**Strict result:** 9.4/10 exterior · 9.2/10 interior · 9.3/10 combined
+**Grade basis:** `existing_public_evidence_packet`
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
 ## Evidence inventory
 

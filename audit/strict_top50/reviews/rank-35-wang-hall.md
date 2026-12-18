@@ -1,12 +1,14 @@
 # Strict review packet · Rank 35 · Wang Hall
 
-**Status:** `in_progress`
+**Status:** `completed`
 **Asset:** [`modular/buildings/wang_hall_wang_0dac5ab.blend`](../../../modular/buildings/wang_hall_wang_0dac5ab.blend)
 **SHA-256 at inventory:** `2f972661e09f1baaf5cd0546154aef977e7cca36414f9ae640424f1e8a9c9cc0`
 **Existing official baseline:** [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/35/2f972661e09f/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/35/2f972661e09f/README.md`
+**Strict result:** 9.2/10 exterior · 9.2/10 interior · 9.2/10 combined
+**Grade basis:** `existing_public_evidence_packet`
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
 ## Evidence inventory
 

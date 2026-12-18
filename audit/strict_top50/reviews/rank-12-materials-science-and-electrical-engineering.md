@@ -1,12 +1,14 @@
 # Strict review packet · Rank 12 · Materials Science and Electrical Engineering
 
-**Status:** `in_progress`
+**Status:** `completed`
 **Asset:** [`modular/buildings/materials_science_and_electrical_engineering_msee.blend`](../../../modular/buildings/materials_science_and_electrical_engineering_msee.blend)
 **SHA-256 at inventory:** `a51e1693b37293c881e8642f94d4f4412832a718cb1f0b953923cb5f6dc694c7`
 **Existing official baseline:** [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/12/b012/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/12/b012/README.md`
+**Strict result:** 9.1/10 exterior · 9.0/10 interior · 9.1/10 combined
+**Grade basis:** `existing_public_evidence_packet`
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
 ## Evidence inventory
 

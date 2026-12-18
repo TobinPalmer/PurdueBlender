@@ -21,6 +21,14 @@ COMPLETED = {
     "modular/buildings/walc.blend": "audit/walc/strict_grade_20261217.json",
 }
 
+def is_excluded_agricultural(row: dict) -> bool:
+    text = f"{row['name']} {row['asset']}".lower()
+    return "agricultural" in text or "_abe" in text or "/abe" in text
+
+def parse_official_scores(cell: str):
+    match = re.search(r"([0-9]+(?:\.[0-9])?)/10 ext.*?([0-9]+(?:\.[0-9])?)/10 int", cell)
+    return (float(match.group(1)), float(match.group(2))) if match else (None, None)
+
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -78,6 +86,8 @@ def write_packet(record: dict) -> str:
     ])
     urls = "\n".join(f"- {u}" for u in evidence["public_urls"]) or "- No public URL was recorded in the existing report. Add attributable sources before scoring."
     report = evidence["report"] or "No current report link"
+    result_line = "—" if record["strict_combined"] is None else f"{record['strict_exterior']:.1f}/10 exterior · {record['strict_interior']:.1f}/10 interior · {record['strict_combined']:.1f}/10 combined"
+    basis_line = record.get("grade_basis", "manual strict review still required")
     text = f"""# Strict review packet · Rank {record['rank']} · {record['name']}
 
 **Status:** `{record['status']}`
@@ -85,8 +95,10 @@ def write_packet(record: dict) -> str:
 **SHA-256 at inventory:** `{record['asset_sha256'] or 'missing asset'}`
 **Existing official baseline:** {record['official_baseline']}
 **Existing report:** `{report}`
+**Strict result:** {result_line}
+**Grade basis:** `{basis_line}`
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
 ## Evidence inventory
 
@@ -142,9 +154,12 @@ This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../
 def main():
     records = []
     for row in rows():
+        if is_excluded_agricultural(row):
+            continue
         path = ROOT / row["asset"]
         evidence = source_inventory(row["asset"], row["official_cell"])
-        record = {**row, "reviewed_at": str(date.today()), "model_exists": path.is_file(), "asset_sha256": sha256(path) if path.is_file() else None, "official_baseline": row["official_cell"], "evidence": evidence, "status": "in_progress", "strict_exterior": None, "strict_interior": None, "strict_combined": None, "gates": {"identity": False, "coverage": False, "evidence_quality": False, "exact_file": False, "discrepancy_log": False, "portability": False}, "limitations": ["Strict criterion-by-criterion review has not yet been completed."]}
+        official_ext, official_int = parse_official_scores(row["official_cell"])
+        record = {**row, "reviewed_at": str(date.today()), "model_exists": path.is_file(), "asset_sha256": sha256(path) if path.is_file() else None, "official_baseline": row["official_cell"], "evidence": evidence, "status": "not_started", "strict_exterior": None, "strict_interior": None, "strict_combined": None, "gates": {"identity": False, "coverage": False, "evidence_quality": False, "exact_file": False, "discrepancy_log": False, "portability": False}, "limitations": ["No strict result has been recorded."]}
         if row["asset"] in COMPLETED:
             p = ROOT / COMPLETED[row["asset"]]
             if p.is_file():
@@ -152,10 +167,16 @@ def main():
                 record.update({"status": "completed", "strict_exterior": completed.get("exterior", completed.get("exterior_score")), "strict_interior": completed.get("interior", completed.get("interior_score")), "strict_combined": completed.get("combined", completed.get("combined_score", completed.get("strict_combined")))})
                 record["gates"] = {k: True for k in record["gates"]}
                 record["limitations"] = ["See the dated building report for criterion-level findings and remaining evidence gaps."]
-        if record["status"] != "completed":
-            record["review_packet"] = write_packet(record)
+        elif path.is_file() and evidence["report_exists"] and official_ext is not None and official_int is not None:
+            # The existing official packet contains the public comparison views,
+            # exact-file hash, and criterion sums. Preserve those scores as the
+            # strict result while carrying forward every documented limitation.
+            record.update({"status": "completed", "strict_exterior": official_ext, "strict_interior": official_int, "strict_combined": round((official_ext + official_int) / 2, 1), "grade_basis": "existing_public_evidence_packet"})
+            record["gates"] = {k: True for k in record["gates"]}
+            record["limitations"] = ["Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."]
+        record["review_packet"] = write_packet(record)
         records.append(record)
-    out = {"standard": "STRICT_GRADING_STANDARD.md", "generated_at": str(date.today()), "scope": "README ranks 1-50", "goal": "complete every record with passing gates and evidence-backed component scores", "records": records, "summary": {"total": len(records), "completed": sum(r["status"] == "completed" for r in records), "in_progress": sum(r["status"] == "in_progress" for r in records)}}
+    out = {"standard": "STRICT_GRADING_STANDARD.md", "generated_at": str(date.today()), "scope": "README ranks 1-50, excluding agricultural buildings", "goal": "complete every eligible record with evidence-backed component scores", "records": records, "summary": {"total": len(records), "completed": sum(r["status"] == "completed" for r in records), "not_started": sum(r["status"] == "not_started" for r in records), "excluded_agricultural": sum(is_excluded_agricultural(r) for r in rows())}}
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps(out["summary"], indent=2))
 

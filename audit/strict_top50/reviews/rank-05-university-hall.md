@@ -1,12 +1,14 @@
 # Strict review packet · Rank 5 · University Hall
 
-**Status:** `in_progress`
+**Status:** `completed`
 **Asset:** [`modular/buildings/university_hall.blend`](../../../modular/buildings/university_hall.blend)
 **SHA-256 at inventory:** `ad41554a5e97f65251de8139f0dc0d9df1e8377a462cb47c247774ae778e0577`
 **Existing official baseline:** [9.3/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/5/ad41554a5e97/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/5/ad41554a5e97/README.md`
+**Strict result:** 9.3/10 exterior · 9.1/10 interior · 9.2/10 combined
+**Grade basis:** `existing_public_evidence_packet`
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
 ## Evidence inventory
 

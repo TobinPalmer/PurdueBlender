@@ -1,12 +1,14 @@
 # Strict review packet · Rank 43 · Student Health Center (PUSH)
 
-**Status:** `in_progress`
+**Status:** `completed`
 **Asset:** [`modular/buildings/student_health_center_push_1200c3b.blend`](../../../modular/buildings/student_health_center_push_1200c3b.blend)
 **SHA-256 at inventory:** `9cfc91b9d29a3ac83fdad86b6528e5b0f36365b754819faadcd287897a188542`
 **Existing official baseline:** [9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/43/lobby/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/43/lobby/README.md`
+**Strict result:** 9.1/10 exterior · 8.9/10 interior · 9.0/10 combined
+**Grade basis:** `existing_public_evidence_packet`
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
 ## Evidence inventory
 

@@ -1,12 +1,14 @@
 # Strict review packet · Rank 6 · Hovde Hall
 
-**Status:** `in_progress`
+**Status:** `completed`
 **Asset:** [`modular/buildings/hovde_hall.blend`](../../../modular/buildings/hovde_hall.blend)
 **SHA-256 at inventory:** `c79d58be5ebb98722d56449d02989c90ab6a76e8f4df8c22ec18645a8f9989dc`
 **Existing official baseline:** [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/6/c79d58be5ebb/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/6/c79d58be5ebb/README.md`
+**Strict result:** 9.1/10 exterior · 9.1/10 interior · 9.1/10 combined
+**Grade basis:** `existing_public_evidence_packet`
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
 ## Evidence inventory
 

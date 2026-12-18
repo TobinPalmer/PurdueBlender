@@ -1,23 +1,23 @@
-# Strict review packet · Rank 38 · Agricultural Administration Building
+# Strict review packet · Rank 10 · Lambertus Hall
 
-**Status:** `in_progress`
-**Asset:** [`modular/buildings/agricultural_administration_building.blend`](../../../modular/buildings/agricultural_administration_building.blend)
-**SHA-256 at inventory:** `cc16a76beac5a47f4d0688fc250be5e372aae78f2e8cf520b88e3d52a162e697`
-**Existing official baseline:** [9.3/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/38/hageman/README.md) · official
-**Existing report:** `audit/campus_photo_review/revisions/38/hageman/README.md`
+**Status:** `completed`
+**Asset:** [`modular/buildings/lambertus_hall.blend`](../../../modular/buildings/lambertus_hall.blend)
+**SHA-256 at inventory:** `380a16c2253fb365bc61ed89a4f726cfaa14a97789bb699bc739c4eb0d3eaebd`
+**Existing official baseline:** [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/10/247ce87bbb7d/README.md) · official
+**Existing report:** `audit/campus_photo_review/revisions/10/247ce87bbb7d/README.md`
+**Strict result:** 8.1/10 exterior · 7.6/10 interior · 7.9/10 combined
+**Grade basis:** `manual strict review still required`
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
 ## Evidence inventory
 
-- Public URLs indexed: **3**
-- Local evidence files indexed: **24**
+- Public URLs indexed: **0**
+- Local evidence files indexed: **4**
 
 ### Public sources to verify and expand
 
-- https://ag.purdue.edu/department/agry/
-- https://ag.purdue.edu/department/oap/
-- https://ag.purdue.edu/department/oap/_media/agad-building_
+- No public URL was recorded in the existing report. Add attributable sources before scoring.
 
 ## Required actions
 

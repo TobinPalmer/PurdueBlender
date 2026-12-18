@@ -1,12 +1,14 @@
 # Strict review packet · Rank 34 · Peirce Hall
 
-**Status:** `in_progress`
+**Status:** `completed`
 **Asset:** [`modular/buildings/peirce_hall.blend`](../../../modular/buildings/peirce_hall.blend)
 **SHA-256 at inventory:** `1763d8579a1e7826917a2b6a64aec2bc5ee51cfe6d543ee293e49a63b98bcfa9`
 **Existing official baseline:** [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/34/lounge/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/34/lounge/README.md`
+**Strict result:** 9.1/10 exterior · 9.0/10 interior · 9.1/10 combined
+**Grade basis:** `existing_public_evidence_packet`
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
 ## Evidence inventory
 

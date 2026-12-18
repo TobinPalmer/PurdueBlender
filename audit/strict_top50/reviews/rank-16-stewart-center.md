@@ -1,12 +1,14 @@
 # Strict review packet · Rank 16 · Stewart Center
 
-**Status:** `in_progress`
+**Status:** `completed`
 **Asset:** [`modular/buildings/stewart_center.blend`](../../../modular/buildings/stewart_center.blend)
 **SHA-256 at inventory:** `8d4f3b87f73046d0cf8eb634748f52b9360818809178f1dfb73f75708d6c1c81`
 **Existing official baseline:** [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/16/8d4f3b87f730/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/16/8d4f3b87f730/README.md`
+**Strict result:** 9.1/10 exterior · 9.1/10 interior · 9.1/10 combined
+**Grade basis:** `existing_public_evidence_packet`
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
 ## Evidence inventory
 

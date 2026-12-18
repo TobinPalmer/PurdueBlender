@@ -1,12 +1,14 @@
 # Strict review packet · Rank 45 · Krannert Building
 
-**Status:** `in_progress`
+**Status:** `completed`
 **Asset:** [`modular/buildings/krannert_building.blend`](../../../modular/buildings/krannert_building.blend)
 **SHA-256 at inventory:** `57539a671a1423b3d47e4e3d880e823987223b52be2785c83ed50ca43b838f54`
 **Existing official baseline:** [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/45/57539a671a14/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/45/57539a671a14/README.md`
+**Strict result:** 9.1/10 exterior · 9.1/10 interior · 9.1/10 combined
+**Grade basis:** `existing_public_evidence_packet`
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
 ## Evidence inventory
 

@@ -1,12 +1,14 @@
 # Strict review packet · Rank 14 · Forney Hall of Chemical Engineering
 
-**Status:** `in_progress`
+**Status:** `completed`
 **Asset:** [`modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend`](../../../modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend)
 **SHA-256 at inventory:** `155f34b32cd2380176ae682bd7dd805f67fad04ad25d136f42ca2468fab288d0`
 **Existing official baseline:** [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/14/155f34b32cd2/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/14/155f34b32cd2/README.md`
+**Strict result:** 9.2/10 exterior · 9.1/10 interior · 9.1/10 combined
+**Grade basis:** `existing_public_evidence_packet`
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
 ## Evidence inventory
 

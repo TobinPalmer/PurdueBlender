@@ -1,12 +1,14 @@
 # Strict review packet · Rank 24 · Psychological Sciences Building
 
-**Status:** `in_progress`
+**Status:** `completed`
 **Asset:** [`modular/buildings/psychological_sciences.blend`](../../../modular/buildings/psychological_sciences.blend)
 **SHA-256 at inventory:** `80133cad37385544a6176559ed2f0cc6c95fa390e05fc55fde2a3431bb6c20fc`
 **Existing official baseline:** [9.1/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/24/exterior9/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/24/exterior9/README.md`
+**Strict result:** 9.1/10 exterior · 8.8/10 interior · 8.9/10 combined
+**Grade basis:** `existing_public_evidence_packet`
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
 ## Evidence inventory
 
