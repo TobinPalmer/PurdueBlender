@@ -1,0 +1,535 @@
+{
+  "rank": 33,
+  "asset": "modular/buildings/hampton_hall_of_civil_engineering_hamp_9715f0e.blend",
+  "asset_sha256": "7b2ca54d9fa9ca1683cc00c8ddd1787a484d3f0423cfdd59e031ef6b062d2172",
+  "identity": "HAMP · Delon and Elizabeth Hampton Hall of Civil Engineering · 550 Stadium Mall Drive",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D272&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.5,
+  "interior": 6.9,
+  "combined": 7.7,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.6,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "08",
+          "09",
+          "10",
+          "12",
+          "14",
+          "section"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "08",
+          "09",
+          "10",
+          "12",
+          "14",
+          "section"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.7,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "08",
+          "09",
+          "10",
+          "12",
+          "14",
+          "section"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "08",
+          "09",
+          "10",
+          "12",
+          "14",
+          "section"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "08",
+          "09",
+          "10",
+          "12",
+          "14",
+          "section"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.1,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R5"
+        ],
+        "views": [
+          "04",
+          "05",
+          "06",
+          "07",
+          "11",
+          "13",
+          "section"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 1.8,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R5"
+        ],
+        "views": [
+          "04",
+          "05",
+          "06",
+          "07",
+          "11",
+          "13",
+          "section"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.3,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R5"
+        ],
+        "views": [
+          "04",
+          "05",
+          "06",
+          "07",
+          "11",
+          "13",
+          "section"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.0,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R5"
+        ],
+        "views": [
+          "04",
+          "05",
+          "06",
+          "07",
+          "11",
+          "13",
+          "section"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.7,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R5"
+        ],
+        "views": [
+          "04",
+          "05",
+          "06",
+          "07",
+          "11",
+          "13",
+          "section"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R1": "audit/hampton_hall_of_civil_engineering_hamp_9715f0e/second_pass/sources/ce_history_front.jpg",
+    "R3": "audit/hampton_hall_of_civil_engineering_hamp_9715f0e/sources/purdue_hamp_facade_image.jpg",
+    "R4": "audit/hampton_hall_of_civil_engineering_hamp_9715f0e/second_pass/sources/esri_aerial.png",
+    "R5": "https://engineering.purdue.edu/CCE/Media/Impact/2019-Spring/new-renovations/ren9.jpg"
+  },
+  "publishers": "Purdue Civil Engineering and Esri",
+  "views": {
+    "00": "audit/strict_top50/grades/2026-12-18-cycle-001/33/00.jpg",
+    "01": "audit/strict_top50/grades/2026-12-18-cycle-001/33/01.jpg",
+    "02": "audit/strict_top50/grades/2026-12-18-cycle-001/33/02.jpg",
+    "03": "audit/strict_top50/grades/2026-12-18-cycle-001/33/03.jpg",
+    "04": "audit/strict_top50/grades/2026-12-18-cycle-001/33/04.jpg",
+    "05": "audit/strict_top50/grades/2026-12-18-cycle-001/33/05.jpg",
+    "06": "audit/strict_top50/grades/2026-12-18-cycle-001/33/06.jpg",
+    "07": "audit/strict_top50/grades/2026-12-18-cycle-001/33/07.jpg",
+    "08": "audit/strict_top50/grades/2026-12-18-cycle-001/33/08.jpg",
+    "09": "audit/strict_top50/grades/2026-12-18-cycle-001/33/09.jpg",
+    "10": "audit/strict_top50/grades/2026-12-18-cycle-001/33/10.jpg",
+    "11": "audit/strict_top50/grades/2026-12-18-cycle-001/33/11.jpg",
+    "12": "audit/strict_top50/grades/2026-12-18-cycle-001/33/12.jpg",
+    "13": "audit/strict_top50/grades/2026-12-18-cycle-001/33/13.jpg",
+    "14": "audit/strict_top50/grades/2026-12-18-cycle-001/33/14.jpg",
+    "section": "audit/strict_top50/grades/2026-12-18-cycle-001/33/section.jpg"
+  },
+  "limitations": [
+    "A single renovation image cannot fix the lounge location. Crane bay, lecture seating, stairs and upper corridors are estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R1",
+        "R3",
+        "R4"
+      ],
+      "views": [
+        "00",
+        "01",
+        "02",
+        "03",
+        "08",
+        "09",
+        "10",
+        "12",
+        "14"
+      ],
+      "severity": "moderate",
+      "confidence": "low",
+      "observation_and_action": "View 12 resolves the earlier ambiguity. The five inset panels are already modeled as reliefs. R1 and R3 support the stronger handrail profiles and light frames in 09–10. The modeled side strips are still wider and less detailed than the photographed hardware. The wings in 03 and 14 agree broadly with R4."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R5"
+      ],
+      "views": [
+        "04",
+        "05",
+        "06",
+        "07",
+        "11",
+        "13"
+      ],
+      "severity": "moderate",
+      "confidence": "low",
+      "observation_and_action": "Views 04 and 06 do not establish the location of the R5 window seating. The patterned chairs and continuous sill workstation remain unverified. View 13 shows a solid oak surface across the upper stair run. Inspect stair and wall intersections and confirm an open path at the landing. The office in 11 is an estimate."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/hampton_hall_of_civil_engineering_hamp_9715f0e.blend",
+    "sha256": "7b2ca54d9fa9ca1683cc00c8ddd1787a484d3f0423cfdd59e031ef6b062d2172",
+    "version": "5.3.1",
+    "collection": "Asset_hampton_hall_of_civil_engineering_hamp_9715f0e",
+    "meshes": 74,
+    "bounds": [
+      [
+        -142.3349,
+        259.9254,
+        0.0
+      ],
+      [
+        -38.421,
+        370.5708,
+        20.65
+      ]
+    ],
+    "packed": 6,
+    "libraries": [],
+    "unpacked": [],
+    "missing": [],
+    "invalid": [],
+    "views": [
+      [
+        "se",
+        [
+          -0.754739999999984,
+          204.60200000000003,
+          57.90278000000001
+        ],
+        [
+          -90.378,
+          315.24800000000005,
+          10.325
+        ],
+        32
+      ],
+      [
+        "nw",
+        [
+          -184.4271,
+          425.89400000000006,
+          45.73172000000001
+        ],
+        [
+          -90.378,
+          315.24800000000005,
+          10.325
+        ],
+        32
+      ],
+      [
+        "front",
+        [
+          -90.378,
+          190.21802000000002,
+          21.3896
+        ],
+        [
+          -90.378,
+          315.24800000000005,
+          10.325
+        ],
+        34
+      ],
+      [
+        "roof",
+        [
+          -87.05862,
+          320.78030000000007,
+          215.0201
+        ],
+        [
+          -90.378,
+          315.24800000000005,
+          10.325
+        ],
+        32
+      ],
+      [
+        "int_wood_commons_atrium.png",
+        [
+          -97.5488114664066,
+          301.59887937323384,
+          2.2
+        ],
+        [
+          -110.9515824317951,
+          299.026773144996,
+          3.2
+        ],
+        20.0
+      ],
+      [
+        "int_highbay_crane_lab3.png",
+        [
+          -73.77156850934743,
+          316.2829768041616,
+          2.4
+        ],
+        [
+          -69.13190247317632,
+          330.03264949382225,
+          3.2
+        ],
+        18.0
+      ],
+      [
+        "int_swanlund_curved_vestibule.png",
+        [
+          -82.402500110682,
+          308.8293186624781,
+          1.65
+        ],
+        [
+          -90.67671505477198,
+          308.5172817111438,
+          1.4
+        ],
+        20.0
+      ],
+      [
+        "int_hamp1144_auditorium.png",
+        [
+          -92.94750221338647,
+          278.6137112607733,
+          2.65
+        ],
+        [
+          -95.43584868093654,
+          294.2820912618274,
+          1.5
+        ],
+        18.0
+      ],
+      [
+        "entry",
+        [
+          -125.04954121502126,
+          268.09947843390864,
+          2
+        ],
+        [
+          -109.22550437411326,
+          291.39325137986106,
+          6
+        ],
+        34
+      ],
+      [
+        "approach",
+        [
+          -114.27541886530224,
+          284.9327279001669,
+          1.68
+        ],
+        [
+          -113.02630821885565,
+          296.03586811331985,
+          1.9
+        ],
+        23
+      ],
+      [
+        "fixture",
+        [
+          -112.66302792857441,
+          292.9084846333652,
+          2.59
+        ],
+        [
+          -110.67410320519575,
+          293.3994820312535,
+          2.95
+        ],
+        43
+      ],
+      [
+        "office",
+        [
+          -128.45473030644268,
+          362.2398241271961,
+          6
+        ],
+        [
+          -113.10278221567467,
+          316.65125439948514,
+          6
+        ],
+        22
+      ],
+      [
+        "portal stone",
+        [
+          -118.58299655601029,
+          290.1943601980869,
+          6
+        ],
+        [
+          -112.25253876327919,
+          296.6693354207769,
+          7.9
+        ],
+        24
+      ],
+      [
+        "in Wood Commons stair",
+        [
+          -101.3747250434852,
+          296.0111799091676,
+          1.65
+        ],
+        [
+          -96.02168558519566,
+          300.5228280069247,
+          3.32
+        ],
+        19
+      ],
+      [
+        "rear wings",
+        [
+          -161.60759115730892,
+          407.4713155618492,
+          19
+        ],
+        [
+          -109.02558935653302,
+          329.03578097054805,
+          8
+        ],
+        28
+      ]
+    ],
+    "stable": true,
+    "lighting": "Cycles 3 spp denoised, AgX, world RGB .82 .88 1, 1.4m camera fill 550W interior / 60W detail / off exterior"
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The cut shows the multiple wings but cannot establish the mezzanine transition. Entrance detail gains 0.1. Circulation loses 0.1 because the new stair view suggests an obstruction that was not apparent in the previous gallery.",
+  "change": "Replaced the visual profile of four thin stair rail strips with rounded solid tops and feet. Added framed housings around six entrance lights using R1 and R3.",
+  "previous_report": "audit/strict_top50/grades/2026-12-18/33.json",
+  "cycle": 1
+}

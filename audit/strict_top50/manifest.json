@@ -1989,12 +1989,12 @@
       "name": "Hampton Hall of Civil Engineering (HAMP)",
       "owner": "Tobin",
       "asset": "modular/buildings/hampton_hall_of_civil_engineering_hamp_9715f0e.blend",
-      "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/33/7905e7a54f39/README.md) · official",
+      "official_cell": "[8.5/10 ext · 6.9/10 int](audit/strict_top50/reviews/rank-33-hampton-hall-of-civil-engineering-hamp.md) · official",
       "strict_cell": "[7.7/10](audit/strict_top50/reviews/rank-33-hampton-hall-of-civil-engineering-hamp.md)",
-      "game_cell": "Partial · 271 tested",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "7905e7a54f398457fb620f6898cadbc7bfff0ee5214950c5c273e567c21c37c3",
+      "asset_sha256": "7b2ca54d9fa9ca1683cc00c8ddd1787a484d3f0423cfdd59e031ef6b062d2172",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/33/7905e7a54f39/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/33/7905e7a54f39/README.md",
@@ -2012,8 +2012,8 @@
         ]
       },
       "status": "completed",
-      "strict_exterior": 8.4,
-      "strict_interior": 7.0,
+      "strict_exterior": 8.5,
+      "strict_interior": 6.9,
       "strict_combined": 7.7,
       "gates": {
         "identity": true,
@@ -2028,7 +2028,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/33.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/33.json",
       "review_packet": "audit/strict_top50/reviews/rank-33-hampton-hall-of-civil-engineering-hamp.md"
     },
     {

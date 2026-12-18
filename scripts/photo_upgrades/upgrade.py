@@ -391,6 +391,20 @@ elif rank == "33":
         journal(x-.42,y+.29,.77,"gold",-19)
     for x in (-1.8,2.5):
         journal(x,-12.1,.48,"teal",30)
+    # Historic approach photograph and the Engineering facade close-up.
+    # The old top rails are single quads. Give them a rounded solid section.
+    palette["aluminum33"]="d1cfbf"
+    for v in (-11.2,-7.85,-4.25,.8):
+        box(-30.50,v,1.25,1.48,.084,.084,"aluminum33",radius=.04,tilt=-13.65)
+        for u,z in ((-31.15,.14),(-29.85,.48)):
+            box(u,v,z+.026,.15,.15,.052,"aluminum33",radius=.022)
+    for v in (-10.82,-8.53,-6.31,-4.09,-1.87,.42):
+        for z in (2.73,3.17):
+            box(-27.86,v,z,.312,.314,.036,"aluminum33",radius=.014)
+            box(-27.972,v,z,.046,.317,.039,"steel")
+        for side in (-1,1):
+            box(-27.964,v+side*.134,2.95,.035,.029,.431,"steel")
+            box(-27.88,v+side*.147,2.95,.145,.011,.417,"cream")
 elif rank == "140":
     frame(angle=15.19)
     # Opposite the three couches, leave the aisle by the bar unobstructed.

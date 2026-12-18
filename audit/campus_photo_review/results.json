@@ -1017,26 +1017,37 @@
   "modular/buildings/hampton_hall_of_civil_engineering_hamp_9715f0e.blend": {
     "rank": 33,
     "name": "Hampton Hall of Civil Engineering (HAMP)",
-    "asset_sha256": "7905e7a54f398457fb620f6898cadbc7bfff0ee5214950c5c273e567c21c37c3",
-    "exterior": 9.2,
-    "interior": 9.1,
+    "asset_sha256": "7b2ca54d9fa9ca1683cc00c8ddd1787a484d3f0423cfdd59e031ef6b062d2172",
+    "exterior": 8.5,
+    "interior": 6.9,
     "status": "official",
-    "finding": "The additional frontage view shows the tall stone-framed glazed entrance, sign lines, brick pilasters and shallow cornice. The obliques retain the courtyard, gables and roof changes. The crane bay, mezzanine, glazed commons, lecture rows and separate waiting area are well defined. Added worktable fittings and study materials. The earlier broad floor sample missed these spaces. The blue window-side alcove in the renovation photo is not established by the green waiting area view. The two may be different rooms. Window trim at the entrance looks pale.",
-    "previous": "**[10.0/10 ext · 10.0/10 int (r05)](audit/hampton_hall_of_civil_engineering_hamp_9715f0e/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/hampton_hall_of_civil_engineering_hamp_9715f0e/)",
+    "finding": "View 12 resolves the earlier ambiguity. The five inset panels are already modeled as reliefs. R1 and R3 support the stronger handrail profiles and light frames in 09–10. The modeled side strips are still wider and less detailed than the photographed hardware. The wings in 03 and 14 agree broadly with R4. Views 04 and 06 do not establish the location of the R5 window seating. The patterned chairs and continuous sill workstation remain unverified. View 13 shows a solid oak surface across the upper stair run. Inspect stair and wall intersections and confirm an open path at the landing. The office in 11 is an estimate.",
+    "previous": "audit/campus_photo_review/revisions/33/7905e7a54f39/README.md",
     "views": [
-      "audit/campus_photo_review/revisions/33/7905e7a54f39/views_1.jpg",
-      "audit/campus_photo_review/revisions/33/7905e7a54f39/views_2.jpg",
-      "audit/campus_photo_review/revisions/33/7905e7a54f39/views_3.jpg",
-      "audit/campus_photo_review/revisions/33/7905e7a54f39/section.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-001/33/00.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/33/01.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/33/02.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/33/03.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/33/04.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/33/05.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/33/06.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/33/07.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/33/08.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/33/09.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/33/10.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/33/11.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/33/12.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/33/13.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/33/14.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/33/section.jpg"
     ],
     "references": [
       "audit/hampton_hall_of_civil_engineering_hamp_9715f0e/second_pass/sources/ce_history_front.jpg",
-      "audit/hampton_hall_of_civil_engineering_hamp_9715f0e/second_pass/sources/ce_history_back.jpg",
       "audit/hampton_hall_of_civil_engineering_hamp_9715f0e/sources/purdue_hamp_facade_image.jpg",
       "audit/hampton_hall_of_civil_engineering_hamp_9715f0e/second_pass/sources/esri_aerial.png",
       "https://engineering.purdue.edu/CCE/Media/Impact/2019-Spring/new-renovations/ren9.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/33/7905e7a54f39/README.md"
+    "report": "audit/strict_top50/reviews/rank-33-hampton-hall-of-civil-engineering-hamp.md"
   },
   "modular/buildings/peirce_hall.blend": {
     "rank": 34,

@@ -1,0 +1,24 @@
+{
+  "rank": 33,
+  "name": "Hampton Hall of Civil Engineering (HAMP)",
+  "asset_sha256": "7905e7a54f398457fb620f6898cadbc7bfff0ee5214950c5c273e567c21c37c3",
+  "exterior": 9.2,
+  "interior": 9.1,
+  "status": "official",
+  "finding": "The additional frontage view shows the tall stone-framed glazed entrance, sign lines, brick pilasters and shallow cornice. The obliques retain the courtyard, gables and roof changes. The crane bay, mezzanine, glazed commons, lecture rows and separate waiting area are well defined. Added worktable fittings and study materials. The earlier broad floor sample missed these spaces. The blue window-side alcove in the renovation photo is not established by the green waiting area view. The two may be different rooms. Window trim at the entrance looks pale.",
+  "previous": "**[10.0/10 ext · 10.0/10 int (r05)](audit/hampton_hall_of_civil_engineering_hamp_9715f0e/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/hampton_hall_of_civil_engineering_hamp_9715f0e/)",
+  "views": [
+    "audit/campus_photo_review/revisions/33/7905e7a54f39/views_1.jpg",
+    "audit/campus_photo_review/revisions/33/7905e7a54f39/views_2.jpg",
+    "audit/campus_photo_review/revisions/33/7905e7a54f39/views_3.jpg",
+    "audit/campus_photo_review/revisions/33/7905e7a54f39/section.jpg"
+  ],
+  "references": [
+    "audit/hampton_hall_of_civil_engineering_hamp_9715f0e/second_pass/sources/ce_history_front.jpg",
+    "audit/hampton_hall_of_civil_engineering_hamp_9715f0e/second_pass/sources/ce_history_back.jpg",
+    "audit/hampton_hall_of_civil_engineering_hamp_9715f0e/sources/purdue_hamp_facade_image.jpg",
+    "audit/hampton_hall_of_civil_engineering_hamp_9715f0e/second_pass/sources/esri_aerial.png",
+    "https://engineering.purdue.edu/CCE/Media/Impact/2019-Spring/new-renovations/ren9.jpg"
+  ],
+  "report": "audit/campus_photo_review/revisions/33/7905e7a54f39/README.md"
+}
