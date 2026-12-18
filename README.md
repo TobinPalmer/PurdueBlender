@@ -55,15 +55,15 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 The totals include [Kyle’s eight libraries](#kyles-new-building-libraries). The **232** ranked buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**137 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
+**136 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
 
 | Owner | Buildings | Graded | Both ≥ 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
-| Tobin | 143 | 143 | 85 | 58 |
+| Tobin | 143 | 143 | 84 | 59 |
 | Rossen | 41 | 41 | 26 | 15 |
 | Tobin Mac | 48 | 48 | 22 | 26 |
 | Kyle | 8 | 6 | 4 | 4 |
-| All buildings | 240 | 238 | 137 | 103 |
+| All buildings | 240 | 238 | 136 | 104 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -106,7 +106,7 @@ The [strict top-50 queue](audit/strict_top50/README.md) follows the [strict grad
 | 28 | [Hicks Library](modular/buildings/hicks_library.blend) | Rossen | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/28/6e392804038c/README.md) · official | — | Partial · 60 tested |
 | 29 | [Helen B. Schleman Hall](modular/buildings/schleman_hall_schm_ad4b05b.blend) | Tobin | [8.7/10 ext · 7.2/10 int](audit/strict_top50/reviews/rank-29-helen-b-schleman-hall.md) · official | [8.0/10](audit/strict_top50/reviews/rank-29-helen-b-schleman-hall.md) | Retest required |
 | 30 | [Math Sciences](modular/buildings/math_sciences.blend) | Rossen | [9.3/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-30) · official | — | Partial · 218 tested |
-| 31 | [Physics Building](modular/buildings/physics_building_phys_3bf42f3.blend) | Tobin | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/31/80f7301ec7c8/README.md) · official | [7.9/10](audit/strict_top50/reviews/rank-31-physics-building.md) | Partial · 555 tested |
+| 31 | [Physics Building](modular/buildings/physics_building_phys_3bf42f3.blend) | Tobin | [8.7/10 ext · 7.3/10 int](audit/strict_top50/reviews/rank-31-physics-building.md) · official | [8.0/10](audit/strict_top50/reviews/rank-31-physics-building.md) | Retest required |
 | 32 | [Union Club Hotel](modular/buildings/massing_union_club_hotel_0d22460.blend) | Rossen | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/32/5e1cfbc254d8/README.md) · official | — | Partial · 217 tested |
 | 33 | [Hampton Hall of Civil Engineering (HAMP)](modular/buildings/hampton_hall_of_civil_engineering_hamp_9715f0e.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/33/7905e7a54f39/README.md) · official | [7.7/10](audit/strict_top50/reviews/rank-33-hampton-hall-of-civil-engineering-hamp.md) | Partial · 271 tested |
 | 34 | [Peirce Hall](modular/buildings/peirce_hall.blend) | Rossen | [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/34/lounge/README.md) · official | — | Partial · 51 tested |

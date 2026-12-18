@@ -1900,12 +1900,12 @@
       "name": "Physics Building",
       "owner": "Tobin",
       "asset": "modular/buildings/physics_building_phys_3bf42f3.blend",
-      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/31/80f7301ec7c8/README.md) · official",
-      "strict_cell": "[7.9/10](audit/strict_top50/reviews/rank-31-physics-building.md)",
-      "game_cell": "Partial · 555 tested",
+      "official_cell": "[8.7/10 ext · 7.3/10 int](audit/strict_top50/reviews/rank-31-physics-building.md) · official",
+      "strict_cell": "[8.0/10](audit/strict_top50/reviews/rank-31-physics-building.md)",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "80f7301ec7c8c91bced31922f91ef05cd9734bd7c064179eae2c078459c55506",
+      "asset_sha256": "6c8d63b73d76f44f5375e8abcd98f3836b56e8c9635f67e23e31929f62288c25",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/31/80f7301ec7c8/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/31/80f7301ec7c8/README.md",
@@ -1924,8 +1924,8 @@
       },
       "status": "completed",
       "strict_exterior": 8.7,
-      "strict_interior": 7.1,
-      "strict_combined": 7.9,
+      "strict_interior": 7.3,
+      "strict_combined": 8.0,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -1939,7 +1939,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/31.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/31.json",
       "review_packet": "audit/strict_top50/reviews/rank-31-physics-building.md"
     },
     {

@@ -1,0 +1,32 @@
+{
+  "rank": 31,
+  "name": "Physics Building",
+  "asset_sha256": "80f7301ec7c8c91bced31922f91ef05cd9734bd7c064179eae2c078459c55506",
+  "exterior": 9.1,
+  "interior": 9.1,
+  "status": "official",
+  "finding": "The portal close-up confirms the repeated three bays, glass-block joints, four peaked stone crests and recessed entrance doors. The obliques preserve the bridge and wing proportions. The stair, lecture hall and help center connect to a lit display corridor. Added plinths, labels and faceplate details behind the glazing. The CMS mural now has concentric metallic segments in the photographed position. The cabinet contents repeat more than real exhibits would. The mural is a graphic interpretation and the brick reads light in daylight.",
+  "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/physics_building/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/physics_building/)",
+  "views": [
+    "audit/campus_photo_review/revisions/31/80f7301ec7c8/views_1.jpg",
+    "audit/campus_photo_review/revisions/31/80f7301ec7c8/views_2.jpg",
+    "audit/campus_photo_review/revisions/31/80f7301ec7c8/views_3.jpg",
+    "audit/campus_photo_review/revisions/31/80f7301ec7c8/section.jpg"
+  ],
+  "references": [
+    "audit/physics_building/second_pass/sources/gallery_entry_low_frank_2017.png",
+    "audit/physics_building/second_pass/sources/photos/primelab_interior_2.jpg",
+    "audit/physics_building/second_pass/sources/gallery_corner_rishabh_2016.png",
+    "audit/physics_building/second_pass/sources/photos/primelab_interior_w2.jpg",
+    "https://www.physics.purdue.edu/news/2024/images/csmmural_950x439.jpg",
+    "https://www.physics.purdue.edu/academic-programs/images/registrar.jpg",
+    "audit/physics_building/second_pass/sources/gallery_front_julian_2016.png",
+    "audit/physics_building/second_pass/sources/photos/henneman_2019_phys.jpg",
+    "audit/physics_building/second_pass/sources/photos/wiki_phys_2016_01.jpg",
+    "audit/physics_building/second_pass/sources/purdue_physics_official_facade.jpg",
+    "research/second_pass/buildings/physics_building/sources/facade_detail_review.png",
+    "research/second_pass/buildings/physics_building/sources/purdue_physics_event_2022.jpg",
+    "research/second_pass/buildings/physics_building/sources/purdue_physics_facade_contact.jpg"
+  ],
+  "report": "audit/campus_photo_review/revisions/31/80f7301ec7c8/README.md"
+}

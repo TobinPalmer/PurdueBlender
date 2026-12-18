@@ -1,0 +1,465 @@
+{
+  "rank": 31,
+  "asset": "modular/buildings/physics_building_phys_3bf42f3.blend",
+  "asset_sha256": "6c8d63b73d76f44f5375e8abcd98f3836b56e8c9635f67e23e31929f62288c25",
+  "identity": "PHYS · Physics Building · 525 Northwestern Avenue",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D273&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.7,
+  "interior": 7.3,
+  "combined": 8.0,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.7,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R10"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "09",
+          "section"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R10"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "09",
+          "section"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R10"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "09",
+          "section"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R10"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "09",
+          "section"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R10"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "09",
+          "section"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.2,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R5"
+        ],
+        "views": [
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "10",
+          "11",
+          "section"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.0,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R5"
+        ],
+        "views": [
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "10",
+          "11",
+          "section"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.3,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R5"
+        ],
+        "views": [
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "10",
+          "11",
+          "section"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R5"
+        ],
+        "views": [
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "10",
+          "11",
+          "section"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.7,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R5"
+        ],
+        "views": [
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "10",
+          "11",
+          "section"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R1": "audit/physics_building/second_pass/sources/gallery_entry_low_frank_2017.png",
+    "R10": "audit/physics_building/second_pass/sources/purdue_physics_official_facade.jpg",
+    "R5": "https://www.physics.purdue.edu/news/2024/images/csmmural_950x439.jpg"
+  },
+  "publishers": "Maps contributors and Purdue Physics",
+  "views": {
+    "00": "audit/strict_top50/grades/2026-12-18-cycle-001/31/00.jpg",
+    "01": "audit/strict_top50/grades/2026-12-18-cycle-001/31/01.jpg",
+    "02": "audit/strict_top50/grades/2026-12-18-cycle-001/31/02.jpg",
+    "03": "audit/strict_top50/grades/2026-12-18-cycle-001/31/03.jpg",
+    "04": "audit/strict_top50/grades/2026-12-18-cycle-001/31/04.jpg",
+    "05": "audit/strict_top50/grades/2026-12-18-cycle-001/31/05.jpg",
+    "06": "audit/strict_top50/grades/2026-12-18-cycle-001/31/06.jpg",
+    "07": "audit/strict_top50/grades/2026-12-18-cycle-001/31/07.jpg",
+    "08": "audit/strict_top50/grades/2026-12-18-cycle-001/31/08.jpg",
+    "09": "audit/strict_top50/grades/2026-12-18-cycle-001/31/09.jpg",
+    "10": "audit/strict_top50/grades/2026-12-18-cycle-001/31/10.jpg",
+    "11": "audit/strict_top50/grades/2026-12-18-cycle-001/31/11.jpg",
+    "section": "audit/strict_top50/grades/2026-12-18-cycle-001/31/section.jpg"
+  },
+  "limitations": [
+    "The registrar image shows a different entrance and is excluded. The accelerator diagram does not establish room layout. Lab, teaching and stair continuity are estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R1",
+        "R10"
+      ],
+      "views": [
+        "00",
+        "01",
+        "02",
+        "03",
+        "09"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "The facade in 09 matches the brick rhythm and three tall strips in R1 and R10. Their uniform gray still loses the contrast between darker glass and spandrels. Compare a daylight view with the same orientation before revising the materials."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R5"
+      ],
+      "views": [
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "10",
+        "11"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "R5 and 11 now share a dark aperture, closely spaced metallic arcs and bright outer modules. The center still lacks the intricate hub and 08 retains a flat blue surround where the photograph shows machinery. Seek a wider view to verify the mural bounds and side panels."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/physics_building_phys_3bf42f3.blend",
+    "sha256": "6c8d63b73d76f44f5375e8abcd98f3836b56e8c9635f67e23e31929f62288c25",
+    "version": "5.3.1",
+    "collection": "Asset_physics_building",
+    "meshes": 466,
+    "bounds": [
+      [
+        -54.2124,
+        -61.1418,
+        -0.18
+      ],
+      [
+        54.1742,
+        61.2115,
+        19.91
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": [],
+    "invalid": [],
+    "views": [
+      [
+        "se",
+        [
+          99.08774000000001,
+          -122.31900000000002,
+          62.47722000000001
+        ],
+        [
+          -0.019000000000001904,
+          0.03500000000000014,
+          9.865
+        ],
+        32
+      ],
+      [
+        "nw",
+        [
+          -104.01990000000002,
+          122.38900000000001,
+          49.018280000000004
+        ],
+        [
+          -0.019000000000001904,
+          0.03500000000000014,
+          9.865
+        ],
+        32
+      ],
+      [
+        "front",
+        [
+          -0.019000000000001904,
+          -138.22502,
+          22.1004
+        ],
+        [
+          -0.019000000000001904,
+          0.03500000000000014,
+          9.865
+        ],
+        34
+      ],
+      [
+        "roof",
+        [
+          3.6516199999999985,
+          6.152700000000001,
+          236.21990000000005
+        ],
+        [
+          -0.019000000000001904,
+          0.03500000000000014,
+          9.865
+        ],
+        32
+      ],
+      [
+        "int_01_grand_lobby",
+        [
+          20.30107934462341,
+          -3.057151851528584,
+          4.35
+        ],
+        [
+          31.942740677881844,
+          -0.4016441031468325,
+          5.2
+        ],
+        21.0
+      ],
+      [
+        "int_02_phys112_hall",
+        [
+          9.89809606357862,
+          -14.509572506320417,
+          7.35
+        ],
+        [
+          -3.792672721036441,
+          -31.740441610524357,
+          4.4
+        ],
+        21.0
+      ],
+      [
+        "int_04_1f_commons_display",
+        [
+          26.62137237127192,
+          -10.80659673857038,
+          4.3
+        ],
+        [
+          18.1102898369405,
+          -9.231327208045963,
+          4.1
+        ],
+        21.0
+      ],
+      [
+        "int_06_2f_help_center",
+        [
+          21.561935465861307,
+          2.3585883417909663,
+          8.4
+        ],
+        [
+          15.523653762343127,
+          14.983530086961819,
+          8.2
+        ],
+        22.0
+      ],
+      [
+        "in CMS mural",
+        [
+          10.31198505532194,
+          4.5390047608277415,
+          12.77
+        ],
+        [
+          14.45018862500226,
+          7.914041237058045,
+          12.75
+        ],
+        24
+      ],
+      [
+        "portal",
+        [
+          55.53185397859919,
+          20.514706766111406,
+          5.2
+        ],
+        [
+          31.66356372651046,
+          1.048204244033995,
+          7.6
+        ],
+        34
+      ],
+      [
+        "in showcase",
+        [
+          21.775974203949144,
+          -7.919207502581393,
+          4.27
+        ],
+        [
+          18.412012969668993,
+          -9.759496831534955,
+          4.1
+        ],
+        22
+      ],
+      [
+        "in detail detector",
+        [
+          12.16,
+          6.044,
+          12.75
+        ],
+        [
+          14.32,
+          7.8,
+          12.75
+        ],
+        22
+      ]
+    ],
+    "stable": true,
+    "lighting": "Cycles 3 spp denoised, AgX, world RGB .82 .88 1, 1.4m camera fill 550W interior / 60W detail / off exterior"
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The plan retains the connected wings and 04 shows the open stair. The distinctive space gains two tenths for the restored aperture and module pattern. Mural scale and third-floor circulation remain estimates.",
+  "change": "Reworked the gallery mural with a dark central field, twelve broken rings, three staggered rows of gold modules and copper lines. Ring counts and positions approximate the cropped R5 photograph.",
+  "previous_report": "audit/strict_top50/grades/2026-12-18/31.json",
+  "cycle": 1
+}

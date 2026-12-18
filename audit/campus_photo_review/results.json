@@ -960,34 +960,33 @@
   "modular/buildings/physics_building_phys_3bf42f3.blend": {
     "rank": 31,
     "name": "Physics Building",
-    "asset_sha256": "80f7301ec7c8c91bced31922f91ef05cd9734bd7c064179eae2c078459c55506",
-    "exterior": 9.1,
-    "interior": 9.1,
+    "asset_sha256": "6c8d63b73d76f44f5375e8abcd98f3836b56e8c9635f67e23e31929f62288c25",
+    "exterior": 8.7,
+    "interior": 7.3,
     "status": "official",
-    "finding": "The portal close-up confirms the repeated three bays, glass-block joints, four peaked stone crests and recessed entrance doors. The obliques preserve the bridge and wing proportions. The stair, lecture hall and help center connect to a lit display corridor. Added plinths, labels and faceplate details behind the glazing. The CMS mural now has concentric metallic segments in the photographed position. The cabinet contents repeat more than real exhibits would. The mural is a graphic interpretation and the brick reads light in daylight.",
-    "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/physics_building/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/physics_building/)",
+    "finding": "The facade in 09 matches the brick rhythm and three tall strips in R1 and R10. Their uniform gray still loses the contrast between darker glass and spandrels. Compare a daylight view with the same orientation before revising the materials. R5 and 11 now share a dark aperture, closely spaced metallic arcs and bright outer modules. The center still lacks the intricate hub and 08 retains a flat blue surround where the photograph shows machinery. Seek a wider view to verify the mural bounds and side panels.",
+    "previous": "audit/campus_photo_review/revisions/31/80f7301ec7c8/README.md",
     "views": [
-      "audit/campus_photo_review/revisions/31/80f7301ec7c8/views_1.jpg",
-      "audit/campus_photo_review/revisions/31/80f7301ec7c8/views_2.jpg",
-      "audit/campus_photo_review/revisions/31/80f7301ec7c8/views_3.jpg",
-      "audit/campus_photo_review/revisions/31/80f7301ec7c8/section.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-001/31/00.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/31/01.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/31/02.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/31/03.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/31/04.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/31/05.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/31/06.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/31/07.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/31/08.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/31/09.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/31/10.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/31/11.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/31/section.jpg"
     ],
     "references": [
       "audit/physics_building/second_pass/sources/gallery_entry_low_frank_2017.png",
-      "audit/physics_building/second_pass/sources/photos/primelab_interior_2.jpg",
-      "audit/physics_building/second_pass/sources/gallery_corner_rishabh_2016.png",
-      "audit/physics_building/second_pass/sources/photos/primelab_interior_w2.jpg",
-      "https://www.physics.purdue.edu/news/2024/images/csmmural_950x439.jpg",
-      "https://www.physics.purdue.edu/academic-programs/images/registrar.jpg",
-      "audit/physics_building/second_pass/sources/gallery_front_julian_2016.png",
-      "audit/physics_building/second_pass/sources/photos/henneman_2019_phys.jpg",
-      "audit/physics_building/second_pass/sources/photos/wiki_phys_2016_01.jpg",
       "audit/physics_building/second_pass/sources/purdue_physics_official_facade.jpg",
-      "research/second_pass/buildings/physics_building/sources/facade_detail_review.png",
-      "research/second_pass/buildings/physics_building/sources/purdue_physics_event_2022.jpg",
-      "research/second_pass/buildings/physics_building/sources/purdue_physics_facade_contact.jpg"
+      "https://www.physics.purdue.edu/news/2024/images/csmmural_950x439.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/31/80f7301ec7c8/README.md"
+    "report": "audit/strict_top50/reviews/rank-31-physics-building.md"
   },
   "modular/buildings/massing_union_club_hotel_0d22460.blend": {
     "rank": 32,

@@ -234,6 +234,34 @@ elif rank == "31":
             a = k*math.tau/count
             pose = base @ Matrix.Translation((3,16.065,12.75)) @ Matrix.Rotation(a,4,'Y')
             box(0, 0, r, width, .011, depth, col)
+    # Purdue Physics R5: dark aperture, concentric broken highlights,
+    # staggered gold modules and copper runs. Keep the gallery footprint.
+    palette.update(copper31="d17732",core31="231e1d",rim31="5e5048",foil31="ffc258")
+    center = base @ Matrix.Translation((3,16.052,12.75))
+    disc = bmesh.ops.create_cone(bm,cap_ends=True,cap_tris=False,segments=96,
+                                 radius1=.725,radius2=.725,depth=.009,
+                                 matrix=center @ Matrix.Rotation(math.pi/2,4,'X'))
+    for v in disc["verts"]:
+        for f in v.link_faces:
+            f.material_index=finish_slot("core31")
+    for j,r in enumerate((.066,.124,.177,.212,.27,.318,.365,.416,.473,.55,.632,.698)):
+        count=round(r*93)+8
+        for k in range(count):
+            a=math.tau*(k+j*.38)/count
+            pose=center @ Matrix.Rotation(a,4,'Y')
+            box(0,-.009,r,math.tau*r/count*.89,.007,.023,"rim31")
+            box(.002,-.015,r,math.tau*r/count*(.36+.22*math.sin(k*31+j)),.004,.01,
+                ("paper","steel","cream","coal","steel","foil31" if j==3 else "rim31")[k%6])
+    for j in range(120):
+        pose=center @ Matrix.Rotation(j*math.tau/120,4,'Y')
+        box(0,-.006-.001*(j%5),.994,.009,.001,.49,
+            ("copper31","coal","steel","gold","rust")[j%5],tilt=12*math.sin(j*1.45))
+    for j,r in enumerate((.83,1.02,1.204)):
+        for k in range(20):
+            pose=center @ Matrix.Rotation((k+.43*j)*math.tau/20,4,'Y')
+            box(0,-.024,r,.148,.012,.104,"foil31")
+            box(.019,-.033,r,.038,.005,.098,"copper31")
+            box(-.054,-.033,r,.022,.005,.094,"cream")
     pose = base
     for x in (.5, 5.2, 9.8):
         journal(x-.61,20.31,7.515,"navy",5)
