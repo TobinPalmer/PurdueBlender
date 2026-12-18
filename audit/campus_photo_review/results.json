@@ -181,18 +181,18 @@
   "modular/buildings/electrical_engineering.blend": {
     "rank": 7,
     "name": "Electrical Engineering",
-    "asset_sha256": "fe105a2a775f633491b3555b31261aca421c1ec14f8f62ad57eb187a53257b24",
-    "exterior": 8.6,
+    "asset_sha256": "2e64dd8cd0003aeb4f93430201795f4a477b5900747d3343b441ea3332522c28",
+    "exterior": 8.7,
     "interior": 8.1,
     "status": "official",
-    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Lab seating improved. Equipment variety, ducts and entrance fascia still differ.",
-    "previous": "audit/strict_top50/grades/2026-12-18-cycle-003/07/prior.md",
+    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Main eave brackets improved. Equipment variety, ducts and entrance fascia still differ.",
+    "previous": "audit/strict_top50/grades/2026-12-18-cycle-004/07/prior.md",
     "views": [
-      "audit/strict_top50/grades/2026-12-18-cycle-003/07/views.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-003/07/section.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-003/07/10.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-003/07/11.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-003/07/comparison.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-004/07/views.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-004/07/section.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-004/07/10.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-004/07/11.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-004/07/comparison.jpg"
     ],
     "references": [
       "research/second_pass/buildings/electrical_engineering/sources/msktd_2019_hero.jpg",
