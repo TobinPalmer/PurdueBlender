@@ -1575,27 +1575,45 @@
   "modular/buildings/native_american_educational_and_cultural_center_nacc.blend": {
     "rank": 48,
     "name": "Native American Educational and Cultural Center",
-    "asset_sha256": "7bf314e1d359b0796682d29f6ad089c5bcba62ae998e19af9bec685e086bfd4f",
-    "exterior": 9.1,
-    "interior": 9.1,
+    "asset_sha256": "dd0360c4abbf90df714a94e2cb7c4fce7d5197ee84b34e9effece353f2dd1efb",
+    "exterior": 9.0,
+    "interior": 8.5,
     "status": "official",
-    "finding": "Compared the Fifth Street view to the archived photographs and the entrance plaque to the 2020 tour at 00:18. Added the warm metal edging and the path from the stairs to the sidewalk. The arched opening, sash spacing and projecting east end read well. Mature trees are absent and the roof reads lighter than in the street photo. The 00:19–00:27 living room sequence supports the multicolored throw and dark seating opposite the hearth. At 01:04–01:14 the microwave, library loveseat, bookcases, red lab chairs and pinboard provide room-specific checks. Moved the obstructing shelves, turned the desks and stopped the kitchen cabinets at the bathroom wall. The revised views show accessible shelves and visible workstations. The conference table shape and shelf finishes differ from the film. Tour footage establishes furnishing types more reliably than dimensions. The exact library arrangement, rear openings and basement finishes remain uncertain.",
-    "previous": "[9.12/10 ext · 9.1/10 int (solo)](audit/grade9/48.md) · [Earlier review](audit/native_american_educational_and_cultural_center_nacc/second_pass/review_r05/result.json)",
+    "finding": "The sash groups, arched entry and chimney in 00–03 and 18 follow R1–R3 and R5. Shingles and foundation still read pale in the neutral world. Compare tones to the siding under matched lighting. Views 06, 08 and 17 now show the projecting insert and low shelf objects visible in R6 and R7. The black backing remains more uniform than the mottled recess. Confirm the surround finish and compare chair positions against R16. The upper flight in 19 reaches an open doorway.",
+    "previous": "audit/campus_photo_review/revisions/48/7bf314e1d359/README.md",
     "views": [
-      "audit/campus_photo_review/revisions/48/7bf314e1d359/views_1.jpg",
-      "audit/campus_photo_review/revisions/48/7bf314e1d359/views_2.jpg",
-      "audit/campus_photo_review/revisions/48/7bf314e1d359/views_3.jpg",
-      "audit/campus_photo_review/revisions/48/7bf314e1d359/views_4.jpg",
-      "audit/campus_photo_review/revisions/48/7bf314e1d359/views_5.jpg",
-      "audit/campus_photo_review/revisions/48/7bf314e1d359/section.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-001/48/00.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/48/01.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/48/02.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/48/03.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/48/04.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/48/05.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/48/06.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/48/07.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/48/08.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/48/09.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/48/10.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/48/11.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/48/12.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/48/13.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/48/14.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/48/15.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/48/16.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/48/17.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/48/18.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/48/19.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/48/section.jpg"
     ],
     "references": [
       "research/second_pass/buildings/native_american_educational_and_cultural_center_nacc/sources/purdueforlife_903_north_fifth_exterior.jpg",
       "research/second_pass/buildings/native_american_educational_and_cultural_center_nacc/sources/google_maps_streetview_903_5th_408x240.jpg",
       "research/second_pass/buildings/native_american_educational_and_cultural_center_nacc/sources/indiana_2023_ortho_nacc.jpg",
-      "https://www.youtube.com/watch?v=DDTBffO3YEo"
+      "audit/native_american_educational_and_cultural_center_nacc/second_pass/review_r04/comparisons/purdue_tour_0015.jpg",
+      "audit/native_american_educational_and_cultural_center_nacc/second_pass/review_r04/comparisons/purdue_tour_0020.jpg",
+      "audit/native_american_educational_and_cultural_center_nacc/second_pass/review_r04/comparisons/purdue_tour_0025.jpg",
+      "audit/native_american_educational_and_cultural_center_nacc/second_pass/review_r04/comparisons/purdue_tour_0076.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/48/7bf314e1d359/README.md"
+    "report": "audit/strict_top50/reviews/rank-48-native-american-educational-and-cultural-center.md"
   },
   "modular/buildings/pi_kappa_phi_50e4645.blend": {
     "rank": 49,

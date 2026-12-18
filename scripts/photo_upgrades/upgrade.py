@@ -7396,6 +7396,30 @@ elif rank=="48":
         box(x,-3.812,4.394,.404,.151,.034,"coal")
         for j in range(4):
             box(x,-3.869+.035*j,4.414,.367,.018,.008,"steel")
+    # Purdue tour 00:25. Recess the existing flat iron face and grate
+    # behind a shallow projecting, warm-metal insert with a slotted base.
+    for obj in collection.all_objects:
+        if obj.name.startswith(("Refinement Welcome Fireplace insert",
+                                "Refinement Welcome Grate","Refinement Welcome Ironwork")):
+            if not obj.get('hearth_recess'):
+                obj.matrix_world=Matrix.Translation((0,-.122,0)) @ obj.matrix_world
+                obj['hearth_recess']=True
+    palette.update(cast48="555253",slate48="77726e",brass48="c2a177",soot48="332e29")
+    for x in (-.145,.435):
+        box(x,1.112,.928,.045,.146,.201,"cast48")
+        box(x,1.118,.842,.082,.16,.029,"slate48")
+    box(.145,1.119,1.032,.684,.157,.13,"cast48",radius=.014)
+    for k in range(14):
+        box(-.122+k*.041,1.201,1.036,.024,.009,.068,"soot48")
+    box(.145,1.121,1.113,.708,.183,.036,"slate48",radius=.008)
+    box(.145,1.115,1.213,.614,.133,.169,"soot48",radius=.015)
+    box(.145,1.19,1.211,.477,.024,.148,"brass48",radius=.011)
+    for z in (1.158,1.259):
+        box(.145,1.206,z,.452,.01,.009,"cream")
+    for x in (-.143,.433):
+        box(x,1.192,1.187,.036,.032,.047,"steel",radius=.01)
+    for i,x in enumerate((-.51,-.29,-.045,.216,.513,.724)):
+        box(x,1.112,2.161,.165,.11,.042,("cream","paper","oak","cream","coal","cream")[i],radius=.013)
 elif rank=="56":
     frame()
     palette.update(fowler="e9a721",honey="cc976a",carpet="596275",wine="87372a")

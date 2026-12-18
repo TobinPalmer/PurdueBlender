@@ -2802,12 +2802,12 @@
       "name": "Native American Educational and Cultural Center",
       "owner": "Rossen",
       "asset": "modular/buildings/native_american_educational_and_cultural_center_nacc.blend",
-      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/48/7bf314e1d359/README.md) · official",
-      "strict_cell": "[8.7/10](audit/strict_top50/reviews/rank-48-native-american-educational-and-cultural-center.md)",
-      "game_cell": "Partial · 23 tested",
+      "official_cell": "[9.0/10 ext · 8.5/10 int](audit/strict_top50/reviews/rank-48-native-american-educational-and-cultural-center.md) · official",
+      "strict_cell": "[8.8/10](audit/strict_top50/reviews/rank-48-native-american-educational-and-cultural-center.md)",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "7bf314e1d359b0796682d29f6ad089c5bcba62ae998e19af9bec685e086bfd4f",
+      "asset_sha256": "dd0360c4abbf90df714a94e2cb7c4fce7d5197ee84b34e9effece353f2dd1efb",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/48/7bf314e1d359/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/48/7bf314e1d359/README.md",
@@ -2828,8 +2828,8 @@
       },
       "status": "completed",
       "strict_exterior": 9.0,
-      "strict_interior": 8.4,
-      "strict_combined": 8.7,
+      "strict_interior": 8.5,
+      "strict_combined": 8.8,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -2843,7 +2843,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/48.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/48.json",
       "review_packet": "audit/strict_top50/reviews/rank-48-native-american-educational-and-cultural-center.md"
     },
     {

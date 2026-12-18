@@ -1,0 +1,661 @@
+{
+  "rank": 48,
+  "asset": "modular/buildings/native_american_educational_and_cultural_center_nacc.blend",
+  "asset_sha256": "dd0360c4abbf90df714a94e2cb7c4fce7d5197ee84b34e9effece353f2dd1efb",
+  "identity": "NACC · Native American Educational and Cultural Center · 903 5th Street",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D916&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 9.0,
+  "interior": 8.5,
+  "combined": 8.8,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.8,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R5"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "14",
+          "18",
+          "section"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.3,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R5"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "14",
+          "18",
+          "section"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R5"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "14",
+          "18",
+          "section"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R5"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "14",
+          "18",
+          "section"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.9,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R5"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "14",
+          "18",
+          "section"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.6,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R6",
+          "R7",
+          "R16"
+        ],
+        "views": [
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "15",
+          "16",
+          "17",
+          "19",
+          "section"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R6",
+          "R7",
+          "R16"
+        ],
+        "views": [
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "15",
+          "16",
+          "17",
+          "19",
+          "section"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.7,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R6",
+          "R7",
+          "R16"
+        ],
+        "views": [
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "15",
+          "16",
+          "17",
+          "19",
+          "section"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R6",
+          "R7",
+          "R16"
+        ],
+        "views": [
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "15",
+          "16",
+          "17",
+          "19",
+          "section"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R6",
+          "R7",
+          "R16"
+        ],
+        "views": [
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "15",
+          "16",
+          "17",
+          "19",
+          "section"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R1": "research/second_pass/buildings/native_american_educational_and_cultural_center_nacc/sources/purdueforlife_903_north_fifth_exterior.jpg",
+    "R2": "research/second_pass/buildings/native_american_educational_and_cultural_center_nacc/sources/google_maps_streetview_903_5th_408x240.jpg",
+    "R3": "research/second_pass/buildings/native_american_educational_and_cultural_center_nacc/sources/indiana_2023_ortho_nacc.jpg",
+    "R5": "audit/native_american_educational_and_cultural_center_nacc/second_pass/review_r04/comparisons/purdue_tour_0015.jpg",
+    "R6": "audit/native_american_educational_and_cultural_center_nacc/second_pass/review_r04/comparisons/purdue_tour_0020.jpg",
+    "R7": "audit/native_american_educational_and_cultural_center_nacc/second_pass/review_r04/comparisons/purdue_tour_0025.jpg",
+    "R16": "audit/native_american_educational_and_cultural_center_nacc/second_pass/review_r04/comparisons/purdue_tour_0076.jpg"
+  },
+  "publishers": "Purdue for Life, Street View, Indiana orthophoto and Purdue center tour",
+  "views": {
+    "00": "audit/strict_top50/grades/2026-12-18-cycle-001/48/00.jpg",
+    "01": "audit/strict_top50/grades/2026-12-18-cycle-001/48/01.jpg",
+    "02": "audit/strict_top50/grades/2026-12-18-cycle-001/48/02.jpg",
+    "03": "audit/strict_top50/grades/2026-12-18-cycle-001/48/03.jpg",
+    "04": "audit/strict_top50/grades/2026-12-18-cycle-001/48/04.jpg",
+    "05": "audit/strict_top50/grades/2026-12-18-cycle-001/48/05.jpg",
+    "06": "audit/strict_top50/grades/2026-12-18-cycle-001/48/06.jpg",
+    "07": "audit/strict_top50/grades/2026-12-18-cycle-001/48/07.jpg",
+    "08": "audit/strict_top50/grades/2026-12-18-cycle-001/48/08.jpg",
+    "09": "audit/strict_top50/grades/2026-12-18-cycle-001/48/09.jpg",
+    "10": "audit/strict_top50/grades/2026-12-18-cycle-001/48/10.jpg",
+    "11": "audit/strict_top50/grades/2026-12-18-cycle-001/48/11.jpg",
+    "12": "audit/strict_top50/grades/2026-12-18-cycle-001/48/12.jpg",
+    "13": "audit/strict_top50/grades/2026-12-18-cycle-001/48/13.jpg",
+    "14": "audit/strict_top50/grades/2026-12-18-cycle-001/48/14.jpg",
+    "15": "audit/strict_top50/grades/2026-12-18-cycle-001/48/15.jpg",
+    "16": "audit/strict_top50/grades/2026-12-18-cycle-001/48/16.jpg",
+    "17": "audit/strict_top50/grades/2026-12-18-cycle-001/48/17.jpg",
+    "18": "audit/strict_top50/grades/2026-12-18-cycle-001/48/18.jpg",
+    "19": "audit/strict_top50/grades/2026-12-18-cycle-001/48/19.jpg",
+    "section": "audit/strict_top50/grades/2026-12-18-cycle-001/48/section.jpg"
+  },
+  "limitations": [
+    "The tour and emergency plan support room uses. Exact stair clearances, basement fittings and rear ramp slope remain estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R1",
+        "R2",
+        "R3",
+        "R5"
+      ],
+      "views": [
+        "00",
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "14",
+        "18"
+      ],
+      "severity": "minor",
+      "confidence": "medium",
+      "observation_and_action": "The sash groups, arched entry and chimney in 00–03 and 18 follow R1–R3 and R5. Shingles and foundation still read pale in the neutral world. Compare tones to the siding under matched lighting."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R6",
+        "R7",
+        "R16"
+      ],
+      "views": [
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "15",
+        "16",
+        "17",
+        "19"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "Views 06, 08 and 17 now show the projecting insert and low shelf objects visible in R6 and R7. The black backing remains more uniform than the mottled recess. Confirm the surround finish and compare chair positions against R16. The upper flight in 19 reaches an open doorway."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/native_american_educational_and_cultural_center_nacc.blend",
+    "sha256": "dd0360c4abbf90df714a94e2cb7c4fce7d5197ee84b34e9effece353f2dd1efb",
+    "version": "5.3.1",
+    "collection": "Asset_native_american_educational_and_cultural_center_nacc",
+    "meshes": 455,
+    "bounds": [
+      [
+        -16.38,
+        -6.9476,
+        -2.35
+      ],
+      [
+        11.9,
+        11.685,
+        9.45
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": [],
+    "invalid": [],
+    "views": [
+      [
+        "review_east_tour_match",
+        [
+          17.6,
+          11.3,
+          1.65
+        ],
+        [
+          4.18,
+          1.15,
+          3.28
+        ],
+        31.0
+      ],
+      [
+        "01_fifth_street_match",
+        [
+          0.45,
+          26.2,
+          2.19
+        ],
+        [
+          -0.15,
+          4.9,
+          4.03
+        ],
+        46.0
+      ],
+      [
+        "02_fifth_university_hero",
+        [
+          19.4,
+          24.6,
+          12.3
+        ],
+        [
+          0.1,
+          0.71,
+          3.5
+        ],
+        42.0
+      ],
+      [
+        "03_north_entry_903",
+        [
+          -1.07,
+          10.5,
+          1.47
+        ],
+        [
+          -2.2,
+          5.99,
+          2.21
+        ],
+        35.0
+      ],
+      [
+        "04_west_alley_and_back_porch",
+        [
+          -18.0,
+          5.0,
+          7.4
+        ],
+        [
+          -3.66,
+          -1.23,
+          2.72
+        ],
+        34.0
+      ],
+      [
+        "05_south_parking_and_ramp",
+        [
+          9.29,
+          -19.16,
+          8.27
+        ],
+        [
+          0.1,
+          -3.31,
+          2.48
+        ],
+        33.0
+      ],
+      [
+        "in review_fireplace_tour_match",
+        [
+          0.44,
+          4.01,
+          2.36
+        ],
+        [
+          0.46,
+          0.95,
+          1.96
+        ],
+        16.0
+      ],
+      [
+        "in 07_welcome_living_room",
+        [
+          -1.33,
+          2.32,
+          2.36
+        ],
+        [
+          1.63,
+          3.68,
+          2.2
+        ],
+        22.0
+      ],
+      [
+        "in 07a_welcome_fireplace",
+        [
+          0.61,
+          3.71,
+          2.2
+        ],
+        [
+          0.61,
+          0.94,
+          1.97
+        ],
+        20.0
+      ],
+      [
+        "in 08_map_room",
+        [
+          5.48,
+          -1.75,
+          2.27
+        ],
+        [
+          6.82,
+          0.6,
+          2.2
+        ],
+        20.0
+      ],
+      [
+        "in kitchen",
+        [
+          -1.39,
+          -1.91,
+          2.18
+        ],
+        [
+          -0.34,
+          -4.08,
+          1.98
+        ],
+        18
+      ],
+      [
+        "in library",
+        [
+          -3.11,
+          1.87,
+          5.04
+        ],
+        [
+          -3.08,
+          3.88,
+          4.64
+        ],
+        16
+      ],
+      [
+        "in 10a_east_conference",
+        [
+          2.17,
+          1.91,
+          5.04
+        ],
+        [
+          3.86,
+          3.99,
+          5.075
+        ],
+        21.0
+      ],
+      [
+        "in lab",
+        [
+          -2.72,
+          -1.87,
+          5.16
+        ],
+        [
+          -2.62,
+          -3.51,
+          4.52
+        ],
+        17
+      ],
+      [
+        "plaque",
+        [
+          5.63,
+          6.8,
+          2.17
+        ],
+        [
+          4.23,
+          4.77,
+          2.3
+        ],
+        37
+      ],
+      [
+        "in fireplace side",
+        [
+          -1.56,
+          1.88,
+          2.23
+        ],
+        [
+          0.92,
+          3.62,
+          1.72
+        ],
+        18
+      ],
+      [
+        "in library cases",
+        [
+          -2.47,
+          3.48,
+          4.96
+        ],
+        [
+          -4.17,
+          2.65,
+          4.67
+        ],
+        17
+      ],
+      [
+        "in detail hearth",
+        [
+          0.36,
+          2.23,
+          1.4
+        ],
+        [
+          0.145,
+          1.14,
+          1.23
+        ],
+        28
+      ],
+      [
+        "roof",
+        [
+          0.5,
+          1,
+          27
+        ],
+        [
+          0,
+          0,
+          3
+        ],
+        32
+      ],
+      [
+        "in detail stairs",
+        [
+          -0.89,
+          -2.44,
+          2.33
+        ],
+        [
+          -0.91,
+          0.97,
+          3.58
+        ],
+        18
+      ]
+    ],
+    "stable": true,
+    "lighting": "Cycles 3 spp denoised, AgX, world RGB .82 .88 1, 1.4m camera fill 550W interior / 60W detail / off exterior"
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The cut retains the building footprint. The inset unit earns one tenth for fixtures. Shelf details are too small to justify a separate finish increase.",
+  "change": "Recessed the flat grate assembly and fitted a compact metal unit with feet, slotted base and pale inset face. Added small mantel pieces between the plants. R7 establishes silhouettes and relative proportions only.",
+  "previous_report": "audit/strict_top50/grades/2026-12-18/48.json",
+  "cycle": 1
+}

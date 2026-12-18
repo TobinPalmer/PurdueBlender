@@ -1,0 +1,25 @@
+{
+  "rank": 48,
+  "name": "Native American Educational and Cultural Center",
+  "asset_sha256": "7bf314e1d359b0796682d29f6ad089c5bcba62ae998e19af9bec685e086bfd4f",
+  "exterior": 9.1,
+  "interior": 9.1,
+  "status": "official",
+  "finding": "Compared the Fifth Street view to the archived photographs and the entrance plaque to the 2020 tour at 00:18. Added the warm metal edging and the path from the stairs to the sidewalk. The arched opening, sash spacing and projecting east end read well. Mature trees are absent and the roof reads lighter than in the street photo. The 00:19–00:27 living room sequence supports the multicolored throw and dark seating opposite the hearth. At 01:04–01:14 the microwave, library loveseat, bookcases, red lab chairs and pinboard provide room-specific checks. Moved the obstructing shelves, turned the desks and stopped the kitchen cabinets at the bathroom wall. The revised views show accessible shelves and visible workstations. The conference table shape and shelf finishes differ from the film. Tour footage establishes furnishing types more reliably than dimensions. The exact library arrangement, rear openings and basement finishes remain uncertain.",
+  "previous": "[9.12/10 ext · 9.1/10 int (solo)](audit/grade9/48.md) · [Earlier review](audit/native_american_educational_and_cultural_center_nacc/second_pass/review_r05/result.json)",
+  "views": [
+    "audit/campus_photo_review/revisions/48/7bf314e1d359/views_1.jpg",
+    "audit/campus_photo_review/revisions/48/7bf314e1d359/views_2.jpg",
+    "audit/campus_photo_review/revisions/48/7bf314e1d359/views_3.jpg",
+    "audit/campus_photo_review/revisions/48/7bf314e1d359/views_4.jpg",
+    "audit/campus_photo_review/revisions/48/7bf314e1d359/views_5.jpg",
+    "audit/campus_photo_review/revisions/48/7bf314e1d359/section.jpg"
+  ],
+  "references": [
+    "research/second_pass/buildings/native_american_educational_and_cultural_center_nacc/sources/purdueforlife_903_north_fifth_exterior.jpg",
+    "research/second_pass/buildings/native_american_educational_and_cultural_center_nacc/sources/google_maps_streetview_903_5th_408x240.jpg",
+    "research/second_pass/buildings/native_american_educational_and_cultural_center_nacc/sources/indiana_2023_ortho_nacc.jpg",
+    "https://www.youtube.com/watch?v=DDTBffO3YEo"
+  ],
+  "report": "audit/campus_photo_review/revisions/48/7bf314e1d359/README.md"
+}
