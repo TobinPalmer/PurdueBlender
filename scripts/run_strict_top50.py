@@ -190,7 +190,7 @@ def main():
         old = previous.get(row["asset"], {})
         # Sparse checkouts may omit the official evidence directories.
         evidence = old.get("evidence") or source_inventory(row["asset"], row["official_cell"])
-        record = {**row, "reviewed_at": str(date.today()), "model_exists": path.is_file(), "asset_sha256": sha256(path) if path.is_file() else None, "official_baseline": row["official_cell"], "evidence": evidence, "status": "not_started", "strict_exterior": None, "strict_interior": None, "strict_combined": None, "gates": {"identity": False, "coverage": False, "evidence_quality": False, "exact_file": False, "discrepancy_log": False, "portability": False}, "limitations": ["No strict result has been recorded."]}
+        record = {**row, "reviewed_at": str(date.today()), "model_exists": path.is_file(), "asset_sha256": sha256(path) if path.is_file() else None, "official_baseline": old.get("official_baseline", row["official_cell"]), "evidence": evidence, "status": "not_started", "strict_exterior": None, "strict_interior": None, "strict_combined": None, "gates": {"identity": False, "coverage": False, "evidence_quality": False, "exact_file": False, "discrepancy_log": False, "portability": False}, "limitations": ["No strict result has been recorded."]}
         if row["asset"] in assignments:
             record.update(grader=assignments[row["asset"]], status="queued", reviewed_at=None,
                           grade_basis="pending_independent_review",

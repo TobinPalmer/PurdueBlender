@@ -1,0 +1,444 @@
+{
+  "rank": 2,
+  "asset": "modular/buildings/mechanical_engineering.blend",
+  "asset_sha256": "3f06b0cc311ad3f99cc9f41f9a0e53aff8c1f84c6b339c61ee75c9d8c4f17909",
+  "identity": "ME · Mechanical Engineering Building · 585 Purdue Mall",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D109&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.7,
+  "interior": 8.1,
+  "combined": 8.4,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.7,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R2"
+        ],
+        "views": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "section"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R2"
+        ],
+        "views": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "section"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R2"
+        ],
+        "views": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "section"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R2"
+        ],
+        "views": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "section"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R2"
+        ],
+        "views": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "section"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.4,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R3",
+          "R12"
+        ],
+        "views": [
+          "00",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "section"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R3",
+          "R12"
+        ],
+        "views": [
+          "00",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "section"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.6,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R3",
+          "R12"
+        ],
+        "views": [
+          "00",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "section"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R3",
+          "R12"
+        ],
+        "views": [
+          "00",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "section"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R3",
+          "R12"
+        ],
+        "views": [
+          "00",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "section"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R2": "audit/mechanical_engineering/second_pass/sources/commons/commons_me_postcard_77514.jpg",
+    "R3": "audit/mechanical_engineering/second_pass/sources/commons/commons_purdue_me_toys.jpg",
+    "R12": "https://engineering.purdue.edu/ME/News/2025/purdues-mechanical-engineering-building-represents-more-than-a-century-of-history/gatewood-atrium.jpg"
+  },
+  "publishers": "Wikimedia Commons and Purdue Engineering",
+  "views": {
+    "00": "audit/strict_top50/grades/2026-12-18-cycle-001/02/00.jpg",
+    "01": "audit/strict_top50/grades/2026-12-18-cycle-001/02/01.jpg",
+    "02": "audit/strict_top50/grades/2026-12-18-cycle-001/02/02.jpg",
+    "03": "audit/strict_top50/grades/2026-12-18-cycle-001/02/03.jpg",
+    "04": "audit/strict_top50/grades/2026-12-18-cycle-001/02/04.jpg",
+    "05": "audit/strict_top50/grades/2026-12-18-cycle-001/02/05.jpg",
+    "06": "audit/strict_top50/grades/2026-12-18-cycle-001/02/06.jpg",
+    "07": "audit/strict_top50/grades/2026-12-18-cycle-001/02/07.jpg",
+    "08": "audit/strict_top50/grades/2026-12-18-cycle-001/02/08.jpg",
+    "09": "audit/strict_top50/grades/2026-12-18-cycle-001/02/09.jpg",
+    "10": "audit/strict_top50/grades/2026-12-18-cycle-001/02/10.jpg",
+    "section": "audit/strict_top50/grades/2026-12-18-cycle-001/02/section.jpg"
+  },
+  "limitations": [
+    "Historic frontage only for trim. The service roof and lecture room seating are estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R2"
+      ],
+      "views": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "severity": "moderate",
+      "confidence": "low",
+      "observation_and_action": "Opposing obliques and the portal preserve the arched surround, narrow mullions and brick bays. R2 is historical. The shallow cornice and simplified service plant still need current photographs before further work."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R3",
+        "R12"
+      ],
+      "views": [
+        "00",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "The five rows, miniature vehicles, clock faces and stacked objects in 00 and 10 better match the variety in R3. The glass still reflects a bright patch and the collection lacks the original variation in height and the full wood surround. Verify cabinet spacing and light positions against a contemporary gallery panorama. R12 supports the atrium column and open gallery, but office partitions and classroom seating remain unconfirmed."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/mechanical_engineering.blend",
+    "sha256": "3f06b0cc311ad3f99cc9f41f9a0e53aff8c1f84c6b339c61ee75c9d8c4f17909",
+    "version": "5.3.1",
+    "collection": "Asset_mechanical_engineering",
+    "meshes": 915,
+    "bounds": [
+      [
+        -55.1759,
+        -33.8952,
+        0.0
+      ],
+      [
+        62.785,
+        58.6004,
+        23.3
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": [],
+    "invalid": [],
+    "views": [
+      [
+        "in detail",
+        [
+          -12.185,
+          -4.611,
+          1.48
+        ],
+        [
+          -11.013,
+          -3.65,
+          1.46
+        ],
+        20
+      ],
+      [
+        "approach",
+        [
+          102.55,
+          -130.75,
+          23
+        ],
+        [
+          4.0,
+          11.0,
+          9.66
+        ],
+        31
+      ],
+      [
+        "reverse",
+        [
+          -106.69999999999999,
+          133.85000000000002,
+          32.199999999999996
+        ],
+        [
+          4.0,
+          11.0,
+          9.66
+        ],
+        32
+      ],
+      [
+        "Gatewood arch",
+        [
+          -63,
+          12,
+          3
+        ],
+        [
+          -49.39,
+          -3.26,
+          5
+        ],
+        29
+      ],
+      [
+        "rv_roof_1929_close",
+        [
+          -7.293814659118652,
+          28.841846466064453,
+          48.0
+        ],
+        [
+          21.08234405517578,
+          6.846540451049805,
+          14.0
+        ],
+        30
+      ],
+      [
+        "in rv_int_atrium",
+        [
+          -26.25857925415039,
+          -4.808379173278809,
+          1.7000000476837158
+        ],
+        [
+          -5.4768218994140625,
+          -9.495452880859375,
+          8.0
+        ],
+        18
+      ],
+      [
+        "in rv_int_classroom",
+        [
+          -2.068915367126465,
+          9.8497314453125,
+          3.4000000953674316
+        ],
+        [
+          2.8007335662841797,
+          -5.554374694824219,
+          2.0
+        ],
+        18
+      ],
+      [
+        "in rv_atrium_f2_matched",
+        [
+          -30.62621307373047,
+          -6.57861328125,
+          9.5
+        ],
+        [
+          -5.4768218994140625,
+          -9.495452880859375,
+          9.0
+        ],
+        20
+      ],
+      [
+        "in rv_stair_landing_matched",
+        [
+          15.110864639282227,
+          41.260799407958984,
+          5.099999904632568
+        ],
+        [
+          8.104268074035645,
+          47.28388977050781,
+          5.0
+        ],
+        22
+      ],
+      [
+        "in rv_atrium_storefront",
+        [
+          -11.049026489257812,
+          -9.796324729919434,
+          2.0999999046325684
+        ],
+        [
+          -12.486151695251465,
+          -0.6298274993896484,
+          3.799999952316284
+        ],
+        18
+      ],
+      [
+        "in display",
+        [
+          -14.27,
+          -5.7,
+          1.65
+        ],
+        [
+          -11,
+          -3.65,
+          1.43
+        ],
+        24
+      ]
+    ],
+    "stable": true,
+    "lighting": "Cycles 3 spp denoised, AgX, world RGB .82 .88 1, 1.4m camera fill 550W interior / 60W detail / off exterior"
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The diagonal connector and bar remain visible in the plan. The classroom, landing and upper gallery are unchanged. Distinctive spaces gain 0.1 for the populated five-level display and equipment gains 0.2 for the different mechanisms. Other criteria retain the previous deductions.",
+  "change": "Replaced 24 repeated mechanisms and 12 oversize metal shelves with five supported rows per cabinet. The three cases now hold 45 miniature exhibits on the existing glass and wooden bases. No exterior geometry was changed.",
+  "previous_report": "audit/strict_top50/grades/2026-12-18/02.json",
+  "cycle": 1
+}

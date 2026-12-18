@@ -881,21 +881,78 @@ elif rank == "10":
             box(x+off,y,17.49,.035,.038,.78,"steel")
         box(x,y,17.857,3.36,.09,.07,"steel")
 elif rank == "2":
-    # Gatewood exhibition cabinets follow the diagonal atrium wall.
-    for cx,cy in ((-13.707,-.363),(-11.013,-3.65),(-8.47,-6.751)):
-        frame(cx,cy,39.35)
-        for level in range(4):
-            z=.565+level*.432
-            box(0,0,z,.625,.92,.021,"steel")
-            for j in range(2):
-                y=-.214+.428*j
-                box(0,y,z+.032,.33,.324,.048,"walnut",radius=.012)
-                box(0,y,z+.117,.164,.116,.135,"steel",radius=.022)
-                for k in range(12):
-                    a=k*math.tau/12
-                    box(-.092,y+.093*math.cos(a),z+.197+.093*math.sin(a),
-                        .036,.043,.046,("gold","rust","teal","navy")[level])
-                box(-.22,y,z+.068,.03,.191,.094,"cream")
+    # Gatewood display cases. The original glass shelf tops are the support
+    # planes. Keep the contents inside the corner posts and off the glass doors.
+    palette.update(carbon="20242a", cherry="bd3020", lemon="ffcc32",
+                   enamel="1d735b", azure="2768ac", copper="b66530")
+
+    def wheel(x, y, z, r, depth, color, axis="Y"):
+        transform = pose @ Matrix.Translation((x, y, z))
+        if axis != "Z":
+            transform @= Matrix.Rotation(math.pi / 2, 4, axis)
+        verts = bmesh.ops.create_cone(bm, cap_ends=True, segments=24,
+            radius1=r, radius2=r, depth=depth, matrix=transform)["verts"]
+        slot = finish_slot(color)
+        for vert in verts:
+            for face in vert.link_faces:
+                face.material_index = slot
+
+    def exhibit(kind, y, z, paint):
+        def block(x, dy, dz, w, d, h, mat):
+            box(x, y+dy, z+dz, w, d, h, mat)
+        if kind in (0, 1):  # delivery truck and open construction tractor
+            for dy in (-.085, .085):
+                for x in (-.078, .078):
+                    wheel(x, y+dy, z+.041, .041, .032, "carbon")
+                    wheel(x*1.24, y+dy, z+.041, .021, .006, "steel")
+            block(0, 0, .073, .124, .256, .032, paint)
+            block(0, .067, .12, .12, .093, .062, paint)
+            block(0, .067, .174, .113, .088, .046, "navy")
+            block(0, .067, .204, .133, .105, .014, paint)
+            block(0, -.055, .111, .12, .137, .044, "walnut" if kind else paint)
+            if kind:
+                wheel(0, y-.08, z+.174, .012, .082, "carbon", "Z")
+            else:
+                block(0, -.055, .166, .128, .145, .066, "cream")
+        elif kind == 2:  # mantel clock with brass bezel
+            block(0, 0, .021, .14, .252, .042, "walnut")
+            block(0, 0, .135, .119, .207, .186, paint)
+            for x, radius, mat in [(-.065, .09, "gold"), (-.074, .079, "paper")]:
+                wheel(x, y, z+.134, radius, .01, mat)
+            for i in range(12):
+                a = math.tau*i/12
+                block(-.081, .066*math.sin(a), .134+.066*math.cos(a), .004, .006, .009, "coal")
+            block(-.081, .021, .134, .004, .048, .006, "coal")
+            block(-.081, 0, .159, .004, .006, .055, "coal")
+        elif kind == 3:  # steam plant, flywheel and connecting shaft
+            block(0, 0, .014, .205, .254, .028, "walnut")
+            wheel(.026, y+.064, z+.118, .049, .18, paint, "Z")
+            wheel(.026, y+.064, z+.217, .052, .018, "copper", "Z")
+            block(.002, -.047, .078, .041, .045, .10, "steel")
+            wheel(-.053, y-.047, z+.13, .012, .147, "steel")
+            wheel(-.106, y-.047, z+.13, .077, .023, "gold")
+            for i in range(6):
+                a = i*math.tau/6
+                wheel(-.119, y-.047+.049*math.sin(a), z+.13+.049*math.cos(a), .017, .003, "carbon")
+        elif kind == 4:  # radio with tuning dials and grille
+            block(0, 0, .091, .137, .242, .182, paint)
+            block(-.072, 0, .14, .008, .201, .039, "cream")
+            for i in range(7):
+                block(-.072, -.09+i*.018, .068, .008, .009, .073, "carbon")
+            for dy in (.053, .09):
+                wheel(-.08, y+dy, z+.073, .017, .023, "gold")
+        else:  # stacking rings
+            wheel(0, y, z+.012, .108, .024, "walnut", "Z")
+            for i, mat in enumerate(("azure","enamel","lemon","cherry",paint)):
+                wheel(0, y, z+.042+.036*i, .096-.014*i, .036, mat, "Z")
+
+    for bay, (cx, cy) in enumerate(((-13.707,-.363),(-11.013,-3.65),(-8.47,-6.751))):
+        frame(cx, cy, 39.35)
+        for level, z in enumerate((.55, .894, 1.304, 1.714, 2.124)):
+            for j, y in enumerate((-.302, 0, .302)):
+                kind = (bay*3 + level*5 + j*2) % 6
+                paint = ("lemon","azure","cherry","enamel","copper")[(bay+level+2*j)%5]
+                exhibit(kind, y, z, paint)
     frame(-49.394,-3.26,39.35)
     for x in (-1.41,1.41):
         for z in (1.15,1.47,4.92):

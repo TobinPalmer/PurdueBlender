@@ -1,58 +1,99 @@
 # 2 · Mechanical Engineering
 
-**8.7 exterior · 7.8 interior · 8.3 combined**
+**8.7 exterior · 8.1 interior · 8.4 combined**
 
-Codex · Tobin Mac · 2026-12-18 · [Structured review](../../../audit/strict_top50/grades/2026-12-18/02.json)
+Cycle 1 · Codex · Tobin Mac · 2026-12-18 · [Evidence and scoring](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02.json) · [Prior review](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/prior.md)
 
-[Purdue GIS](https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D109&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json) · ME · Mechanical Engineering Building · 585 Purdue Mall
+[ME · Mechanical Engineering Building · 585 Purdue Mall](https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D109&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json)
 
-[Saved model](../../../modular/buildings/mechanical_engineering.blend) · SHA-256 `d6188e71b0992277bcc1291b4810f93c625bb46819946b5f61d48197bacea598`
+[Model](../../../modular/buildings/mechanical_engineering.blend) · SHA-256 `3f06b0cc311ad3f99cc9f41f9a0e53aff8c1f84c6b339c61ee75c9d8c4f17909`
 
-## Exterior · 8.7/10
+## Revision
 
-The recessed pale arch and vertical brick piers read well. The upper brick band is much plainer than the postcard cornice. Check the surviving trim against a current close view before changing it.
+Replaced 24 repeated mechanisms and 12 oversize metal shelves with five supported rows per cabinet. The three cases now hold 45 miniature exhibits on the existing glass and wooden bases. No exterior geometry was changed.
 
-Compare R2 with V1. Severity moderate. Confidence low.
+## Exterior
 
-## Interior · 7.8/10
+Opposing obliques and the portal preserve the arched surround, narrow mullions and brick bays. R2 is historical. The shallow cornice and simplified service plant still need current photographs before further work.
 
-The overlooking gallery and tall round column locate the atrium, but the display cases contain sparse repeated mechanisms compared with the densely varied toy collection. Vary artifact size and shelf density.
+## Interior
 
-Compare R3, R12 with V2, V3. Severity moderate. Confidence high.
+The five rows, miniature vehicles, clock faces and stacked objects in 00 and 10 better match the variety in R3. The glass still reflects a bright patch and the collection lacks the original variation in height and the full wood surround. Verify cabinet spacing and light positions against a contemporary gallery panorama. R12 supports the atrium column and open gallery, but office partitions and classroom seating remain unconfirmed.
 
-## Criterion estimates
+## Scoring
 
 Exterior | Points | Interior | Points
 ---|---:|---|---:
 Openings and glazing | 2.7/3.0 | Layout and circulation | 2.4/3.0
-Entrances and architecture | 2.2/2.5 | Distinctive spaces | 2.1/2.5
-Proportions and roof | 1.8/2.0 | Furniture and equipment | 1.4/2.0
+Entrances and architecture | 2.2/2.5 | Distinctive spaces | 2.2/2.5
+Proportions and roof | 1.8/2.0 | Furniture and equipment | 1.6/2.0
 Materials and depth | 1.2/1.5 | Finishes and lighting | 1.1/1.5
 Elevation consistency | 0.8/1.0 | Floor consistency | 0.8/1.0
 
-Each column uses the source and model views cited above. Layout, unseen surfaces and consistency across floors are estimates. The combined mean is rounded half up. Both sides must reach 9.0.
-
-## Coverage and limitations
-
-The diagonal junction connects a dense perimeter block to a much wider hall. The vertical cut shows the atrium void and stepped roof.
+The diagonal connector and bar remain visible in the plan. The classroom, landing and upper gallery are unchanged. Distinctive spaces gain 0.1 for the populated five-level display and equipment gains 0.2 for the different mechanisms. Other criteria retain the previous deductions.
 
 Historic frontage only for trim. The service roof and lecture room seating are estimates.
 
-![Two plan cuts and two vertical sections](../../../audit/strict_top50/grades/2026-12-18/02.png)
+## Inspection
 
-## File checks
+Blender 5.3.1 · 915 exported meshes · bounds [[-55.1759, -33.8952, 0.0], [62.785, 58.6004, 23.3]] m. The isolated file retained its hash and no mesh required repairs. Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.
 
-Blender 5.3.1 · 956 mesh objects · bounds in meters [-55.1759, -33.8952, -1.9] to [62.785, 58.6004, 23.3]. Hash matched before and after inspection. Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.
+Cycles 3 spp denoised, AgX, world RGB .82 .88 1, 1.4m camera fill 550W interior / 60W detail / off exterior
 
 ## Evidence
 
-Wikimedia Commons and Purdue Engineering. Accessed 2026-12-18. Repository paths identify archived copies.
+Wikimedia Commons and Purdue Engineering. Rechecked 2026-12-18.
 
 - [R2 · commons_me_postcard_77514.jpg](../../../audit/mechanical_engineering/second_pass/sources/commons/commons_me_postcard_77514.jpg)
 - [R3 · commons_purdue_me_toys.jpg](../../../audit/mechanical_engineering/second_pass/sources/commons/commons_purdue_me_toys.jpg)
 - [R12 · gatewood-atrium.jpg](https://engineering.purdue.edu/ME/News/2025/purdues-mechanical-engineering-building-represents-more-than-a-century-of-history/gatewood-atrium.jpg)
-- [V1 · views_1.jpg](../../../audit/campus_photo_review/revisions/2/d6188e71b099/views_1.jpg)
-- [V2 · views_2.jpg](../../../audit/campus_photo_review/revisions/2/d6188e71b099/views_2.jpg)
-- [V3 · views_3.jpg](../../../audit/campus_photo_review/revisions/2/d6188e71b099/views_3.jpg)
-- [V4 · section.jpg](../../../audit/campus_photo_review/revisions/2/d6188e71b099/section.jpg)
-- [S · 02.png](../../../audit/strict_top50/grades/2026-12-18/02.png)
+
+## New views
+
+00 · in detail
+
+![in detail](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/00.jpg)
+
+01 · approach
+
+![approach](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/01.jpg)
+
+02 · reverse
+
+![reverse](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/02.jpg)
+
+03 · Gatewood arch
+
+![Gatewood arch](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/03.jpg)
+
+04 · rv_roof_1929_close
+
+![rv_roof_1929_close](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/04.jpg)
+
+05 · in rv_int_atrium
+
+![in rv_int_atrium](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/05.jpg)
+
+06 · in rv_int_classroom
+
+![in rv_int_classroom](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/06.jpg)
+
+07 · in rv_atrium_f2_matched
+
+![in rv_atrium_f2_matched](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/07.jpg)
+
+08 · in rv_stair_landing_matched
+
+![in rv_stair_landing_matched](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/08.jpg)
+
+09 · in rv_atrium_storefront
+
+![in rv_atrium_storefront](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/09.jpg)
+
+10 · in display
+
+![in display](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/10.jpg)
+
+section · Plan and elevations
+
+![Plan and elevations](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/section.jpg)

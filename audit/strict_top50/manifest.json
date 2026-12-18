@@ -51,12 +51,12 @@
       "name": "Mechanical Engineering",
       "owner": "Rossen",
       "asset": "modular/buildings/mechanical_engineering.blend",
-      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/2/d6188e71b099/README.md) · official",
-      "strict_cell": "[8.3/10](audit/strict_top50/reviews/rank-02-mechanical-engineering.md)",
-      "game_cell": "Partial · 1195 tested",
+      "official_cell": "[8.7/10 ext · 8.1/10 int](audit/strict_top50/reviews/rank-02-mechanical-engineering.md) · official",
+      "strict_cell": "[8.4/10](audit/strict_top50/reviews/rank-02-mechanical-engineering.md)",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "d6188e71b0992277bcc1291b4810f93c625bb46819946b5f61d48197bacea598",
+      "asset_sha256": "3f06b0cc311ad3f99cc9f41f9a0e53aff8c1f84c6b339c61ee75c9d8c4f17909",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/2/d6188e71b099/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/2/d6188e71b099/README.md",
@@ -75,8 +75,8 @@
       },
       "status": "completed",
       "strict_exterior": 8.7,
-      "strict_interior": 7.8,
-      "strict_combined": 8.3,
+      "strict_interior": 8.1,
+      "strict_combined": 8.4,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -90,7 +90,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/02.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/02.json",
       "review_packet": "audit/strict_top50/reviews/rank-02-mechanical-engineering.md"
     },
     {
