@@ -485,9 +485,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/electrical_engineering.blend",
       "official_cell": "[9.4/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/7/221a4315b179/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.2/10](audit/strict_top50/reviews/rank-07-electrical-engineering.md)",
       "game_cell": "Partial · 628 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "221a4315b179f82abe7cd500e284714f9b6a49d4ad21fd5b6301ac2531b0b9af",
       "official_baseline": "[9.4/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/7/221a4315b179/README.md) · official",
@@ -504,24 +504,26 @@
           "audit/campus_photo_review/revisions/7/221a4315b179/views_3.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.6,
+      "strict_interior": 7.7,
+      "strict_combined": 8.2,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "The 2017 service photograph cannot establish current loading equipment.",
+        "No matched stair, complete floor plan or roof inspection photograph. Unseen routes and roof fittings remain estimates."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-07-electrical-engineering.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-07-electrical-engineering.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/07.json"
     },
     {
       "rank": 8,
@@ -574,9 +576,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/stanley_coulter_hall.blend",
       "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/9/ad6c53efe074/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.1/10](audit/strict_top50/reviews/rank-09-stanley-coulter-hall.md)",
       "game_cell": "Partial · 472 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "ad6c53efe074f17c8c40eb7eccafc5ac04f767a717a2c22cf49788e78a269d30",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/9/ad6c53efe074/README.md) · official",
@@ -596,24 +598,26 @@
           "audit/campus_photo_review/revisions/9/ad6c53efe074/views_3.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.6,
+      "strict_interior": 7.5,
+      "strict_combined": 8.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "The west wall and inner court lack close photographic coverage.",
+        "Plans establish room boundaries and doors. The lecture seating, lab workstation count, bookcases and color scheme remain estimates."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-09-stanley-coulter-hall.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-09-stanley-coulter-hall.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/09.json"
     },
     {
       "rank": 10,
@@ -708,9 +712,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/materials_science_and_electrical_engineering_msee.blend",
       "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/12/b012/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.0/10](audit/strict_top50/reviews/rank-12-materials-science-and-electrical-engineering.md)",
       "game_cell": "Partial · 479 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "a51e1693b37293c881e8642f94d4f4412832a718cb1f0b953923cb5f6dc694c7",
       "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/12/b012/README.md) · official",
@@ -743,24 +747,26 @@
           "audit/campus_photo_review/revisions/12/b012/section.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.3,
+      "strict_interior": 7.6,
+      "strict_combined": 8.0,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "The portal dominates both exterior references. Rear service openings and rooftop equipment lack direct support.",
+        "The reconstructed basement covers a route to B012. Tunnel connections and the rest of the level remain unresolved. The seating chart cannot establish upholstery."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-12-materials-science-and-electrical-engineering.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-12-materials-science-and-electrical-engineering.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/12.json"
     },
     {
       "rank": 13,
@@ -814,9 +820,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend",
       "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/14/155f34b32cd2/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.3/10](audit/strict_top50/reviews/rank-14-forney-hall-of-chemical-engineering.md)",
       "game_cell": "Partial · 449 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "155f34b32cd2380176ae682bd7dd805f67fad04ad25d136f42ca2468fab288d0",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/14/155f34b32cd2/README.md) · official",
@@ -833,24 +839,26 @@
           "audit/campus_photo_review/revisions/14/155f34b32cd2/views_3.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.7,
+      "strict_interior": 7.9,
+      "strict_combined": 8.3,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "The 2005 northeast photograph may predate changes to the addition.",
+        "Auditorium photographs support desk tiers more strongly than current seating hardware. The exact lab equipment inventory is unknown."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-14-forney-hall-of-chemical-engineering.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-14-forney-hall-of-chemical-engineering.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/14.json"
     },
     {
       "rank": 15,
@@ -903,9 +911,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/stewart_center.blend",
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/16/8d4f3b87f730/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.1/10](audit/strict_top50/reviews/rank-16-stewart-center.md)",
       "game_cell": "Partial · 1551 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "8d4f3b87f73046d0cf8eb634748f52b9360818809178f1dfb73f75708d6c1c81",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/16/8d4f3b87f730/README.md) · official",
@@ -920,24 +928,26 @@
           "audit/campus_photo_review/revisions/16/8d4f3b87f730/views.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.4,
+      "strict_interior": 7.8,
+      "strict_combined": 8.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "The archival photograph cannot verify modern doors. Current west service details and the roof remain weakly documented.",
+        "The stair and admissions desk lack matched close views. Their absence from the review angle does not establish missing geometry."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-16-stewart-center.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-16-stewart-center.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/16.json"
     },
     {
       "rank": 17,
@@ -992,9 +1002,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/neil_armstrong_hall.blend",
       "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/18/0981b3ac7934/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.4/10](audit/strict_top50/reviews/rank-18-neil-armstrong-hall.md)",
       "game_cell": "Partial · 1210 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "0981b3ac7934697b5b3d4178512548b1f68b35e5f93def3ce3e2d88475d5974f",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/18/0981b3ac7934/README.md) · official",
@@ -1011,24 +1021,26 @@
           "audit/campus_photo_review/revisions/18/0981b3ac7934/views.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.8,
+      "strict_interior": 7.9,
+      "strict_combined": 8.4,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "End photographs give stronger evidence than the back elevation and roof equipment.",
+        "The capsule is visible from below. Lecture seating, upper lab contents and bridge detailing are less constrained."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-18-neil-armstrong-hall.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-18-neil-armstrong-hall.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/18.json"
     },
     {
       "rank": 19,
@@ -2919,9 +2931,9 @@
   ],
   "summary": {
     "total": 49,
-    "completed": 28,
-    "queued": 21,
-    "not_started": 21,
+    "completed": 34,
+    "queued": 15,
+    "not_started": 15,
     "excluded_agricultural": 1
   }
 }

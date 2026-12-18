@@ -1,0 +1,301 @@
+{
+  "rank": 12,
+  "asset": "modular/buildings/materials_science_and_electrical_engineering_msee.blend",
+  "asset_sha256": "a51e1693b37293c881e8642f94d4f4412832a718cb1f0b953923cb5f6dc694c7",
+  "identity": "MSEE · Materials and Electrical Engineering · 501 Northwestern Avenue · FID 646",
+  "identity_source": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+  "phase": "Post-2019 study spaces and December 2026 B012 model.",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin",
+  "status": "completed",
+  "exterior": 8.3,
+  "interior": 7.6,
+  "combined": 8.0,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.6,
+        "maximum": 3,
+        "basis": "Upper rows of small square openings and tall dark sidelights are present. The fanlight spokes contrast more strongly than in B.",
+        "sources": [
+          "A",
+          "B"
+        ],
+        "views": [
+          "2",
+          "15"
+        ]
+      },
+      "Entry and character": {
+        "score": 2.0,
+        "maximum": 2.5,
+        "basis": "The radial glazing and central doors are legible. The review ground meets the doors without the stepped approach visible in B.",
+        "sources": [
+          "A",
+          "B"
+        ],
+        "views": [
+          "2",
+          "15"
+        ]
+      },
+      "Massing and roof": {
+        "score": 1.8,
+        "maximum": 2,
+        "basis": "The long brick bar and low hipped roof agree. End details are less constrained.",
+        "sources": [
+          "A",
+          "B",
+          "G"
+        ],
+        "views": [
+          "1",
+          "2",
+          "16"
+        ]
+      },
+      "Materials and relief": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "Pale bands and warm brick read well. Door framing and the upper soffit appear flatter than in the sunlit front view.",
+        "sources": [
+          "A",
+          "B"
+        ],
+        "views": [
+          "2",
+          "15"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.7,
+        "maximum": 1,
+        "basis": "Both long faces are modeled. The two photographs establish the same approach, leaving the opposite side uncertain.",
+        "sources": [
+          "A",
+          "B"
+        ],
+        "views": [
+          "1",
+          "2",
+          "16"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.1,
+        "maximum": 3,
+        "basis": "Central stair and landing are credible. The blank lower passage and incomplete basement leave major route uncertainty.",
+        "sources": [
+          "C",
+          "D"
+        ],
+        "views": [
+          "3",
+          "8",
+          "10",
+          "14",
+          "16"
+        ]
+      },
+      "Distinctive rooms": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "The auditorium banks narrow at the ends and the studio has its named burgundy wall. Outer wing rooms remain generic.",
+        "sources": [
+          "C",
+          "D",
+          "E"
+        ],
+        "views": [
+          "5",
+          "6",
+          "11",
+          "12"
+        ]
+      },
+      "Equipment and furnishings": {
+        "score": 1.6,
+        "maximum": 2,
+        "basis": "Two blocks, central aisle and tablet variation follow the chart. The sparse bench equipment and simplified AV cabinet are estimates.",
+        "sources": [
+          "C",
+          "F"
+        ],
+        "views": [
+          "5",
+          "7",
+          "9",
+          "13"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.0,
+        "maximum": 1.5,
+        "basis": "The studio lettering sits in deep shadow compared with E. Little finish variation distinguishes the basement from the lab.",
+        "sources": [
+          "E",
+          "F"
+        ],
+        "views": [
+          "9",
+          "10",
+          "12"
+        ]
+      },
+      "Walkthrough consistency": {
+        "score": 0.7,
+        "maximum": 1,
+        "basis": "The descent leads through vending to the teaching room. No plan verifies corridor turns or continuation beyond it.",
+        "sources": [
+          "C",
+          "D"
+        ],
+        "views": [
+          "3",
+          "4",
+          "8",
+          "10",
+          "14"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "A": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/ECN_MSEE_exterior.jpg",
+    "B": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/MSEE_jainrajat11_2007.jpg",
+    "C": "https://www.purdue.edu/registrar/wp-content/uploads/2026/07/MSEE-B012-seating-chart.png",
+    "D": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/20260410_101359.jpg",
+    "E": "https://engineering.purdue.edu/ECE/News/2019/msee-building-opens-two-new-spaces-for-students/rice.jpg",
+    "F": "https://www.math.purdue.edu/academic/files/courses/2015spring/MA16010/16010E2Loc.pdf#page=7",
+    "G": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json"
+  },
+  "publishers": {
+    "A, B": "Purdue ECN and Jainrajat11 via Wikimedia Commons, 2007 for B. See source_index.json.",
+    "C, D, E, F": "Purdue Registrar, Emergency Preparedness, ECE and Mathematics. Accessed 2026-12-18. Only the visible Rice sign and upper wall were used from the partial E download.",
+    "G": "Purdue GIS snapshot. Repository sources checked 2026-12-18."
+  },
+  "views": {
+    "1": "audit/campus_photo_review/revisions/12/b012/e_NE.jpg",
+    "2": "audit/campus_photo_review/revisions/12/b012/e_SW.jpg",
+    "3": "audit/campus_photo_review/revisions/12/b012/in_ascending.jpg",
+    "4": "audit/campus_photo_review/revisions/12/b012/in_doorway.jpg",
+    "5": "audit/campus_photo_review/revisions/12/b012/in_front.jpg",
+    "6": "audit/campus_photo_review/revisions/12/b012/in_i_atrium_gallery.jpg",
+    "7": "audit/campus_photo_review/revisions/12/b012/in_lab.jpg",
+    "8": "audit/campus_photo_review/revisions/12/b012/in_landing.jpg",
+    "9": "audit/campus_photo_review/revisions/12/b012/in_lectern.jpg",
+    "10": "audit/campus_photo_review/revisions/12/b012/in_passage.jpg",
+    "11": "audit/campus_photo_review/revisions/12/b012/in_rear.jpg",
+    "12": "audit/campus_photo_review/revisions/12/b012/in_studio.jpg",
+    "13": "audit/campus_photo_review/revisions/12/b012/in_tablet.jpg",
+    "14": "audit/campus_photo_review/revisions/12/b012/in_well.jpg",
+    "15": "audit/campus_photo_review/revisions/12/b012/m_M04.jpg",
+    "16": "audit/campus_photo_review/revisions/12/b012/section.jpg"
+  },
+  "limitations": [
+    "The portal dominates both exterior references. Rear service openings and rooftop equipment lack direct support.",
+    "The reconstructed basement covers a route to B012. Tunnel connections and the rest of the level remain unresolved. The seating chart cannot establish upholstery."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "A",
+        "B"
+      ],
+      "views": [
+        "2",
+        "15"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Inspect the portal with the review ground hidden. Compare threshold height and stair width with B before adding geometry or altering grade."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "C",
+        "D"
+      ],
+      "views": [
+        "3",
+        "8",
+        "10",
+        "14",
+        "16"
+      ],
+      "severity": "major",
+      "confidence": "high",
+      "observation_and_action": "Preserve the plan-supported stair. Obtain the basement plan to resolve missing routes and distinguish real turns from the reconstructed passage."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "E",
+        "F"
+      ],
+      "views": [
+        "9",
+        "10",
+        "12"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "The studio name is difficult to read. Match the pool of light above the Rice lettering in E and recheck the wall exposure from view 12."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "C",
+        "F"
+      ],
+      "views": [
+        "5",
+        "7",
+        "9",
+        "13"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Preserve the Registrar seating layout. Verify the lectern controls and teaching lab bench equipment separately before adding generic props."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/materials_science_and_electrical_engineering_msee.blend",
+    "sha256": "a51e1693b37293c881e8642f94d4f4412832a718cb1f0b953923cb5f6dc694c7",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 784,
+    "bounds": [
+      [
+        -38.27,
+        -41.2468,
+        -6.39
+      ],
+      [
+        38.2709,
+        41.2484,
+        19.68
+      ]
+    ],
+    "libraries": [],
+    "external": [],
+    "collections": [
+      "Asset_materials_science_and_electrical_engineering_msee"
+    ],
+    "rank": 12,
+    "lfs_match": true
+  },
+  "portability": "No linked libraries or external paths. Blender and LFS digests agree. The perspective and section records match the saved file.",
+  "section_reading": "The cut at 1.86 m shows rooms flanking the central opening. The posted plan marks a descent between the paired columns. It does not constrain the full basement."
+}

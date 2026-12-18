@@ -1,67 +1,64 @@
-# Strict review packet · Rank 16 · Stewart Center
+# Stewart Center · Strict review · Rank 16
 
-**Status:** `queued`
-**Grader:** Tobin
-**Asset:** [`modular/buildings/stewart_center.blend`](../../../modular/buildings/stewart_center.blend)
-**SHA-256 at inventory:** `8d4f3b87f73046d0cf8eb634748f52b9360818809178f1dfb73f75708d6c1c81`
-**Existing official baseline:** [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/16/8d4f3b87f730/README.md) · official
-**Existing report:** `audit/campus_photo_review/revisions/16/8d4f3b87f730/README.md`
-**Strict result:** Pending independent review
-**Grade basis:** `pending_independent_review`
+8.4 ext · 7.8 int · **8.1** combined
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
+Codex · Tobin · 2026-12-18 · [Score record](../grades/2026-12-18/16.json) · [Blender inspection](../tobin/2026-12-18/inspection.json)
 
-## Evidence inventory
+STEW · Stewart Center · 128 Memorial Mall · FID 262
+Current multipurpose center, comparing the historic facade separately from renovated public areas.
 
-- Public URLs indexed: **0**
-- Local evidence files indexed: **2**
+[Saved model](../../../modular/buildings/stewart_center.blend) · SHA-256 `8d4f3b87f73046d0cf8eb634748f52b9360818809178f1dfb73f75708d6c1c81`
 
-### Public sources to verify and expand
+No linked libraries or external paths. Blender and LFS digests agree. The perspective and section records match the saved file.
+The 2.70 m cut places Loeb at the upper left, the library in the center and the long public hall across the lower part of the plan. The diagram shows more subdivisions on the admissions side.
 
-- No public URL was recorded in the existing report. Add attributable sources before scoring.
+## Findings for the next pass
 
-## Required actions
+- **Exterior** · moderate severity · medium confidence · A,B → 1 · Compare the projecting stone surrounds and deep window reveals on the south range against B before adjusting trim depth.
+- **Interior** · moderate severity · high confidence · D,E → 1 · Separate the visual edges of the Loeb cushions and add the dark arms and patterned red upholstery visible in D.
+- **Interior** · moderate severity · low confidence · C,H → 1,2 · Capture the student organizations stair from H and verify its connection to the upper level before revising the landing.
+- **Interior** · moderate severity · medium confidence · C,E,F → 1,2 · Frame the admissions desk from F. Check the striped front and slatted overhead lighting independently from the welcome center.
 
-1. Confirm the Purdue identity, address, construction phase, and GIS footprint against a current public source.
-2. Add dated public photographs for every accessible elevation, corners, entrances, roof, and service side. Mark unavailable views explicitly.
-3. Add official plans, room schedules, or public interior photographs for each floor, stair, bathroom/service zone, and signature room. Do not infer hidden rooms from exterior imagery.
-4. Reopen the exact saved `.blend` with scripts disabled. Record bounds, dependencies, collection name, and a fresh SHA-256.
-5. Render matched exterior obliques and interior walkthrough views. For every mismatch record source URL, model view, severity, confidence, and a corrective modeling task.
-6. Apply only evidence-supported corrections, save the asset, refresh the hash, and repeat the gates before entering scores.
+## Exterior
 
-## Exterior score sheet
+| Criterion | Points | Sources → views | Assessment |
+|---|---:|---|---|
+| Openings and glazing | 2.6/3 | A,B → 1,2 | The long facade has grouped vertical glazing and a smaller upper row. The dark recesses and paired mullions in the drone photo read faintly. |
+| Entry and character | 2.0/2.5 | A,B,D → 1 | The projecting stone bays are legible. The reviewed west doors have plain glazing. The Loeb sign and central poster are not verified from this angle. |
+| Massing and roof | 1.8/2 | A,B,C → 1,2 | The taller stage volume and long pitched roof match the main envelope. The service roof is approximate. |
+| Materials and relief | 1.2/1.5 | A,B → 1 | White bands separate the red brick levels but the relief around the tall paired openings is shallow. |
+| Elevation consistency | 0.8/1 | A,B,C → 1,2 | The long frontage is well supported. The reverse is largely inferred from plan. |
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Openings, rhythm, frames, glazing | 3.0 | — | — |
-| Entrances and defining architecture | 2.5 | — | — |
-| Proportions, wings, setbacks, roof | 2.0 | — | — |
-| Materials, trim, depth | 1.5 | — | — |
-| Consistency across elevations/obliques | 1.0 | — | — |
-| **Exterior total** | **10.0** | **—** | **Do not round until all five awards are justified.** |
+## Interior
 
-## Interior score sheet
+| Criterion | Points | Sources → views | Assessment |
+|---|---:|---|---|
+| Layout and circulation | 2.5/3 | C,H → 1,2 | Auditorium, library and public circulation align broadly. The glass-railed stair and east office divisions are difficult to trace. |
+| Distinctive rooms | 2.0/2.5 | C,E,F → 1,2 | The curved ceiling and rows identify Loeb. The welcome area reads less distinctly than the strongly branded admissions counter in F. |
+| Equipment and furnishings | 1.5/2 | D,E → 1 | Loeb has burgundy seats and curved rows. The close view reads as continuous backs with little of the individual arm and fabric definition in D. |
+| Finishes and lighting | 1.1/1.5 | E,F,H → 1 | The angular floor motif is recognizable. Warm slatted wood, dark rails and contrasting soffits are less apparent in the public hall. |
+| Walkthrough consistency | 0.7/1 | C,H → 1,2 | The section supports the long central route. Connections to the upper student spaces and theater balcony remain uncertain. |
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Spatial layout, levels, circulation | 3.0 | — | — |
-| Distinctive rooms, purpose, features | 2.5 | — | — |
-| Furniture, equipment, fixtures | 2.0 | — | — |
-| Materials, finishes, lighting | 1.5 | — | — |
-| Consistency through walkthrough/floors | 1.0 | — | — |
-| **Interior total** | **10.0** | **—** | **A missing or unjudgeable area remains incomplete.** |
+## Limits
 
-## Gates
+The archival photograph cannot verify modern doors. Current west service details and the roof remain weakly documented.
+The stair and admissions desk lack matched close views. Their absence from the review angle does not establish missing geometry.
 
-- [ ] Identity
-- [ ] Coverage of exterior and interior
-- [ ] Evidence quality for every awarded criterion
-- [ ] Exact-file reopen and stable hash
-- [ ] Discrepancy log with corrective decisions
-- [ ] Portable repository-relative links
+## Evidence and model views
 
-## Correction log
+- [A · ea_1328_facade_1958.jpg](../../../audit/stewart_center/second_pass/sources/ea_1328_facade_1958.jpg)
+- [B · pmu_stewart_1_se_drone.jpg](../../../audit/stewart_center/second_pass/sources/pmu_stewart_1_se_drone.jpg)
+- [C · pmu_plan_first.jpg](../../../audit/stewart_center/second_pass/sources/pmu_plan_first.jpg)
+- [D · conv_loeb_front_seats_2015.jpg](../../../audit/stewart_center/second_pass/sources/conv_loeb_front_seats_2015.jpg)
+- [E · conv_loeb_house.jpg](../../../audit/stewart_center/second_pass/sources/conv_loeb_house.jpg)
+- [F · wa_admissions_desk.jpg](../../../audit/stewart_center/second_pass/sources/wa_admissions_desk.jpg)
+- [H · wa_stair_studorgs.jpg](../../../audit/stewart_center/second_pass/sources/wa_stair_studorgs.jpg)
+- [G · official_purdue_buildings_wgs84_snapshot.json](../../../research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json)
+- [1 · views.jpg](../../../audit/campus_photo_review/revisions/16/8d4f3b87f730/views.jpg)
+- [2 · section.jpg](../../../audit/campus_photo_review/revisions/16/8d4f3b87f730/section.jpg)
 
-| Source / model view | Observed difference | Severity | Action | Result |
-|---|---|---|---|---|
-| — | Begin with the required actions above. | — | — | Open |
+- A · Purdue Archives, 1958.
+- B, C · Purdue Memorial Union drone photograph and first-floor plan.
+- D, E · Purdue Convocations, Loeb entrance and auditorium.
+- F, H · Workshop Architects renovation photographs, see Stewart Center second_pass/reference_index.json for project credits.
+- G · Purdue GIS snapshot. Repository sources checked 2026-12-18.
