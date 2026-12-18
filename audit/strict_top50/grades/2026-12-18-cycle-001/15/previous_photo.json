@@ -1,0 +1,23 @@
+{
+  "rank": 15,
+  "name": "Dudley Hall",
+  "asset_sha256": "055770dc84c600ef16271f233c5fecb25ec327aa054796b18994efece559aea0",
+  "exterior": 9.1,
+  "interior": 9.1,
+  "status": "official",
+  "finding": "The long glass frontage has the repeated projecting verticals and visible floor lines in the campus views. The rear service bays and roof equipment are less distinct. The open yellow stair, timber slats, suspended strips and blue lounge seating match the strongest reference cues. The floor-five casework is less detailed than the lounge. Fresh inspection of the unchanged library. Rear service details and equipment placement have limited photographic coverage.",
+  "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/dudley_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/dudley_hall/)",
+  "views": [
+    "audit/campus_photo_review/revisions/15/055770dc84c6/views_1.jpg",
+    "audit/campus_photo_review/revisions/15/055770dc84c6/views_2.jpg",
+    "audit/campus_photo_review/revisions/15/055770dc84c6/views_3.jpg",
+    "audit/campus_photo_review/revisions/15/055770dc84c6/section.jpg"
+  ],
+  "references": [
+    "audit/dudley_hall/sources/ennead_dudley_lambertus_exterior_0007.jpg",
+    "audit/dudley_hall/second_pass/sources/brickworks_0.jpeg",
+    "audit/dudley_hall/second_pass/sources/bsa_N299.jpg",
+    "audit/dudley_hall/second_pass/sources/bsa_N307.jpg"
+  ],
+  "report": "audit/campus_photo_review/revisions/15/055770dc84c6/README.md"
+}

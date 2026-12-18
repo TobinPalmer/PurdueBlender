@@ -865,12 +865,12 @@
       "name": "Dudley Hall",
       "owner": "Tobin",
       "asset": "modular/buildings/dudley_hall.blend",
-      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/15/055770dc84c6/README.md) · official",
-      "strict_cell": "[8.3/10](audit/strict_top50/reviews/rank-15-dudley-hall.md)",
-      "game_cell": "Partial · 298 tested",
+      "official_cell": "[8.9/10 ext · 8.0/10 int](audit/strict_top50/reviews/rank-15-dudley-hall.md) · official",
+      "strict_cell": "[8.5/10](audit/strict_top50/reviews/rank-15-dudley-hall.md)",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "055770dc84c600ef16271f233c5fecb25ec327aa054796b18994efece559aea0",
+      "asset_sha256": "9169a35fc05194b0036c1c354fdee97108f6a727e29b9fece416d08f86d9bf42",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/15/055770dc84c6/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/15/055770dc84c6/README.md",
@@ -887,8 +887,8 @@
       },
       "status": "completed",
       "strict_exterior": 8.9,
-      "strict_interior": 7.7,
-      "strict_combined": 8.3,
+      "strict_interior": 8.0,
+      "strict_combined": 8.5,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -902,7 +902,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/15.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/15.json",
       "review_packet": "audit/strict_top50/reviews/rank-15-dudley-hall.md"
     },
     {

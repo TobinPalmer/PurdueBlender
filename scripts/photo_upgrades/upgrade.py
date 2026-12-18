@@ -609,6 +609,38 @@ elif rank == "3":
         box(-2.47,-.21,z,.114,.43,.045,"steel",39.35)
         for j in (-1,1):
             box(-2.47-.116*j,-.21+.14*j,z,.12,.026,.084,"coal",39.35)
+elif rank == "15":
+    # Dudley, level 3. BSA N299 shows paired banded white service pipes,
+    # a wire tray and suspended transverse black lighting at the lounge edge.
+    palette.update(dudley_led="fff5e0", pipeband="307c59", basket="694a76", graphite="252932")
+    for j in range(9):
+        x = 188.6 + j*3.12
+        for y,r in ((-29.4,.11),(-29.9,.08),(-27.1,.24)):
+            for offset,w,mat in ((0,.078,"steel"),(.15,.092,"pipeband")):
+                if y == -27.1 and offset:
+                    continue
+                # Thin annular clamp over the existing run, not a solid plug.
+                loops=[]
+                for k in range(24):
+                    a=math.tau*k/24
+                    loops.append([bm.verts.new((x+offset+dx,y+rad*math.cos(a),(11.78 if y==-27.1 else 11.82)+rad*math.sin(a)))
+                                  for dx,rad in ((-w/2,r),(w/2,r),(w/2,r+.011),(-w/2,r+.011))])
+                for a,b in zip(loops,loops[1:]+loops[:1]):
+                    for k in range(4):
+                        bm.faces.new([a[k-1],a[k],b[k],b[k-1]]).material_index=finish_slot(mat)
+            top = (11.78 if y == -27.1 else 11.82) + r + .011
+            box(x,y,(top+12.26)/2,.017,.017,12.26-top,"steel")
+        for y in (-30.58,-27.61):
+            box(x+.68,y,11.875,.012,.012,.77,"graphite")
+        box(x+.68,-29.095,11.435,.088,3.07,.11,"graphite")
+        box(x+.68,-29.095,11.374,.058,2.96,.012,"dudley_led")
+    for y in (-28.4,-28.26,-28.12,-27.98,-27.84,-27.7):
+        box(201.1,y,11.744,26.4,.012,.012,"basket")
+    for j in range(133):
+        box(187.9+.20*j,-28.05,11.733,.011,.714,.010,"steel")
+    strip = mesh.materials[slots['dudley_led']].node_tree.nodes.get('Principled BSDF')
+    strip.inputs['Emission Color'].default_value=(1,.92,.8,1)
+    strip.inputs['Emission Strength'].default_value=3
 elif rank == "13":
     frame()
     # Limestone drip edges and panel reveals at the twin entrance piers.
