@@ -1,21 +1,21 @@
-# University Lutheran Church · Round 1
+# University Lutheran Church · Round 2
 
-**8.5 exterior · 8.1 interior · 8.3 combined** · 2026-12-18 · Codex, Tobin
+**8.5 exterior · 8.3 interior · 8.4 combined** · 2026-12-18 · Codex, Tobin
 
 University Lutheran Church · 460 Northwestern Avenue
 
-[Library](../../../modular/buildings/university_lutheran_church_20903f1.blend) · SHA-256 `bf58d3f3e410d4258ca4aaf9eeec1b587503d4b13812b3a036befa24394b820c`
+[Library](../../../modular/buildings/university_lutheran_church_20903f1.blend) · SHA-256 `d6f60cd1bdc3544bf0ab26150cc9eea7c416bf970d72267a336b808368ccf0df`
 
-[Score record](../grades/2026-12-18-cycle-001/39.json) · [Baseline](../grades/2026-12-18/39.json) · [Inspection](../grades/2026-12-18-cycle-001/39/inspection.json) · [Section settings](../grades/2026-12-18-cycle-001/39/sections.json)
+[Score record](../grades/2026-12-18-cycle-002/39.json) · [Round 1](../grades/2026-12-18-cycle-001/39.json) · [Baseline](../grades/2026-12-18/39.json) · [Inspection](../grades/2026-12-18-cycle-002/39/inspection.json) · [Section settings](../grades/2026-12-18-cycle-002/39/sections.json)
 
-The sanctuary photograph B shows dark shells and thin legs. The new finish is limited to the frames and backrests of 75 chairs. Each leg narrows around its own axis. In the café, the sofa and two chairs in one group now use mustard upholstery above the existing bases, with separate patterned backs and a cream group nearby. Dimensions and colors are estimates. Both comparisons use identical cameras and lighting.
+Photograph D shows continuous upholstered backs and dark organic motifs. Seven pairs of overlapping blocks became seven rounded cushions. Each saved cushion has 254 faces with consistent winding, no open edges and no degenerate faces. Photograph E informed a square relief pattern on the two metal ceiling strips and warmer pendant emission. These finishes and dimensions are visual estimates. Review cameras and external lighting are fixed. The sanctuary materials are unchanged.
 
 Blender 5.3.1 reopened the saved file. Mesh copies validated, bounds and asset collection remained unchanged, and no external paths or linked libraries were found.
 The cut shows an open main floor with repeated small table groups, service rooms and a perimeter stair. It cannot locate every upper worship feature.
 
 ## Comparison
 
-![Earlier and revised sanctuary and café seating](../grades/2026-12-18-cycle-001/39/comparison.jpg)
+![Earlier and revised café backrests and ceiling](../grades/2026-12-18-cycle-002/39/comparison.jpg)
 
 ## Exterior
 
@@ -33,15 +33,15 @@ The cut shows an open main floor with repeated small table groups, service rooms
 |---|---:|---|---|
 | Layout and circulation | 2.3/3 | B,D,E → V,S | The worship aisle and open lounge are legible. The stair destination and the mix of café and meeting rooms are less certain. |
 | Distinctive rooms | 2.2/2.5 | B,C,F,I → V | The relief wall, cross and altar rail match the sanctuary. The stone and cross have little separation in the bright render. |
-| Equipment and furnishings | 1.7/2 | B,D,I → K,L,V,M | Dark backs and thinner legs now read as individual chairs in the sanctuary. The café has a yellow group with patterned backs alongside cream seating. The backs are too angular and the check pattern differs from D. |
-| Finishes and lighting | 1.1/1.5 | C,E,F,K → V | The timber ceiling and reflective café inserts are present. The inset pattern and warm pools of light are understated compared with E. |
+| Equipment and furnishings | 1.8/2 | B,D,I → K,V,M | The seven rounded backrests now show broad irregular loops in place of the tight check. The smaller cream group in D has a finer motif. Seat bases remain angular and the sanctuary chair corners are square. |
+| Finishes and lighting | 1.2/1.5 | C,E,F,K → L,V,M | Inset squares with embossed centers and warmer pendant reflections better resemble E. The relief is more circular than the original and the foreground gets less warm light. |
 | Walkthrough consistency | 0.8/1 | B,D,E → V | The worship and lounge sequences are plausible. The stair view does not show their full connection. |
 
 ## Remaining findings
 
 - Moderate · medium confidence · H,J,L → V · Compare the upper sign span against the left window group in L. Check lettering height before adjusting the recess.
-- Moderate · high confidence · B,D,I → K,L,M · Round the outer corners of the chair backs and compare the splay of the legs in B. Match the large organic backrest motifs in D and verify table spacing.
-- Moderate · high confidence · C,E,F,K → L,V · The café has ceiling inserts but their square texture reads faintly. Compare surface relief, pendant spacing and warm light with E. Preserve the curved sanctuary soffit.
+- Moderate · high confidence · B,D,I → K,V,M · Separate the finer cream seating motif from the large loops on the mustard group in D. Check table spacing, soften seat bases and compare sanctuary back corners with B.
+- Moderate · high confidence · C,E,F,K → L,M,V · Use E to match larger panel seams and the stamped floral motif within each square. Check pendant spacing, drop and wall illumination against the counter view.
 
 ## Evidence and views
 
@@ -65,11 +65,11 @@ The stained glass is interpreted and the street-level coffee layout is uncertain
 
 ### Views
 
-- [V · views.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/39/views.jpg)
-- [S · section.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/39/section.jpg)
-- [K · 13.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/39/13.jpg)
-- [L · 14.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/39/14.jpg)
-- [M · comparison.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/39/comparison.jpg)
+- [V · views.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-002/39/views.jpg)
+- [S · section.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-002/39/section.jpg)
+- [K · 13.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-002/39/13.jpg)
+- [L · 14.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-002/39/14.jpg)
+- [M · comparison.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-002/39/comparison.jpg)
 
 - Esri World Imagery.
 - Cordogan Clark church interiors.
