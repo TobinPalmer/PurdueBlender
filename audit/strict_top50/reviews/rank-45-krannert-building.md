@@ -1,67 +1,58 @@
-# Strict review packet · Rank 45 · Krannert Building
+# Krannert Building · Strict review · Rank 45
 
-**Status:** `queued`
-**Grader:** Tobin
-**Asset:** [`modular/buildings/krannert_building.blend`](../../../modular/buildings/krannert_building.blend)
-**SHA-256 at inventory:** `57539a671a1423b3d47e4e3d880e823987223b52be2785c83ed50ca43b838f54`
-**Existing official baseline:** [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/45/57539a671a14/README.md) · official
-**Existing report:** `audit/campus_photo_review/revisions/45/57539a671a14/README.md`
-**Strict result:** Pending independent review
-**Grade basis:** `pending_independent_review`
+8.3 ext · 8.0 int · **8.2** combined
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
+Codex · Tobin · 2026-12-18 · [Score record](../grades/2026-12-18/45.json) · [Blender inspection](../tobin/2026-12-18/inspection.json)
 
-## Evidence inventory
+Krannert Building · 403 Mitch Daniels Blvd · Purdue GIS 54
+Krannert tower with second-floor management library. Furniture plan used for layout only.
 
-- Public URLs indexed: **1**
-- Local evidence files indexed: **2**
+[Saved model](../../../modular/buildings/krannert_building.blend) · SHA-256 `57539a671a1423b3d47e4e3d880e823987223b52be2785c83ed50ca43b838f54`
 
-### Public sources to verify and expand
+No linked libraries or external paths. Blender and LFS digests agree. The perspective and section records match the saved file.
+The 6.05 m cut shows a serpentine table, circular desk, four round booths and stacks consistent with C. The open seating groups between them are sparse.
 
-- https://cdn.
+## Findings for the next pass
 
-## Required actions
+- **Exterior** · moderate severity · medium confidence · A → 1 · Compare pier recesses against A at matching sun angle before changing the pale stone color.
+- **Interior** · moderate severity · medium confidence · B,C → 1,2 · Trace the gathering table clusters in C relative to the round desk. Confirm current positions before placing extra rolling seats.
+- **Interior** · moderate severity · medium confidence · B → 1 · Reframe the curved booths against B and check the slatted overhead panel, adjacent ceiling tiles and floor value.
 
-1. Confirm the Purdue identity, address, construction phase, and GIS footprint against a current public source.
-2. Add dated public photographs for every accessible elevation, corners, entrances, roof, and service side. Mark unavailable views explicitly.
-3. Add official plans, room schedules, or public interior photographs for each floor, stair, bathroom/service zone, and signature room. Do not infer hidden rooms from exterior imagery.
-4. Reopen the exact saved `.blend` with scripts disabled. Record bounds, dependencies, collection name, and a fresh SHA-256.
-5. Render matched exterior obliques and interior walkthrough views. For every mismatch record source URL, model view, severity, confidence, and a corrective modeling task.
-6. Apply only evidence-supported corrections, save the asset, refresh the hash, and repeat the gates before entering scores.
+## Exterior
 
-## Exterior score sheet
+| Criterion | Points | Sources → views | Assessment |
+|---|---:|---|---|
+| Openings and glazing | 2.6/3 | A → 1,2 | Tall vertical strips align with the long pale piers. Model glazing is muted against the dark continuous slots in A. |
+| Entry and character | 2.0/2.5 | A → 1 | The thin canopy is legible. The podium reads as separate dark bays and the setback beneath the tower is less clear. |
+| Massing and roof | 1.8/2 | A,G → 1,2 | Slender tower over a broader podium agrees with A. Roof enclosures lack close support. |
+| Materials and relief | 1.2/1.5 | A → 1 | The pale stone and warmer base are distinguishable. Pier edges have little of the deep shade visible in A. |
+| Elevation consistency | 0.7/1 | A → 1,2 | Four modeled elevations repeat the vertical grid. The end returns lack comparable source angles. |
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Openings, rhythm, frames, glazing | 3.0 | — | — |
-| Entrances and defining architecture | 2.5 | — | — |
-| Proportions, wings, setbacks, roof | 2.0 | — | — |
-| Materials, trim, depth | 1.5 | — | — |
-| Consistency across elevations/obliques | 1.0 | — | — |
-| **Exterior total** | **10.0** | **—** | **Do not round until all five awards are justified.** |
+## Interior
 
-## Interior score sheet
+| Criterion | Points | Sources → views | Assessment |
+|---|---:|---|---|
+| Layout and circulation | 2.5/3 | C → 1,2 | Spiral stair, desk and stack zones align with the plan. Peripheral partitions and connections beyond the library are less certain. |
+| Distinctive rooms | 2.2/2.5 | B,C → 1,2 | The circular service desk, undulating study table and curved booths identify the library. Open group seating is sparse. |
+| Equipment and furnishings | 1.5/2 | B,C → 1,2 | Round booths have the red shell seen in B. The meeting clusters and rolling chairs in the central area of C are underrepresented. |
+| Finishes and lighting | 1.1/1.5 | B → 1 | The striped red upholstery reads correctly. The dark ceiling and gray floor lack the lighter surfaces and warm slatted soffit seen in B. |
+| Walkthrough consistency | 0.7/1 | B,C → 1,2 | The stair and library views support a partial route. Upper floor circulation and trading room placement are unverified. |
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Spatial layout, levels, circulation | 3.0 | — | — |
-| Distinctive rooms, purpose, features | 2.5 | — | — |
-| Furniture, equipment, fixtures | 2.0 | — | — |
-| Materials, finishes, lighting | 1.5 | — | — |
-| Consistency through walkthrough/floors | 1.0 | — | — |
-| **Interior total** | **10.0** | **—** | **A missing or unjudgeable area remains incomplete.** |
+## Limits
 
-## Gates
+Only the principal tower face is directly photographed. Rear entrances and roof screen are estimates.
+The MEL plan does not locate trading workstations or document the entire tower.
 
-- [ ] Identity
-- [ ] Coverage of exterior and interior
-- [ ] Evidence quality for every awarded criterion
-- [ ] Exact-file reopen and stable hash
-- [ ] Discrepancy log with corrective decisions
-- [ ] Portable repository-relative links
+## Evidence and model views
 
-## Correction log
+- [A · Krannert_School_of_Management.JPG](../../../audit/krannert_building/second_pass/sources/photos/Krannert_School_of_Management.JPG)
+- [B · Krannert_Library_-_Purdue_University.webp?v=1736375050](https://cdn.shopify.com/s/files/1/0676/0949/3720/files/Krannert_Library_-_Purdue_University.webp?v=1736375050)
+- [C · schematic.pdf](https://lib.purdue.edu/wp-content/uploads/2024/04/schematic.pdf)
+- [G · official_purdue_buildings_wgs84_snapshot.json](../../../research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json)
+- [1 · views.jpg](../../../audit/campus_photo_review/revisions/45/57539a671a14/views.jpg)
+- [2 · section.jpg](../../../audit/campus_photo_review/revisions/45/57539a671a14/section.jpg)
 
-| Source / model view | Observed difference | Severity | Action | Result |
-|---|---|---|---|---|
-| — | Begin with the required actions above. | — | — | Open |
+- A · Wikimedia Commons, Krannert School of Management. Attribution in Krannert second_pass/sources/source_index.json.
+- B · Krannert Library furniture photograph hosted on Shopify CDN. Publisher not confirmed. Used only as corroborating visual evidence.
+- C · McGee Designhouse, Krannert MEL renovation Phase III furniture plan, Purdue Libraries page 1, consulted 2026-12-18.
+- G · Purdue GIS snapshot. Repository sources checked 2026-12-18.

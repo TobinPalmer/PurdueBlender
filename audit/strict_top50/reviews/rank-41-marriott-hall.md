@@ -1,68 +1,85 @@
-# Strict review packet · Rank 41 · Marriott Hall
+# Marriott Hall · Strict review · Rank 41
 
-**Status:** `queued`
-**Grader:** Tobin
-**Asset:** [`modular/buildings/marriot_hall_7cd3eb5.blend`](../../../modular/buildings/marriot_hall_7cd3eb5.blend)
-**SHA-256 at inventory:** `8f5609bb30cf75ec4f6cf40a112d08e405552ef9f09ccb48c3d720a5467bcd76`
-**Existing official baseline:** [9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/41/coffee/README.md) · official
-**Existing report:** `audit/campus_photo_review/revisions/41/coffee/README.md`
-**Strict result:** Pending independent review
-**Grade basis:** `pending_independent_review`
+8.8 ext · 8.3 int · **8.6** combined
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
+Codex · Tobin · 2026-12-18 · [Score record](../grades/2026-12-18/41.json) · [Blender inspection](../tobin/2026-12-18/inspection.json)
 
-## Evidence inventory
+Marriott Hall · 900 Mitch Daniels Blvd · GIS 862
+Hospitality teaching building with public dining, demonstration auditorium and coffee counter.
 
-- Public URLs indexed: **2**
-- Local evidence files indexed: **21**
+[Saved model](../../../modular/buildings/marriot_hall_7cd3eb5.blend) · SHA-256 `8f5609bb30cf75ec4f6cf40a112d08e405552ef9f09ccb48c3d720a5467bcd76`
 
-### Public sources to verify and expand
+No linked libraries or external paths. Blender and LFS digests agree. The perspective and section records match the saved file.
+View 19 shows an open corner and adjoining teaching areas. The stair behind the food counter in C supports the vertical connection, though the service corridor remains approximate.
 
-- https://archive
-- https://www.c
+## Findings for the next pass
 
-## Required actions
+- **Exterior** · minor severity · medium confidence · B,K,L → 2,3,6 · Check the building name against the brick strip in L from across the street before adjusting letter contrast.
+- **Interior** · moderate severity · high confidence · D,F,H → 13,14,15 · Match the exposed demonstration equipment and counter edge in D while retaining classroom sightlines.
+- **Interior** · moderate severity · high confidence · C,D,E → 10,12,15,16 · Reproduce the curved backs and close spacing of the demonstration chairs visible in D. Check aisle clearances after the change.
 
-1. Confirm the Purdue identity, address, construction phase, and GIS footprint against a current public source.
-2. Add dated public photographs for every accessible elevation, corners, entrances, roof, and service side. Mark unavailable views explicitly.
-3. Add official plans, room schedules, or public interior photographs for each floor, stair, bathroom/service zone, and signature room. Do not infer hidden rooms from exterior imagery.
-4. Reopen the exact saved `.blend` with scripts disabled. Record bounds, dependencies, collection name, and a fresh SHA-256.
-5. Render matched exterior obliques and interior walkthrough views. For every mismatch record source URL, model view, severity, confidence, and a corrective modeling task.
-6. Apply only evidence-supported corrections, save the asset, refresh the hash, and repeat the gates before entering scores.
+## Exterior
 
-## Exterior score sheet
+| Criterion | Points | Sources → views | Assessment |
+|---|---:|---|---|
+| Openings and glazing | 2.7/3 | B,I,K → 6,7,8 | The glazed corner wraps across both levels. Upper mullions are less distinct in the bright model. |
+| Entry and character | 2.2/2.5 | B,K,L → 2,3,6 | The deep porch and tall piers frame the entry. The wall lettering is difficult to read compared with L. |
+| Massing and roof | 1.9/2 | A,I,B → 4,5,7 | The hipped front roof and lower flat service roof agree with A. Individual vents are approximate. |
+| Materials and relief | 1.2/1.5 | I,K,L → 6,7,8 | The red eave and pale bands are recognizable. The photograph shows deeper shade under the roof. |
+| Elevation consistency | 0.8/1 | A,B,I,K → 4,5,6,7 | The principal sides agree. The dock has no close matching photo. |
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Openings, rhythm, frames, glazing | 3.0 | — | — |
-| Entrances and defining architecture | 2.5 | — | — |
-| Proportions, wings, setbacks, roof | 2.0 | — | — |
-| Materials, trim, depth | 1.5 | — | — |
-| Consistency across elevations/obliques | 1.0 | — | — |
-| **Exterior total** | **10.0** | **—** | **Do not round until all five awards are justified.** |
+## Interior
 
-## Interior score sheet
+| Criterion | Points | Sources → views | Assessment |
+|---|---:|---|---|
+| Layout and circulation | 2.5/3 | C,E,J → 11,12,16,19,21 | The café, open atrium, upper conference room and stair correspond broadly. Back-of-house movement is uncertain. |
+| Distinctive rooms | 2.2/2.5 | D,F,H → 13,14,15 | The teaching wall, fireplace and red café portal are present. The teaching station lacks the strong metal equipment silhouettes in D. |
+| Equipment and furnishings | 1.6/2 | C,D,E → 10,12,15,16 | The conference table and counter align. The demonstration seats read as simple narrow stools instead of the closely spaced dark chairs in D. |
+| Finishes and lighting | 1.2/1.5 | C,F,J → 11,12,14 | The atrium seating and blue counter pattern match. The warm dining ceiling has less tonal variation than F. |
+| Walkthrough consistency | 0.8/1 | C,H,J → 3,11,13,21 | Glass entry and atrium lead naturally to coffee. The full upper route lacks a matching sequence. |
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Spatial layout, levels, circulation | 3.0 | — | — |
-| Distinctive rooms, purpose, features | 2.5 | — | — |
-| Furniture, equipment, fixtures | 2.0 | — | — |
-| Materials, finishes, lighting | 1.5 | — | — |
-| Consistency through walkthrough/floors | 1.0 | — | — |
-| **Interior total** | **10.0** | **—** | **A missing or unjudgeable area remains incomplete.** |
+## Limits
 
-## Gates
+Equipment behind the teaching counter and loading area has limited close coverage.
+Seating and café menu content can change.
 
-- [ ] Identity
-- [ ] Coverage of exterior and interior
-- [ ] Evidence quality for every awarded criterion
-- [ ] Exact-file reopen and stable hash
-- [ ] Discrepancy log with corrective decisions
-- [ ] Portable repository-relative links
+## Evidence and model views
 
-## Correction log
+- [A · aerial_zoom_clean.png](../../../audit/marriot_hall_7cd3eb5/second_pass/sources/aerial_zoom_clean.png)
+- [B · cso_marriott_01.jpg](../../../audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_01.jpg)
+- [C · cso_marriott_04.jpg](../../../audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_04.jpg)
+- [D · cso_marriott_05.jpg](../../../audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_05.jpg)
+- [E · cso_marriott_06.jpg](../../../audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_06.jpg)
+- [F · cso_marriott_07.jpg](../../../audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_07.jpg)
+- [H · cso_marriott_08.jpg](../../../audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_08.jpg)
+- [I · cso_marriott_09.jpg](../../../audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_09.jpg)
+- [J · cso_marriott_10.jpg](../../../audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_10.jpg)
+- [K · purdue_events_marriott_hall.jpg](../../../audit/marriot_hall_7cd3eb5/second_pass/sources/purdue_events_marriott_hall.jpg)
+- [L · purdue_stories_marriott_2022.jpg](../../../audit/marriot_hall_7cd3eb5/second_pass/sources/purdue_stories_marriott_2022.jpg)
+- [G · official_purdue_buildings_wgs84_snapshot.json](../../../research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json)
+- [1 · case.jpg](../../../audit/campus_photo_review/revisions/41/coffee/case.jpg)
+- [2 · doors.jpg](../../../audit/campus_photo_review/revisions/41/coffee/doors.jpg)
+- [3 · doors_open.jpg](../../../audit/campus_photo_review/revisions/41/coffee/doors_open.jpg)
+- [4 · ext_ne_north_dock.jpg](../../../audit/campus_photo_review/revisions/41/coffee/ext_ne_north_dock.jpg)
+- [5 · ext_roof_aerial.jpg](../../../audit/campus_photo_review/revisions/41/coffee/ext_roof_aerial.jpg)
+- [6 · ext_se_entry_closeup.jpg](../../../audit/campus_photo_review/revisions/41/coffee/ext_se_entry_closeup.jpg)
+- [7 · ext_se_oblique.jpg](../../../audit/campus_photo_review/revisions/41/coffee/ext_se_oblique.jpg)
+- [8 · ext_west_jpr.jpg](../../../audit/campus_photo_review/revisions/41/coffee/ext_west_jpr.jpg)
+- [9 · pier.jpg](../../../audit/campus_photo_review/revisions/41/coffee/pier.jpg)
+- [10 · prep.jpg](../../../audit/campus_photo_review/revisions/41/coffee/prep.jpg)
+- [11 · probe_01_atrium_i10.jpg](../../../audit/campus_photo_review/revisions/41/coffee/probe_01_atrium_i10.jpg)
+- [12 · probe_02_bistro_i4.jpg](../../../audit/campus_photo_review/revisions/41/coffee/probe_02_bistro_i4.jpg)
+- [13 · probe_03_lavazza_i9.jpg](../../../audit/campus_photo_review/revisions/41/coffee/probe_03_lavazza_i9.jpg)
+- [14 · probe_04_jpr_i7.jpg](../../../audit/campus_photo_review/revisions/41/coffee/probe_04_jpr_i7.jpg)
+- [15 · probe_05_demo_aud_i5.jpg](../../../audit/campus_photo_review/revisions/41/coffee/probe_05_demo_aud_i5.jpg)
+- [16 · probe_06_f2_conf_i6.jpg](../../../audit/campus_photo_review/revisions/41/coffee/probe_06_f2_conf_i6.jpg)
+- [17 · probe_07_kitchen.jpg](../../../audit/campus_photo_review/revisions/41/coffee/probe_07_kitchen.jpg)
+- [18 · probe_08_f2_commons.jpg](../../../audit/campus_photo_review/revisions/41/coffee/probe_08_f2_commons.jpg)
+- [19 · section.jpg](../../../audit/campus_photo_review/revisions/41/coffee/section.jpg)
+- [20 · serving.jpg](../../../audit/campus_photo_review/revisions/41/coffee/serving.jpg)
+- [21 · stair.jpg](../../../audit/campus_photo_review/revisions/41/coffee/stair.jpg)
 
-| Source / model view | Observed difference | Severity | Action | Result |
-|---|---|---|---|---|
-| — | Begin with the required actions above. | — | — | Open |
+- A · Esri overhead.
+- B–J · CSO Architects Marriott Hall project photographs, images 01 and 04–10.
+- K, L · Purdue Events and Purdue Stories 2022 exterior.
+- G · Purdue GIS snapshot. Repository sources checked 2026-12-18.

@@ -1948,9 +1948,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/massing_union_club_hotel_0d22460.blend",
       "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/32/5e1cfbc254d8/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.3/10](audit/strict_top50/reviews/rank-32-union-club-hotel.md)",
       "game_cell": "Partial · 217 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "5e1cfbc254d8083978f5bd14e4fef27d4d882cb2bb3459d29829ab8aef7d0549",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/32/5e1cfbc254d8/README.md) · official",
@@ -1965,24 +1965,26 @@
           "audit/campus_photo_review/revisions/32/5e1cfbc254d8/views.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.6,
+      "strict_interior": 7.9,
+      "strict_combined": 8.3,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Upper service spaces and the roof junction with the Union have limited coverage.",
+        "A small number of guest views cannot verify furnishings throughout all floors."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-32-union-club-hotel.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-32-union-club-hotel.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/32.json"
     },
     {
       "rank": 33,
@@ -2037,9 +2039,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/peirce_hall.blend",
       "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/34/lounge/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.3/10](audit/strict_top50/reviews/rank-34-peirce-hall.md)",
       "game_cell": "Partial · 51 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "1763d8579a1e7826917a2b6a64aec2bc5ee51cfe6d543ee293e49a63b98bcfa9",
       "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/34/lounge/README.md) · official",
@@ -2068,24 +2070,26 @@
           "audit/campus_photo_review/revisions/34/lounge/west.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.5,
+      "strict_interior": 8.0,
+      "strict_combined": 8.3,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "The east door and roof plant lack close contemporary photos.",
+        "The portraits are graphic interpretations. Lecture furniture and stair finishes are estimates."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-34-peirce-hall.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-34-peirce-hall.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/34.json"
     },
     {
       "rank": 35,
@@ -2139,9 +2143,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/massing_matthews_hall_mthw_9326885.blend",
       "official_cell": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/36/center/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.3/10](audit/strict_top50/reviews/rank-36-matthews-hall-mthw.md)",
       "game_cell": "Partial · 357 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "2f294bec3fbb1f2cbc899fc73ad38cbfd33645b6f1057c1364dd54eb73e999c0",
       "official_baseline": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/36/center/README.md) · official",
@@ -2180,24 +2184,26 @@
           "audit/campus_photo_review/revisions/36/center/vestibule.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.7,
+      "strict_interior": 7.8,
+      "strict_combined": 8.3,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "The northern service addition is primarily constrained by the aerial.",
+        "The selling center sign and entry portrait have stronger evidence than seating finishes, computer hardware and office partitions."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-36-matthews-hall-mthw.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-36-matthews-hall-mthw.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/36.json"
     },
     {
       "rank": 37,
@@ -2265,9 +2271,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/university_lutheran_church_20903f1.blend",
       "official_cell": "[9.2/10 ext · 9.4/10 int](audit/campus_photo_review/revisions/39/1d20bba4e6b9/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.2/10](audit/strict_top50/reviews/rank-39-university-lutheran-church.md)",
       "game_cell": "Partial · 5 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "1d20bba4e6b9932a30b6e62ca26cb4296e27e3c23fa8c72b9bcf3a758191f19b",
       "official_baseline": "[9.2/10 ext · 9.4/10 int](audit/campus_photo_review/revisions/39/1d20bba4e6b9/README.md) · official",
@@ -2285,24 +2291,26 @@
           "audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_4.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.5,
+      "strict_interior": 7.9,
+      "strict_combined": 8.2,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "No comparable close photographs of rear doors or the whole upper circulation route.",
+        "The stained glass is interpreted and the street-level coffee layout is uncertain."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-39-university-lutheran-church.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-39-university-lutheran-church.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/39.json"
     },
     {
       "rank": 40,
@@ -2353,9 +2361,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/marriot_hall_7cd3eb5.blend",
       "official_cell": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/41/coffee/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.6/10](audit/strict_top50/reviews/rank-41-marriott-hall.md)",
       "game_cell": "Partial · 44 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "8f5609bb30cf75ec4f6cf40a112d08e405552ef9f09ccb48c3d720a5467bcd76",
       "official_baseline": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/41/coffee/README.md) · official",
@@ -2392,24 +2400,26 @@
           "audit/campus_photo_review/revisions/41/coffee/stair.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.8,
+      "strict_interior": 8.3,
+      "strict_combined": 8.6,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Equipment behind the teaching counter and loading area has limited close coverage.",
+        "Seating and café menu content can change."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-41-marriott-hall.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-41-marriott-hall.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/41.json"
     },
     {
       "rank": 42,
@@ -2484,9 +2494,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/student_health_center_push_1200c3b.blend",
       "official_cell": "[9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/43/lobby/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[7.9/10](audit/strict_top50/reviews/rank-43-student-health-center-push.md)",
       "game_cell": "Partial · 21 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "9cfc91b9d29a3ac83fdad86b6528e5b0f36365b754819faadcd287897a188542",
       "official_baseline": "[9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/43/lobby/README.md) · official",
@@ -2528,24 +2538,26 @@
           "audit/campus_photo_review/revisions/43/lobby/section.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.7,
+      "strict_interior": 7.1,
+      "strict_combined": 7.9,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "No matched public photographs for exam furnishing, confidential rooms or boardroom. Those details are estimates.",
+        "The published pages establish services and levels. They do not validate finishes or prove that the laboratory is on the correct level in the model."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-43-student-health-center-push.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-43-student-health-center-push.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/43.json"
     },
     {
       "rank": 44,
@@ -2614,9 +2626,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/krannert_building.blend",
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/45/57539a671a14/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.2/10](audit/strict_top50/reviews/rank-45-krannert-building.md)",
       "game_cell": "Partial · 206 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "57539a671a1423b3d47e4e3d880e823987223b52be2785c83ed50ca43b838f54",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/45/57539a671a14/README.md) · official",
@@ -2633,24 +2645,26 @@
           "audit/campus_photo_review/revisions/45/57539a671a14/views.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.3,
+      "strict_interior": 8.0,
+      "strict_combined": 8.2,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Only the principal tower face is directly photographed. Rear entrances and roof screen are estimates.",
+        "The MEL plan does not locate trading workstations or document the entire tower."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-45-krannert-building.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-45-krannert-building.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/45.json"
     },
     {
       "rank": 46,
@@ -2719,9 +2733,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/st_thomas_aquinas_5535390.blend",
       "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/47/nave/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.2/10](audit/strict_top50/reviews/rank-47-st-thomas-aquinas-center.md)",
       "game_cell": "Partial · 104 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "751e8578e16f4661084cd1eb8c8cf9e262583b24a38fece443b4d09749f64d9a",
       "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/47/nave/README.md) · official",
@@ -2762,24 +2776,26 @@
           "audit/campus_photo_review/revisions/47/nave/west_panes.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.7,
+      "strict_interior": 7.7,
+      "strict_combined": 8.2,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "West window divisions are better documented than altar-side colors.",
+        "The organ console, library, classrooms and lower hall have little direct photographic support."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-47-st-thomas-aquinas-center.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-47-st-thomas-aquinas-center.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/47.json"
     },
     {
       "rank": 48,
@@ -2836,9 +2852,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/pi_kappa_phi_50e4645.blend",
       "official_cell": "[9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/49/lounge/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[7.8/10](audit/strict_top50/reviews/rank-49-pi-kappa-phi-omega.md)",
       "game_cell": "Partial · 72 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "977670a82e7082f1b7c1e79089109373b502cd4326b2d770b74e000f4e1ae867",
       "official_baseline": "[9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/49/lounge/README.md) · official",
@@ -2874,24 +2890,26 @@
           "audit/campus_photo_review/revisions/49/lounge/section.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.5,
+      "strict_interior": 7.0,
+      "strict_combined": 7.8,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Rear service openings and floor subdivisions lack measured sources.",
+        "Private rooms, bath fixtures and the furniture arrangement are estimates. Exterior event photographs do not establish interiors."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-49-pi-kappa-phi-omega.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-49-pi-kappa-phi-omega.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/49.json"
     },
     {
       "rank": 50,
@@ -2943,9 +2961,9 @@
   ],
   "summary": {
     "total": 49,
-    "completed": 40,
-    "queued": 9,
-    "not_started": 9,
+    "completed": 49,
+    "queued": 0,
+    "not_started": 0,
     "excluded_agricultural": 1
   }
 }

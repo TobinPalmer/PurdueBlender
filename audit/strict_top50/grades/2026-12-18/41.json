@@ -1,0 +1,310 @@
+{
+  "rank": 41,
+  "asset": "modular/buildings/marriot_hall_7cd3eb5.blend",
+  "asset_sha256": "8f5609bb30cf75ec4f6cf40a112d08e405552ef9f09ccb48c3d720a5467bcd76",
+  "identity": "Marriott Hall · 900 Mitch Daniels Blvd · GIS 862",
+  "identity_source": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+  "phase": "Hospitality teaching building with public dining, demonstration auditorium and coffee counter.",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin",
+  "status": "completed",
+  "exterior": 8.8,
+  "interior": 8.3,
+  "combined": 8.6,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.7,
+        "maximum": 3,
+        "basis": "The glazed corner wraps across both levels. Upper mullions are less distinct in the bright model.",
+        "sources": [
+          "B",
+          "I",
+          "K"
+        ],
+        "views": [
+          "6",
+          "7",
+          "8"
+        ]
+      },
+      "Entry and character": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "The deep porch and tall piers frame the entry. The wall lettering is difficult to read compared with L.",
+        "sources": [
+          "B",
+          "K",
+          "L"
+        ],
+        "views": [
+          "2",
+          "3",
+          "6"
+        ]
+      },
+      "Massing and roof": {
+        "score": 1.9,
+        "maximum": 2,
+        "basis": "The hipped front roof and lower flat service roof agree with A. Individual vents are approximate.",
+        "sources": [
+          "A",
+          "I",
+          "B"
+        ],
+        "views": [
+          "4",
+          "5",
+          "7"
+        ]
+      },
+      "Materials and relief": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "The red eave and pale bands are recognizable. The photograph shows deeper shade under the roof.",
+        "sources": [
+          "I",
+          "K",
+          "L"
+        ],
+        "views": [
+          "6",
+          "7",
+          "8"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "The principal sides agree. The dock has no close matching photo.",
+        "sources": [
+          "A",
+          "B",
+          "I",
+          "K"
+        ],
+        "views": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.5,
+        "maximum": 3,
+        "basis": "The café, open atrium, upper conference room and stair correspond broadly. Back-of-house movement is uncertain.",
+        "sources": [
+          "C",
+          "E",
+          "J"
+        ],
+        "views": [
+          "11",
+          "12",
+          "16",
+          "19",
+          "21"
+        ]
+      },
+      "Distinctive rooms": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "The teaching wall, fireplace and red café portal are present. The teaching station lacks the strong metal equipment silhouettes in D.",
+        "sources": [
+          "D",
+          "F",
+          "H"
+        ],
+        "views": [
+          "13",
+          "14",
+          "15"
+        ]
+      },
+      "Equipment and furnishings": {
+        "score": 1.6,
+        "maximum": 2,
+        "basis": "The conference table and counter align. The demonstration seats read as simple narrow stools instead of the closely spaced dark chairs in D.",
+        "sources": [
+          "C",
+          "D",
+          "E"
+        ],
+        "views": [
+          "10",
+          "12",
+          "15",
+          "16"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "The atrium seating and blue counter pattern match. The warm dining ceiling has less tonal variation than F.",
+        "sources": [
+          "C",
+          "F",
+          "J"
+        ],
+        "views": [
+          "11",
+          "12",
+          "14"
+        ]
+      },
+      "Walkthrough consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "Glass entry and atrium lead naturally to coffee. The full upper route lacks a matching sequence.",
+        "sources": [
+          "C",
+          "H",
+          "J"
+        ],
+        "views": [
+          "3",
+          "11",
+          "13",
+          "21"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "A": "audit/marriot_hall_7cd3eb5/second_pass/sources/aerial_zoom_clean.png",
+    "B": "audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_01.jpg",
+    "C": "audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_04.jpg",
+    "D": "audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_05.jpg",
+    "E": "audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_06.jpg",
+    "F": "audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_07.jpg",
+    "H": "audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_08.jpg",
+    "I": "audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_09.jpg",
+    "J": "audit/marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_10.jpg",
+    "K": "audit/marriot_hall_7cd3eb5/second_pass/sources/purdue_events_marriott_hall.jpg",
+    "L": "audit/marriot_hall_7cd3eb5/second_pass/sources/purdue_stories_marriott_2022.jpg",
+    "G": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json"
+  },
+  "publishers": {
+    "A": "Esri overhead.",
+    "B–J": "CSO Architects Marriott Hall project photographs, images 01 and 04–10.",
+    "K, L": "Purdue Events and Purdue Stories 2022 exterior.",
+    "G": "Purdue GIS snapshot. Repository sources checked 2026-12-18."
+  },
+  "views": {
+    "1": "audit/campus_photo_review/revisions/41/coffee/case.jpg",
+    "2": "audit/campus_photo_review/revisions/41/coffee/doors.jpg",
+    "3": "audit/campus_photo_review/revisions/41/coffee/doors_open.jpg",
+    "4": "audit/campus_photo_review/revisions/41/coffee/ext_ne_north_dock.jpg",
+    "5": "audit/campus_photo_review/revisions/41/coffee/ext_roof_aerial.jpg",
+    "6": "audit/campus_photo_review/revisions/41/coffee/ext_se_entry_closeup.jpg",
+    "7": "audit/campus_photo_review/revisions/41/coffee/ext_se_oblique.jpg",
+    "8": "audit/campus_photo_review/revisions/41/coffee/ext_west_jpr.jpg",
+    "9": "audit/campus_photo_review/revisions/41/coffee/pier.jpg",
+    "10": "audit/campus_photo_review/revisions/41/coffee/prep.jpg",
+    "11": "audit/campus_photo_review/revisions/41/coffee/probe_01_atrium_i10.jpg",
+    "12": "audit/campus_photo_review/revisions/41/coffee/probe_02_bistro_i4.jpg",
+    "13": "audit/campus_photo_review/revisions/41/coffee/probe_03_lavazza_i9.jpg",
+    "14": "audit/campus_photo_review/revisions/41/coffee/probe_04_jpr_i7.jpg",
+    "15": "audit/campus_photo_review/revisions/41/coffee/probe_05_demo_aud_i5.jpg",
+    "16": "audit/campus_photo_review/revisions/41/coffee/probe_06_f2_conf_i6.jpg",
+    "17": "audit/campus_photo_review/revisions/41/coffee/probe_07_kitchen.jpg",
+    "18": "audit/campus_photo_review/revisions/41/coffee/probe_08_f2_commons.jpg",
+    "19": "audit/campus_photo_review/revisions/41/coffee/section.jpg",
+    "20": "audit/campus_photo_review/revisions/41/coffee/serving.jpg",
+    "21": "audit/campus_photo_review/revisions/41/coffee/stair.jpg"
+  },
+  "limitations": [
+    "Equipment behind the teaching counter and loading area has limited close coverage.",
+    "Seating and café menu content can change."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "B",
+        "K",
+        "L"
+      ],
+      "views": [
+        "2",
+        "3",
+        "6"
+      ],
+      "severity": "minor",
+      "confidence": "medium",
+      "observation_and_action": "Check the building name against the brick strip in L from across the street before adjusting letter contrast."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "D",
+        "F",
+        "H"
+      ],
+      "views": [
+        "13",
+        "14",
+        "15"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "Match the exposed demonstration equipment and counter edge in D while retaining classroom sightlines."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "C",
+        "D",
+        "E"
+      ],
+      "views": [
+        "10",
+        "12",
+        "15",
+        "16"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "Reproduce the curved backs and close spacing of the demonstration chairs visible in D. Check aisle clearances after the change."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/marriot_hall_7cd3eb5.blend",
+    "sha256": "8f5609bb30cf75ec4f6cf40a112d08e405552ef9f09ccb48c3d720a5467bcd76",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 22,
+    "bounds": [
+      [
+        -300.0321,
+        -344.0524,
+        -0.02
+      ],
+      [
+        -260.5763,
+        -277.1624,
+        12.16
+      ]
+    ],
+    "libraries": [],
+    "external": [],
+    "collections": [
+      "Asset_marriot_hall_7cd3eb5"
+    ],
+    "rank": 41,
+    "lfs_match": true
+  },
+  "portability": "No linked libraries or external paths. Blender and LFS digests agree. The perspective and section records match the saved file.",
+  "section_reading": "View 19 shows an open corner and adjoining teaching areas. The stair behind the food counter in C supports the vertical connection, though the service corridor remains approximate."
+}

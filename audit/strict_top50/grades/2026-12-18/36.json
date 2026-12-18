@@ -1,0 +1,295 @@
+{
+  "rank": 36,
+  "asset": "modular/buildings/massing_matthews_hall_mthw_9326885.blend",
+  "asset_sha256": "2f294bec3fbb1f2cbc899fc73ad38cbfd33645b6f1057c1364dd54eb73e999c0",
+  "identity": "Matthews Hall · 812 Mitch Daniels Blvd · Purdue GIS 235",
+  "identity_source": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+  "phase": "Historic classroom building with the modern selling center and lecture room 210.",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin",
+  "status": "completed",
+  "exterior": 8.7,
+  "interior": 7.8,
+  "combined": 8.3,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.7,
+        "maximum": 3,
+        "basis": "Regular divided sashes line up between pale courses. The frames look less contrasted than in B.",
+        "sources": [
+          "A",
+          "B",
+          "C"
+        ],
+        "views": [
+          "6",
+          "15",
+          "16",
+          "17"
+        ]
+      },
+      "Entry and character": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "Three glazed entry leaves, piers and paired lanterns match the frontal view. The thin trim above the doors loses relief.",
+        "sources": [
+          "A",
+          "B"
+        ],
+        "views": [
+          "15",
+          "16"
+        ]
+      },
+      "Massing and roof": {
+        "score": 1.8,
+        "maximum": 2,
+        "basis": "The long pitched perimeter and lower service wing match D. Individual roof fixtures remain uncertain.",
+        "sources": [
+          "C",
+          "D",
+          "E"
+        ],
+        "views": [
+          "10",
+          "12",
+          "17"
+        ]
+      },
+      "Materials and relief": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "The pale horizontal bands are clear. The deeply shadowed repeating brackets beneath the eaves in A are hard to distinguish.",
+        "sources": [
+          "A",
+          "B"
+        ],
+        "views": [
+          "15",
+          "16"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "The east and south are well supported. The opposite service end lacks equivalent direct coverage.",
+        "sources": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "views": [
+          "10",
+          "13",
+          "15",
+          "17"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.3,
+        "maximum": 3,
+        "basis": "Long halls and a split stair are plausible within the envelope. External aerials do not verify individual office locations or stair widths.",
+        "sources": [
+          "D",
+          "E"
+        ],
+        "views": [
+          "7",
+          "8",
+          "13",
+          "18"
+        ]
+      },
+      "Distinctive rooms": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "The portrait and center lettering are distinctive. The portrait is stylized and the center logo is small relative to the photo.",
+        "sources": [
+          "F",
+          "H",
+          "I"
+        ],
+        "views": [
+          "1",
+          "2",
+          "11",
+          "14"
+        ]
+      },
+      "Equipment and furnishings": {
+        "score": 1.6,
+        "maximum": 2,
+        "basis": "Separated banks and tablets correspond to the seating chart. Console hardware and the chair support design remain estimates.",
+        "sources": [
+          "F"
+        ],
+        "views": [
+          "1",
+          "2",
+          "9",
+          "19"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "The frame and plaque read clearly. Wall tones are neutral and the sign lacks some of the raised lettering shadow in I.",
+        "sources": [
+          "H",
+          "I"
+        ],
+        "views": [
+          "11",
+          "14"
+        ]
+      },
+      "Walkthrough consistency": {
+        "score": 0.7,
+        "maximum": 1,
+        "basis": "The major destinations are represented. Full entry-to-classroom continuity remains unverified.",
+        "sources": [
+          "F",
+          "H",
+          "I"
+        ],
+        "views": [
+          "7",
+          "8",
+          "11",
+          "14",
+          "18"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "A": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s01_purdue_hhs_south_frontal_2022.jpg",
+    "B": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s02_purdue_events_south_oblique.jpg",
+    "C": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s12_flickr_52960416347_east_ne_2023.jpg",
+    "D": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s16_indiana_2023_leafoff_ortho_context.jpg",
+    "E": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s23_earchives_2618_ne_aerial_2007.jpg",
+    "F": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s26_registrar_mthw_210_seating_chart_2026.jpg",
+    "H": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s27_purdue_hhs_entryway_mary_matthews_portrait_2022.jpg",
+    "I": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s28_purdue_hhs_mthw_302_selling_center_2022.jpg",
+    "G": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json"
+  },
+  "publishers": {
+    "A–E": "Purdue HHS, Purdue Events, Flickr east view (2023), Indiana 2023 orthophoto and Purdue Archives 2007 aerial.",
+    "F, H, I": "Purdue Registrar MTHW 210 seating chart and Purdue HHS portrait and selling center photographs. See Matthews second_pass/reference_index.json.",
+    "G": "Purdue GIS snapshot. Repository sources checked 2026-12-18."
+  },
+  "views": {
+    "1": "audit/campus_photo_review/revisions/36/center/auditorium.jpg",
+    "2": "audit/campus_photo_review/revisions/36/center/auditorium_reverse.jpg",
+    "3": "audit/campus_photo_review/revisions/36/center/camera.jpg",
+    "4": "audit/campus_photo_review/revisions/36/center/computer_301.jpg",
+    "5": "audit/campus_photo_review/revisions/36/center/console.jpg",
+    "6": "audit/campus_photo_review/revisions/36/center/east_portal.jpg",
+    "7": "audit/campus_photo_review/revisions/36/center/floor_2.jpg",
+    "8": "audit/campus_photo_review/revisions/36/center/floor_3.jpg",
+    "9": "audit/campus_photo_review/revisions/36/center/instructor.jpg",
+    "10": "audit/campus_photo_review/revisions/36/center/northeast.jpg",
+    "11": "audit/campus_photo_review/revisions/36/center/portrait.jpg",
+    "12": "audit/campus_photo_review/revisions/36/center/roof.jpg",
+    "13": "audit/campus_photo_review/revisions/36/center/section.jpg",
+    "14": "audit/campus_photo_review/revisions/36/center/selling.jpg",
+    "15": "audit/campus_photo_review/revisions/36/center/south_east.jpg",
+    "16": "audit/campus_photo_review/revisions/36/center/south_portico.jpg",
+    "17": "audit/campus_photo_review/revisions/36/center/southwest.jpg",
+    "18": "audit/campus_photo_review/revisions/36/center/stair.jpg",
+    "19": "audit/campus_photo_review/revisions/36/center/tablet.jpg",
+    "20": "audit/campus_photo_review/revisions/36/center/vestibule.jpg"
+  },
+  "limitations": [
+    "The northern service addition is primarily constrained by the aerial.",
+    "The selling center sign and entry portrait have stronger evidence than seating finishes, computer hardware and office partitions."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "A",
+        "B"
+      ],
+      "views": [
+        "15",
+        "16"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Check the repeated soffit blocks against the window spacing in A. Restore the bracket projection where it is lost."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "F",
+        "H",
+        "I"
+      ],
+      "views": [
+        "1",
+        "2",
+        "11",
+        "14"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Compare the lettering height with the vertical divider in I before resizing the sign. Preserve the portrait as an interpretation."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "F"
+      ],
+      "views": [
+        "1",
+        "2",
+        "9",
+        "19"
+      ],
+      "severity": "minor",
+      "confidence": "low",
+      "observation_and_action": "Verify the lectern and chair bases with a room photograph. Keep the Registrar bank pattern intact."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/massing_matthews_hall_mthw_9326885.blend",
+    "sha256": "2f294bec3fbb1f2cbc899fc73ad38cbfd33645b6f1057c1364dd54eb73e999c0",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 460,
+    "bounds": [
+      [
+        -241.3401,
+        -333.8016,
+        0.0
+      ],
+      [
+        -214.0065,
+        -255.916,
+        19.3483
+      ]
+    ],
+    "libraries": [],
+    "external": [],
+    "collections": [
+      "Asset_massing_matthews_hall_mthw_9326885"
+    ],
+    "rank": 36,
+    "lfs_match": true
+  },
+  "portability": "No linked libraries or external paths. Blender and LFS digests agree. The perspective and section records match the saved file.",
+  "section_reading": "The longitudinal cut in 13 and floor views 7–8 show the classroom wings and double-sided corridor. F constrains seat grouping, not the full circulation plan."
+}

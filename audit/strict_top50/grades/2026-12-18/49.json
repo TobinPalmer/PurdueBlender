@@ -1,0 +1,291 @@
+{
+  "rank": 49,
+  "asset": "modular/buildings/pi_kappa_phi_50e4645.blend",
+  "asset_sha256": "977670a82e7082f1b7c1e79089109373b502cd4326b2d770b74e000f4e1ae867",
+  "identity": "Pi Kappa Phi · Omega chapter · 330 N Grant Street · GIS 799",
+  "identity_source": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+  "phase": "Chapter house with documented basement meals. The historical composite records a display design, not current residents.",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin",
+  "status": "completed",
+  "exterior": 8.5,
+  "interior": 7.0,
+  "combined": 7.8,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.6,
+        "maximum": 3,
+        "basis": "Paired front windows, three dormers and projecting lower bays agree. The frames are lighter and less recessed than C.",
+        "sources": [
+          "A",
+          "B",
+          "C"
+        ],
+        "views": [
+          "17",
+          "18",
+          "19"
+        ]
+      },
+      "Entry and character": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "Triple arched recess and central crest are present. The foreground stone marker from A is outside the reviewed approach.",
+        "sources": [
+          "A",
+          "B",
+          "C"
+        ],
+        "views": [
+          "18",
+          "19"
+        ]
+      },
+      "Massing and roof": {
+        "score": 1.8,
+        "maximum": 2,
+        "basis": "Front gables and long rear block fit the aerial. Roof vent detail is approximate.",
+        "sources": [
+          "C",
+          "D"
+        ],
+        "views": [
+          "15",
+          "16",
+          "17"
+        ]
+      },
+      "Materials and relief": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "The front stone is cooler and grayer than the sunlit cream masonry in C. The window surrounds have low contrast.",
+        "sources": [
+          "A",
+          "B",
+          "C"
+        ],
+        "views": [
+          "17",
+          "18"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.7,
+        "maximum": 1,
+        "basis": "Front and side are represented. Current rear wall details have weak coverage.",
+        "sources": [
+          "A",
+          "B",
+          "D",
+          "E"
+        ],
+        "views": [
+          "15",
+          "16",
+          "17",
+          "18"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.2,
+        "maximum": 3,
+        "basis": "The basement dining destination agrees with the event schedule. Access position and adjacency to upstairs dining are estimates.",
+        "sources": [
+          "F"
+        ],
+        "views": [
+          "3",
+          "4",
+          "11",
+          "12",
+          "13"
+        ]
+      },
+      "Distinctive rooms": {
+        "score": 1.9,
+        "maximum": 2.5,
+        "basis": "A chapter display and a dedicated meal room are identifiable. The historical display supports a portrait grid but not the current room decor.",
+        "sources": [
+          "F",
+          "H"
+        ],
+        "views": [
+          "1",
+          "10",
+          "12"
+        ]
+      },
+      "Equipment and furnishings": {
+        "score": 1.3,
+        "maximum": 2,
+        "basis": "Repeated tables and chairs show plausible event capacity. Actual place settings, kitchen fixtures and seating density remain unverified.",
+        "sources": [
+          "F",
+          "H"
+        ],
+        "views": [
+          "2",
+          "10",
+          "14"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.0,
+        "maximum": 1.5,
+        "basis": "The framed grid is legible. Uniform timber floors, wall color and the light ceiling are interpretations with little direct evidence.",
+        "sources": [
+          "H"
+        ],
+        "views": [
+          "1",
+          "6",
+          "10",
+          "12"
+        ]
+      },
+      "Walkthrough consistency": {
+        "score": 0.6,
+        "maximum": 1,
+        "basis": "The stair and landing support the basement route. No comparable source establishes the private upper circulation.",
+        "sources": [
+          "F"
+        ],
+        "views": [
+          "4",
+          "7",
+          "9",
+          "11",
+          "13"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "A": "audit/pi_kappa_phi_50e4645/second_pass/sources/chapter_house_front_2019.jpg",
+    "B": "audit/pi_kappa_phi_50e4645/second_pass/sources/chapter_house_front_snow_undated.jpg",
+    "C": "audit/pi_kappa_phi_50e4645/second_pass/sources/chapter_house_front_undated_2021-copy.jpg",
+    "D": "audit/pi_kappa_phi_50e4645/second_pass/sources/esri_aerial_z19_330_n_grant.jpg",
+    "E": "audit/pi_kappa_phi_50e4645/second_pass/sources/recruitment_wide_view_2023.jpg",
+    "G": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+    "F": "https://purduepikapps.com/alumni/upcoming-alumni-events/",
+    "H": "https://web.ics.purdue.edu/~pikapps/pictures/19992000/composite.jpg"
+  },
+  "publishers": {
+    "A–E": "Chapter house exterior photographs, Esri aerial and 2023 recruitment gathering. See chapter second_pass/sources/source_index.json.",
+    "F, H": "Pi Kappa Phi alumni events schedule and Purdue-hosted Omega composite 1999–2000. Accessed 2026-12-18.",
+    "G": "Purdue GIS snapshot. Repository sources checked 2026-12-18."
+  },
+  "views": {
+    "1": "audit/campus_photo_review/revisions/49/lounge/int_L1_chapter_great_room.jpg",
+    "2": "audit/campus_photo_review/revisions/49/lounge/int_L1_commercial_kitchen.jpg",
+    "3": "audit/campus_photo_review/revisions/49/lounge/int_L1_dining_room.jpg",
+    "4": "audit/campus_photo_review/revisions/49/lounge/int_L1_foyer_stair.jpg",
+    "5": "audit/campus_photo_review/revisions/49/lounge/int_L1_rec_game_room.jpg",
+    "6": "audit/campus_photo_review/revisions/49/lounge/int_L1_study_library.jpg",
+    "7": "audit/campus_photo_review/revisions/49/lounge/int_L2_dorm_suite.jpg",
+    "8": "audit/campus_photo_review/revisions/49/lounge/int_L2_gang_bathroom.jpg",
+    "9": "audit/campus_photo_review/revisions/49/lounge/int_L3_commons.jpg",
+    "10": "audit/campus_photo_review/revisions/49/lounge/int_archive.jpg",
+    "11": "audit/campus_photo_review/revisions/49/lounge/int_descent.jpg",
+    "12": "audit/campus_photo_review/revisions/49/lounge/int_dining.jpg",
+    "13": "audit/campus_photo_review/revisions/49/lounge/int_landing.jpg",
+    "14": "audit/campus_photo_review/revisions/49/lounge/int_tables.jpg",
+    "15": "audit/campus_photo_review/revisions/49/lounge/matched_east_rear.jpg",
+    "16": "audit/campus_photo_review/revisions/49/lounge/matched_roof_aerial_a1.jpg",
+    "17": "audit/campus_photo_review/revisions/49/lounge/matched_sw_oblique_v4.jpg",
+    "18": "audit/campus_photo_review/revisions/49/lounge/matched_west_front_v2.jpg",
+    "19": "audit/campus_photo_review/revisions/49/lounge/matched_west_low_v1.jpg",
+    "20": "audit/campus_photo_review/revisions/49/lounge/section.jpg"
+  },
+  "limitations": [
+    "Rear service openings and floor subdivisions lack measured sources.",
+    "Private rooms, bath fixtures and the furniture arrangement are estimates. Exterior event photographs do not establish interiors."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "A",
+        "B",
+        "C"
+      ],
+      "views": [
+        "17",
+        "18"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Match the stone to A and C under comparable illumination, retaining dark window frames. Check the entry marker location before adding any site object."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "F"
+      ],
+      "views": [
+        "3",
+        "4",
+        "11",
+        "12",
+        "13"
+      ],
+      "severity": "major",
+      "confidence": "low",
+      "observation_and_action": "Keep the dining room below grade. Verify the flight orientation and kitchen connection from an attributable plan before altering circulation."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "F",
+        "H"
+      ],
+      "views": [
+        "2",
+        "10",
+        "14"
+      ],
+      "severity": "moderate",
+      "confidence": "low",
+      "observation_and_action": "The schedule cannot verify seating capacity. Obtain a current public dining view before changing the repeated tables or place settings."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/pi_kappa_phi_50e4645.blend",
+    "sha256": "977670a82e7082f1b7c1e79089109373b502cd4326b2d770b74e000f4e1ae867",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 156,
+    "bounds": [
+      [
+        300.0027,
+        -89.3995,
+        -2.79
+      ],
+      [
+        318.5401,
+        -65.5544,
+        10.55
+      ]
+    ],
+    "libraries": [],
+    "external": [],
+    "collections": [
+      "Asset_pi_kappa_phi_50e4645"
+    ],
+    "rank": 49,
+    "lfs_match": true
+  },
+  "portability": "No linked libraries or external paths. Blender and LFS digests agree. The perspective and section records match the saved file.",
+  "section_reading": "View 20 shows the main-floor common spaces. Views 11–14 separately show the guarded flight into a furnished basement. F confirms meal location, not table count or exact stair position."
+}

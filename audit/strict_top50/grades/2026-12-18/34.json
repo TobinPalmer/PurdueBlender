@@ -1,0 +1,280 @@
+{
+  "rank": 34,
+  "asset": "modular/buildings/peirce_hall.blend",
+  "asset_sha256": "1763d8579a1e7826917a2b6a64aec2bc5ee51cfe6d543ee293e49a63b98bcfa9",
+  "identity": "Peirce Hall · 701 3rd Street · Purdue GIS 216",
+  "identity_source": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+  "phase": "Current classroom building with 2022 break lounge and 2026 first-floor plan.",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin",
+  "status": "completed",
+  "exterior": 8.5,
+  "interior": 8.0,
+  "combined": 8.3,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.6,
+        "maximum": 3,
+        "basis": "The three groups of west openings and closed middle band are present. The dark returns above the inset brick panels and projecting sills read weakly.",
+        "sources": [
+          "A"
+        ],
+        "views": [
+          "14",
+          "9"
+        ]
+      },
+      "Entry and character": {
+        "score": 2.0,
+        "maximum": 2.5,
+        "basis": "The pale west door interrupts the lower row correctly. Its border and stair threshold are faint from the oblique.",
+        "sources": [
+          "A",
+          "D"
+        ],
+        "views": [
+          "2",
+          "14"
+        ]
+      },
+      "Massing and roof": {
+        "score": 1.9,
+        "maximum": 2,
+        "basis": "The rectangular mass and offset notch match the orthophoto. Plant heights are uncertain.",
+        "sources": [
+          "B",
+          "C",
+          "D"
+        ],
+        "views": [
+          "6",
+          "7",
+          "10"
+        ]
+      },
+      "Materials and relief": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "Brick piers read in elevation. The model appears brighter and more uniform than the shadowed face in A.",
+        "sources": [
+          "A"
+        ],
+        "views": [
+          "14"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "Consistent brick returns and roof line. East details rely heavily on overhead imagery.",
+        "sources": [
+          "A",
+          "B",
+          "C"
+        ],
+        "views": [
+          "6",
+          "9",
+          "10",
+          "14"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.5,
+        "maximum": 3,
+        "basis": "The first floor has the long hall and rooms on both sides. The stair enclosure and upper turns are less certain.",
+        "sources": [
+          "D",
+          "I"
+        ],
+        "views": [
+          "3",
+          "9",
+          "11",
+          "13"
+        ]
+      },
+      "Distinctive rooms": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "The two graphic walls distinguish the lounge. Angular flower fans replace the soft overlapping petals and strands of hair in the photographs.",
+        "sources": [
+          "E",
+          "F",
+          "H"
+        ],
+        "views": [
+          "4",
+          "5"
+        ]
+      },
+      "Equipment and furnishings": {
+        "score": 1.5,
+        "maximum": 2,
+        "basis": "Waiting chairs and tables are present. The very regular classroom rows and tablet arms lack a matching room photo.",
+        "sources": [
+          "E",
+          "I"
+        ],
+        "views": [
+          "1",
+          "4",
+          "13"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "The grid ceiling and wall alarm register. Carpet and the waiting corridor floor have less texture and gloss than in the photos.",
+        "sources": [
+          "E",
+          "F",
+          "I"
+        ],
+        "views": [
+          "4",
+          "5",
+          "13"
+        ]
+      },
+      "Walkthrough consistency": {
+        "score": 0.7,
+        "maximum": 1,
+        "basis": "The waiting route is plausible. Stair and upper room continuity cannot be confirmed from D.",
+        "sources": [
+          "D",
+          "I"
+        ],
+        "views": [
+          "3",
+          "8",
+          "11",
+          "12",
+          "13"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "A": "audit/peirce_hall/second_pass/sources/purdue_events_peirce_west_original_1200x799.jpg",
+    "B": "audit/peirce_hall/second_pass/sources/earchives_2617_2007_sse_aerial_oblique_1600.jpg",
+    "C": "audit/peirce_hall/second_pass/sources/indiana_gio_2023_ortho_3in_south_lean.jpg",
+    "D": "audit/peirce_hall/second_pass/sources/purdue_oep_prce_1st_floor_plan_2026.jpg",
+    "E": "audit/peirce_hall/second_pass/sources/int_f3_break_lounge_north_mural_door_2022.jpg",
+    "F": "audit/peirce_hall/second_pass/sources/int_f3_break_lounge_south_mural_alcove_2022.jpg",
+    "H": "audit/peirce_hall/second_pass/sources/int_f3_break_lounge_south_mural_frontal_2022.jpg",
+    "I": "audit/peirce_hall/second_pass/sources/int_oep_prce_171_shelter_corridor_2026.jpg",
+    "G": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json"
+  },
+  "publishers": {
+    "A–D": "Purdue Events, Purdue Archives 2007 aerial, Indiana 2023 orthophoto and Purdue Emergency Preparedness first-floor plan.",
+    "E–I": "2022 lounge photos and Purdue Emergency Preparedness corridor at 171. See Peirce second_pass/reference_index.json.",
+    "G": "Purdue GIS snapshot. Repository sources checked 2026-12-18."
+  },
+  "views": {
+    "1": "audit/campus_photo_review/revisions/34/lounge/classroom_277.jpg",
+    "2": "audit/campus_photo_review/revisions/34/lounge/east_exit.jpg",
+    "3": "audit/campus_photo_review/revisions/34/lounge/first_floor.jpg",
+    "4": "audit/campus_photo_review/revisions/34/lounge/lounge.jpg",
+    "5": "audit/campus_photo_review/revisions/34/lounge/lounge_south.jpg",
+    "6": "audit/campus_photo_review/revisions/34/lounge/northeast.jpg",
+    "7": "audit/campus_photo_review/revisions/34/lounge/roof.jpg",
+    "8": "audit/campus_photo_review/revisions/34/lounge/second_floor.jpg",
+    "9": "audit/campus_photo_review/revisions/34/lounge/section.jpg",
+    "10": "audit/campus_photo_review/revisions/34/lounge/south.jpg",
+    "11": "audit/campus_photo_review/revisions/34/lounge/stair.jpg",
+    "12": "audit/campus_photo_review/revisions/34/lounge/third_floor.jpg",
+    "13": "audit/campus_photo_review/revisions/34/lounge/waiting_171.jpg",
+    "14": "audit/campus_photo_review/revisions/34/lounge/west.jpg"
+  },
+  "limitations": [
+    "The east door and roof plant lack close contemporary photos.",
+    "The portraits are graphic interpretations. Lecture furniture and stair finishes are estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "A"
+      ],
+      "views": [
+        "14",
+        "9"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "Match the shadowed lips of the three groups of bricked-in openings to A and verify the west sill depth in a frontal render."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "E",
+        "F",
+        "H"
+      ],
+      "views": [
+        "4",
+        "5"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "Refine the depth and layering of the interpreted flowers and hair in views 4 and 5. Preserve the different palettes of the two walls."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "E",
+        "F",
+        "I"
+      ],
+      "views": [
+        "4",
+        "5",
+        "13"
+      ],
+      "severity": "minor",
+      "confidence": "medium",
+      "observation_and_action": "Compare the waiting corridor with I at door height and recover the floor sheen without changing the room footprint."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/peirce_hall.blend",
+    "sha256": "1763d8579a1e7826917a2b6a64aec2bc5ee51cfe6d543ee293e49a63b98bcfa9",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 130,
+    "bounds": [
+      [
+        -19.755,
+        -12.75,
+        0.0
+      ],
+      [
+        20.017,
+        12.77,
+        12.84
+      ]
+    ],
+    "libraries": [],
+    "external": [],
+    "collections": [
+      "Asset_peirce_hall",
+      "QA_Views"
+    ],
+    "rank": 34,
+    "lfs_match": true
+  },
+  "portability": "No linked libraries or external paths. Blender and LFS digests agree. The perspective and section records match the saved file.",
+  "section_reading": "View 3 and the first-floor cut in 9 show the central spine, short projecting entry and cross corridors from D. Higher floor subdivisions have weaker documentation."
+}

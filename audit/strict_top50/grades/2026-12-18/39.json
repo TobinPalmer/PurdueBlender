@@ -1,0 +1,276 @@
+{
+  "rank": 39,
+  "asset": "modular/buildings/university_lutheran_church_20903f1.blend",
+  "asset_sha256": "1d20bba4e6b9932a30b6e62ca26cb4296e27e3c23fa8c72b9bcf3a758191f19b",
+  "identity": "University Lutheran Church · 460 Northwestern Avenue",
+  "identity_source": "audit/university_lutheran_church_20903f1/second_pass/sources/source_index.json",
+  "phase": "Three-story street frontage shared with Fuel Coffee. Church source register identifies the building.",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin",
+  "status": "completed",
+  "exterior": 8.5,
+  "interior": 7.9,
+  "combined": 8.2,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.6,
+        "maximum": 3,
+        "basis": "The three large window groups and narrow horizontal bands read clearly. Glazing is much brighter and less recessed than J.",
+        "sources": [
+          "J",
+          "L"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      },
+      "Entry and character": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "The recessed side door and awning are recognizable. The upper sign appears undersized against the bay width in L.",
+        "sources": [
+          "H",
+          "J",
+          "L"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      },
+      "Massing and roof": {
+        "score": 1.8,
+        "maximum": 2,
+        "basis": "The stepped parapet and three levels match J. Roof detail is difficult to verify from A.",
+        "sources": [
+          "A",
+          "J"
+        ],
+        "views": [
+          "1",
+          "5"
+        ]
+      },
+      "Materials and relief": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "Brick piers and pale courses are present. The wall reads more gray than the warm street elevation.",
+        "sources": [
+          "H",
+          "J"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "The front corner is coherent. The back elevation remains an estimate.",
+        "sources": [
+          "A",
+          "H",
+          "J"
+        ],
+        "views": [
+          "1",
+          "5"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.3,
+        "maximum": 3,
+        "basis": "The worship aisle and open lounge are legible. The stair destination and the mix of café and meeting rooms are less certain.",
+        "sources": [
+          "B",
+          "D",
+          "E"
+        ],
+        "views": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "Distinctive rooms": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "The relief wall, cross and altar rail match the sanctuary. The stone and cross have little separation in the bright render.",
+        "sources": [
+          "B",
+          "C",
+          "F",
+          "I"
+        ],
+        "views": [
+          "2"
+        ]
+      },
+      "Equipment and furnishings": {
+        "score": 1.5,
+        "maximum": 2,
+        "basis": "Rows of brown chairs differ from the black independent chairs in B. The lounge lacks much of the yellow seating contrast in D.",
+        "sources": [
+          "B",
+          "D",
+          "I"
+        ],
+        "views": [
+          "2",
+          "3"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "The timber ceiling is clear. The central lounge ceiling lacks the textured inset and warm lighting in E.",
+        "sources": [
+          "C",
+          "E",
+          "F",
+          "K"
+        ],
+        "views": [
+          "2",
+          "3"
+        ]
+      },
+      "Walkthrough consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "The worship and lounge sequences are plausible. The stair view does not show their full connection.",
+        "sources": [
+          "B",
+          "D",
+          "E"
+        ],
+        "views": [
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "A": "audit/university_lutheran_church_20903f1/second_pass/sources/aerial_esri_z19_clean.jpg",
+    "B": "audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_1.jpg",
+    "C": "audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_2.jpg",
+    "D": "audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_3.jpg",
+    "E": "audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_4.jpg",
+    "F": "audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_5.jpg",
+    "H": "audit/university_lutheran_church_20903f1/second_pass/sources/fuelwest_entrance.jpg",
+    "I": "audit/university_lutheran_church_20903f1/second_pass/sources/ulu_communion.jpg",
+    "J": "audit/university_lutheran_church_20903f1/second_pass/sources/ulu_full_building.jpg",
+    "K": "audit/university_lutheran_church_20903f1/second_pass/sources/ulu_gallery_img_7629.jpg",
+    "L": "audit/university_lutheran_church_20903f1/second_pass/sources/ulu_visit_banner.jpg",
+    "G": "audit/university_lutheran_church_20903f1/second_pass/sources/source_index.json"
+  },
+  "publishers": {
+    "A": "Esri World Imagery.",
+    "B–F": "Cordogan Clark church interiors.",
+    "G": "Church address and source inventory retrieved 2026-12-07.",
+    "H–L": "Fuel West entrance and University Lutheran communion, building, window and visit photographs."
+  },
+  "views": {
+    "1": "audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_1.jpg",
+    "2": "audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_2.jpg",
+    "3": "audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_3.jpg",
+    "4": "audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_4.jpg",
+    "5": "audit/campus_photo_review/revisions/39/1d20bba4e6b9/section.jpg"
+  },
+  "limitations": [
+    "No comparable close photographs of rear doors or the whole upper circulation route.",
+    "The stained glass is interpreted and the street-level coffee layout is uncertain."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "H",
+        "J",
+        "L"
+      ],
+      "views": [
+        "1",
+        "2"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Compare the upper sign span against the left window group in L. Check lettering height before adjusting the recess."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "B",
+        "D",
+        "I"
+      ],
+      "views": [
+        "2",
+        "3"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "Match the dark sanctuary chair shells and thin legs in B. Restore the alternating yellow and patterned cushions in D."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "C",
+        "E",
+        "F",
+        "K"
+      ],
+      "views": [
+        "2",
+        "3"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "Match the central lounge ceiling insert and pendant spacing to E. Preserve the distinct curved sanctuary soffit."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/university_lutheran_church_20903f1.blend",
+    "sha256": "1d20bba4e6b9932a30b6e62ca26cb4296e27e3c23fa8c72b9bcf3a758191f19b",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 20,
+    "bounds": [
+      [
+        -15.1943,
+        -15.1432,
+        -2.84
+      ],
+      [
+        14.8714,
+        18.2609,
+        13.94
+      ]
+    ],
+    "libraries": [],
+    "external": [],
+    "collections": [
+      "Asset_university_lutheran_church_20903f1"
+    ],
+    "rank": 39,
+    "lfs_match": true
+  },
+  "portability": "No linked libraries or external paths. Blender and LFS digests agree. The perspective and section records match the saved file.",
+  "section_reading": "The cut shows an open main floor with repeated small table groups, service rooms and a perimeter stair. It cannot locate every upper worship feature."
+}
