@@ -1324,18 +1324,18 @@
   "modular/buildings/marriot_hall_7cd3eb5.blend": {
     "rank": 41,
     "name": "Marriott Hall",
-    "asset_sha256": "781aa2f10e659e986905f556987793eede63302b606bae5da5d03200b75d7d84",
-    "exterior": 8.8,
+    "asset_sha256": "1a81dba7f004887f553119f2af11701ec7449753ab7d8f00e9d9e2f662f5a476",
+    "exterior": 8.9,
     "interior": 8.8,
     "status": "official",
-    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. The countertop appliance and rack improved. Desk sweep and lettering still differ.",
-    "previous": "audit/strict_top50/grades/2026-12-18-cycle-004/41/prior.md",
+    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. The raised lettering matches the street image more closely. Desk curvature and camera details remain approximate.",
+    "previous": "audit/strict_top50/grades/2026-12-18-cycle-005/41/prior.md",
     "views": [
-      "audit/strict_top50/grades/2026-12-18-cycle-004/41/views.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-004/41/section.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-004/41/19.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-004/41/20.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-004/41/comparison.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-005/41/views.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/41/section.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/41/19.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/41/20.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/41/comparison.jpg"
     ],
     "references": [
       "audit/marriot_hall_7cd3eb5/second_pass/sources/aerial_zoom_clean.png",
