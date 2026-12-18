@@ -1,0 +1,476 @@
+{
+  "rank": 18,
+  "asset": "modular/buildings/neil_armstrong_hall.blend",
+  "asset_sha256": "5e54f308923279040aa3d14d3848d6eb7328cdf2528896e10b2116421bd4979e",
+  "identity": "ARMS · Neil Armstrong Hall · 701 W Stadium Avenue · FID 642",
+  "identity_source": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+  "phase": "Round 5 · NW bridge fascia and mullions",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin",
+  "status": "completed",
+  "exterior": 8.8,
+  "interior": 8.0,
+  "combined": 8.4,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.7,
+        "maximum": 3,
+        "basis": "Curtain wall framing turns the corner correctly. The model has stronger pale mullions and less depth through the glass than in A.",
+        "sources": [
+          "A",
+          "B",
+          "C"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      },
+      "Entry and character": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "The swept canopy and bench establish the approach. Fine door rails and the dark recess below the canopy read less strongly.",
+        "sources": [
+          "A",
+          "H",
+          "I"
+        ],
+        "views": [
+          "1"
+        ]
+      },
+      "Massing and roof": {
+        "score": 1.9,
+        "maximum": 2,
+        "basis": "The acute roof tip, long bar and angled ends agree. Rooftop penetrations are estimates.",
+        "sources": [
+          "A",
+          "C",
+          "F"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      },
+      "Materials and relief": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "Red soffit and light parapet contrast appropriately. The broad brick panel looks more uniform and pink than the dark masonry in C.",
+        "sources": [
+          "B",
+          "C",
+          "I"
+        ],
+        "views": [
+          "1"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "Opposite glazed corners are consistent. The long service side has limited close evidence.",
+        "sources": [
+          "A",
+          "B",
+          "H",
+          "I"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.4,
+        "maximum": 3,
+        "basis": "Concrete-toned bridge fascia and repeated narrow mullions now separate the layers shown in E. Upper teaching routes remain uncertain.",
+        "sources": [
+          "D",
+          "E",
+          "F"
+        ],
+        "views": [
+          "1",
+          "2",
+          "3",
+          "K",
+          "L",
+          "M"
+        ]
+      },
+      "Distinctive rooms": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "A suspended conical capsule anchors the lobby. The open multilevel exhibit reads more enclosed below the bridges than in D.",
+        "sources": [
+          "D",
+          "E"
+        ],
+        "views": [
+          "1"
+        ]
+      },
+      "Equipment and furnishings": {
+        "score": 1.6,
+        "maximum": 2,
+        "basis": "Panel seams and suspension lines are modeled. The lecture room has repetitive desk rows and little visible equipment. Furniture is an estimate.",
+        "sources": [
+          "D",
+          "F"
+        ],
+        "views": [
+          "1"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "The darker concrete fascia and metal uprights read separately from the glass rails. Underside lighting remains simplified.",
+        "sources": [
+          "D",
+          "E"
+        ],
+        "views": [
+          "1",
+          "2",
+          "K",
+          "L",
+          "M"
+        ]
+      },
+      "Walkthrough consistency": {
+        "score": 0.7,
+        "maximum": 1,
+        "basis": "The entry and atrium sequence is coherent. No continuous upper-level tour verifies teaching and research rooms.",
+        "sources": [
+          "D",
+          "E",
+          "F"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "A": "audit/neil_armstrong_hall/second_pass/sources/kawneer_stadium_ave_hero.jpg",
+    "B": "audit/neil_armstrong_hall/second_pass/sources/agm2008_north_facade_010.jpg",
+    "C": "audit/neil_armstrong_hall/second_pass/sources/agm2008_west_wing_nw_013.jpg",
+    "D": "audit/neil_armstrong_hall/second_pass/sources/commons_interior_capsule_2025.jpg",
+    "E": "audit/neil_armstrong_hall/second_pass/sources/frp_nw_lobby_bridges_02.jpg",
+    "F": "audit/neil_armstrong_hall/second_pass/sources/mdpi_sensors2020_fig4_entrance_plan.jpg",
+    "H": "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_03.jpg",
+    "I": "audit/neil_armstrong_hall/second_pass/sources/dbwm_neil_armstrong_1.jpg",
+    "G": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json"
+  },
+  "publishers": {
+    "A, B, C, I": "Kawneer, AGM Company and Design & Build with Metal / Arconic project photographs.",
+    "D, H": "Wikimedia Commons, 2025 capsule and 2016 facade.",
+    "E, F": "Fink Roberts & Petrie lobby photograph and Sensors (2020) figure 4. See Armstrong second_pass/reference_index.json.",
+    "G": "Purdue GIS snapshot. Repository sources checked 2026-12-18."
+  },
+  "views": {
+    "1": "audit/strict_top50/grades/2026-12-18-cycle-005/18/views_1.jpg",
+    "2": "audit/strict_top50/grades/2026-12-18-cycle-005/18/views_2.jpg",
+    "3": "audit/strict_top50/grades/2026-12-18-cycle-005/18/views_3.jpg",
+    "4": "audit/strict_top50/grades/2026-12-18-cycle-005/18/section.jpg",
+    "K": "audit/strict_top50/grades/2026-12-18-cycle-005/18/11.jpg",
+    "L": "audit/strict_top50/grades/2026-12-18-cycle-005/18/12.jpg",
+    "M": "audit/strict_top50/grades/2026-12-18-cycle-005/18/comparison.jpg"
+  },
+  "limitations": [
+    "End photographs give stronger evidence than the back elevation and roof equipment.",
+    "The capsule is visible from below. Lecture seating, upper lab contents and bridge detailing are less constrained."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "A",
+        "B",
+        "C"
+      ],
+      "views": [
+        "1",
+        "2"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Compare mullion widths to the door frame at the Stadium Avenue corner. Test glazing transmission under the same daylight before changing frame depth."
+    },
+    {
+      "side": "Exterior",
+      "sources": [
+        "B",
+        "C",
+        "I"
+      ],
+      "views": [
+        "1"
+      ],
+      "severity": "minor",
+      "confidence": "medium",
+      "observation_and_action": "Match the west return brick value and coursing to C, accounting for the overcast lighting."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "D",
+        "E"
+      ],
+      "views": [
+        "1",
+        "2",
+        "3",
+        "K",
+        "L",
+        "M"
+      ],
+      "severity": "major",
+      "confidence": "medium",
+      "observation_and_action": "The bridge fascia and glass uprights now read separately. Verify far bridge thickness, handrail offsets and capsule clearance against E before further changes."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "D",
+        "E"
+      ],
+      "views": [
+        "1"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Recheck capsule clearance and the adjacent glazed wall from below against D before modifying the suspension or wall returns."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/neil_armstrong_hall.blend",
+    "sha256": "5e54f308923279040aa3d14d3848d6eb7328cdf2528896e10b2116421bd4979e",
+    "version": "5.3.1",
+    "meshes": 2374,
+    "faces": 398218,
+    "invalid": [],
+    "bounds": [
+      [
+        -93.808,
+        -42.3197,
+        -0.1
+      ],
+      [
+        89.695,
+        21.632,
+        22.9105
+      ]
+    ],
+    "external": [
+      "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\neil_armstrong_hall\\assets\\r08_e899a2878020.blend",
+      "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\neil_armstrong_hall\\assets\\r08_e899a2878020.blend"
+    ],
+    "libraries": [],
+    "collection": "Asset_neil_armstrong_hall",
+    "views": [
+      [
+        "approach",
+        [
+          132.85999999999999,
+          -199.1,
+          21
+        ],
+        [
+          0.0,
+          -8.0,
+          8.82
+        ],
+        31
+      ],
+      [
+        "reverse",
+        [
+          -149.23999999999998,
+          157.62,
+          29.4
+        ],
+        [
+          0.0,
+          -8.0,
+          8.82
+        ],
+        32
+      ],
+      [
+        "entry",
+        [
+          -101,
+          32,
+          3
+        ],
+        [
+          -71,
+          9,
+          9
+        ],
+        29
+      ],
+      [
+        "roof",
+        [
+          8.0,
+          -62.0,
+          221
+        ],
+        [
+          0.0,
+          -8.0,
+          0
+        ],
+        34
+      ],
+      [
+        "in floor",
+        [
+          -28,
+          -6,
+          1.65
+        ],
+        [
+          -38,
+          -6,
+          6.8
+        ],
+        18
+      ],
+      [
+        "in atrium",
+        [
+          -44,
+          -5,
+          2
+        ],
+        [
+          -33,
+          -6,
+          6
+        ],
+        19
+      ],
+      [
+        "in capsule",
+        [
+          -40.0,
+          -10.0,
+          8.7
+        ],
+        [
+          -35.0,
+          -5.8,
+          8.8
+        ],
+        23
+      ],
+      [
+        "in theatre",
+        [
+          -61.0,
+          -23.0,
+          2.2
+        ],
+        [
+          -53.0,
+          -18.0,
+          2.8
+        ],
+        19
+      ],
+      [
+        "entry detail",
+        [
+          -81,
+          17,
+          1.68
+        ],
+        [
+          -72,
+          5,
+          3.5
+        ],
+        27
+      ],
+      [
+        "nameplate",
+        [
+          -85.5,
+          9.55,
+          2.3
+        ],
+        [
+          -77.52,
+          0.57,
+          2.05
+        ],
+        32
+      ],
+      [
+        "statue",
+        [
+          -76.8,
+          13.65,
+          1.35
+        ],
+        [
+          -73.15,
+          10.57,
+          0.98
+        ],
+        45
+      ],
+      [
+        "in NW lobby",
+        [
+          -62,
+          8.9,
+          1.65
+        ],
+        [
+          -64,
+          14,
+          6.8
+        ],
+        15
+      ],
+      [
+        "in NW rail",
+        [
+          -61,
+          10,
+          6.65
+        ],
+        [
+          -65,
+          13.65,
+          6.15
+        ],
+        32
+      ]
+    ],
+    "stable": true,
+    "lighting": "Review world RGB 0.70 0.76 0.84, sun 2.6, 37 W interior fill, Cycles 8 samples, denoised."
+  },
+  "portability": "Blender 5.3.1 reopened the saved file. The bridge slab finish and added mullion copies validated. Apollo mesh weak references remain local origin metadata with no missing linked libraries. Bounds and the Asset_neil_armstrong_hall collection were unchanged, with no external paths or linked libraries.",
+  "section_reading": "The 1.86 m cut shows angled end wings, a long circulation spine and tiered teaching spaces. The entrance diagram locates access points but does not establish every lab partition.",
+  "previous_sha256": "0981b3ac7934697b5b3d4178512548b1f68b35e5f93def3ce3e2d88475d5974f"
+}

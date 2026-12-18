@@ -1001,12 +1001,12 @@
       "name": "Neil Armstrong Hall",
       "owner": "Rossen",
       "asset": "modular/buildings/neil_armstrong_hall.blend",
-      "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/18/0981b3ac7934/README.md) · official",
+      "official_cell": "[8.8/10 ext · 8.0/10 int](audit/strict_top50/reviews/rank-18-neil-armstrong-hall.md) · official",
       "strict_cell": "[8.4/10](audit/strict_top50/reviews/rank-18-neil-armstrong-hall.md)",
-      "game_cell": "Partial · 1210 tested",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "0981b3ac7934697b5b3d4178512548b1f68b35e5f93def3ce3e2d88475d5974f",
+      "asset_sha256": "5e54f308923279040aa3d14d3848d6eb7328cdf2528896e10b2116421bd4979e",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/18/0981b3ac7934/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/18/0981b3ac7934/README.md",
@@ -1023,7 +1023,7 @@
       },
       "status": "completed",
       "strict_exterior": 8.8,
-      "strict_interior": 7.9,
+      "strict_interior": 8.0,
       "strict_combined": 8.4,
       "gates": {
         "identity": true,
@@ -1040,7 +1040,7 @@
       "grader": "Tobin",
       "grade_basis": "independent_strict_review",
       "review_packet": "audit/strict_top50/reviews/rank-18-neil-armstrong-hall.md",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/18.json"
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-005/18.json"
     },
     {
       "rank": 19,

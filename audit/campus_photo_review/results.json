@@ -540,31 +540,33 @@
   "modular/buildings/neil_armstrong_hall.blend": {
     "rank": 18,
     "name": "Neil Armstrong Hall",
-    "asset_sha256": "0981b3ac7934697b5b3d4178512548b1f68b35e5f93def3ce3e2d88475d5974f",
-    "exterior": 9.2,
-    "interior": 9.1,
+    "asset_sha256": "5e54f308923279040aa3d14d3848d6eb7328cdf2528896e10b2116421bd4979e",
+    "exterior": 8.4,
+    "interior": 8.0,
     "status": "official",
-    "finding": "The northwest approach now faces the seated bronze toward the plaza, matching the photograph. The entrance close-up resolves the canopy reveal, aluminum caps, pane joints and pull bars. Raised metal lettering catches the light on the brick return. Both long elevations, the roof, the low brick wing and glazed return preserve the silhouette. Some roof details and the depths of panel joints are approximate. The floor and reverse views confirm the suspended exhibit and open white trusses against the red soffit. Visible panel divisions, suspension points and lower rim survive in the closer gallery view. The stepped classroom has desk runs, dark seats and a broad acoustic wall. Fine equipment and the scale of individual fasteners remain inferred. The statue and bench now rotate together about the bench center. The sculpted face is interpretive. The sign, statue and suspended exhibit have inspect tags. The glazed entry is still a static assembly.",
-    "previous": "[9.23/10 ext · 9.12/10 int (solo)](audit/five/18.md) · [Earlier review](audit/neil_armstrong_hall/second_pass/review_r12/result.json)",
+    "finding": "The NW bridge fascia and mullions now separate concrete, glass and metal layers shown in source E. Capsule clearance and upper teaching routes remain uncertain.",
+    "previous": "audit/strict_top50/grades/2026-12-18-cycle-005/18/prior.md",
     "views": [
-      "audit/campus_photo_review/revisions/18/0981b3ac7934/views.jpg",
-      "audit/campus_photo_review/revisions/18/0981b3ac7934/section.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-005/18/views_1.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/18/views_2.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/18/views_3.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/18/section.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/18/11.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/18/12.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/18/comparison.jpg"
     ],
     "references": [
-      "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg",
-      "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_02.jpg",
-      "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_StadiumAveEntrance.jpg",
+      "audit/neil_armstrong_hall/second_pass/sources/kawneer_stadium_ave_hero.jpg",
+      "audit/neil_armstrong_hall/second_pass/sources/agm2008_north_facade_010.jpg",
+      "audit/neil_armstrong_hall/second_pass/sources/agm2008_west_wing_nw_013.jpg",
       "audit/neil_armstrong_hall/second_pass/sources/commons_interior_capsule_2025.jpg",
-      "audit/neil_armstrong_hall/second_pass/r09/interior/arms1010.png",
-      "audit/neil_armstrong_hall/second_pass/r09/interior/atrium_balcony.png",
-      "audit/neil_armstrong_hall/second_pass/r09/interior/atrium_sw.png",
-      "audit/neil_armstrong_hall/second_pass/r11/interior/tower_lobby.png",
-      "audit/neil_armstrong_hall/second_pass/r11/interior/w3_office.png",
-      "audit/neil_armstrong_hall/second_pass/sources/user_provided_rear_entrance_1.jpg",
-      "https://specials-images.forbesimg.com/imageserve/5f9ad9d8342d5dc17fba9182/960x0.jpg?fit=scale",
-      "https://upload.wikimedia.org/wikipedia/commons/e/ed/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_03.jpg"
+      "audit/neil_armstrong_hall/second_pass/sources/frp_nw_lobby_bridges_02.jpg",
+      "audit/neil_armstrong_hall/second_pass/sources/mdpi_sensors2020_fig4_entrance_plan.jpg",
+      "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_03.jpg",
+      "audit/neil_armstrong_hall/second_pass/sources/dbwm_neil_armstrong_1.jpg",
+      "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json"
     ],
-    "report": "audit/campus_photo_review/revisions/18/0981b3ac7934/README.md"
+    "report": "audit/strict_top50/reviews/rank-18-neil-armstrong-hall.md"
   },
   "modular/buildings/stone_hall_ston_d3f479a.blend": {
     "rank": 19,

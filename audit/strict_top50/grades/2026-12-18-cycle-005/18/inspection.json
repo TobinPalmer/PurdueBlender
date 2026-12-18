@@ -1,0 +1,212 @@
+{
+  "asset": "modular/buildings/neil_armstrong_hall.blend",
+  "sha256": "5e54f308923279040aa3d14d3848d6eb7328cdf2528896e10b2116421bd4979e",
+  "version": "5.3.1",
+  "meshes": 2374,
+  "faces": 398218,
+  "invalid": [],
+  "bounds": [
+    [
+      -93.808,
+      -42.3197,
+      -0.1
+    ],
+    [
+      89.695,
+      21.632,
+      22.9105
+    ]
+  ],
+  "external": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\neil_armstrong_hall\\assets\\r08_e899a2878020.blend",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\neil_armstrong_hall\\assets\\r08_e899a2878020.blend"
+  ],
+  "libraries": [],
+  "collection": "Asset_neil_armstrong_hall",
+  "views": [
+    [
+      "approach",
+      [
+        132.85999999999999,
+        -199.1,
+        21
+      ],
+      [
+        0.0,
+        -8.0,
+        8.82
+      ],
+      31
+    ],
+    [
+      "reverse",
+      [
+        -149.23999999999998,
+        157.62,
+        29.4
+      ],
+      [
+        0.0,
+        -8.0,
+        8.82
+      ],
+      32
+    ],
+    [
+      "entry",
+      [
+        -101,
+        32,
+        3
+      ],
+      [
+        -71,
+        9,
+        9
+      ],
+      29
+    ],
+    [
+      "roof",
+      [
+        8.0,
+        -62.0,
+        221
+      ],
+      [
+        0.0,
+        -8.0,
+        0
+      ],
+      34
+    ],
+    [
+      "in floor",
+      [
+        -28,
+        -6,
+        1.65
+      ],
+      [
+        -38,
+        -6,
+        6.8
+      ],
+      18
+    ],
+    [
+      "in atrium",
+      [
+        -44,
+        -5,
+        2
+      ],
+      [
+        -33,
+        -6,
+        6
+      ],
+      19
+    ],
+    [
+      "in capsule",
+      [
+        -40.0,
+        -10.0,
+        8.7
+      ],
+      [
+        -35.0,
+        -5.8,
+        8.8
+      ],
+      23
+    ],
+    [
+      "in theatre",
+      [
+        -61.0,
+        -23.0,
+        2.2
+      ],
+      [
+        -53.0,
+        -18.0,
+        2.8
+      ],
+      19
+    ],
+    [
+      "entry detail",
+      [
+        -81,
+        17,
+        1.68
+      ],
+      [
+        -72,
+        5,
+        3.5
+      ],
+      27
+    ],
+    [
+      "nameplate",
+      [
+        -85.5,
+        9.55,
+        2.3
+      ],
+      [
+        -77.52,
+        0.57,
+        2.05
+      ],
+      32
+    ],
+    [
+      "statue",
+      [
+        -76.8,
+        13.65,
+        1.35
+      ],
+      [
+        -73.15,
+        10.57,
+        0.98
+      ],
+      45
+    ],
+    [
+      "in NW lobby",
+      [
+        -62,
+        8.9,
+        1.65
+      ],
+      [
+        -64,
+        14,
+        6.8
+      ],
+      15
+    ],
+    [
+      "in NW rail",
+      [
+        -61,
+        10,
+        6.65
+      ],
+      [
+        -65,
+        13.65,
+        6.15
+      ],
+      32
+    ]
+  ],
+  "stable": true,
+  "lighting": "Review world RGB 0.70 0.76 0.84, sun 2.6, 37 W interior fill, Cycles 8 samples, denoised."
+}

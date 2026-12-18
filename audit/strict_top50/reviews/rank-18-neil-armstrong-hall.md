@@ -1,27 +1,25 @@
-# Neil Armstrong Hall · Strict review · Rank 18
+# Neil Armstrong Hall · Round 5
 
-8.8 ext · 7.9 int · **8.4** combined
-
-Codex · Tobin · 2026-12-18 · [Score record](../grades/2026-12-18/18.json) · [Blender inspection](../tobin/2026-12-18/inspection.json)
+**8.8 exterior · 8.0 interior · 8.4 combined** · 2026-12-18 · Codex, Tobin
 
 ARMS · Neil Armstrong Hall · 701 W Stadium Avenue · FID 642
-Glazed engineering hall and suspended Apollo exhibit, checked against photographs from multiple years.
 
-[Saved model](../../../modular/buildings/neil_armstrong_hall.blend) · SHA-256 `0981b3ac7934697b5b3d4178512548b1f68b35e5f93def3ce3e2d88475d5974f`
+[Library](../../../modular/buildings/neil_armstrong_hall.blend) · SHA-256 `5e54f308923279040aa3d14d3848d6eb7328cdf2528896e10b2116421bd4979e`
 
-Both Apollo meshes have library=None. Two library_weak_reference paths record their append origin only. No linked libraries or missing files on factory reopen. LFS and both view records match.
+[Score record](../grades/2026-12-18-cycle-005/18.json) · [Baseline](../grades/2026-12-18/18.json) · [Inspection](../grades/2026-12-18-cycle-005/18/inspection.json) · [Section settings](../grades/2026-12-18-cycle-005/18/sections.json)
+
+Source E shows concrete bridge fascia, transparent rails and repeated narrow uprights in the northwest lobby. The revised file darkens the bridge slab finish, adds narrow mullions and keeps the existing glass rails. K and L show matched NW close views. M compares both views with unchanged cameras and lighting. The capsule and teaching route remain uncertain.
+
+Blender 5.3.1 reopened the saved file. The bridge slab finish and added mullion copies validated. Apollo mesh weak references remain local origin metadata with no missing linked libraries. Bounds and the Asset_neil_armstrong_hall collection were unchanged, with no external paths or linked libraries.
 The 1.86 m cut shows angled end wings, a long circulation spine and tiered teaching spaces. The entrance diagram locates access points but does not establish every lab partition.
 
-## Findings for the next pass
+## Comparison
 
-- **Exterior** · moderate severity · medium confidence · A,B,C → 1,2 · Compare mullion widths to the door frame at the Stadium Avenue corner. Test glazing transmission under the same daylight before changing frame depth.
-- **Exterior** · minor severity · medium confidence · B,C,I → 1 · Match the west return brick value and coursing to C, accounting for the overcast lighting.
-- **Interior** · major severity · medium confidence · D,E → 1 · Inspect the bridge from the Fink Roberts & Petrie angle. Separate concrete fascia, glass rail and narrow top cap where the reviewed balcony reads as a solid white strip.
-- **Interior** · moderate severity · medium confidence · D,E → 1 · Recheck capsule clearance and the adjacent glazed wall from below against D before modifying the suspension or wall returns.
+![NW bridge before and after](../grades/2026-12-18-cycle-005/18/comparison.jpg)
 
 ## Exterior
 
-| Criterion | Points | Sources → views | Assessment |
+| Criterion | Award | Sources → views | Assessment |
 |---|---:|---|---|
 | Openings and glazing | 2.7/3 | A,B,C → 1,2 | Curtain wall framing turns the corner correctly. The model has stronger pale mullions and less depth through the glass than in A. |
 | Entry and character | 2.2/2.5 | A,H,I → 1 | The swept canopy and bench establish the approach. Fine door rails and the dark recess below the canopy read less strongly. |
@@ -31,20 +29,27 @@ The 1.86 m cut shows angled end wings, a long circulation spine and tiered teach
 
 ## Interior
 
-| Criterion | Points | Sources → views | Assessment |
+| Criterion | Award | Sources → views | Assessment |
 |---|---:|---|---|
-| Layout and circulation | 2.4/3 | D,E,F → 1,2 | Entry void and bridges are present. The connection between levels is harder to read than the stair and glazed edge in E. |
+| Layout and circulation | 2.4/3 | D,E,F → 1,2,3,K,L,M | Concrete-toned bridge fascia and repeated narrow mullions now separate the layers shown in E. Upper teaching routes remain uncertain. |
 | Distinctive rooms | 2.1/2.5 | D,E → 1 | A suspended conical capsule anchors the lobby. The open multilevel exhibit reads more enclosed below the bridges than in D. |
 | Equipment and furnishings | 1.6/2 | D,F → 1 | Panel seams and suspension lines are modeled. The lecture room has repetitive desk rows and little visible equipment. Furniture is an estimate. |
-| Finishes and lighting | 1.1/1.5 | D,E → 1 | Near-white opaque balcony bands contrast with the transparent rails and exposed concrete in E. The exhibit underside appears uniformly dark. |
+| Finishes and lighting | 1.2/1.5 | D,E → 1,2,K,L,M | The darker concrete fascia and metal uprights read separately from the glass rails. Underside lighting remains simplified. |
 | Walkthrough consistency | 0.7/1 | D,E,F → 1,2 | The entry and atrium sequence is coherent. No continuous upper-level tour verifies teaching and research rooms. |
 
-## Limits
+## Remaining findings
+
+- Moderate · medium confidence · A,B,C → 1,2 · Compare mullion widths to the door frame at the Stadium Avenue corner. Test glazing transmission under the same daylight before changing frame depth.
+- Minor · medium confidence · B,C,I → 1 · Match the west return brick value and coursing to C, accounting for the overcast lighting.
+- Major · medium confidence · D,E → 1,2,3,K,L,M · The bridge fascia and glass uprights now read separately. Verify far bridge thickness, handrail offsets and capsule clearance against E before further changes.
+- Moderate · medium confidence · D,E → 1 · Recheck capsule clearance and the adjacent glazed wall from below against D before modifying the suspension or wall returns.
+
+## Evidence and views
 
 End photographs give stronger evidence than the back elevation and roof equipment.
 The capsule is visible from below. Lecture seating, upper lab contents and bridge detailing are less constrained.
 
-## Evidence and model views
+### Sources
 
 - [A · kawneer_stadium_ave_hero.jpg](../../../audit/neil_armstrong_hall/second_pass/sources/kawneer_stadium_ave_hero.jpg)
 - [B · agm2008_north_facade_010.jpg](../../../audit/neil_armstrong_hall/second_pass/sources/agm2008_north_facade_010.jpg)
@@ -55,10 +60,18 @@ The capsule is visible from below. Lecture seating, upper lab contents and bridg
 - [H · Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_03.jpg](../../../audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_03.jpg)
 - [I · dbwm_neil_armstrong_1.jpg](../../../audit/neil_armstrong_hall/second_pass/sources/dbwm_neil_armstrong_1.jpg)
 - [G · official_purdue_buildings_wgs84_snapshot.json](../../../research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json)
-- [1 · views.jpg](../../../audit/campus_photo_review/revisions/18/0981b3ac7934/views.jpg)
-- [2 · section.jpg](../../../audit/campus_photo_review/revisions/18/0981b3ac7934/section.jpg)
 
-- A, B, C, I · Kawneer, AGM Company and Design & Build with Metal / Arconic project photographs.
-- D, H · Wikimedia Commons, 2025 capsule and 2016 facade.
-- E, F · Fink Roberts & Petrie lobby photograph and Sensors (2020) figure 4. See Armstrong second_pass/reference_index.json.
-- G · Purdue GIS snapshot. Repository sources checked 2026-12-18.
+### Views
+
+- [1 · views_1.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/18/views_1.jpg)
+- [2 · views_2.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/18/views_2.jpg)
+- [3 · views_3.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/18/views_3.jpg)
+- [4 · section.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/18/section.jpg)
+- [K · 11.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/18/11.jpg)
+- [L · 12.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/18/12.jpg)
+- [M · comparison.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/18/comparison.jpg)
+
+- Kawneer, AGM Company and Design & Build with Metal / Arconic project photographs.
+- Wikimedia Commons, 2025 capsule and 2016 facade.
+- Fink Roberts & Petrie lobby photograph and Sensors (2020) figure 4. See Armstrong second_pass/reference_index.json.
+- Purdue GIS snapshot. Repository sources checked 2026-12-18.
