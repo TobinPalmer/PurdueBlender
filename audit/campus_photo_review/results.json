@@ -1547,18 +1547,18 @@
   "modular/buildings/st_thomas_aquinas_5535390.blend": {
     "rank": 47,
     "name": "St. Thomas Aquinas Center",
-    "asset_sha256": "bb22ae4f755a4ab0d5752d51108b58c97196f53be172063b9848be33b2099d9d",
+    "asset_sha256": "4d371e0633c60fbb31d14cdcd20fcd145414172b6a37b4afea766a1fba9cb7f9",
     "exterior": 8.9,
     "interior": 7.9,
     "status": "official",
-    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. The serif lettering matches the street photograph more closely. The ramp ends above the floor without a landing.",
-    "previous": "audit/strict_top50/grades/2026-12-18-cycle-003/47/prior.md",
+    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. The west panes are brighter but the upper row and nave still read dark against H. The ramp ends above the floor without a landing.",
+    "previous": "audit/strict_top50/grades/2026-12-18-cycle-004/47/prior.md",
     "views": [
-      "audit/strict_top50/grades/2026-12-18-cycle-003/47/views.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-003/47/section.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-003/47/23.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-003/47/24.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-003/47/comparison.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-004/47/views.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-004/47/section.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-004/47/23.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-004/47/24.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-004/47/comparison.jpg"
     ],
     "references": [
       "audit/st_thomas_aquinas_5535390/second_pass/sources/homeofpurdue_exterior_2020.jpg",

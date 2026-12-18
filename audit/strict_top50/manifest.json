@@ -2737,7 +2737,7 @@
       "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "bb22ae4f755a4ab0d5752d51108b58c97196f53be172063b9848be33b2099d9d",
+      "asset_sha256": "4d371e0633c60fbb31d14cdcd20fcd145414172b6a37b4afea766a1fba9cb7f9",
       "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/47/nave/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/47/nave/README.md",
@@ -2795,7 +2795,7 @@
       "grader": "Tobin",
       "grade_basis": "independent_strict_review",
       "review_packet": "audit/strict_top50/reviews/rank-47-st-thomas-aquinas-center.md",
-      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-003/47.json"
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-004/47.json"
     },
     {
       "rank": 48,

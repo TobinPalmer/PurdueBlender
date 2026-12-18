@@ -1,0 +1,615 @@
+{
+  "rank": 47,
+  "asset": "modular/buildings/st_thomas_aquinas_5535390.blend",
+  "asset_sha256": "4d371e0633c60fbb31d14cdcd20fcd145414172b6a37b4afea766a1fba9cb7f9",
+  "identity": "St. Thomas Aquinas Center · 535 State Street · GIS 852",
+  "identity_source": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+  "phase": "Round 4 · West nave daylight",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin",
+  "status": "completed",
+  "exterior": 8.9,
+  "interior": 7.9,
+  "combined": 8.4,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.6,
+        "maximum": 3,
+        "basis": "The three west openings retain their divisions. The upper panes remain darker than H under the review sky.",
+        "sources": [
+          "A",
+          "E",
+          "H"
+        ],
+        "views": [
+          "V",
+          "K",
+          "L",
+          "M"
+        ]
+      },
+      "Entry and character": {
+        "score": 2.4,
+        "maximum": 2.5,
+        "basis": "The serif capitals, wider tracking on the smaller line and three-part emblem now read closer to E. The canopy depth and exact lettering weight remain uncertain.",
+        "sources": [
+          "A",
+          "E"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Massing and roof": {
+        "score": 1.9,
+        "maximum": 2,
+        "basis": "Tower, main gable and flat addition fit B. The small connecting roof details are uncertain.",
+        "sources": [
+          "A",
+          "B",
+          "C",
+          "F"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      },
+      "Materials and relief": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "Brick reads darker and more uniform than in the daytime references. The tower opening pattern is visible.",
+        "sources": [
+          "A",
+          "E"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "The corner and street approach are coherent. The rear wing is mainly constrained from above.",
+        "sources": [
+          "A",
+          "B",
+          "D",
+          "E"
+        ],
+        "views": [
+          "V"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.3,
+        "maximum": 3,
+        "basis": "Two booths are visible under the windows. The modeled slope ends above the terrazzo with no continuous upper landing. F does not establish the plan.",
+        "sources": [
+          "F",
+          "H"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      },
+      "Distinctive rooms": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "The repeated dark squares now follow the west windows as in H. Their relief imagery and exact spacing remain unresolved.",
+        "sources": [
+          "C",
+          "F",
+          "H"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Equipment and furnishings": {
+        "score": 1.5,
+        "maximum": 2,
+        "basis": "The pew ends agree broadly. Organ controls and hymnal placement are estimates beyond the wedding photograph.",
+        "sources": [
+          "H"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "Diffuse transmission lifts the middle panes against the plaster. The top row remains gray and the nave lacks the bright ambient light in H. Score held.",
+        "sources": [
+          "F",
+          "H"
+        ],
+        "views": [
+          "K",
+          "L",
+          "M",
+          "V"
+        ]
+      },
+      "Walkthrough consistency": {
+        "score": 0.7,
+        "maximum": 1,
+        "basis": "The public aisle is readable in both directions. The transition into the separate hall and education wing is incomplete in the views.",
+        "sources": [
+          "F",
+          "H"
+        ],
+        "views": [
+          "V"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "A": "audit/st_thomas_aquinas_5535390/second_pass/sources/homeofpurdue_exterior_2020.jpg",
+    "B": "audit/st_thomas_aquinas_5535390/second_pass/sources/indiana_2023_ortho_st_thomas_overlay.jpg",
+    "C": "audit/st_thomas_aquinas_5535390/second_pass/sources/indiana_architect_p-13.png",
+    "D": "audit/st_thomas_aquinas_5535390/second_pass/sources/pinola_photo_2025-01-03.jpg",
+    "E": "audit/st_thomas_aquinas_5535390/second_pass/sources/wbaa_exterior_2017.jpg",
+    "G": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+    "F": "audit/st_thomas_aquinas_5535390/second_pass/sources/project_renewal_page_snapshot_2026-10-30.md",
+    "H": "https://images.squarespace-cdn.com/content/v1/6207dafb38f3ab7b7536bd01/1750888189414-NMVQUKG8S2Q95BY5YN0C/St.+Thomas+church+wedding+mass+ceremony+pictures+west+lafayette+Indiana+heather+corbin+photography-3.jpg"
+  },
+  "publishers": {
+    "A–E": "Home of Purdue, Indiana 2023 aerial, Indiana Architect, Pinola and WBAA. See parish asset source_index.json.",
+    "F, H": "Boiler Catholics project status transcribed 2026-10-30 and Heather Corbin Photography wedding aisle view accessed 2026-12-18.",
+    "G": "Purdue GIS snapshot. Repository sources checked 2026-12-18."
+  },
+  "views": {
+    "V": "audit/strict_top50/grades/2026-12-18-cycle-004/47/views.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18-cycle-004/47/section.jpg",
+    "K": "audit/strict_top50/grades/2026-12-18-cycle-004/47/23.jpg",
+    "L": "audit/strict_top50/grades/2026-12-18-cycle-004/47/24.jpg",
+    "M": "audit/strict_top50/grades/2026-12-18-cycle-004/47/comparison.jpg"
+  },
+  "limitations": [
+    "West window divisions are better documented than altar-side colors.",
+    "The organ console, library, classrooms and lower hall have little direct photographic support.",
+    "Nimbus Roman Bold approximates the inscription. The measured dimensions describe the model only.",
+    "The exposure and outdoor lighting in H are unknown. Pixel samples compare the two renders only."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "A",
+        "E"
+      ],
+      "views": [
+        "V"
+      ],
+      "severity": "minor",
+      "confidence": "medium",
+      "observation_and_action": "Compare canopy edge depth with A and letter weight and spacing with a square-on view of the sign."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "F",
+        "H"
+      ],
+      "views": [
+        "V",
+        "S"
+      ],
+      "severity": "major",
+      "confidence": "medium",
+      "observation_and_action": "The 5 m slope rises from z 0.10 to 0.48 m, then drops to the floor near a partition. Obtain a post-renovation plan to connect the upper end and verify both confessionals."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "C",
+        "F",
+        "H"
+      ],
+      "views": [
+        "K",
+        "L",
+        "M",
+        "V"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Verify the panel count, relief imagery and height relative to the booths. Match the daylight level in H."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/st_thomas_aquinas_5535390.blend",
+    "sha256": "4d371e0633c60fbb31d14cdcd20fcd145414172b6a37b4afea766a1fba9cb7f9",
+    "version": "5.3.1",
+    "meshes": 66,
+    "faces": 195185,
+    "invalid": [],
+    "bounds": [
+      [
+        -19.84,
+        -34.825,
+        0.0
+      ],
+      [
+        22.9,
+        32.3387,
+        20.1
+      ]
+    ],
+    "external": [],
+    "libraries": [],
+    "collection": "Asset_st_thomas_aquinas_5535390",
+    "views": [
+      [
+        "in in_west_bays.jpg",
+        [
+          -4.7,
+          8.27,
+          2.4
+        ],
+        [
+          -16.93,
+          9.68,
+          5.43
+        ],
+        21
+      ],
+      [
+        "in in_manuals.jpg",
+        [
+          -12.16,
+          17.62,
+          1.76
+        ],
+        [
+          -13.46,
+          18.1,
+          1.055
+        ],
+        27
+      ],
+      [
+        "west_panes.jpg",
+        [
+          -34,
+          8.4,
+          5.2
+        ],
+        [
+          -17,
+          10.4,
+          5.91
+        ],
+        23
+      ],
+      [
+        "in in_screen.jpg",
+        [
+          13.4,
+          11.35,
+          2.48
+        ],
+        [
+          19.9,
+          11.35,
+          2.28
+        ],
+        34
+      ],
+      [
+        "in in_approach.jpg",
+        [
+          7.7,
+          8.95,
+          1.72
+        ],
+        [
+          18.1,
+          11.35,
+          2.35
+        ],
+        31
+      ],
+      [
+        "ext_01_north_homeofpurdue.jpg",
+        [
+          32.0,
+          56.0,
+          4.2
+        ],
+        [
+          -2.0,
+          26.5,
+          6.8
+        ],
+        32.0
+      ],
+      [
+        "ext_02_north_wbaa_closeup.jpg",
+        [
+          16.5,
+          44.0,
+          2.2
+        ],
+        [
+          0.5,
+          29.0,
+          5.2
+        ],
+        34.0
+      ],
+      [
+        "ext_03_nw_pinola_corner.jpg",
+        [
+          -42.0,
+          44.0,
+          3.8
+        ],
+        [
+          -15.5,
+          19.0,
+          7.5
+        ],
+        34.0
+      ],
+      [
+        "ext_05_south_wing.jpg",
+        [
+          -34.0,
+          -56.0,
+          7.2
+        ],
+        [
+          1.5,
+          -22.0,
+          4.4
+        ],
+        34.0
+      ],
+      [
+        "ext_06_roof_aerial.jpg",
+        [
+          1.8,
+          -1.0,
+          96.0
+        ],
+        [
+          1.8,
+          -1.0,
+          4.0
+        ],
+        42.0
+      ],
+      [
+        "in in_int_01_sanctuary_east_altar.jpg",
+        [
+          1.2,
+          11.35,
+          1.95
+        ],
+        [
+          17.5,
+          11.35,
+          2.35
+        ],
+        24.0
+      ],
+      [
+        "in in_int_02_nave_from_altar.jpg",
+        [
+          15.0,
+          11.35,
+          2.1
+        ],
+        [
+          -11.0,
+          11.35,
+          3.2
+        ],
+        22.0
+      ],
+      [
+        "in in_int_03_west_nave_organ.jpg",
+        [
+          -5.5,
+          6.2,
+          1.85
+        ],
+        [
+          -14.8,
+          17.6,
+          3.4
+        ],
+        22.0
+      ],
+      [
+        "in in_int_04_baptistry_chapel.jpg",
+        [
+          -3.5,
+          3.8,
+          1.75
+        ],
+        [
+          -13.5,
+          -1.2,
+          1.25
+        ],
+        24.0
+      ],
+      [
+        "in in_int_05_north_gather_space.jpg",
+        [
+          -7.0,
+          26.8,
+          1.75
+        ],
+        [
+          4.5,
+          25.8,
+          2.15
+        ],
+        22.0
+      ],
+      [
+        "in in_int_06_newman_hall.jpg",
+        [
+          -11.8,
+          -30.5,
+          1.75
+        ],
+        [
+          3.8,
+          -23.2,
+          1.5
+        ],
+        22.0
+      ],
+      [
+        "in in_int_07_library_study.jpg",
+        [
+          7.2,
+          -31.8,
+          1.7
+        ],
+        [
+          14.2,
+          -25.8,
+          1.35
+        ],
+        22.0
+      ],
+      [
+        "in in_int_08_l1_restroom.jpg",
+        [
+          12.8,
+          -22.2,
+          1.65
+        ],
+        [
+          8.2,
+          -22.4,
+          1.25
+        ],
+        22.0
+      ],
+      [
+        "in in_int_09_l2_classroom.jpg",
+        [
+          -13.2,
+          -31.8,
+          5.45
+        ],
+        [
+          -7.2,
+          -26.4,
+          5.15
+        ],
+        22.0
+      ],
+      [
+        "in in_pew_detail.jpg",
+        [
+          4.88,
+          11.53,
+          1.48
+        ],
+        [
+          6.43,
+          13.84,
+          0.94
+        ],
+        30
+      ],
+      [
+        "entry_steps.jpg",
+        [
+          1.9,
+          38.1,
+          1.66
+        ],
+        [
+          -0.6,
+          29.55,
+          1.81
+        ],
+        30
+      ],
+      [
+        "in in_transept.jpg",
+        [
+          9.2,
+          19.3,
+          1.68
+        ],
+        [
+          16.4,
+          11.46,
+          2.82
+        ],
+        23
+      ],
+      [
+        "east_wall.jpg",
+        [
+          49.4,
+          12,
+          3.75
+        ],
+        [
+          8,
+          10,
+          5.6
+        ],
+        23
+      ],
+      [
+        "in nave daylight",
+        [
+          -10,
+          6.7,
+          3.28
+        ],
+        [
+          -16.86,
+          7.16,
+          4.6
+        ],
+        23
+      ],
+      [
+        "in west glass",
+        [
+          -13,
+          3.6,
+          5.06
+        ],
+        [
+          -17.09,
+          3,
+          5.79
+        ],
+        32
+      ]
+    ],
+    "stable": true,
+    "lighting": "Review world RGB 0.70 0.76 0.84, sun 2.6 at Euler XYZ (0.83,-0.35,-0.15), 37 W camera fill for interior views only. Cycles 8 samples, denoised."
+  },
+  "portability": "Blender 5.3.1 reopened the saved file. Mesh copies validated, bounds and asset collection remained unchanged, and no external paths or linked libraries were found.",
+  "section_reading": "The cut in S shows the larger sanctuary beside smaller rooms. The roof junction is visible from above in V. F documents a connecting ramp whose full path is not shown.",
+  "previous_sha256": "bb22ae4f755a4ab0d5752d51108b58c97196f53be172063b9848be33b2099d9d"
+}
