@@ -1413,18 +1413,18 @@
   "modular/buildings/student_health_center_push_1200c3b.blend": {
     "rank": 43,
     "name": "Student Health Center (PUSH)",
-    "asset_sha256": "fadc5d51bbd14fe9603f92fa8c4ab884ab040d89a7089c8623732a738a183cb8",
-    "exterior": 8.8,
+    "asset_sha256": "fcd58399a8cb3c33a4e944d102139aa7886450c4dbdf253db9eb2f9b18dbaa1a",
+    "exterior": 8.9,
     "interior": 7.2,
     "status": "official",
-    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Landing and slab continuity improved. The slope, clinical furnishings and actual lab location remain uncertain.",
-    "previous": "audit/strict_top50/grades/2026-12-18-cycle-002/43/prior.md",
+    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. The southwest canopy fascia and wall joints improved. The slope, clinical furnishings and actual lab location remain uncertain.",
+    "previous": "audit/strict_top50/grades/2026-12-18-cycle-003/43/prior.md",
     "views": [
-      "audit/strict_top50/grades/2026-12-18-cycle-002/43/views.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-002/43/section.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-002/43/24.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-002/43/25.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-002/43/comparison.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-003/43/views.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-003/43/section.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-003/43/24.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-003/43/25.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-003/43/comparison.jpg"
     ],
     "references": [
       "audit/student_health_center_push_1200c3b/second_pass/sources/gsv_ne_nw_end.jpg",
