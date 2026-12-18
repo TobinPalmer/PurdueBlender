@@ -51,8 +51,8 @@ The MEL plan does not locate trading workstations or document the entire tower.
 ### Sources
 
 - [A · Krannert_School_of_Management.JPG](../../../audit/krannert_building/second_pass/sources/photos/Krannert_School_of_Management.JPG)
-- [B · Krannert_Library_-_Purdue_University.webp?v=1736375050](../../../https://cdn.shopify.com/s/files/1/0676/0949/3720/files/Krannert_Library_-_Purdue_University.webp?v=1736375050)
-- [C · schematic.pdf](../../../https://lib.purdue.edu/wp-content/uploads/2024/04/schematic.pdf)
+- [B · Krannert_Library_-_Purdue_University.webp?v=1736375050](https://cdn.shopify.com/s/files/1/0676/0949/3720/files/Krannert_Library_-_Purdue_University.webp?v=1736375050)
+- [C · schematic.pdf](https://lib.purdue.edu/wp-content/uploads/2024/04/schematic.pdf)
 - [G · official_purdue_buildings_wgs84_snapshot.json](../../../research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json)
 
 ### Views

@@ -57,8 +57,8 @@ The published pages establish services and levels. They do not validate finishes
 - [E · indiana_2023_push_orthophoto.jpg](../../../audit/student_health_center_push_1200c3b/second_pass/sources/indiana_2023_push_orthophoto.jpg)
 - [F · purdue_push_exterior_2020.jpg](../../../audit/student_health_center_push_1200c3b/second_pass/sources/purdue_push_exterior_2020.jpg)
 - [G · official_purdue_buildings_wgs84_snapshot.json](../../../research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json)
-- [H · appointments](../../../https://www.purdue.edu/push/appointments/)
-- [I · clinical-lab.php](../../../https://www.purdue.edu/push/services/purdue-community/clinical-lab.php)
+- [H · appointments](https://www.purdue.edu/push/appointments/)
+- [I · clinical-lab.php](https://www.purdue.edu/push/services/purdue-community/clinical-lab.php)
 
 ### Views
 

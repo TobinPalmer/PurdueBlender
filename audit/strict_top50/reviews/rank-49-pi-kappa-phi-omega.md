@@ -56,8 +56,8 @@ Private rooms, bath fixtures and the furniture arrangement are estimates. Exteri
 - [D · esri_aerial_z19_330_n_grant.jpg](../../../audit/pi_kappa_phi_50e4645/second_pass/sources/esri_aerial_z19_330_n_grant.jpg)
 - [E · recruitment_wide_view_2023.jpg](../../../audit/pi_kappa_phi_50e4645/second_pass/sources/recruitment_wide_view_2023.jpg)
 - [G · official_purdue_buildings_wgs84_snapshot.json](../../../research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json)
-- [F · upcoming-alumni-events](../../../https://purduepikapps.com/alumni/upcoming-alumni-events/)
-- [H · composite.jpg](../../../https://web.ics.purdue.edu/~pikapps/pictures/19992000/composite.jpg)
+- [F · upcoming-alumni-events](https://purduepikapps.com/alumni/upcoming-alumni-events/)
+- [H · composite.jpg](https://web.ics.purdue.edu/~pikapps/pictures/19992000/composite.jpg)
 
 ### Views
 

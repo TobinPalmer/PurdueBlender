@@ -57,7 +57,7 @@ The organ console, library, classrooms and lower hall have little direct photogr
 - [E · wbaa_exterior_2017.jpg](../../../audit/st_thomas_aquinas_5535390/second_pass/sources/wbaa_exterior_2017.jpg)
 - [G · official_purdue_buildings_wgs84_snapshot.json](../../../research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json)
 - [F · project_renewal_page_snapshot_2026-10-30.md](../../../audit/st_thomas_aquinas_5535390/second_pass/sources/project_renewal_page_snapshot_2026-10-30.md)
-- [H · St.+Thomas+church+wedding+mass+ceremony+pictures+west+lafayette+Indiana+heather+corbin+photography-3.jpg](../../../https://images.squarespace-cdn.com/content/v1/6207dafb38f3ab7b7536bd01/1750888189414-NMVQUKG8S2Q95BY5YN0C/St.+Thomas+church+wedding+mass+ceremony+pictures+west+lafayette+Indiana+heather+corbin+photography-3.jpg)
+- [H · St.+Thomas+church+wedding+mass+ceremony+pictures+west+lafayette+Indiana+heather+corbin+photography-3.jpg](https://images.squarespace-cdn.com/content/v1/6207dafb38f3ab7b7536bd01/1750888189414-NMVQUKG8S2Q95BY5YN0C/St.+Thomas+church+wedding+mass+ceremony+pictures+west+lafayette+Indiana+heather+corbin+photography-3.jpg)
 
 ### Views
 
