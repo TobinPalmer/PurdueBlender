@@ -1,0 +1,240 @@
+{
+  "rank": 17,
+  "asset": "modular/buildings/armory.blend",
+  "asset_sha256": "066fe8d29dede24db1303327c93906ee7cdb9cbbd7df14ed94fdf56ec7a32331",
+  "identity": "AR · Armory · 812 3rd Street",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D256&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.3,
+  "interior": 7.3,
+  "combined": 7.8,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.5,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R5",
+          "R8"
+        ],
+        "views": [
+          "V1",
+          "V4",
+          "S"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R5",
+          "R8"
+        ],
+        "views": [
+          "V1",
+          "V4",
+          "S"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R4",
+          "R5",
+          "R8"
+        ],
+        "views": [
+          "V1",
+          "V4",
+          "S"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R5",
+          "R8"
+        ],
+        "views": [
+          "V1",
+          "V4",
+          "S"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R4",
+          "R5",
+          "R8"
+        ],
+        "views": [
+          "V1",
+          "V4",
+          "S"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.3,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R9"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "S"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.0,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R9"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "S"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.3,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R9"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "S"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.0,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R9"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "S"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.7,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R9"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "S"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R4": "audit/armory/second_pass/sources/gsv_west_2026_yaw130.jpg",
+    "R5": "audit/armory/second_pass/sources/earchives_138_ext.jpg",
+    "R8": "audit/armory/second_pass/sources/gsv_west_2026_yaw55.jpg",
+    "R9": "https://www.purdue.edu/uns/images/2018/pt-from-the-archives-3-12.jpg"
+  },
+  "publishers": "Street View and Purdue Archives",
+  "views": {
+    "V1": "audit/campus_photo_review/revisions/17/066fe8d29ded/views_1.jpg",
+    "V2": "audit/campus_photo_review/revisions/17/066fe8d29ded/views_2.jpg",
+    "V3": "audit/campus_photo_review/revisions/17/066fe8d29ded/views_3.jpg",
+    "V4": "audit/campus_photo_review/revisions/17/066fe8d29ded/section.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18/17.png"
+  },
+  "limitations": [
+    "Archive event seating is temporary. Present classroom fit-out, floor markings and office access cannot be verified from the historic hall."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R4",
+        "R5",
+        "R8"
+      ],
+      "views": [
+        "V1",
+        "V4"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "The central arch and long brick enclosure are legible. The west plinth, infilled bays and band of graphics are much less differentiated than in the street views. Survey the blocked openings before detailing the side wall."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R9"
+      ],
+      "views": [
+        "V2",
+        "V3"
+      ],
+      "severity": "moderate",
+      "confidence": "low",
+      "observation_and_action": "The clear-span hall and exposed truss rhythm agree with the historical photograph. The blank bright end below the fanlight lacks the dark stage assembly in the archive. Establish whether the stage survived before adding it."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/armory.blend",
+    "sha256": "066fe8d29dede24db1303327c93906ee7cdb9cbbd7df14ed94fdf56ec7a32331",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 5,
+    "bounds": [
+      [
+        -36.6851,
+        -44.8873,
+        0.0
+      ],
+      [
+        15.9988,
+        44.76,
+        18.74
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": []
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "Almost the whole plan is a single high bay. Smaller rooms cluster at one end below the uninterrupted gable."
+}

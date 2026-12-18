@@ -1,67 +1,57 @@
-# Strict review packet · Rank 6 · Hovde Hall
+# 6 · Hovde Hall
 
-**Status:** `queued`
-**Grader:** Tobin Mac
-**Asset:** [`modular/buildings/hovde_hall.blend`](../../../modular/buildings/hovde_hall.blend)
-**SHA-256 at inventory:** `c79d58be5ebb98722d56449d02989c90ab6a76e8f4df8c22ec18645a8f9989dc`
-**Existing official baseline:** [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/6/c79d58be5ebb/README.md) · official
-**Existing report:** `audit/campus_photo_review/revisions/6/c79d58be5ebb/README.md`
-**Strict result:** Pending independent review
-**Grade basis:** `pending_independent_review`
+**9.1 exterior · 7.4 interior · 8.3 combined**
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
+Codex · Tobin Mac · 2026-12-18 · [Structured review](../../../audit/strict_top50/grades/2026-12-18/06.json)
 
-## Evidence inventory
+[Purdue GIS](https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D473&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json) · HOVD · Frederick L. Hovde Hall of Administration · 610 Purdue Mall
 
-- Public URLs indexed: **0**
-- Local evidence files indexed: **2**
+[Saved model](../../../modular/buildings/hovde_hall.blend) · SHA-256 `c79d58be5ebb98722d56449d02989c90ab6a76e8f4df8c22ec18645a8f9989dc`
 
-### Public sources to verify and expand
+## Exterior · 9.1/10
 
-- No public URL was recorded in the existing report. Add attributable sources before scoring.
+The pediment, tall column spacing and red side wings align. The stepped approach loses the prominent sculptural terminations at the stair edges. Verify the end blocks at eye level.
 
-## Required actions
+Compare R1, R4 with V1, V2. Severity moderate. Confidence high.
 
-1. Confirm the Purdue identity, address, construction phase, and GIS footprint against a current public source.
-2. Add dated public photographs for every accessible elevation, corners, entrances, roof, and service side. Mark unavailable views explicitly.
-3. Add official plans, room schedules, or public interior photographs for each floor, stair, bathroom/service zone, and signature room. Do not infer hidden rooms from exterior imagery.
-4. Reopen the exact saved `.blend` with scripts disabled. Record bounds, dependencies, collection name, and a fresh SHA-256.
-5. Render matched exterior obliques and interior walkthrough views. For every mismatch record source URL, model view, severity, confidence, and a corrective modeling task.
-6. Apply only evidence-supported corrections, save the asset, refresh the hash, and repeat the gates before entering scores.
+## Interior · 7.4/10
 
-## Exterior score sheet
+The dark meeting table and wood enclosure fit the boardroom, but the reception seating and dark carpet do not reproduce the pale chairs and light plank floor in the office view. Verify room identity before refinishing.
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Openings, rhythm, frames, glazing | 3.0 | — | — |
-| Entrances and defining architecture | 2.5 | — | — |
-| Proportions, wings, setbacks, roof | 2.0 | — | — |
-| Materials, trim, depth | 1.5 | — | — |
-| Consistency across elevations/obliques | 1.0 | — | — |
-| **Exterior total** | **10.0** | **—** | **Do not round until all five awards are justified.** |
+Compare R5, R9 with V1. Severity moderate. Confidence low.
 
-## Interior score sheet
+## Criterion estimates
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Spatial layout, levels, circulation | 3.0 | — | — |
-| Distinctive rooms, purpose, features | 2.5 | — | — |
-| Furniture, equipment, fixtures | 2.0 | — | — |
-| Materials, finishes, lighting | 1.5 | — | — |
-| Consistency through walkthrough/floors | 1.0 | — | — |
-| **Interior total** | **10.0** | **—** | **A missing or unjudgeable area remains incomplete.** |
+Exterior | Points | Interior | Points
+---|---:|---|---:
+Openings and glazing | 2.8/3.0 | Layout and circulation | 2.3/3.0
+Entrances and architecture | 2.3/2.5 | Distinctive spaces | 1.9/2.5
+Proportions and roof | 1.8/2.0 | Furniture and equipment | 1.4/2.0
+Materials and depth | 1.3/1.5 | Finishes and lighting | 1.1/1.5
+Elevation consistency | 0.9/1.0 | Floor consistency | 0.7/1.0
 
-## Gates
+Each column uses the source and model views cited above. Layout, unseen surfaces and consistency across floors are estimates. The combined mean is rounded half up. Both sides must reach 9.0.
 
-- [ ] Identity
-- [ ] Coverage of exterior and interior
-- [ ] Evidence quality for every awarded criterion
-- [ ] Exact-file reopen and stable hash
-- [ ] Discrepancy log with corrective decisions
-- [ ] Portable repository-relative links
+## Coverage and limitations
 
-## Correction log
+The long double-loaded bar flanks a central cross-axis. Stair flights are visible in section, with little furniture in the side rooms.
 
-| Source / model view | Observed difference | Severity | Action | Result |
-|---|---|---|---|---|
-| — | Begin with the required actions above. | — | — | Open |
+Office 200 is a limited sample. Other office layouts, secondary stairs and rear roof details are estimates.
+
+![Two plan cuts and two vertical sections](../../../audit/strict_top50/grades/2026-12-18/06.png)
+
+## File checks
+
+Blender 5.3.1 · 403 mesh objects · bounds in meters [-43.5443, -19.5213, 0.0] to [18.2016, 49.1239, 20.5254]. Hash matched before and after inspection. Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.
+
+## Evidence
+
+Purdue, Panoramio and Purdue Today. Accessed 2026-12-18. Repository paths identify archived copies.
+
+- [R1 · purdue_2015_front.jpg](../../../research/second_pass/buildings/hovde_hall/sources/purdue_2015_front.jpg)
+- [R4 · panoramio_2013_zhao.jpg](../../../audit/hovde_hall/second_pass/sources/panoramio_2013_zhao.jpg)
+- [R5 · oep_aed_hovd_200_2026.jpg](../../../audit/hovde_hall/second_pass/sources/oep_aed_hovd_200_2026.jpg)
+- [R9 · purdue_today_daniels_hovde_conf_2016.jpg](../../../audit/hovde_hall/second_pass/sources/purdue_today_daniels_hovde_conf_2016.jpg)
+- [V1 · views.jpg](../../../audit/campus_photo_review/revisions/6/c79d58be5ebb/views.jpg)
+- [V2 · section.jpg](../../../audit/campus_photo_review/revisions/6/c79d58be5ebb/section.jpg)
+- [S · 06.png](../../../audit/strict_top50/grades/2026-12-18/06.png)

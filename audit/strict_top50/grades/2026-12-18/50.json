@@ -1,0 +1,240 @@
+{
+  "rank": 50,
+  "asset": "modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend",
+  "asset_sha256": "9b2278d4687efebab3ff0bc728eb2aeeba8d37e9eee85f4f9c1829db0b5ac947",
+  "identity": "JNSN · Helen R. Johnson Hall Of Nursing · 502 N University Street",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D219&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.4,
+  "interior": 7.5,
+  "combined": 8.0,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.6,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R3",
+          "R9"
+        ],
+        "views": [
+          "V1",
+          "V3",
+          "S"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R3",
+          "R9"
+        ],
+        "views": [
+          "V1",
+          "V3",
+          "S"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.7,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R3",
+          "R9"
+        ],
+        "views": [
+          "V1",
+          "V3",
+          "S"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R3",
+          "R9"
+        ],
+        "views": [
+          "V1",
+          "V3",
+          "S"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R3",
+          "R9"
+        ],
+        "views": [
+          "V1",
+          "V3",
+          "S"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.3,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R4",
+          "R8"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "S"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.0,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R8"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "S"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.4,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R8"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "S"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R8"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "S"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.7,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R4",
+          "R8"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "S"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R3": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2001_jnsn1_ese_entry.jpg",
+    "R9": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2006_cne_johnsonhall_sw_oblique.jpg",
+    "R4": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2017_debriefing_room_av_accent_wall.jpg",
+    "R8": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2018_cnes_sim_headwall_monitors.jpg"
+  },
+  "publishers": "Purdue campus archive and Purdue Nurse",
+  "views": {
+    "V1": "audit/campus_photo_review/revisions/50/9b2278d4687e/views_1.jpg",
+    "V2": "audit/campus_photo_review/revisions/50/9b2278d4687e/views_2.jpg",
+    "V3": "audit/campus_photo_review/revisions/50/9b2278d4687e/views_3.jpg",
+    "V4": "audit/campus_photo_review/revisions/50/9b2278d4687e/section.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18/50.png"
+  },
+  "limitations": [
+    "Trees obscure the entrance. The old research floor and newer simulation rooms represent different dates. Central rooms, stairs and service circulation are estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R3",
+        "R9"
+      ],
+      "views": [
+        "V1",
+        "V3"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "The upper white projection and low brick plinth agree. Narrow slots read as a continuous dark ribbon with less pronounced vertical fins than the oblique photograph. Check fin depth at the entry return."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R4",
+        "R8"
+      ],
+      "views": [
+        "V2",
+        "V3"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "The blue debrief wall, oval table and patient headwall are identifiable. Bed rails, connected leads and simulator equipment are sparse next to the training photograph. Detail the monitor and headwall connections."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend",
+    "sha256": "9b2278d4687efebab3ff0bc728eb2aeeba8d37e9eee85f4f9c1829db0b5ac947",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 1552,
+    "bounds": [
+      [
+        -179.6305,
+        201.3965,
+        0.0
+      ],
+      [
+        -133.6564,
+        244.1645,
+        9.1
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": []
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "Upper rooms line both edges of a broad central zone. The lower floor is much more sparsely partitioned and the section offers limited evidence of internal connections."
+}

@@ -1,67 +1,59 @@
-# Strict review packet · Rank 17 · Armory
+# 17 · Armory
 
-**Status:** `queued`
-**Grader:** Tobin Mac
-**Asset:** [`modular/buildings/armory.blend`](../../../modular/buildings/armory.blend)
-**SHA-256 at inventory:** `066fe8d29dede24db1303327c93906ee7cdb9cbbd7df14ed94fdf56ec7a32331`
-**Existing official baseline:** [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/17/066fe8d29ded/README.md) · official
-**Existing report:** `audit/campus_photo_review/revisions/17/066fe8d29ded/README.md`
-**Strict result:** Pending independent review
-**Grade basis:** `pending_independent_review`
+**8.3 exterior · 7.3 interior · 7.8 combined**
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
+Codex · Tobin Mac · 2026-12-18 · [Structured review](../../../audit/strict_top50/grades/2026-12-18/17.json)
 
-## Evidence inventory
+[Purdue GIS](https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D256&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json) · AR · Armory · 812 3rd Street
 
-- Public URLs indexed: **1**
-- Local evidence files indexed: **4**
+[Saved model](../../../modular/buildings/armory.blend) · SHA-256 `066fe8d29dede24db1303327c93906ee7cdb9cbbd7df14ed94fdf56ec7a32331`
 
-### Public sources to verify and expand
+## Exterior · 8.3/10
 
-- https://www.purdue.edu/un
+The central arch and long brick enclosure are legible. The west plinth, infilled bays and band of graphics are much less differentiated than in the street views. Survey the blocked openings before detailing the side wall.
 
-## Required actions
+Compare R4, R5, R8 with V1, V4. Severity moderate. Confidence medium.
 
-1. Confirm the Purdue identity, address, construction phase, and GIS footprint against a current public source.
-2. Add dated public photographs for every accessible elevation, corners, entrances, roof, and service side. Mark unavailable views explicitly.
-3. Add official plans, room schedules, or public interior photographs for each floor, stair, bathroom/service zone, and signature room. Do not infer hidden rooms from exterior imagery.
-4. Reopen the exact saved `.blend` with scripts disabled. Record bounds, dependencies, collection name, and a fresh SHA-256.
-5. Render matched exterior obliques and interior walkthrough views. For every mismatch record source URL, model view, severity, confidence, and a corrective modeling task.
-6. Apply only evidence-supported corrections, save the asset, refresh the hash, and repeat the gates before entering scores.
+## Interior · 7.3/10
 
-## Exterior score sheet
+The clear-span hall and exposed truss rhythm agree with the historical photograph. The blank bright end below the fanlight lacks the dark stage assembly in the archive. Establish whether the stage survived before adding it.
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Openings, rhythm, frames, glazing | 3.0 | — | — |
-| Entrances and defining architecture | 2.5 | — | — |
-| Proportions, wings, setbacks, roof | 2.0 | — | — |
-| Materials, trim, depth | 1.5 | — | — |
-| Consistency across elevations/obliques | 1.0 | — | — |
-| **Exterior total** | **10.0** | **—** | **Do not round until all five awards are justified.** |
+Compare R9 with V2, V3. Severity moderate. Confidence low.
 
-## Interior score sheet
+## Criterion estimates
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Spatial layout, levels, circulation | 3.0 | — | — |
-| Distinctive rooms, purpose, features | 2.5 | — | — |
-| Furniture, equipment, fixtures | 2.0 | — | — |
-| Materials, finishes, lighting | 1.5 | — | — |
-| Consistency through walkthrough/floors | 1.0 | — | — |
-| **Interior total** | **10.0** | **—** | **A missing or unjudgeable area remains incomplete.** |
+Exterior | Points | Interior | Points
+---|---:|---|---:
+Openings and glazing | 2.5/3.0 | Layout and circulation | 2.3/3.0
+Entrances and architecture | 2.1/2.5 | Distinctive spaces | 2.0/2.5
+Proportions and roof | 1.8/2.0 | Furniture and equipment | 1.3/2.0
+Materials and depth | 1.1/1.5 | Finishes and lighting | 1.0/1.5
+Elevation consistency | 0.8/1.0 | Floor consistency | 0.7/1.0
 
-## Gates
+Each column uses the source and model views cited above. Layout, unseen surfaces and consistency across floors are estimates. The combined mean is rounded half up. Both sides must reach 9.0.
 
-- [ ] Identity
-- [ ] Coverage of exterior and interior
-- [ ] Evidence quality for every awarded criterion
-- [ ] Exact-file reopen and stable hash
-- [ ] Discrepancy log with corrective decisions
-- [ ] Portable repository-relative links
+## Coverage and limitations
 
-## Correction log
+Almost the whole plan is a single high bay. Smaller rooms cluster at one end below the uninterrupted gable.
 
-| Source / model view | Observed difference | Severity | Action | Result |
-|---|---|---|---|---|
-| — | Begin with the required actions above. | — | — | Open |
+Archive event seating is temporary. Present classroom fit-out, floor markings and office access cannot be verified from the historic hall.
+
+![Two plan cuts and two vertical sections](../../../audit/strict_top50/grades/2026-12-18/17.png)
+
+## File checks
+
+Blender 5.3.1 · 5 mesh objects · bounds in meters [-36.6851, -44.8873, 0.0] to [15.9988, 44.76, 18.74]. Hash matched before and after inspection. Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.
+
+## Evidence
+
+Street View and Purdue Archives. Accessed 2026-12-18. Repository paths identify archived copies.
+
+- [R4 · gsv_west_2026_yaw130.jpg](../../../audit/armory/second_pass/sources/gsv_west_2026_yaw130.jpg)
+- [R5 · earchives_138_ext.jpg](../../../audit/armory/second_pass/sources/earchives_138_ext.jpg)
+- [R8 · gsv_west_2026_yaw55.jpg](../../../audit/armory/second_pass/sources/gsv_west_2026_yaw55.jpg)
+- [R9 · pt-from-the-archives-3-12.jpg](https://www.purdue.edu/uns/images/2018/pt-from-the-archives-3-12.jpg)
+- [V1 · views_1.jpg](../../../audit/campus_photo_review/revisions/17/066fe8d29ded/views_1.jpg)
+- [V2 · views_2.jpg](../../../audit/campus_photo_review/revisions/17/066fe8d29ded/views_2.jpg)
+- [V3 · views_3.jpg](../../../audit/campus_photo_review/revisions/17/066fe8d29ded/views_3.jpg)
+- [V4 · section.jpg](../../../audit/campus_photo_review/revisions/17/066fe8d29ded/section.jpg)
+- [S · 17.png](../../../audit/strict_top50/grades/2026-12-18/17.png)

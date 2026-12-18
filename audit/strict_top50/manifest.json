@@ -1,6 +1,6 @@
 {
   "standard": "STRICT_GRADING_STANDARD.md",
-  "generated_at": "2026-12-17",
+  "generated_at": "2026-12-18",
   "scope": "README ranks 1-50, excluding agricultural buildings",
   "goal": "complete every eligible record with evidence-backed component scores",
   "records": [
@@ -52,9 +52,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/mechanical_engineering.blend",
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/2/d6188e71b099/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.3/10](audit/strict_top50/reviews/rank-02-mechanical-engineering.md)",
       "game_cell": "Partial · 1195 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "d6188e71b0992277bcc1291b4810f93c625bb46819946b5f61d48197bacea598",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/2/d6188e71b099/README.md) · official",
@@ -73,24 +73,25 @@
           "audit/campus_photo_review/revisions/2/d6188e71b099/views_3.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.7,
+      "strict_interior": 7.8,
+      "strict_combined": 8.3,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Historic frontage only for trim. The service roof and lecture room seating are estimates."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-02-mechanical-engineering.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/02.json",
+      "review_packet": "audit/strict_top50/reviews/rank-02-mechanical-engineering.md"
     },
     {
       "rank": 3,
@@ -133,9 +134,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-03-bell-tower.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-03-bell-tower.md"
     },
     {
       "rank": 4,
@@ -143,9 +144,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/wetherill_laboratory_of_chemistry.blend",
       "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-4) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.4/10](audit/strict_top50/reviews/rank-04-r-b-wetherill-laboratory-of-chemistry.md)",
       "game_cell": "Partial · 711 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "744115ff56a901079f793d5ec81a0b15341d2207830398cc70a428584a363ed8",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-4) · official",
@@ -369,24 +370,25 @@
           "audit/campus_photo_review/revisions/111/ismail/ext_04_ne_clinic_univ.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.6,
+      "strict_interior": 8.1,
+      "strict_combined": 8.4,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "The conference plan predates recent changes. Lab fittings, upper rooms and roof plant remain estimates."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-04-r-b-wetherill-laboratory-of-chemistry.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/04.json",
+      "review_packet": "audit/strict_top50/reviews/rank-04-r-b-wetherill-laboratory-of-chemistry.md"
     },
     {
       "rank": 5,
@@ -426,9 +428,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-05-university-hall.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-05-university-hall.md"
     },
     {
       "rank": 6,
@@ -436,9 +438,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/hovde_hall.blend",
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/6/c79d58be5ebb/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.3/10](audit/strict_top50/reviews/rank-06-hovde-hall.md)",
       "game_cell": "Partial · 303 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "c79d58be5ebb98722d56449d02989c90ab6a76e8f4df8c22ec18645a8f9989dc",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/6/c79d58be5ebb/README.md) · official",
@@ -453,24 +455,25 @@
           "audit/campus_photo_review/revisions/6/c79d58be5ebb/views.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 7.4,
+      "strict_combined": 8.3,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Office 200 is a limited sample. Other office layouts, secondary stairs and rear roof details are estimates."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-06-hovde-hall.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/06.json",
+      "review_packet": "audit/strict_top50/reviews/rank-06-hovde-hall.md"
     },
     {
       "rank": 7,
@@ -512,9 +515,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-07-electrical-engineering.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-07-electrical-engineering.md"
     },
     {
       "rank": 8,
@@ -522,9 +525,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/potter_engineering.blend",
       "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/8/402523711586/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.5/10](audit/strict_top50/reviews/rank-08-potter-engineering.md)",
       "game_cell": "Partial · 88 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "40252371158681260567f8b7ad8d6a4230a3c50a8af9de20d21d341dccbdb3e2",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/8/402523711586/README.md) · official",
@@ -541,24 +544,25 @@
           "audit/campus_photo_review/revisions/8/402523711586/views_3.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.0,
+      "strict_interior": 8.0,
+      "strict_combined": 8.5,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Trees screen the base of the drum. Exact lab assignments and upper floor connections are estimates."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-08-potter-engineering.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/08.json",
+      "review_packet": "audit/strict_top50/reviews/rank-08-potter-engineering.md"
     },
     {
       "rank": 9,
@@ -603,9 +607,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-09-stanley-coulter-hall.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-09-stanley-coulter-hall.md"
     },
     {
       "rank": 10,
@@ -655,9 +659,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/beering_hall.blend",
       "official_cell": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/11/19e5b5029ffb/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.6/10](audit/strict_top50/reviews/rank-11-beering-hall.md)",
       "game_cell": "Partial · 1663 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "19e5b5029ffbe4cddbe9567ae3531f643008e8c1b892fc1274dba21d83b804fe",
       "official_baseline": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/11/19e5b5029ffb/README.md) · official",
@@ -674,24 +678,25 @@
           "audit/campus_photo_review/revisions/11/19e5b5029ffb/views.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.9,
+      "strict_interior": 8.2,
+      "strict_combined": 8.6,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "The circular room image has limited provenance. The registrar plan only supports seating. Back offices and vertical links are estimates."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-11-beering-hall.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/11.json",
+      "review_packet": "audit/strict_top50/reviews/rank-11-beering-hall.md"
     },
     {
       "rank": 12,
@@ -749,9 +754,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-12-materials-science-and-electrical-engineering.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-12-materials-science-and-electrical-engineering.md"
     },
     {
       "rank": 13,
@@ -759,9 +764,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/purdue_memorial_union.blend",
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/13/7e58bc76059c/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.3/10](audit/strict_top50/reviews/rank-13-purdue-memorial-union.md)",
       "game_cell": "Partial · 89 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "7e58bc76059c702c66808632f6fec9d1021cd913be496cdd36424a4addc97325",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/13/7e58bc76059c/README.md) · official",
@@ -779,24 +784,25 @@
           "audit/campus_photo_review/revisions/13/7e58bc76059c/views.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.7,
+      "strict_interior": 7.8,
+      "strict_combined": 8.3,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Two glass states are pictured. Confirm the intended installation date. Ballroom and service circulation are estimates."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-13-purdue-memorial-union.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/13.json",
+      "review_packet": "audit/strict_top50/reviews/rank-13-purdue-memorial-union.md"
     },
     {
       "rank": 14,
@@ -838,9 +844,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-14-forney-hall-of-chemical-engineering.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-14-forney-hall-of-chemical-engineering.md"
     },
     {
       "rank": 15,
@@ -848,9 +854,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/dudley_hall.blend",
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/15/055770dc84c6/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.3/10](audit/strict_top50/reviews/rank-15-dudley-hall.md)",
       "game_cell": "Partial · 298 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "055770dc84c600ef16271f233c5fecb25ec327aa054796b18994efece559aea0",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/15/055770dc84c6/README.md) · official",
@@ -867,24 +873,25 @@
           "audit/campus_photo_review/revisions/15/055770dc84c6/views_3.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.9,
+      "strict_interior": 7.7,
+      "strict_combined": 8.3,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Use the Dudley wing of the complex only. Laboratory equipment, stair landings and unseen teaching rooms are estimates."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-15-dudley-hall.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/15.json",
+      "review_packet": "audit/strict_top50/reviews/rank-15-dudley-hall.md"
     },
     {
       "rank": 16,
@@ -924,9 +931,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-16-stewart-center.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-16-stewart-center.md"
     },
     {
       "rank": 17,
@@ -934,9 +941,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/armory.blend",
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/17/066fe8d29ded/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[7.8/10](audit/strict_top50/reviews/rank-17-armory.md)",
       "game_cell": "Partial · 2 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "066fe8d29dede24db1303327c93906ee7cdb9cbbd7df14ed94fdf56ec7a32331",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/17/066fe8d29ded/README.md) · official",
@@ -955,24 +962,25 @@
           "audit/campus_photo_review/revisions/17/066fe8d29ded/views_3.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.3,
+      "strict_interior": 7.3,
+      "strict_combined": 7.8,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Archive event seating is temporary. Present classroom fit-out, floor markings and office access cannot be verified from the historic hall."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-17-armory.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/17.json",
+      "review_packet": "audit/strict_top50/reviews/rank-17-armory.md"
     },
     {
       "rank": 18,
@@ -1014,9 +1022,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-18-neil-armstrong-hall.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-18-neil-armstrong-hall.md"
     },
     {
       "rank": 19,
@@ -1024,9 +1032,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/stone_hall_ston_d3f479a.blend",
       "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/19/connex/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.7/10](audit/strict_top50/reviews/rank-19-stone-hall-ston.md)",
       "game_cell": "Partial · 205 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "9ed912746d17ffae7d221c0bd6b223196476fa263c5818d91cd699331d21d228",
       "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/19/connex/README.md) · official",
@@ -1061,24 +1069,25 @@
           "audit/campus_photo_review/revisions/19/connex/section.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 8.3,
+      "strict_combined": 8.7,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Archive elevations predate the Hub. Kitchen equipment, annex service openings and upper stair continuity are estimates."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-19-stone-hall-ston.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/19.json",
+      "review_packet": "audit/strict_top50/reviews/rank-19-stone-hall-ston.md"
     },
     {
       "rank": 20,
@@ -1123,9 +1132,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-20-knoy-hall.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-20-knoy-hall.md"
     },
     {
       "rank": 21,
@@ -1133,9 +1142,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend",
       "official_cell": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/21/aa9c0a411216/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.5/10](audit/strict_top50/reviews/rank-21-hall-of-data-science-and-ai.md)",
       "game_cell": "Partial · 157 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "aa9c0a4112166f6e75c1d33958633e16d22e619cbb1dd2b09b6dc7864386efa2",
       "official_baseline": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/21/aa9c0a411216/README.md) · official",
@@ -1153,24 +1162,25 @@
           "audit/campus_photo_review/revisions/21/aa9c0a411216/views_4.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.7,
+      "strict_interior": 8.3,
+      "strict_combined": 8.5,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "The courtyard roof and server aisles are estimates. Multiple copies of the same stair photograph contribute one viewpoint."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-21-hall-of-data-science-and-ai.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/21.json",
+      "review_packet": "audit/strict_top50/reviews/rank-21-hall-of-data-science-and-ai.md"
     },
     {
       "rank": 22,
@@ -1227,9 +1237,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-22-american-railway-building.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-22-american-railway-building.md"
     },
     {
       "rank": 23,
@@ -1237,9 +1247,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/brown_laboratory_of_chemistry.blend",
       "official_cell": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/23/ric/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.1/10](audit/strict_top50/reviews/rank-23-brown-laboratory-of-chemistry.md)",
       "game_cell": "Partial · 352 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "ac570ba12a91dd6b88161d528dda3de0b5e70c27a8d3f7046b1075a9eda277a5",
       "official_baseline": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/23/ric/README.md) · official",
@@ -1276,24 +1286,25 @@
           "audit/campus_photo_review/revisions/23/ric/section.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.9,
+      "strict_interior": 7.3,
+      "strict_combined": 8.1,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Product views cannot establish laboratory placement. Circuit of the upper floors, lab distribution and service roof are estimates."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-23-brown-laboratory-of-chemistry.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/23.json",
+      "review_packet": "audit/strict_top50/reviews/rank-23-brown-laboratory-of-chemistry.md"
     },
     {
       "rank": 24,
@@ -1338,9 +1349,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-24-psychological-sciences-building.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-24-psychological-sciences-building.md"
     },
     {
       "rank": 25,
@@ -1348,9 +1359,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/class_of_1950.blend",
       "official_cell": "[9.3/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/25/ba2e2cb8325e/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.4/10](audit/strict_top50/reviews/rank-25-class-of-1950.md)",
       "game_cell": "Partial · 483 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "ba2e2cb8325e21122c8e1f29715aa7a75086a2f53e59d638b629aabb7a42f0af",
       "official_baseline": "[9.3/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/25/ba2e2cb8325e/README.md) · official",
@@ -1362,24 +1373,25 @@
         "local_source_count": 0,
         "local_sources": []
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.7,
+      "strict_interior": 8.1,
+      "strict_combined": 8.4,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Low-resolution presentation slides limit finish judgments. Back-of-house circulation, accessible routes and room capacity are estimates. Separate site sculpture renders do not establish model contents."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-25-class-of-1950.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/25.json",
+      "review_packet": "audit/strict_top50/reviews/rank-25-class-of-1950.md"
     },
     {
       "rank": 26,
@@ -1419,9 +1431,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-26-lawson-hall.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-26-lawson-hall.md"
     },
     {
       "rank": 27,
@@ -1429,9 +1441,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/grissom_hall_01fd0e0.blend",
       "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/27/learning/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.2/10](audit/strict_top50/reviews/rank-27-grissom-hall.md)",
       "game_cell": "Partial · 4 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "2d42854d9728eb1edf9961e6836e29f012090589cc980001d0ef6873a89dfd99",
       "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/27/learning/README.md) · official",
@@ -1468,24 +1480,25 @@
           "audit/campus_photo_review/revisions/27/learning/section.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.8,
+      "strict_interior": 7.5,
+      "strict_combined": 8.2,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "The adjacent plant photo cannot establish this roof. Room 103 orientation and the mural wall remain unresolved. Other floor links are estimated."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-27-grissom-hall.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/27.json",
+      "review_packet": "audit/strict_top50/reviews/rank-27-grissom-hall.md"
     },
     {
       "rank": 28,
@@ -1530,9 +1543,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-28-hicks-library.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-28-hicks-library.md"
     },
     {
       "rank": 29,
@@ -1540,9 +1553,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/schleman_hall_schm_ad4b05b.blend",
       "official_cell": "[9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/29/teaching/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[7.9/10](audit/strict_top50/reviews/rank-29-helen-b-schleman-hall.md)",
       "game_cell": "Partial · 113 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "ac65b922c1b1b76128eb91427b341b9068f697bbfcdb301c045906ab2ffd81ba",
       "official_baseline": "[9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/29/teaching/README.md) · official",
@@ -1583,24 +1596,25 @@
           "audit/campus_photo_review/revisions/29/teaching/section.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.6,
+      "strict_interior": 7.2,
+      "strict_combined": 7.9,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Former Recitation at Oval Drive. Event photographs do not locate a particular classroom. Room 112 furnishings, roof garden access and library arrangement are estimates."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-29-helen-b-schleman-hall.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/29.json",
+      "review_packet": "audit/strict_top50/reviews/rank-29-helen-b-schleman-hall.md"
     },
     {
       "rank": 30,
@@ -1849,9 +1863,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-30-math-sciences.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-30-math-sciences.md"
     },
     {
       "rank": 31,
@@ -1859,9 +1873,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/physics_building_phys_3bf42f3.blend",
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/31/80f7301ec7c8/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[7.9/10](audit/strict_top50/reviews/rank-31-physics-building.md)",
       "game_cell": "Partial · 555 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "80f7301ec7c8c91bced31922f91ef05cd9734bd7c064179eae2c078459c55506",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/31/80f7301ec7c8/README.md) · official",
@@ -1880,24 +1894,25 @@
           "audit/campus_photo_review/revisions/31/80f7301ec7c8/views_3.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.7,
+      "strict_interior": 7.1,
+      "strict_combined": 7.9,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "The registrar image shows a different entrance and is excluded. The accelerator diagram does not establish room layout. Lab, teaching and stair continuity are estimates."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-31-physics-building.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/31.json",
+      "review_packet": "audit/strict_top50/reviews/rank-31-physics-building.md"
     },
     {
       "rank": 32,
@@ -1937,9 +1952,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-32-union-club-hotel.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-32-union-club-hotel.md"
     },
     {
       "rank": 33,
@@ -1947,9 +1962,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/hampton_hall_of_civil_engineering_hamp_9715f0e.blend",
       "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/33/7905e7a54f39/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[7.7/10](audit/strict_top50/reviews/rank-33-hampton-hall-of-civil-engineering-hamp.md)",
       "game_cell": "Partial · 271 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "7905e7a54f398457fb620f6898cadbc7bfff0ee5214950c5c273e567c21c37c3",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/33/7905e7a54f39/README.md) · official",
@@ -1968,24 +1983,25 @@
           "audit/campus_photo_review/revisions/33/7905e7a54f39/views_3.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.4,
+      "strict_interior": 7.0,
+      "strict_combined": 7.7,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "A single renovation image cannot fix the lounge location. Crane bay, lecture seating, stairs and upper corridors are estimates."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-33-hampton-hall-of-civil-engineering-hamp.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/33.json",
+      "review_packet": "audit/strict_top50/reviews/rank-33-hampton-hall-of-civil-engineering-hamp.md"
     },
     {
       "rank": 34,
@@ -2039,9 +2055,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-34-peirce-hall.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-34-peirce-hall.md"
     },
     {
       "rank": 35,
@@ -2049,9 +2065,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/wang_hall_wang_0dac5ab.blend",
       "official_cell": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/35/2f972661e09f/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.5/10](audit/strict_top50/reviews/rank-35-wang-hall.md)",
       "game_cell": "Partial · 339 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "2f972661e09f1baaf5cd0546154aef977e7cca36414f9ae640424f1e8a9c9cc0",
       "official_baseline": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/35/2f972661e09f/README.md) · official",
@@ -2069,24 +2085,25 @@
           "audit/campus_photo_review/revisions/35/2f972661e09f/views_4.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.9,
+      "strict_interior": 8.1,
+      "strict_combined": 8.5,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "The concept rendering is secondary to the building photograph. Rear service elevation, lab benches and upper connections are estimates."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-35-wang-hall.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/35.json",
+      "review_packet": "audit/strict_top50/reviews/rank-35-wang-hall.md"
     },
     {
       "rank": 36,
@@ -2150,9 +2167,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-36-matthews-hall-mthw.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-36-matthews-hall-mthw.md"
     },
     {
       "rank": 37,
@@ -2160,9 +2177,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/heine_pharmacy.blend",
       "official_cell": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/37/hall/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.6/10](audit/strict_top50/reviews/rank-37-heine-pharmacy.md)",
       "game_cell": "Partial · 420 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "d44756531a6712ba9dc22b125c9db5f3fbdeec8dcca30d5fab85bedf9e04f36d",
       "official_baseline": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/37/hall/README.md) · official",
@@ -2194,24 +2211,25 @@
           "audit/campus_photo_review/revisions/37/hall/section.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.8,
+      "strict_interior": 8.3,
+      "strict_combined": 8.6,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "A single frontal photograph constrains only the main elevation. Rear auditorium form, dispensary and stair routes remain estimates."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-37-heine-pharmacy.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/37.json",
+      "review_packet": "audit/strict_top50/reviews/rank-37-heine-pharmacy.md"
     },
     {
       "rank": 39,
@@ -2254,9 +2272,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-39-university-lutheran-church.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-39-university-lutheran-church.md"
     },
     {
       "rank": 40,
@@ -2264,9 +2282,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/massing_yue_kong_pao_hall_a3cb766.blend",
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/40/bc97ebbaa8c7/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.5/10](audit/strict_top50/reviews/rank-40-yue-kong-pao-hall.md)",
       "game_cell": "Partial · 426 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "bc97ebbaa8c7953bcfa9e58b2d05e964c56bb47d503069db741a6e0864a30b40",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/40/bc97ebbaa8c7/README.md) · official",
@@ -2281,24 +2299,25 @@
           "audit/campus_photo_review/revisions/40/bc97ebbaa8c7/views.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.8,
+      "strict_interior": 8.1,
+      "strict_combined": 8.5,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Exhibits rotate. Fly equipment, upper labs, backstage routes and the service roof are estimates."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-40-yue-kong-pao-hall.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/40.json",
+      "review_packet": "audit/strict_top50/reviews/rank-40-yue-kong-pao-hall.md"
     },
     {
       "rank": 41,
@@ -2360,9 +2379,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-41-marriott-hall.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-41-marriott-hall.md"
     },
     {
       "rank": 42,
@@ -2370,9 +2389,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend",
       "official_cell": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/42/study/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.2/10](audit/strict_top50/reviews/rank-42-purdue-graduate-student-center.md)",
       "game_cell": "Partial · 53 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "d139d58b5c55f44e71a083b48cd4c58227093a31679cc427d356616969fedbf2",
       "official_baseline": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/42/study/README.md) · official",
@@ -2411,24 +2430,25 @@
           "audit/campus_photo_review/revisions/42/study/section.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.2,
+      "strict_interior": 8.1,
+      "strict_combined": 8.2,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Only the center is graded. Garage structure, party walls and exact basement connections cannot be inferred from the arcade."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-42-purdue-graduate-student-center.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/42.json",
+      "review_packet": "audit/strict_top50/reviews/rank-42-purdue-graduate-student-center.md"
     },
     {
       "rank": 43,
@@ -2495,9 +2515,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-43-student-health-center-push.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-43-student-health-center-push.md"
     },
     {
       "rank": 44,
@@ -2505,9 +2525,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend",
       "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/44/reception/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.7/10](audit/strict_top50/reviews/rank-44-ralph-bettye-bailey-hall-baly.md)",
       "game_cell": "Partial · 28 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "2276b8842df23c5f796db69009a4add173c4d7b8c872d18fc7b1cc959ce7b226",
       "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/44/reception/README.md) · official",
@@ -2540,24 +2560,25 @@
           "audit/campus_photo_review/revisions/44/reception/section.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.1,
+      "strict_interior": 8.2,
+      "strict_combined": 8.7,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Tour stills limit depth estimates. Piano rooms, risers, rear access and roof equipment remain estimates."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-44-ralph-bettye-bailey-hall-baly.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/44.json",
+      "review_packet": "audit/strict_top50/reviews/rank-44-ralph-bettye-bailey-hall-baly.md"
     },
     {
       "rank": 45,
@@ -2599,9 +2620,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-45-krannert-building.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-45-krannert-building.md"
     },
     {
       "rank": 46,
@@ -2609,9 +2630,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/massing_triangle_fraternity_8477ad9.blend",
       "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/46/lounge/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[7.8/10](audit/strict_top50/reviews/rank-46-triangle.md)",
       "game_cell": "Partial · 7 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "331676ee470d0300d231d9a2dfb2f0779005a55534047be94801b86dd2a66d62",
       "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/46/lounge/README.md) · official",
@@ -2644,24 +2665,25 @@
           "audit/campus_photo_review/revisions/46/lounge/west.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.4,
+      "strict_interior": 7.2,
+      "strict_combined": 7.8,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Courtyard photo partly occluded. The historic perspective cannot establish current roof services. Bedrooms, dining and stair positions are estimates."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-46-triangle.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/46.json",
+      "review_packet": "audit/strict_top50/reviews/rank-46-triangle.md"
     },
     {
       "rank": 47,
@@ -2727,9 +2749,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-47-st-thomas-aquinas-center.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-47-st-thomas-aquinas-center.md"
     },
     {
       "rank": 48,
@@ -2737,9 +2759,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/native_american_educational_and_cultural_center_nacc.blend",
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/48/7bf314e1d359/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.7/10](audit/strict_top50/reviews/rank-48-native-american-educational-and-cultural-center.md)",
       "game_cell": "Partial · 23 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "7bf314e1d359b0796682d29f6ad089c5bcba62ae998e19af9bec685e086bfd4f",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/48/7bf314e1d359/README.md) · official",
@@ -2760,24 +2782,25 @@
           "audit/campus_photo_review/revisions/48/7bf314e1d359/views_5.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 9.0,
+      "strict_interior": 8.4,
+      "strict_combined": 8.7,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "The tour and emergency plan support room uses. Exact stair clearances, basement fittings and rear ramp slope remain estimates."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-48-native-american-educational-and-cultural-center.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/48.json",
+      "review_packet": "audit/strict_top50/reviews/rank-48-native-american-educational-and-cultural-center.md"
     },
     {
       "rank": 49,
@@ -2838,9 +2861,9 @@
       "limitations": [
         "Official scores are background only. Independent review pending."
       ],
+      "grader": "Tobin",
       "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-49-pi-kappa-phi-omega.md",
-      "grader": "Tobin"
+      "review_packet": "audit/strict_top50/reviews/rank-49-pi-kappa-phi-omega.md"
     },
     {
       "rank": 50,
@@ -2848,9 +2871,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend",
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/50/9b2278d4687e/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.0/10](audit/strict_top50/reviews/rank-50-johnson-hall-of-nursing-jnsn.md)",
       "game_cell": "Partial · 38 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "9b2278d4687efebab3ff0bc728eb2aeeba8d37e9eee85f4f9c1829db0b5ac947",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/50/9b2278d4687e/README.md) · official",
@@ -2869,31 +2892,32 @@
           "audit/campus_photo_review/revisions/50/9b2278d4687e/views_3.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.4,
+      "strict_interior": 7.5,
+      "strict_combined": 8.0,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Trees obscure the entrance. The old research floor and newer simulation rooms represent different dates. Central rooms, stairs and service circulation are estimates."
       ],
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-50-johnson-hall-of-nursing-jnsn.md",
-      "grader": "Tobin Mac"
+      "grader": "Tobin Mac",
+      "grade_basis": "independent_strict_review",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/50.json",
+      "review_packet": "audit/strict_top50/reviews/rank-50-johnson-hall-of-nursing-jnsn.md"
     }
   ],
   "summary": {
     "total": 49,
-    "completed": 2,
-    "not_started": 47,
-    "excluded_agricultural": 1,
-    "queued": 47
+    "completed": 26,
+    "queued": 23,
+    "not_started": 23,
+    "excluded_agricultural": 1
   }
 }

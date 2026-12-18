@@ -1,0 +1,245 @@
+{
+  "rank": 11,
+  "asset": "modular/buildings/beering_hall.blend",
+  "asset_sha256": "19e5b5029ffbe4cddbe9567ae3531f643008e8c1b892fc1274dba21d83b804fe",
+  "identity": "BRNG · Steven C. Beering Hall of Liberal Arts & Education · 100 N University Street",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D251&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.9,
+  "interior": 8.2,
+  "combined": 8.6,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.7,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R4",
+          "R6"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "S"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R4",
+          "R6"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "S"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.9,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R4",
+          "R6"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "S"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R4",
+          "R6"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "S"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.9,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R4",
+          "R6"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "S"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.5,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R10",
+          "R13"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "S"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R10",
+          "R13"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "S"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.6,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R10",
+          "R13"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "S"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R10",
+          "R13"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "S"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R10",
+          "R13"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "S"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R1": "research/second_pass/buildings/beering_hall/sources/DJI_0527-1024x768.jpg",
+    "R4": "research/second_pass/buildings/beering_hall/sources/streetview_west_2019.png",
+    "R6": "research/second_pass/buildings/beering_hall/sources/DJI_0561-scaled.jpg",
+    "R10": "https://i.imgur.com/KqLXnna.jpg",
+    "R13": "https://www.purdue.edu/registrar/wp-content/uploads/2026/07/BRNG-2280-seating-chart.png"
+  },
+  "publishers": "BCR aerials, Street View, Imgur (unverified author) and Purdue Registrar",
+  "views": {
+    "V1": "audit/campus_photo_review/revisions/11/19e5b5029ffb/views.jpg",
+    "V2": "audit/campus_photo_review/revisions/11/19e5b5029ffb/section.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18/11.png"
+  },
+  "limitations": [
+    "The circular room image has limited provenance. The registrar plan only supports seating. Back offices and vertical links are estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R1",
+        "R4",
+        "R6"
+      ],
+      "views": [
+        "V1",
+        "V2"
+      ],
+      "severity": "minor",
+      "confidence": "medium",
+      "observation_and_action": "The low curved auditorium, tall block and hip roof match the aerial. Light stripes dominate the model more than the shadowed brick reveals at the recessed entry. Compare band thickness and entry lighting."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R10",
+        "R13"
+      ],
+      "views": [
+        "V1",
+        "V2"
+      ],
+      "severity": "minor",
+      "confidence": "low",
+      "observation_and_action": "The round table, open center and radial glazing are present. The model perimeter is busier and the table reads darker than the strongly backlit photograph. Check exposure before adjusting finishes and count seats against the registrar plan."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/beering_hall.blend",
+    "sha256": "19e5b5029ffbe4cddbe9567ae3531f643008e8c1b892fc1274dba21d83b804fe",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 164,
+    "bounds": [
+      [
+        -37.4641,
+        -35.0206,
+        -0.25
+      ],
+      [
+        38.8048,
+        42.5584,
+        36.15
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": []
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The curved fan of seats sits beside a narrow occupied bar. The high slice drops the hall and retains the tower corridor."
+}

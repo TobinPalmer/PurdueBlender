@@ -1,67 +1,61 @@
-# Strict review packet · Rank 21 · Hall of Data Science and AI
+# 21 · Hall of Data Science and AI
 
-**Status:** `queued`
-**Grader:** Tobin Mac
-**Asset:** [`modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend`](../../../modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend)
-**SHA-256 at inventory:** `aa9c0a4112166f6e75c1d33958633e16d22e619cbb1dd2b09b6dc7864386efa2`
-**Existing official baseline:** [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/21/aa9c0a411216/README.md) · official
-**Existing report:** `audit/campus_photo_review/revisions/21/aa9c0a411216/README.md`
-**Strict result:** Pending independent review
-**Grade basis:** `pending_independent_review`
+**8.7 exterior · 8.3 interior · 8.5 combined**
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
+Codex · Tobin Mac · 2026-12-18 · [Structured review](../../../audit/strict_top50/grades/2026-12-18/21.json)
 
-## Evidence inventory
+[Purdue GIS](https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D197&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json) · DSAI · Hall of Data Science and AI · 475 Stadium Mall Drive
 
-- Public URLs indexed: **0**
-- Local evidence files indexed: **5**
+[Saved model](../../../modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend) · SHA-256 `aa9c0a4112166f6e75c1d33958633e16d22e619cbb1dd2b09b6dc7864386efa2`
 
-### Public sources to verify and expand
+## Exterior · 8.7/10
 
-- No public URL was recorded in the existing report. Add attributable sources before scoring.
+The projecting cap, corner piers and floor bands agree. The upper lights read as isolated windows more than the deep dark continuous band under the roof. Check the sill and soffit shadows.
 
-## Required actions
+Compare R1, R6 with V1, V2. Severity moderate. Confidence medium.
 
-1. Confirm the Purdue identity, address, construction phase, and GIS footprint against a current public source.
-2. Add dated public photographs for every accessible elevation, corners, entrances, roof, and service side. Mark unavailable views explicitly.
-3. Add official plans, room schedules, or public interior photographs for each floor, stair, bathroom/service zone, and signature room. Do not infer hidden rooms from exterior imagery.
-4. Reopen the exact saved `.blend` with scripts disabled. Record bounds, dependencies, collection name, and a fresh SHA-256.
-5. Render matched exterior obliques and interior walkthrough views. For every mismatch record source URL, model view, severity, confidence, and a corrective modeling task.
-6. Apply only evidence-supported corrections, save the asset, refresh the hash, and repeat the gates before entering scores.
+## Interior · 8.3/10
 
-## Exterior score sheet
+The stepped gathering space, colored pads and return stair are present. The bright network pattern replaces the fine mottled wall graphic and the white ceiling lacks the density of exposed services. Refine the mural and baffle spacing.
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Openings, rhythm, frames, glazing | 3.0 | — | — |
-| Entrances and defining architecture | 2.5 | — | — |
-| Proportions, wings, setbacks, roof | 2.0 | — | — |
-| Materials, trim, depth | 1.5 | — | — |
-| Consistency across elevations/obliques | 1.0 | — | — |
-| **Exterior total** | **10.0** | **—** | **Do not round until all five awards are justified.** |
+Compare R2, R4, R9 with V2, V4. Severity moderate. Confidence high.
 
-## Interior score sheet
+## Criterion estimates
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Spatial layout, levels, circulation | 3.0 | — | — |
-| Distinctive rooms, purpose, features | 2.5 | — | — |
-| Furniture, equipment, fixtures | 2.0 | — | — |
-| Materials, finishes, lighting | 1.5 | — | — |
-| Consistency through walkthrough/floors | 1.0 | — | — |
-| **Interior total** | **10.0** | **—** | **A missing or unjudgeable area remains incomplete.** |
+Exterior | Points | Interior | Points
+---|---:|---|---:
+Openings and glazing | 2.7/3.0 | Layout and circulation | 2.6/3.0
+Entrances and architecture | 2.2/2.5 | Distinctive spaces | 2.2/2.5
+Proportions and roof | 1.8/2.0 | Furniture and equipment | 1.6/2.0
+Materials and depth | 1.2/1.5 | Finishes and lighting | 1.1/1.5
+Elevation consistency | 0.8/1.0 | Floor consistency | 0.8/1.0
 
-## Gates
+Each column uses the source and model views cited above. Layout, unseen surfaces and consistency across floors are estimates. The combined mean is rounded half up. Both sides must reach 9.0.
 
-- [ ] Identity
-- [ ] Coverage of exterior and interior
-- [ ] Evidence quality for every awarded criterion
-- [ ] Exact-file reopen and stable hash
-- [ ] Discrepancy log with corrective decisions
-- [ ] Portable repository-relative links
+## Coverage and limitations
 
-## Correction log
+Two rotated bars meet around an inset court. The vertical slice shows a broad central void and a stair run.
 
-| Source / model view | Observed difference | Severity | Action | Result |
-|---|---|---|---|---|
-| — | Begin with the required actions above. | — | — | Open |
+The courtyard roof and server aisles are estimates. Multiple copies of the same stair photograph contribute one viewpoint.
+
+![Two plan cuts and two vertical sections](../../../audit/strict_top50/grades/2026-12-18/21.png)
+
+## File checks
+
+Blender 5.3.1 · 103 mesh objects · bounds in meters [-131.1525, 138.366, 0.0] to [-64.6043, 212.2318, 17.64]. Hash matched before and after inspection. Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.
+
+## Evidence
+
+MSKTD and Purdue. Accessed 2026-12-18. Repository paths identify archived copies.
+
+- [R1 · sw_facade_dsc.jpg](../../../audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/crops/sw_facade_dsc.jpg)
+- [R6 · msktd_exterior_design_article.jpg](../../../audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/msktd_exterior_design_article.jpg)
+- [R2 · msktd_stair_landing.jpg](../../../audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/msktd_stair_landing.jpg)
+- [R4 · purdue_dsai_study_area_6993.jpg](../../../audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/purdue_dsai_study_area_6993.jpg)
+- [R9 · purdue_dsai_atrium_stair_7015.jpg](../../../audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/sources/purdue_dsai_atrium_stair_7015.jpg)
+- [V1 · views_1.jpg](../../../audit/campus_photo_review/revisions/21/aa9c0a411216/views_1.jpg)
+- [V2 · views_2.jpg](../../../audit/campus_photo_review/revisions/21/aa9c0a411216/views_2.jpg)
+- [V3 · views_3.jpg](../../../audit/campus_photo_review/revisions/21/aa9c0a411216/views_3.jpg)
+- [V4 · views_4.jpg](../../../audit/campus_photo_review/revisions/21/aa9c0a411216/views_4.jpg)
+- [V5 · section.jpg](../../../audit/campus_photo_review/revisions/21/aa9c0a411216/section.jpg)
+- [S · 21.png](../../../audit/strict_top50/grades/2026-12-18/21.png)

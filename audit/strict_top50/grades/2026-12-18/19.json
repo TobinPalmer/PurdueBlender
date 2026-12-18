@@ -1,0 +1,262 @@
+{
+  "rank": 19,
+  "asset": "modular/buildings/stone_hall_ston_d3f479a.blend",
+  "asset_sha256": "9ed912746d17ffae7d221c0bd6b223196476fa263c5818d91cd699331d21d228",
+  "identity": "STON · Winthrop E. Stone Hall · 700 Mitch Daniels Blvd",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D240&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 9.1,
+  "interior": 8.3,
+  "combined": 8.7,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.8,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "views": [
+          "V14",
+          "V16",
+          "V17",
+          "S"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.3,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "views": [
+          "V14",
+          "V16",
+          "V17",
+          "S"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "views": [
+          "V14",
+          "V16",
+          "V17",
+          "S"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.3,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "views": [
+          "V14",
+          "V16",
+          "V17",
+          "S"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.9,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "views": [
+          "V14",
+          "V16",
+          "V17",
+          "S"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.5,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R11"
+        ],
+        "views": [
+          "V2",
+          "V7",
+          "S"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R11"
+        ],
+        "views": [
+          "V2",
+          "V7",
+          "S"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.6,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R11"
+        ],
+        "views": [
+          "V2",
+          "V7",
+          "S"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R11"
+        ],
+        "views": [
+          "V2",
+          "V7",
+          "S"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R11"
+        ],
+        "views": [
+          "V2",
+          "V7",
+          "S"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R1": "audit/stone_hall_ston_d3f479a/second_pass/sources/crops/1371_east_north_crop.png",
+    "R2": "audit/stone_hall_ston_d3f479a/second_pass/sources/stone_hall_earchives_1373_hi.jpg",
+    "R4": "audit/stone_hall_ston_d3f479a/second_pass/sources/stone_hall_earchives_1374_hi.jpg",
+    "R11": "https://www.purdue.edu/hhs/news/wp-content/uploads/2023/04/DSC09584-scaled-e1681222636782.jpg"
+  },
+  "publishers": "Purdue Archives and Purdue Health and Human Sciences",
+  "views": {
+    "V1": "audit/campus_photo_review/revisions/19/connex/front.jpg",
+    "V2": "audit/campus_photo_review/revisions/19/connex/in_hub.jpg",
+    "V3": "audit/campus_photo_review/revisions/19/connex/in_int_east_stairwell.jpg",
+    "V4": "audit/campus_photo_review/revisions/19/connex/in_int_f1_lobby.jpg",
+    "V5": "audit/campus_photo_review/revisions/19/connex/in_int_f1_lobby_south_out.jpg",
+    "V6": "audit/campus_photo_review/revisions/19/connex/in_int_f1_metabolic_kitchen.jpg",
+    "V7": "audit/campus_photo_review/revisions/19/connex/in_int_f1_ston122_lounge.jpg",
+    "V8": "audit/campus_photo_review/revisions/19/connex/in_int_f2_corridor_mediums.jpg",
+    "V9": "audit/campus_photo_review/revisions/19/connex/in_int_f2_ston215_classroom.jpg",
+    "V10": "audit/campus_photo_review/revisions/19/connex/in_int_f3_corridor_fieldsights.jpg",
+    "V11": "audit/campus_photo_review/revisions/19/connex/in_prep.jpg",
+    "V12": "audit/campus_photo_review/revisions/19/connex/in_tables.jpg",
+    "V13": "audit/campus_photo_review/revisions/19/connex/in_weighing.jpg",
+    "V14": "audit/campus_photo_review/revisions/19/connex/match_1371_east_mall.jpg",
+    "V15": "audit/campus_photo_review/revisions/19/connex/match_1372_southeast.jpg",
+    "V16": "audit/campus_photo_review/revisions/19/connex/match_1373_portal_closeup.jpg",
+    "V17": "audit/campus_photo_review/revisions/19/connex/match_1374_south_oblique.jpg",
+    "V18": "audit/campus_photo_review/revisions/19/connex/match_nw_annex_dock.jpg",
+    "V19": "audit/campus_photo_review/revisions/19/connex/roof.jpg",
+    "V20": "audit/campus_photo_review/revisions/19/connex/section.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18/19.png"
+  },
+  "limitations": [
+    "Archive elevations predate the Hub. Kitchen equipment, annex service openings and upper stair continuity are estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "views": [
+        "V14",
+        "V16",
+        "V17"
+      ],
+      "severity": "minor",
+      "confidence": "medium",
+      "observation_and_action": "The high punched windows and three-part portal match the archive. The crown motif reads as a thin outline where the photograph shows a heavier relief. Check depth with side lighting."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R11"
+      ],
+      "views": [
+        "V2",
+        "V7"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "Hub tables and colored profile mural place the room. Flat, separated heads replace interlocking patterned silhouettes with fine white divisions. Rebuild the overlap and surface pattern from the dedication image."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/stone_hall_ston_d3f479a.blend",
+    "sha256": "9ed912746d17ffae7d221c0bd6b223196476fa263c5818d91cd699331d21d228",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 27,
+    "bounds": [
+      [
+        -171.8451,
+        -338.6902,
+        0.0
+      ],
+      [
+        -113.2672,
+        -273.7156,
+        14.51
+      ]
+    ],
+    "packed": 1,
+    "libraries": [],
+    "unpacked": [],
+    "missing": []
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The lower L has small rooms around a continuous passage. The upper return has larger rooms and fewer partitions."
+}

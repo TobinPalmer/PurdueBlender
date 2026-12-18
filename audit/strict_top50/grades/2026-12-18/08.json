@@ -1,0 +1,260 @@
+{
+  "rank": 8,
+  "asset": "modular/buildings/potter_engineering.blend",
+  "asset_sha256": "40252371158681260567f8b7ad8d6a4230a3c50a8af9de20d21d341dccbdb3e2",
+  "identity": "POTR · A. A. Potter Engineering Center · 500 Central Drive",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D803&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 9.0,
+  "interior": 8.0,
+  "combined": 8.5,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.8,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R2",
+          "R5",
+          "R10"
+        ],
+        "views": [
+          "V1",
+          "V3",
+          "S"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.3,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R2",
+          "R5",
+          "R10"
+        ],
+        "views": [
+          "V1",
+          "V3",
+          "S"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R2",
+          "R5",
+          "R10"
+        ],
+        "views": [
+          "V1",
+          "V3",
+          "S"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R2",
+          "R5",
+          "R10"
+        ],
+        "views": [
+          "V1",
+          "V3",
+          "S"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.9,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R2",
+          "R5",
+          "R10"
+        ],
+        "views": [
+          "V1",
+          "V3",
+          "S"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.5,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R6",
+          "R7",
+          "R9"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "V4",
+          "S"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R6",
+          "R7",
+          "R9"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "V4",
+          "S"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.5,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R6",
+          "R7",
+          "R9"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "V4",
+          "S"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R6",
+          "R7",
+          "R9"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "V4",
+          "S"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R6",
+          "R7",
+          "R9"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "V4",
+          "S"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R2": "research/second_pass/buildings/potter_engineering/sources/streetview_north_panels_service_2017.png",
+    "R5": "audit/potter_engineering/second_pass/sources/purdue_exterior_full_potr_dscf1157.jpg",
+    "R10": "research/second_pass/buildings/potter_engineering/sources/aerial_world_imagery.png",
+    "R6": "audit/potter_engineering/second_pass/sources/smartlab_potr141_interior_sheet.jpg",
+    "R7": "audit/potter_engineering/second_pass/sources/study2016_cad_evidence_sheet.jpg",
+    "R9": "audit/potter_engineering/second_pass/sources/study2016_potr_labs_interior_sheet.jpg"
+  },
+  "publishers": "Street View, Purdue Engineering, SmartLab and the 2016 study",
+  "views": {
+    "V1": "audit/campus_photo_review/revisions/8/402523711586/views_1.jpg",
+    "V2": "audit/campus_photo_review/revisions/8/402523711586/views_2.jpg",
+    "V3": "audit/campus_photo_review/revisions/8/402523711586/views_3.jpg",
+    "V4": "audit/campus_photo_review/revisions/8/402523711586/section.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18/08.png"
+  },
+  "limitations": [
+    "Trees screen the base of the drum. Exact lab assignments and upper floor connections are estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R2",
+        "R5",
+        "R10"
+      ],
+      "views": [
+        "V1",
+        "V3"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "The curved brick stair tower, slit windows and projecting canopy match the approach. The recessed strips along the wing read flatter and lighter than the shadowed reference. Deepen the reveals after checking panel sections."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R6",
+        "R7",
+        "R9"
+      ],
+      "views": [
+        "V2",
+        "V3",
+        "V4"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "The long circulation spine and blue tank are recognizable. Sparse bench instruments and clean uninterrupted ceilings omit much of the lab service clutter. Add the visible equipment and exposed service runs."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/potter_engineering.blend",
+    "sha256": "40252371158681260567f8b7ad8d6a4230a3c50a8af9de20d21d341dccbdb3e2",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 175,
+    "bounds": [
+      [
+        0.36,
+        -8.185,
+        0.0
+      ],
+      [
+        58.8,
+        59.3717,
+        18.98
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": []
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "Rounded ends bracket the parallel wings. The two levels have different central partitions and a raised roof enclosure."
+}

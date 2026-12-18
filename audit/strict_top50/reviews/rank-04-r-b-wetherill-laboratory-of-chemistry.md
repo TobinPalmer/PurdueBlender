@@ -1,76 +1,66 @@
-# Strict review packet · Rank 4 · R. B. Wetherill Laboratory of Chemistry
+# 4 · R. B. Wetherill Laboratory of Chemistry
 
-**Status:** `queued`
-**Grader:** Tobin Mac
-**Asset:** [`modular/buildings/wetherill_laboratory_of_chemistry.blend`](../../../modular/buildings/wetherill_laboratory_of_chemistry.blend)
-**SHA-256 at inventory:** `744115ff56a901079f793d5ec81a0b15341d2207830398cc70a428584a363ed8`
-**Existing official baseline:** [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-4) · official
-**Existing report:** `audit/campus_photo_review/README.md`
-**Strict result:** Pending independent review
-**Grade basis:** `pending_independent_review`
+**8.6 exterior · 8.1 interior · 8.4 combined**
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
+Codex · Tobin Mac · 2026-12-18 · [Structured review](../../../audit/strict_top50/grades/2026-12-18/04.json)
 
-## Evidence inventory
+[Purdue GIS](https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D257&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json) · WTHR · Richard Benbridge Wetherill Lab Of Chemistry · 560 Oval Drive
 
-- Public URLs indexed: **10**
-- Local evidence files indexed: **2910**
+[Saved model](../../../modular/buildings/wetherill_laboratory_of_chemistry.blend) · SHA-256 `744115ff56a901079f793d5ec81a0b15341d2207830398cc70a428584a363ed8`
 
-### Public sources to verify and expand
+## Exterior · 8.6/10
 
-- https://birck.re
-- https://pb
-- https://www.addl.purdue.edu/New
-- https://www.ar
-- https://www.fortyninedegree
-- https://www.hou
-- https://www.peppercon
-- https://www.purdue.edu/f
-- https://www.purdueforlife.org/app/upload
-- https://www.wrtv.com/new
+The pale piers and punched openings turn the corner coherently. The service wall’s deep loading recess and pipework are less legible than in the street view. Check the north dock geometry.
 
-## Required actions
+Compare R1, R4 with V2, V4, V5. Severity moderate. Confidence low.
 
-1. Confirm the Purdue identity, address, construction phase, and GIS footprint against a current public source.
-2. Add dated public photographs for every accessible elevation, corners, entrances, roof, and service side. Mark unavailable views explicitly.
-3. Add official plans, room schedules, or public interior photographs for each floor, stair, bathroom/service zone, and signature room. Do not infer hidden rooms from exterior imagery.
-4. Reopen the exact saved `.blend` with scripts disabled. Record bounds, dependencies, collection name, and a fresh SHA-256.
-5. Render matched exterior obliques and interior walkthrough views. For every mismatch record source URL, model view, severity, confidence, and a corrective modeling task.
-6. Apply only evidence-supported corrections, save the asset, refresh the hash, and repeat the gates before entering scores.
+## Interior · 8.1/10
 
-## Exterior score sheet
+The suspended molecule and screen divide the commons correctly. The bright uniform partition loses the darker translucent finish and the layered counter detail. Adjust transmission and check stool spacing.
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Openings, rhythm, frames, glazing | 3.0 | — | — |
-| Entrances and defining architecture | 2.5 | — | — |
-| Proportions, wings, setbacks, roof | 2.0 | — | — |
-| Materials, trim, depth | 1.5 | — | — |
-| Consistency across elevations/obliques | 1.0 | — | — |
-| **Exterior total** | **10.0** | **—** | **Do not round until all five awards are justified.** |
+Compare R2, R3 with V7, V10. Severity moderate. Confidence medium.
 
-## Interior score sheet
+## Criterion estimates
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Spatial layout, levels, circulation | 3.0 | — | — |
-| Distinctive rooms, purpose, features | 2.5 | — | — |
-| Furniture, equipment, fixtures | 2.0 | — | — |
-| Materials, finishes, lighting | 1.5 | — | — |
-| Consistency through walkthrough/floors | 1.0 | — | — |
-| **Interior total** | **10.0** | **—** | **A missing or unjudgeable area remains incomplete.** |
+Exterior | Points | Interior | Points
+---|---:|---|---:
+Openings and glazing | 2.6/3.0 | Layout and circulation | 2.5/3.0
+Entrances and architecture | 2.2/2.5 | Distinctive spaces | 2.1/2.5
+Proportions and roof | 1.8/2.0 | Furniture and equipment | 1.5/2.0
+Materials and depth | 1.2/1.5 | Finishes and lighting | 1.2/1.5
+Elevation consistency | 0.8/1.0 | Floor consistency | 0.8/1.0
 
-## Gates
+Each column uses the source and model views cited above. Layout, unseen surfaces and consistency across floors are estimates. The combined mean is rounded half up. Both sides must reach 9.0.
 
-- [ ] Identity
-- [ ] Coverage of exterior and interior
-- [ ] Evidence quality for every awarded criterion
-- [ ] Exact-file reopen and stable hash
-- [ ] Discrepancy log with corrective decisions
-- [ ] Portable repository-relative links
+## Coverage and limitations
 
-## Correction log
+The raked center interrupts the regular room grid. Cross sections separate tall lecture volume from the surrounding stacked floors.
 
-| Source / model view | Observed difference | Severity | Action | Result |
-|---|---|---|---|---|
-| — | Begin with the required actions above. | — | — | Open |
+The conference plan predates recent changes. Lab fittings, upper rooms and roof plant remain estimates.
+
+![Two plan cuts and two vertical sections](../../../audit/strict_top50/grades/2026-12-18/04.png)
+
+## File checks
+
+Blender 5.3.1 · 192 mesh objects · bounds in meters [-39.3252, -38.0469, -0.62] to [39.4531, 31.785, 22.3]. Hash matched before and after inspection. Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.
+
+## Evidence
+
+Purdue archives, Street View, Leighty Commons and BCCE. Accessed 2026-12-18. Repository paths identify archived copies.
+
+- [R1 · east_door_1s02_and_east_facade_1411.jpg](../../../audit/wetherill_laboratory_of_chemistry/second_pass/sources/east_door_1s02_and_east_facade_1411.jpg)
+- [R4 · streetview_north_service_2017.png](../../../research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/streetview_north_service_2017.png)
+- [R2 · leighty_commons_1.jpg](../../../audit/wetherill_laboratory_of_chemistry/second_pass/sources/leighty_commons_1.jpg)
+- [R3 · bcce_2006_p24_page.jpg](../../../audit/wetherill_laboratory_of_chemistry/second_pass/sources/bcce_2006_p24_page.jpg)
+- [V1 · 01_ext_southwest_hero.png](../../../finished_buildings/wetherill_laboratory_of_chemistry/01_ext_southwest_hero.png)
+- [V2 · 02_ext_southeast_hero.png](../../../finished_buildings/wetherill_laboratory_of_chemistry/02_ext_southeast_hero.png)
+- [V3 · 03_ext_south_portico_eye.png](../../../finished_buildings/wetherill_laboratory_of_chemistry/03_ext_south_portico_eye.png)
+- [V4 · 04_ext_portico_detail.jpg](../../../finished_buildings/wetherill_laboratory_of_chemistry/04_ext_portico_detail.jpg)
+- [V5 · 05_ext_roof_aerial.jpg](../../../finished_buildings/wetherill_laboratory_of_chemistry/05_ext_roof_aerial.jpg)
+- [V6 · 06_int_lobby_sculpture.jpg](../../../finished_buildings/wetherill_laboratory_of_chemistry/06_int_lobby_sculpture.jpg)
+- [V7 · 07_int_leighty_commons.jpg](../../../finished_buildings/wetherill_laboratory_of_chemistry/07_int_leighty_commons.jpg)
+- [V8 · 08_int_wthr200_hall.jpg](../../../finished_buildings/wetherill_laboratory_of_chemistry/08_int_wthr200_hall.jpg)
+- [V9 · 09_int_mellon_library.jpg](../../../finished_buildings/wetherill_laboratory_of_chemistry/09_int_mellon_library.jpg)
+- [V10 · 10_int_cutaway_axo_f3.jpg](../../../finished_buildings/wetherill_laboratory_of_chemistry/10_int_cutaway_axo_f3.jpg)
+- [V11 · 11_int_section_long.jpg](../../../finished_buildings/wetherill_laboratory_of_chemistry/11_int_section_long.jpg)
+- [S · 04.png](../../../audit/strict_top50/grades/2026-12-18/04.png)

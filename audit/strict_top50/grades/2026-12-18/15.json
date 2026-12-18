@@ -1,0 +1,240 @@
+{
+  "rank": 15,
+  "asset": "modular/buildings/dudley_hall.blend",
+  "asset_sha256": "055770dc84c600ef16271f233c5fecb25ec327aa054796b18994efece559aea0",
+  "identity": "DUDL · Dudley Hall · 363 N Grant St.",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D683&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.9,
+  "interior": 7.7,
+  "combined": 8.3,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.7,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "views": [
+          "V1",
+          "V4",
+          "S"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.3,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "views": [
+          "V1",
+          "V4",
+          "S"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "views": [
+          "V1",
+          "V4",
+          "S"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "views": [
+          "V1",
+          "V4",
+          "S"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.9,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "views": [
+          "V1",
+          "V4",
+          "S"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.4,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R3"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "S"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.0,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R3"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "S"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.4,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R3"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "S"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R3"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "S"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R3"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "S"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R1": "audit/dudley_hall/sources/ennead_dudley_lambertus_exterior_0007.jpg",
+    "R2": "audit/dudley_hall/second_pass/sources/brickworks_0.jpeg",
+    "R4": "audit/dudley_hall/second_pass/sources/bsa_N307.jpg",
+    "R3": "audit/dudley_hall/second_pass/sources/bsa_N299.jpg"
+  },
+  "publishers": "Ennead, Brickworks and BSA",
+  "views": {
+    "V1": "audit/campus_photo_review/revisions/15/055770dc84c6/views_1.jpg",
+    "V2": "audit/campus_photo_review/revisions/15/055770dc84c6/views_2.jpg",
+    "V3": "audit/campus_photo_review/revisions/15/055770dc84c6/views_3.jpg",
+    "V4": "audit/campus_photo_review/revisions/15/055770dc84c6/section.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18/15.png"
+  },
+  "limitations": [
+    "Use the Dudley wing of the complex only. Laboratory equipment, stair landings and unseen teaching rooms are estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "views": [
+        "V1",
+        "V4"
+      ],
+      "severity": "minor",
+      "confidence": "medium",
+      "observation_and_action": "The long glazed bays, white end frame and vertical fins agree. Brick behind the glass reads through more uniformly than in the reflective street view. Check curtain-wall transmission at an oblique angle."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R3"
+      ],
+      "views": [
+        "V2",
+        "V3"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "Blue overhead blades, paired seats and the passage align. The continuous pale ceiling hides the exposed ducts and metal services beside the blades. Add the visible overhead runs and vary the seating groups."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/dudley_hall.blend",
+    "sha256": "055770dc84c600ef16271f233c5fecb25ec327aa054796b18994efece559aea0",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 23,
+    "bounds": [
+      [
+        159.0552,
+        -42.9764,
+        0.0
+      ],
+      [
+        256.555,
+        -10.78,
+        26.25
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": []
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "A regular run of perimeter spaces follows the sawtooth edge. Stacked flights are visible near the end of the long section."
+}

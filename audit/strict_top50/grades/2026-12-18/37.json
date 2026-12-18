@@ -1,0 +1,271 @@
+{
+  "rank": 37,
+  "asset": "modular/buildings/heine_pharmacy.blend",
+  "asset_sha256": "d44756531a6712ba9dc22b125c9db5f3fbdeec8dcca30d5fab85bedf9e04f36d",
+  "identity": "RHPH · Robert E. Heine Pharmacy Building · 575 Stadium Mall Drive",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D461&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.8,
+  "interior": 8.3,
+  "combined": 8.6,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.7,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R2"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "V4",
+          "S"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.3,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R2"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "V4",
+          "S"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R2"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "V4",
+          "S"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R2"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "V4",
+          "S"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R2"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "V4",
+          "S"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.5,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "views": [
+          "V8",
+          "V9",
+          "V10",
+          "S"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "views": [
+          "V8",
+          "V9",
+          "V10",
+          "S"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.6,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "views": [
+          "V8",
+          "V9",
+          "V10",
+          "S"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "views": [
+          "V8",
+          "V9",
+          "V10",
+          "S"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "views": [
+          "V8",
+          "V9",
+          "V10",
+          "S"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R2": "research/second_pass/buildings/heine_pharmacy/sources/purdue_events_heine.jpg",
+    "R1": "audit/heine_pharmacy/second_pass/sources/dc_interior_00.jpg",
+    "R3": "audit/heine_pharmacy/second_pass/sources/dc_interior_05.jpg",
+    "R4": "audit/heine_pharmacy/second_pass/sources/dc_interior_06.jpg"
+  },
+  "publishers": "Purdue Events and Design Collaborative",
+  "views": {
+    "V1": "audit/campus_photo_review/revisions/37/hall/ext_entry.jpg",
+    "V2": "audit/campus_photo_review/revisions/37/hall/ext_ne_facade.jpg",
+    "V3": "audit/campus_photo_review/revisions/37/hall/ext_roof_full.jpg",
+    "V4": "audit/campus_photo_review/revisions/37/hall/ext_se_mall.jpg",
+    "V5": "audit/campus_photo_review/revisions/37/hall/ext_sw_auditorium.jpg",
+    "V6": "audit/campus_photo_review/revisions/37/hall/ext_west_wing.jpg",
+    "V7": "audit/campus_photo_review/revisions/37/hall/probe_01_commons_atrium.jpg",
+    "V8": "audit/campus_photo_review/revisions/37/hall/probe_02_commons_branding.jpg",
+    "V9": "audit/campus_photo_review/revisions/37/hall/probe_02_commons_front.jpg",
+    "V10": "audit/campus_photo_review/revisions/37/hall/probe_03_f2_classroom.jpg",
+    "V11": "audit/campus_photo_review/revisions/37/hall/probe_04_f1_lobby.jpg",
+    "V12": "audit/campus_photo_review/revisions/37/hall/probe_05_f1_pharmacy_118.jpg",
+    "V13": "audit/campus_photo_review/revisions/37/hall/probe_06_f1_auditorium_172.jpg",
+    "V14": "audit/campus_photo_review/revisions/37/hall/probe_07_f1_lecture_164.jpg",
+    "V15": "audit/campus_photo_review/revisions/37/hall/probe_08_f4_chem_lab.jpg",
+    "V16": "audit/campus_photo_review/revisions/37/hall/probe_09_stairwell_1s03.jpg",
+    "V17": "audit/campus_photo_review/revisions/37/hall/section.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18/37.png"
+  },
+  "limitations": [
+    "A single frontal photograph constrains only the main elevation. Rear auditorium form, dispensary and stair routes remain estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R2"
+      ],
+      "views": [
+        "V1",
+        "V2",
+        "V4"
+      ],
+      "severity": "moderate",
+      "confidence": "low",
+      "observation_and_action": "The five arches and narrow vertical lights are convincing. The slots extend as strong dark bands where the photograph shows a heavier brick field. Check alignment of blank panels above the arches."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R1",
+        "R3",
+        "R4"
+      ],
+      "views": [
+        "V8",
+        "V9",
+        "V10"
+      ],
+      "severity": "minor",
+      "confidence": "high",
+      "observation_and_action": "The molecular motif and teal chairs are close. The model sets a round table between the chairs and simplifies the freestanding sign and carpet accents. Restore the sign and check desk density in the classroom."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/heine_pharmacy.blend",
+    "sha256": "d44756531a6712ba9dc22b125c9db5f3fbdeec8dcca30d5fab85bedf9e04f36d",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 15,
+    "bounds": [
+      [
+        -36.45,
+        -34.1456,
+        -0.25
+      ],
+      [
+        36.2955,
+        34.1176,
+        23.35
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [
+      "/c/Windows/Fonts/arialbd.ttf",
+      "/c/Windows/Fonts/timesbd.ttf"
+    ],
+    "missing": [
+      "/c/Windows/Fonts/arialbd.ttf",
+      "/c/Windows/Fonts/timesbd.ttf"
+    ]
+  },
+  "portability": "Isolated copy opened with scripts disabled. Arial Bold and Times New Roman Bold point to missing Windows files. Both have zero users and no text objects exist. No active external dependency.",
+  "section_reading": "An angled wing joins the rectangular block beside a curved seating fan. The upper slice loses the auditorium rake."
+}

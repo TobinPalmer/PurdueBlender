@@ -9,6 +9,7 @@ from dated strict_grade JSON files.
 from __future__ import annotations
 import hashlib, json, re
 from datetime import date
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,10 +25,6 @@ COMPLETED = {
 def is_excluded_agricultural(row: dict) -> bool:
     text = f"{row['name']} {row['asset']}".lower()
     return "agricultural" in text or "_abe" in text or "/abe" in text
-
-def parse_official_scores(cell: str):
-    match = re.search(r"([0-9]+(?:\.[0-9])?)/10 ext.*?([0-9]+(?:\.[0-9])?)/10 int", cell)
-    return (float(match.group(1)), float(match.group(2))) if match else (None, None)
 
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
@@ -152,27 +149,72 @@ This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../
     path.write_text(text)
     return str(path.relative_to(ROOT))
 
+def validate_review(review, record):
+    """Accept only an explicit decision for the current file and all six gates."""
+    if (review["asset"] != record["asset"] or review["rank"] != record["rank"]
+            or not record["asset_sha256"] or review["asset_sha256"] != record["asset_sha256"]
+            or review["inspection"]["sha256"] != record["asset_sha256"]
+            or review["inspection"]["stable"] is not True):
+        raise ValueError(f"Stale strict review for {record['asset']}")
+    required = ("reviewer", "reviewed_at", "findings", "limitations", "sources", "views")
+    if (review["status"] != "completed" or not all(review.get(k) for k in required)
+            or any(review["gates"].get(k) is not True for k in record["gates"])):
+        raise ValueError(f"Incomplete strict review for {record['asset']}")
+    total = Decimal(0)
+    for side in ("exterior", "interior"):
+        entries = review["criteria"][side].values()
+        if sorted(c["maximum"] for c in entries) != [1, 1.5, 2, 2.5, 3]:
+            raise ValueError(f"Invalid {side} rubric")
+        for c in entries:
+            if (not 0 <= c["score"] <= c["maximum"] or not c["sources"] or not c["views"]
+                    or not set(c["sources"]) <= review["sources"].keys()
+                    or not set(c["views"]) <= review["views"].keys()):
+                raise ValueError(f"Invalid {side} criterion")
+        subtotal = sum(Decimal(str(c["score"])) for c in entries)
+        if subtotal != Decimal(str(review[side])):
+            raise ValueError(f"Incorrect {side} sum")
+        total += subtotal
+    if (total / 2).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP) != Decimal(str(review["combined"])):
+        raise ValueError("Incorrect combined score")
+
+
 def main():
     assignments = json.loads((OUT.parent / "assignments.json").read_text())
+    prior = json.loads(OUT.read_text())["records"] if OUT.exists() else []
+    previous = {r["asset"]: r for r in prior}
     records = []
     for row in rows():
         if is_excluded_agricultural(row):
             continue
         path = ROOT / row["asset"]
-        evidence = source_inventory(row["asset"], row["official_cell"])
-        official_ext, official_int = parse_official_scores(row["official_cell"])
+        old = previous.get(row["asset"], {})
+        # Sparse checkouts may omit the official evidence directories.
+        evidence = old.get("evidence") or source_inventory(row["asset"], row["official_cell"])
         record = {**row, "reviewed_at": str(date.today()), "model_exists": path.is_file(), "asset_sha256": sha256(path) if path.is_file() else None, "official_baseline": row["official_cell"], "evidence": evidence, "status": "not_started", "strict_exterior": None, "strict_interior": None, "strict_combined": None, "gates": {"identity": False, "coverage": False, "evidence_quality": False, "exact_file": False, "discrepancy_log": False, "portability": False}, "limitations": ["No strict result has been recorded."]}
-        if row["asset"] in COMPLETED:
-            p = ROOT / COMPLETED[row["asset"]]
-            if p.is_file():
-                completed = json.loads(p.read_text())
-                record.update({"status": "completed", "strict_exterior": completed.get("exterior", completed.get("exterior_score")), "strict_interior": completed.get("interior", completed.get("interior_score")), "strict_combined": completed.get("combined", completed.get("combined_score", completed.get("strict_combined")))})
-                record["gates"] = {k: True for k in record["gates"]}
-                record["limitations"] = ["See the dated building report for criterion-level findings and remaining evidence gaps."]
-        elif row["asset"] in assignments:
+        if row["asset"] in assignments:
             record.update(grader=assignments[row["asset"]], status="queued", reviewed_at=None,
-                          grade_basis="pending_independent_review")
-        record["review_packet"] = write_packet(record)
+                          grade_basis="pending_independent_review",
+                          limitations=["Official scores are background only. Independent review pending."])
+            reports = sorted((OUT.parent / "grades").glob(f"*/{row['rank']:02}.json"))
+            if old.get("strict_report") and not reports:
+                raise FileNotFoundError(old["strict_report"])
+            if reports:
+                review = json.loads(reports[-1].read_text())
+                validate_review(review, record)
+                record.update(status="completed", reviewed_at=review["reviewed_at"],
+                              strict_exterior=review["exterior"], strict_interior=review["interior"],
+                              strict_combined=review["combined"], gates=review["gates"],
+                              limitations=review["limitations"], grade_basis="independent_strict_review",
+                              strict_report=str(reports[-1].relative_to(ROOT)))
+        elif row["asset"] in COMPLETED:
+            # Legacy reports have no internal digest. Never bind them to a newer file.
+            if not old or old["asset_sha256"] != record["asset_sha256"]:
+                raise ValueError(f"Check legacy review for {path}")
+            record = {**old, **row}
+        if old.get("review_packet"):
+            record["review_packet"] = old["review_packet"]
+        else:
+            record["review_packet"] = write_packet(record)
         records.append(record)
     out = {"standard": "STRICT_GRADING_STANDARD.md", "generated_at": str(date.today()), "scope": "README ranks 1-50, excluding agricultural buildings", "goal": "complete every eligible record with evidence-backed component scores", "records": records, "summary": {"total": len(records), "completed": sum(r["status"] == "completed" for r in records), "queued": sum(r["status"] == "queued" for r in records), "not_started": sum(r["status"] in ("not_started", "queued") for r in records), "excluded_agricultural": sum(is_excluded_agricultural(r) for r in rows())}}
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")

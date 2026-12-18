@@ -1,67 +1,72 @@
-# Strict review packet · Rank 46 · Triangle
+# 46 · Triangle
 
-**Status:** `queued`
-**Grader:** Tobin Mac
-**Asset:** [`modular/buildings/massing_triangle_fraternity_8477ad9.blend`](../../../modular/buildings/massing_triangle_fraternity_8477ad9.blend)
-**SHA-256 at inventory:** `331676ee470d0300d231d9a2dfb2f0779005a55534047be94801b86dd2a66d62`
-**Existing official baseline:** [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/46/lounge/README.md) · official
-**Existing report:** `audit/campus_photo_review/revisions/46/lounge/README.md`
-**Strict result:** Pending independent review
-**Grade basis:** `pending_independent_review`
+**8.4 exterior · 7.2 interior · 7.8 combined**
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
+Codex · Tobin Mac · 2026-12-18 · [Structured review](../../../audit/strict_top50/grades/2026-12-18/46.json)
 
-## Evidence inventory
+[Purdue GIS](https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D645&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json) · SOTRI · Triangle · 103 University St
 
-- Public URLs indexed: **1**
-- Local evidence files indexed: **18**
+[Saved model](../../../modular/buildings/massing_triangle_fraternity_8477ad9.blend) · SHA-256 `331676ee470d0300d231d9a2dfb2f0779005a55534047be94801b86dd2a66d62`
 
-### Public sources to verify and expand
+## Exterior · 8.4/10
 
-- https://www.purduetriangle.com/about
+The dark glazed link and perpendicular tan wings follow the archival perspective. The white chapter banner at the courtyard is absent from the visible approach. Establish whether it was temporary before adding it.
 
-## Required actions
+Compare R1, R3 with V3, V5. Severity minor. Confidence low.
 
-1. Confirm the Purdue identity, address, construction phase, and GIS footprint against a current public source.
-2. Add dated public photographs for every accessible elevation, corners, entrances, roof, and service side. Mark unavailable views explicitly.
-3. Add official plans, room schedules, or public interior photographs for each floor, stair, bathroom/service zone, and signature room. Do not infer hidden rooms from exterior imagery.
-4. Reopen the exact saved `.blend` with scripts disabled. Record bounds, dependencies, collection name, and a fresh SHA-256.
-5. Render matched exterior obliques and interior walkthrough views. For every mismatch record source URL, model view, severity, confidence, and a corrective modeling task.
-6. Apply only evidence-supported corrections, save the asset, refresh the hash, and repeat the gates before entering scores.
+## Interior · 7.2/10
 
-## Exterior score sheet
+The dark ceiling, fireplace and shelves anchor the lounge. Pale round chairs replace the broad dark sectional and ottoman in the photograph. Match upholstery and the seating footprint to the chosen date.
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Openings, rhythm, frames, glazing | 3.0 | — | — |
-| Entrances and defining architecture | 2.5 | — | — |
-| Proportions, wings, setbacks, roof | 2.0 | — | — |
-| Materials, trim, depth | 1.5 | — | — |
-| Consistency across elevations/obliques | 1.0 | — | — |
-| **Exterior total** | **10.0** | **—** | **Do not round until all five awards are justified.** |
+Compare R4 with V10, V11, V16. Severity moderate. Confidence high.
 
-## Interior score sheet
+## Criterion estimates
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Spatial layout, levels, circulation | 3.0 | — | — |
-| Distinctive rooms, purpose, features | 2.5 | — | — |
-| Furniture, equipment, fixtures | 2.0 | — | — |
-| Materials, finishes, lighting | 1.5 | — | — |
-| Consistency through walkthrough/floors | 1.0 | — | — |
-| **Interior total** | **10.0** | **—** | **A missing or unjudgeable area remains incomplete.** |
+Exterior | Points | Interior | Points
+---|---:|---|---:
+Openings and glazing | 2.6/3.0 | Layout and circulation | 2.2/3.0
+Entrances and architecture | 2.1/2.5 | Distinctive spaces | 1.9/2.5
+Proportions and roof | 1.7/2.0 | Furniture and equipment | 1.4/2.0
+Materials and depth | 1.2/1.5 | Finishes and lighting | 1.0/1.5
+Elevation consistency | 0.8/1.0 | Floor consistency | 0.7/1.0
 
-## Gates
+Each column uses the source and model views cited above. Layout, unseen surfaces and consistency across floors are estimates. The combined mean is rounded half up. Both sides must reach 9.0.
 
-- [ ] Identity
-- [ ] Coverage of exterior and interior
-- [ ] Evidence quality for every awarded criterion
-- [ ] Exact-file reopen and stable hash
-- [ ] Discrepancy log with corrective decisions
-- [ ] Portable repository-relative links
+## Coverage and limitations
 
-## Correction log
+The L-shaped sleeping wings repeat small rooms on the upper floor. The lower corner opens into larger shared spaces.
 
-| Source / model view | Observed difference | Severity | Action | Result |
-|---|---|---|---|---|
-| — | Begin with the required actions above. | — | — | Open |
+Courtyard photo partly occluded. The historic perspective cannot establish current roof services. Bedrooms, dining and stair positions are estimates.
+
+![Two plan cuts and two vertical sections](../../../audit/strict_top50/grades/2026-12-18/46.png)
+
+## File checks
+
+Blender 5.3.1 · 525 mesh objects · bounds in meters [-301.5574, -236.1362, 0.0] to [-264.1135, -203.4872, 11.45]. Hash matched before and after inspection. Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.
+
+## Evidence
+
+Triangle chapter and archival perspective. Accessed 2026-12-18. Repository paths identify archived copies.
+
+- [R1 · photo_courtyard_hc2023_glazing_and_entry.jpg](../../../audit/massing_triangle_fraternity_8477ad9/second_pass/sources/photo_courtyard_hc2023_glazing_and_entry.jpg)
+- [R3 · archival_debris_1969_perspective.jpg](../../../audit/massing_triangle_fraternity_8477ad9/second_pass/sources/archival_debris_1969_perspective.jpg)
+- [R4 · interior_lounge_west_wall_and_piano_nw.jpg](../../../audit/massing_triangle_fraternity_8477ad9/second_pass/sources/interior_lounge_west_wall_and_piano_nw.jpg)
+- [V1 · art.jpg](../../../audit/campus_photo_review/revisions/46/lounge/art.jpg)
+- [V2 · bedroom.jpg](../../../audit/campus_photo_review/revisions/46/lounge/bedroom.jpg)
+- [V3 · courtyard.jpg](../../../audit/campus_photo_review/revisions/46/lounge/courtyard.jpg)
+- [V4 · dining.jpg](../../../audit/campus_photo_review/revisions/46/lounge/dining.jpg)
+- [V5 · east.jpg](../../../audit/campus_photo_review/revisions/46/lounge/east.jpg)
+- [V6 · floor_1.jpg](../../../audit/campus_photo_review/revisions/46/lounge/floor_1.jpg)
+- [V7 · floor_2.jpg](../../../audit/campus_photo_review/revisions/46/lounge/floor_2.jpg)
+- [V8 · floor_3.jpg](../../../audit/campus_photo_review/revisions/46/lounge/floor_3.jpg)
+- [V9 · foyer.jpg](../../../audit/campus_photo_review/revisions/46/lounge/foyer.jpg)
+- [V10 · hearth.jpg](../../../audit/campus_photo_review/revisions/46/lounge/hearth.jpg)
+- [V11 · lounge.jpg](../../../audit/campus_photo_review/revisions/46/lounge/lounge.jpg)
+- [V12 · lounge_courtyard.jpg](../../../audit/campus_photo_review/revisions/46/lounge/lounge_courtyard.jpg)
+- [V13 · north.jpg](../../../audit/campus_photo_review/revisions/46/lounge/north.jpg)
+- [V14 · piano.jpg](../../../audit/campus_photo_review/revisions/46/lounge/piano.jpg)
+- [V15 · roof.jpg](../../../audit/campus_photo_review/revisions/46/lounge/roof.jpg)
+- [V16 · seating.jpg](../../../audit/campus_photo_review/revisions/46/lounge/seating.jpg)
+- [V17 · section.jpg](../../../audit/campus_photo_review/revisions/46/lounge/section.jpg)
+- [V18 · west.jpg](../../../audit/campus_photo_review/revisions/46/lounge/west.jpg)
+- [S · 46.png](../../../audit/strict_top50/grades/2026-12-18/46.png)

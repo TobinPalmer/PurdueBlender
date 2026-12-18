@@ -1,0 +1,232 @@
+{
+  "rank": 6,
+  "asset": "modular/buildings/hovde_hall.blend",
+  "asset_sha256": "c79d58be5ebb98722d56449d02989c90ab6a76e8f4df8c22ec18645a8f9989dc",
+  "identity": "HOVD · Frederick L. Hovde Hall of Administration · 610 Purdue Mall",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D473&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 9.1,
+  "interior": 7.4,
+  "combined": 8.3,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.8,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "S"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.3,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "S"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "S"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.3,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "S"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.9,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "S"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.3,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R5",
+          "R9"
+        ],
+        "views": [
+          "V1",
+          "S"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 1.9,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R5",
+          "R9"
+        ],
+        "views": [
+          "V1",
+          "S"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.4,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R5",
+          "R9"
+        ],
+        "views": [
+          "V1",
+          "S"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R5",
+          "R9"
+        ],
+        "views": [
+          "V1",
+          "S"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.7,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R5",
+          "R9"
+        ],
+        "views": [
+          "V1",
+          "S"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R1": "research/second_pass/buildings/hovde_hall/sources/purdue_2015_front.jpg",
+    "R4": "audit/hovde_hall/second_pass/sources/panoramio_2013_zhao.jpg",
+    "R5": "audit/hovde_hall/second_pass/sources/oep_aed_hovd_200_2026.jpg",
+    "R9": "audit/hovde_hall/second_pass/sources/purdue_today_daniels_hovde_conf_2016.jpg"
+  },
+  "publishers": "Purdue, Panoramio and Purdue Today",
+  "views": {
+    "V1": "audit/campus_photo_review/revisions/6/c79d58be5ebb/views.jpg",
+    "V2": "audit/campus_photo_review/revisions/6/c79d58be5ebb/section.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18/06.png"
+  },
+  "limitations": [
+    "Office 200 is a limited sample. Other office layouts, secondary stairs and rear roof details are estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R1",
+        "R4"
+      ],
+      "views": [
+        "V1",
+        "V2"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "The pediment, tall column spacing and red side wings align. The stepped approach loses the prominent sculptural terminations at the stair edges. Verify the end blocks at eye level."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R5",
+        "R9"
+      ],
+      "views": [
+        "V1"
+      ],
+      "severity": "moderate",
+      "confidence": "low",
+      "observation_and_action": "The dark meeting table and wood enclosure fit the boardroom, but the reception seating and dark carpet do not reproduce the pale chairs and light plank floor in the office view. Verify room identity before refinishing."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/hovde_hall.blend",
+    "sha256": "c79d58be5ebb98722d56449d02989c90ab6a76e8f4df8c22ec18645a8f9989dc",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 403,
+    "bounds": [
+      [
+        -43.5443,
+        -19.5213,
+        0.0
+      ],
+      [
+        18.2016,
+        49.1239,
+        20.5254
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": []
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The long double-loaded bar flanks a central cross-axis. Stair flights are visible in section, with little furniture in the side rooms."
+}

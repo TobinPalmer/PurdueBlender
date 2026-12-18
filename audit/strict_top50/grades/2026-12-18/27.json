@@ -1,0 +1,249 @@
+{
+  "rank": 27,
+  "asset": "modular/buildings/grissom_hall_01fd0e0.blend",
+  "asset_sha256": "2d42854d9728eb1edf9961e6836e29f012090589cc980001d0ef6873a89dfd99",
+  "identity": "GRIS · Grissom Hall · 315 N Grant Street",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D236&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.8,
+  "interior": 7.5,
+  "combined": 8.2,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.7,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R5"
+        ],
+        "views": [
+          "V14",
+          "V16",
+          "S"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.3,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R5"
+        ],
+        "views": [
+          "V14",
+          "V16",
+          "S"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R5"
+        ],
+        "views": [
+          "V14",
+          "V16",
+          "S"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R5"
+        ],
+        "views": [
+          "V14",
+          "V16",
+          "S"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R5"
+        ],
+        "views": [
+          "V14",
+          "V16",
+          "S"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.3,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R3"
+        ],
+        "views": [
+          "V8",
+          "V10",
+          "S"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.0,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R3"
+        ],
+        "views": [
+          "V8",
+          "V10",
+          "S"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.4,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R3"
+        ],
+        "views": [
+          "V8",
+          "V10",
+          "S"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R3"
+        ],
+        "views": [
+          "V8",
+          "V10",
+          "S"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.7,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R3"
+        ],
+        "views": [
+          "V8",
+          "V10",
+          "S"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R1": "audit/grissom_hall_01fd0e0/sources/purdue_exterior_g1.jpg",
+    "R5": "audit/grissom_hall_01fd0e0/second_pass/sources/earchives/pbuildings_1115.jpg",
+    "R3": "audit/grissom_hall_01fd0e0/second_pass/sources/reenv_imgs/reenv_imgs_23.jpg"
+  },
+  "publishers": "Purdue Engineering, Purdue Archives and reenv_imgs archive (individual photographer unconfirmed)",
+  "views": {
+    "V1": "audit/campus_photo_review/revisions/27/learning/in_int_f1_advising_hightop.jpg",
+    "V2": "audit/campus_photo_review/revisions/27/learning/in_int_f1_corridor_alcove.jpg",
+    "V3": "audit/campus_photo_review/revisions/27/learning/in_int_f1_gris103_class.jpg",
+    "V4": "audit/campus_photo_review/revisions/27/learning/in_int_f1_restroom.jpg",
+    "V5": "audit/campus_photo_review/revisions/27/learning/in_int_f1_student_center.jpg",
+    "V6": "audit/campus_photo_review/revisions/27/learning/in_int_f1_work_cafe.jpg",
+    "V7": "audit/campus_photo_review/revisions/27/learning/in_int_f2_courtyard_team.jpg",
+    "V8": "audit/campus_photo_review/revisions/27/learning/in_int_f2_grad_hub.jpg",
+    "V9": "audit/campus_photo_review/revisions/27/learning/in_int_f2_gris225_conf.jpg",
+    "V10": "audit/campus_photo_review/revisions/27/learning/in_int_f3_faculty_corridor.jpg",
+    "V11": "audit/campus_photo_review/revisions/27/learning/in_tompkins.jpg",
+    "V12": "audit/campus_photo_review/revisions/27/learning/in_wall_east.jpg",
+    "V13": "audit/campus_photo_review/revisions/27/learning/in_wall_west.jpg",
+    "V14": "audit/campus_photo_review/revisions/27/learning/matched_east_colonnade.jpg",
+    "V15": "audit/campus_photo_review/revisions/27/learning/matched_nw_courtyard.jpg",
+    "V16": "audit/campus_photo_review/revisions/27/learning/matched_se_grant_hero.jpg",
+    "V17": "audit/campus_photo_review/revisions/27/learning/matched_south_1906.jpg",
+    "V18": "audit/campus_photo_review/revisions/27/learning/matched_sw_oblique.jpg",
+    "V19": "audit/campus_photo_review/revisions/27/learning/roof.jpg",
+    "V20": "audit/campus_photo_review/revisions/27/learning/section.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18/27.png"
+  },
+  "limitations": [
+    "The adjacent plant photo cannot establish this roof. Room 103 orientation and the mural wall remain unresolved. Other floor links are estimated."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R1",
+        "R5"
+      ],
+      "views": [
+        "V14",
+        "V16"
+      ],
+      "severity": "minor",
+      "confidence": "medium",
+      "observation_and_action": "The paired columns, central inset and high window band match. The fixture between the columns reads as a small bright patch compared with the hanging lantern. Check bracket and drop length."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R3"
+      ],
+      "views": [
+        "V8",
+        "V10"
+      ],
+      "severity": "moderate",
+      "confidence": "low",
+      "observation_and_action": "The glass work areas and blue accents are present. The photographed booths have open white beams and exposed brick behind clear partitions. The model shows long opaque bands and a regular closed ceiling. Locate the pictured booths before revising them."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/grissom_hall_01fd0e0.blend",
+    "sha256": "2d42854d9728eb1edf9961e6836e29f012090589cc980001d0ef6873a89dfd99",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 69,
+    "bounds": [
+      [
+        212.7836,
+        -140.3412,
+        -0.07
+      ],
+      [
+        258.3257,
+        -74.4298,
+        20.6
+      ]
+    ],
+    "packed": 2,
+    "libraries": [],
+    "unpacked": [],
+    "missing": []
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The inner elbow is much more open at the lower cut. The upper wing resolves into narrow repeated rooms along a passage."
+}

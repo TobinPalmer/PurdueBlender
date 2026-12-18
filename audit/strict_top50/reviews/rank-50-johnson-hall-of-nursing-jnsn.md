@@ -1,67 +1,59 @@
-# Strict review packet · Rank 50 · Johnson Hall of Nursing (JNSN)
+# 50 · Johnson Hall of Nursing (JNSN)
 
-**Status:** `queued`
-**Grader:** Tobin Mac
-**Asset:** [`modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend`](../../../modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend)
-**SHA-256 at inventory:** `9b2278d4687efebab3ff0bc728eb2aeeba8d37e9eee85f4f9c1829db0b5ac947`
-**Existing official baseline:** [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/50/9b2278d4687e/README.md) · official
-**Existing report:** `audit/campus_photo_review/revisions/50/9b2278d4687e/README.md`
-**Strict result:** Pending independent review
-**Grade basis:** `pending_independent_review`
+**8.4 exterior · 7.5 interior · 8.0 combined**
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
+Codex · Tobin Mac · 2026-12-18 · [Structured review](../../../audit/strict_top50/grades/2026-12-18/50.json)
 
-## Evidence inventory
+[Purdue GIS](https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D219&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json) · JNSN · Helen R. Johnson Hall Of Nursing · 502 N University Street
 
-- Public URLs indexed: **1**
-- Local evidence files indexed: **4**
+[Saved model](../../../modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend) · SHA-256 `9b2278d4687efebab3ff0bc728eb2aeeba8d37e9eee85f4f9c1829db0b5ac947`
 
-### Public sources to verify and expand
+## Exterior · 8.4/10
 
-- https://www.purdue.edu/hh
+The upper white projection and low brick plinth agree. Narrow slots read as a continuous dark ribbon with less pronounced vertical fins than the oblique photograph. Check fin depth at the entry return.
 
-## Required actions
+Compare R3, R9 with V1, V3. Severity moderate. Confidence medium.
 
-1. Confirm the Purdue identity, address, construction phase, and GIS footprint against a current public source.
-2. Add dated public photographs for every accessible elevation, corners, entrances, roof, and service side. Mark unavailable views explicitly.
-3. Add official plans, room schedules, or public interior photographs for each floor, stair, bathroom/service zone, and signature room. Do not infer hidden rooms from exterior imagery.
-4. Reopen the exact saved `.blend` with scripts disabled. Record bounds, dependencies, collection name, and a fresh SHA-256.
-5. Render matched exterior obliques and interior walkthrough views. For every mismatch record source URL, model view, severity, confidence, and a corrective modeling task.
-6. Apply only evidence-supported corrections, save the asset, refresh the hash, and repeat the gates before entering scores.
+## Interior · 7.5/10
 
-## Exterior score sheet
+The blue debrief wall, oval table and patient headwall are identifiable. Bed rails, connected leads and simulator equipment are sparse next to the training photograph. Detail the monitor and headwall connections.
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Openings, rhythm, frames, glazing | 3.0 | — | — |
-| Entrances and defining architecture | 2.5 | — | — |
-| Proportions, wings, setbacks, roof | 2.0 | — | — |
-| Materials, trim, depth | 1.5 | — | — |
-| Consistency across elevations/obliques | 1.0 | — | — |
-| **Exterior total** | **10.0** | **—** | **Do not round until all five awards are justified.** |
+Compare R4, R8 with V2, V3. Severity moderate. Confidence medium.
 
-## Interior score sheet
+## Criterion estimates
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Spatial layout, levels, circulation | 3.0 | — | — |
-| Distinctive rooms, purpose, features | 2.5 | — | — |
-| Furniture, equipment, fixtures | 2.0 | — | — |
-| Materials, finishes, lighting | 1.5 | — | — |
-| Consistency through walkthrough/floors | 1.0 | — | — |
-| **Interior total** | **10.0** | **—** | **A missing or unjudgeable area remains incomplete.** |
+Exterior | Points | Interior | Points
+---|---:|---|---:
+Openings and glazing | 2.6/3.0 | Layout and circulation | 2.3/3.0
+Entrances and architecture | 2.1/2.5 | Distinctive spaces | 2.0/2.5
+Proportions and roof | 1.7/2.0 | Furniture and equipment | 1.4/2.0
+Materials and depth | 1.2/1.5 | Finishes and lighting | 1.1/1.5
+Elevation consistency | 0.8/1.0 | Floor consistency | 0.7/1.0
 
-## Gates
+Each column uses the source and model views cited above. Layout, unseen surfaces and consistency across floors are estimates. The combined mean is rounded half up. Both sides must reach 9.0.
 
-- [ ] Identity
-- [ ] Coverage of exterior and interior
-- [ ] Evidence quality for every awarded criterion
-- [ ] Exact-file reopen and stable hash
-- [ ] Discrepancy log with corrective decisions
-- [ ] Portable repository-relative links
+## Coverage and limitations
 
-## Correction log
+Upper rooms line both edges of a broad central zone. The lower floor is much more sparsely partitioned and the section offers limited evidence of internal connections.
 
-| Source / model view | Observed difference | Severity | Action | Result |
-|---|---|---|---|---|
-| — | Begin with the required actions above. | — | — | Open |
+Trees obscure the entrance. The old research floor and newer simulation rooms represent different dates. Central rooms, stairs and service circulation are estimates.
+
+![Two plan cuts and two vertical sections](../../../audit/strict_top50/grades/2026-12-18/50.png)
+
+## File checks
+
+Blender 5.3.1 · 1552 mesh objects · bounds in meters [-179.6305, 201.3965, 0.0] to [-133.6564, 244.1645, 9.1]. Hash matched before and after inspection. Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.
+
+## Evidence
+
+Purdue campus archive and Purdue Nurse. Accessed 2026-12-18. Repository paths identify archived copies.
+
+- [R3 · wb_2001_jnsn1_ese_entry.jpg](../../../audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2001_jnsn1_ese_entry.jpg)
+- [R9 · wb_2006_cne_johnsonhall_sw_oblique.jpg](../../../audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2006_cne_johnsonhall_sw_oblique.jpg)
+- [R4 · purduenurse_2017_debriefing_room_av_accent_wall.jpg](../../../audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2017_debriefing_room_av_accent_wall.jpg)
+- [R8 · purduenurse_2018_cnes_sim_headwall_monitors.jpg](../../../audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2018_cnes_sim_headwall_monitors.jpg)
+- [V1 · views_1.jpg](../../../audit/campus_photo_review/revisions/50/9b2278d4687e/views_1.jpg)
+- [V2 · views_2.jpg](../../../audit/campus_photo_review/revisions/50/9b2278d4687e/views_2.jpg)
+- [V3 · views_3.jpg](../../../audit/campus_photo_review/revisions/50/9b2278d4687e/views_3.jpg)
+- [V4 · section.jpg](../../../audit/campus_photo_review/revisions/50/9b2278d4687e/section.jpg)
+- [S · 50.png](../../../audit/strict_top50/grades/2026-12-18/50.png)

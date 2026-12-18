@@ -1,0 +1,239 @@
+{
+  "rank": 40,
+  "asset": "modular/buildings/massing_yue_kong_pao_hall_a3cb766.blend",
+  "asset_sha256": "bc97ebbaa8c7953bcfa9e58b2d05e964c56bb47d503069db741a6e0864a30b40",
+  "identity": "PAO · Yue-Kong Pao Hall of Visual And Performing Arts · 552 W Wood Street",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D73&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.8,
+  "interior": 8.1,
+  "combined": 8.5,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.7,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R3",
+          "R5",
+          "R6"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "S"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R3",
+          "R5",
+          "R6"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "S"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R3",
+          "R5",
+          "R6"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "S"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R3",
+          "R5",
+          "R6"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "S"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.9,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R3",
+          "R5",
+          "R6"
+        ],
+        "views": [
+          "V1",
+          "V2",
+          "S"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.5,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R7",
+          "R8"
+        ],
+        "views": [
+          "V1",
+          "S"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R7",
+          "R8"
+        ],
+        "views": [
+          "V1",
+          "S"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.5,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R7",
+          "R8"
+        ],
+        "views": [
+          "V1",
+          "S"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R7",
+          "R8"
+        ],
+        "views": [
+          "V1",
+          "S"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R7",
+          "R8"
+        ],
+        "views": [
+          "V1",
+          "S"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R3": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/frp_west_elevation_portfolio.jpg",
+    "R5": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p1_purdue_south_plaza_2015.jpg",
+    "R6": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/lps_2006_south_plaza_unobstructed.jpg",
+    "R7": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/int_rueff_galleries_photos.jpg",
+    "R8": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/int_hansen_auditorium_from_stage_p18.jpg"
+  },
+  "publishers": "FRP portfolio, Purdue and Rueff Galleries",
+  "views": {
+    "V1": "audit/campus_photo_review/revisions/40/bc97ebbaa8c7/views.jpg",
+    "V2": "audit/campus_photo_review/revisions/40/bc97ebbaa8c7/section.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18/40.png"
+  },
+  "limitations": [
+    "Exhibits rotate. Fly equipment, upper labs, backstage routes and the service roof are estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R3",
+        "R5",
+        "R6"
+      ],
+      "views": [
+        "V1",
+        "V2"
+      ],
+      "severity": "minor",
+      "confidence": "medium",
+      "observation_and_action": "The tall glazed rhythm, corner glass volume and plaza grid agree. The south lettering and shallow horizontal masonry lines are harder to distinguish. Verify sign relief in raking light."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R7",
+        "R8"
+      ],
+      "views": [
+        "V1"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "The red rake, dark theatre and pale gallery are recognizable. The gallery contains isolated small pieces instead of the large suspended works in the installation photographs. Confirm the exhibition date before adding hanging art."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/massing_yue_kong_pao_hall_a3cb766.blend",
+    "sha256": "bc97ebbaa8c7953bcfa9e58b2d05e964c56bb47d503069db741a6e0864a30b40",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 442,
+    "bounds": [
+      [
+        13.9816,
+        -581.3998,
+        0.0
+      ],
+      [
+        108.8842,
+        -506.3053,
+        24.5
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": []
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "Theatre volumes interrupt the finer-grained room bands. The cross cut shows a high stage enclosure above lower teaching rooms."
+}

@@ -1,0 +1,286 @@
+{
+  "rank": 42,
+  "asset": "modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend",
+  "asset_sha256": "d139d58b5c55f44e71a083b48cd4c58227093a31679cc427d356616969fedbf2",
+  "identity": "PGSC · Purdue Graduate Student Center · 504 Northwestern Avenue",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D884&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.2,
+  "interior": 8.1,
+  "combined": 8.2,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.5,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "V5",
+          "S"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "V5",
+          "S"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.6,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "V5",
+          "S"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "V5",
+          "S"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.7,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "V5",
+          "S"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.6,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R9",
+          "R13",
+          "R16"
+        ],
+        "views": [
+          "V7",
+          "V12",
+          "V15",
+          "S"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R9",
+          "R13",
+          "R16"
+        ],
+        "views": [
+          "V7",
+          "V12",
+          "V15",
+          "S"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.5,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R9",
+          "R13",
+          "R16"
+        ],
+        "views": [
+          "V7",
+          "V12",
+          "V15",
+          "S"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R9",
+          "R13",
+          "R16"
+        ],
+        "views": [
+          "V7",
+          "V12",
+          "V15",
+          "S"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R9",
+          "R13",
+          "R16"
+        ],
+        "views": [
+          "V7",
+          "V12",
+          "V15",
+          "S"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R1": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref01_purdue_ogsps_pgsc_main_wide.jpg",
+    "R2": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref18_lobby_corner_and_transom_3view_proof.jpg",
+    "R3": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/evidence/ref01_benches_3x.jpg",
+    "R9": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref23_purdue_ogsps_2023_the_lounge_1.jpg",
+    "R13": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref28_purdue_ogsps_2023_kitchen_2.jpg",
+    "R16": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref31_purdue_ogsps_2023_basement_study_1.jpg"
+  },
+  "publishers": "Purdue Office of Graduate Students and Postdoctoral Scholars",
+  "views": {
+    "V1": "audit/campus_photo_review/revisions/42/study/approach.jpg",
+    "V2": "audit/campus_photo_review/revisions/42/study/arcade.jpg",
+    "V3": "audit/campus_photo_review/revisions/42/study/entrance_front.jpg",
+    "V4": "audit/campus_photo_review/revisions/42/study/front.jpg",
+    "V5": "audit/campus_photo_review/revisions/42/study/front_ref02.jpg",
+    "V6": "audit/campus_photo_review/revisions/42/study/in_basement_door.jpg",
+    "V7": "audit/campus_photo_review/revisions/42/study/in_basement_mural.jpg",
+    "V8": "audit/campus_photo_review/revisions/42/study/in_boardroom.jpg",
+    "V9": "audit/campus_photo_review/revisions/42/study/in_chair.jpg",
+    "V10": "audit/campus_photo_review/revisions/42/study/in_conference.jpg",
+    "V11": "audit/campus_photo_review/revisions/42/study/in_conference_reverse.jpg",
+    "V12": "audit/campus_photo_review/revisions/42/study/in_kitchen.jpg",
+    "V13": "audit/campus_photo_review/revisions/42/study/in_kitchen_service.jpg",
+    "V14": "audit/campus_photo_review/revisions/42/study/in_kitchen_vending.jpg",
+    "V15": "audit/campus_photo_review/revisions/42/study/in_lounge.jpg",
+    "V16": "audit/campus_photo_review/revisions/42/study/in_lounge_prints.jpg",
+    "V17": "audit/campus_photo_review/revisions/42/study/in_meeting_112.jpg",
+    "V18": "audit/campus_photo_review/revisions/42/study/in_reception.jpg",
+    "V19": "audit/campus_photo_review/revisions/42/study/in_stair.jpg",
+    "V20": "audit/campus_photo_review/revisions/42/study/in_study_area.jpg",
+    "V21": "audit/campus_photo_review/revisions/42/study/in_study_exit.jpg",
+    "V22": "audit/campus_photo_review/revisions/42/study/reverse.jpg",
+    "V23": "audit/campus_photo_review/revisions/42/study/roof.jpg",
+    "V24": "audit/campus_photo_review/revisions/42/study/section.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18/42.png"
+  },
+  "limitations": [
+    "Only the center is graded. Garage structure, party walls and exact basement connections cannot be inferred from the arcade."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "views": [
+        "V2",
+        "V3",
+        "V5"
+      ],
+      "severity": "moderate",
+      "confidence": "low",
+      "observation_and_action": "The low brick arcade, colored window graphics and benches align. The dark detached roof edge in isolation omits the garage decks above the entry. Check the boundary with the separate garage asset before editing."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R9",
+        "R13",
+        "R16"
+      ],
+      "views": [
+        "V7",
+        "V12",
+        "V15"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "The lounge chairs and light kitchen fronts agree. The train wall is a flat side silhouette instead of the detailed three-quarter locomotive scene. Replace the simplified geometry with a perspective-correct mural study."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend",
+    "sha256": "d139d58b5c55f44e71a083b48cd4c58227093a31679cc427d356616969fedbf2",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 221,
+    "bounds": [
+      [
+        -17.0437,
+        -13.9625,
+        -3.59
+      ],
+      [
+        15.6343,
+        13.5772,
+        4.0585
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": []
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The long frontage encloses a much smaller below-grade component. A single diagonal stair run links the two in section."
+}

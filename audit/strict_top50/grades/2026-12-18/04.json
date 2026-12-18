@@ -1,0 +1,253 @@
+{
+  "rank": 4,
+  "asset": "modular/buildings/wetherill_laboratory_of_chemistry.blend",
+  "asset_sha256": "744115ff56a901079f793d5ec81a0b15341d2207830398cc70a428584a363ed8",
+  "identity": "WTHR · Richard Benbridge Wetherill Lab Of Chemistry · 560 Oval Drive",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D257&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.6,
+  "interior": 8.1,
+  "combined": 8.4,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.6,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "V2",
+          "V4",
+          "V5",
+          "S"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "V2",
+          "V4",
+          "V5",
+          "S"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "V2",
+          "V4",
+          "V5",
+          "S"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "V2",
+          "V4",
+          "V5",
+          "S"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "V2",
+          "V4",
+          "V5",
+          "S"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.5,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "views": [
+          "V7",
+          "V10",
+          "S"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "views": [
+          "V7",
+          "V10",
+          "S"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.5,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "views": [
+          "V7",
+          "V10",
+          "S"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "views": [
+          "V7",
+          "V10",
+          "S"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "views": [
+          "V7",
+          "V10",
+          "S"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R1": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/east_door_1s02_and_east_facade_1411.jpg",
+    "R4": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/streetview_north_service_2017.png",
+    "R2": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/leighty_commons_1.jpg",
+    "R3": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/bcce_2006_p24_page.jpg"
+  },
+  "publishers": "Purdue archives, Street View, Leighty Commons and BCCE",
+  "views": {
+    "V1": "finished_buildings/wetherill_laboratory_of_chemistry/01_ext_southwest_hero.png",
+    "V2": "finished_buildings/wetherill_laboratory_of_chemistry/02_ext_southeast_hero.png",
+    "V3": "finished_buildings/wetherill_laboratory_of_chemistry/03_ext_south_portico_eye.png",
+    "V4": "finished_buildings/wetherill_laboratory_of_chemistry/04_ext_portico_detail.jpg",
+    "V5": "finished_buildings/wetherill_laboratory_of_chemistry/05_ext_roof_aerial.jpg",
+    "V6": "finished_buildings/wetherill_laboratory_of_chemistry/06_int_lobby_sculpture.jpg",
+    "V7": "finished_buildings/wetherill_laboratory_of_chemistry/07_int_leighty_commons.jpg",
+    "V8": "finished_buildings/wetherill_laboratory_of_chemistry/08_int_wthr200_hall.jpg",
+    "V9": "finished_buildings/wetherill_laboratory_of_chemistry/09_int_mellon_library.jpg",
+    "V10": "finished_buildings/wetherill_laboratory_of_chemistry/10_int_cutaway_axo_f3.jpg",
+    "V11": "finished_buildings/wetherill_laboratory_of_chemistry/11_int_section_long.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18/04.png"
+  },
+  "limitations": [
+    "The conference plan predates recent changes. Lab fittings, upper rooms and roof plant remain estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R1",
+        "R4"
+      ],
+      "views": [
+        "V2",
+        "V4",
+        "V5"
+      ],
+      "severity": "moderate",
+      "confidence": "low",
+      "observation_and_action": "The pale piers and punched openings turn the corner coherently. The service wall’s deep loading recess and pipework are less legible than in the street view. Check the north dock geometry."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R2",
+        "R3"
+      ],
+      "views": [
+        "V7",
+        "V10"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "The suspended molecule and screen divide the commons correctly. The bright uniform partition loses the darker translucent finish and the layered counter detail. Adjust transmission and check stool spacing."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/wetherill_laboratory_of_chemistry.blend",
+    "sha256": "744115ff56a901079f793d5ec81a0b15341d2207830398cc70a428584a363ed8",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 192,
+    "bounds": [
+      [
+        -39.3252,
+        -38.0469,
+        -0.62
+      ],
+      [
+        39.4531,
+        31.785,
+        22.3
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": []
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The raked center interrupts the regular room grid. Cross sections separate tall lecture volume from the surrounding stacked floors."
+}

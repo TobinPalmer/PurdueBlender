@@ -1,67 +1,72 @@
-# Strict review packet · Rank 37 · Heine Pharmacy
+# 37 · Heine Pharmacy
 
-**Status:** `queued`
-**Grader:** Tobin Mac
-**Asset:** [`modular/buildings/heine_pharmacy.blend`](../../../modular/buildings/heine_pharmacy.blend)
-**SHA-256 at inventory:** `d44756531a6712ba9dc22b125c9db5f3fbdeec8dcca30d5fab85bedf9e04f36d`
-**Existing official baseline:** [9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/37/hall/README.md) · official
-**Existing report:** `audit/campus_photo_review/revisions/37/hall/README.md`
-**Strict result:** Pending independent review
-**Grade basis:** `pending_independent_review`
+**8.8 exterior · 8.3 interior · 8.6 combined**
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
+Codex · Tobin Mac · 2026-12-18 · [Structured review](../../../audit/strict_top50/grades/2026-12-18/37.json)
 
-## Evidence inventory
+[Purdue GIS](https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D461&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json) · RHPH · Robert E. Heine Pharmacy Building · 575 Stadium Mall Drive
 
-- Public URLs indexed: **1**
-- Local evidence files indexed: **17**
+[Saved model](../../../modular/buildings/heine_pharmacy.blend) · SHA-256 `d44756531a6712ba9dc22b125c9db5f3fbdeec8dcca30d5fab85bedf9e04f36d`
 
-### Public sources to verify and expand
+## Exterior · 8.8/10
 
-- https://de
+The five arches and narrow vertical lights are convincing. The slots extend as strong dark bands where the photograph shows a heavier brick field. Check alignment of blank panels above the arches.
 
-## Required actions
+Compare R2 with V1, V2, V4. Severity moderate. Confidence low.
 
-1. Confirm the Purdue identity, address, construction phase, and GIS footprint against a current public source.
-2. Add dated public photographs for every accessible elevation, corners, entrances, roof, and service side. Mark unavailable views explicitly.
-3. Add official plans, room schedules, or public interior photographs for each floor, stair, bathroom/service zone, and signature room. Do not infer hidden rooms from exterior imagery.
-4. Reopen the exact saved `.blend` with scripts disabled. Record bounds, dependencies, collection name, and a fresh SHA-256.
-5. Render matched exterior obliques and interior walkthrough views. For every mismatch record source URL, model view, severity, confidence, and a corrective modeling task.
-6. Apply only evidence-supported corrections, save the asset, refresh the hash, and repeat the gates before entering scores.
+## Interior · 8.3/10
 
-## Exterior score sheet
+The molecular motif and teal chairs are close. The model sets a round table between the chairs and simplifies the freestanding sign and carpet accents. Restore the sign and check desk density in the classroom.
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Openings, rhythm, frames, glazing | 3.0 | — | — |
-| Entrances and defining architecture | 2.5 | — | — |
-| Proportions, wings, setbacks, roof | 2.0 | — | — |
-| Materials, trim, depth | 1.5 | — | — |
-| Consistency across elevations/obliques | 1.0 | — | — |
-| **Exterior total** | **10.0** | **—** | **Do not round until all five awards are justified.** |
+Compare R1, R3, R4 with V8, V9, V10. Severity minor. Confidence high.
 
-## Interior score sheet
+## Criterion estimates
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Spatial layout, levels, circulation | 3.0 | — | — |
-| Distinctive rooms, purpose, features | 2.5 | — | — |
-| Furniture, equipment, fixtures | 2.0 | — | — |
-| Materials, finishes, lighting | 1.5 | — | — |
-| Consistency through walkthrough/floors | 1.0 | — | — |
-| **Interior total** | **10.0** | **—** | **A missing or unjudgeable area remains incomplete.** |
+Exterior | Points | Interior | Points
+---|---:|---|---:
+Openings and glazing | 2.7/3.0 | Layout and circulation | 2.5/3.0
+Entrances and architecture | 2.3/2.5 | Distinctive spaces | 2.2/2.5
+Proportions and roof | 1.8/2.0 | Furniture and equipment | 1.6/2.0
+Materials and depth | 1.2/1.5 | Finishes and lighting | 1.2/1.5
+Elevation consistency | 0.8/1.0 | Floor consistency | 0.8/1.0
 
-## Gates
+Each column uses the source and model views cited above. Layout, unseen surfaces and consistency across floors are estimates. The combined mean is rounded half up. Both sides must reach 9.0.
 
-- [ ] Identity
-- [ ] Coverage of exterior and interior
-- [ ] Evidence quality for every awarded criterion
-- [ ] Exact-file reopen and stable hash
-- [ ] Discrepancy log with corrective decisions
-- [ ] Portable repository-relative links
+## Coverage and limitations
 
-## Correction log
+An angled wing joins the rectangular block beside a curved seating fan. The upper slice loses the auditorium rake.
 
-| Source / model view | Observed difference | Severity | Action | Result |
-|---|---|---|---|---|
-| — | Begin with the required actions above. | — | — | Open |
+A single frontal photograph constrains only the main elevation. Rear auditorium form, dispensary and stair routes remain estimates.
+
+![Two plan cuts and two vertical sections](../../../audit/strict_top50/grades/2026-12-18/37.png)
+
+## File checks
+
+Blender 5.3.1 · 15 mesh objects · bounds in meters [-36.45, -34.1456, -0.25] to [36.2955, 34.1176, 23.35]. Hash matched before and after inspection. Isolated copy opened with scripts disabled. Arial Bold and Times New Roman Bold point to missing Windows files. Both have zero users and no text objects exist. No active external dependency.
+
+## Evidence
+
+Purdue Events and Design Collaborative. Accessed 2026-12-18. Repository paths identify archived copies.
+
+- [R2 · purdue_events_heine.jpg](../../../research/second_pass/buildings/heine_pharmacy/sources/purdue_events_heine.jpg)
+- [R1 · dc_interior_00.jpg](../../../audit/heine_pharmacy/second_pass/sources/dc_interior_00.jpg)
+- [R3 · dc_interior_05.jpg](../../../audit/heine_pharmacy/second_pass/sources/dc_interior_05.jpg)
+- [R4 · dc_interior_06.jpg](../../../audit/heine_pharmacy/second_pass/sources/dc_interior_06.jpg)
+- [V1 · ext_entry.jpg](../../../audit/campus_photo_review/revisions/37/hall/ext_entry.jpg)
+- [V2 · ext_ne_facade.jpg](../../../audit/campus_photo_review/revisions/37/hall/ext_ne_facade.jpg)
+- [V3 · ext_roof_full.jpg](../../../audit/campus_photo_review/revisions/37/hall/ext_roof_full.jpg)
+- [V4 · ext_se_mall.jpg](../../../audit/campus_photo_review/revisions/37/hall/ext_se_mall.jpg)
+- [V5 · ext_sw_auditorium.jpg](../../../audit/campus_photo_review/revisions/37/hall/ext_sw_auditorium.jpg)
+- [V6 · ext_west_wing.jpg](../../../audit/campus_photo_review/revisions/37/hall/ext_west_wing.jpg)
+- [V7 · probe_01_commons_atrium.jpg](../../../audit/campus_photo_review/revisions/37/hall/probe_01_commons_atrium.jpg)
+- [V8 · probe_02_commons_branding.jpg](../../../audit/campus_photo_review/revisions/37/hall/probe_02_commons_branding.jpg)
+- [V9 · probe_02_commons_front.jpg](../../../audit/campus_photo_review/revisions/37/hall/probe_02_commons_front.jpg)
+- [V10 · probe_03_f2_classroom.jpg](../../../audit/campus_photo_review/revisions/37/hall/probe_03_f2_classroom.jpg)
+- [V11 · probe_04_f1_lobby.jpg](../../../audit/campus_photo_review/revisions/37/hall/probe_04_f1_lobby.jpg)
+- [V12 · probe_05_f1_pharmacy_118.jpg](../../../audit/campus_photo_review/revisions/37/hall/probe_05_f1_pharmacy_118.jpg)
+- [V13 · probe_06_f1_auditorium_172.jpg](../../../audit/campus_photo_review/revisions/37/hall/probe_06_f1_auditorium_172.jpg)
+- [V14 · probe_07_f1_lecture_164.jpg](../../../audit/campus_photo_review/revisions/37/hall/probe_07_f1_lecture_164.jpg)
+- [V15 · probe_08_f4_chem_lab.jpg](../../../audit/campus_photo_review/revisions/37/hall/probe_08_f4_chem_lab.jpg)
+- [V16 · probe_09_stairwell_1s03.jpg](../../../audit/campus_photo_review/revisions/37/hall/probe_09_stairwell_1s03.jpg)
+- [V17 · section.jpg](../../../audit/campus_photo_review/revisions/37/hall/section.jpg)
+- [S · 37.png](../../../audit/strict_top50/grades/2026-12-18/37.png)

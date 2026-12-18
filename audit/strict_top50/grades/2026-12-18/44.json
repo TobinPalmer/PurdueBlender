@@ -1,0 +1,279 @@
+{
+  "rank": 44,
+  "asset": "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend",
+  "asset_sha256": "2276b8842df23c5f796db69009a4add173c4d7b8c872d18fc7b1cc959ce7b226",
+  "identity": "BALY · Ralph and Bettye Bailey Hall · 359 Northwestern Avenue",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D631&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 9.1,
+  "interior": 8.2,
+  "combined": 8.7,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.8,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R7"
+        ],
+        "views": [
+          "V1",
+          "V3",
+          "V5",
+          "S"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.3,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R7"
+        ],
+        "views": [
+          "V1",
+          "V3",
+          "V5",
+          "S"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R7"
+        ],
+        "views": [
+          "V1",
+          "V3",
+          "V5",
+          "S"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.3,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R7"
+        ],
+        "views": [
+          "V1",
+          "V3",
+          "V5",
+          "S"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.9,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R7"
+        ],
+        "views": [
+          "V1",
+          "V3",
+          "V5",
+          "S"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.5,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "V6",
+          "V7",
+          "V12",
+          "V13",
+          "S"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "V6",
+          "V7",
+          "V12",
+          "V13",
+          "S"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.5,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "V6",
+          "V7",
+          "V12",
+          "V13",
+          "S"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "V6",
+          "V7",
+          "V12",
+          "V13",
+          "S"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "V6",
+          "V7",
+          "V12",
+          "V13",
+          "S"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R1": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P4_purdue_lib304_north_frontal.jpg",
+    "R3": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/D2_homography_rectified_west_and_north_schedules.jpg",
+    "R7": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P6_lhb_structural_west_nw.jpg",
+    "R4": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P14_tour_2018_lobby_reception_and_hazleton_stair.jpg",
+    "R5": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P15_tour_2018_stewart_lounge_and_corridor_displays.jpg"
+  },
+  "publishers": "Purdue Libraries, LHB and the 2018 Bailey Hall tour",
+  "views": {
+    "V1": "audit/campus_photo_review/revisions/44/reception/01_northwest_hero.jpg",
+    "V2": "audit/campus_photo_review/revisions/44/reception/02_west_entrance.jpg",
+    "V3": "audit/campus_photo_review/revisions/44/reception/03_north_curtainwall.jpg",
+    "V4": "audit/campus_photo_review/revisions/44/reception/04_south_canopy.jpg",
+    "V5": "audit/campus_photo_review/revisions/44/reception/05_east_high_bay.jpg",
+    "V6": "audit/campus_photo_review/revisions/44/reception/in_07_deufel_lobby.jpg",
+    "V7": "audit/campus_photo_review/revisions/44/reception/in_07a_reception_desk.jpg",
+    "V8": "audit/campus_photo_review/revisions/44/reception/in_08_hazleton_stair.jpg",
+    "V9": "audit/campus_photo_review/revisions/44/reception/in_09_smith_rehearsal.jpg",
+    "V10": "audit/campus_photo_review/revisions/44/reception/in_10_rohrman_rehearsal.jpg",
+    "V11": "audit/campus_photo_review/revisions/44/reception/in_11_luhman_handbells.jpg",
+    "V12": "audit/campus_photo_review/revisions/44/reception/in_12_stewart_lounge.jpg",
+    "V13": "audit/campus_photo_review/revisions/44/reception/in_13_history_gallery.jpg",
+    "V14": "audit/campus_photo_review/revisions/44/reception/in_lounge_cafe.jpg",
+    "V15": "audit/campus_photo_review/revisions/44/reception/in_reception_front.jpg",
+    "V16": "audit/campus_photo_review/revisions/44/reception/in_upper_hall.jpg",
+    "V17": "audit/campus_photo_review/revisions/44/reception/roof_overview.jpg",
+    "V18": "audit/campus_photo_review/revisions/44/reception/section.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18/44.png"
+  },
+  "limitations": [
+    "Tour stills limit depth estimates. Piano rooms, risers, rear access and roof equipment remain estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R1",
+        "R3",
+        "R7"
+      ],
+      "views": [
+        "V1",
+        "V3",
+        "V5"
+      ],
+      "severity": "minor",
+      "confidence": "medium",
+      "observation_and_action": "The logo panel, curtain wall and small punched side bays align. The curtain wall appears less reflective and its horizontal framing is visually weaker than in the frontal view. Check mullion depth and glass roughness."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R4",
+        "R5"
+      ],
+      "views": [
+        "V6",
+        "V7",
+        "V12",
+        "V13"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "The curved reception counter, stair and lounge tables are in evidence. Open shelving lacks the reflective glass and dense display collection seen on the tour. Reinstate case fronts and vary exhibit heights."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend",
+    "sha256": "2276b8842df23c5f796db69009a4add173c4d7b8c872d18fc7b1cc959ce7b226",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 643,
+    "bounds": [
+      [
+        -16.121,
+        -21.3,
+        0.0
+      ],
+      [
+        14.89,
+        19.227,
+        10.64
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": []
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "Large rehearsal volumes and the circulation strip divide the plan. The upper slice shows much smaller paired rooms and a stair."
+}

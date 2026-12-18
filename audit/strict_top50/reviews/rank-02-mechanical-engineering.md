@@ -1,67 +1,58 @@
-# Strict review packet · Rank 2 · Mechanical Engineering
+# 2 · Mechanical Engineering
 
-**Status:** `queued`
-**Grader:** Tobin Mac
-**Asset:** [`modular/buildings/mechanical_engineering.blend`](../../../modular/buildings/mechanical_engineering.blend)
-**SHA-256 at inventory:** `d6188e71b0992277bcc1291b4810f93c625bb46819946b5f61d48197bacea598`
-**Existing official baseline:** [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/2/d6188e71b099/README.md) · official
-**Existing report:** `audit/campus_photo_review/revisions/2/d6188e71b099/README.md`
-**Strict result:** Pending independent review
-**Grade basis:** `pending_independent_review`
+**8.7 exterior · 7.8 interior · 8.3 combined**
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
+Codex · Tobin Mac · 2026-12-18 · [Structured review](../../../audit/strict_top50/grades/2026-12-18/02.json)
 
-## Evidence inventory
+[Purdue GIS](https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D109&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json) · ME · Mechanical Engineering Building · 585 Purdue Mall
 
-- Public URLs indexed: **1**
-- Local evidence files indexed: **4**
+[Saved model](../../../modular/buildings/mechanical_engineering.blend) · SHA-256 `d6188e71b0992277bcc1291b4810f93c625bb46819946b5f61d48197bacea598`
 
-### Public sources to verify and expand
+## Exterior · 8.7/10
 
-- https://engineering.purdue.edu/ME/New
+The recessed pale arch and vertical brick piers read well. The upper brick band is much plainer than the postcard cornice. Check the surviving trim against a current close view before changing it.
 
-## Required actions
+Compare R2 with V1. Severity moderate. Confidence low.
 
-1. Confirm the Purdue identity, address, construction phase, and GIS footprint against a current public source.
-2. Add dated public photographs for every accessible elevation, corners, entrances, roof, and service side. Mark unavailable views explicitly.
-3. Add official plans, room schedules, or public interior photographs for each floor, stair, bathroom/service zone, and signature room. Do not infer hidden rooms from exterior imagery.
-4. Reopen the exact saved `.blend` with scripts disabled. Record bounds, dependencies, collection name, and a fresh SHA-256.
-5. Render matched exterior obliques and interior walkthrough views. For every mismatch record source URL, model view, severity, confidence, and a corrective modeling task.
-6. Apply only evidence-supported corrections, save the asset, refresh the hash, and repeat the gates before entering scores.
+## Interior · 7.8/10
 
-## Exterior score sheet
+The overlooking gallery and tall round column locate the atrium, but the display cases contain sparse repeated mechanisms compared with the densely varied toy collection. Vary artifact size and shelf density.
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Openings, rhythm, frames, glazing | 3.0 | — | — |
-| Entrances and defining architecture | 2.5 | — | — |
-| Proportions, wings, setbacks, roof | 2.0 | — | — |
-| Materials, trim, depth | 1.5 | — | — |
-| Consistency across elevations/obliques | 1.0 | — | — |
-| **Exterior total** | **10.0** | **—** | **Do not round until all five awards are justified.** |
+Compare R3, R12 with V2, V3. Severity moderate. Confidence high.
 
-## Interior score sheet
+## Criterion estimates
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Spatial layout, levels, circulation | 3.0 | — | — |
-| Distinctive rooms, purpose, features | 2.5 | — | — |
-| Furniture, equipment, fixtures | 2.0 | — | — |
-| Materials, finishes, lighting | 1.5 | — | — |
-| Consistency through walkthrough/floors | 1.0 | — | — |
-| **Interior total** | **10.0** | **—** | **A missing or unjudgeable area remains incomplete.** |
+Exterior | Points | Interior | Points
+---|---:|---|---:
+Openings and glazing | 2.7/3.0 | Layout and circulation | 2.4/3.0
+Entrances and architecture | 2.2/2.5 | Distinctive spaces | 2.1/2.5
+Proportions and roof | 1.8/2.0 | Furniture and equipment | 1.4/2.0
+Materials and depth | 1.2/1.5 | Finishes and lighting | 1.1/1.5
+Elevation consistency | 0.8/1.0 | Floor consistency | 0.8/1.0
 
-## Gates
+Each column uses the source and model views cited above. Layout, unseen surfaces and consistency across floors are estimates. The combined mean is rounded half up. Both sides must reach 9.0.
 
-- [ ] Identity
-- [ ] Coverage of exterior and interior
-- [ ] Evidence quality for every awarded criterion
-- [ ] Exact-file reopen and stable hash
-- [ ] Discrepancy log with corrective decisions
-- [ ] Portable repository-relative links
+## Coverage and limitations
 
-## Correction log
+The diagonal junction connects a dense perimeter block to a much wider hall. The vertical cut shows the atrium void and stepped roof.
 
-| Source / model view | Observed difference | Severity | Action | Result |
-|---|---|---|---|---|
-| — | Begin with the required actions above. | — | — | Open |
+Historic frontage only for trim. The service roof and lecture room seating are estimates.
+
+![Two plan cuts and two vertical sections](../../../audit/strict_top50/grades/2026-12-18/02.png)
+
+## File checks
+
+Blender 5.3.1 · 956 mesh objects · bounds in meters [-55.1759, -33.8952, -1.9] to [62.785, 58.6004, 23.3]. Hash matched before and after inspection. Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.
+
+## Evidence
+
+Wikimedia Commons and Purdue Engineering. Accessed 2026-12-18. Repository paths identify archived copies.
+
+- [R2 · commons_me_postcard_77514.jpg](../../../audit/mechanical_engineering/second_pass/sources/commons/commons_me_postcard_77514.jpg)
+- [R3 · commons_purdue_me_toys.jpg](../../../audit/mechanical_engineering/second_pass/sources/commons/commons_purdue_me_toys.jpg)
+- [R12 · gatewood-atrium.jpg](https://engineering.purdue.edu/ME/News/2025/purdues-mechanical-engineering-building-represents-more-than-a-century-of-history/gatewood-atrium.jpg)
+- [V1 · views_1.jpg](../../../audit/campus_photo_review/revisions/2/d6188e71b099/views_1.jpg)
+- [V2 · views_2.jpg](../../../audit/campus_photo_review/revisions/2/d6188e71b099/views_2.jpg)
+- [V3 · views_3.jpg](../../../audit/campus_photo_review/revisions/2/d6188e71b099/views_3.jpg)
+- [V4 · section.jpg](../../../audit/campus_photo_review/revisions/2/d6188e71b099/section.jpg)
+- [S · 02.png](../../../audit/strict_top50/grades/2026-12-18/02.png)

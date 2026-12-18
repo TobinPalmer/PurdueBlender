@@ -1,0 +1,266 @@
+{
+  "rank": 29,
+  "asset": "modular/buildings/schleman_hall_schm_ad4b05b.blend",
+  "asset_sha256": "ac65b922c1b1b76128eb91427b341b9068f697bbfcdb301c045906ab2ffd81ba",
+  "identity": "SCHM · Helen B. Schleman Hall · 656 Oval Drive",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D225&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.6,
+  "interior": 7.2,
+  "combined": 7.9,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.7,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R2",
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "V2",
+          "V22",
+          "V23",
+          "S"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R2",
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "V2",
+          "V22",
+          "V23",
+          "S"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.7,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R2",
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "V2",
+          "V22",
+          "V23",
+          "S"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R2",
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "V2",
+          "V22",
+          "V23",
+          "S"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R2",
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "V2",
+          "V22",
+          "V23",
+          "S"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.2,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R13"
+        ],
+        "views": [
+          "V14",
+          "V21",
+          "S"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 1.9,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R13"
+        ],
+        "views": [
+          "V14",
+          "V21",
+          "S"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.3,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R13"
+        ],
+        "views": [
+          "V14",
+          "V21",
+          "S"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R13"
+        ],
+        "views": [
+          "V14",
+          "V21",
+          "S"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.7,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R13"
+        ],
+        "views": [
+          "V14",
+          "V21",
+          "S"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R2": "audit/schleman_hall_schm_ad4b05b/second_pass/sources/Schleman_Hall_portico_current_unknown_date.jpg",
+    "R4": "research/second_pass/buildings/schleman_hall_schm_ad4b05b/sources/Schleman_green_roof_north2_2019_original.jpg",
+    "R5": "audit/schleman_hall_schm_ad4b05b/second_pass/sources/aerial_schm_zoom.png",
+    "R13": "https://www.purdue.edu/odos/sls/images/_hero/sls-10-year-anniversary-hero.jpg"
+  },
+  "publishers": "Purdue campus imagery and Student Legal Services",
+  "views": {
+    "V1": "audit/campus_photo_review/revisions/29/teaching/ext_01_se_oval_hero.jpg",
+    "V2": "audit/campus_photo_review/revisions/29/teaching/ext_02_east_portal_detail.jpg",
+    "V3": "audit/campus_photo_review/revisions/29/teaching/ext_03_south_end.jpg",
+    "V4": "audit/campus_photo_review/revisions/29/teaching/ext_04_west_founders_hero.jpg",
+    "V5": "audit/campus_photo_review/revisions/29/teaching/ext_05_sw_arch_detail.jpg",
+    "V6": "audit/campus_photo_review/revisions/29/teaching/ext_06_ne_north_oblique.jpg",
+    "V7": "audit/campus_photo_review/revisions/29/teaching/in_audience.jpg",
+    "V8": "audit/campus_photo_review/revisions/29/teaching/in_hall.jpg",
+    "V9": "audit/campus_photo_review/revisions/29/teaching/in_int_01_f1_east_vestibule.jpg",
+    "V10": "audit/campus_photo_review/revisions/29/teaching/in_int_02_f1_corridor.jpg",
+    "V11": "audit/campus_photo_review/revisions/29/teaching/in_int_03_f1_classroom_112.jpg",
+    "V12": "audit/campus_photo_review/revisions/29/teaching/in_int_04_f1_sw_lounge_108.jpg",
+    "V13": "audit/campus_photo_review/revisions/29/teaching/in_int_05_west_arched_stairwell.jpg",
+    "V14": "audit/campus_photo_review/revisions/29/teaching/in_int_06_f2_odos_207.jpg",
+    "V15": "audit/campus_photo_review/revisions/29/teaching/in_int_07_f2_osrr_216.jpg",
+    "V16": "audit/campus_photo_review/revisions/29/teaching/in_int_08_f2_sls_library.jpg",
+    "V17": "audit/campus_photo_review/revisions/29/teaching/in_int_09_f3_classroom_and_hub.jpg",
+    "V18": "audit/campus_photo_review/revisions/29/teaching/in_int_10_f3_corridor_and_hub.jpg",
+    "V19": "audit/campus_photo_review/revisions/29/teaching/in_rear.jpg",
+    "V20": "audit/campus_photo_review/revisions/29/teaching/in_seminar.jpg",
+    "V21": "audit/campus_photo_review/revisions/29/teaching/in_sls.jpg",
+    "V22": "audit/campus_photo_review/revisions/29/teaching/planter.jpg",
+    "V23": "audit/campus_photo_review/revisions/29/teaching/roof.jpg",
+    "V24": "audit/campus_photo_review/revisions/29/teaching/section.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18/29.png"
+  },
+  "limitations": [
+    "Former Recitation at Oval Drive. Event photographs do not locate a particular classroom. Room 112 furnishings, roof garden access and library arrangement are estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R2",
+        "R4",
+        "R5"
+      ],
+      "views": [
+        "V2",
+        "V22",
+        "V23"
+      ],
+      "severity": "minor",
+      "confidence": "medium",
+      "observation_and_action": "The stone portal, flanking columns and axial roof are recognizable. The portal transom reads dark and open compared with the light gridded glazing. Confirm the door phase before adding muntins."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R13"
+      ],
+      "views": [
+        "V14",
+        "V21"
+      ],
+      "severity": "minor",
+      "confidence": "low",
+      "observation_and_action": "The Student Legal Services banner and counter give a credible office identity. The simplified mark and mostly empty counter need a closer frontal comparison. Confirm lettering and backdrop against a current reception image."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/schleman_hall_schm_ad4b05b.blend",
+    "sha256": "ac65b922c1b1b76128eb91427b341b9068f697bbfcdb301c045906ab2ffd81ba",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 50,
+    "bounds": [
+      [
+        -141.8705,
+        -204.8494,
+        -0.15
+      ],
+      [
+        -113.7104,
+        -148.6808,
+        16.73
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": []
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "Large end rooms flank a narrower central stair and corridor zone. The roof encloses a shallow pitched volume."
+}

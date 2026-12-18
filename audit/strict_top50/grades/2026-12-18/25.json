@@ -1,0 +1,240 @@
+{
+  "rank": 25,
+  "asset": "modular/buildings/class_of_1950.blend",
+  "asset_sha256": "ba2e2cb8325e21122c8e1f29715aa7a75086a2f53e59d638b629aabb7a42f0af",
+  "identity": "CL50 · Class of 1950 Lecture Hall · 648 Oval Drive",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D231&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.7,
+  "interior": 8.1,
+  "combined": 8.4,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.7,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "V1",
+          "V4",
+          "S"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "V1",
+          "V4",
+          "S"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "V1",
+          "V4",
+          "S"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "V1",
+          "V4",
+          "S"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "V1",
+          "V4",
+          "S"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.5,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "S"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "S"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.6,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "S"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "S"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "views": [
+          "V2",
+          "V3",
+          "S"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R1": "audit/class_of_1950/second_pass/sources/slideshare_slide1.jpg",
+    "R4": "audit/class_of_1950/second_pass/sources/aerial_cl50_crop.png",
+    "R2": "audit/class_of_1950/second_pass/sources/slideshare_slide4.webp",
+    "R3": "audit/class_of_1950/second_pass/sources/slideshare_slide5.webp"
+  },
+  "publishers": "Class of 1950 SlideShare presentation and aerial imagery",
+  "views": {
+    "V1": "audit/campus_photo_review/revisions/25/524b68982416/views_1.jpg",
+    "V2": "audit/campus_photo_review/revisions/25/524b68982416/views_2.jpg",
+    "V3": "audit/campus_photo_review/revisions/25/524b68982416/views_3.jpg",
+    "V4": "audit/campus_photo_review/revisions/25/524b68982416/section.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18/25.png"
+  },
+  "limitations": [
+    "Low-resolution presentation slides limit finish judgments. Back-of-house circulation, accessible routes and room capacity are estimates. Separate site sculpture renders do not establish model contents."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R1",
+        "R4"
+      ],
+      "views": [
+        "V1",
+        "V4"
+      ],
+      "severity": "minor",
+      "confidence": "low",
+      "observation_and_action": "The curved colonnade and stepped rear footprint align. The broad blank roof loses the branching drainage or seam pattern visible from above. Identify the roof lines before adding detail."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R2",
+        "R3"
+      ],
+      "views": [
+        "V2",
+        "V3"
+      ],
+      "severity": "moderate",
+      "confidence": "low",
+      "observation_and_action": "Raked rows, writing surfaces and the lobby bench establish the program. The hall appears much brighter and more neutral than the amber lecture photograph. Verify lighting mode and seat fabric using a current view."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/class_of_1950.blend",
+    "sha256": "ba2e2cb8325e21122c8e1f29715aa7a75086a2f53e59d638b629aabb7a42f0af",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 67,
+    "bounds": [
+      [
+        -30.5225,
+        -18.37,
+        0.0
+      ],
+      [
+        13.2025,
+        19.03,
+        10.96
+      ]
+    ],
+    "packed": 1,
+    "libraries": [],
+    "unpacked": [],
+    "missing": []
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The bowed foyer wraps a trapezoidal seating block. The long cut shows the stepped rake rising away from the teaching end."
+}

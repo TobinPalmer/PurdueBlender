@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+from functools import lru_cache
 import hashlib
 import json
 import re
@@ -367,7 +368,19 @@ def game_header(start, rows):
     return [start, title, separator]
 
 
-def strict_public_grade(asset: str) -> str:
+@lru_cache(maxsize=1)
+def strict_records(manifest: Path):
+    return json.loads(manifest.read_text())["records"]
+
+
+def strict_public_grade(asset: str, digest: str = "") -> str:
+    manifest = ROOT / "audit/strict_top50/manifest.json"
+    if manifest.is_file():
+        for row in strict_records(manifest):
+            if row["asset"] == asset and row.get("grader"):
+                if row["status"] == "completed" and digest and row["asset_sha256"] == digest:
+                    return f"[{row['strict_combined']:.1f}/10]({row['review_packet']})"
+                return "—"
     grades = {
         "modular/buildings/lambertus_hall.blend": "[7.9/10](audit/strict_grade_20261217.md#lambertus-hall)",
         "modular/buildings/wiley_hall.blend": "[8.0/10](audit/strict_grade_20261217.md#wiley-hall)",
@@ -445,7 +458,7 @@ def update_photo_progress(text: str, git_files: set[str], git_dirs: set[str]) ->
                 label = f"[{ext}/10 ext · {interior}/10 int]({link}) · {status}"
                 if status == "verified":
                     label += f" · [Review]({record['review']})"
-        output.append(f"| {rank} | {cell} | {owner} | {label} | {strict_public_grade(asset)} | {game_status(asset, digest, readiness)} |")
+        output.append(f"| {rank} | {cell} | {owner} | {label} | {strict_public_grade(asset, digest)} | {game_status(asset, digest, readiness)} |")
         for group in (owner, "All buildings"):
             totals = counts.setdefault(group, [0, 0, 0])
             totals[0] += 1
