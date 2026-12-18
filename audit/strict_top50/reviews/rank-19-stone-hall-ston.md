@@ -1,12 +1,13 @@
 # Strict review packet · Rank 19 · Stone Hall (STON)
 
-**Status:** `completed`
+**Status:** `queued`
+**Grader:** Tobin Mac
 **Asset:** [`modular/buildings/stone_hall_ston_d3f479a.blend`](../../../modular/buildings/stone_hall_ston_d3f479a.blend)
 **SHA-256 at inventory:** `9ed912746d17ffae7d221c0bd6b223196476fa263c5818d91cd699331d21d228`
 **Existing official baseline:** [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/19/connex/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/19/connex/README.md`
-**Strict result:** 9.1/10 exterior · 9.0/10 interior · 9.1/10 combined
-**Grade basis:** `existing_public_evidence_packet`
+**Strict result:** Pending independent review
+**Grade basis:** `pending_independent_review`
 
 This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 

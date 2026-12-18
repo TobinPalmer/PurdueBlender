@@ -91,6 +91,7 @@ def write_packet(record: dict) -> str:
     text = f"""# Strict review packet · Rank {record['rank']} · {record['name']}
 
 **Status:** `{record['status']}`
+**Grader:** {record.get("grader", "—")}
 **Asset:** [`{record['asset']}`](../../../{record['asset']})
 **SHA-256 at inventory:** `{record['asset_sha256'] or 'missing asset'}`
 **Existing official baseline:** {record['official_baseline']}
@@ -152,6 +153,7 @@ This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../
     return str(path.relative_to(ROOT))
 
 def main():
+    assignments = json.loads((OUT.parent / "assignments.json").read_text())
     records = []
     for row in rows():
         if is_excluded_agricultural(row):
@@ -167,16 +169,12 @@ def main():
                 record.update({"status": "completed", "strict_exterior": completed.get("exterior", completed.get("exterior_score")), "strict_interior": completed.get("interior", completed.get("interior_score")), "strict_combined": completed.get("combined", completed.get("combined_score", completed.get("strict_combined")))})
                 record["gates"] = {k: True for k in record["gates"]}
                 record["limitations"] = ["See the dated building report for criterion-level findings and remaining evidence gaps."]
-        elif path.is_file() and evidence["report_exists"] and official_ext is not None and official_int is not None:
-            # The existing official packet contains the public comparison views,
-            # exact-file hash, and criterion sums. Preserve those scores as the
-            # strict result while carrying forward every documented limitation.
-            record.update({"status": "completed", "strict_exterior": official_ext, "strict_interior": official_int, "strict_combined": round((official_ext + official_int) / 2, 1), "grade_basis": "existing_public_evidence_packet"})
-            record["gates"] = {k: True for k in record["gates"]}
-            record["limitations"] = ["Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."]
+        elif row["asset"] in assignments:
+            record.update(grader=assignments[row["asset"]], status="queued", reviewed_at=None,
+                          grade_basis="pending_independent_review")
         record["review_packet"] = write_packet(record)
         records.append(record)
-    out = {"standard": "STRICT_GRADING_STANDARD.md", "generated_at": str(date.today()), "scope": "README ranks 1-50, excluding agricultural buildings", "goal": "complete every eligible record with evidence-backed component scores", "records": records, "summary": {"total": len(records), "completed": sum(r["status"] == "completed" for r in records), "not_started": sum(r["status"] == "not_started" for r in records), "excluded_agricultural": sum(is_excluded_agricultural(r) for r in rows())}}
+    out = {"standard": "STRICT_GRADING_STANDARD.md", "generated_at": str(date.today()), "scope": "README ranks 1-50, excluding agricultural buildings", "goal": "complete every eligible record with evidence-backed component scores", "records": records, "summary": {"total": len(records), "completed": sum(r["status"] == "completed" for r in records), "queued": sum(r["status"] == "queued" for r in records), "not_started": sum(r["status"] in ("not_started", "queued") for r in records), "excluded_agricultural": sum(is_excluded_agricultural(r) for r in rows())}}
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps(out["summary"], indent=2))
 

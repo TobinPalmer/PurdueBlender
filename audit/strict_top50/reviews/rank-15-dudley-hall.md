@@ -1,12 +1,13 @@
 # Strict review packet · Rank 15 · Dudley Hall
 
-**Status:** `completed`
+**Status:** `queued`
+**Grader:** Tobin Mac
 **Asset:** [`modular/buildings/dudley_hall.blend`](../../../modular/buildings/dudley_hall.blend)
 **SHA-256 at inventory:** `055770dc84c600ef16271f233c5fecb25ec327aa054796b18994efece559aea0`
 **Existing official baseline:** [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/15/055770dc84c6/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/15/055770dc84c6/README.md`
-**Strict result:** 9.1/10 exterior · 9.1/10 interior · 9.1/10 combined
-**Grade basis:** `existing_public_evidence_packet`
+**Strict result:** Pending independent review
+**Grade basis:** `pending_independent_review`
 
 This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 

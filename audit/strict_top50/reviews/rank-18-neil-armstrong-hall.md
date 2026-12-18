@@ -1,12 +1,13 @@
 # Strict review packet · Rank 18 · Neil Armstrong Hall
 
-**Status:** `completed`
+**Status:** `queued`
+**Grader:** Tobin
 **Asset:** [`modular/buildings/neil_armstrong_hall.blend`](../../../modular/buildings/neil_armstrong_hall.blend)
 **SHA-256 at inventory:** `0981b3ac7934697b5b3d4178512548b1f68b35e5f93def3ce3e2d88475d5974f`
 **Existing official baseline:** [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/18/0981b3ac7934/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/18/0981b3ac7934/README.md`
-**Strict result:** 9.2/10 exterior · 9.1/10 interior · 9.1/10 combined
-**Grade basis:** `existing_public_evidence_packet`
+**Strict result:** Pending independent review
+**Grade basis:** `pending_independent_review`
 
 This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 

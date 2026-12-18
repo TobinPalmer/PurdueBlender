@@ -1,12 +1,13 @@
 # Strict review packet · Rank 4 · R. B. Wetherill Laboratory of Chemistry
 
-**Status:** `completed`
+**Status:** `queued`
+**Grader:** Tobin Mac
 **Asset:** [`modular/buildings/wetherill_laboratory_of_chemistry.blend`](../../../modular/buildings/wetherill_laboratory_of_chemistry.blend)
 **SHA-256 at inventory:** `744115ff56a901079f793d5ec81a0b15341d2207830398cc70a428584a363ed8`
 **Existing official baseline:** [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-4) · official
 **Existing report:** `audit/campus_photo_review/README.md`
-**Strict result:** 9.2/10 exterior · 9.1/10 interior · 9.1/10 combined
-**Grade basis:** `existing_public_evidence_packet`
+**Strict result:** Pending independent review
+**Grade basis:** `pending_independent_review`
 
 This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 

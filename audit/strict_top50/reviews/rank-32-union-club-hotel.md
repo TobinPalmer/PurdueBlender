@@ -1,12 +1,13 @@
 # Strict review packet · Rank 32 · Union Club Hotel
 
-**Status:** `completed`
+**Status:** `queued`
+**Grader:** Tobin
 **Asset:** [`modular/buildings/massing_union_club_hotel_0d22460.blend`](../../../modular/buildings/massing_union_club_hotel_0d22460.blend)
 **SHA-256 at inventory:** `5e1cfbc254d8083978f5bd14e4fef27d4d882cb2bb3459d29829ab8aef7d0549`
 **Existing official baseline:** [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/32/5e1cfbc254d8/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/32/5e1cfbc254d8/README.md`
-**Strict result:** 9.2/10 exterior · 9.1/10 interior · 9.1/10 combined
-**Grade basis:** `existing_public_evidence_packet`
+**Strict result:** Pending independent review
+**Grade basis:** `pending_independent_review`
 
 This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 

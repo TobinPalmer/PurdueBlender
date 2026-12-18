@@ -1,12 +1,13 @@
 # Strict review packet · Rank 22 · American Railway Building
 
-**Status:** `completed`
+**Status:** `queued`
+**Grader:** Tobin
 **Asset:** [`modular/buildings/american_railway_building.blend`](../../../modular/buildings/american_railway_building.blend)
 **SHA-256 at inventory:** `02b7bb8900a72deb954ca093e56b3bd318003e881a37072002cf937f9c5ec6be`
 **Existing official baseline:** [9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/22/studio/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/22/studio/README.md`
-**Strict result:** 9.0/10 exterior · 9.0/10 interior · 9.0/10 combined
-**Grade basis:** `existing_public_evidence_packet`
+**Strict result:** Pending independent review
+**Grade basis:** `pending_independent_review`
 
 This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 

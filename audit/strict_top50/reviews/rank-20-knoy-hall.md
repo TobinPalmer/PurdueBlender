@@ -1,12 +1,13 @@
 # Strict review packet · Rank 20 · Knoy Hall
 
-**Status:** `completed`
+**Status:** `queued`
+**Grader:** Tobin
 **Asset:** [`modular/buildings/knoy_hall.blend`](../../../modular/buildings/knoy_hall.blend)
 **SHA-256 at inventory:** `53de42aeb24d08b69733722d0161b26b37d9ecfa1abe1f44157537b06974e3c8`
 **Existing official baseline:** [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/20/53de42aeb24d/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/20/53de42aeb24d/README.md`
-**Strict result:** 9.1/10 exterior · 9.1/10 interior · 9.1/10 combined
-**Grade basis:** `existing_public_evidence_packet`
+**Strict result:** Pending independent review
+**Grade basis:** `pending_independent_review`
 
 This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 

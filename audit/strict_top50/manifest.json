@@ -54,7 +54,7 @@
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/2/d6188e71b099/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 1195 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "d6188e71b0992277bcc1291b4810f93c625bb46819946b5f61d48197bacea598",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/2/d6188e71b099/README.md) · official",
@@ -73,23 +73,24 @@
           "audit/campus_photo_review/revisions/2/d6188e71b099/views_3.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 9.1,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-02-mechanical-engineering.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-02-mechanical-engineering.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 3,
@@ -99,7 +100,7 @@
       "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/3/13f52ccb99ff/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 7 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "13f52ccb99ff2e040a3e768176e46d30e2579b468d2b06b96aac418f0bad79a6",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/3/13f52ccb99ff/README.md) · official",
@@ -117,23 +118,24 @@
           "audit/campus_photo_review/revisions/3/13f52ccb99ff/views.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.2,
-      "strict_interior": 9.1,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-03-bell-tower.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-03-bell-tower.md",
+      "grader": "Tobin"
     },
     {
       "rank": 4,
@@ -143,7 +145,7 @@
       "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-4) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 711 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "744115ff56a901079f793d5ec81a0b15341d2207830398cc70a428584a363ed8",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-4) · official",
@@ -367,23 +369,24 @@
           "audit/campus_photo_review/revisions/111/ismail/ext_04_ne_clinic_univ.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.2,
-      "strict_interior": 9.1,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-04-r-b-wetherill-laboratory-of-chemistry.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-04-r-b-wetherill-laboratory-of-chemistry.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 5,
@@ -393,7 +396,7 @@
       "official_cell": "[9.3/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/5/ad41554a5e97/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 197 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "ad41554a5e97f65251de8139f0dc0d9df1e8377a462cb47c247774ae778e0577",
       "official_baseline": "[9.3/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/5/ad41554a5e97/README.md) · official",
@@ -408,23 +411,24 @@
           "audit/campus_photo_review/revisions/5/ad41554a5e97/views.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.3,
-      "strict_interior": 9.1,
-      "strict_combined": 9.2,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-05-university-hall.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-05-university-hall.md",
+      "grader": "Tobin"
     },
     {
       "rank": 6,
@@ -434,7 +438,7 @@
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/6/c79d58be5ebb/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 303 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "c79d58be5ebb98722d56449d02989c90ab6a76e8f4df8c22ec18645a8f9989dc",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/6/c79d58be5ebb/README.md) · official",
@@ -449,23 +453,24 @@
           "audit/campus_photo_review/revisions/6/c79d58be5ebb/views.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 9.1,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-06-hovde-hall.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-06-hovde-hall.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 7,
@@ -475,7 +480,7 @@
       "official_cell": "[9.4/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/7/221a4315b179/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 628 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "221a4315b179f82abe7cd500e284714f9b6a49d4ad21fd5b6301ac2531b0b9af",
       "official_baseline": "[9.4/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/7/221a4315b179/README.md) · official",
@@ -492,23 +497,24 @@
           "audit/campus_photo_review/revisions/7/221a4315b179/views_3.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.4,
-      "strict_interior": 9.2,
-      "strict_combined": 9.3,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-07-electrical-engineering.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-07-electrical-engineering.md",
+      "grader": "Tobin"
     },
     {
       "rank": 8,
@@ -518,7 +524,7 @@
       "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/8/402523711586/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 88 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "40252371158681260567f8b7ad8d6a4230a3c50a8af9de20d21d341dccbdb3e2",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/8/402523711586/README.md) · official",
@@ -535,23 +541,24 @@
           "audit/campus_photo_review/revisions/8/402523711586/views_3.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.2,
-      "strict_interior": 9.1,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-08-potter-engineering.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-08-potter-engineering.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 9,
@@ -561,7 +568,7 @@
       "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/9/ad6c53efe074/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 472 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "ad6c53efe074f17c8c40eb7eccafc5ac04f767a717a2c22cf49788e78a269d30",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/9/ad6c53efe074/README.md) · official",
@@ -581,23 +588,24 @@
           "audit/campus_photo_review/revisions/9/ad6c53efe074/views_3.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.2,
-      "strict_interior": 9.1,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-09-stanley-coulter-hall.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-09-stanley-coulter-hall.md",
+      "grader": "Tobin"
     },
     {
       "rank": 10,
@@ -649,7 +657,7 @@
       "official_cell": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/11/19e5b5029ffb/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 1663 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "19e5b5029ffbe4cddbe9567ae3531f643008e8c1b892fc1274dba21d83b804fe",
       "official_baseline": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/11/19e5b5029ffb/README.md) · official",
@@ -666,23 +674,24 @@
           "audit/campus_photo_review/revisions/11/19e5b5029ffb/views.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.2,
-      "strict_interior": 9.2,
-      "strict_combined": 9.2,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-11-beering-hall.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-11-beering-hall.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 12,
@@ -692,7 +701,7 @@
       "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/12/b012/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 479 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "a51e1693b37293c881e8642f94d4f4412832a718cb1f0b953923cb5f6dc694c7",
       "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/12/b012/README.md) · official",
@@ -725,23 +734,24 @@
           "audit/campus_photo_review/revisions/12/b012/section.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 9.0,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-12-materials-science-and-electrical-engineering.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-12-materials-science-and-electrical-engineering.md",
+      "grader": "Tobin"
     },
     {
       "rank": 13,
@@ -751,7 +761,7 @@
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/13/7e58bc76059c/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 89 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "7e58bc76059c702c66808632f6fec9d1021cd913be496cdd36424a4addc97325",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/13/7e58bc76059c/README.md) · official",
@@ -769,23 +779,24 @@
           "audit/campus_photo_review/revisions/13/7e58bc76059c/views.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 9.1,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-13-purdue-memorial-union.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-13-purdue-memorial-union.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 14,
@@ -795,7 +806,7 @@
       "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/14/155f34b32cd2/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 449 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "155f34b32cd2380176ae682bd7dd805f67fad04ad25d136f42ca2468fab288d0",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/14/155f34b32cd2/README.md) · official",
@@ -812,23 +823,24 @@
           "audit/campus_photo_review/revisions/14/155f34b32cd2/views_3.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.2,
-      "strict_interior": 9.1,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-14-forney-hall-of-chemical-engineering.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-14-forney-hall-of-chemical-engineering.md",
+      "grader": "Tobin"
     },
     {
       "rank": 15,
@@ -838,7 +850,7 @@
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/15/055770dc84c6/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 298 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "055770dc84c600ef16271f233c5fecb25ec327aa054796b18994efece559aea0",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/15/055770dc84c6/README.md) · official",
@@ -855,23 +867,24 @@
           "audit/campus_photo_review/revisions/15/055770dc84c6/views_3.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 9.1,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-15-dudley-hall.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-15-dudley-hall.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 16,
@@ -881,7 +894,7 @@
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/16/8d4f3b87f730/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 1551 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "8d4f3b87f73046d0cf8eb634748f52b9360818809178f1dfb73f75708d6c1c81",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/16/8d4f3b87f730/README.md) · official",
@@ -896,23 +909,24 @@
           "audit/campus_photo_review/revisions/16/8d4f3b87f730/views.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 9.1,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-16-stewart-center.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-16-stewart-center.md",
+      "grader": "Tobin"
     },
     {
       "rank": 17,
@@ -922,7 +936,7 @@
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/17/066fe8d29ded/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 2 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "066fe8d29dede24db1303327c93906ee7cdb9cbbd7df14ed94fdf56ec7a32331",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/17/066fe8d29ded/README.md) · official",
@@ -941,23 +955,24 @@
           "audit/campus_photo_review/revisions/17/066fe8d29ded/views_3.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 9.1,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-17-armory.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-17-armory.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 18,
@@ -967,7 +982,7 @@
       "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/18/0981b3ac7934/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 1210 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "0981b3ac7934697b5b3d4178512548b1f68b35e5f93def3ce3e2d88475d5974f",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/18/0981b3ac7934/README.md) · official",
@@ -984,23 +999,24 @@
           "audit/campus_photo_review/revisions/18/0981b3ac7934/views.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.2,
-      "strict_interior": 9.1,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-18-neil-armstrong-hall.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-18-neil-armstrong-hall.md",
+      "grader": "Tobin"
     },
     {
       "rank": 19,
@@ -1010,7 +1026,7 @@
       "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/19/connex/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 205 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "9ed912746d17ffae7d221c0bd6b223196476fa263c5818d91cd699331d21d228",
       "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/19/connex/README.md) · official",
@@ -1045,23 +1061,24 @@
           "audit/campus_photo_review/revisions/19/connex/section.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 9.0,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-19-stone-hall-ston.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-19-stone-hall-ston.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 20,
@@ -1071,7 +1088,7 @@
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/20/53de42aeb24d/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 7 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "53de42aeb24d08b69733722d0161b26b37d9ecfa1abe1f44157537b06974e3c8",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/20/53de42aeb24d/README.md) · official",
@@ -1091,23 +1108,24 @@
           "audit/campus_photo_review/revisions/20/53de42aeb24d/views_3.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 9.1,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-20-knoy-hall.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-20-knoy-hall.md",
+      "grader": "Tobin"
     },
     {
       "rank": 21,
@@ -1117,7 +1135,7 @@
       "official_cell": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/21/aa9c0a411216/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 157 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "aa9c0a4112166f6e75c1d33958633e16d22e619cbb1dd2b09b6dc7864386efa2",
       "official_baseline": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/21/aa9c0a411216/README.md) · official",
@@ -1135,23 +1153,24 @@
           "audit/campus_photo_review/revisions/21/aa9c0a411216/views_4.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.2,
-      "strict_interior": 9.2,
-      "strict_combined": 9.2,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-21-hall-of-data-science-and-ai.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-21-hall-of-data-science-and-ai.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 22,
@@ -1161,7 +1180,7 @@
       "official_cell": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/22/studio/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 37 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "02b7bb8900a72deb954ca093e56b3bd318003e881a37072002cf937f9c5ec6be",
       "official_baseline": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/22/studio/README.md) · official",
@@ -1193,23 +1212,24 @@
           "audit/campus_photo_review/revisions/22/studio/west_entry.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.0,
-      "strict_interior": 9.0,
-      "strict_combined": 9.0,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-22-american-railway-building.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-22-american-railway-building.md",
+      "grader": "Tobin"
     },
     {
       "rank": 23,
@@ -1219,7 +1239,7 @@
       "official_cell": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/23/ric/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 352 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "ac570ba12a91dd6b88161d528dda3de0b5e70c27a8d3f7046b1075a9eda277a5",
       "official_baseline": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/23/ric/README.md) · official",
@@ -1256,23 +1276,24 @@
           "audit/campus_photo_review/revisions/23/ric/section.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.2,
-      "strict_interior": 9.0,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-23-brown-laboratory-of-chemistry.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-23-brown-laboratory-of-chemistry.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 24,
@@ -1282,7 +1303,7 @@
       "official_cell": "[9.1/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/24/exterior9/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 202 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "80133cad37385544a6176559ed2f0cc6c95fa390e05fc55fde2a3431bb6c20fc",
       "official_baseline": "[9.1/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/24/exterior9/README.md) · official",
@@ -1302,23 +1323,24 @@
           "audit/campus_photo_review/revisions/24/exterior9/views.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 8.8,
-      "strict_combined": 8.9,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-24-psychological-sciences-building.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-24-psychological-sciences-building.md",
+      "grader": "Tobin"
     },
     {
       "rank": 25,
@@ -1328,7 +1350,7 @@
       "official_cell": "[9.3/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/25/ba2e2cb8325e/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 483 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "ba2e2cb8325e21122c8e1f29715aa7a75086a2f53e59d638b629aabb7a42f0af",
       "official_baseline": "[9.3/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/25/ba2e2cb8325e/README.md) · official",
@@ -1340,23 +1362,24 @@
         "local_source_count": 0,
         "local_sources": []
       },
-      "status": "completed",
-      "strict_exterior": 9.3,
-      "strict_interior": 9.3,
-      "strict_combined": 9.3,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-25-class-of-1950.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-25-class-of-1950.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 26,
@@ -1366,7 +1389,7 @@
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/26/64dee9c336e7/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 174 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "64dee9c336e7b119dc54eedf08992590e597c9d4e25b647c7e60d20dec222342",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/26/64dee9c336e7/README.md) · official",
@@ -1381,23 +1404,24 @@
           "audit/campus_photo_review/revisions/26/64dee9c336e7/views.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 9.1,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-26-lawson-hall.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-26-lawson-hall.md",
+      "grader": "Tobin"
     },
     {
       "rank": 27,
@@ -1407,7 +1431,7 @@
       "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/27/learning/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 4 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "2d42854d9728eb1edf9961e6836e29f012090589cc980001d0ef6873a89dfd99",
       "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/27/learning/README.md) · official",
@@ -1444,23 +1468,24 @@
           "audit/campus_photo_review/revisions/27/learning/section.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 9.0,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-27-grissom-hall.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-27-grissom-hall.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 28,
@@ -1470,7 +1495,7 @@
       "official_cell": "[9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/28/6e392804038c/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 60 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "6e392804038c61d6d24a0ba44c7dc7baa0a0a6bf83dcceeb38c6d83e462bf14c",
       "official_baseline": "[9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/28/6e392804038c/README.md) · official",
@@ -1490,23 +1515,24 @@
           "audit/campus_photo_review/revisions/28/6e392804038c/views_3.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 9.2,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-28-hicks-library.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-28-hicks-library.md",
+      "grader": "Tobin"
     },
     {
       "rank": 29,
@@ -1516,7 +1542,7 @@
       "official_cell": "[9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/29/teaching/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 113 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "ac65b922c1b1b76128eb91427b341b9068f697bbfcdb301c045906ab2ffd81ba",
       "official_baseline": "[9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/29/teaching/README.md) · official",
@@ -1557,23 +1583,24 @@
           "audit/campus_photo_review/revisions/29/teaching/section.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.0,
-      "strict_interior": 8.8,
-      "strict_combined": 8.9,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-29-helen-b-schleman-hall.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-29-helen-b-schleman-hall.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 30,
@@ -1583,7 +1610,7 @@
       "official_cell": "[9.3/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-30) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 218 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "8e162052be4e88b155f4cf32d7f042b3f8b70c635be08fcfeaddc91643951ac5",
       "official_baseline": "[9.3/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-30) · official",
@@ -1807,23 +1834,24 @@
           "audit/campus_photo_review/revisions/111/ismail/ext_04_ne_clinic_univ.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.3,
-      "strict_interior": 9.1,
-      "strict_combined": 9.2,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-30-math-sciences.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-30-math-sciences.md",
+      "grader": "Tobin"
     },
     {
       "rank": 31,
@@ -1833,7 +1861,7 @@
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/31/80f7301ec7c8/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 555 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "80f7301ec7c8c91bced31922f91ef05cd9734bd7c064179eae2c078459c55506",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/31/80f7301ec7c8/README.md) · official",
@@ -1852,23 +1880,24 @@
           "audit/campus_photo_review/revisions/31/80f7301ec7c8/views_3.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 9.1,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-31-physics-building.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-31-physics-building.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 32,
@@ -1878,7 +1907,7 @@
       "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/32/5e1cfbc254d8/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 217 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "5e1cfbc254d8083978f5bd14e4fef27d4d882cb2bb3459d29829ab8aef7d0549",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/32/5e1cfbc254d8/README.md) · official",
@@ -1893,23 +1922,24 @@
           "audit/campus_photo_review/revisions/32/5e1cfbc254d8/views.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.2,
-      "strict_interior": 9.1,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-32-union-club-hotel.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-32-union-club-hotel.md",
+      "grader": "Tobin"
     },
     {
       "rank": 33,
@@ -1919,7 +1949,7 @@
       "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/33/7905e7a54f39/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 271 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "7905e7a54f398457fb620f6898cadbc7bfff0ee5214950c5c273e567c21c37c3",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/33/7905e7a54f39/README.md) · official",
@@ -1938,23 +1968,24 @@
           "audit/campus_photo_review/revisions/33/7905e7a54f39/views_3.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.2,
-      "strict_interior": 9.1,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-33-hampton-hall-of-civil-engineering-hamp.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-33-hampton-hall-of-civil-engineering-hamp.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 34,
@@ -1964,7 +1995,7 @@
       "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/34/lounge/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 51 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "1763d8579a1e7826917a2b6a64aec2bc5ee51cfe6d543ee293e49a63b98bcfa9",
       "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/34/lounge/README.md) · official",
@@ -1993,23 +2024,24 @@
           "audit/campus_photo_review/revisions/34/lounge/west.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 9.0,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-34-peirce-hall.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-34-peirce-hall.md",
+      "grader": "Tobin"
     },
     {
       "rank": 35,
@@ -2019,7 +2051,7 @@
       "official_cell": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/35/2f972661e09f/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 339 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "2f972661e09f1baaf5cd0546154aef977e7cca36414f9ae640424f1e8a9c9cc0",
       "official_baseline": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/35/2f972661e09f/README.md) · official",
@@ -2037,23 +2069,24 @@
           "audit/campus_photo_review/revisions/35/2f972661e09f/views_4.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.2,
-      "strict_interior": 9.2,
-      "strict_combined": 9.2,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-35-wang-hall.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-35-wang-hall.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 36,
@@ -2063,7 +2096,7 @@
       "official_cell": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/36/center/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 357 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "2f294bec3fbb1f2cbc899fc73ad38cbfd33645b6f1057c1364dd54eb73e999c0",
       "official_baseline": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/36/center/README.md) · official",
@@ -2102,23 +2135,24 @@
           "audit/campus_photo_review/revisions/36/center/vestibule.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.2,
-      "strict_interior": 9.0,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-36-matthews-hall-mthw.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-36-matthews-hall-mthw.md",
+      "grader": "Tobin"
     },
     {
       "rank": 37,
@@ -2128,7 +2162,7 @@
       "official_cell": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/37/hall/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 420 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "d44756531a6712ba9dc22b125c9db5f3fbdeec8dcca30d5fab85bedf9e04f36d",
       "official_baseline": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/37/hall/README.md) · official",
@@ -2160,23 +2194,24 @@
           "audit/campus_photo_review/revisions/37/hall/section.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.2,
-      "strict_interior": 9.0,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-37-heine-pharmacy.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-37-heine-pharmacy.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 39,
@@ -2186,7 +2221,7 @@
       "official_cell": "[9.2/10 ext · 9.4/10 int](audit/campus_photo_review/revisions/39/1d20bba4e6b9/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 5 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "1d20bba4e6b9932a30b6e62ca26cb4296e27e3c23fa8c72b9bcf3a758191f19b",
       "official_baseline": "[9.2/10 ext · 9.4/10 int](audit/campus_photo_review/revisions/39/1d20bba4e6b9/README.md) · official",
@@ -2204,23 +2239,24 @@
           "audit/campus_photo_review/revisions/39/1d20bba4e6b9/views_4.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.2,
-      "strict_interior": 9.4,
-      "strict_combined": 9.3,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-39-university-lutheran-church.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-39-university-lutheran-church.md",
+      "grader": "Tobin"
     },
     {
       "rank": 40,
@@ -2230,7 +2266,7 @@
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/40/bc97ebbaa8c7/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 426 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "bc97ebbaa8c7953bcfa9e58b2d05e964c56bb47d503069db741a6e0864a30b40",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/40/bc97ebbaa8c7/README.md) · official",
@@ -2245,23 +2281,24 @@
           "audit/campus_photo_review/revisions/40/bc97ebbaa8c7/views.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 9.1,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-40-yue-kong-pao-hall.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-40-yue-kong-pao-hall.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 41,
@@ -2271,7 +2308,7 @@
       "official_cell": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/41/coffee/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 44 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "8f5609bb30cf75ec4f6cf40a112d08e405552ef9f09ccb48c3d720a5467bcd76",
       "official_baseline": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/41/coffee/README.md) · official",
@@ -2308,23 +2345,24 @@
           "audit/campus_photo_review/revisions/41/coffee/stair.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.0,
-      "strict_interior": 9.0,
-      "strict_combined": 9.0,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-41-marriott-hall.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-41-marriott-hall.md",
+      "grader": "Tobin"
     },
     {
       "rank": 42,
@@ -2334,7 +2372,7 @@
       "official_cell": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/42/study/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 53 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "d139d58b5c55f44e71a083b48cd4c58227093a31679cc427d356616969fedbf2",
       "official_baseline": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/42/study/README.md) · official",
@@ -2373,23 +2411,24 @@
           "audit/campus_photo_review/revisions/42/study/section.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.0,
-      "strict_interior": 9.0,
-      "strict_combined": 9.0,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-42-purdue-graduate-student-center.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-42-purdue-graduate-student-center.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 43,
@@ -2399,7 +2438,7 @@
       "official_cell": "[9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/43/lobby/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 21 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "9cfc91b9d29a3ac83fdad86b6528e5b0f36365b754819faadcd287897a188542",
       "official_baseline": "[9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/43/lobby/README.md) · official",
@@ -2441,23 +2480,24 @@
           "audit/campus_photo_review/revisions/43/lobby/section.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 8.9,
-      "strict_combined": 9.0,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-43-student-health-center-push.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-43-student-health-center-push.md",
+      "grader": "Tobin"
     },
     {
       "rank": 44,
@@ -2467,7 +2507,7 @@
       "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/44/reception/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 28 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "2276b8842df23c5f796db69009a4add173c4d7b8c872d18fc7b1cc959ce7b226",
       "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/44/reception/README.md) · official",
@@ -2500,23 +2540,24 @@
           "audit/campus_photo_review/revisions/44/reception/section.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 9.0,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-44-ralph-bettye-bailey-hall-baly.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-44-ralph-bettye-bailey-hall-baly.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 45,
@@ -2526,7 +2567,7 @@
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/45/57539a671a14/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 206 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "57539a671a1423b3d47e4e3d880e823987223b52be2785c83ed50ca43b838f54",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/45/57539a671a14/README.md) · official",
@@ -2543,23 +2584,24 @@
           "audit/campus_photo_review/revisions/45/57539a671a14/views.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 9.1,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-45-krannert-building.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-45-krannert-building.md",
+      "grader": "Tobin"
     },
     {
       "rank": 46,
@@ -2569,7 +2611,7 @@
       "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/46/lounge/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 7 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "331676ee470d0300d231d9a2dfb2f0779005a55534047be94801b86dd2a66d62",
       "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/46/lounge/README.md) · official",
@@ -2602,23 +2644,24 @@
           "audit/campus_photo_review/revisions/46/lounge/west.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 9.0,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-46-triangle.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-46-triangle.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 47,
@@ -2628,7 +2671,7 @@
       "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/47/nave/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 104 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "751e8578e16f4661084cd1eb8c8cf9e262583b24a38fece443b4d09749f64d9a",
       "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/47/nave/README.md) · official",
@@ -2669,23 +2712,24 @@
           "audit/campus_photo_review/revisions/47/nave/west_panes.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 9.0,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-47-st-thomas-aquinas-center.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-47-st-thomas-aquinas-center.md",
+      "grader": "Tobin"
     },
     {
       "rank": 48,
@@ -2695,7 +2739,7 @@
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/48/7bf314e1d359/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 23 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "7bf314e1d359b0796682d29f6ad089c5bcba62ae998e19af9bec685e086bfd4f",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/48/7bf314e1d359/README.md) · official",
@@ -2716,23 +2760,24 @@
           "audit/campus_photo_review/revisions/48/7bf314e1d359/views_5.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 9.1,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-48-native-american-educational-and-cultural-center.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-48-native-american-educational-and-cultural-center.md",
+      "grader": "Tobin Mac"
     },
     {
       "rank": 49,
@@ -2742,7 +2787,7 @@
       "official_cell": "[9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/49/lounge/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 72 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "977670a82e7082f1b7c1e79089109373b502cd4326b2d770b74e000f4e1ae867",
       "official_baseline": "[9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/49/lounge/README.md) · official",
@@ -2778,23 +2823,24 @@
           "audit/campus_photo_review/revisions/49/lounge/section.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.0,
-      "strict_interior": 8.8,
-      "strict_combined": 8.9,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-49-pi-kappa-phi-omega.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-49-pi-kappa-phi-omega.md",
+      "grader": "Tobin"
     },
     {
       "rank": 50,
@@ -2804,7 +2850,7 @@
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/50/9b2278d4687e/README.md) · official",
       "strict_cell": "—",
       "game_cell": "Partial · 38 tested",
-      "reviewed_at": "2026-12-17",
+      "reviewed_at": null,
       "model_exists": true,
       "asset_sha256": "9b2278d4687efebab3ff0bc728eb2aeeba8d37e9eee85f4f9c1829db0b5ac947",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/50/9b2278d4687e/README.md) · official",
@@ -2823,29 +2869,31 @@
           "audit/campus_photo_review/revisions/50/9b2278d4687e/views_3.jpg"
         ]
       },
-      "status": "completed",
-      "strict_exterior": 9.1,
-      "strict_interior": 9.1,
-      "strict_combined": 9.1,
+      "status": "queued",
+      "strict_exterior": null,
+      "strict_interior": null,
+      "strict_combined": null,
       "gates": {
-        "identity": true,
-        "coverage": true,
-        "evidence_quality": true,
-        "exact_file": true,
-        "discrepancy_log": true,
-        "portability": true
+        "identity": false,
+        "coverage": false,
+        "evidence_quality": false,
+        "exact_file": false,
+        "discrepancy_log": false,
+        "portability": false
       },
       "limitations": [
-        "Score carried from the existing public-evidence comparison packet. Re-open the linked correction notes before changing geometry."
+        "Official scores are background only. Independent review pending."
       ],
-      "grade_basis": "existing_public_evidence_packet",
-      "review_packet": "audit/strict_top50/reviews/rank-50-johnson-hall-of-nursing-jnsn.md"
+      "grade_basis": "pending_independent_review",
+      "review_packet": "audit/strict_top50/reviews/rank-50-johnson-hall-of-nursing-jnsn.md",
+      "grader": "Tobin Mac"
     }
   ],
   "summary": {
     "total": 49,
-    "completed": 49,
-    "not_started": 0,
-    "excluded_agricultural": 1
+    "completed": 2,
+    "not_started": 47,
+    "excluded_agricultural": 1,
+    "queued": 47
   }
 }

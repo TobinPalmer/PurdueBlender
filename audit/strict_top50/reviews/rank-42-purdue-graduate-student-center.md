@@ -1,12 +1,13 @@
 # Strict review packet · Rank 42 · Purdue Graduate Student Center
 
-**Status:** `completed`
+**Status:** `queued`
+**Grader:** Tobin Mac
 **Asset:** [`modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend`](../../../modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend)
 **SHA-256 at inventory:** `d139d58b5c55f44e71a083b48cd4c58227093a31679cc427d356616969fedbf2`
 **Existing official baseline:** [9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/42/study/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/42/study/README.md`
-**Strict result:** 9.0/10 exterior · 9.0/10 interior · 9.0/10 combined
-**Grade basis:** `existing_public_evidence_packet`
+**Strict result:** Pending independent review
+**Grade basis:** `pending_independent_review`
 
 This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 

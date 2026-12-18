@@ -1,12 +1,13 @@
 # Strict review packet · Rank 9 · Stanley Coulter Hall
 
-**Status:** `completed`
+**Status:** `queued`
+**Grader:** Tobin
 **Asset:** [`modular/buildings/stanley_coulter_hall.blend`](../../../modular/buildings/stanley_coulter_hall.blend)
 **SHA-256 at inventory:** `ad6c53efe074f17c8c40eb7eccafc5ac04f767a717a2c22cf49788e78a269d30`
 **Existing official baseline:** [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/9/ad6c53efe074/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/9/ad6c53efe074/README.md`
-**Strict result:** 9.2/10 exterior · 9.1/10 interior · 9.1/10 combined
-**Grade basis:** `existing_public_evidence_packet`
+**Strict result:** Pending independent review
+**Grade basis:** `pending_independent_review`
 
 This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 

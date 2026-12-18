@@ -1,12 +1,13 @@
 # Strict review packet · Rank 29 · Helen B. Schleman Hall
 
-**Status:** `completed`
+**Status:** `queued`
+**Grader:** Tobin Mac
 **Asset:** [`modular/buildings/schleman_hall_schm_ad4b05b.blend`](../../../modular/buildings/schleman_hall_schm_ad4b05b.blend)
 **SHA-256 at inventory:** `ac65b922c1b1b76128eb91427b341b9068f697bbfcdb301c045906ab2ffd81ba`
 **Existing official baseline:** [9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/29/teaching/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/29/teaching/README.md`
-**Strict result:** 9.0/10 exterior · 8.8/10 interior · 8.9/10 combined
-**Grade basis:** `existing_public_evidence_packet`
+**Strict result:** Pending independent review
+**Grade basis:** `pending_independent_review`
 
 This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 

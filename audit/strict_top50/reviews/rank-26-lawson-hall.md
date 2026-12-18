@@ -1,12 +1,13 @@
 # Strict review packet · Rank 26 · Lawson Hall
 
-**Status:** `completed`
+**Status:** `queued`
+**Grader:** Tobin
 **Asset:** [`modular/buildings/lawson_hall.blend`](../../../modular/buildings/lawson_hall.blend)
 **SHA-256 at inventory:** `64dee9c336e7b119dc54eedf08992590e597c9d4e25b647c7e60d20dec222342`
 **Existing official baseline:** [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/26/64dee9c336e7/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/26/64dee9c336e7/README.md`
-**Strict result:** 9.1/10 exterior · 9.1/10 interior · 9.1/10 combined
-**Grade basis:** `existing_public_evidence_packet`
+**Strict result:** Pending independent review
+**Grade basis:** `pending_independent_review`
 
 This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 

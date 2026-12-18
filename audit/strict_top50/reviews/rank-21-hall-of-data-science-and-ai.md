@@ -1,12 +1,13 @@
 # Strict review packet · Rank 21 · Hall of Data Science and AI
 
-**Status:** `completed`
+**Status:** `queued`
+**Grader:** Tobin Mac
 **Asset:** [`modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend`](../../../modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend)
 **SHA-256 at inventory:** `aa9c0a4112166f6e75c1d33958633e16d22e619cbb1dd2b09b6dc7864386efa2`
 **Existing official baseline:** [9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/21/aa9c0a411216/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/21/aa9c0a411216/README.md`
-**Strict result:** 9.2/10 exterior · 9.2/10 interior · 9.2/10 combined
-**Grade basis:** `existing_public_evidence_packet`
+**Strict result:** Pending independent review
+**Grade basis:** `pending_independent_review`
 
 This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 

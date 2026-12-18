@@ -1,12 +1,13 @@
 # Strict review packet · Rank 17 · Armory
 
-**Status:** `completed`
+**Status:** `queued`
+**Grader:** Tobin Mac
 **Asset:** [`modular/buildings/armory.blend`](../../../modular/buildings/armory.blend)
 **SHA-256 at inventory:** `066fe8d29dede24db1303327c93906ee7cdb9cbbd7df14ed94fdf56ec7a32331`
 **Existing official baseline:** [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/17/066fe8d29ded/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/17/066fe8d29ded/README.md`
-**Strict result:** 9.1/10 exterior · 9.1/10 interior · 9.1/10 combined
-**Grade basis:** `existing_public_evidence_packet`
+**Strict result:** Pending independent review
+**Grade basis:** `pending_independent_review`
 
 This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 

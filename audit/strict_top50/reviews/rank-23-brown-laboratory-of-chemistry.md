@@ -1,12 +1,13 @@
 # Strict review packet · Rank 23 · Brown Laboratory of Chemistry
 
-**Status:** `completed`
+**Status:** `queued`
+**Grader:** Tobin Mac
 **Asset:** [`modular/buildings/brown_laboratory_of_chemistry.blend`](../../../modular/buildings/brown_laboratory_of_chemistry.blend)
 **SHA-256 at inventory:** `ac570ba12a91dd6b88161d528dda3de0b5e70c27a8d3f7046b1075a9eda277a5`
 **Existing official baseline:** [9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/23/ric/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/23/ric/README.md`
-**Strict result:** 9.2/10 exterior · 9.0/10 interior · 9.1/10 combined
-**Grade basis:** `existing_public_evidence_packet`
+**Strict result:** Pending independent review
+**Grade basis:** `pending_independent_review`
 
 This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 

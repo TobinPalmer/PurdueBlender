@@ -1,12 +1,13 @@
 # Strict review packet · Rank 27 · Grissom Hall
 
-**Status:** `completed`
+**Status:** `queued`
+**Grader:** Tobin Mac
 **Asset:** [`modular/buildings/grissom_hall_01fd0e0.blend`](../../../modular/buildings/grissom_hall_01fd0e0.blend)
 **SHA-256 at inventory:** `2d42854d9728eb1edf9961e6836e29f012090589cc980001d0ef6873a89dfd99`
 **Existing official baseline:** [9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/27/learning/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/27/learning/README.md`
-**Strict result:** 9.1/10 exterior · 9.0/10 interior · 9.1/10 combined
-**Grade basis:** `existing_public_evidence_packet`
+**Strict result:** Pending independent review
+**Grade basis:** `pending_independent_review`
 
 This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 

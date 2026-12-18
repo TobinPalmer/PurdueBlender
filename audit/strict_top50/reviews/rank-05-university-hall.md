@@ -1,12 +1,13 @@
 # Strict review packet · Rank 5 · University Hall
 
-**Status:** `completed`
+**Status:** `queued`
+**Grader:** Tobin
 **Asset:** [`modular/buildings/university_hall.blend`](../../../modular/buildings/university_hall.blend)
 **SHA-256 at inventory:** `ad41554a5e97f65251de8139f0dc0d9df1e8377a462cb47c247774ae778e0577`
 **Existing official baseline:** [9.3/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/5/ad41554a5e97/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/5/ad41554a5e97/README.md`
-**Strict result:** 9.3/10 exterior · 9.1/10 interior · 9.2/10 combined
-**Grade basis:** `existing_public_evidence_packet`
+**Strict result:** Pending independent review
+**Grade basis:** `pending_independent_review`
 
 This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 

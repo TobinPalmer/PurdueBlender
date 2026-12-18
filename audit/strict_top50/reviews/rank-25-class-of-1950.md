@@ -1,12 +1,13 @@
 # Strict review packet · Rank 25 · Class Of 1950
 
-**Status:** `completed`
+**Status:** `queued`
+**Grader:** Tobin Mac
 **Asset:** [`modular/buildings/class_of_1950.blend`](../../../modular/buildings/class_of_1950.blend)
 **SHA-256 at inventory:** `ba2e2cb8325e21122c8e1f29715aa7a75086a2f53e59d638b629aabb7a42f0af`
 **Existing official baseline:** [9.3/10 ext · 9.3/10 int](audit/campus_photo_review/revisions/25/ba2e2cb8325e/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/25/ba2e2cb8325e/README.md`
-**Strict result:** 9.3/10 exterior · 9.3/10 interior · 9.3/10 combined
-**Grade basis:** `existing_public_evidence_packet`
+**Strict result:** Pending independent review
+**Grade basis:** `pending_independent_review`
 
 This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 

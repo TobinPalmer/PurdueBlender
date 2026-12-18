@@ -1,12 +1,13 @@
 # Strict review packet · Rank 39 · University Lutheran Church
 
-**Status:** `completed`
+**Status:** `queued`
+**Grader:** Tobin
 **Asset:** [`modular/buildings/university_lutheran_church_20903f1.blend`](../../../modular/buildings/university_lutheran_church_20903f1.blend)
 **SHA-256 at inventory:** `1d20bba4e6b9932a30b6e62ca26cb4296e27e3c23fa8c72b9bcf3a758191f19b`
 **Existing official baseline:** [9.2/10 ext · 9.4/10 int](audit/campus_photo_review/revisions/39/1d20bba4e6b9/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/39/1d20bba4e6b9/README.md`
-**Strict result:** 9.2/10 exterior · 9.4/10 interior · 9.3/10 combined
-**Grade basis:** `existing_public_evidence_packet`
+**Strict result:** Pending independent review
+**Grade basis:** `pending_independent_review`
 
 This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 

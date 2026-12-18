@@ -1,12 +1,13 @@
 # Strict review packet · Rank 37 · Heine Pharmacy
 
-**Status:** `completed`
+**Status:** `queued`
+**Grader:** Tobin Mac
 **Asset:** [`modular/buildings/heine_pharmacy.blend`](../../../modular/buildings/heine_pharmacy.blend)
 **SHA-256 at inventory:** `d44756531a6712ba9dc22b125c9db5f3fbdeec8dcca30d5fab85bedf9e04f36d`
 **Existing official baseline:** [9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/37/hall/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/37/hall/README.md`
-**Strict result:** 9.2/10 exterior · 9.0/10 interior · 9.1/10 combined
-**Grade basis:** `existing_public_evidence_packet`
+**Strict result:** Pending independent review
+**Grade basis:** `pending_independent_review`
 
 This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 

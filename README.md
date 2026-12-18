@@ -71,7 +71,7 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 
 **Strict public-evidence grades** for the three current focus buildings are recorded in [audit/strict_grade_20261217.md](audit/strict_grade_20261217.md).
 
-The [strict top-50 queue](audit/strict_top50/README.md) follows the [strict grading standard](STRICT_GRADING_STANDARD.md). The strict pass covers 49 eligible rows in the first 50 ranks, excluding Agricultural Administration Building. Each row has an evidence-backed score and an actionable correction packet. These grades apply a photographic and plan-evidence standard and remain separate from the project’s official photo-review scores.
+The [strict top-50 queue](audit/strict_top50/README.md) follows the [strict grading standard](STRICT_GRADING_STANDARD.md). The strict pass covers 49 eligible rows in the first 50 ranks, excluding Agricultural Administration Building. Of these, 47 inherited scores are queued for independent review by Tobin Mac (24) and Tobin (23). These grades apply a photographic and plan-evidence standard and remain separate from the project’s official photo-review scores.
 
 <!-- building-upgrades-table:start -->
 | Rank | Building / asset | Owner | Exterior and interior scores | Strict public grade | [Full game readiness](game/README.md#full-game-readiness) |

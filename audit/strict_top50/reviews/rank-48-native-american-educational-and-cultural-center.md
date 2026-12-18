@@ -1,12 +1,13 @@
 # Strict review packet · Rank 48 · Native American Educational and Cultural Center
 
-**Status:** `completed`
+**Status:** `queued`
+**Grader:** Tobin Mac
 **Asset:** [`modular/buildings/native_american_educational_and_cultural_center_nacc.blend`](../../../modular/buildings/native_american_educational_and_cultural_center_nacc.blend)
 **SHA-256 at inventory:** `7bf314e1d359b0796682d29f6ad089c5bcba62ae998e19af9bec685e086bfd4f`
 **Existing official baseline:** [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/48/7bf314e1d359/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/48/7bf314e1d359/README.md`
-**Strict result:** 9.1/10 exterior · 9.1/10 interior · 9.1/10 combined
-**Grade basis:** `existing_public_evidence_packet`
+**Strict result:** Pending independent review
+**Grade basis:** `pending_independent_review`
 
 This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 

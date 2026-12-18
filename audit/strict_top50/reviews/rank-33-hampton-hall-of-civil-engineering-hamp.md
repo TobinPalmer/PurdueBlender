@@ -1,12 +1,13 @@
 # Strict review packet · Rank 33 · Hampton Hall of Civil Engineering (HAMP)
 
-**Status:** `completed`
+**Status:** `queued`
+**Grader:** Tobin Mac
 **Asset:** [`modular/buildings/hampton_hall_of_civil_engineering_hamp_9715f0e.blend`](../../../modular/buildings/hampton_hall_of_civil_engineering_hamp_9715f0e.blend)
 **SHA-256 at inventory:** `7905e7a54f398457fb620f6898cadbc7bfff0ee5214950c5c273e567c21c37c3`
 **Existing official baseline:** [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/33/7905e7a54f39/README.md) · official
 **Existing report:** `audit/campus_photo_review/revisions/33/7905e7a54f39/README.md`
-**Strict result:** 9.2/10 exterior · 9.1/10 interior · 9.1/10 combined
-**Grade basis:** `existing_public_evidence_packet`
+**Strict result:** Pending independent review
+**Grade basis:** `pending_independent_review`
 
 This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
 
