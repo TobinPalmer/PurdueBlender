@@ -2732,12 +2732,12 @@
       "name": "St. Thomas Aquinas Center",
       "owner": "Tobin",
       "asset": "modular/buildings/st_thomas_aquinas_5535390.blend",
-      "official_cell": "[8.8/10 ext · 7.7/10 int](audit/strict_top50/reviews/rank-47-st-thomas-aquinas-center.md) · official",
-      "strict_cell": "[8.3/10](audit/strict_top50/reviews/rank-47-st-thomas-aquinas-center.md)",
+      "official_cell": "[8.8/10 ext · 7.9/10 int](audit/strict_top50/reviews/rank-47-st-thomas-aquinas-center.md) · official",
+      "strict_cell": "[8.4/10](audit/strict_top50/reviews/rank-47-st-thomas-aquinas-center.md)",
       "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "0e28710a2fd48e54405f14dd2c8247528c8dcace9e86413975de086fdd39796d",
+      "asset_sha256": "6b4d53681174b01d14c6d44ede5f7bc5cb01faab476a80c6197d8418505f07f9",
       "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/47/nave/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/47/nave/README.md",
@@ -2778,8 +2778,8 @@
       },
       "status": "completed",
       "strict_exterior": 8.8,
-      "strict_interior": 7.7,
-      "strict_combined": 8.3,
+      "strict_interior": 7.9,
+      "strict_combined": 8.4,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -2795,7 +2795,7 @@
       "grader": "Tobin",
       "grade_basis": "independent_strict_review",
       "review_packet": "audit/strict_top50/reviews/rank-47-st-thomas-aquinas-center.md",
-      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/47.json"
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-002/47.json"
     },
     {
       "rank": 48,
