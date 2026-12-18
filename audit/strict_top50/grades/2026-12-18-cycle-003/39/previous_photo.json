@@ -1,0 +1,32 @@
+{
+  "rank": 39,
+  "name": "University Lutheran Church",
+  "asset_sha256": "d6f60cd1bdc3544bf0ab26150cc9eea7c416bf970d72267a336b808368ccf0df",
+  "exterior": 8.5,
+  "interior": 8.3,
+  "status": "official",
+  "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Café upholstery and ceiling relief improved. Pattern differences, pendant spacing and upper lettering remain unresolved.",
+  "previous": "audit/strict_top50/grades/2026-12-18-cycle-002/39/prior.md",
+  "views": [
+    "audit/strict_top50/grades/2026-12-18-cycle-002/39/views.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-002/39/section.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-002/39/13.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-002/39/14.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-002/39/comparison.jpg"
+  ],
+  "references": [
+    "audit/university_lutheran_church_20903f1/second_pass/sources/aerial_esri_z19_clean.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_1.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_2.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_3.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_4.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_5.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/fuelwest_entrance.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/ulu_communion.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/ulu_full_building.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/ulu_gallery_img_7629.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/ulu_visit_banner.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/source_index.json"
+  ],
+  "report": "audit/strict_top50/reviews/rank-39-university-lutheran-church.md"
+}
