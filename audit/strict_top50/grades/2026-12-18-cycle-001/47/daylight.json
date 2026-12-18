@@ -1,0 +1,55 @@
+{
+  "asset": "modular/buildings/st_thomas_aquinas_5535390.blend",
+  "sha256": "0e28710a2fd48e54405f14dd2c8247528c8dcace9e86413975de086fdd39796d",
+  "version": "5.3.1",
+  "meshes": 65,
+  "faces": 193805,
+  "invalid": [],
+  "bounds": [
+    [
+      -19.84,
+      -34.825,
+      0.0
+    ],
+    [
+      22.9,
+      32.3387,
+      20.1
+    ]
+  ],
+  "external": [],
+  "libraries": [],
+  "collection": "Asset_st_thomas_aquinas_5535390",
+  "views": [
+    [
+      "sign",
+      [
+        8.3,
+        37,
+        4.5
+      ],
+      [
+        7.68,
+        29.25,
+        5.43
+      ],
+      38
+    ],
+    [
+      "ext_02_north_wbaa_closeup.jpg",
+      [
+        16.5,
+        44.0,
+        2.2
+      ],
+      [
+        0.5,
+        29.0,
+        5.2
+      ],
+      34.0
+    ]
+  ],
+  "stable": true,
+  "lighting": "Review world RGB 0.70 0.76 0.84, sun 2.6 at Euler XYZ (-0.83,0.35,0.15), 37 W camera fill for interior views only. Cycles 8 samples, denoised."
+}
