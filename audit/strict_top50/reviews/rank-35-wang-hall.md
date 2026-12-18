@@ -18,7 +18,7 @@ R2 and views 00–03 show the projecting frame, brick bays and pale vertical gla
 
 ## Interior
 
-R3 supports the dark plaque and patterned carpet in 10 and 16. The plaque text remains white and denser than the photograph’s silver lettering. The classroom rows in 06, 12 and 17 remain clean approximations. The stair view in 15 is limited.
+Views 10 and 15 show the Professional Education panel with stronger oak grain and clearer lettering. The panel is still lighter and wider than R3. The carpet pattern is visible in 11 and 17. The teaching rows in 11 have solid gray chairs where R4 shows black slatted backs and casters. Check chair spacing and room identity. View 16 covers the first flight only.
 
 ## Scoring
 
@@ -30,7 +30,7 @@ Proportions and roof | 1.8/2.0 | Furniture and equipment | 1.6/2.0
 Materials and depth | 1.2/1.5 | Finishes and lighting | 1.1/1.5
 Elevation consistency | 0.9/1.0 | Floor consistency | 0.8/1.0
 
-The cut shows the long central atrium and side wings. Plaque value and carpet variation add one tenth to finishes. Other feature and circulation uncertainty remains.
+The cut shows the elongated wings and central atrium. The more legible plaque and visible carpet weave support the current finish score. Correcting the camera and view labels does not warrant any additional points.
 
 The concept rendering is secondary to the building photograph. Rear service elevation, lab benches and upper connections are estimates.
 
