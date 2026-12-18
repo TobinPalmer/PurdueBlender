@@ -1,0 +1,166 @@
+{
+  "sha256": "a8fa7a333eb64cd43f9b7d94ca582c73b2fca5fc068392e31cc9d0657b094220",
+  "method": "Cast vertically down from each baseline camera, restarting 5 mm below each hit through to the first core surface. World coordinates in metres.",
+  "rays": [
+    {
+      "camera": "in_main_checkin.jpg",
+      "origin": [
+        -181.10731506347656,
+        317.0438232421875,
+        1.9500000476837158
+      ],
+      "hits": [
+        {
+          "z": 0.56,
+          "object": "PUSH_Interior_Core",
+          "material": "PUSH_Healthcare_Terrazzo"
+        }
+      ]
+    },
+    {
+      "camera": "in_lab_approach.jpg",
+      "origin": [
+        -184.40966796875,
+        310.6773986816406,
+        3.049999952316284
+      ],
+      "hits": [
+        {
+          "z": 1.42,
+          "object": "PUSH_Interior_Rooms",
+          "material": "PUSH_Lab_Floor_Tile"
+        },
+        {
+          "z": 1.414,
+          "object": "PUSH_Interior_Rooms",
+          "material": "PUSH_Lab_Floor_Tile"
+        },
+        {
+          "z": 1.4,
+          "object": "PUSH_Interior_Core",
+          "material": "PUSH_Healthcare_Terrazzo"
+        }
+      ]
+    },
+    {
+      "camera": "in_lab_reception.jpg",
+      "origin": [
+        -187.86849975585938,
+        304.5964660644531,
+        3.0799999237060547
+      ],
+      "hits": [
+        {
+          "z": 1.42,
+          "object": "PUSH_Interior_Rooms",
+          "material": "PUSH_Lab_Floor_Tile"
+        },
+        {
+          "z": 1.414,
+          "object": "PUSH_Interior_Rooms",
+          "material": "PUSH_Lab_Floor_Tile"
+        },
+        {
+          "z": 1.4,
+          "object": "PUSH_Interior_Core",
+          "material": "PUSH_Healthcare_Terrazzo"
+        }
+      ]
+    },
+    {
+      "camera": "in_int_se_main_lobby.jpg",
+      "origin": [
+        -183.23115795467956,
+        324.22485974081116,
+        2.15
+      ],
+      "hits": [
+        {
+          "z": 0.56,
+          "object": "PUSH_Interior_Core",
+          "material": "PUSH_Healthcare_Terrazzo"
+        }
+      ]
+    },
+    {
+      "camera": "in_int_f1_spine_corridor.jpg",
+      "origin": [
+        -214.41325164483848,
+        349.0925000208649,
+        3.05
+      ],
+      "hits": [
+        {
+          "z": 1.4,
+          "object": "PUSH_Interior_Core",
+          "material": "PUSH_Healthcare_Terrazzo"
+        }
+      ]
+    },
+    {
+      "camera": "in_int_se_labcorp.jpg",
+      "origin": [
+        -198.1311883302174,
+        299.3387372061926,
+        3.05
+      ],
+      "hits": [
+        {
+          "z": 1.42,
+          "object": "PUSH_Interior_Rooms",
+          "material": "PUSH_Lab_Floor_Tile"
+        },
+        {
+          "z": 1.414,
+          "object": "PUSH_Interior_Rooms",
+          "material": "PUSH_Lab_Floor_Tile"
+        },
+        {
+          "z": 1.4,
+          "object": "PUSH_Interior_Core",
+          "material": "PUSH_Healthcare_Terrazzo"
+        }
+      ]
+    },
+    {
+      "camera": "in_int_nw_glassblock_stairwell.jpg",
+      "origin": [
+        -218.2561826106829,
+        350.4679568874202,
+        6.62
+      ],
+      "hits": [
+        {
+          "z": 5.0,
+          "object": "PUSH_Interior_Core",
+          "material": "PUSH_Healthcare_Terrazzo"
+        }
+      ]
+    },
+    {
+      "camera": "in_int_f2_caps_lounge.jpg",
+      "origin": [
+        -188.76967923890652,
+        321.7535681788612,
+        6.65
+      ],
+      "hits": [
+        {
+          "z": 5.017,
+          "object": "PUSH_Interior_Rooms",
+          "material": "PUSH_CAPS_Carpet"
+        },
+        {
+          "z": 5.01,
+          "object": "PUSH_Interior_Rooms",
+          "material": "PUSH_CAPS_Carpet"
+        },
+        {
+          "z": 5.0,
+          "object": "PUSH_Interior_Core",
+          "material": "PUSH_Healthcare_Terrazzo"
+        }
+      ]
+    }
+  ]
+}

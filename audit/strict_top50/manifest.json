@@ -2493,12 +2493,12 @@
       "name": "Student Health Center (PUSH)",
       "owner": "Tobin",
       "asset": "modular/buildings/student_health_center_push_1200c3b.blend",
-      "official_cell": "[9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/43/lobby/README.md) · official",
-      "strict_cell": "[7.9/10](audit/strict_top50/reviews/rank-43-student-health-center-push.md)",
-      "game_cell": "Partial · 21 tested",
+      "official_cell": "[8.8/10 ext · 7.1/10 int](audit/strict_top50/reviews/rank-43-student-health-center-push.md) · official",
+      "strict_cell": "[8.0/10](audit/strict_top50/reviews/rank-43-student-health-center-push.md)",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "9cfc91b9d29a3ac83fdad86b6528e5b0f36365b754819faadcd287897a188542",
+      "asset_sha256": "a8fa7a333eb64cd43f9b7d94ca582c73b2fca5fc068392e31cc9d0657b094220",
       "official_baseline": "[9.1/10 ext · 8.9/10 int](audit/campus_photo_review/revisions/43/lobby/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/43/lobby/README.md",
@@ -2539,9 +2539,9 @@
         ]
       },
       "status": "completed",
-      "strict_exterior": 8.7,
+      "strict_exterior": 8.8,
       "strict_interior": 7.1,
-      "strict_combined": 7.9,
+      "strict_combined": 8.0,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -2557,7 +2557,7 @@
       "grader": "Tobin",
       "grade_basis": "independent_strict_review",
       "review_packet": "audit/strict_top50/reviews/rank-43-student-health-center-push.md",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/43.json"
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/43.json"
     },
     {
       "rank": 44,
