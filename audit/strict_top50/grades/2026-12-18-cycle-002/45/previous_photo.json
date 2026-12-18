@@ -1,0 +1,24 @@
+{
+  "rank": 45,
+  "name": "Krannert Building",
+  "asset_sha256": "fcd7c041830d4fbac6b44a22d44389a7944a280c3fd750dd204e685652915815",
+  "exterior": 8.3,
+  "interior": 8.1,
+  "status": "official",
+  "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Library soffit improved. Group seating, floor and ceiling finishes and pier recesses remain uncertain.",
+  "previous": "audit/campus_photo_review/revisions/45/57539a671a14/README.md",
+  "views": [
+    "audit/strict_top50/grades/2026-12-18-cycle-001/45/views.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-001/45/section.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-001/45/12.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-001/45/13.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-001/45/comparison.jpg"
+  ],
+  "references": [
+    "audit/krannert_building/second_pass/sources/photos/Krannert_School_of_Management.JPG",
+    "https://cdn.shopify.com/s/files/1/0676/0949/3720/files/Krannert_Library_-_Purdue_University.webp?v=1736375050",
+    "https://lib.purdue.edu/wp-content/uploads/2024/04/schematic.pdf",
+    "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json"
+  ],
+  "report": "audit/strict_top50/reviews/rank-45-krannert-building.md"
+}
