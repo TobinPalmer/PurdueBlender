@@ -617,18 +617,69 @@ elif rank == "13":
             box(x,-43.992,z,w,.18,.092,"cream",radius=.018)
         for dx in (-.54,.54):
             box(x+dx,-43.79,10.84,.085,.08,2.85,"cream",radius=.015)
-    # Leaded fanlight. Fit each small lozenge inside the elliptical opening.
-    palette.update(cobalt="244891",ruby="9c253b",jade="247673")
-    for j in range(-15,16):
-        for k in range(8):
-            x=j*.128
-            z=2.28+k*.136
-            if (abs(x)+.064)**2/2.08**2 + ((z-2.17+.07)/1.21)**2>1:
-                continue
-            for y,side in ((-20.342,-1),(-20.258,1)):
-                box(14.15+x,y,z,.084,.011,.084,"coal",tilt=45)
-                tone=("cobalt","ruby","gold","jade","cobalt")[(abs(j)+k*2)%5]
-                box(14.15+x,y+.008*side,z,.061,.009,.061,tone)
+    original = collection.all_objects['PMU_Art_glass_and_tracery']
+    legacy = bmesh.new()
+    legacy.from_mesh(original.data)
+    selected = []
+    for v in legacy.verts:
+        x, y, z = original.matrix_world @ v.co
+        if abs(x-14.15)<2.18 and abs(y+20.3)<.105 and 2.22<z<3.53:
+            selected.append(v)
+    # Remove whole islands only, preserving the tower and the pedestal.
+    region = set(selected)
+    while selected:
+        v = selected.pop()
+        for edge in v.link_edges:
+            w = edge.other_vert(v)
+            if w not in region:
+                region.add(w)
+                selected.append(w)
+    assert all(abs((original.matrix_world @ v.co).y+20.3)<.12 for v in region)
+    if region:
+        bmesh.ops.delete(legacy, geom=list(region), context='VERTS')
+        legacy.to_mesh(original.data)
+    legacy.free()
+    # Memorial glass, 2021 Purdue News image and CLA frontal view.
+    # Subdivide the existing shallow ellipse into five broad lights. Curved
+    # lead lines rise in mirrored pairs at the central mullion.
+    palette.update(lead="2c2831", iris="435bab", straw="dbbb74", mist="a0bfd6",
+                   violet="8b698c", sea="67978c", honey="a97737", ice="d4d9cb")
+    tones=["iris","straw","mist","violet","sea","honey","ice"]
+    for tone in tones:
+        node=mesh.materials[finish_slot(tone)].node_tree.nodes.get("Principled BSDF")
+        node.inputs['Roughness'].default_value=.22
+        node.inputs['Emission Color'].default_value=node.inputs['Base Color'].default_value
+        node.inputs['Emission Strength'].default_value=.32
+    def panel(x):
+        u=abs(x)
+        rise=math.sqrt(max(0,1-((u-.402)/.402)**2)) if u<.402 else 1
+        arc=1-rise if u<.402 else 0
+        return [2.248,2.413+.039*arc,2.617+.137*arc,
+                2.863+.16*arc-.115*min(1,max(0,(u-1.25)/.14)),
+                3.035+.18*arc-.121*min(1,max(0,(u-.46)/.14)),
+                2.24+1.14*math.sqrt(max(0,1-(x/2.09)**2))]
+    for face in (-1,1):
+        def band(a,b,c,d,depth,mat):
+            pts=[bm.verts.new((14.15+u,-20.3+face*depth,z)) for u,z in (a,b,c,d)]
+            bm.faces.new(pts if face<0 else pts[::-1]).material_index=finish_slot(mat)
+        for j in range(30):
+            start=(j-15)*.137
+            for part in range(8):
+                a=start+part*.137/8
+                b=a+.137/8
+                h1,h2=panel(a),panel(b)
+                for k in range(5):
+                    low1,low2=h1[k],h2[k]
+                    top1,top2=min(h1[k+1],h1[-1]),min(h2[k+1],h2[-1])
+                    if min(top1-low1,top2-low2)<.001:
+                        continue
+                    color=tones[(j*3+k*2+(j//4)*k)%len(tones)]
+                    band((a,low1),(b,low2),(b,top2),(a,top1),.058,color)
+                    band((a,low1),(b,low2),(b,low2+.012),(a,low1+.012),.060,"lead")
+            if j:
+                w=.045 if j%6==0 else .012
+                top=panel(start)[-1]
+                box(14.15+start,-20.3+face*.067,(top+2.248)/2,w,.012,top-2.248,"lead")
     for x in (-19.75,-12.75,-6.25,.25):
         box(x,-18.6,7.69,1.08,.86,.23,"walnut",radius=.035)
         box(x,-18.6,7.55,.97,.76,.09,"paper")

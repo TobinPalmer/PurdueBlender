@@ -371,31 +371,34 @@
   "modular/buildings/purdue_memorial_union.blend": {
     "rank": 13,
     "name": "Purdue Memorial Union",
-    "asset_sha256": "7e58bc76059c702c66808632f6fec9d1021cd913be496cdd36424a4addc97325",
-    "exterior": 9.1,
-    "interior": 9.1,
+    "asset_sha256": "7fe64b07bfdf4319fe84582ef6bda7441b8954286a6bb829fdf710e64ec3d8ba",
+    "exterior": 8.7,
+    "interior": 8.1,
     "status": "official",
-    "finding": "The south photograph shows four separate leaves with lights, center pulls and kick plates beneath the arch. The entry and tower views now show separate framed leaves, finer tracery, grille bars and vertical stone ribs. The north ballroom window rhythm and the two stepped wings survive in the obliques and roof view. Small pier carvings and rooftop equipment remain simplified. The concourse and great hall retain the overhead boxes, hanging lights, flag pair and display case. The Purdue glass photograph shows tall narrow lights rather than diamonds. Fitted a continuous curved cap and lead grid on both sides. The ground view resolves the new panes and inscription. The lounge arrangement reads clearly but has fewer loose furnishings than the reference set. The glass pattern approximates the colored leadwork without the narrative scenes. The basement and service rooms are less certain than the main route. The four game pivots and 80 degree opening limits are authoring choices. The closed and open ray checks verify the immediate threshold only.",
-    "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/purdue_memorial_union/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/purdue_memorial_union/)",
+    "finding": "The central window stack, entry and north arched bays remain intact in 01, 02 and 09. R1 and R10 show a deeper upper surround. Check the tower trim against an oblique before changing the relief. The central seams now rise toward the same axis as R11 and R12, with stepped shoulders and fine vertical subdivisions. The modeled arch remains shallower, the color distribution is estimated and the founded date is not visible in 06. Confirm the sill elevation relative to the floor and the correct installation date. R4 shows more varied display cases than 05.",
+    "previous": "audit/campus_photo_review/revisions/13/7e58bc76059c/README.md",
     "views": [
-      "audit/campus_photo_review/revisions/13/7e58bc76059c/views.jpg",
-      "audit/campus_photo_review/revisions/13/7e58bc76059c/section.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-001/13/00.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/13/01.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/13/02.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/13/03.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/13/04.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/13/05.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/13/06.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/13/07.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/13/08.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/13/09.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/13/section.jpg"
     ],
     "references": [
       "audit/purdue_memorial_union/second_pass/sources/purdue_visit-hero.jpg",
-      "audit/purdue_memorial_union/second_pass/sources/commons_purdue_memorial_hall_stained_glass.jpg",
-      "audit/purdue_memorial_union/second_pass/sources/purdue_20230425_WorkshopPurdue_38.jpg",
-      "audit/purdue_memorial_union/second_pass/sources/commons_purdue_university_west_lafayette_indiana_estados_unidos_2012-10-15_dd_04.jpg",
-      "audit/purdue_memorial_union/second_pass/sources/commons_purdue_university_west_lafayette_indiana_estados_unidos_2012-10-15_dd_03.jpg",
-      "audit/purdue_memorial_union/second_pass/sources/workshop_workshoppurdue_24.jpg",
-      "audit/purdue_memorial_union/second_pass/sources/workshop_workshoppurdue_30-scaled-e1661792201753.jpg",
       "research/second_pass/buildings/purdue_memorial_union/sources/rocktour_entrance.jpg",
-      "research/second_pass/buildings/purdue_memorial_union/sources/workshop_front.jpg",
       "https://stories.purdue.edu/app/uploads/2024/09/Hero-PMU-7R0A0670-1920x1080-Option2.jpg",
+      "audit/purdue_memorial_union/second_pass/sources/commons_purdue_university_west_lafayette_indiana_estados_unidos_2012-10-15_dd_04.jpg",
       "https://www.cla.purdue.edu/academic/rueffschool/collections/degas/images/pmu-hero-1920x1080-1.jpg",
       "https://www.purdue.edu/uns/images/2021/union-stainedglassLO.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/13/7e58bc76059c/README.md"
+    "report": "audit/strict_top50/reviews/rank-13-purdue-memorial-union.md"
   },
   "modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend": {
     "rank": 14,

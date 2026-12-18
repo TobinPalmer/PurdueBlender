@@ -773,12 +773,12 @@
       "name": "Purdue Memorial Union",
       "owner": "Tobin",
       "asset": "modular/buildings/purdue_memorial_union.blend",
-      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/13/7e58bc76059c/README.md) · official",
-      "strict_cell": "[8.3/10](audit/strict_top50/reviews/rank-13-purdue-memorial-union.md)",
-      "game_cell": "Partial · 89 tested",
+      "official_cell": "[8.7/10 ext · 8.1/10 int](audit/strict_top50/reviews/rank-13-purdue-memorial-union.md) · official",
+      "strict_cell": "[8.4/10](audit/strict_top50/reviews/rank-13-purdue-memorial-union.md)",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "7e58bc76059c702c66808632f6fec9d1021cd913be496cdd36424a4addc97325",
+      "asset_sha256": "7fe64b07bfdf4319fe84582ef6bda7441b8954286a6bb829fdf710e64ec3d8ba",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/13/7e58bc76059c/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/13/7e58bc76059c/README.md",
@@ -796,8 +796,8 @@
       },
       "status": "completed",
       "strict_exterior": 8.7,
-      "strict_interior": 7.8,
-      "strict_combined": 8.3,
+      "strict_interior": 8.1,
+      "strict_combined": 8.4,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -811,7 +811,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/13.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/13.json",
       "review_packet": "audit/strict_top50/reviews/rank-13-purdue-memorial-union.md"
     },
     {

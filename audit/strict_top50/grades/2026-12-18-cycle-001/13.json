@@ -1,0 +1,444 @@
+{
+  "rank": 13,
+  "asset": "modular/buildings/purdue_memorial_union.blend",
+  "asset_sha256": "7fe64b07bfdf4319fe84582ef6bda7441b8954286a6bb829fdf710e64ec3d8ba",
+  "identity": "PMU · Purdue Memorial Union · 101 N Grant Street",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D499&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.7,
+  "interior": 8.1,
+  "combined": 8.4,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.7,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R8",
+          "R10"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "08",
+          "09",
+          "section"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R8",
+          "R10"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "08",
+          "09",
+          "section"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R8",
+          "R10"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "08",
+          "09",
+          "section"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R8",
+          "R10"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "08",
+          "09",
+          "section"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R8",
+          "R10"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "08",
+          "09",
+          "section"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.4,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R4",
+          "R11",
+          "R12"
+        ],
+        "views": [
+          "04",
+          "05",
+          "06",
+          "07",
+          "section"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R11",
+          "R12"
+        ],
+        "views": [
+          "04",
+          "05",
+          "06",
+          "07",
+          "section"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.5,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R11",
+          "R12"
+        ],
+        "views": [
+          "04",
+          "05",
+          "06",
+          "07",
+          "section"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R11",
+          "R12"
+        ],
+        "views": [
+          "04",
+          "05",
+          "06",
+          "07",
+          "section"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R4",
+          "R11",
+          "R12"
+        ],
+        "views": [
+          "04",
+          "05",
+          "06",
+          "07",
+          "section"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R1": "audit/purdue_memorial_union/second_pass/sources/purdue_visit-hero.jpg",
+    "R8": "research/second_pass/buildings/purdue_memorial_union/sources/rocktour_entrance.jpg",
+    "R10": "https://stories.purdue.edu/app/uploads/2024/09/Hero-PMU-7R0A0670-1920x1080-Option2.jpg",
+    "R4": "audit/purdue_memorial_union/second_pass/sources/commons_purdue_university_west_lafayette_indiana_estados_unidos_2012-10-15_dd_04.jpg",
+    "R11": "https://www.cla.purdue.edu/academic/rueffschool/collections/degas/images/pmu-hero-1920x1080-1.jpg",
+    "R12": "https://www.purdue.edu/uns/images/2021/union-stainedglassLO.jpg"
+  },
+  "publishers": "Purdue Visit, Wikimedia Commons and Purdue News",
+  "views": {
+    "00": "audit/strict_top50/grades/2026-12-18-cycle-001/13/00.jpg",
+    "01": "audit/strict_top50/grades/2026-12-18-cycle-001/13/01.jpg",
+    "02": "audit/strict_top50/grades/2026-12-18-cycle-001/13/02.jpg",
+    "03": "audit/strict_top50/grades/2026-12-18-cycle-001/13/03.jpg",
+    "04": "audit/strict_top50/grades/2026-12-18-cycle-001/13/04.jpg",
+    "05": "audit/strict_top50/grades/2026-12-18-cycle-001/13/05.jpg",
+    "06": "audit/strict_top50/grades/2026-12-18-cycle-001/13/06.jpg",
+    "07": "audit/strict_top50/grades/2026-12-18-cycle-001/13/07.jpg",
+    "08": "audit/strict_top50/grades/2026-12-18-cycle-001/13/08.jpg",
+    "09": "audit/strict_top50/grades/2026-12-18-cycle-001/13/09.jpg",
+    "section": "audit/strict_top50/grades/2026-12-18-cycle-001/13/section.jpg"
+  },
+  "limitations": [
+    "Two glass states are pictured. Confirm the intended installation date. Ballroom and service circulation are estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R1",
+        "R8",
+        "R10"
+      ],
+      "views": [
+        "00",
+        "01",
+        "02",
+        "03",
+        "08",
+        "09"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "The central window stack, entry and north arched bays remain intact in 01, 02 and 09. R1 and R10 show a deeper upper surround. Check the tower trim against an oblique before changing the relief."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R4",
+        "R11",
+        "R12"
+      ],
+      "views": [
+        "04",
+        "05",
+        "06",
+        "07"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "The central seams now rise toward the same axis as R11 and R12, with stepped shoulders and fine vertical subdivisions. The modeled arch remains shallower, the color distribution is estimated and the founded date is not visible in 06. Confirm the sill elevation relative to the floor and the correct installation date. R4 shows more varied display cases than 05."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/purdue_memorial_union.blend",
+    "sha256": "7fe64b07bfdf4319fe84582ef6bda7441b8954286a6bb829fdf710e64ec3d8ba",
+    "version": "5.3.1",
+    "collection": "Asset_purdue_memorial_union",
+    "meshes": 131,
+    "bounds": [
+      [
+        -41.75,
+        -48.6,
+        -0.2
+      ],
+      [
+        60.45,
+        62.82,
+        20.88
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": [],
+    "invalid": [],
+    "views": [
+      [
+        "overview",
+        [
+          -125,
+          -144,
+          72
+        ],
+        [
+          5,
+          5,
+          8
+        ],
+        32
+      ],
+      [
+        "matched_south_tower",
+        [
+          14.15,
+          -82,
+          7
+        ],
+        [
+          14.15,
+          -42,
+          10
+        ],
+        34
+      ],
+      [
+        "matched_north_ballroom",
+        [
+          -6.0,
+          92.0,
+          7.5
+        ],
+        [
+          -6.0,
+          57.0,
+          7.5
+        ],
+        32
+      ],
+      [
+        "matched_roof_aerial",
+        [
+          10.0,
+          -85.0,
+          115.0
+        ],
+        [
+          10.0,
+          8.0,
+          10.0
+        ],
+        32
+      ],
+      [
+        "int_great_hall_north",
+        [
+          14.15,
+          -40.2,
+          5.45
+        ],
+        [
+          14.15,
+          -26.0,
+          7.5
+        ],
+        22
+      ],
+      [
+        "int_vaulted_concourse",
+        [
+          4.5,
+          -18.6,
+          5.45
+        ],
+        [
+          -22.0,
+          -18.6,
+          5.3
+        ],
+        24
+      ],
+      [
+        "in detail stained glass",
+        [
+          14.15,
+          -23.7,
+          2.65
+        ],
+        [
+          14.15,
+          -20.3,
+          2.61
+        ],
+        24
+      ],
+      [
+        "int_west_main_lounge",
+        [
+          -14.0,
+          -30.5,
+          5.45
+        ],
+        [
+          -32.0,
+          -35.5,
+          5.2
+        ],
+        24
+      ],
+      [
+        "reverse",
+        [
+          126,
+          149,
+          52
+        ],
+        [
+          0,
+          2,
+          9
+        ],
+        32
+      ],
+      [
+        "entry",
+        [
+          14.15,
+          -59,
+          5.3
+        ],
+        [
+          14.15,
+          -42,
+          6
+        ],
+        24
+      ]
+    ],
+    "stable": true,
+    "lighting": "Cycles 3 spp denoised, AgX, world RGB .82 .88 1, 1.4m camera fill 550W interior / 60W detail / off exterior"
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The section still shows broad open floor areas with few subdivisions. The traceried feature gains 0.2 and finishes gain 0.1 for the new glass palette. Ballroom circulation and upper room use remain unverified.",
+  "change": "Replaced the rectangular glass overlay at the landing with five groups of narrow lights and paired rising curves, modeled on the Purdue News and CLA photographs. Preserved the existing arch, engraving, tower and underlying backing.",
+  "previous_report": "audit/strict_top50/grades/2026-12-18/13.json",
+  "cycle": 1
+}
