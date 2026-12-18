@@ -1,0 +1,448 @@
+{
+  "rank": 7,
+  "asset": "modular/buildings/electrical_engineering.blend",
+  "asset_sha256": "53aff622457e8bae13501057cdc462d739b84d58317aafff92ee15d9cac2f51e",
+  "identity": "BHEE · Brown Family Hall of Electrical Engineering · 465 Northwestern Avenue",
+  "identity_source": "research/second_pass/buildings/electrical_engineering/sources/purdue_footprint.json",
+  "phase": "Round 1 · Laboratory feeds and lounge carpet",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin",
+  "status": "completed",
+  "exterior": 8.6,
+  "interior": 7.9,
+  "combined": 8.3,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.6,
+        "maximum": 3,
+        "basis": "Vertical window stacks and the short top row align. The brick piers read lighter and the recessed bays shallower than in B.",
+        "sources": [
+          "A",
+          "B",
+          "D"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      },
+      "Entry and character": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "The central pale entrance and projecting service canopy register. The canopy reads as a thin slab with little edge detail.",
+        "sources": [
+          "B",
+          "C"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      },
+      "Massing and roof": {
+        "score": 1.9,
+        "maximum": 2,
+        "basis": "The long main volume, recessed return and lower outbuilding agree in silhouette. Roof penetrations are estimates.",
+        "sources": [
+          "A",
+          "C",
+          "D"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      },
+      "Materials and relief": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "Dark eaves, red masonry and light belts are present. The brackets visible under the deep eave in A lose definition.",
+        "sources": [
+          "A",
+          "B"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "Front and return rhythm continue around the corners. Rear coverage predates renovation.",
+        "sources": [
+          "B",
+          "C",
+          "D"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.3,
+        "maximum": 3,
+        "basis": "Glazed rooms open off a longitudinal corridor and lab benches form aisles. Their continuity beyond the cut and stair locations remain estimates.",
+        "sources": [
+          "F",
+          "H",
+          "I"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      },
+      "Distinctive rooms": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "The blue room has angular baffles and the green room has a teaching wall. The latter lacks the visual density of the photograph.",
+        "sources": [
+          "E",
+          "I"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Equipment and furnishings": {
+        "score": 1.5,
+        "maximum": 2,
+        "basis": "Three sets of suspended leads now serve the equipment shelves. Instrument faces, lab stools and lounge chairs are still simpler than the photographs.",
+        "sources": [
+          "E",
+          "F"
+        ],
+        "views": [
+          "K",
+          "V",
+          "M"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "The blue lounge has a fine grey floor finish closer to E. The green room still has a checkerboard floor. Lab overhead services and the corridor floor grain are simplified.",
+        "sources": [
+          "E",
+          "F",
+          "H"
+        ],
+        "views": [
+          "V",
+          "L",
+          "M"
+        ]
+      },
+      "Walkthrough consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "Study and display spaces are individually legible. Transitions between teaching zones remain uncertain.",
+        "sources": [
+          "E",
+          "H",
+          "I"
+        ],
+        "views": [
+          "V"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "A": "research/second_pass/buildings/electrical_engineering/sources/msktd_2019_hero.jpg",
+    "B": "research/second_pass/buildings/electrical_engineering/sources/streetview_northeast_front_2025.png",
+    "C": "research/second_pass/buildings/electrical_engineering/sources/streetview_south_service_2017.png",
+    "D": "research/second_pass/buildings/electrical_engineering/sources/streetview_southeast_entry_gap_2025.png",
+    "E": "audit/electrical_engineering/second_pass/sources/msktd/msktd_2025_02.jpg",
+    "F": "audit/electrical_engineering/second_pass/sources/msktd/msktd_2025_06.jpg",
+    "H": "audit/electrical_engineering/second_pass/sources/msktd/msktd_2025_08.jpg",
+    "I": "audit/electrical_engineering/second_pass/sources/msktd/msktd_2025_13.jpg",
+    "G": "research/second_pass/buildings/electrical_engineering/sources/purdue_footprint.json"
+  },
+  "publishers": {
+    "A, E, F, H, I": "MSKTD project and renovation photographs. See msktd/index.json (2026-12-07) and reference_download_index.json.",
+    "B, C, D": "Google Street View, 2025 front and 2017 service approach. See maps_download_index.json.",
+    "G": "Purdue GIS snapshot. Repository sources checked 2026-12-18."
+  },
+  "views": {
+    "V": "audit/strict_top50/grades/2026-12-18-cycle-001/07/views.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18-cycle-001/07/section.jpg",
+    "K": "audit/strict_top50/grades/2026-12-18-cycle-001/07/10.jpg",
+    "L": "audit/strict_top50/grades/2026-12-18-cycle-001/07/11.jpg",
+    "M": "audit/strict_top50/grades/2026-12-18-cycle-001/07/comparison.jpg"
+  },
+  "limitations": [
+    "The 2017 service photograph cannot establish current loading equipment.",
+    "No matched stair, complete floor plan or roof inspection photograph. Unseen routes and roof fittings remain estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "A",
+        "B"
+      ],
+      "views": [
+        "V"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "At the main corner, compare the dark fascia depth to the top windows and reproduce the regularly spaced supports visible in A."
+    },
+    {
+      "side": "Exterior",
+      "sources": [
+        "B",
+        "C"
+      ],
+      "views": [
+        "V",
+        "S"
+      ],
+      "severity": "minor",
+      "confidence": "low",
+      "observation_and_action": "Check the loading canopy against a current service view before adding an edge beam or posts."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "E",
+        "F"
+      ],
+      "views": [
+        "K",
+        "V",
+        "M"
+      ],
+      "severity": "major",
+      "confidence": "high",
+      "observation_and_action": "Compare the raised instruments with F and add faceplates and controls. Match the chair backs and caster bases, then vary the seating in E."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "E",
+        "F",
+        "H"
+      ],
+      "views": [
+        "V",
+        "L",
+        "M"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "The blue lounge carpet now has fine variation. Check weave direction against E and document the green room finish separately. Trace the exposed ducts in F above the feeds."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/electrical_engineering.blend",
+    "sha256": "53aff622457e8bae13501057cdc462d739b84d58317aafff92ee15d9cac2f51e",
+    "version": "5.3.1",
+    "meshes": 436,
+    "faces": 114621,
+    "invalid": [],
+    "bounds": [
+      [
+        -44.3058,
+        -51.9892,
+        -0.18
+      ],
+      [
+        52.5191,
+        56.8676,
+        19.15
+      ]
+    ],
+    "external": [],
+    "libraries": [],
+    "collection": "Asset_electrical_engineering",
+    "views": [
+      [
+        "approach",
+        [
+          -44.03879027425592,
+          -153.66753056901806,
+          19
+        ],
+        [
+          0.0,
+          0.0,
+          7.9799999999999995
+        ],
+        31
+      ],
+      [
+        "reverse",
+        [
+          23.36693206695321,
+          151.3251432703052,
+          26.599999999999998
+        ],
+        [
+          0.0,
+          0.0,
+          7.9799999999999995
+        ],
+        32
+      ],
+      [
+        "front",
+        [
+          -131.7405630797105,
+          -107.44498145302465,
+          6.84
+        ],
+        [
+          0.0,
+          0.0,
+          7.9799999999999995
+        ],
+        31
+      ],
+      [
+        "roof",
+        [
+          -32.708758675524365,
+          -50.8718940664323,
+          231.25
+        ],
+        [
+          0.0,
+          0.0,
+          7.9799999999999995
+        ],
+        29
+      ],
+      [
+        "in display",
+        [
+          6.732900000000001,
+          31.299549999999996,
+          5.1
+        ],
+        [
+          7.139086999999996,
+          34.598783999999995,
+          5.08
+        ],
+        20
+      ],
+      [
+        "in teaming",
+        [
+          20.106298715353393,
+          20.914749627212338,
+          5.15
+        ],
+        [
+          32.543601024103545,
+          10.411725715940015,
+          5.55
+        ],
+        21
+      ],
+      [
+        "in green",
+        [
+          20.450896403893687,
+          20.808672141134053,
+          1.65
+        ],
+        [
+          33.1327557709566,
+          9.214689089825123,
+          1.65
+        ],
+        21
+      ],
+      [
+        "in benches",
+        [
+          -24.340783599999998,
+          4.149716800000002,
+          5.2
+        ],
+        [
+          -25.141289999999998,
+          7.884244999999998,
+          4.78
+        ],
+        20
+      ],
+      [
+        "in lecture",
+        [
+          0.31909747561504176,
+          24.132927232332513,
+          5.1
+        ],
+        [
+          -9.681137365284346,
+          4.750324127309131,
+          2.2
+        ],
+        21
+      ],
+      [
+        "in cases",
+        [
+          -0.8513254676707405,
+          40.59895620515502,
+          5.15
+        ],
+        [
+          12.719193972071292,
+          25.85850159426925,
+          5.15
+        ],
+        21
+      ],
+      [
+        "in feeds",
+        [
+          -24.34,
+          4.15,
+          5.4
+        ],
+        [
+          -25.14,
+          7.88,
+          5.72
+        ],
+        26
+      ],
+      [
+        "in teaming",
+        [
+          20.106298715353393,
+          20.914749627212338,
+          5.15
+        ],
+        [
+          32.543601024103545,
+          10.411725715940015,
+          5.55
+        ],
+        21
+      ]
+    ],
+    "stable": true,
+    "lighting": "Review world RGB 0.70 0.76 0.84, sun 2.6 at Euler XYZ (0.83,-0.35,-0.15), 37 W camera fill for interior views only. Cycles 8 samples, denoised."
+  },
+  "portability": "Blender 5.3.1 reopened the saved file. Mesh copies validated, bounds and asset collection remained unchanged, and no external paths or linked libraries were found.",
+  "section_reading": "The 5.12 m cut shows the lecture seating in the center, peripheral rooms and the connector toward the smaller block. It cannot verify vertical routes.",
+  "previous_sha256": "221a4315b179f82abe7cd500e284714f9b6a49d4ad21fd5b6301ac2531b0b9af"
+}
