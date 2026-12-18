@@ -98,12 +98,12 @@
       "name": "Bell Tower",
       "owner": "Tobin",
       "asset": "modular/buildings/bell_tower.blend",
-      "official_cell": "[8.7/10 ext · 7.8/10 int](audit/strict_top50/reviews/rank-03-bell-tower.md) · official",
+      "official_cell": "[8.8/10 ext · 7.8/10 int](audit/strict_top50/reviews/rank-03-bell-tower.md) · official",
       "strict_cell": "[8.3/10](audit/strict_top50/reviews/rank-03-bell-tower.md)",
       "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "ec22d6730e044eddf9f08de95a7302f6945d1605e5e84348c4e723dd43291c77",
+      "asset_sha256": "151199aa55926ab87785b82f2f084875f41eec0b441c8cdd651bc7633bff1aa1",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/3/13f52ccb99ff/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/3/13f52ccb99ff/README.md",
@@ -120,7 +120,7 @@
         ]
       },
       "status": "completed",
-      "strict_exterior": 8.7,
+      "strict_exterior": 8.8,
       "strict_interior": 7.8,
       "strict_combined": 8.3,
       "gates": {
@@ -138,7 +138,7 @@
       "grader": "Tobin",
       "grade_basis": "independent_strict_review",
       "review_packet": "audit/strict_top50/reviews/rank-03-bell-tower.md",
-      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-003/03.json"
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-004/03.json"
     },
     {
       "rank": 4,
