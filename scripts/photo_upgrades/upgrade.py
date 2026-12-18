@@ -4994,28 +4994,74 @@ elif rank=="42":
         for k in range(3):
             print_panel(2,-.11+j*.413+k*.124,-2.93+h*.69,.069,.23,"cream")
     print_panel(2,2.07,-3.115,4.79,.49,"walnut")
-    print_panel(3,2.04,-2.65,4.07,.145,"gold")
-    print_panel(4,2.85,-2.24,2.18,.755,"iron42")
-    print_panel(4,2.61,-1.83,1.22,.92,"iron42")
-    print_panel(5,2.61,-1.339,1.4,.095,"gold")
-    for j in range(3):
-        print_panel(5,2.239+j*.37,-1.695,.296,.42,"sky")
-    print_panel(5,1.185,-2.192,1.611,.806,"iron42")
-    print_panel(6,1.185,-1.921,1.606,.033,"gold")
-    print_panel(6,.692,-1.575,.224,.49,"iron42")
-    print_panel(7,.692,-1.296,.418,.117,"iron42")
-    for y,r in ((.676,.252),(1.39,.384),(2.345,.384),(3.419,.285)):
-        for layer,scale,col in ((7,1,"iron42"),(8,.81,"gold"),(9,.7,"coal"),(10,.23,"gold")):
-            tr=Matrix.Translation((-2.108-.002*layer,y,-3.14+r)) @ Matrix.Rotation(math.pi/2,4,'Y')
-            slot=finish_slot(col)
-            for v in bmesh.ops.create_cone(bm,cap_ends=True,segments=36,radius1=r*scale,
-                      radius2=r*scale,depth=.0018,matrix=tr)["verts"]:
-                for face in v.link_faces:
-                    face.material_index=slot
-    print_panel(11,1.868,-2.756,.975,.044,"steel")
+    # R16, Purdue OGSPS basement study. Draw in image coordinates on the
+    # existing wall, preserving the mural bounds and sightline to the exit.
+    palette.update(rim42="cf9753",black42="10101c",shine42="514b62",glass42="bfcfe6")
+    def paint(layer,ink,*points):
+        verts=[bm.verts.new((-2.11-.0008*layer,4.465-.0114*u,-.922-.00762*v))
+               for u,v in points]
+        face=bm.faces.new(verts)
+        face.normal_update()
+        if face.normal.x>0:
+            face.normal_flip()
+        face.material_index=finish_slot(ink)
+    def oval(layer,ink,x,y,w,h):
+        paint(layer,ink,*[(x+w*math.cos(j*math.tau/48),y+h*math.sin(j*math.tau/48))
+                          for j in range(48)])
+    def stroke(layer,ink,a,b,width=1.4):
+        x,y=a
+        u,v=b
+        scale=width*.5/math.hypot(u-x,v-y)
+        dx,dy=(v-y)*scale,(x-u)*scale
+        paint(layer,ink,(x+dx,y+dy),(u+dx,v+dy),(u-dx,v-dy),(x-dx,y-dy))
+    gold,dark,body="rim42","black42","iron42"
+    paint(4,dark,(16,169),(109,161),(151,179),(151,274),(20,289))
+    paint(5,body,(17,182),(92,178),(92,268),(20,274))
+    for v in (179,185,263,269):
+        stroke(6,gold,(18,v),(92,v-4))
+    paint(6,body,(98,206),(281,176),(364,212),(362,256),(100,278))
+    paint(7,gold,(126,105),(273,102),(266,208),(127,214))
+    paint(8,body,(131,108),(270,107),(267,200),(131,207))
+    paint(9,"glass42",(177,122),(252,128),(253,165),(178,169))
+    paint(9,"shine42",(136,122),(160,120),(160,183),(136,186))
+    stroke(10,dark,(136,144),(161,143),5)
+    oval(10,dark,198,106,88,9)
+    stroke(11,gold,(120,108),(217,101))
+    for h in (182,187,192):
+        stroke(11,gold,(181,h),(267,h-9))
+    for x in (128,161):
+        oval(9,dark,x,263,19,37)
+        oval(10,gold,x,263,12,27)
+        oval(11,body,x,263,10,24)
+        for i in range(8):
+            a=i*math.tau/8
+            stroke(12,gold,(x,263),(x+10*math.cos(a),263+25*math.sin(a)),2)
+        oval(13,gold,x,263,3,6)
+    paint(14,dark,(210,166),(303,145),(310,235),(210,236))
+    for i,x in enumerate((260,278,297,312)):
+        oval(15+i*2,"shine42",x,190,39,48)
+        oval(16+i*2,body,x+2,191,38,47)
+    oval(23,dark,316,191,36,44)
+    oval(24,gold,318,192,11,13)
+    oval(25,body,318,192,9,11)
+    stroke(26,gold,(314,187),(322,187),2)
+    stroke(27,gold,(322,187),(316,199),2)
+    paint(23,dark,(262,61),(327,66),(310,122),(283,121))
+    oval(24,gold,295,63,34,7)
+    oval(25,body,295,60,33,6)
+    for i,(ink,r) in enumerate(((dark,22),(gold,16),("steel",14),("glass42",10))):
+        oval(26+i,ink,326,128,r,r*1.15)
+    oval(30,"paper",322,123,4,5)
+    for x,y,r in ((219,255,21),(365,249,16)):
+        oval(25,gold,x,y,r,r+3)
+        oval(26,dark,x+1,y,r-2,r+1)
+    paint(23,dark,(288,235),(336,234),(361,279),(260,285))
+    for i in range(10):
+        stroke(24,"shine42",(290+i*5,237),(265+i*10,281-i*.6),2)
+    stroke(28,gold,(6,310),(414,285),5)
     # Two colors of seating in 105AB. Keep meeting rooms 108 and 112 dark.
     palette.update(sage42="92ab59",gray42="77796f",brown42="493127")
-    for suffix in ("chair back","chair cushion"):
+    for suffix in (() if already_revised else ("chair back","chair cushion")):
         obj=collection.all_objects["PGSC "+suffix]
         start=len(obj.data.materials)
         for mat in ("sage42","gray42","vendBlack"):
@@ -5024,7 +5070,7 @@ elif rank=="42":
         for poly in obj.data.polygons:
             p=obj.matrix_world @ poly.center
             poly.material_index=start+((int(p.x>2.55)) if -1.31<p.x<7.6 and p.y<-3 else 2)
-    for suffix in ("basement teal seating","basement black powder coat"):
+    for suffix in (() if already_revised else ("basement teal seating","basement black powder coat")):
         obj=collection.all_objects["PGSC "+suffix]
         obj.data.materials[0]=mesh.materials[slots["vendBlack"]]
 elif rank=="196":

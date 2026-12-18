@@ -2426,12 +2426,12 @@
       "name": "Purdue Graduate Student Center",
       "owner": "Rossen",
       "asset": "modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend",
-      "official_cell": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/42/study/README.md) · official",
+      "official_cell": "[8.2/10 ext · 8.2/10 int](audit/strict_top50/reviews/rank-42-purdue-graduate-student-center.md) · official",
       "strict_cell": "[8.2/10](audit/strict_top50/reviews/rank-42-purdue-graduate-student-center.md)",
-      "game_cell": "Partial · 53 tested",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "d139d58b5c55f44e71a083b48cd4c58227093a31679cc427d356616969fedbf2",
+      "asset_sha256": "2d8c1253d4ee839fb8d1c38f847566bc7d48038b843460528f55958c1ca36377",
       "official_baseline": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/42/study/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/42/study/README.md",
@@ -2470,7 +2470,7 @@
       },
       "status": "completed",
       "strict_exterior": 8.2,
-      "strict_interior": 8.1,
+      "strict_interior": 8.2,
       "strict_combined": 8.2,
       "gates": {
         "identity": true,
@@ -2485,7 +2485,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/42.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/42.json",
       "review_packet": "audit/strict_top50/reviews/rank-42-purdue-graduate-student-center.md"
     },
     {
