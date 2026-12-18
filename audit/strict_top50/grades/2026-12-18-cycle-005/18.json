@@ -24,7 +24,8 @@
         ],
         "views": [
           "1",
-          "2"
+          "3",
+          "4"
         ]
       },
       "Entry and character": {
@@ -37,7 +38,8 @@
           "I"
         ],
         "views": [
-          "1"
+          "1",
+          "3"
         ]
       },
       "Massing and roof": {
@@ -51,7 +53,8 @@
         ],
         "views": [
           "1",
-          "2"
+          "3",
+          "4"
         ]
       },
       "Materials and relief": {
@@ -64,7 +67,8 @@
           "I"
         ],
         "views": [
-          "1"
+          "1",
+          "3"
         ]
       },
       "Elevation consistency": {
@@ -79,7 +83,8 @@
         ],
         "views": [
           "1",
-          "2"
+          "3",
+          "4"
         ]
       }
     },
@@ -94,9 +99,8 @@
           "F"
         ],
         "views": [
-          "1",
           "2",
-          "3",
+          "4",
           "K",
           "L",
           "M"
@@ -111,7 +115,7 @@
           "E"
         ],
         "views": [
-          "1"
+          "2"
         ]
       },
       "Equipment and furnishings": {
@@ -123,7 +127,7 @@
           "F"
         ],
         "views": [
-          "1"
+          "2"
         ]
       },
       "Finishes and lighting": {
@@ -135,8 +139,8 @@
           "E"
         ],
         "views": [
-          "1",
           "2",
+          "4",
           "K",
           "L",
           "M"
@@ -152,8 +156,8 @@
           "F"
         ],
         "views": [
-          "1",
-          "2"
+          "2",
+          "4"
         ]
       }
     }
@@ -206,7 +210,8 @@
       ],
       "views": [
         "1",
-        "2"
+        "3",
+        "4"
       ],
       "severity": "moderate",
       "confidence": "medium",
@@ -220,7 +225,8 @@
         "I"
       ],
       "views": [
-        "1"
+        "1",
+        "3"
       ],
       "severity": "minor",
       "confidence": "medium",
@@ -233,9 +239,6 @@
         "E"
       ],
       "views": [
-        "1",
-        "2",
-        "3",
         "K",
         "L",
         "M"
@@ -251,7 +254,7 @@
         "E"
       ],
       "views": [
-        "1"
+        "2"
       ],
       "severity": "moderate",
       "confidence": "medium",
@@ -470,7 +473,7 @@
     "stable": true,
     "lighting": "Review world RGB 0.70 0.76 0.84, sun 2.6, 37 W interior fill, Cycles 8 samples, denoised."
   },
-  "portability": "Blender 5.3.1 reopened the saved file. The bridge slab finish and added mullion copies validated. Apollo mesh weak references remain local origin metadata with no missing linked libraries. Bounds and the Asset_neil_armstrong_hall collection were unchanged, with no external paths or linked libraries.",
+  "portability": "Blender 5.3.1 reopened the saved file. The bridge slab finish and added mullion copies validated. Apollo mesh weak references remain local origin metadata with no missing linked libraries. Bounds and the Asset_neil_armstrong_hall collection were unchanged, with two append-origin paths and no linked libraries.",
   "section_reading": "The 1.86 m cut shows angled end wings, a long circulation spine and tiered teaching spaces. The entrance diagram locates access points but does not establish every lab partition.",
   "previous_sha256": "0981b3ac7934697b5b3d4178512548b1f68b35e5f93def3ce3e2d88475d5974f"
 }

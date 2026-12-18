@@ -13,6 +13,8 @@ Source A shows a restrained red-brown running bond. The revised material ramp na
 Blender 5.3.1 reopened the saved file. The running-bond color ramp changed without altering bounds, collections, mesh topology or external paths.
 The two cuts show a stair beside the café and parallel workstation groups upstairs. The photographs locate these features relative to windows and partitions, without establishing exact offsets.
 
+Views 1–14 and 16–17 are baseline context. View 15 is the regenerated section. K and L show the revised material and M compares the same cameras on both files.
+
 ## Comparison
 
 ![Brick tone before and after](../grades/2026-12-18-cycle-005/22/comparison.jpg)
@@ -77,7 +79,7 @@ The two floor cuts do not verify basement access or hidden utility spaces.
 - [12 · roof.jpg](../../../audit/campus_photo_review/revisions/22/studio/roof.jpg)
 - [13 · se.jpg](../../../audit/campus_photo_review/revisions/22/studio/se.jpg)
 - [14 · second_floor_cut.jpg](../../../audit/campus_photo_review/revisions/22/studio/second_floor_cut.jpg)
-- [15 · section.jpg](../../../audit/campus_photo_review/revisions/22/studio/section.jpg)
+- [15 · section.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/22/section.jpg)
 - [16 · task.jpg](../../../audit/campus_photo_review/revisions/22/studio/task.jpg)
 - [17 · west_entry.jpg](../../../audit/campus_photo_review/revisions/22/studio/west_entry.jpg)
 - [K · after_0.png](../../../audit/strict_top50/grades/2026-12-18-cycle-005/22/after_0.png)
