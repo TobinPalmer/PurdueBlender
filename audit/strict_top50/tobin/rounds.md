@@ -25,7 +25,7 @@ All ten models reopened in Blender. Each comparison uses matching cameras and li
 |---:|---|---:|---:|---:|---:|---|---|
 | 3 | [Bell Tower](../grades/2026-12-18-cycle-003/03/prior.md) | 8.1 | 8.6 | 7.8 | [8.2](../grades/2026-12-18-cycle-002/03.json) | [Images](../grades/2026-12-18-cycle-002/03/comparison.jpg) | Numeral weights, inscriptions and night lighting |
 | 5 | [University Hall](../grades/2026-12-18-cycle-003/05/prior.md) | 8.5 | 8.8 | 8.4 | [8.6](../grades/2026-12-18-cycle-002/05.json) | [Images](../grades/2026-12-18-cycle-002/05/comparison.jpg) | Commons furniture, lectern orientation and window trim |
-| 7 | [Electrical Engineering](../reviews/rank-07-electrical-engineering.md) | 8.3 | 8.6 | 8.0 | [8.3](../grades/2026-12-18-cycle-002/07.json) | [Images](../grades/2026-12-18-cycle-002/07/comparison.jpg) | Chair backs, caster bases and monitor variety |
+| 7 | [Electrical Engineering](../grades/2026-12-18-cycle-003/07/prior.md) | 8.3 | 8.6 | 8.0 | [8.3](../grades/2026-12-18-cycle-002/07.json) | [Images](../grades/2026-12-18-cycle-002/07/comparison.jpg) | Chair backs, caster bases and monitor variety |
 | 9 | [Stanley Coulter Hall](../reviews/rank-09-stanley-coulter-hall.md) | 8.2 | 8.9 | 7.5 | [8.2](../grades/2026-12-18-cycle-002/09.json) | [Images](../grades/2026-12-18-cycle-002/09/comparison.jpg) | Arch curvature, jamb widths and room-specific photographs |
 | 39 | [University Lutheran Church](../reviews/rank-39-university-lutheran-church.md) | 8.3 | 8.5 | 8.3 | [8.4](../grades/2026-12-18-cycle-002/39.json) | [Images](../grades/2026-12-18-cycle-002/39/comparison.jpg) | Cream upholstery, pendant spacing and exterior sign size |
 | 41 | [Marriott Hall](../reviews/rank-41-marriott-hall.md) | 8.6 | 8.8 | 8.6 | [8.7](../grades/2026-12-18-cycle-002/41.json) | [Images](../grades/2026-12-18-cycle-002/41/comparison.jpg) | Demonstration hood, desk sweep and exterior lettering |
@@ -40,5 +40,6 @@ All ten models reopened in Blender. Each comparison uses matching cameras and li
 |---:|---|---:|---:|---:|---:|---|---|
 | 3 | [Bell Tower](../reviews/rank-03-bell-tower.md) | 8.2 | 8.7 | 7.8 | [8.3](../grades/2026-12-18-cycle-003/03.json) | [Images](../grades/2026-12-18-cycle-003/03/comparison.jpg) | Hub and tip profile, bell lettering, service route and night lighting |
 | 5 | [University Hall](../reviews/rank-05-university-hall.md) | 8.6 | 8.9 | 8.4 | [8.7](../grades/2026-12-18-cycle-003/05.json) | [Images](../grades/2026-12-18-cycle-003/05/comparison.jpg) | Fascia layers, mortar, gallery lighting and commons seating |
+| 7 | [Electrical Engineering](../reviews/rank-07-electrical-engineering.md) | 8.3 | 8.6 | 8.1 | [8.4](../grades/2026-12-18-cycle-003/07.json) | [Images](../grades/2026-12-18-cycle-003/07/comparison.jpg) | Instrument size variety, exposed ducts, entrance fascia and green-room finish |
 
-Electrical Engineering is next in round 3. All ten buildings remain below target.
+Stanley Coulter Hall is next in round 3. All ten buildings remain below target.

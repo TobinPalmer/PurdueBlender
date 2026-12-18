@@ -1,21 +1,21 @@
-# Electrical Engineering · Round 2
+# Electrical Engineering · Round 3
 
-**8.6 exterior · 8.0 interior · 8.3 combined** · 2026-12-18 · Codex, Tobin
+**8.6 exterior · 8.1 interior · 8.4 combined** · 2026-12-18 · Codex, Tobin
 
 BHEE · Brown Family Hall of Electrical Engineering · 465 Northwestern Avenue
 
-[Library](../../../modular/buildings/electrical_engineering.blend) · SHA-256 `3f32b61dfab3af130ed3b02ca03c2d01b4231bc45cf210a23f80b6e28b2ec8e1`
+[Library](../../../modular/buildings/electrical_engineering.blend) · SHA-256 `fe105a2a775f633491b3555b31261aca421c1ec14f8f62ad57eb187a53257b24`
 
-[Score record](../grades/2026-12-18-cycle-002/07.json) · [Round 1](../grades/2026-12-18-cycle-001/07.json) · [Baseline](../grades/2026-12-18/07.json) · [Inspection](../grades/2026-12-18-cycle-002/07/inspection.json) · [Section settings](../grades/2026-12-18-cycle-002/07/sections.json)
+[Score record](../grades/2026-12-18-cycle-003/07.json) · [Round 2](../grades/2026-12-18-cycle-002/07.json) · [Baseline](../grades/2026-12-18/07.json) · [Inspection](../grades/2026-12-18-cycle-003/07/inspection.json) · [Section settings](../grades/2026-12-18-cycle-003/07/sections.json)
 
-Photograph F shows a mixture of dark and light instruments with dense control panels. Six cases in the magenta-column lab now have rotary controls, keys, dark glass and side ventilation. The photograph does not establish exact models, labels or control spacing. Both comparison pairs use identical lighting and cameras.
+Photograph F shows adjustable lab chairs with backs, armrests, foot rings and caster bases. The twelve modeled stations now have those four features. The exact chair models and upholstery are unverified. On reopening, all 60 caster sample contacts reached the lab floor, and the chair surfaces did not intersect any of the seven first-floor lab furniture meshes tested. The paired chair views use identical cameras and lighting.
 
 Blender 5.3.1 reopened the saved file. Mesh copies validated, bounds and asset collection remained unchanged, and no external paths or linked libraries were found.
 The 5.12 m cut shows the lecture seating in the center, peripheral rooms and the connector toward the smaller block. It cannot verify vertical routes.
 
 ## Comparison
 
-![Earlier and revised instrument faces and vents](../grades/2026-12-18-cycle-002/07/comparison.jpg)
+![Earlier and revised lab seating](../grades/2026-12-18-cycle-003/07/comparison.jpg)
 
 ## Exterior
 
@@ -33,16 +33,16 @@ The 5.12 m cut shows the lecture seating in the center, peripheral rooms and the
 |---|---:|---|---|
 | Layout and circulation | 2.3/3 | F,H,I → V,S | Glazed rooms open off a longitudinal corridor and lab benches form aisles. Their continuity beyond the cut and stair locations remain estimates. |
 | Distinctive rooms | 2.1/2.5 | E,I → V | The blue room has angular baffles and the green room has a teaching wall. The latter lacks the visual density of the photograph. |
-| Equipment and furnishings | 1.6/2 | E,F → K,L,V,M | Six instruments above the lab benches have front-facing dials, grouped keys and vent slots. F shows a mix of test equipment, larger monitors and adjustable chairs. The six repeated cases and backless stools still simplify that scene. |
-| Finishes and lighting | 1.2/1.5 | E,F,H → V,K | The blue lounge has a fine grey floor finish closer to E. The green room still has a checkerboard floor. Lab overhead services and the corridor floor grain are simplified. |
+| Equipment and furnishings | 1.7/2 | E,F → K,L,V,M | The twelve seats now have backs, arm supports, five-star caster bases and foot rings that match F. The monitor stands and repeated instrument sizes remain simplified. |
+| Finishes and lighting | 1.2/1.5 | E,F,H → V | The blue lounge has a fine grey floor finish closer to E. The green room still has a checkerboard floor. Lab overhead services and the corridor floor grain are simplified. |
 | Walkthrough consistency | 0.8/1 | E,H,I → V | Study and display spaces are individually legible. Transitions between teaching zones remain uncertain. |
 
 ## Remaining findings
 
 - Moderate · medium confidence · A,B → V · At the main corner, compare the dark fascia depth to the top windows and reproduce the regularly spaced supports visible in A.
 - Minor · low confidence · B,C → V,S · Check the loading canopy against a current service view before adding an edge beam or posts.
-- Major · high confidence · E,F → K,L,V,M · Compare the different instrument sizes and monitor stands in F. Replace the backless stools with adjustable chairs and caster bases. Check lounge chair variety against E.
-- Moderate · high confidence · E,F,H → V,K · The blue lounge carpet now has fine variation. Check weave direction against E and document the green room finish separately. Trace the exposed ducts in F above the feeds.
+- Major · high confidence · E,F → K,L,V,M · Compare the different instrument sizes and monitor stands in F. Verify the new chair arm heights and caster spacing against a current room photograph.
+- Moderate · high confidence · E,F,H → V · The blue lounge carpet now has fine variation. Check weave direction against E and document the green room finish separately. Trace the exposed ducts in F above the feeds.
 
 ## Evidence and views
 
@@ -63,11 +63,11 @@ No matched stair, complete floor plan or roof inspection photograph. Unseen rout
 
 ### Views
 
-- [V · views.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-002/07/views.jpg)
-- [S · section.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-002/07/section.jpg)
-- [K · 10.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-002/07/10.jpg)
-- [L · 11.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-002/07/11.jpg)
-- [M · comparison.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-002/07/comparison.jpg)
+- [V · views.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-003/07/views.jpg)
+- [S · section.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-003/07/section.jpg)
+- [K · 10.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-003/07/10.jpg)
+- [L · 11.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-003/07/11.jpg)
+- [M · comparison.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-003/07/comparison.jpg)
 
 - MSKTD project and renovation photographs. See msktd/index.json (2026-12-07) and reference_download_index.json.
 - Google Street View, 2025 front and 2017 service approach. See maps_download_index.json.
