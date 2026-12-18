@@ -711,12 +711,12 @@
       "name": "Materials Science and Electrical Engineering",
       "owner": "Rossen",
       "asset": "modular/buildings/materials_science_and_electrical_engineering_msee.blend",
-      "official_cell": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/12/b012/README.md) · official",
-      "strict_cell": "[8.0/10](audit/strict_top50/reviews/rank-12-materials-science-and-electrical-engineering.md)",
-      "game_cell": "Partial · 479 tested",
+      "official_cell": "[8.3/10 ext · 7.8/10 int](audit/strict_top50/reviews/rank-12-materials-science-and-electrical-engineering.md) · official",
+      "strict_cell": "[8.1/10](audit/strict_top50/reviews/rank-12-materials-science-and-electrical-engineering.md)",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "a51e1693b37293c881e8642f94d4f4412832a718cb1f0b953923cb5f6dc694c7",
+      "asset_sha256": "6d1f399c0019b2db73f060b55f3abd6e0aba9b9238b2d34aec20784ca4d381f1",
       "official_baseline": "[9.1/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/12/b012/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/12/b012/README.md",
@@ -749,8 +749,8 @@
       },
       "status": "completed",
       "strict_exterior": 8.3,
-      "strict_interior": 7.6,
-      "strict_combined": 8.0,
+      "strict_interior": 7.8,
+      "strict_combined": 8.1,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -766,7 +766,7 @@
       "grader": "Tobin",
       "grade_basis": "independent_strict_review",
       "review_packet": "audit/strict_top50/reviews/rank-12-materials-science-and-electrical-engineering.md",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/12.json"
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-005/12.json"
     },
     {
       "rank": 13,

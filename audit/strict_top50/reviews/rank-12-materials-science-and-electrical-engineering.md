@@ -1,27 +1,25 @@
-# Materials Science and Electrical Engineering · Strict review · Rank 12
+# Materials Science and Electrical Engineering · Round 5
 
-8.3 ext · 7.6 int · **8.0** combined
-
-Codex · Tobin · 2026-12-18 · [Score record](../grades/2026-12-18/12.json) · [Blender inspection](../tobin/2026-12-18/inspection.json)
+**8.3 exterior · 7.8 interior · 8.1 combined** · 2026-12-18 · Codex, Tobin
 
 MSEE · Materials and Electrical Engineering · 501 Northwestern Avenue · FID 646
-Post-2019 study spaces and December 2026 B012 model.
 
-[Saved model](../../../modular/buildings/materials_science_and_electrical_engineering_msee.blend) · SHA-256 `a51e1693b37293c881e8642f94d4f4412832a718cb1f0b953923cb5f6dc694c7`
+[Library](../../../modular/buildings/materials_science_and_electrical_engineering_msee.blend) · SHA-256 6d1f399c0019b2db73f060b55f3abd6e0aba9b9238b2d34aec20784ca4d381f1
 
-No linked libraries or external paths. Blender and LFS digests agree. The perspective and section records match the saved file.
+[Score record](../grades/2026-12-18-cycle-005/12.json) · [Baseline](../grades/2026-12-18/12.json) · [Inspection](../grades/2026-12-18-cycle-005/12/inspection.json) · [Section settings](../grades/2026-12-18-cycle-005/12/sections.json)
+
+Purdue ECE photograph E shows light lettering against a burgundy wall with warm pools of light. Four additional discs were coplanar with the regular fixture row. One pair overlapped. The six remaining fixtures now illuminate the wall. K shows the room and L shows the lettering. M compares both cameras under unchanged review lighting. The lettering has a local satin finish. Of 784 meshes only the ceiling changed vertex positions or polygon indices. On reopening, all six lights were 18 mm below their discs and their center rays reached the teaching wall or entry between 2.565 and 2.611 m.
+
+Blender 5.3.1 reopened the library with unchanged bounds and collection. Mesh copies validated and no external paths or linked libraries were found.
 The cut at 1.86 m shows rooms flanking the central opening. The posted plan marks a descent between the paired columns. It does not constrain the full basement.
 
-## Findings for the next pass
+## Comparison
 
-- **Exterior** · moderate severity · medium confidence · A,B → 2,15 · Inspect the portal with the review ground hidden. Compare threshold height and stair width with B before adding geometry or altering grade.
-- **Interior** · major severity · high confidence · C,D → 3,8,10,14,16 · Preserve the plan-supported stair. Obtain the basement plan to resolve missing routes and distinguish real turns from the reconstructed passage.
-- **Interior** · moderate severity · medium confidence · E,F → 9,10,12 · The studio name is difficult to read. Match the pool of light above the Rice lettering in E and recheck the wall exposure from view 12.
-- **Interior** · moderate severity · medium confidence · C,F → 5,7,9,13 · Preserve the Registrar seating layout. Verify the lectern controls and teaching lab bench equipment separately before adding generic props.
+![Rice studio before and after](../grades/2026-12-18-cycle-005/12/comparison.jpg)
 
 ## Exterior
 
-| Criterion | Points | Sources → views | Assessment |
+| Criterion | Award | Sources → views | Assessment |
 |---|---:|---|---|
 | Openings and glazing | 2.6/3 | A,B → 2,15 | Upper rows of small square openings and tall dark sidelights are present. The fanlight spokes contrast more strongly than in B. |
 | Entry and character | 2.0/2.5 | A,B → 2,15 | The radial glazing and central doors are legible. The review ground meets the doors without the stepped approach visible in B. |
@@ -31,20 +29,28 @@ The cut at 1.86 m shows rooms flanking the central opening. The posted plan mark
 
 ## Interior
 
-| Criterion | Points | Sources → views | Assessment |
+| Criterion | Award | Sources → views | Assessment |
 |---|---:|---|---|
 | Layout and circulation | 2.1/3 | C,D → 3,8,10,14,16 | Central stair and landing are credible. The blank lower passage and incomplete basement leave major route uncertainty. |
 | Distinctive rooms | 2.2/2.5 | C,D,E → 5,6,11,12 | The auditorium banks narrow at the ends and the studio has its named burgundy wall. Outer wing rooms remain generic. |
 | Equipment and furnishings | 1.6/2 | C,F → 5,7,9,13 | Two blocks, central aisle and tablet variation follow the chart. The sparse bench equipment and simplified AV cabinet are estimates. |
-| Finishes and lighting | 1.0/1.5 | E,F → 9,10,12 | The studio lettering sits in deep shadow compared with E. Little finish variation distinguishes the basement from the lab. |
+| Finishes and lighting | 1.2/1.5 | E,F → 9,10,12,K,L,M | The satin lettering and warm pools on the plum wall are closer to E. The ends remain unevenly lit and the basement and lab lack distinct finishes. |
 | Walkthrough consistency | 0.7/1 | C,D → 3,4,8,10,14 | The descent leads through vending to the teaching room. No plan verifies corridor turns or continuation beyond it. |
 
-## Limits
+## Remaining findings
+
+- Moderate · medium confidence · A,B → 2,15 · Inspect the portal with the review ground hidden. Compare threshold height and stair width with B before adding geometry or altering grade.
+- Major · high confidence · C,D → 3,8,10,14,16 · Preserve the plan-supported stair. Obtain the basement plan to resolve missing routes and distinguish real turns from the reconstructed passage.
+- Moderate · medium confidence · E,F → 9,10,12,K,L,M · Compare the outer letters and charcoal wall exposure against E. Verify the basement and lab finishes with room photographs.
+- Moderate · medium confidence · C,F → 5,7,9,13 · Preserve the Registrar seating layout. Verify the lectern controls and teaching lab bench equipment separately before adding generic props.
+
+## Evidence and views
 
 The portal dominates both exterior references. Rear service openings and rooftop equipment lack direct support.
 The reconstructed basement covers a route to B012. Tunnel connections and the rest of the level remain unresolved. The seating chart cannot establish upholstery.
+The fixture output, beam angle and satin finish are estimates from the visible upper portion of E.
 
-## Evidence and model views
+### Sources
 
 - [A · ECN_MSEE_exterior.jpg](../../../research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/ECN_MSEE_exterior.jpg)
 - [B · MSEE_jainrajat11_2007.jpg](../../../research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/MSEE_jainrajat11_2007.jpg)
@@ -53,23 +59,29 @@ The reconstructed basement covers a route to B012. Tunnel connections and the re
 - [E · rice.jpg](https://engineering.purdue.edu/ECE/News/2019/msee-building-opens-two-new-spaces-for-students/rice.jpg)
 - [F · 16010E2Loc.pdf#page=7](https://www.math.purdue.edu/academic/files/courses/2015spring/MA16010/16010E2Loc.pdf#page=7)
 - [G · official_purdue_buildings_wgs84_snapshot.json](../../../research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json)
-- [1 · e_NE.jpg](../../../audit/campus_photo_review/revisions/12/b012/e_NE.jpg)
-- [2 · e_SW.jpg](../../../audit/campus_photo_review/revisions/12/b012/e_SW.jpg)
-- [3 · in_ascending.jpg](../../../audit/campus_photo_review/revisions/12/b012/in_ascending.jpg)
-- [4 · in_doorway.jpg](../../../audit/campus_photo_review/revisions/12/b012/in_doorway.jpg)
-- [5 · in_front.jpg](../../../audit/campus_photo_review/revisions/12/b012/in_front.jpg)
-- [6 · in_i_atrium_gallery.jpg](../../../audit/campus_photo_review/revisions/12/b012/in_i_atrium_gallery.jpg)
-- [7 · in_lab.jpg](../../../audit/campus_photo_review/revisions/12/b012/in_lab.jpg)
-- [8 · in_landing.jpg](../../../audit/campus_photo_review/revisions/12/b012/in_landing.jpg)
-- [9 · in_lectern.jpg](../../../audit/campus_photo_review/revisions/12/b012/in_lectern.jpg)
-- [10 · in_passage.jpg](../../../audit/campus_photo_review/revisions/12/b012/in_passage.jpg)
-- [11 · in_rear.jpg](../../../audit/campus_photo_review/revisions/12/b012/in_rear.jpg)
-- [12 · in_studio.jpg](../../../audit/campus_photo_review/revisions/12/b012/in_studio.jpg)
-- [13 · in_tablet.jpg](../../../audit/campus_photo_review/revisions/12/b012/in_tablet.jpg)
-- [14 · in_well.jpg](../../../audit/campus_photo_review/revisions/12/b012/in_well.jpg)
-- [15 · m_M04.jpg](../../../audit/campus_photo_review/revisions/12/b012/m_M04.jpg)
-- [16 · section.jpg](../../../audit/campus_photo_review/revisions/12/b012/section.jpg)
 
-- A, B · Purdue ECN and Jainrajat11 via Wikimedia Commons, 2007 for B. See source_index.json.
-- C, D, E, F · Purdue Registrar, Emergency Preparedness, ECE and Mathematics. Accessed 2026-12-18. Only the visible Rice sign and upper wall were used from the partial E download.
-- G · Purdue GIS snapshot. Repository sources checked 2026-12-18.
+### Views
+
+- [1 · view-1.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/12/view-1.jpg)
+- [2 · view-2.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/12/view-2.jpg)
+- [3 · view-3.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/12/view-3.jpg)
+- [4 · view-4.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/12/view-4.jpg)
+- [5 · view-5.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/12/view-5.jpg)
+- [6 · view-6.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/12/view-6.jpg)
+- [7 · view-7.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/12/view-7.jpg)
+- [8 · view-8.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/12/view-8.jpg)
+- [9 · view-9.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/12/view-9.jpg)
+- [10 · view-10.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/12/view-10.jpg)
+- [11 · view-11.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/12/view-11.jpg)
+- [12 · view-12.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/12/view-12.jpg)
+- [13 · view-13.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/12/view-13.jpg)
+- [14 · view-14.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/12/view-14.jpg)
+- [15 · view-15.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/12/view-15.jpg)
+- [16 · section.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/12/section.jpg)
+- [K · 15.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/12/15.jpg)
+- [L · 16.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/12/16.jpg)
+- [M · comparison.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-005/12/comparison.jpg)
+
+- Purdue ECN and Jainrajat11 via Wikimedia Commons, 2007 for B. See source_index.json.
+- Purdue Registrar, Emergency Preparedness, ECE and Mathematics. Accessed 2026-12-18. Only the visible Rice sign and upper wall were used from the partial E download.
+- Purdue GIS snapshot. Repository sources checked 2026-12-18.

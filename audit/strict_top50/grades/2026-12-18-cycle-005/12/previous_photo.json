@@ -1,0 +1,41 @@
+{
+  "rank": 12,
+  "name": "Materials Science and Electrical Engineering",
+  "asset_sha256": "a51e1693b37293c881e8642f94d4f4412832a718cb1f0b953923cb5f6dc694c7",
+  "exterior": 9.1,
+  "interior": 9.0,
+  "status": "official",
+  "finding": "Stair 1S04 now connects the atrium to a 96-seat B012 matching the Registrar row and tablet layout. Basement routing is inferred and upper labs remain generic.",
+  "previous": "**[10.0/10 ext · 10.0/10 int (r05)](audit/materials_science_and_electrical_engineering_msee/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/materials_science_and_electrical_engineering_msee/)",
+  "views": [
+    "audit/campus_photo_review/revisions/12/b012/e_NE.jpg",
+    "audit/campus_photo_review/revisions/12/b012/e_SW.jpg",
+    "audit/campus_photo_review/revisions/12/b012/in_ascending.jpg",
+    "audit/campus_photo_review/revisions/12/b012/in_doorway.jpg",
+    "audit/campus_photo_review/revisions/12/b012/in_front.jpg",
+    "audit/campus_photo_review/revisions/12/b012/in_i_atrium_gallery.jpg",
+    "audit/campus_photo_review/revisions/12/b012/in_lab.jpg",
+    "audit/campus_photo_review/revisions/12/b012/in_landing.jpg",
+    "audit/campus_photo_review/revisions/12/b012/in_lectern.jpg",
+    "audit/campus_photo_review/revisions/12/b012/in_passage.jpg",
+    "audit/campus_photo_review/revisions/12/b012/in_rear.jpg",
+    "audit/campus_photo_review/revisions/12/b012/in_studio.jpg",
+    "audit/campus_photo_review/revisions/12/b012/in_tablet.jpg",
+    "audit/campus_photo_review/revisions/12/b012/in_well.jpg",
+    "audit/campus_photo_review/revisions/12/b012/m_M04.jpg",
+    "audit/campus_photo_review/revisions/12/b012/section.jpg"
+  ],
+  "references": [
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/ECN_MSEE_exterior.jpg",
+    "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/DD19_DiegoDelso_2012-10-15_1600.jpg",
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/engineering_mall_entrance_english106_2010.jpg",
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/MSEE_jainrajat11_2007.jpg",
+    "https://engineering.purdue.edu/~ips/photos/msee_rear.jpg",
+    "https://engineering.purdue.edu/ECE/AboutUs/History/images/309",
+    "https://www.purdue.edu/registrar/faculty-staff/scheduling/seating-charts/msee-b012/",
+    "https://engineering.purdue.edu/ECE/News/2019/msee-building-opens-two-new-spaces-for-students/rice.jpg",
+    "https://engineering.purdue.edu/ECE/News/2019/msee-building-opens-two-new-spaces-for-students/brown.jpg",
+    "https://www.math.purdue.edu/academic/files/courses/2015spring/MA16010/16010E2Loc.pdf#page=7"
+  ],
+  "report": "audit/campus_photo_review/revisions/12/b012/README.md"
+}

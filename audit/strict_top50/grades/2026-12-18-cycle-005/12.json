@@ -1,0 +1,551 @@
+{
+  "rank": 12,
+  "asset": "modular/buildings/materials_science_and_electrical_engineering_msee.blend",
+  "asset_sha256": "6d1f399c0019b2db73f060b55f3abd6e0aba9b9238b2d34aec20784ca4d381f1",
+  "identity": "MSEE · Materials and Electrical Engineering · 501 Northwestern Avenue · FID 646",
+  "identity_source": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+  "phase": "Round 5 · Rice Design Studio lighting",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin",
+  "status": "completed",
+  "exterior": 8.3,
+  "interior": 7.8,
+  "combined": 8.1,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.6,
+        "maximum": 3,
+        "basis": "Upper rows of small square openings and tall dark sidelights are present. The fanlight spokes contrast more strongly than in B.",
+        "sources": [
+          "A",
+          "B"
+        ],
+        "views": [
+          "2",
+          "15"
+        ]
+      },
+      "Entry and character": {
+        "score": 2.0,
+        "maximum": 2.5,
+        "basis": "The radial glazing and central doors are legible. The review ground meets the doors without the stepped approach visible in B.",
+        "sources": [
+          "A",
+          "B"
+        ],
+        "views": [
+          "2",
+          "15"
+        ]
+      },
+      "Massing and roof": {
+        "score": 1.8,
+        "maximum": 2,
+        "basis": "The long brick bar and low hipped roof agree. End details are less constrained.",
+        "sources": [
+          "A",
+          "B",
+          "G"
+        ],
+        "views": [
+          "1",
+          "2",
+          "16"
+        ]
+      },
+      "Materials and relief": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "Pale bands and warm brick read well. Door framing and the upper soffit appear flatter than in the sunlit front view.",
+        "sources": [
+          "A",
+          "B"
+        ],
+        "views": [
+          "2",
+          "15"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.7,
+        "maximum": 1,
+        "basis": "Both long faces are modeled. The two photographs establish the same approach, leaving the opposite side uncertain.",
+        "sources": [
+          "A",
+          "B"
+        ],
+        "views": [
+          "1",
+          "2",
+          "16"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.1,
+        "maximum": 3,
+        "basis": "Central stair and landing are credible. The blank lower passage and incomplete basement leave major route uncertainty.",
+        "sources": [
+          "C",
+          "D"
+        ],
+        "views": [
+          "3",
+          "8",
+          "10",
+          "14",
+          "16"
+        ]
+      },
+      "Distinctive rooms": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "The auditorium banks narrow at the ends and the studio has its named burgundy wall. Outer wing rooms remain generic.",
+        "sources": [
+          "C",
+          "D",
+          "E"
+        ],
+        "views": [
+          "5",
+          "6",
+          "11",
+          "12"
+        ]
+      },
+      "Equipment and furnishings": {
+        "score": 1.6,
+        "maximum": 2,
+        "basis": "Two blocks, central aisle and tablet variation follow the chart. The sparse bench equipment and simplified AV cabinet are estimates.",
+        "sources": [
+          "C",
+          "F"
+        ],
+        "views": [
+          "5",
+          "7",
+          "9",
+          "13"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "The satin lettering and warm pools on the plum wall are closer to E. The ends remain unevenly lit and the basement and lab lack distinct finishes.",
+        "sources": [
+          "E",
+          "F"
+        ],
+        "views": [
+          "9",
+          "10",
+          "12",
+          "K",
+          "L",
+          "M"
+        ]
+      },
+      "Walkthrough consistency": {
+        "score": 0.7,
+        "maximum": 1,
+        "basis": "The descent leads through vending to the teaching room. No plan verifies corridor turns or continuation beyond it.",
+        "sources": [
+          "C",
+          "D"
+        ],
+        "views": [
+          "3",
+          "4",
+          "8",
+          "10",
+          "14"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "A": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/ECN_MSEE_exterior.jpg",
+    "B": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/MSEE_jainrajat11_2007.jpg",
+    "C": "https://www.purdue.edu/registrar/wp-content/uploads/2026/07/MSEE-B012-seating-chart.png",
+    "D": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/20260410_101359.jpg",
+    "E": "https://engineering.purdue.edu/ECE/News/2019/msee-building-opens-two-new-spaces-for-students/rice.jpg",
+    "F": "https://www.math.purdue.edu/academic/files/courses/2015spring/MA16010/16010E2Loc.pdf#page=7",
+    "G": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json"
+  },
+  "publishers": {
+    "A, B": "Purdue ECN and Jainrajat11 via Wikimedia Commons, 2007 for B. See source_index.json.",
+    "C, D, E, F": "Purdue Registrar, Emergency Preparedness, ECE and Mathematics. Accessed 2026-12-18. Only the visible Rice sign and upper wall were used from the partial E download.",
+    "G": "Purdue GIS snapshot. Repository sources checked 2026-12-18."
+  },
+  "views": {
+    "1": "audit/strict_top50/grades/2026-12-18-cycle-005/12/view-1.jpg",
+    "2": "audit/strict_top50/grades/2026-12-18-cycle-005/12/view-2.jpg",
+    "3": "audit/strict_top50/grades/2026-12-18-cycle-005/12/view-3.jpg",
+    "4": "audit/strict_top50/grades/2026-12-18-cycle-005/12/view-4.jpg",
+    "5": "audit/strict_top50/grades/2026-12-18-cycle-005/12/view-5.jpg",
+    "6": "audit/strict_top50/grades/2026-12-18-cycle-005/12/view-6.jpg",
+    "7": "audit/strict_top50/grades/2026-12-18-cycle-005/12/view-7.jpg",
+    "8": "audit/strict_top50/grades/2026-12-18-cycle-005/12/view-8.jpg",
+    "9": "audit/strict_top50/grades/2026-12-18-cycle-005/12/view-9.jpg",
+    "10": "audit/strict_top50/grades/2026-12-18-cycle-005/12/view-10.jpg",
+    "11": "audit/strict_top50/grades/2026-12-18-cycle-005/12/view-11.jpg",
+    "12": "audit/strict_top50/grades/2026-12-18-cycle-005/12/view-12.jpg",
+    "13": "audit/strict_top50/grades/2026-12-18-cycle-005/12/view-13.jpg",
+    "14": "audit/strict_top50/grades/2026-12-18-cycle-005/12/view-14.jpg",
+    "15": "audit/strict_top50/grades/2026-12-18-cycle-005/12/view-15.jpg",
+    "16": "audit/strict_top50/grades/2026-12-18-cycle-005/12/section.jpg",
+    "K": "audit/strict_top50/grades/2026-12-18-cycle-005/12/15.jpg",
+    "L": "audit/strict_top50/grades/2026-12-18-cycle-005/12/16.jpg",
+    "M": "audit/strict_top50/grades/2026-12-18-cycle-005/12/comparison.jpg"
+  },
+  "limitations": [
+    "The portal dominates both exterior references. Rear service openings and rooftop equipment lack direct support.",
+    "The reconstructed basement covers a route to B012. Tunnel connections and the rest of the level remain unresolved. The seating chart cannot establish upholstery.",
+    "The fixture output, beam angle and satin finish are estimates from the visible upper portion of E."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "A",
+        "B"
+      ],
+      "views": [
+        "2",
+        "15"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Inspect the portal with the review ground hidden. Compare threshold height and stair width with B before adding geometry or altering grade."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "C",
+        "D"
+      ],
+      "views": [
+        "3",
+        "8",
+        "10",
+        "14",
+        "16"
+      ],
+      "severity": "major",
+      "confidence": "high",
+      "observation_and_action": "Preserve the plan-supported stair. Obtain the basement plan to resolve missing routes and distinguish real turns from the reconstructed passage."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "E",
+        "F"
+      ],
+      "views": [
+        "9",
+        "10",
+        "12",
+        "K",
+        "L",
+        "M"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Compare the outer letters and charcoal wall exposure against E. Verify the basement and lab finishes with room photographs."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "C",
+        "F"
+      ],
+      "views": [
+        "5",
+        "7",
+        "9",
+        "13"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Preserve the Registrar seating layout. Verify the lectern controls and teaching lab bench equipment separately before adding generic props."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/materials_science_and_electrical_engineering_msee.blend",
+    "sha256": "6d1f399c0019b2db73f060b55f3abd6e0aba9b9238b2d34aec20784ca4d381f1",
+    "version": "5.3.1",
+    "meshes": 784,
+    "faces": 118796,
+    "invalid": [],
+    "bounds": [
+      [
+        -38.27,
+        -41.2468,
+        -6.39
+      ],
+      [
+        38.2709,
+        41.2484,
+        19.68
+      ]
+    ],
+    "external": [],
+    "libraries": [],
+    "collection": "Asset_materials_science_and_electrical_engineering_msee",
+    "views": [
+      [
+        "in in_landing.jpg",
+        [
+          3.4261763095855713,
+          3.7105038166046143,
+          -3.369999885559082
+        ],
+        [
+          3.435100555419922,
+          6.293801307678223,
+          -3.880000114440918
+        ],
+        23
+      ],
+      [
+        "in in_well.jpg",
+        [
+          -3.927424192428589,
+          -3.55212140083313,
+          1.5399999618530273
+        ],
+        [
+          0.9258760213851929,
+          0.6063491106033325,
+          -2.5
+        ],
+        21
+      ],
+      [
+        "in in_ascending.jpg",
+        [
+          4.367854595184326,
+          3.4103190898895264,
+          -3.2699999809265137
+        ],
+        [
+          0.19351334869861603,
+          0.15956372022628784,
+          -1.2100000381469727
+        ],
+        21
+      ],
+      [
+        "in in_passage.jpg",
+        [
+          2.8972456455230713,
+          5.8774871826171875,
+          -3.2200000286102295
+        ],
+        [
+          -13.18616008758545,
+          25.403993606567383,
+          -3.259999990463257
+        ],
+        29
+      ],
+      [
+        "in in_doorway.jpg",
+        [
+          -17.922964096069336,
+          22.130918502807617,
+          -3.200000047683716
+        ],
+        [
+          -22.434972763061523,
+          17.696430206298828,
+          -3.7200000286102295
+        ],
+        21
+      ],
+      [
+        "in in_rear.jpg",
+        [
+          -23.328197479248047,
+          17.98467254638672,
+          -3.2799999713897705
+        ],
+        [
+          -14.844759941101074,
+          7.6008124351501465,
+          -4.5
+        ],
+        23
+      ],
+      [
+        "in in_front.jpg",
+        [
+          -14.893919944763184,
+          7.676895618438721,
+          -4.480000019073486
+        ],
+        [
+          -21.253700256347656,
+          15.599772453308105,
+          -4.360000133514404
+        ],
+        21
+      ],
+      [
+        "in in_tablet.jpg",
+        [
+          -18.736738204956055,
+          12.245363235473633,
+          -4.199999809265137
+        ],
+        [
+          -17.368896484375,
+          12.878057479858398,
+          -5.019999980926514
+        ],
+        27
+      ],
+      [
+        "in in_lectern.jpg",
+        [
+          -17.237287521362305,
+          9.141736030578613,
+          -4.599999904632568
+        ],
+        [
+          -17.36703109741211,
+          7.0545549392700195,
+          -4.960000038146973
+        ],
+        26
+      ],
+      [
+        "e_SW.jpg",
+        [
+          -90.62600708007812,
+          -74.50865936279297,
+          9.600000381469727
+        ],
+        [
+          -13.388672828674316,
+          -11.007173538208008,
+          9.600000381469727
+        ],
+        50
+      ],
+      [
+        "e_NE.jpg",
+        [
+          90.6268539428711,
+          74.51028442382812,
+          9.600000381469727
+        ],
+        [
+          13.389512062072754,
+          11.008792877197266,
+          9.600000381469727
+        ],
+        50
+      ],
+      [
+        "m_M04.jpg",
+        [
+          -30.38088607788086,
+          -24.977500915527344,
+          1.600000023841858
+        ],
+        [
+          -13.388672828674316,
+          -11.007173538208008,
+          5.0
+        ],
+        26
+      ],
+      [
+        "in in_studio.jpg",
+        [
+          6.427856922149658,
+          -28.7589054107666,
+          1.649999976158142
+        ],
+        [
+          12.508049964904785,
+          -17.54663848876953,
+          1.649999976158142
+        ],
+        20
+      ],
+      [
+        "in in_i_atrium_gallery.jpg",
+        [
+          -4.662562370300293,
+          4.45158576965332,
+          7.909999847412109
+        ],
+        [
+          -6.107839107513428,
+          -11.49342155456543,
+          4.0
+        ],
+        20
+      ],
+      [
+        "in in_lab.jpg",
+        [
+          9.376119613647461,
+          -16.238231658935547,
+          7.909999847412109
+        ],
+        [
+          1.652385950088501,
+          -22.588380813598633,
+          7.650000095367432
+        ],
+        21
+      ],
+      [
+        "in in_studio.jpg",
+        [
+          6.427856922149658,
+          -28.7589054107666,
+          1.649999976158142
+        ],
+        [
+          12.508049964904785,
+          -17.54663848876953,
+          1.649999976158142
+        ],
+        20
+      ],
+      [
+        "in Rice wall",
+        [
+          8.0,
+          -22.23,
+          1.7
+        ],
+        [
+          12.97,
+          -18.15,
+          2.94
+        ],
+        26
+      ]
+    ],
+    "stable": true,
+    "lighting": "Review world RGB 0.70 0.76 0.84, sun 2.6 at Euler XYZ (0.83,-0.35,-0.15), 37 W camera fill for interior views only. Cycles 8 samples, denoised."
+  },
+  "portability": "Blender 5.3.1 reopened the library with unchanged bounds and collection. Mesh copies validated and no external paths or linked libraries were found.",
+  "section_reading": "The cut at 1.86 m shows rooms flanking the central opening. The posted plan marks a descent between the paired columns. It does not constrain the full basement.",
+  "previous_sha256": "a51e1693b37293c881e8642f94d4f4412832a718cb1f0b953923cb5f6dc694c7"
+}

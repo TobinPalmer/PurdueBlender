@@ -1,6 +1,6 @@
 # Tobin · Sequential improvement rounds
 
-The target is a verified strict 10.0/10 for every assigned building. Each round visits each remaining building once in rank order. The [grading assignments](../assignments.json) give Tobin 23 reviews. Ten also list Tobin as model owner in the [project roster](../../../README.md). The other thirteen remain with Rossen for model changes.
+The [strict assignments](../assignments.json) govern grading and model edits for all 23 Tobin buildings. The target is a verified strict 10.0/10 for each. General roster ownership is unchanged. Rounds 1–4 covered the ten buildings shared by both lists.
 
 ## Round 1 · 2026-12-18
 
@@ -66,7 +66,9 @@ All ten models reopened in Blender. Each comparison uses matching cameras and li
 
 ## Round 5 · 2026-12-18
 
-| Rank | Building and review | Round 4 | Exterior | Interior | Combined | Comparison | Next check |
+The assignment clarification came after ranks 3, 5, 7, 9, 39 and 41. They keep their completed turns. The remaining ranks follow in ascending order. Ranks 12–36 start from their strict baselines. Starting in round 6, each pass follows ascending rank across the complete assignment list, skipping only verified 10.0 buildings.
+
+| Rank | Building and review | Previous | Exterior | Interior | Combined | Comparison | Next check |
 |---:|---|---:|---:|---:|---:|---|---|
 | 3 | [Bell Tower](../reviews/rank-03-bell-tower.md) | 8.3 | 8.8 | 7.8 | [8.3](../grades/2026-12-18-cycle-005/03.json) | [Images](../grades/2026-12-18-cycle-005/03/comparison.jpg) | Hub casting, numeral contrast, crown taper and service stair evidence |
 | 5 | [University Hall](../reviews/rank-05-university-hall.md) | 8.7 | 8.9 | 8.6 | [8.8](../grades/2026-12-18-cycle-005/05.json) | [Images](../grades/2026-12-18-cycle-005/05/comparison.jpg) | Individual writing surfaces, caster frames, lounge mix and gallery lighting |
@@ -74,5 +76,6 @@ All ten models reopened in Blender. Each comparison uses matching cameras and li
 | 9 | [Stanley Coulter Hall](../reviews/rank-09-stanley-coulter-hall.md) | 8.3 | 9.1 | 7.5 | [8.3](../grades/2026-12-18-cycle-005/09.json) | [Images](../grades/2026-12-18-cycle-005/09/comparison.jpg) | Carving evidence, foundation color, jamb returns and room-specific interiors |
 | 39 | [University Lutheran Church](../reviews/rank-39-university-lutheran-church.md) | 8.5 | 8.6 | 8.5 | [8.6](../grades/2026-12-18-cycle-005/39.json) | [Images](../grades/2026-12-18-cycle-005/39/comparison.jpg) | Pressed-tin seams, floral relief, pendant spacing and sanctuary chair evidence |
 | 41 | [Marriott Hall](../reviews/rank-41-marriott-hall.md) | 8.8 | 8.9 | 8.8 | [8.9](../grades/2026-12-18-cycle-005/41.json) | [Images](../grades/2026-12-18-cycle-005/41/comparison.jpg) | Letter spacing and sheen, canopy edge, upper glazing, auditorium desks and camera leads |
+| 12 | [Materials Science and Electrical Engineering](../reviews/rank-12-materials-science-and-electrical-engineering.md) | 8.0 | 8.3 | 7.8 | [8.1](../grades/2026-12-18-cycle-005/12.json) | [Images](../grades/2026-12-18-cycle-005/12/comparison.jpg) | Rice studio lettering exposure, basement route, Registrar seating and lectern evidence |
 
-Student Health Center (PUSH) is next in round 5. All ten buildings remain below target.
+7 of 23 complete in round 5. Next in order are 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 43, 45, 47, 49.
