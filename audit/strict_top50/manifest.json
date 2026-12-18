@@ -575,12 +575,12 @@
       "name": "Stanley Coulter Hall",
       "owner": "Tobin",
       "asset": "modular/buildings/stanley_coulter_hall.blend",
-      "official_cell": "[8.9/10 ext · 7.5/10 int](audit/strict_top50/reviews/rank-09-stanley-coulter-hall.md) · official",
-      "strict_cell": "[8.2/10](audit/strict_top50/reviews/rank-09-stanley-coulter-hall.md)",
+      "official_cell": "[9.0/10 ext · 7.5/10 int](audit/strict_top50/reviews/rank-09-stanley-coulter-hall.md) · official",
+      "strict_cell": "[8.3/10](audit/strict_top50/reviews/rank-09-stanley-coulter-hall.md)",
       "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "5be3f0cc2b3706f06633d30ab7b67a270553b405b78d9ffb3e6993bc737c22ee",
+      "asset_sha256": "8824786aaa090f72410d896d915877868f3e05ded8bcdb95b8e5be941e85dce6",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/9/ad6c53efe074/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/9/ad6c53efe074/README.md",
@@ -599,9 +599,9 @@
         ]
       },
       "status": "completed",
-      "strict_exterior": 8.9,
+      "strict_exterior": 9.0,
       "strict_interior": 7.5,
-      "strict_combined": 8.2,
+      "strict_combined": 8.3,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -617,7 +617,7 @@
       "grader": "Tobin",
       "grade_basis": "independent_strict_review",
       "review_packet": "audit/strict_top50/reviews/rank-09-stanley-coulter-hall.md",
-      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-002/09.json"
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-003/09.json"
     },
     {
       "rank": 10,
