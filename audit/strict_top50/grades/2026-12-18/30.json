@@ -1,0 +1,264 @@
+{
+  "rank": 30,
+  "asset": "modular/buildings/math_sciences.blend",
+  "asset_sha256": "8e162052be4e88b155f4cf32d7f042b3f8b70c635be08fcfeaddc91643951ac5",
+  "identity": "MATH · Mathematical Sciences Building · 150 N University Street · FID 227",
+  "identity_source": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+  "phase": "Tower with third-floor library and attached lecture hall. Sources include the 2025 library reopening and 2026 computing corridor.",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin",
+  "status": "completed",
+  "exterior": 8.7,
+  "interior": 7.7,
+  "combined": 8.2,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.7,
+        "maximum": 3,
+        "basis": "Five tall paired window strips and single edge openings agree. The pale vertical frames stand out more than in the photograph.",
+        "sources": [
+          "A"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      },
+      "Entry and character": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "The base has an open colonnade, but the entrance behind it has little discernible doorway or soffit detail at the reviewed angle.",
+        "sources": [
+          "A"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      },
+      "Massing and roof": {
+        "score": 1.9,
+        "maximum": 2,
+        "basis": "The rectangular tower and central roof plant track the overhead image. Individual equipment heights are estimates.",
+        "sources": [
+          "A",
+          "C",
+          "G"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      },
+      "Materials and relief": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "The pale crown and warm piers are distinct. The tower appears much lighter than the red masonry under sunlight in A.",
+        "sources": [
+          "A"
+        ],
+        "views": [
+          "1"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "Four elevations show consistent strips and end walls. The west face and podium are weakly covered by photography.",
+        "sources": [
+          "A",
+          "C"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.1,
+        "maximum": 3,
+        "basis": "The lecture volume is distinct from the tower and the library is equipped. The open ground grid does not resolve the two computing areas and utility partitions shown in I.",
+        "sources": [
+          "H",
+          "I"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      },
+      "Distinctive rooms": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "The library has aisles and shielded carrels. The lecture hall narrows as the chart indicates. The glass computing showcase is unverified.",
+        "sources": [
+          "D",
+          "E",
+          "F"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      },
+      "Equipment and furnishings": {
+        "score": 1.6,
+        "maximum": 2,
+        "basis": "The carrels and bookshelves are legible. The chairs have simpler backs than the wood slats in D. Exact tablet handedness is unresolved.",
+        "sources": [
+          "D",
+          "F"
+        ],
+        "views": [
+          "1"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "Light wood and ceiling panels suit the reopened library. The continuous ground-level glass and exposed services in E lack a corresponding close view.",
+        "sources": [
+          "D",
+          "E"
+        ],
+        "views": [
+          "1"
+        ]
+      },
+      "Walkthrough consistency": {
+        "score": 0.7,
+        "maximum": 1,
+        "basis": "Typical upper halls appear nearly interchangeable. There is no continuous visual route linking the service floor to the library.",
+        "sources": [
+          "D",
+          "E",
+          "H",
+          "I"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "A": "audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg",
+    "C": "audit/math_sciences/second_pass/sources/indiana_gio_2023_ortho_6in.jpg",
+    "D": "audit/math_sciences/second_pass/sources/int_f03_library_reopening_2025.jpg",
+    "E": "audit/math_sciences/second_pass/sources/int_ground_dc_showcase_corridor_2026.jpg",
+    "F": "audit/math_sciences/second_pass/sources/int_math_175_registrar_seating_chart.jpg",
+    "H": "audit/math_sciences/second_pass/sources/bot_2022_exhibit_b_f3_plan.jpg",
+    "I": "audit/math_sciences/second_pass/sources/rcac_6807_ground_plan_2024.jpg",
+    "G": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json"
+  },
+  "publishers": {
+    "A, C": "Purdue Events east elevation and Indiana 2023 orthophoto.",
+    "D, E, F": "Purdue library reopening, computing center showcase and Registrar seating chart for MATH 175.",
+    "H, I": "Purdue trustees 2022 Exhibit B and RCAC 2024 ground plan. See Math Sciences second_pass/reference_index.json.",
+    "G": "Purdue GIS snapshot. Repository sources checked 2026-12-18."
+  },
+  "views": {
+    "1": "audit/grade9/30.jpg",
+    "2": "audit/strict_top50/tobin/2026-12-18/30/section.jpg"
+  },
+  "limitations": [
+    "The east photo cannot establish west service details. Roof equipment is judged from overhead.",
+    "The computing corridor lacks a matched close render. The seating diagram does not establish upholstery, finishes or AV hardware."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "A"
+      ],
+      "views": [
+        "1",
+        "2"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Obtain a lower oblique of the recessed entrance and verify the door spacing beneath the colonnade before adjusting it."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "H",
+        "I"
+      ],
+      "views": [
+        "1",
+        "2"
+      ],
+      "severity": "major",
+      "confidence": "medium",
+      "observation_and_action": "Compare the ground cut with I at matching scale. Check whether the computing floor partitions are present above the section before adding verified walls."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "D",
+        "F"
+      ],
+      "views": [
+        "1"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "Match the open wood chair backs and curved carrel sides in D. Retain the existing aisle clearance."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "D",
+        "E"
+      ],
+      "views": [
+        "1"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Capture the computing showcase from E and verify glass mullions and exposed services before changing finishes."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/math_sciences.blend",
+    "sha256": "8e162052be4e88b155f4cf32d7f042b3f8b70c635be08fcfeaddc91643951ac5",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 956,
+    "bounds": [
+      [
+        -18.815,
+        -33.961,
+        -1.55
+      ],
+      [
+        18.58,
+        33.95,
+        40.5
+      ]
+    ],
+    "libraries": [],
+    "external": [],
+    "collections": [
+      "Asset_math_sciences",
+      "Reference_Incompatible_Geometry_math_sciences"
+    ],
+    "rank": 30,
+    "lfs_match": true
+  },
+  "portability": "No linked libraries or external paths. Blender and LFS digests agree. The perspective and section records match the saved file.",
+  "section_reading": "The fresh 1.86 m cut shows a large open column grid and the tapered lecture hall. The central partitions and equipment zones in I are not resolved at the cut plane. The third-floor study area is assessed from perspective views."
+}

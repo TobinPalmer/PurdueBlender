@@ -1,70 +1,64 @@
-# Strict review packet · Rank 24 · Psychological Sciences Building
+# Psychological Sciences Building · Strict review · Rank 24
 
-**Status:** `queued`
-**Grader:** Tobin
-**Asset:** [`modular/buildings/psychological_sciences.blend`](../../../modular/buildings/psychological_sciences.blend)
-**SHA-256 at inventory:** `80133cad37385544a6176559ed2f0cc6c95fa390e05fc55fde2a3431bb6c20fc`
-**Existing official baseline:** [9.1/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/24/exterior9/README.md) · official
-**Existing report:** `audit/campus_photo_review/revisions/24/exterior9/README.md`
-**Strict result:** Pending independent review
-**Grade basis:** `pending_independent_review`
+8.8 ext · 7.1 int · **8.0** combined
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
+Codex · Tobin · 2026-12-18 · [Score record](../grades/2026-12-18/24.json) · [Blender inspection](../tobin/2026-12-18/inspection.json)
 
-## Evidence inventory
+PSYC · Psychological Sciences Building · 703 3rd Street · FID 239
+Concrete-panel teaching and clinic building, with corridor evidence through 2026.
 
-- Public URLs indexed: **4**
-- Local evidence files indexed: **2**
+[Saved model](../../../modular/buildings/psychological_sciences.blend) · SHA-256 `80133cad37385544a6176559ed2f0cc6c95fa390e05fc55fde2a3431bb6c20fc`
 
-### Public sources to verify and expand
+No linked libraries or external paths. Blender and LFS digests agree. The perspective and section records match the saved file.
+At 1.86 m the cut shows large rectangular rooms and broad empty circulation areas. The narrower connection leads to a smaller block. This cut alone does not document the upper clinic floors.
 
-- https://care.purdue.edu/document
-- https://education.purdue.edu/re
-- https://hh
-- https://web.ic
+## Findings for the next pass
 
-## Required actions
+- **Exterior** · minor severity · medium confidence · A,E → 1 · Compare the three-line vinyl text size and gold mark against E from the same distance. Check glass reflections before brightening the lettering.
+- **Interior** · major severity · low confidence · H,I,J → 1,2 · Seek floor-specific circulation evidence before subdividing the large clinic rooms. Do not assume the identical upper hall views prove identical plans.
+- **Interior** · moderate severity · medium confidence · H,I,J → 1 · Inspect the cabinet from an approaching pedestrian angle. Match the projecting AED blade, red indicator and dark edge line shown in J.
 
-1. Confirm the Purdue identity, address, construction phase, and GIS footprint against a current public source.
-2. Add dated public photographs for every accessible elevation, corners, entrances, roof, and service side. Mark unavailable views explicitly.
-3. Add official plans, room schedules, or public interior photographs for each floor, stair, bathroom/service zone, and signature room. Do not infer hidden rooms from exterior imagery.
-4. Reopen the exact saved `.blend` with scripts disabled. Record bounds, dependencies, collection name, and a fresh SHA-256.
-5. Render matched exterior obliques and interior walkthrough views. For every mismatch record source URL, model view, severity, confidence, and a corrective modeling task.
-6. Apply only evidence-supported corrections, save the asset, refresh the hash, and repeat the gates before entering scores.
+## Exterior
 
-## Exterior score sheet
+| Criterion | Points | Sources → views | Assessment |
+|---|---:|---|---|
+| Openings and glazing | 2.7/3 | A,C → 1,2 | The alternating narrow windows and recessed blank panels match the east wall. The photographed glass varies more between rows. |
+| Entry and character | 2.2/2.5 | A,E → 1 | The set-back dark door and lettering are legible. The model lettering is faint relative to the white lettering and gold mark in E. |
+| Massing and roof | 1.8/2 | B,D,F → 1,2 | The low extension and raised mechanical block match the aerial. Roof fittings remain approximate. |
+| Materials and relief | 1.3/1.5 | B,C → 1 | The aggregate and sloped sills are convincing. The brick return reads muted against the warmer west photograph. |
+| Elevation consistency | 0.8/1 | A,B,C,F → 1,2 | North and east are strongest. South courtyard detail relies on a distant older photograph. |
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Openings, rhythm, frames, glazing | 3.0 | — | — |
-| Entrances and defining architecture | 2.5 | — | — |
-| Proportions, wings, setbacks, roof | 2.0 | — | — |
-| Materials, trim, depth | 1.5 | — | — |
-| Consistency across elevations/obliques | 1.0 | — | — |
-| **Exterior total** | **10.0** | **—** | **Do not round until all five awards are justified.** |
+## Interior
 
-## Interior score sheet
+| Criterion | Points | Sources → views | Assessment |
+|---|---:|---|---|
+| Layout and circulation | 2.1/3 | H,I,J → 1,2 | Long corridors with lateral doors are plausible. The large rooms in the cut and repeated upper corridors provide weak support for clinic adjacency. |
+| Distinctive rooms | 1.8/2.5 | H,I → 1 | The reception window and waiting zones identify clinic use. Treatment and observation layouts remain estimates. |
+| Equipment and furnishings | 1.4/2 | H,I,J → 1 | The wall cabinet is visible, but the projecting AED marker in J is hard to distinguish. The repeated teal chairs and desk equipment are inferred. |
+| Finishes and lighting | 1.1/1.5 | H,J → 1 | Light walls and recessed ceiling lights match the hall. The dark room carpets and repeated lamp and desk finishes have weaker evidence. |
+| Walkthrough consistency | 0.7/1 | H,I,J → 1 | Long white passages repeat on several floors. Vertical connections and transitions beyond the waiting area are uncertain. |
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Spatial layout, levels, circulation | 3.0 | — | — |
-| Distinctive rooms, purpose, features | 2.5 | — | — |
-| Furniture, equipment, fixtures | 2.0 | — | — |
-| Materials, finishes, lighting | 1.5 | — | — |
-| Consistency through walkthrough/floors | 1.0 | — | — |
-| **Interior total** | **10.0** | **—** | **A missing or unjudgeable area remains incomplete.** |
+## Limits
 
-## Gates
+The corridor photographs establish isolated doors and fixtures. Treatment rooms and observation areas have little direct coverage.
+No current stair photograph or full clinic plan was available in this evidence set.
 
-- [ ] Identity
-- [ ] Coverage of exterior and interior
-- [ ] Evidence quality for every awarded criterion
-- [ ] Exact-file reopen and stable hash
-- [ ] Discrepancy log with corrective decisions
-- [ ] Portable repository-relative links
+## Evidence and model views
 
-## Correction log
+- [A · CAPS-FRONT-2013_north_entrance_through_glass.jpg](../../../audit/psychological_sciences/second_pass/sources/CAPS-FRONT-2013_north_entrance_through_glass.jpg)
+- [B · CAPS-NW-2024_west_wing_leafoff.jpg](../../../audit/psychological_sciences/second_pass/sources/CAPS-NW-2024_west_wing_leafoff.jpg)
+- [C · EVENTS-PSYC-2022_east_face_750px.jpg](../../../audit/psychological_sciences/second_pass/sources/EVENTS-PSYC-2022_east_face_750px.jpg)
+- [D · IND-ORT-2023_psyc_crop.jpg](../../../audit/psychological_sciences/second_pass/sources/IND-ORT-2023_psyc_crop.jpg)
+- [E · PSYC-V1_door_lettering_2014_1600.jpg](../../../audit/psychological_sciences/second_pass/sources/PSYC-V1_door_lettering_2014_1600.jpg)
+- [F · EARCH-2617_psyc_south_courtyard_crop_x3.jpg](../../../audit/psychological_sciences/second_pass/sources/EARCH-2617_psyc_south_courtyard_crop_x3.jpg)
+- [H · CLINIC-70TH-2018_psyc_1f_corridor_doors.jpg](../../../audit/psychological_sciences/second_pass/sources/CLINIC-70TH-2018_psyc_1f_corridor_doors.jpg)
+- [I · DEBRIS-2003_psyc_1120_sign_and_corridor.jpg](../../../audit/psychological_sciences/second_pass/sources/DEBRIS-2003_psyc_1120_sign_and_corridor.jpg)
+- [J · OEP-2026_psyc_2f_corridor_aed_1600.jpg](../../../audit/psychological_sciences/second_pass/sources/OEP-2026_psyc_2f_corridor_aed_1600.jpg)
+- [G · official_purdue_buildings_wgs84_snapshot.json](../../../research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json)
+- [1 · views.jpg](../../../audit/campus_photo_review/revisions/24/exterior9/views.jpg)
+- [2 · section.jpg](../../../audit/campus_photo_review/revisions/24/exterior9/section.jpg)
 
-| Source / model view | Observed difference | Severity | Action | Result |
-|---|---|---|---|---|
-| — | Begin with the required actions above. | — | — | Open |
+- A, B, C, E · Purdue CAPS, Purdue Events and 2014 entry lettering photograph. Source IDs CAPS-FRONT, CAPS-NW, EVENTS-PSYC and PSYC-V1.
+- D, F · Indiana 2023 orthophoto and Purdue Archives 2007 aerial.
+- H, I, J · Purdue clinic anniversary photograph, Debris 2003 and 2026 Purdue emergency preparedness corridor photograph. See PSYC second_pass/reference_index.json.
+- G · Purdue GIS snapshot. Repository sources checked 2026-12-18.

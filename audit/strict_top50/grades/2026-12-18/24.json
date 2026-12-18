@@ -1,0 +1,256 @@
+{
+  "rank": 24,
+  "asset": "modular/buildings/psychological_sciences.blend",
+  "asset_sha256": "80133cad37385544a6176559ed2f0cc6c95fa390e05fc55fde2a3431bb6c20fc",
+  "identity": "PSYC · Psychological Sciences Building · 703 3rd Street · FID 239",
+  "identity_source": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+  "phase": "Concrete-panel teaching and clinic building, with corridor evidence through 2026.",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin",
+  "status": "completed",
+  "exterior": 8.8,
+  "interior": 7.1,
+  "combined": 8.0,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.7,
+        "maximum": 3,
+        "basis": "The alternating narrow windows and recessed blank panels match the east wall. The photographed glass varies more between rows.",
+        "sources": [
+          "A",
+          "C"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      },
+      "Entry and character": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "The set-back dark door and lettering are legible. The model lettering is faint relative to the white lettering and gold mark in E.",
+        "sources": [
+          "A",
+          "E"
+        ],
+        "views": [
+          "1"
+        ]
+      },
+      "Massing and roof": {
+        "score": 1.8,
+        "maximum": 2,
+        "basis": "The low extension and raised mechanical block match the aerial. Roof fittings remain approximate.",
+        "sources": [
+          "B",
+          "D",
+          "F"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      },
+      "Materials and relief": {
+        "score": 1.3,
+        "maximum": 1.5,
+        "basis": "The aggregate and sloped sills are convincing. The brick return reads muted against the warmer west photograph.",
+        "sources": [
+          "B",
+          "C"
+        ],
+        "views": [
+          "1"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "North and east are strongest. South courtyard detail relies on a distant older photograph.",
+        "sources": [
+          "A",
+          "B",
+          "C",
+          "F"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.1,
+        "maximum": 3,
+        "basis": "Long corridors with lateral doors are plausible. The large rooms in the cut and repeated upper corridors provide weak support for clinic adjacency.",
+        "sources": [
+          "H",
+          "I",
+          "J"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      },
+      "Distinctive rooms": {
+        "score": 1.8,
+        "maximum": 2.5,
+        "basis": "The reception window and waiting zones identify clinic use. Treatment and observation layouts remain estimates.",
+        "sources": [
+          "H",
+          "I"
+        ],
+        "views": [
+          "1"
+        ]
+      },
+      "Equipment and furnishings": {
+        "score": 1.4,
+        "maximum": 2,
+        "basis": "The wall cabinet is visible, but the projecting AED marker in J is hard to distinguish. The repeated teal chairs and desk equipment are inferred.",
+        "sources": [
+          "H",
+          "I",
+          "J"
+        ],
+        "views": [
+          "1"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "Light walls and recessed ceiling lights match the hall. The dark room carpets and repeated lamp and desk finishes have weaker evidence.",
+        "sources": [
+          "H",
+          "J"
+        ],
+        "views": [
+          "1"
+        ]
+      },
+      "Walkthrough consistency": {
+        "score": 0.7,
+        "maximum": 1,
+        "basis": "Long white passages repeat on several floors. Vertical connections and transitions beyond the waiting area are uncertain.",
+        "sources": [
+          "H",
+          "I",
+          "J"
+        ],
+        "views": [
+          "1"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "A": "audit/psychological_sciences/second_pass/sources/CAPS-FRONT-2013_north_entrance_through_glass.jpg",
+    "B": "audit/psychological_sciences/second_pass/sources/CAPS-NW-2024_west_wing_leafoff.jpg",
+    "C": "audit/psychological_sciences/second_pass/sources/EVENTS-PSYC-2022_east_face_750px.jpg",
+    "D": "audit/psychological_sciences/second_pass/sources/IND-ORT-2023_psyc_crop.jpg",
+    "E": "audit/psychological_sciences/second_pass/sources/PSYC-V1_door_lettering_2014_1600.jpg",
+    "F": "audit/psychological_sciences/second_pass/sources/EARCH-2617_psyc_south_courtyard_crop_x3.jpg",
+    "H": "audit/psychological_sciences/second_pass/sources/CLINIC-70TH-2018_psyc_1f_corridor_doors.jpg",
+    "I": "audit/psychological_sciences/second_pass/sources/DEBRIS-2003_psyc_1120_sign_and_corridor.jpg",
+    "J": "audit/psychological_sciences/second_pass/sources/OEP-2026_psyc_2f_corridor_aed_1600.jpg",
+    "G": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json"
+  },
+  "publishers": {
+    "A, B, C, E": "Purdue CAPS, Purdue Events and 2014 entry lettering photograph. Source IDs CAPS-FRONT, CAPS-NW, EVENTS-PSYC and PSYC-V1.",
+    "D, F": "Indiana 2023 orthophoto and Purdue Archives 2007 aerial.",
+    "H, I, J": "Purdue clinic anniversary photograph, Debris 2003 and 2026 Purdue emergency preparedness corridor photograph. See PSYC second_pass/reference_index.json.",
+    "G": "Purdue GIS snapshot. Repository sources checked 2026-12-18."
+  },
+  "views": {
+    "1": "audit/campus_photo_review/revisions/24/exterior9/views.jpg",
+    "2": "audit/campus_photo_review/revisions/24/exterior9/section.jpg"
+  },
+  "limitations": [
+    "The corridor photographs establish isolated doors and fixtures. Treatment rooms and observation areas have little direct coverage.",
+    "No current stair photograph or full clinic plan was available in this evidence set."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "A",
+        "E"
+      ],
+      "views": [
+        "1"
+      ],
+      "severity": "minor",
+      "confidence": "medium",
+      "observation_and_action": "Compare the three-line vinyl text size and gold mark against E from the same distance. Check glass reflections before brightening the lettering."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "H",
+        "I",
+        "J"
+      ],
+      "views": [
+        "1",
+        "2"
+      ],
+      "severity": "major",
+      "confidence": "low",
+      "observation_and_action": "Seek floor-specific circulation evidence before subdividing the large clinic rooms. Do not assume the identical upper hall views prove identical plans."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "H",
+        "I",
+        "J"
+      ],
+      "views": [
+        "1"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Inspect the cabinet from an approaching pedestrian angle. Match the projecting AED blade, red indicator and dark edge line shown in J."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/psychological_sciences.blend",
+    "sha256": "80133cad37385544a6176559ed2f0cc6c95fa390e05fc55fde2a3431bb6c20fc",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 417,
+    "bounds": [
+      [
+        -38.9181,
+        -24.3966,
+        0.0
+      ],
+      [
+        38.9081,
+        24.8409,
+        20.31
+      ]
+    ],
+    "libraries": [],
+    "external": [],
+    "collections": [
+      "Asset_psychological_sciences"
+    ],
+    "rank": 24,
+    "lfs_match": true
+  },
+  "portability": "No linked libraries or external paths. Blender and LFS digests agree. The perspective and section records match the saved file.",
+  "section_reading": "At 1.86 m the cut shows large rectangular rooms and broad empty circulation areas. The narrower connection leads to a smaller block. This cut alone does not document the upper clinic floors."
+}

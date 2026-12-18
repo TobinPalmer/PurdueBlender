@@ -1,76 +1,63 @@
-# Strict review packet · Rank 30 · Math Sciences
+# Math Sciences · Strict review · Rank 30
 
-**Status:** `queued`
-**Grader:** Tobin
-**Asset:** [`modular/buildings/math_sciences.blend`](../../../modular/buildings/math_sciences.blend)
-**SHA-256 at inventory:** `8e162052be4e88b155f4cf32d7f042b3f8b70c635be08fcfeaddc91643951ac5`
-**Existing official baseline:** [9.3/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-30) · official
-**Existing report:** `audit/campus_photo_review/README.md`
-**Strict result:** Pending independent review
-**Grade basis:** `pending_independent_review`
+8.7 ext · 7.7 int · **8.2** combined
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
+Codex · Tobin · 2026-12-18 · [Score record](../grades/2026-12-18/30.json) · [Blender inspection](../tobin/2026-12-18/inspection.json)
 
-## Evidence inventory
+MATH · Mathematical Sciences Building · 150 N University Street · FID 227
+Tower with third-floor library and attached lecture hall. Sources include the 2025 library reopening and 2026 computing corridor.
 
-- Public URLs indexed: **10**
-- Local evidence files indexed: **2910**
+[Saved model](../../../modular/buildings/math_sciences.blend) · SHA-256 `8e162052be4e88b155f4cf32d7f042b3f8b70c635be08fcfeaddc91643951ac5`
 
-### Public sources to verify and expand
+No linked libraries or external paths. Blender and LFS digests agree. The perspective and section records match the saved file.
+The fresh 1.86 m cut shows a large open column grid and the tapered lecture hall. The central partitions and equipment zones in I are not resolved at the cut plane. The third-floor study area is assessed from perspective views.
 
-- https://birck.re
-- https://pb
-- https://www.addl.purdue.edu/New
-- https://www.ar
-- https://www.fortyninedegree
-- https://www.hou
-- https://www.peppercon
-- https://www.purdue.edu/f
-- https://www.purdueforlife.org/app/upload
-- https://www.wrtv.com/new
+## Findings for the next pass
 
-## Required actions
+- **Exterior** · moderate severity · medium confidence · A → 1,2 · Obtain a lower oblique of the recessed entrance and verify the door spacing beneath the colonnade before adjusting it.
+- **Interior** · major severity · medium confidence · H,I → 1,2 · Compare the ground cut with I at matching scale. Check whether the computing floor partitions are present above the section before adding verified walls.
+- **Interior** · moderate severity · high confidence · D,F → 1 · Match the open wood chair backs and curved carrel sides in D. Retain the existing aisle clearance.
+- **Interior** · moderate severity · medium confidence · D,E → 1 · Capture the computing showcase from E and verify glass mullions and exposed services before changing finishes.
 
-1. Confirm the Purdue identity, address, construction phase, and GIS footprint against a current public source.
-2. Add dated public photographs for every accessible elevation, corners, entrances, roof, and service side. Mark unavailable views explicitly.
-3. Add official plans, room schedules, or public interior photographs for each floor, stair, bathroom/service zone, and signature room. Do not infer hidden rooms from exterior imagery.
-4. Reopen the exact saved `.blend` with scripts disabled. Record bounds, dependencies, collection name, and a fresh SHA-256.
-5. Render matched exterior obliques and interior walkthrough views. For every mismatch record source URL, model view, severity, confidence, and a corrective modeling task.
-6. Apply only evidence-supported corrections, save the asset, refresh the hash, and repeat the gates before entering scores.
+## Exterior
 
-## Exterior score sheet
+| Criterion | Points | Sources → views | Assessment |
+|---|---:|---|---|
+| Openings and glazing | 2.7/3 | A → 1,2 | Five tall paired window strips and single edge openings agree. The pale vertical frames stand out more than in the photograph. |
+| Entry and character | 2.1/2.5 | A → 1,2 | The base has an open colonnade, but the entrance behind it has little discernible doorway or soffit detail at the reviewed angle. |
+| Massing and roof | 1.9/2 | A,C,G → 1,2 | The rectangular tower and central roof plant track the overhead image. Individual equipment heights are estimates. |
+| Materials and relief | 1.2/1.5 | A → 1 | The pale crown and warm piers are distinct. The tower appears much lighter than the red masonry under sunlight in A. |
+| Elevation consistency | 0.8/1 | A,C → 1,2 | Four elevations show consistent strips and end walls. The west face and podium are weakly covered by photography. |
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Openings, rhythm, frames, glazing | 3.0 | — | — |
-| Entrances and defining architecture | 2.5 | — | — |
-| Proportions, wings, setbacks, roof | 2.0 | — | — |
-| Materials, trim, depth | 1.5 | — | — |
-| Consistency across elevations/obliques | 1.0 | — | — |
-| **Exterior total** | **10.0** | **—** | **Do not round until all five awards are justified.** |
+## Interior
 
-## Interior score sheet
+| Criterion | Points | Sources → views | Assessment |
+|---|---:|---|---|
+| Layout and circulation | 2.1/3 | H,I → 1,2 | The lecture volume is distinct from the tower and the library is equipped. The open ground grid does not resolve the two computing areas and utility partitions shown in I. |
+| Distinctive rooms | 2.1/2.5 | D,E,F → 1,2 | The library has aisles and shielded carrels. The lecture hall narrows as the chart indicates. The glass computing showcase is unverified. |
+| Equipment and furnishings | 1.6/2 | D,F → 1 | The carrels and bookshelves are legible. The chairs have simpler backs than the wood slats in D. Exact tablet handedness is unresolved. |
+| Finishes and lighting | 1.2/1.5 | D,E → 1 | Light wood and ceiling panels suit the reopened library. The continuous ground-level glass and exposed services in E lack a corresponding close view. |
+| Walkthrough consistency | 0.7/1 | D,E,H,I → 1,2 | Typical upper halls appear nearly interchangeable. There is no continuous visual route linking the service floor to the library. |
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Spatial layout, levels, circulation | 3.0 | — | — |
-| Distinctive rooms, purpose, features | 2.5 | — | — |
-| Furniture, equipment, fixtures | 2.0 | — | — |
-| Materials, finishes, lighting | 1.5 | — | — |
-| Consistency through walkthrough/floors | 1.0 | — | — |
-| **Interior total** | **10.0** | **—** | **A missing or unjudgeable area remains incomplete.** |
+## Limits
 
-## Gates
+The east photo cannot establish west service details. Roof equipment is judged from overhead.
+The computing corridor lacks a matched close render. The seating diagram does not establish upholstery, finishes or AV hardware.
 
-- [ ] Identity
-- [ ] Coverage of exterior and interior
-- [ ] Evidence quality for every awarded criterion
-- [ ] Exact-file reopen and stable hash
-- [ ] Discrepancy log with corrective decisions
-- [ ] Portable repository-relative links
+## Evidence and model views
 
-## Correction log
+- [A · purdue_events_math_east_facade.jpg](../../../audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg)
+- [C · indiana_gio_2023_ortho_6in.jpg](../../../audit/math_sciences/second_pass/sources/indiana_gio_2023_ortho_6in.jpg)
+- [D · int_f03_library_reopening_2025.jpg](../../../audit/math_sciences/second_pass/sources/int_f03_library_reopening_2025.jpg)
+- [E · int_ground_dc_showcase_corridor_2026.jpg](../../../audit/math_sciences/second_pass/sources/int_ground_dc_showcase_corridor_2026.jpg)
+- [F · int_math_175_registrar_seating_chart.jpg](../../../audit/math_sciences/second_pass/sources/int_math_175_registrar_seating_chart.jpg)
+- [H · bot_2022_exhibit_b_f3_plan.jpg](../../../audit/math_sciences/second_pass/sources/bot_2022_exhibit_b_f3_plan.jpg)
+- [I · rcac_6807_ground_plan_2024.jpg](../../../audit/math_sciences/second_pass/sources/rcac_6807_ground_plan_2024.jpg)
+- [G · official_purdue_buildings_wgs84_snapshot.json](../../../research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json)
+- [1 · 30.jpg](../../../audit/grade9/30.jpg)
+- [2 · section.jpg](../../../audit/strict_top50/tobin/2026-12-18/30/section.jpg)
 
-| Source / model view | Observed difference | Severity | Action | Result |
-|---|---|---|---|---|
-| — | Begin with the required actions above. | — | — | Open |
+- A, C · Purdue Events east elevation and Indiana 2023 orthophoto.
+- D, E, F · Purdue library reopening, computing center showcase and Registrar seating chart for MATH 175.
+- H, I · Purdue trustees 2022 Exhibit B and RCAC 2024 ground plan. See Math Sciences second_pass/reference_index.json.
+- G · Purdue GIS snapshot. Repository sources checked 2026-12-18.

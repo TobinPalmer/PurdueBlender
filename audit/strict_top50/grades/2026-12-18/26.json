@@ -1,0 +1,269 @@
+{
+  "rank": 26,
+  "asset": "modular/buildings/lawson_hall.blend",
+  "asset_sha256": "64dee9c336e7b119dc54eedf08992590e597c9d4e25b647c7e60d20dec222342",
+  "identity": "LWSN · Lawson Computer Science Building · 305 N University Street · FID 59",
+  "identity_source": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+  "phase": "Completed building, with 2006 dedication and later architect photographs.",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin",
+  "status": "completed",
+  "exterior": 8.6,
+  "interior": 8.0,
+  "combined": 8.3,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.6,
+        "maximum": 3,
+        "basis": "The tall curtain wall and projecting window are present. Glazing reads as a flat dark sheet rather than the reflective depth and deep reveals in A.",
+        "sources": [
+          "A",
+          "B"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      },
+      "Entry and character": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "The curved pale entrance and central doors are distinctive. The name band and approach rails are less legible than in A.",
+        "sources": [
+          "A"
+        ],
+        "views": [
+          "1"
+        ]
+      },
+      "Massing and roof": {
+        "score": 1.9,
+        "maximum": 2,
+        "basis": "The curved bay and angular corner match plan and overhead outline. Roof hardware is weakly resolved.",
+        "sources": [
+          "A",
+          "C",
+          "J"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      },
+      "Materials and relief": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "The surrounding brick appears very pale relative to the red-brown facade. The pale entry trim loses contrast.",
+        "sources": [
+          "A"
+        ],
+        "views": [
+          "1"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "The main elevation is consistent across the two entry views. Service returns have limited close coverage.",
+        "sources": [
+          "A",
+          "B",
+          "C"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.5,
+        "maximum": 3,
+        "basis": "The commons, stair and lobby align in broad sequence. The stair landing appears straighter than the curved return in D.",
+        "sources": [
+          "D",
+          "E",
+          "F",
+          "J"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      },
+      "Distinctive rooms": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "The oculus and lecture hall are recognizable. The full luminous blue disk and adjoining curved glass cases read weakly.",
+        "sources": [
+          "D",
+          "E",
+          "H"
+        ],
+        "views": [
+          "1"
+        ]
+      },
+      "Equipment and furnishings": {
+        "score": 1.5,
+        "maximum": 2,
+        "basis": "The lecture rows and conference table are present. The conference view shows one straight run and squared backs where I shows a return table and mobile chairs.",
+        "sources": [
+          "H",
+          "I"
+        ],
+        "views": [
+          "1"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "The black ceiling beyond the landing and pale floor simplify the warm timber, patterned floor arcs and bright recessed ceiling in D and E.",
+        "sources": [
+          "D",
+          "E",
+          "F"
+        ],
+        "views": [
+          "1"
+        ]
+      },
+      "Walkthrough consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "Commons and lobby views overlap. Upper research and basement routes are less well supported.",
+        "sources": [
+          "D",
+          "F",
+          "J"
+        ],
+        "views": [
+          "1",
+          "2"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "A": "audit/lawson_hall/second_pass/sources/gibraltar_design_se_2017.jpg",
+    "B": "audit/lawson_hall/second_pass/sources/flickr_wenyuzhang_23053681713_wnw_2015.jpg",
+    "C": "audit/lawson_hall/second_pass/sources/indiana_gio_2023_ortho_3in.jpg",
+    "D": "audit/lawson_hall/second_pass/sources/int_commons_monumental_stair_gibraltar.jpg",
+    "E": "audit/lawson_hall/second_pass/sources/int_kurz_lobby_oculus_port_cafe_gibraltar.jpg",
+    "F": "audit/lawson_hall/second_pass/sources/int_kurz_lobby_spine_purdue_2006.jpg",
+    "H": "audit/lawson_hall/second_pass/sources/int_room_1142_lecture_hall_gibraltar.jpg",
+    "I": "audit/lawson_hall/second_pass/sources/int_room_3102_bow_conference_gibraltar.jpg",
+    "J": "audit/lawson_hall/second_pass/sources/int_plans_L0_L1_L2_L3_overview.jpg",
+    "G": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json"
+  },
+  "publishers": {
+    "A, D, E, H, I": "Gibraltar Design, southeast approach, commons stair, lobby and classroom photographs.",
+    "B, C": "Wenyu Zhang via Flickr, 2015 and Indiana 2023 orthophoto.",
+    "F, J": "Purdue CS dedication and published basement through third-floor plans. See Lawson second_pass/reference_index.json.",
+    "G": "Purdue GIS snapshot. Repository sources checked 2026-12-18."
+  },
+  "views": {
+    "1": "audit/campus_photo_review/revisions/26/64dee9c336e7/views.jpg",
+    "2": "audit/campus_photo_review/revisions/26/64dee9c336e7/section.jpg"
+  },
+  "limitations": [
+    "North and service-side doors lack close current evidence.",
+    "No current equipment inventory or full route through all four published levels was available."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "A"
+      ],
+      "views": [
+        "1"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Calibrate masonry and cream trim together in a daylight match to A before changing individual material values."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "D",
+        "E",
+        "F",
+        "J"
+      ],
+      "views": [
+        "1",
+        "2"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Trace the rounded landing and glass guard in D from below and check the radius against the upper plan before rebuilding the rail."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "H",
+        "I"
+      ],
+      "views": [
+        "1"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "Match the table return and wheeled chair silhouettes in 3102 to I, keeping clearance around the board."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "D",
+        "E",
+        "F"
+      ],
+      "views": [
+        "1"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "Inspect the dark commons ceiling for missing light contribution. Match the illuminated circular recess, floor inlays and warm gallery edge in D and E."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/lawson_hall.blend",
+    "sha256": "64dee9c336e7b119dc54eedf08992590e597c9d4e25b647c7e60d20dec222342",
+    "stable": true,
+    "version": "5.3.1",
+    "meshes": 728,
+    "bounds": [
+      [
+        -26.0,
+        -55.0,
+        0.0
+      ],
+      [
+        22.0,
+        52.0,
+        19.25
+      ]
+    ],
+    "libraries": [],
+    "external": [],
+    "collections": [
+      "Asset_lawson_hall"
+    ],
+    "rank": 26,
+    "lfs_match": true
+  },
+  "portability": "No linked libraries or external paths. Blender and LFS digests agree. The perspective and section records match the saved file.",
+  "section_reading": "The 2.40 m section places the curved commons on the long side with a teaching room immediately beyond it. The core layout broadly follows the published plans. Small office divisions remain uncertain."
+}

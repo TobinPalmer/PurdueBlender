@@ -1332,9 +1332,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/psychological_sciences.blend",
       "official_cell": "[9.1/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/24/exterior9/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.0/10](audit/strict_top50/reviews/rank-24-psychological-sciences-building.md)",
       "game_cell": "Partial · 202 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "80133cad37385544a6176559ed2f0cc6c95fa390e05fc55fde2a3431bb6c20fc",
       "official_baseline": "[9.1/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/24/exterior9/README.md) · official",
@@ -1354,24 +1354,26 @@
           "audit/campus_photo_review/revisions/24/exterior9/views.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.8,
+      "strict_interior": 7.1,
+      "strict_combined": 8.0,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "The corridor photographs establish isolated doors and fixtures. Treatment rooms and observation areas have little direct coverage.",
+        "No current stair photograph or full clinic plan was available in this evidence set."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-24-psychological-sciences-building.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-24-psychological-sciences-building.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/24.json"
     },
     {
       "rank": 25,
@@ -1419,9 +1421,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/lawson_hall.blend",
       "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/26/64dee9c336e7/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.3/10](audit/strict_top50/reviews/rank-26-lawson-hall.md)",
       "game_cell": "Partial · 174 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "64dee9c336e7b119dc54eedf08992590e597c9d4e25b647c7e60d20dec222342",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/26/64dee9c336e7/README.md) · official",
@@ -1436,24 +1438,26 @@
           "audit/campus_photo_review/revisions/26/64dee9c336e7/views.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.6,
+      "strict_interior": 8.0,
+      "strict_combined": 8.3,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "North and service-side doors lack close current evidence.",
+        "No current equipment inventory or full route through all four published levels was available."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-26-lawson-hall.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-26-lawson-hall.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/26.json"
     },
     {
       "rank": 27,
@@ -1526,9 +1530,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/hicks_library.blend",
       "official_cell": "[9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/28/6e392804038c/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.0/10](audit/strict_top50/reviews/rank-28-hicks-library.md)",
       "game_cell": "Partial · 60 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "6e392804038c61d6d24a0ba44c7dc7baa0a0a6bf83dcceeb38c6d83e462bf14c",
       "official_baseline": "[9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/28/6e392804038c/README.md) · official",
@@ -1548,24 +1552,26 @@
           "audit/campus_photo_review/revisions/28/6e392804038c/views_3.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.3,
+      "strict_interior": 7.6,
+      "strict_combined": 8.0,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Archive murals may have changed. Confirm current display and rights before reproducing artwork.",
+        "No complete current furniture survey or as-built underground plan."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-28-hicks-library.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-28-hicks-library.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/28.json"
     },
     {
       "rank": 29,
@@ -1642,9 +1648,9 @@
       "owner": "Rossen",
       "asset": "modular/buildings/math_sciences.blend",
       "official_cell": "[9.3/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-30) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.2/10](audit/strict_top50/reviews/rank-30-math-sciences.md)",
       "game_cell": "Partial · 218 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "8e162052be4e88b155f4cf32d7f042b3f8b70c635be08fcfeaddc91643951ac5",
       "official_baseline": "[9.3/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-30) · official",
@@ -1868,24 +1874,26 @@
           "audit/campus_photo_review/revisions/111/ismail/ext_04_ne_clinic_univ.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.7,
+      "strict_interior": 7.7,
+      "strict_combined": 8.2,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "The east photo cannot establish west service details. Roof equipment is judged from overhead.",
+        "The computing corridor lacks a matched close render. The seating diagram does not establish upholstery, finishes or AV hardware."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-30-math-sciences.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-30-math-sciences.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/30.json"
     },
     {
       "rank": 31,
@@ -2935,9 +2943,9 @@
   ],
   "summary": {
     "total": 49,
-    "completed": 36,
-    "queued": 13,
-    "not_started": 13,
+    "completed": 40,
+    "queued": 9,
+    "not_started": 9,
     "excluded_agricultural": 1
   }
 }
