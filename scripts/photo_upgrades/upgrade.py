@@ -4645,6 +4645,31 @@ elif rank=="44":
     for x,y in ((7.8,3.24),(-6.8,-2.04),(-8.36,-13.04)):
         journal(x+.32,y,1.749,"walnut",8)
         journal(x+.32,y,1.781,"rust",4)
+    # P15 shows the exhibits behind framed glass. Existing award cups and
+    # shelves project through the two long panes. Leave the south case alone.
+    panes=collection.all_objects['Glazed display face']
+    if not panes.data.get('history_fronts'):
+        inv=panes.matrix_world.inverted()
+        for v in panes.data.vertices:
+            p=panes.matrix_world @ v.co
+            if p.y > -4:
+                p.x += .366 if p.x<0 else -.326
+                v.co=inv @ p
+        panes.data.update()
+        panes.data['history_fronts']=True
+    palette.update(frame44="392c29",liner44="685448")
+    for x,side in ((-2.023,1),(.142,-1)):
+        for j in range(6):
+            y=-3.35+1.4*j
+            box(x+side*.023,y,1.885,.045,.059,1.99,"frame44")
+            box(x+side*.048,y,1.885,.008,.019,1.926,"liner44")
+            if j<5:
+                box(x+side*.058,y+.075,1.091,.026,.092,.086,"steel")
+                box(x+side*.074,y+.075,1.091,.008,.014,.034,"coal")
+        for z in (.902,2.864):
+            box(x+side*.024,.15,z,.048,7.065,.074,"frame44")
+        for y in (-3.325,3.625):
+            box(x-side*.192,y,1.875,.39,.044,1.96,"frame44")
 elif rank=="58":
     frame()
     # Music books, open lectern pages, office and classroom desks.

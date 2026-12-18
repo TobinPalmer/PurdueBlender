@@ -1,0 +1,626 @@
+{
+  "rank": 44,
+  "asset": "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend",
+  "asset_sha256": "c7f5fe2fc3afbbdb8c71be5c2b48cf64ffcb01f1a4fd2af9beaff97088f88826",
+  "identity": "BALY · Ralph and Bettye Bailey Hall · 359 Northwestern Avenue",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D631&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 9.1,
+  "interior": 8.4,
+  "combined": 8.8,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.8,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R7"
+        ],
+        "views": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "section"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.3,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R7"
+        ],
+        "views": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "section"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R7"
+        ],
+        "views": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "section"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.3,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R7"
+        ],
+        "views": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "section"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.9,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R3",
+          "R7"
+        ],
+        "views": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "section"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.5,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "section"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "section"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.6,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "section"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.3,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "section"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "section"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R1": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P4_purdue_lib304_north_frontal.jpg",
+    "R3": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/D2_homography_rectified_west_and_north_schedules.jpg",
+    "R7": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P6_lhb_structural_west_nw.jpg",
+    "R4": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P14_tour_2018_lobby_reception_and_hazleton_stair.jpg",
+    "R5": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P15_tour_2018_stewart_lounge_and_corridor_displays.jpg"
+  },
+  "publishers": "Purdue Libraries, LHB and the 2018 Bailey Hall tour",
+  "views": {
+    "00": "audit/strict_top50/grades/2026-12-18-cycle-001/44/00.jpg",
+    "01": "audit/strict_top50/grades/2026-12-18-cycle-001/44/01.jpg",
+    "02": "audit/strict_top50/grades/2026-12-18-cycle-001/44/02.jpg",
+    "03": "audit/strict_top50/grades/2026-12-18-cycle-001/44/03.jpg",
+    "04": "audit/strict_top50/grades/2026-12-18-cycle-001/44/04.jpg",
+    "05": "audit/strict_top50/grades/2026-12-18-cycle-001/44/05.jpg",
+    "06": "audit/strict_top50/grades/2026-12-18-cycle-001/44/06.jpg",
+    "07": "audit/strict_top50/grades/2026-12-18-cycle-001/44/07.jpg",
+    "08": "audit/strict_top50/grades/2026-12-18-cycle-001/44/08.jpg",
+    "09": "audit/strict_top50/grades/2026-12-18-cycle-001/44/09.jpg",
+    "10": "audit/strict_top50/grades/2026-12-18-cycle-001/44/10.jpg",
+    "11": "audit/strict_top50/grades/2026-12-18-cycle-001/44/11.jpg",
+    "12": "audit/strict_top50/grades/2026-12-18-cycle-001/44/12.jpg",
+    "13": "audit/strict_top50/grades/2026-12-18-cycle-001/44/13.jpg",
+    "14": "audit/strict_top50/grades/2026-12-18-cycle-001/44/14.jpg",
+    "15": "audit/strict_top50/grades/2026-12-18-cycle-001/44/15.jpg",
+    "16": "audit/strict_top50/grades/2026-12-18-cycle-001/44/16.jpg",
+    "17": "audit/strict_top50/grades/2026-12-18-cycle-001/44/17.jpg",
+    "18": "audit/strict_top50/grades/2026-12-18-cycle-001/44/18.jpg",
+    "section": "audit/strict_top50/grades/2026-12-18-cycle-001/44/section.jpg"
+  },
+  "limitations": [
+    "Tour stills limit depth estimates. Piano rooms, risers, rear access and roof equipment remain estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R1",
+        "R3",
+        "R7"
+      ],
+      "views": [
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08"
+      ],
+      "severity": "minor",
+      "confidence": "medium",
+      "observation_and_action": "The emblem, north curtain grid and small masonry bays in 03–07 follow R1, R3 and R7. Horizontal members and sky reflections are weaker in 05. Check mullion projection and glazing roughness at a matched angle."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R4",
+        "R5"
+      ],
+      "views": [
+        "00",
+        "01",
+        "02",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "Views 16–18 now show reflected light and dark frame divisions like R5. The cups and framed programs remain repetitive. The clothing displays and larger portraits are missing. Compare the individual bays before fitting the taller exhibits. R4 supports the curved counter and stair in 09–11."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend",
+    "sha256": "c7f5fe2fc3afbbdb8c71be5c2b48cf64ffcb01f1a4fd2af9beaff97088f88826",
+    "version": "5.3.1",
+    "collection": "Asset_massing_ralph_bettye_bailey_hall_406c4db",
+    "meshes": 643,
+    "bounds": [
+      [
+        -16.121,
+        -21.3,
+        0.0
+      ],
+      [
+        14.89,
+        19.227,
+        10.64
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": [],
+    "invalid": [],
+    "views": [
+      [
+        "in_reception_front.jpg",
+        [
+          -3.61,
+          9.82,
+          2.22
+        ],
+        [
+          -4.48,
+          6.65,
+          2.08
+        ],
+        31
+      ],
+      [
+        "in_lounge_cafe.jpg",
+        [
+          -8.83,
+          12.35,
+          2.12
+        ],
+        [
+          -9.43,
+          16.09,
+          1.45
+        ],
+        24
+      ],
+      [
+        "in_upper_hall.jpg",
+        [
+          -3.21,
+          8.2,
+          6.69
+        ],
+        [
+          -3.22,
+          -3.5,
+          6.42
+        ],
+        21
+      ],
+      [
+        "01_northwest_hero.jpg",
+        [
+          -41.0,
+          49.0,
+          24.0
+        ],
+        [
+          0.0,
+          0.0,
+          4.0
+        ],
+        43.0
+      ],
+      [
+        "02_west_entrance.jpg",
+        [
+          -31.0,
+          8.18,
+          4.1
+        ],
+        [
+          -10.6,
+          8.17,
+          3.58
+        ],
+        40.0
+      ],
+      [
+        "03_north_curtainwall.jpg",
+        [
+          -5.0,
+          41.0,
+          5.3
+        ],
+        [
+          -0.55,
+          18.2,
+          5.28
+        ],
+        43.0
+      ],
+      [
+        "04_south_canopy.jpg",
+        [
+          -4.0,
+          -42.0,
+          13.2
+        ],
+        [
+          2.0,
+          -16.25,
+          4.63
+        ],
+        41.0
+      ],
+      [
+        "05_east_high_bay.jpg",
+        [
+          40.0,
+          2.8,
+          12.0
+        ],
+        [
+          9.5,
+          0.0,
+          3.9
+        ],
+        31.0
+      ],
+      [
+        "roof_overview.jpg",
+        [
+          24.0,
+          -30.0,
+          78
+        ],
+        [
+          1.0,
+          -3.0,
+          5.0
+        ],
+        45.0
+      ],
+      [
+        "in_07_deufel_lobby.jpg",
+        [
+          -7.45,
+          8.18,
+          2.2
+        ],
+        [
+          -1.64,
+          13.43,
+          2.46
+        ],
+        23.0
+      ],
+      [
+        "in_07a_reception_desk.jpg",
+        [
+          -7.84,
+          9.37,
+          2.21
+        ],
+        [
+          -4.29,
+          7.62,
+          2.28
+        ],
+        23.0
+      ],
+      [
+        "in_08_hazleton_stair.jpg",
+        [
+          -0.96,
+          10.87,
+          2.21
+        ],
+        [
+          -1.53,
+          16.56,
+          3.67
+        ],
+        23.0
+      ],
+      [
+        "in_09_smith_rehearsal.jpg",
+        [
+          4.03,
+          -2.65,
+          2.28
+        ],
+        [
+          10.08,
+          2.27,
+          3.05
+        ],
+        22.0
+      ],
+      [
+        "in_10_rohrman_rehearsal.jpg",
+        [
+          -5.22,
+          3.55,
+          2.13
+        ],
+        [
+          -9.32,
+          -2.8,
+          2.64
+        ],
+        22.0
+      ],
+      [
+        "in_11_luhman_handbells.jpg",
+        [
+          -4.1,
+          -10.32,
+          2.13
+        ],
+        [
+          -8.97,
+          -13.15,
+          2.38
+        ],
+        23.0
+      ],
+      [
+        "in_12_stewart_lounge.jpg",
+        [
+          -7.03,
+          12.78,
+          2.22
+        ],
+        [
+          -10.34,
+          16.92,
+          2.65
+        ],
+        22.0
+      ],
+      [
+        "in_13_history_gallery.jpg",
+        [
+          -0.91,
+          2.44,
+          2.19
+        ],
+        [
+          -0.91,
+          -10.48,
+          2.19
+        ],
+        23.0
+      ],
+      [
+        "in detail east cases",
+        [
+          -1.66,
+          2.74,
+          1.91
+        ],
+        [
+          0.25,
+          0.61,
+          1.69
+        ],
+        24
+      ],
+      [
+        "in detail west cases",
+        [
+          -0.21,
+          -2.4,
+          1.84
+        ],
+        [
+          -2.1,
+          -0.37,
+          1.68
+        ],
+        27
+      ]
+    ],
+    "stable": true,
+    "lighting": "Cycles 3 spp denoised, AgX, world RGB .82 .88 1, 1.4m camera fill 550W interior / 60W detail / off exterior"
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The cut retains a clear central passage. Correcting the enclosure adds one tenth for fixtures and the framed reflective finish adds one tenth for materials. The actual case depth is estimated.",
+  "change": "Moved the long display panes ahead of the projecting exhibits and added dark vertical frames, base and head trim, end returns and locks. The previous glass passed through the collection. The new glass clears the nearest shelf edge by about 28 mm in the saved mesh.",
+  "previous_report": "audit/strict_top50/grades/2026-12-18/44.json",
+  "cycle": 1
+}

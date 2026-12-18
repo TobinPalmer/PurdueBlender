@@ -1,0 +1,43 @@
+{
+  "rank": 44,
+  "name": "Ralph & Bettye Bailey Hall (BALY)",
+  "asset_sha256": "2276b8842df23c5f796db69009a4add173c4d7b8c872d18fc7b1cc959ce7b226",
+  "exterior": 9.1,
+  "interior": 9.0,
+  "status": "official",
+  "finding": "The dark counter fascia, active reception display, café chair backs and roller shades follow the 2018 tour. Upper corridor finishes and exhibits remain simplified.",
+  "previous": "[9.06/10 ext · 9.08/10 int (solo)](audit/grade9/44.md) · [Earlier review](audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/review_r05/result.json)",
+  "views": [
+    "audit/campus_photo_review/revisions/44/reception/01_northwest_hero.jpg",
+    "audit/campus_photo_review/revisions/44/reception/02_west_entrance.jpg",
+    "audit/campus_photo_review/revisions/44/reception/03_north_curtainwall.jpg",
+    "audit/campus_photo_review/revisions/44/reception/04_south_canopy.jpg",
+    "audit/campus_photo_review/revisions/44/reception/05_east_high_bay.jpg",
+    "audit/campus_photo_review/revisions/44/reception/in_07_deufel_lobby.jpg",
+    "audit/campus_photo_review/revisions/44/reception/in_07a_reception_desk.jpg",
+    "audit/campus_photo_review/revisions/44/reception/in_08_hazleton_stair.jpg",
+    "audit/campus_photo_review/revisions/44/reception/in_09_smith_rehearsal.jpg",
+    "audit/campus_photo_review/revisions/44/reception/in_10_rohrman_rehearsal.jpg",
+    "audit/campus_photo_review/revisions/44/reception/in_11_luhman_handbells.jpg",
+    "audit/campus_photo_review/revisions/44/reception/in_12_stewart_lounge.jpg",
+    "audit/campus_photo_review/revisions/44/reception/in_13_history_gallery.jpg",
+    "audit/campus_photo_review/revisions/44/reception/in_lounge_cafe.jpg",
+    "audit/campus_photo_review/revisions/44/reception/in_reception_front.jpg",
+    "audit/campus_photo_review/revisions/44/reception/in_upper_hall.jpg",
+    "audit/campus_photo_review/revisions/44/reception/roof_overview.jpg",
+    "audit/campus_photo_review/revisions/44/reception/section.jpg"
+  ],
+  "references": [
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P4_purdue_lib304_north_frontal.jpg",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P11_pmo_north_curtainwall_glazing_interior_hero.jpg",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/D2_homography_rectified_west_and_north_schedules.jpg",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P14_tour_2018_lobby_reception_and_hazleton_stair.jpg",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P15_tour_2018_stewart_lounge_and_corridor_displays.jpg",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P1_oep_west_south_2026.jpg",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P6_lhb_structural_west_nw.jpg",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P7_pmo_staff_2026_brick_letters_closeup.jpg",
+    "research/second_pass/buildings/massing_ralph_bettye_bailey_hall_406c4db/sources/baly_exterior_oep_2026-04-02.jpg",
+    "https://archives.lib.purdue.edu/agents/corporate_entities/724"
+  ],
+  "report": "audit/campus_photo_review/revisions/44/reception/README.md"
+}
