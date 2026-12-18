@@ -2,23 +2,23 @@
 
 **8.7 exterior · 8.1 interior · 8.4 combined**
 
-Cycle 1 · Codex · Tobin Mac · 2026-12-18 · [Evidence and scoring](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02.json) · [Prior review](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/prior.md)
+Cycle 2 · Codex · Tobin Mac · 2026-12-18 · [Evidence and scoring](../../../audit/strict_top50/grades/2026-12-18-cycle-002/02.json) · [Prior review](../../../audit/strict_top50/grades/2026-12-18-cycle-002/02/prior.md)
 
 [ME · Mechanical Engineering Building · 585 Purdue Mall](https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D109&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json)
 
-[Model](../../../modular/buildings/mechanical_engineering.blend) · SHA-256 `3f06b0cc311ad3f99cc9f41f9a0e53aff8c1f84c6b339c61ee75c9d8c4f17909`
+[Model](../../../modular/buildings/mechanical_engineering.blend) · SHA-256 `b470eabdd5d59173a053de9ce8591b8f0ed16a93fed7f0314ef24d8e1461fee2`
 
 ## Revision
 
-Replaced 24 repeated mechanisms and 12 oversize metal shelves with five supported rows per cabinet. The three cases now hold 45 miniature exhibits on the existing glass and wooden bases. No exterior geometry was changed.
+Added the framed Gatewood clock face, Roman markers and contrasting hands to the existing atrium clock. The frame depth is an estimate from R12.
 
 ## Exterior
 
-Opposing obliques and the portal preserve the arched surround, narrow mullions and brick bays. R2 is historical. The shallow cornice and simplified service plant still need current photographs before further work.
+The brick bays, portal and roof mass remain consistent in 01–04 with R1–R3. Window values are still flatter than the overcast elevation. Confirm the eaves and service-side openings from the postcard.
 
 ## Interior
 
-The five rows, miniature vehicles, clock faces and stacked objects in 00 and 10 better match the variety in R3. The glass still reflects a bright patch and the collection lacks the original variation in height and the full wood surround. Verify cabinet spacing and light positions against a contemporary gallery panorama. R12 supports the atrium column and open gallery, but office partitions and classroom seating remain unconfirmed.
+The atrium in 05 and 11 preserves the tall void, dark columns and balcony. The clock face is now readable in 09 and the display cases remain populated in 00 and 12. R4 confirms the classroom and case program. Upper labs and stairs remain estimates.
 
 ## Scoring
 
@@ -30,7 +30,7 @@ Proportions and roof | 1.8/2.0 | Furniture and equipment | 1.6/2.0
 Materials and depth | 1.2/1.5 | Finishes and lighting | 1.1/1.5
 Elevation consistency | 0.8/1.0 | Floor consistency | 0.8/1.0
 
-The diagonal connector and bar remain visible in the plan. The classroom, landing and upper gallery are unchanged. Distinctive spaces gain 0.1 for the populated five-level display and equipment gains 0.2 for the different mechanisms. Other criteria retain the previous deductions.
+The section retains the Gatewood void and corridor loop. The clock gains one tenth for distinctive interior detail. No exterior point change.
 
 Historic frontage only for trim. The service roof and lecture room seating are estimates.
 
@@ -52,48 +52,52 @@ Wikimedia Commons and Purdue Engineering. Rechecked 2026-12-18.
 
 00 · in detail
 
-![in detail](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/00.jpg)
+![in detail](../../../audit/strict_top50/grades/2026-12-18-cycle-002/02/00.jpg)
 
 01 · approach
 
-![approach](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/01.jpg)
+![approach](../../../audit/strict_top50/grades/2026-12-18-cycle-002/02/01.jpg)
 
 02 · reverse
 
-![reverse](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/02.jpg)
+![reverse](../../../audit/strict_top50/grades/2026-12-18-cycle-002/02/02.jpg)
 
 03 · Gatewood arch
 
-![Gatewood arch](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/03.jpg)
+![Gatewood arch](../../../audit/strict_top50/grades/2026-12-18-cycle-002/02/03.jpg)
 
 04 · rv_roof_1929_close
 
-![rv_roof_1929_close](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/04.jpg)
+![rv_roof_1929_close](../../../audit/strict_top50/grades/2026-12-18-cycle-002/02/04.jpg)
 
 05 · in rv_int_atrium
 
-![in rv_int_atrium](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/05.jpg)
+![in rv_int_atrium](../../../audit/strict_top50/grades/2026-12-18-cycle-002/02/05.jpg)
 
 06 · in rv_int_classroom
 
-![in rv_int_classroom](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/06.jpg)
+![in rv_int_classroom](../../../audit/strict_top50/grades/2026-12-18-cycle-002/02/06.jpg)
 
 07 · in rv_atrium_f2_matched
 
-![in rv_atrium_f2_matched](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/07.jpg)
+![in rv_atrium_f2_matched](../../../audit/strict_top50/grades/2026-12-18-cycle-002/02/07.jpg)
 
 08 · in rv_stair_landing_matched
 
-![in rv_stair_landing_matched](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/08.jpg)
+![in rv_stair_landing_matched](../../../audit/strict_top50/grades/2026-12-18-cycle-002/02/08.jpg)
 
 09 · in rv_atrium_storefront
 
-![in rv_atrium_storefront](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/09.jpg)
+![in rv_atrium_storefront](../../../audit/strict_top50/grades/2026-12-18-cycle-002/02/09.jpg)
 
 10 · in display
 
-![in display](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/10.jpg)
+![in display](../../../audit/strict_top50/grades/2026-12-18-cycle-002/02/10.jpg)
+
+11 · in detail clock
+
+![in detail clock](../../../audit/strict_top50/grades/2026-12-18-cycle-002/02/11.jpg)
 
 section · Plan and elevations
 
-![Plan and elevations](../../../audit/strict_top50/grades/2026-12-18-cycle-001/02/section.jpg)
+![Plan and elevations](../../../audit/strict_top50/grades/2026-12-18-cycle-002/02/section.jpg)

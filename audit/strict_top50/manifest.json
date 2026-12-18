@@ -56,7 +56,7 @@
       "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "3f06b0cc311ad3f99cc9f41f9a0e53aff8c1f84c6b339c61ee75c9d8c4f17909",
+      "asset_sha256": "b470eabdd5d59173a053de9ce8591b8f0ed16a93fed7f0314ef24d8e1461fee2",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/2/d6188e71b099/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/2/d6188e71b099/README.md",
@@ -90,7 +90,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/02.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-002/02.json",
       "review_packet": "audit/strict_top50/reviews/rank-02-mechanical-engineering.md"
     },
     {

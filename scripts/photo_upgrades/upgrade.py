@@ -4624,6 +4624,19 @@ elif rank=="46":
             for f in v.link_faces:
                 f.material_index=ink
     box(.62,8.67,1.859,.24,.493,.491,"gold",radius=.084,tilt=-10)
+elif rank=="2":
+    # Gatewood photo shows dark oak columns with a clock and display-case
+    # reflections. Add a framed dial face to the existing atrium clock.
+    palette.update(me_clock="c7c2b5",me_bronze="3b2416",me_hand="242329")
+    frame(-49.394,-3.26,39.35)
+    box(-.06,0,4.97,.036,.73,.074,"me_bronze",radius=.012)
+    box(.06,0,4.97,.036,.73,.074,"me_bronze",radius=.012)
+    box(0,0,5.006,.14,.66,.036,"me_clock",radius=.01)
+    for j in range(12):
+        a=j*math.tau/12
+        box(0,.245*math.sin(a),5.019+.245*math.cos(a),.022,.025,.036,"me_bronze",radius=.006)
+    for a,l in ((.18,.18),(3.55,.13)):
+        box(0,l*math.sin(a),5.034+l*math.cos(a),.018,.032,.038,"me_hand",radius=.006,angle=math.degrees(a))
 elif rank=="151":
     frame(-750.4582,495.4768,33.0383)
     # Two wheeled equipment trunks beside the rehearsal room piano.
