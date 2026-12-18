@@ -32,7 +32,7 @@ All ten models reopened in Blender. Each comparison uses matching cameras and li
 | 43 | [Student Health Center (PUSH)](../grades/2026-12-18-cycle-003/43/prior.md) | 8.0 | 8.8 | 7.2 | [8.0](../grades/2026-12-18-cycle-002/43.json) | [Images](../grades/2026-12-18-cycle-002/43/comparison.jpg) | Confirm actual levels and accessible route, check steep slope |
 | 45 | [Krannert Building](../grades/2026-12-18-cycle-003/45/prior.md) | 8.2 | 8.3 | 8.4 | [8.4](../grades/2026-12-18-cycle-002/45.json) | [Images](../grades/2026-12-18-cycle-002/45/comparison.jpg) | Booth count, rolling seats and pier recesses |
 | 47 | [St. Thomas Aquinas Center](../grades/2026-12-18-cycle-003/47/prior.md) | 8.3 | 8.8 | 7.9 | [8.4](../grades/2026-12-18-cycle-002/47.json) | [Images](../grades/2026-12-18-cycle-002/47/comparison.jpg) | Ramp landing, plaque height and count, canopy projection |
-| 49 | [Pi Kappa Phi (Omega)](../reviews/rank-49-pi-kappa-phi-omega.md) | 7.8 | 8.7 | 7.0 | [7.9](../grades/2026-12-18-cycle-002/49.json) | [Images](../grades/2026-12-18-cycle-002/49/comparison.jpg) | Dormer surrounds, marker setback and basement circulation |
+| 49 | [Pi Kappa Phi (Omega)](../grades/2026-12-18-cycle-003/49/prior.md) | 7.8 | 8.7 | 7.0 | [7.9](../grades/2026-12-18-cycle-002/49.json) | [Images](../grades/2026-12-18-cycle-002/49/comparison.jpg) | Dormer surrounds, marker setback and basement circulation |
 
 ## Round 3 · 2026-12-18
 
@@ -47,5 +47,6 @@ All ten models reopened in Blender. Each comparison uses matching cameras and li
 | 43 | [Student Health Center (PUSH)](../reviews/rank-43-student-health-center-push.md) | 8.0 | 8.9 | 7.2 | [8.1](../grades/2026-12-18-cycle-003/43.json) | [Images](../grades/2026-12-18-cycle-003/43/comparison.jpg) | Verify desk and lab levels, steep slope, accessible route and dock returns |
 | 45 | [Krannert Building](../reviews/rank-45-krannert-building.md) | 8.4 | 8.3 | 8.5 | [8.4](../grades/2026-12-18-cycle-003/45.json) | [Images](../grades/2026-12-18-cycle-003/45/comparison.jpg) | Rolling chairs, larger study groups, ceiling transitions and pier recesses |
 | 47 | [St. Thomas Aquinas Center](../reviews/rank-47-st-thomas-aquinas-center.md) | 8.4 | 8.9 | 7.9 | [8.4](../grades/2026-12-18-cycle-003/47.json) | [Images](../grades/2026-12-18-cycle-003/47/comparison.jpg) | Ramp landing, confessionals, panel relief, daylight and canopy depth |
+| 49 | [Pi Kappa Phi (Omega)](../reviews/rank-49-pi-kappa-phi-omega.md) | 7.9 | 8.8 | 7.0 | [7.9](../grades/2026-12-18-cycle-003/49.json) | [Images](../grades/2026-12-18-cycle-003/49/comparison.jpg) | Dormer arches and reflections, marker location, basement stair and seating evidence |
 
-Pi Kappa Phi (Omega) is next in round 3. All ten buildings remain below target.
+Bell Tower is next in round 4. All ten buildings remain below target.

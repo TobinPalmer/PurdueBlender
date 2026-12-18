@@ -1,0 +1,28 @@
+{
+  "rank": 49,
+  "name": "Pi Kappa Phi (Omega)",
+  "asset_sha256": "d6b9bc95480e3440661cd312bf4709561c7727fa608e35bd79739bc20202ee85",
+  "exterior": 8.7,
+  "interior": 7.0,
+  "status": "official",
+  "finding": "Fresh photographic review uses the conservative component scores in the linked packet. West upper window frames improved. Basement circulation, seating schedule and rear cladding remain uncertain.",
+  "previous": "audit/strict_top50/grades/2026-12-18-cycle-002/49/prior.md",
+  "views": [
+    "audit/strict_top50/grades/2026-12-18-cycle-002/49/views.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-002/49/section.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-002/49/19.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-002/49/20.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-002/49/comparison.jpg"
+  ],
+  "references": [
+    "audit/pi_kappa_phi_50e4645/second_pass/sources/chapter_house_front_2019.jpg",
+    "audit/pi_kappa_phi_50e4645/second_pass/sources/chapter_house_front_snow_undated.jpg",
+    "audit/pi_kappa_phi_50e4645/second_pass/sources/chapter_house_front_undated_2021-copy.jpg",
+    "audit/pi_kappa_phi_50e4645/second_pass/sources/esri_aerial_z19_330_n_grant.jpg",
+    "audit/pi_kappa_phi_50e4645/second_pass/sources/recruitment_wide_view_2023.jpg",
+    "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+    "https://purduepikapps.com/alumni/upcoming-alumni-events/",
+    "https://web.ics.purdue.edu/~pikapps/pictures/19992000/composite.jpg"
+  ],
+  "report": "audit/strict_top50/reviews/rank-49-pi-kappa-phi-omega.md"
+}
