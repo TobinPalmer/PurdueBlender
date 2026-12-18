@@ -1,27 +1,25 @@
-# University Hall · Strict review · Rank 5
+# University Hall · Round 1
 
-8.8 ext · 8.0 int · **8.4** combined
-
-Codex · Tobin · 2026-12-18 · [Score record](../grades/2026-12-18/05.json) · [Blender inspection](../tobin/2026-12-18/inspection.json)
+**8.8 exterior · 8.2 interior · 8.5 combined** · 2026-12-18 · Codex, Tobin
 
 University Hall · 672 Oval Drive · Purdue GIS FID 213
-Restored University Hall, 2025 project photographs
 
-[Saved model](../../../modular/buildings/university_hall.blend) · SHA-256 `ad41554a5e97f65251de8139f0dc0d9df1e8377a462cb47c247774ae778e0577`
+[Library](../../../modular/buildings/university_hall.blend) · SHA-256 `3334abfd40ebc35dd1566ea4e2f8e57d6c5876b30794a7a4a807ac0f6bcd6d26`
 
-Standalone with no linked libraries or unpacked paths. LFS digest verified.
+[Score record](../grades/2026-12-18-cycle-001/05.json) · [Baseline](../grades/2026-12-18/05.json) · [Inspection](../grades/2026-12-18-cycle-001/05/inspection.json) · [Section settings](../grades/2026-12-18-cycle-001/05/sections.json)
+
+MSKTD photographs B and D show oak panel frames and a charcoal gallery ceiling. Both overhead grids now use the existing acoustic finish. Seventeen new panel frames follow the two wall runs above the existing black base. Spacing and depth are estimates. The model camera is labeled seminar 245. The previous reference to 246 was unsupported. Both comparisons use identical lighting and camera settings.
+
+Blender 5.3.1 reopened the saved file. Mesh copies validated, bounds and asset collection remained unchanged, and no external paths or linked libraries were found.
 The long central plan and end blocks are visible in section. Compare the gallery opening with D and the stair well with H before adjusting partitions.
 
-## Findings for the next pass
+## Comparison
 
-- **Exterior** · moderate severity · medium confidence · A,J → V · Approach shows thin eave shadows. Check projection and spacing of paired brackets against A, then deepen the returns where needed.
-- **Interior** · moderate severity · medium confidence · B → V · Seminar 246 approach has a bare wall and plain lower band. Recover the oak panels, dark base trim and portrait frame where the corridor match is confirmed.
-- **Interior** · moderate severity · high confidence · C,D → V · Gallery overlook shows a brown ceiling instead of the dark recessed grid. Sample charcoal from D under neutral light and retain pale cross beams.
-- **Interior** · moderate severity · medium confidence · C,F → V · Student commons and classroom 162 views simplify the seating and teaching station. Match chair shells and add the photographed equipment at the lectern.
+![Earlier and revised coffers and oak panels](../grades/2026-12-18-cycle-001/05/comparison.jpg)
 
 ## Exterior
 
-| Criterion | Points | Sources → views | Assessment |
+| Criterion | Award | Sources → views | Assessment |
 |---|---:|---|---|
 | Openings | 2.7/3 | A,J → V,S | Paired bays, arched upper windows and square lower windows align. Sash divisions lose contrast on the narrow ends. |
 | Entries and tower | 2.2/2.5 | A,J → V | The twin raised approaches and offset spire read well. Fine handrails and the lanterns flanking the doors are hard to distinguish. |
@@ -31,20 +29,27 @@ The long central plan and end blocks are visible in section. Compare the gallery
 
 ## Interior
 
-| Criterion | Points | Sources → views | Assessment |
+| Criterion | Award | Sources → views | Assessment |
 |---|---:|---|---|
 | Layout | 2.5/3 | B,C,D,G,H → V,S | Gallery, stair void and glazed seminar approach correspond. Section cannot establish every office partition. |
-| Distinctive rooms | 2.1/2.5 | B,C,D,F → V | Display grid, oval rail inserts and teal teaching wall are recognizable. The commons graphic and seminar wall are sparse. |
+| Distinctive rooms | 2.1/2.5 | B,C,D,F → V | Display grid, oval rail inserts and teal teaching wall are recognizable. The commons graphic and framed artwork still lack detail. |
 | Equipment and furniture | 1.5/2 | B,C,F,I → V | Rows and tables convey classroom use. The lectern equipment and varied lounge seating are simplified. |
-| Finishes and light | 1.1/1.5 | B,C,D → V | Gallery ceiling appears brown instead of charcoal. The carpet pattern and paneled oak below the portrait are weak. |
+| Finishes and light | 1.3/1.5 | B,C,D → V,K,L,M | The charcoal recesses and pale light bands now match D. Stepped oak panels above a black base match B more closely. Grain direction, carpet pattern and illumination still differ. |
 | Consistency | 0.8/1 | B,G,H → V,S | Rail, column and stair views connect plausibly. Secondary corridors and offices remain estimates. |
 
-## Limits
+## Remaining findings
+
+- Moderate · medium confidence · A,J → V · Approach shows thin eave shadows. Check projection and spacing of paired brackets against A, then deepen the returns where needed.
+- Moderate · medium confidence · B → L,M · The closer view shows the existing marble base and frame. Refine the oak grain and frame profile against B. Verify the location before identifying the portrait.
+- Moderate · high confidence · C,D → K,M · The ceiling is now charcoal. Compare rib thickness and inset lighting spacing against D with a matched gallery camera before resizing.
+- Moderate · medium confidence · C,F → V · Student commons and classroom 162 views simplify the seating and teaching station. Match chair shells and add the photographed equipment at the lectern.
+
+## Evidence and views
 
 Roof services and reverse facade lack close coverage.
 Office layout and movable classroom equipment are estimates.
 
-## Evidence and model views
+### Sources
 
 - [A · 2025_Project-Images-on-Website_Purdue-University-Hall_v1-1.jpg](../../../audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v1-1.jpg)
 - [B · 2025_Project-Images-on-Website_Purdue-University-Hall_v14.jpg](../../../audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v14.jpg)
@@ -57,9 +62,15 @@ Office layout and movable classroom equipment are estimates.
 - [I · 2025_Project-Images-on-Website_Purdue-University-Hall_v213.jpg](../../../audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v213.jpg)
 - [J · purdue_2025_hero.jpg](../../../research/second_pass/buildings/university_hall/sources/purdue_2025_hero.jpg)
 - [Gis · purdue_footprint.json](../../../research/second_pass/buildings/university_hall/sources/purdue_footprint.json)
-- [V · views.jpg](../../../audit/campus_photo_review/revisions/5/ad41554a5e97/views.jpg)
-- [S · section.jpg](../../../audit/campus_photo_review/revisions/5/ad41554a5e97/section.jpg)
 
-- A–I · MSKTD & Associates, retrieved 2026-12-07. See audit/university_hall/second_pass/sources/msktd_interiors/index.json
-- J · Purdue University, retrieved 2026-10-28. See research/second_pass/buildings/university_hall/sources/photo_download_index.json
-- Gis · Purdue GIS snapshot consulted 2026-12-18
+### Views
+
+- [V · views.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/05/views.jpg)
+- [S · section.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/05/section.jpg)
+- [K · 10.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/05/10.jpg)
+- [L · 11.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/05/11.jpg)
+- [M · comparison.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/05/comparison.jpg)
+
+- MSKTD & Associates, retrieved 2026-12-07. See audit/university_hall/second_pass/sources/msktd_interiors/index.json
+- Purdue University, retrieved 2026-10-28. See research/second_pass/buildings/university_hall/sources/photo_download_index.json
+- Purdue GIS snapshot consulted 2026-12-18
