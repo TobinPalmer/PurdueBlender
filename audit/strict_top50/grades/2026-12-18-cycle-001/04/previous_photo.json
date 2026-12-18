@@ -1,0 +1,19 @@
+{
+  "rank": 4,
+  "name": "R. B. Wetherill Laboratory of Chemistry",
+  "asset_sha256": "744115ff56a901079f793d5ec81a0b15341d2207830398cc70a428584a363ed8",
+  "exterior": 9.2,
+  "interior": 9.1,
+  "status": "official",
+  "finding": "Strong pale entrance surround and distinctive overhead molecule installation. Check the seating below it.",
+  "previous": "**[10.0/10 ext · 10.0/10 int (r04)](audit/wetherill_laboratory_of_chemistry/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/wetherill_laboratory_of_chemistry/)",
+  "views": [
+    "finished_buildings/wetherill_laboratory_of_chemistry/"
+  ],
+  "references": [
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/east_door_1s02_and_east_facade_1411.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/leighty_commons_1.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/bcce_2006_p24_page.jpg",
+    "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/streetview_north_service_2017.png"
+  ]
+}

@@ -145,12 +145,12 @@
       "name": "R. B. Wetherill Laboratory of Chemistry",
       "owner": "Rossen",
       "asset": "modular/buildings/wetherill_laboratory_of_chemistry.blend",
-      "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-4) · official",
-      "strict_cell": "[8.4/10](audit/strict_top50/reviews/rank-04-r-b-wetherill-laboratory-of-chemistry.md)",
-      "game_cell": "Partial · 711 tested",
+      "official_cell": "[8.6/10 ext · 8.3/10 int](audit/strict_top50/reviews/rank-04-r-b-wetherill-laboratory-of-chemistry.md) · official",
+      "strict_cell": "[8.5/10](audit/strict_top50/reviews/rank-04-r-b-wetherill-laboratory-of-chemistry.md)",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "744115ff56a901079f793d5ec81a0b15341d2207830398cc70a428584a363ed8",
+      "asset_sha256": "538ae3d751ee0ea0676607f87011b8c5b00e6aa6965bbfe6897342f0f5fbc00e",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-4) · official",
       "evidence": {
         "report": "audit/campus_photo_review/README.md",
@@ -374,8 +374,8 @@
       },
       "status": "completed",
       "strict_exterior": 8.6,
-      "strict_interior": 8.1,
-      "strict_combined": 8.4,
+      "strict_interior": 8.3,
+      "strict_combined": 8.5,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -389,7 +389,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/04.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/04.json",
       "review_packet": "audit/strict_top50/reviews/rank-04-r-b-wetherill-laboratory-of-chemistry.md"
     },
     {

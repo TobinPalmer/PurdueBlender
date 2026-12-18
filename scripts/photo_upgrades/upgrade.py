@@ -880,6 +880,68 @@ elif rank == "10":
         for off in (-1.58,0,1.58):
             box(x+off,y,17.49,.035,.038,.78,"steel")
         box(x,y,17.857,3.36,.09,.07,"steel")
+elif rank == "4":
+    # Wetherill, east study bar. Restrict the new reeded finish to the
+    # 5.8 m screen, leaving the cafe and lobby panels on their old shader.
+    frame(0, 0, .38)
+    glazing = collection.all_objects['WTHR2_Interior_Glass'].data
+    key = 'Leighty | horizontal satin glass'
+    mat = bpy.data.materials.get(key)
+    if not mat:
+        mat = bpy.data.materials['WTHR2 | glass_reeded'].copy()
+        mat.name = key
+        nt = mat.node_tree
+        bs = next(node for node in nt.nodes if node.type == 'BSDF_PRINCIPLED')
+        mix = next(node for node in nt.nodes if node.type == 'MIX_SHADER')
+        mix.inputs[0].default_value = .44
+        coord = nt.nodes.new('ShaderNodeTexCoord')
+        wave = nt.nodes.new('ShaderNodeTexWave')
+        wave.bands_direction = 'Z'
+        wave.inputs['Scale'].default_value = 16.0
+        nt.links.new(coord.outputs['Object'], wave.inputs['Vector'])
+        ramp = nt.nodes.new('ShaderNodeValToRGB')
+        ramp.color_ramp.elements[0].color = (.14, .15, .17, 1)
+        ramp.color_ramp.elements[1].color = (.23, .24, .26, 1)
+        nt.links.new(wave.outputs['Fac'], ramp.inputs['Fac'])
+        nt.links.new(ramp.outputs['Color'], bs.inputs['Base Color'])
+        bump = nt.nodes.new('ShaderNodeBump')
+        bump.inputs['Strength'].default_value = .16
+        bump.inputs['Distance'].default_value = .001
+        nt.links.new(wave.outputs['Fac'], bump.inputs['Height'])
+        nt.links.new(bump.outputs['Normal'], bs.inputs['Normal'])
+        glazing.materials.append(mat)
+    idx = glazing.materials.find(key)
+    inv = pose.inverted()
+    panel = []
+    for poly in glazing.polygons:
+        x, y, z = inv @ poly.center
+        if abs(x-4.95)<.009 and -29.901<y<-24.099 and 3.579<z<4.051:
+            panel.append(poly)
+    assert len(panel) == 6, len(panel)
+    for poly in panel:
+        poly.material_index = idx
+    # Duplex receptacles on the seven existing riser plates.
+    for k in range(7):
+        y = -29.3 + .8*k
+        for dy in (-.022, .022):
+            box(5.262, y+dy, 3.465, .004, .039, .047, 'cream')
+            for shift in (-.006, .006):
+                box(5.2645, y+dy+shift, 3.471, .001, .0028, .009, 'coal')
+            box(5.2645, y+dy, 3.456, .001, .005, .005, 'coal')
+    # Slim open laptops, loose papers and a folded paper journal as seen
+    # on the study ledge. Keep two seats clear for the counter comparison.
+    for y in (-28.5, -26.9, -24.5):
+        box(5.665, y, 3.388, .226, .329, .016, 'steel')
+        box(5.63, y, 3.397, .119, .289, .002, 'coal')
+        for row in range(5):
+            for col in range(13):
+                box(5.59+row*.021, y+(col-6)*.021, 3.399, .017, .018, .002, 'navy')
+        box(5.728, y, 3.397, .065, .115, .002, 'sky')
+        box(5.53, y, 3.505, .011, .328, .224, 'coal', tilt=-12)
+        box(5.536, y, 3.506, .002, .307, .202, 'sky', tilt=-12)
+    for y in (-29.3, -25.3):
+        journal(5.644, y, 3.38, 'navy', 9)
+        box(5.19, y+.19, 3.584, .183, .26, .008, 'paper', -7)
 elif rank == "2":
     # Gatewood display cases. The original glass shelf tops are the support
     # planes. Keep the contents inside the corner posts and off the glass doors.
