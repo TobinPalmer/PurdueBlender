@@ -2270,12 +2270,12 @@
       "name": "University Lutheran Church",
       "owner": "Tobin",
       "asset": "modular/buildings/university_lutheran_church_20903f1.blend",
-      "official_cell": "[8.6/10 ext · 8.4/10 int](audit/strict_top50/reviews/rank-39-university-lutheran-church.md) · official",
-      "strict_cell": "[8.5/10](audit/strict_top50/reviews/rank-39-university-lutheran-church.md)",
+      "official_cell": "[8.6/10 ext · 8.5/10 int](audit/strict_top50/reviews/rank-39-university-lutheran-church.md) · official",
+      "strict_cell": "[8.6/10](audit/strict_top50/reviews/rank-39-university-lutheran-church.md)",
       "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "3ff60d261fb5190a2d0b44f23c19d3396c56456369651e1b3bb67446afc97e1b",
+      "asset_sha256": "5d06b82288db12e3c7c70b7e048e81fd1131069885fe4a111ad36dbf4eb37b29",
       "official_baseline": "[9.2/10 ext · 9.4/10 int](audit/campus_photo_review/revisions/39/1d20bba4e6b9/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/39/1d20bba4e6b9/README.md",
@@ -2293,8 +2293,8 @@
       },
       "status": "completed",
       "strict_exterior": 8.6,
-      "strict_interior": 8.4,
-      "strict_combined": 8.5,
+      "strict_interior": 8.5,
+      "strict_combined": 8.6,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -2310,7 +2310,7 @@
       "grader": "Tobin",
       "grade_basis": "independent_strict_review",
       "review_packet": "audit/strict_top50/reviews/rank-39-university-lutheran-church.md",
-      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-004/39.json"
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-005/39.json"
     },
     {
       "rank": 40,

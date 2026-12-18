@@ -1267,18 +1267,18 @@
   "modular/buildings/university_lutheran_church_20903f1.blend": {
     "rank": 39,
     "name": "University Lutheran Church",
-    "asset_sha256": "3ff60d261fb5190a2d0b44f23c19d3396c56456369651e1b3bb67446afc97e1b",
+    "asset_sha256": "5d06b82288db12e3c7c70b7e048e81fd1131069885fe4a111ad36dbf4eb37b29",
     "exterior": 8.6,
-    "interior": 8.4,
+    "interior": 8.5,
     "status": "official",
-    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Café upholstery and cushion contacts improved. Seating layout, pendant spacing and letter weight remain unresolved.",
-    "previous": "audit/strict_top50/grades/2026-12-18-cycle-004/39/prior.md",
+    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Pressed-tin ceiling seams and relief now follow E more closely. Seating layout, pendant spacing and letter weight remain unresolved.",
+    "previous": "audit/strict_top50/grades/2026-12-18-cycle-005/39/prior.md",
     "views": [
-      "audit/strict_top50/grades/2026-12-18-cycle-004/39/views.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-004/39/section.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-004/39/13.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-004/39/14.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-004/39/comparison.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-005/39/views.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/39/section.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/39/13.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/39/14.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/39/comparison.jpg"
     ],
     "references": [
       "audit/university_lutheran_church_20903f1/second_pass/sources/aerial_esri_z19_clean.jpg",
