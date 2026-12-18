@@ -674,6 +674,59 @@ elif rank == "6":
         box(-u,5.95,4.57,.55,.68,.055,"oak",radius=.018)
         for j in range(3):
             box(-u,5.95,4.606+j*.014,.22,.31,.012,"paper",j*7)
+    # Room 200, measured on the saved service fittings. Replace the four
+    # white proxy bars with a mesh inscription, using Blender's built-in font.
+    service = collection.all_objects["HOVD2_Service_Fittings"]
+    room = Matrix(((-.6334,.7738,0,0),(.7738,.6334,0,0),(0,0,1,0),(0,0,0,1)))
+    local = room.inverted() @ service.matrix_world
+    sign = bmesh.new()
+    sign.from_mesh(service.data)
+    bars = [v for v in sign.verts if 7.07 < (local@v.co).x < 7.34
+            and 1.521 < (local@v.co).y < 1.526 and 9.57 < (local@v.co).z < 9.60]
+    assert len(bars) in (0, 80), len(bars)
+    if bars:
+        bmesh.ops.delete(sign, geom=bars, context='VERTS')
+        sign.to_mesh(service.data)
+    sign.free()
+    font = bpy.data.curves.new('HOVD inscription', 'FONT')
+    font.body = 'Office of the President'
+    font.align_x = 'CENTER'
+    font.align_y = 'CENTER'
+    font.extrude = .015
+    lettering = bpy.data.objects.new('Temporary inscription', font)
+    collection.objects.link(lettering)
+    bpy.context.view_layer.update()
+    letters = lettering.to_mesh()
+    scale = .289 / lettering.dimensions.x
+    slot = finish_slot("paper")
+    points = [bm.verts.new(room @ Vector((7.2-v.co.x*scale, 1.5245-v.co.z*scale,
+                                          9.584+v.co.y*scale))) for v in letters.vertices]
+    for poly in letters.polygons:
+        bm.faces.new([points[i] for i in poly.vertices]).material_index = slot
+    lettering.to_mesh_clear()
+    bpy.data.objects.remove(lettering, do_unlink=True)
+    bpy.data.curves.remove(font)
+    # Cream floral upholstery visible from the glazed entrance. Small
+    # stitched loops use an object-space weave across the two waiting chairs.
+    cloth = bpy.data.materials['HOVD2_Upholstery_Cream']
+    nt = cloth.node_tree
+    if not nt.nodes.get('HOVD embroidered loops'):
+        coord = nt.nodes.new('ShaderNodeTexCoord')
+        pattern = nt.nodes.new('ShaderNodeTexVoronoi')
+        pattern.inputs['Scale'].default_value = 14
+        pattern.inputs['Randomness'].default_value = .14
+        nt.links.new(coord.outputs['Object'], pattern.inputs['Vector'])
+        yarn = nt.nodes.new('ShaderNodeValToRGB')
+        yarn.name = 'HOVD embroidered loops'
+        c = yarn.color_ramp
+        c.elements[0].position = .29
+        c.elements[0].color = (.43,.34,.25,1)
+        c.elements[1].position = .38
+        c.elements[1].color = (.43,.34,.25,1)
+        c.elements.new(.335).color = (.78,.68,.51,1)
+        nt.links.new(pattern.outputs['Distance'], yarn.inputs['Fac'])
+        shader = next(node for node in nt.nodes if node.type == 'BSDF_PRINCIPLED')
+        nt.links.new(yarn.outputs['Color'], shader.inputs['Base Color'])
 elif rank == "16":
     # West lobby poster vitrines and the vertical ribs surrounding Loeb's doors.
     frame()

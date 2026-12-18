@@ -55,15 +55,15 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 The totals include [Kyle’s eight libraries](#kyles-new-building-libraries). The **232** ranked buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**148 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
+**147 of 240** currently score at least 9 on both sides. **238 of 240** have current official grades.
 
 | Owner | Buildings | Graded | Both ≥ 9 | Remaining |
 | --- | ---: | ---: | ---: | ---: |
 | Tobin | 143 | 143 | 94 | 49 |
-| Rossen | 41 | 41 | 28 | 13 |
+| Rossen | 41 | 41 | 27 | 14 |
 | Tobin Mac | 48 | 48 | 22 | 26 |
 | Kyle | 8 | 6 | 4 | 4 |
-| All buildings | 240 | 238 | 148 | 92 |
+| All buildings | 240 | 238 | 147 | 93 |
 <!-- 10-of-10-progress:end -->
 
 Each row links to the current assessment, evidence and earlier grades. The designated grader issues **official** scores for the saved file. **Verified** identifies an additional independent review. The [December baseline](audit/campus_photo_review/README.md) includes limited-evidence assessments. Aerials, plans and renders alone cannot certify room accuracy. The [earlier galleries](finished_buildings/README.md) remain available as history.
@@ -81,7 +81,7 @@ The [strict top-50 queue](audit/strict_top50/README.md) follows the [strict grad
 | 3 | [Bell Tower](modular/buildings/bell_tower.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/3/13f52ccb99ff/README.md) · official | [8.0/10](audit/strict_top50/reviews/rank-03-bell-tower.md) | Partial · 7 tested |
 | 4 | [R. B. Wetherill Laboratory of Chemistry](modular/buildings/wetherill_laboratory_of_chemistry.blend) | Rossen | [8.6/10 ext · 8.3/10 int](audit/strict_top50/reviews/rank-04-r-b-wetherill-laboratory-of-chemistry.md) · official | [8.5/10](audit/strict_top50/reviews/rank-04-r-b-wetherill-laboratory-of-chemistry.md) | Retest required |
 | 5 | [University Hall](modular/buildings/university_hall.blend) | Tobin | [9.3/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/5/ad41554a5e97/README.md) · official | [8.4/10](audit/strict_top50/reviews/rank-05-university-hall.md) | Partial · 197 tested |
-| 6 | [Hovde Hall](modular/buildings/hovde_hall.blend) | Rossen | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/6/c79d58be5ebb/README.md) · official | [8.3/10](audit/strict_top50/reviews/rank-06-hovde-hall.md) | Partial · 303 tested |
+| 6 | [Hovde Hall](modular/buildings/hovde_hall.blend) | Rossen | [9.1/10 ext · 8.0/10 int](audit/strict_top50/reviews/rank-06-hovde-hall.md) · official | [8.6/10](audit/strict_top50/reviews/rank-06-hovde-hall.md) | Retest required |
 | 7 | [Electrical Engineering](modular/buildings/electrical_engineering.blend) | Tobin | [9.4/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/7/221a4315b179/README.md) · official | — | Partial · 628 tested |
 | 8 | [Potter Engineering](modular/buildings/potter_engineering.blend) | Rossen | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/8/402523711586/README.md) · official | [8.5/10](audit/strict_top50/reviews/rank-08-potter-engineering.md) | Partial · 88 tested |
 | 9 | [Stanley Coulter Hall](modular/buildings/stanley_coulter_hall.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/9/ad6c53efe074/README.md) · official | — | Partial · 472 tested |

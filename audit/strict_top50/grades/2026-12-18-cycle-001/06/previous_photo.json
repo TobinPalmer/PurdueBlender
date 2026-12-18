@@ -1,0 +1,26 @@
+{
+  "rank": 6,
+  "name": "Hovde Hall",
+  "asset_sha256": "c79d58be5ebb98722d56449d02989c90ab6a76e8f4df8c22ec18645a8f9989dc",
+  "exterior": 9.1,
+  "interior": 9.1,
+  "status": "official",
+  "finding": "The unchanged portico, broad stair, pediment, two wings and red roof were checked from the elevated corners, front, roof and elevations. Fine stone joints and portions of the rear remain simplified. The meeting room now has a polished wood top, dark upholstered chairs and twelve navy writing pads with small stacks of cards, taking cues from the 2016 photograph. The lobby view shows the cream waiting seats and portrait grouping. Checked stair circulation, executive office seating and the new inspectable desk telephone at close range. The conference photo establishes furniture finishes, not the precise room layout. Cabinet positions, telephone model, contents of the office and the placement of individual pads are interpretations.",
+  "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/hovde_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/hovde_hall/)",
+  "views": [
+    "audit/campus_photo_review/revisions/6/c79d58be5ebb/views.jpg",
+    "audit/campus_photo_review/revisions/6/c79d58be5ebb/section.jpg"
+  ],
+  "references": [
+    "research/second_pass/buildings/hovde_hall/sources/purdue_2015_front.jpg",
+    "audit/hovde_hall/second_pass/sources/commons_77510_hall_of_music_and_admin_pd.jpg",
+    "audit/hovde_hall/second_pass/sources/fountain_2016_01.jpg",
+    "audit/hovde_hall/second_pass/sources/panoramio_2013_zhao.jpg",
+    "audit/hovde_hall/second_pass/sources/oep_aed_hovd_200_2026.jpg",
+    "research/second_pass/buildings/hovde_hall/sources/maps_front_stairs_tyler_2013.png",
+    "research/second_pass/buildings/hovde_hall/sources/streetview_northwest_rear_oblique_2009.png",
+    "research/second_pass/buildings/hovde_hall/sources/streetview_rear_northwest_context_2009.png",
+    "audit/hovde_hall/second_pass/sources/purdue_today_daniels_hovde_conf_2016.jpg"
+  ],
+  "report": "audit/campus_photo_review/revisions/6/c79d58be5ebb/README.md"
+}

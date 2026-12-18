@@ -441,12 +441,12 @@
       "name": "Hovde Hall",
       "owner": "Rossen",
       "asset": "modular/buildings/hovde_hall.blend",
-      "official_cell": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/6/c79d58be5ebb/README.md) · official",
-      "strict_cell": "[8.3/10](audit/strict_top50/reviews/rank-06-hovde-hall.md)",
-      "game_cell": "Partial · 303 tested",
+      "official_cell": "[9.1/10 ext · 8.0/10 int](audit/strict_top50/reviews/rank-06-hovde-hall.md) · official",
+      "strict_cell": "[8.6/10](audit/strict_top50/reviews/rank-06-hovde-hall.md)",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "c79d58be5ebb98722d56449d02989c90ab6a76e8f4df8c22ec18645a8f9989dc",
+      "asset_sha256": "dd66f1778db0594d47e10dd6649a84ad46f29c045aa9583cde018608c86ee9e0",
       "official_baseline": "[9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/6/c79d58be5ebb/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/6/c79d58be5ebb/README.md",
@@ -461,8 +461,8 @@
       },
       "status": "completed",
       "strict_exterior": 9.1,
-      "strict_interior": 7.4,
-      "strict_combined": 8.3,
+      "strict_interior": 8.0,
+      "strict_combined": 8.6,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -476,7 +476,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/06.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/06.json",
       "review_packet": "audit/strict_top50/reviews/rank-06-hovde-hall.md"
     },
     {

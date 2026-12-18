@@ -143,28 +143,34 @@
   "modular/buildings/hovde_hall.blend": {
     "rank": 6,
     "name": "Hovde Hall",
-    "asset_sha256": "c79d58be5ebb98722d56449d02989c90ab6a76e8f4df8c22ec18645a8f9989dc",
+    "asset_sha256": "dd66f1778db0594d47e10dd6649a84ad46f29c045aa9583cde018608c86ee9e0",
     "exterior": 9.1,
-    "interior": 9.1,
+    "interior": 8.0,
     "status": "official",
-    "finding": "The unchanged portico, broad stair, pediment, two wings and red roof were checked from the elevated corners, front, roof and elevations. Fine stone joints and portions of the rear remain simplified. The meeting room now has a polished wood top, dark upholstered chairs and twelve navy writing pads with small stacks of cards, taking cues from the 2016 photograph. The lobby view shows the cream waiting seats and portrait grouping. Checked stair circulation, executive office seating and the new inspectable desk telephone at close range. The conference photo establishes furniture finishes, not the precise room layout. Cabinet positions, telephone model, contents of the office and the placement of individual pads are interpretations.",
-    "previous": "**[10.0/10 ext · 10.0/10 int (r03)](audit/hovde_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/hovde_hall/)",
+    "finding": "The lawn approach in R1 and R4 supports the pediment, column spacing and wings. The high contrast on the stair edging in the photo is less apparent in 05. Check the carved ends from close range before modifying their geometry. Correction to the first review. View 10 shows a different office. The original Room 200 already had cream armchairs, a tan floor band and a faceted counter. Views 00–02 now show those elements along with the new lettering and upholstery. R5 shows larger flower motifs, a busier desktop and screens with richer content. R9 supports the meeting table and navy pads, but the exact identity of the conference room is uncertain. Check the wall display and room plan next.",
+    "previous": "audit/campus_photo_review/revisions/6/c79d58be5ebb/README.md",
     "views": [
-      "audit/campus_photo_review/revisions/6/c79d58be5ebb/views.jpg",
-      "audit/campus_photo_review/revisions/6/c79d58be5ebb/section.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-001/06/00.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/06/01.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/06/02.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/06/03.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/06/04.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/06/05.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/06/06.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/06/07.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/06/08.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/06/09.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/06/10.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/06/11.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-001/06/section.jpg"
     ],
     "references": [
       "research/second_pass/buildings/hovde_hall/sources/purdue_2015_front.jpg",
-      "audit/hovde_hall/second_pass/sources/commons_77510_hall_of_music_and_admin_pd.jpg",
-      "audit/hovde_hall/second_pass/sources/fountain_2016_01.jpg",
       "audit/hovde_hall/second_pass/sources/panoramio_2013_zhao.jpg",
       "audit/hovde_hall/second_pass/sources/oep_aed_hovd_200_2026.jpg",
-      "research/second_pass/buildings/hovde_hall/sources/maps_front_stairs_tyler_2013.png",
-      "research/second_pass/buildings/hovde_hall/sources/streetview_northwest_rear_oblique_2009.png",
-      "research/second_pass/buildings/hovde_hall/sources/streetview_rear_northwest_context_2009.png",
       "audit/hovde_hall/second_pass/sources/purdue_today_daniels_hovde_conf_2016.jpg"
     ],
-    "report": "audit/campus_photo_review/revisions/6/c79d58be5ebb/README.md"
+    "report": "audit/strict_top50/reviews/rank-06-hovde-hall.md"
   },
   "modular/buildings/electrical_engineering.blend": {
     "rank": 7,

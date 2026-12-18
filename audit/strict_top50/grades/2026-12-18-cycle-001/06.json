@@ -1,0 +1,472 @@
+{
+  "rank": 6,
+  "asset": "modular/buildings/hovde_hall.blend",
+  "asset_sha256": "dd66f1778db0594d47e10dd6649a84ad46f29c045aa9583cde018608c86ee9e0",
+  "identity": "HOVD · Frederick L. Hovde Hall of Administration · 610 Purdue Mall",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D473&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 9.1,
+  "interior": 8.0,
+  "combined": 8.6,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.8,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "section"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.3,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "section"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "section"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.3,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "section"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.9,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "views": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "section"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.4,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R5",
+          "R9"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "section"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R5",
+          "R9"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "section"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.5,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R5",
+          "R9"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "section"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R5",
+          "R9"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "section"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R5",
+          "R9"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "section"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R1": "research/second_pass/buildings/hovde_hall/sources/purdue_2015_front.jpg",
+    "R4": "audit/hovde_hall/second_pass/sources/panoramio_2013_zhao.jpg",
+    "R5": "audit/hovde_hall/second_pass/sources/oep_aed_hovd_200_2026.jpg",
+    "R9": "audit/hovde_hall/second_pass/sources/purdue_today_daniels_hovde_conf_2016.jpg"
+  },
+  "publishers": "Purdue, Panoramio and Purdue Today",
+  "views": {
+    "00": "audit/strict_top50/grades/2026-12-18-cycle-001/06/00.jpg",
+    "01": "audit/strict_top50/grades/2026-12-18-cycle-001/06/01.jpg",
+    "02": "audit/strict_top50/grades/2026-12-18-cycle-001/06/02.jpg",
+    "03": "audit/strict_top50/grades/2026-12-18-cycle-001/06/03.jpg",
+    "04": "audit/strict_top50/grades/2026-12-18-cycle-001/06/04.jpg",
+    "05": "audit/strict_top50/grades/2026-12-18-cycle-001/06/05.jpg",
+    "06": "audit/strict_top50/grades/2026-12-18-cycle-001/06/06.jpg",
+    "07": "audit/strict_top50/grades/2026-12-18-cycle-001/06/07.jpg",
+    "08": "audit/strict_top50/grades/2026-12-18-cycle-001/06/08.jpg",
+    "09": "audit/strict_top50/grades/2026-12-18-cycle-001/06/09.jpg",
+    "10": "audit/strict_top50/grades/2026-12-18-cycle-001/06/10.jpg",
+    "11": "audit/strict_top50/grades/2026-12-18-cycle-001/06/11.jpg",
+    "section": "audit/strict_top50/grades/2026-12-18-cycle-001/06/section.jpg"
+  },
+  "limitations": [
+    "Office 200 is a limited sample. Other office layouts, secondary stairs and rear roof details are estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R1",
+        "R4"
+      ],
+      "views": [
+        "03",
+        "04",
+        "05",
+        "06"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "The lawn approach in R1 and R4 supports the pediment, column spacing and wings. The high contrast on the stair edging in the photo is less apparent in 05. Check the carved ends from close range before modifying their geometry."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R5",
+        "R9"
+      ],
+      "views": [
+        "00",
+        "01",
+        "02",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11"
+      ],
+      "severity": "moderate",
+      "confidence": "low",
+      "observation_and_action": "Correction to the first review. View 10 shows a different office. The original Room 200 already had cream armchairs, a tan floor band and a faceted counter. Views 00–02 now show those elements along with the new lettering and upholstery. R5 shows larger flower motifs, a busier desktop and screens with richer content. R9 supports the meeting table and navy pads, but the exact identity of the conference room is uncertain. Check the wall display and room plan next."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/hovde_hall.blend",
+    "sha256": "dd66f1778db0594d47e10dd6649a84ad46f29c045aa9583cde018608c86ee9e0",
+    "version": "5.3.1",
+    "collection": "Asset_hovde_hall",
+    "meshes": 403,
+    "bounds": [
+      [
+        -43.5443,
+        -19.5213,
+        0.0
+      ],
+      [
+        18.2016,
+        49.1239,
+        20.5254
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": [],
+    "invalid": [],
+    "views": [
+      [
+        "in detail reception",
+        [
+          -3.9683399999999995,
+          6.80558,
+          9.46
+        ],
+        [
+          -1.3584479999999988,
+          8.605936,
+          9.19
+        ],
+        21
+      ],
+      [
+        "in detail sign",
+        [
+          -3.6241820000000002,
+          6.3377740000000005,
+          9.59
+        ],
+        [
+          -3.3688279999999997,
+          6.5467960000000005,
+          9.65
+        ],
+        14
+      ],
+      [
+        "in detail waiting",
+        [
+          -3.4916479999999996,
+          8.307136,
+          9.19
+        ],
+        [
+          -1.7703959999999994,
+          7.041072,
+          8.49
+        ],
+        22
+      ],
+      [
+        "approach",
+        [
+          85.69239999999999,
+          18.453199999999992,
+          26
+        ],
+        [
+          -11.2608,
+          15.335600000000001,
+          8
+        ],
+        30
+      ],
+      [
+        "rear",
+        [
+          -106.10480000000001,
+          19.113600000000012,
+          30
+        ],
+        [
+          -11.2608,
+          15.335600000000001,
+          8
+        ],
+        32
+      ],
+      [
+        "portico",
+        [
+          30.99416800000001,
+          50.544024,
+          5
+        ],
+        [
+          -4.600631999999998,
+          21.407624,
+          9
+        ],
+        27
+      ],
+      [
+        "roof",
+        [
+          -8.0,
+          -36.0,
+          155
+        ],
+        [
+          -12.0,
+          15.0,
+          0
+        ],
+        32
+      ],
+      [
+        "in lobby",
+        [
+          -8.343179999999998,
+          25.34826,
+          5.59
+        ],
+        [
+          -6.792699999999999,
+          13.823900000000002,
+          5.2
+        ],
+        19
+      ],
+      [
+        "in stairs",
+        [
+          -11.874351999999998,
+          15.453664,
+          5.59
+        ],
+        [
+          -19.302832,
+          9.373024000000001,
+          7.19
+        ],
+        19
+      ],
+      [
+        "in trustees",
+        [
+          -20.538678,
+          32.811246000000004,
+          9.57
+        ],
+        [
+          -12.684517999999999,
+          23.216126,
+          8.97
+        ],
+        23
+      ],
+      [
+        "in office",
+        [
+          -8.86465,
+          13.35555,
+          9.57
+        ],
+        [
+          -6.25296,
+          22.79472,
+          8.87
+        ],
+        19
+      ],
+      [
+        "in desk",
+        [
+          -6.88,
+          18.59,
+          9.28
+        ],
+        [
+          -6.52,
+          19,
+          8.8
+        ],
+        45
+      ]
+    ],
+    "stable": true,
+    "lighting": "Cycles 3 spp denoised, AgX, world RGB .82 .88 1, 1.4m camera fill 550W interior / 60W detail / off exterior"
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The stair and corridor remain continuous in the sampled views. Correcting the room comparison raises the layout and consistency estimates by 0.1 each. The reception identification and matching features add 0.2 to distinctive spaces. The chair and counter evidence adds 0.1 to fixtures and the pattern adds 0.1 to finishes.",
+  "change": "Replaced four white blocks on the Room 200 hanging sign with a mesh inscription and added a loop pattern to the cream waiting chairs. Both changes use the March 2026 emergency office photograph. No external font or texture is needed.",
+  "previous_report": "audit/strict_top50/grades/2026-12-18/06.json",
+  "cycle": 1
+}
