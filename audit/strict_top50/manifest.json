@@ -99,9 +99,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/bell_tower.blend",
       "official_cell": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/3/13f52ccb99ff/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.0/10](audit/strict_top50/reviews/rank-03-bell-tower.md)",
       "game_cell": "Partial · 7 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "13f52ccb99ff2e040a3e768176e46d30e2579b468d2b06b96aac418f0bad79a6",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/3/13f52ccb99ff/README.md) · official",
@@ -119,24 +119,26 @@
           "audit/campus_photo_review/revisions/3/13f52ccb99ff/views.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.4,
+      "strict_interior": 7.6,
+      "strict_combined": 8.0,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "No direct service stair, clock drive or electrical room photographs. Treat hidden routing and finishes as estimates.",
+        "Oblique daylight renders do not verify nighttime illumination or all four clock rims."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-03-bell-tower.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-03-bell-tower.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/03.json"
     },
     {
       "rank": 4,
@@ -396,9 +398,9 @@
       "owner": "Tobin",
       "asset": "modular/buildings/university_hall.blend",
       "official_cell": "[9.3/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/5/ad41554a5e97/README.md) · official",
-      "strict_cell": "—",
+      "strict_cell": "[8.4/10](audit/strict_top50/reviews/rank-05-university-hall.md)",
       "game_cell": "Partial · 197 tested",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-18",
       "model_exists": true,
       "asset_sha256": "ad41554a5e97f65251de8139f0dc0d9df1e8377a462cb47c247774ae778e0577",
       "official_baseline": "[9.3/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/5/ad41554a5e97/README.md) · official",
@@ -413,24 +415,26 @@
           "audit/campus_photo_review/revisions/5/ad41554a5e97/views.jpg"
         ]
       },
-      "status": "queued",
-      "strict_exterior": null,
-      "strict_interior": null,
-      "strict_combined": null,
+      "status": "completed",
+      "strict_exterior": 8.8,
+      "strict_interior": 8.0,
+      "strict_combined": 8.4,
       "gates": {
-        "identity": false,
-        "coverage": false,
-        "evidence_quality": false,
-        "exact_file": false,
-        "discrepancy_log": false,
-        "portability": false
+        "identity": true,
+        "coverage": true,
+        "evidence_quality": true,
+        "exact_file": true,
+        "discrepancy_log": true,
+        "portability": true
       },
       "limitations": [
-        "Official scores are background only. Independent review pending."
+        "Roof services and reverse facade lack close coverage.",
+        "Office layout and movable classroom equipment are estimates."
       ],
       "grader": "Tobin",
-      "grade_basis": "pending_independent_review",
-      "review_packet": "audit/strict_top50/reviews/rank-05-university-hall.md"
+      "grade_basis": "independent_strict_review",
+      "review_packet": "audit/strict_top50/reviews/rank-05-university-hall.md",
+      "strict_report": "audit/strict_top50/grades/2026-12-18/05.json"
     },
     {
       "rank": 6,
@@ -2915,9 +2919,9 @@
   ],
   "summary": {
     "total": 49,
-    "completed": 26,
-    "queued": 23,
-    "not_started": 23,
+    "completed": 28,
+    "queued": 21,
+    "not_started": 21,
     "excluded_agricultural": 1
   }
 }

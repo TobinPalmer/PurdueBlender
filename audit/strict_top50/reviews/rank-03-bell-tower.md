@@ -1,68 +1,59 @@
-# Strict review packet · Rank 3 · Bell Tower
+# Bell Tower · Strict review · Rank 3
 
-**Status:** `queued`
-**Grader:** Tobin
-**Asset:** [`modular/buildings/bell_tower.blend`](../../../modular/buildings/bell_tower.blend)
-**SHA-256 at inventory:** `13f52ccb99ff2e040a3e768176e46d30e2579b468d2b06b96aac418f0bad79a6`
-**Existing official baseline:** [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/3/13f52ccb99ff/README.md) · official
-**Existing report:** `audit/campus_photo_review/revisions/3/13f52ccb99ff/README.md`
-**Strict result:** Pending independent review
-**Grade basis:** `pending_independent_review`
+8.4 ext · 7.6 int · **8.0** combined
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
+Codex · Tobin · 2026-12-18 · [Score record](../grades/2026-12-18/03.json) · [Blender inspection](../tobin/2026-12-18/inspection.json)
 
-## Evidence inventory
+BELL · Bell Tower · 325 Centennial Mall Drive · Purdue GIS FID 290
+Current four-bell tower, December 2026 library
 
-- Public URLs indexed: **2**
-- Local evidence files indexed: **2**
+[Saved model](../../../modular/buildings/bell_tower.blend) · SHA-256 `13f52ccb99ff2e040a3e768176e46d30e2579b468d2b06b96aac418f0bad79a6`
 
-### Public sources to verify and expand
+Standalone with no linked libraries or unpacked paths. LFS digest verified.
+At 37.95 m the four differently sized bell sections sit within the square frame. This cut does not verify stair landings.
 
-- https://care.purdue.edu/image
-- https://ontour.admi
+## Findings for the next pass
 
-## Required actions
+- **Exterior** · moderate severity · medium confidence · B → V · Crown view shows a stubby tip and bold clock outline. Measure the finial against the eave width and check the dial rim at matched scale before modifying either.
+- **Exterior** · moderate severity · high confidence · A → V · Entry view has uniform gray feet. Add fine stone aggregate and subtle base staining to match the pier close-up.
+- **Interior** · moderate severity · high confidence · C → V · Bell lips show broad smooth shoulders. Match the raised casting rings and uneven patina, leaving unreadable inscriptions unresolved.
+- **Interior** · moderate severity · low confidence · B,D → V · Lower and stair views show yellow rails and strip fixtures beyond the public sightline. Obtain service photographs before changing their routing or claiming an exact match.
 
-1. Confirm the Purdue identity, address, construction phase, and GIS footprint against a current public source.
-2. Add dated public photographs for every accessible elevation, corners, entrances, roof, and service side. Mark unavailable views explicitly.
-3. Add official plans, room schedules, or public interior photographs for each floor, stair, bathroom/service zone, and signature room. Do not infer hidden rooms from exterior imagery.
-4. Reopen the exact saved `.blend` with scripts disabled. Record bounds, dependencies, collection name, and a fresh SHA-256.
-5. Render matched exterior obliques and interior walkthrough views. For every mismatch record source URL, model view, severity, confidence, and a corrective modeling task.
-6. Apply only evidence-supported corrections, save the asset, refresh the hash, and repeat the gates before entering scores.
+## Exterior
 
-## Exterior score sheet
+| Criterion | Points | Sources → views | Assessment |
+|---|---:|---|---|
+| Openings and clock faces | 2.6/3 | A,B → V | Open pavilion and upper round arches match. The dial perimeter reads much heavier than the finer divided rim in B. |
+| Entry and crown | 2.1/2.5 | A,B → V | The through arch and stepped courses are present. The roof apex ends in a short bright cap in the crown view where B shows a long needle. |
+| Proportions and roof | 1.8/2 | B,D → V,S | The square ribbed roof and stepped brick shaft read correctly at distance. Roof pitch is a visual estimate. |
+| Materials and relief | 1.1/1.5 | A,D → V | Pale bands contrast with the shaft. The gray plinth lacks the granular variation visible at the foot of A. |
+| Elevation consistency | 0.8/1 | B,D → V,S | Four consistent elevations and two obliques. D establishes only part of the perimeter. |
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Openings, rhythm, frames, glazing | 3.0 | — | — |
-| Entrances and defining architecture | 2.5 | — | — |
-| Proportions, wings, setbacks, roof | 2.0 | — | — |
-| Materials, trim, depth | 1.5 | — | — |
-| Consistency across elevations/obliques | 1.0 | — | — |
-| **Exterior total** | **10.0** | **—** | **Do not round until all five awards are justified.** |
+## Interior
 
-## Interior score sheet
+| Criterion | Points | Sources → views | Assessment |
+|---|---:|---|---|
+| Access and circulation | 2.0/3 | A,B,C → V,S | The public walk passes between four piers and the belfry sits above the clocks. The service stair route is an estimate with no direct photographic confirmation. |
+| Belfry and clock spaces | 2.2/2.5 | B,C → V,S | The section shows four unequal bells and the two upward views confirm suspensions. The room behind the dials is less certain. |
+| Fixtures and hardware | 1.6/2 | C → V | Clappers, mounts and framing are present. The real cast lettering and fine shoulder rings are less distinct in the bell lip view. |
+| Lighting and finishes | 1.1/1.5 | C,D → V | Patinated metal reads clearly but the warm luminous crown in D is untested. Shaft lights and yellow rails are inferred. |
+| Walkthrough consistency | 0.7/1 | A,B,C → V,S | Pavilion, lower stair, clock and bell views form a plausible sequence. No source follows the hidden transitions. |
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Spatial layout, levels, circulation | 3.0 | — | — |
-| Distinctive rooms, purpose, features | 2.5 | — | — |
-| Furniture, equipment, fixtures | 2.0 | — | — |
-| Materials, finishes, lighting | 1.5 | — | — |
-| Consistency through walkthrough/floors | 1.0 | — | — |
-| **Interior total** | **10.0** | **—** | **A missing or unjudgeable area remains incomplete.** |
+## Limits
 
-## Gates
+No direct service stair, clock drive or electrical room photographs. Treat hidden routing and finishes as estimates.
+Oblique daylight renders do not verify nighttime illumination or all four clock rims.
 
-- [ ] Identity
-- [ ] Coverage of exterior and interior
-- [ ] Evidence quality for every awarded criterion
-- [ ] Exact-file reopen and stable hash
-- [ ] Discrepancy log with corrective decisions
-- [ ] Portable repository-relative links
+## Evidence and model views
 
-## Correction log
+- [A · purdue_base_arch.webp](../../../research/second_pass/buildings/bell_tower/sources/purdue_base_arch.webp)
+- [B · purdue_belfry_close.webp](../../../research/second_pass/buildings/bell_tower/sources/purdue_belfry_close.webp)
+- [C · alumnus_four_bells.jpg](../../../research/second_pass/buildings/bell_tower/sources/alumnus_four_bells.jpg)
+- [D · purdue_elevated_ese.webp](../../../research/second_pass/buildings/bell_tower/sources/purdue_elevated_ese.webp)
+- [G · purdue_footprint.json](../../../research/second_pass/buildings/bell_tower/sources/purdue_footprint.json)
+- [V · views.jpg](../../../audit/campus_photo_review/revisions/3/13f52ccb99ff/views.jpg)
+- [S · section.jpg](../../../audit/campus_photo_review/revisions/3/13f52ccb99ff/section.jpg)
 
-| Source / model view | Observed difference | Severity | Action | Result |
-|---|---|---|---|---|
-| — | Begin with the required actions above. | — | — | Open |
+- A, B, D · Purdue News, retrieved 2026-10-28. See research/second_pass/buildings/bell_tower/sources/download_index.json
+- C · Charles Jischke / Purdue Alumnus, retrieved 2026-10-29. See research/second_pass/buildings/bell_tower/sources/reference_download_index.json
+- G · Purdue University GIS, local snapshot consulted 2026-12-18

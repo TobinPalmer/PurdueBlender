@@ -1,67 +1,65 @@
-# Strict review packet · Rank 5 · University Hall
+# University Hall · Strict review · Rank 5
 
-**Status:** `queued`
-**Grader:** Tobin
-**Asset:** [`modular/buildings/university_hall.blend`](../../../modular/buildings/university_hall.blend)
-**SHA-256 at inventory:** `ad41554a5e97f65251de8139f0dc0d9df1e8377a462cb47c247774ae778e0577`
-**Existing official baseline:** [9.3/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/5/ad41554a5e97/README.md) · official
-**Existing report:** `audit/campus_photo_review/revisions/5/ad41554a5e97/README.md`
-**Strict result:** Pending independent review
-**Grade basis:** `pending_independent_review`
+8.8 ext · 8.0 int · **8.4** combined
 
-This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). Keep the correction log current even when a score is recorded.
+Codex · Tobin · 2026-12-18 · [Score record](../grades/2026-12-18/05.json) · [Blender inspection](../tobin/2026-12-18/inspection.json)
 
-## Evidence inventory
+University Hall · 672 Oval Drive · Purdue GIS FID 213
+Restored University Hall, 2025 project photographs
 
-- Public URLs indexed: **0**
-- Local evidence files indexed: **2**
+[Saved model](../../../modular/buildings/university_hall.blend) · SHA-256 `ad41554a5e97f65251de8139f0dc0d9df1e8377a462cb47c247774ae778e0577`
 
-### Public sources to verify and expand
+Standalone with no linked libraries or unpacked paths. LFS digest verified.
+The long central plan and end blocks are visible in section. Compare the gallery opening with D and the stair well with H before adjusting partitions.
 
-- No public URL was recorded in the existing report. Add attributable sources before scoring.
+## Findings for the next pass
 
-## Required actions
+- **Exterior** · moderate severity · medium confidence · A,J → V · Approach shows thin eave shadows. Check projection and spacing of paired brackets against A, then deepen the returns where needed.
+- **Interior** · moderate severity · medium confidence · B → V · Seminar 246 approach has a bare wall and plain lower band. Recover the oak panels, dark base trim and portrait frame where the corridor match is confirmed.
+- **Interior** · moderate severity · high confidence · C,D → V · Gallery overlook shows a brown ceiling instead of the dark recessed grid. Sample charcoal from D under neutral light and retain pale cross beams.
+- **Interior** · moderate severity · medium confidence · C,F → V · Student commons and classroom 162 views simplify the seating and teaching station. Match chair shells and add the photographed equipment at the lectern.
 
-1. Confirm the Purdue identity, address, construction phase, and GIS footprint against a current public source.
-2. Add dated public photographs for every accessible elevation, corners, entrances, roof, and service side. Mark unavailable views explicitly.
-3. Add official plans, room schedules, or public interior photographs for each floor, stair, bathroom/service zone, and signature room. Do not infer hidden rooms from exterior imagery.
-4. Reopen the exact saved `.blend` with scripts disabled. Record bounds, dependencies, collection name, and a fresh SHA-256.
-5. Render matched exterior obliques and interior walkthrough views. For every mismatch record source URL, model view, severity, confidence, and a corrective modeling task.
-6. Apply only evidence-supported corrections, save the asset, refresh the hash, and repeat the gates before entering scores.
+## Exterior
 
-## Exterior score sheet
+| Criterion | Points | Sources → views | Assessment |
+|---|---:|---|---|
+| Openings | 2.7/3 | A,J → V,S | Paired bays, arched upper windows and square lower windows align. Sash divisions lose contrast on the narrow ends. |
+| Entries and tower | 2.2/2.5 | A,J → V | The twin raised approaches and offset spire read well. Fine handrails and the lanterns flanking the doors are hard to distinguish. |
+| Massing | 1.9/2 | A,J → V,S | The central mansard, projecting bays and lower end roofs agree in oblique views. Rooftop boxes are estimates. |
+| Material and trim | 1.2/1.5 | A,J → V | The pale belt courses stand out but the bracket pairs cast less relief than the architect photograph. |
+| Coverage | 0.8/1 | A,J → V,S | Both long elevations follow the same rhythm. The reverse and roof are less well supported. |
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Openings, rhythm, frames, glazing | 3.0 | — | — |
-| Entrances and defining architecture | 2.5 | — | — |
-| Proportions, wings, setbacks, roof | 2.0 | — | — |
-| Materials, trim, depth | 1.5 | — | — |
-| Consistency across elevations/obliques | 1.0 | — | — |
-| **Exterior total** | **10.0** | **—** | **Do not round until all five awards are justified.** |
+## Interior
 
-## Interior score sheet
+| Criterion | Points | Sources → views | Assessment |
+|---|---:|---|---|
+| Layout | 2.5/3 | B,C,D,G,H → V,S | Gallery, stair void and glazed seminar approach correspond. Section cannot establish every office partition. |
+| Distinctive rooms | 2.1/2.5 | B,C,D,F → V | Display grid, oval rail inserts and teal teaching wall are recognizable. The commons graphic and seminar wall are sparse. |
+| Equipment and furniture | 1.5/2 | B,C,F,I → V | Rows and tables convey classroom use. The lectern equipment and varied lounge seating are simplified. |
+| Finishes and light | 1.1/1.5 | B,C,D → V | Gallery ceiling appears brown instead of charcoal. The carpet pattern and paneled oak below the portrait are weak. |
+| Consistency | 0.8/1 | B,G,H → V,S | Rail, column and stair views connect plausibly. Secondary corridors and offices remain estimates. |
 
-| Criterion | Points | Award | Evidence and discrepancy notes |
-|---|---:|---:|---|
-| Spatial layout, levels, circulation | 3.0 | — | — |
-| Distinctive rooms, purpose, features | 2.5 | — | — |
-| Furniture, equipment, fixtures | 2.0 | — | — |
-| Materials, finishes, lighting | 1.5 | — | — |
-| Consistency through walkthrough/floors | 1.0 | — | — |
-| **Interior total** | **10.0** | **—** | **A missing or unjudgeable area remains incomplete.** |
+## Limits
 
-## Gates
+Roof services and reverse facade lack close coverage.
+Office layout and movable classroom equipment are estimates.
 
-- [ ] Identity
-- [ ] Coverage of exterior and interior
-- [ ] Evidence quality for every awarded criterion
-- [ ] Exact-file reopen and stable hash
-- [ ] Discrepancy log with corrective decisions
-- [ ] Portable repository-relative links
+## Evidence and model views
 
-## Correction log
+- [A · 2025_Project-Images-on-Website_Purdue-University-Hall_v1-1.jpg](../../../audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v1-1.jpg)
+- [B · 2025_Project-Images-on-Website_Purdue-University-Hall_v14.jpg](../../../audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v14.jpg)
+- [C · 2025_Project-Images-on-Website_Purdue-University-Hall_v16.jpg](../../../audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v16.jpg)
+- [D · 2025_Project-Images-on-Website_Purdue-University-Hall_v12.jpg](../../../audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v12.jpg)
+- [E · 2025_Project-Images-on-Website_Purdue-University-Hall_v19-1.jpg](../../../audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v19-1.jpg)
+- [F · 2025_Project-Images-on-Website_Purdue-University-Hall_v110.jpg](../../../audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v110.jpg)
+- [G · 2025_Project-Images-on-Website_Purdue-University-Hall_v111-1.jpg](../../../audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v111-1.jpg)
+- [H · 2025_Project-Images-on-Website_Purdue-University-Hall_v112.jpg](../../../audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v112.jpg)
+- [I · 2025_Project-Images-on-Website_Purdue-University-Hall_v213.jpg](../../../audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v213.jpg)
+- [J · purdue_2025_hero.jpg](../../../research/second_pass/buildings/university_hall/sources/purdue_2025_hero.jpg)
+- [Gis · purdue_footprint.json](../../../research/second_pass/buildings/university_hall/sources/purdue_footprint.json)
+- [V · views.jpg](../../../audit/campus_photo_review/revisions/5/ad41554a5e97/views.jpg)
+- [S · section.jpg](../../../audit/campus_photo_review/revisions/5/ad41554a5e97/section.jpg)
 
-| Source / model view | Observed difference | Severity | Action | Result |
-|---|---|---|---|---|
-| — | Begin with the required actions above. | — | — | Open |
+- A–I · MSKTD & Associates, retrieved 2026-12-07. See audit/university_hall/second_pass/sources/msktd_interiors/index.json
+- J · Purdue University, retrieved 2026-10-28. See research/second_pass/buildings/university_hall/sources/photo_download_index.json
+- Gis · Purdue GIS snapshot consulted 2026-12-18

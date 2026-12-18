@@ -2,7 +2,7 @@
 
 [Strict grading assignments](assignments.json) cover the 47 carried-over scores. Tobin Mac has 24 reviews and Tobin has 23. Grading assignments leave model ownership unchanged. WALC and Lambertus have separate reports.
 
-**Status** · 24 independent reviews complete · 2 prior reports · 23 queued for Tobin · 1 agricultural building excluded
+**Status** · 26 independent reviews complete · 2 prior reports · 21 queued for Tobin · 1 agricultural building excluded
 
 ## Tobin Mac review · December 18
 
@@ -16,9 +16,9 @@ The reviewer reopened isolated copies in Blender 5.3.1, checked dependencies and
 |---:|---| --- |---|---:|---|---|---|
 | 1 | [Walc](../../modular/buildings/walc.blend) | — | [9.1/10 ext · 9.2/10 int](../campus_photo_review/revisions/1/777e526b3c8c/README.md) · official | 8.7/10 | 1 public URLs · 2 local sources | [correction packet](reviews/rank-01-walc.md) | **completed** |
 | 2 | [Mechanical Engineering](../../modular/buildings/mechanical_engineering.blend) | Tobin Mac | [9.1/10 ext · 9.1/10 int](../campus_photo_review/revisions/2/d6188e71b099/README.md) · official | 8.7 ext · 8.1 int · **8.4** | 3 references · 12 views | [correction packet](reviews/rank-02-mechanical-engineering.md) | Cycle 1 |
-| 3 | [Bell Tower](../../modular/buildings/bell_tower.blend) | Tobin | [9.2/10 ext · 9.1/10 int](../campus_photo_review/revisions/3/13f52ccb99ff/README.md) · official | Pending | 2 public URLs · 2 local sources | [correction packet](reviews/rank-03-bell-tower.md) | queued |
+| 3 | [Bell Tower](../../modular/buildings/bell_tower.blend) | Tobin | [9.2/10 ext · 9.1/10 int](../campus_photo_review/revisions/3/13f52ccb99ff/README.md) · official | 8.4 ext · 7.6 int · **8.0** | 5 references · 2 sheets | [correction packet](reviews/rank-03-bell-tower.md) | completed |
 | 4 | [R. B. Wetherill Laboratory of Chemistry](../../modular/buildings/wetherill_laboratory_of_chemistry.blend) | Tobin Mac | [9.2/10 ext · 9.1/10 int](../campus_photo_review/README.md#rank-4) · official | 8.6 ext · 8.1 int · **8.4** | 4 references · 12 views | [correction packet](reviews/rank-04-r-b-wetherill-laboratory-of-chemistry.md) | completed |
-| 5 | [University Hall](../../modular/buildings/university_hall.blend) | Tobin | [9.3/10 ext · 9.1/10 int](../campus_photo_review/revisions/5/ad41554a5e97/README.md) · official | Pending | 0 public URLs · 2 local sources | [correction packet](reviews/rank-05-university-hall.md) | queued |
+| 5 | [University Hall](../../modular/buildings/university_hall.blend) | Tobin | [9.3/10 ext · 9.1/10 int](../campus_photo_review/revisions/5/ad41554a5e97/README.md) · official | 8.8 ext · 8.0 int · **8.4** | 11 references · 2 sheets | [correction packet](reviews/rank-05-university-hall.md) | completed |
 | 6 | [Hovde Hall](../../modular/buildings/hovde_hall.blend) | Tobin Mac | [9.1/10 ext · 9.1/10 int](../campus_photo_review/revisions/6/c79d58be5ebb/README.md) · official | 9.1 ext · 7.4 int · **8.3** | 4 references · 3 views | [correction packet](reviews/rank-06-hovde-hall.md) | completed |
 | 7 | [Electrical Engineering](../../modular/buildings/electrical_engineering.blend) | Tobin | [9.4/10 ext · 9.2/10 int](../campus_photo_review/revisions/7/221a4315b179/README.md) · official | Pending | 0 public URLs · 4 local sources | [correction packet](reviews/rank-07-electrical-engineering.md) | queued |
 | 8 | [Potter Engineering](../../modular/buildings/potter_engineering.blend) | Tobin Mac | [9.2/10 ext · 9.1/10 int](../campus_photo_review/revisions/8/402523711586/README.md) · official | 9.0 ext · 8.0 int · **8.5** | 6 references · 5 views | [correction packet](reviews/rank-08-potter-engineering.md) | completed |

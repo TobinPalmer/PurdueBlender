@@ -71,16 +71,16 @@ Each row links to the current assessment, evidence and earlier grades. The desig
 
 **Strict public-evidence grades** for the three current focus buildings are recorded in [audit/strict_grade_20261217.md](audit/strict_grade_20261217.md).
 
-The [strict top-50 queue](audit/strict_top50/README.md) follows the [strict grading standard](STRICT_GRADING_STANDARD.md). The strict pass covers 49 eligible rows in the first 50 ranks, excluding Agricultural Administration Building. Tobin Mac completed 24 independent reviews. Tobin has 23 queued. WALC and Lambertus have earlier reports. These grades apply a photographic and plan-evidence standard and remain separate from the project’s official photo-review scores.
+The [strict top-50 queue](audit/strict_top50/README.md) follows the [strict grading standard](STRICT_GRADING_STANDARD.md). The strict pass covers 49 eligible rows in the first 50 ranks, excluding Agricultural Administration Building. Tobin Mac completed 24 independent reviews. Tobin has completed 2 and has 21 queued. WALC and Lambertus have earlier reports. These grades apply a photographic and plan-evidence standard and remain separate from the project’s official photo-review scores.
 
 <!-- building-upgrades-table:start -->
 | Rank | Building / asset | Owner | Exterior and interior scores | Strict public grade | [Full game readiness](game/README.md#full-game-readiness) |
 | ---: | --- | --- | --- | --- | --- |
 | 1 | [Walc](modular/buildings/walc.blend) | Tobin | [9.1/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/1/777e526b3c8c/README.md) · official | [8.7/10](audit/strict_grade_20261217.md#walc) | Partial · 2014 tested |
 | 2 | [Mechanical Engineering](modular/buildings/mechanical_engineering.blend) | Rossen | [8.7/10 ext · 8.1/10 int](audit/strict_top50/reviews/rank-02-mechanical-engineering.md) · official | [8.4/10](audit/strict_top50/reviews/rank-02-mechanical-engineering.md) | Retest required |
-| 3 | [Bell Tower](modular/buildings/bell_tower.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/3/13f52ccb99ff/README.md) · official | — | Partial · 7 tested |
+| 3 | [Bell Tower](modular/buildings/bell_tower.blend) | Tobin | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/3/13f52ccb99ff/README.md) · official | [8.0/10](audit/strict_top50/reviews/rank-03-bell-tower.md) | Partial · 7 tested |
 | 4 | [R. B. Wetherill Laboratory of Chemistry](modular/buildings/wetherill_laboratory_of_chemistry.blend) | Rossen | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/README.md#rank-4) · official | [8.4/10](audit/strict_top50/reviews/rank-04-r-b-wetherill-laboratory-of-chemistry.md) | Partial · 711 tested |
-| 5 | [University Hall](modular/buildings/university_hall.blend) | Tobin | [9.3/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/5/ad41554a5e97/README.md) · official | — | Partial · 197 tested |
+| 5 | [University Hall](modular/buildings/university_hall.blend) | Tobin | [9.3/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/5/ad41554a5e97/README.md) · official | [8.4/10](audit/strict_top50/reviews/rank-05-university-hall.md) | Partial · 197 tested |
 | 6 | [Hovde Hall](modular/buildings/hovde_hall.blend) | Rossen | [9.1/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/6/c79d58be5ebb/README.md) · official | [8.3/10](audit/strict_top50/reviews/rank-06-hovde-hall.md) | Partial · 303 tested |
 | 7 | [Electrical Engineering](modular/buildings/electrical_engineering.blend) | Tobin | [9.4/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/7/221a4315b179/README.md) · official | — | Partial · 628 tested |
 | 8 | [Potter Engineering](modular/buildings/potter_engineering.blend) | Rossen | [9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/8/402523711586/README.md) · official | [8.5/10](audit/strict_top50/reviews/rank-08-potter-engineering.md) | Partial · 88 tested |

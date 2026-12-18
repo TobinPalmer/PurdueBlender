@@ -1,0 +1,612 @@
+{
+  "revision": "11f52ea426b326a389cdf031f3911523b9a45683",
+  "reviewer": "Codex \u00b7 Tobin",
+  "method": "Blender 5.3.1 factory startup, auto-execution disabled. Open sequentially without saving. Compare SHA-256 before and after with Git LFS. Bounds in scene coordinates. Technical checks only.",
+  "records": [
+    {
+      "asset": "modular/buildings/bell_tower.blend",
+      "sha256": "13f52ccb99ff2e040a3e768176e46d30e2579b468d2b06b96aac418f0bad79a6",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 1177,
+      "bounds": [
+        [
+          -4.2547,
+          -4.2547,
+          0.0
+        ],
+        [
+          4.2547,
+          4.2547,
+          48.768
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_bell_tower"
+      ],
+      "rank": 3,
+      "lfs_match": true
+    },
+    {
+      "asset": "modular/buildings/university_hall.blend",
+      "sha256": "ad41554a5e97f65251de8139f0dc0d9df1e8377a462cb47c247774ae778e0577",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 64,
+      "bounds": [
+        [
+          -19.5254,
+          -22.2273,
+          -0.0039
+        ],
+        [
+          9.9039,
+          23.0073,
+          30.45
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_university_hall"
+      ],
+      "rank": 5,
+      "lfs_match": true
+    },
+    {
+      "asset": "modular/buildings/electrical_engineering.blend",
+      "sha256": "221a4315b179f82abe7cd500e284714f9b6a49d4ad21fd5b6301ac2531b0b9af",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 435,
+      "bounds": [
+        [
+          -44.3058,
+          -51.9892,
+          -0.18
+        ],
+        [
+          52.5191,
+          56.8676,
+          19.15
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_electrical_engineering"
+      ],
+      "rank": 7,
+      "lfs_match": true
+    },
+    {
+      "asset": "modular/buildings/stanley_coulter_hall.blend",
+      "sha256": "ad6c53efe074f17c8c40eb7eccafc5ac04f767a717a2c22cf49788e78a269d30",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 15,
+      "bounds": [
+        [
+          -29.1778,
+          -25.8965,
+          -0.2
+        ],
+        [
+          29.291,
+          31.5346,
+          16.25
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_stanley_coulter_hall"
+      ],
+      "rank": 9,
+      "lfs_match": true
+    },
+    {
+      "asset": "modular/buildings/materials_science_and_electrical_engineering_msee.blend",
+      "sha256": "a51e1693b37293c881e8642f94d4f4412832a718cb1f0b953923cb5f6dc694c7",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 784,
+      "bounds": [
+        [
+          -38.27,
+          -41.2468,
+          -6.39
+        ],
+        [
+          38.2709,
+          41.2484,
+          19.68
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_materials_science_and_electrical_engineering_msee"
+      ],
+      "rank": 12,
+      "lfs_match": true
+    },
+    {
+      "asset": "modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend",
+      "sha256": "155f34b32cd2380176ae682bd7dd805f67fad04ad25d136f42ca2468fab288d0",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 573,
+      "bounds": [
+        [
+          -70.7331,
+          191.8682,
+          0.0
+        ],
+        [
+          18.535,
+          279.1117,
+          27.505
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_forney_hall_of_chemical_engineering_frny_d94ba3a"
+      ],
+      "rank": 14,
+      "lfs_match": true
+    },
+    {
+      "asset": "modular/buildings/stewart_center.blend",
+      "sha256": "8d4f3b87f73046d0cf8eb634748f52b9360818809178f1dfb73f75708d6c1c81",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 1695,
+      "bounds": [
+        [
+          -74.31,
+          -58.025,
+          -0.0
+        ],
+        [
+          64.25,
+          42.16,
+          24.0
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_stewart_center"
+      ],
+      "rank": 16,
+      "lfs_match": true
+    },
+    {
+      "asset": "modular/buildings/neil_armstrong_hall.blend",
+      "sha256": "0981b3ac7934697b5b3d4178512548b1f68b35e5f93def3ce3e2d88475d5974f",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 2357,
+      "bounds": [
+        [
+          -93.808,
+          -42.3197,
+          -0.1
+        ],
+        [
+          89.695,
+          21.632,
+          22.9105
+        ]
+      ],
+      "libraries": [],
+      "external": [
+        "r08_e899a2878020.blend",
+        "r08_e899a2878020.blend"
+      ],
+      "collections": [
+        "Asset_neil_armstrong_hall"
+      ],
+      "rank": 18,
+      "lfs_match": true,
+      "note": "Two absolute scratch paths reported by blend_paths. No linked libraries, images or missing files reported by Blender. Investigate provenance before portability sign-off."
+    },
+    {
+      "asset": "modular/buildings/knoy_hall.blend",
+      "sha256": "53de42aeb24d08b69733722d0161b26b37d9ecfa1abe1f44157537b06974e3c8",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 198,
+      "bounds": [
+        [
+          -28.4625,
+          -52.581,
+          -0.05
+        ],
+        [
+          28.4625,
+          52.581,
+          28.56
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_knoy_hall",
+        "00_Inspection_Cameras"
+      ],
+      "rank": 20,
+      "lfs_match": true
+    },
+    {
+      "asset": "modular/buildings/american_railway_building.blend",
+      "sha256": "02b7bb8900a72deb954ca093e56b3bd318003e881a37072002cf937f9c5ec6be",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 364,
+      "bounds": [
+        [
+          -9.9487,
+          -9.5651,
+          -2.4169
+        ],
+        [
+          11.455,
+          9.9122,
+          9.66
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_american_railway_building"
+      ],
+      "rank": 22,
+      "lfs_match": true
+    },
+    {
+      "asset": "modular/buildings/psychological_sciences.blend",
+      "sha256": "80133cad37385544a6176559ed2f0cc6c95fa390e05fc55fde2a3431bb6c20fc",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 417,
+      "bounds": [
+        [
+          -38.9181,
+          -24.3966,
+          0.0
+        ],
+        [
+          38.9081,
+          24.8409,
+          20.31
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_psychological_sciences"
+      ],
+      "rank": 24,
+      "lfs_match": true
+    },
+    {
+      "asset": "modular/buildings/lawson_hall.blend",
+      "sha256": "64dee9c336e7b119dc54eedf08992590e597c9d4e25b647c7e60d20dec222342",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 728,
+      "bounds": [
+        [
+          -26.0,
+          -55.0,
+          0.0
+        ],
+        [
+          22.0,
+          52.0,
+          19.25
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_lawson_hall"
+      ],
+      "rank": 26,
+      "lfs_match": true
+    },
+    {
+      "asset": "modular/buildings/hicks_library.blend",
+      "sha256": "6e392804038c61d6d24a0ba44c7dc7baa0a0a6bf83dcceeb38c6d83e462bf14c",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 870,
+      "bounds": [
+        [
+          -74.1626,
+          -33.5207,
+          -9.95
+        ],
+        [
+          55.0185,
+          16.6119,
+          4.808
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_hicks_library"
+      ],
+      "rank": 28,
+      "lfs_match": true
+    },
+    {
+      "asset": "modular/buildings/math_sciences.blend",
+      "sha256": "8e162052be4e88b155f4cf32d7f042b3f8b70c635be08fcfeaddc91643951ac5",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 956,
+      "bounds": [
+        [
+          -18.815,
+          -33.961,
+          -1.55
+        ],
+        [
+          18.58,
+          33.95,
+          40.5
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_math_sciences",
+        "Reference_Incompatible_Geometry_math_sciences"
+      ],
+      "rank": 30,
+      "lfs_match": true
+    },
+    {
+      "asset": "modular/buildings/massing_union_club_hotel_0d22460.blend",
+      "sha256": "5e1cfbc254d8083978f5bd14e4fef27d4d882cb2bb3459d29829ab8aef7d0549",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 1052,
+      "bounds": [
+        [
+          235.4509,
+          -284.9402,
+          -0.25
+        ],
+        [
+          277.9055,
+          -165.0545,
+          21.55
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_massing_union_club_hotel_0d22460"
+      ],
+      "rank": 32,
+      "lfs_match": true
+    },
+    {
+      "asset": "modular/buildings/peirce_hall.blend",
+      "sha256": "1763d8579a1e7826917a2b6a64aec2bc5ee51cfe6d543ee293e49a63b98bcfa9",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 130,
+      "bounds": [
+        [
+          -19.755,
+          -12.75,
+          0.0
+        ],
+        [
+          20.017,
+          12.77,
+          12.84
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_peirce_hall",
+        "QA_Views"
+      ],
+      "rank": 34,
+      "lfs_match": true
+    },
+    {
+      "asset": "modular/buildings/massing_matthews_hall_mthw_9326885.blend",
+      "sha256": "2f294bec3fbb1f2cbc899fc73ad38cbfd33645b6f1057c1364dd54eb73e999c0",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 460,
+      "bounds": [
+        [
+          -241.3401,
+          -333.8016,
+          0.0
+        ],
+        [
+          -214.0065,
+          -255.916,
+          19.3483
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_massing_matthews_hall_mthw_9326885"
+      ],
+      "rank": 36,
+      "lfs_match": true
+    },
+    {
+      "asset": "modular/buildings/university_lutheran_church_20903f1.blend",
+      "sha256": "1d20bba4e6b9932a30b6e62ca26cb4296e27e3c23fa8c72b9bcf3a758191f19b",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 20,
+      "bounds": [
+        [
+          -15.1943,
+          -15.1432,
+          -2.84
+        ],
+        [
+          14.8714,
+          18.2609,
+          13.94
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_university_lutheran_church_20903f1"
+      ],
+      "rank": 39,
+      "lfs_match": true
+    },
+    {
+      "asset": "modular/buildings/marriot_hall_7cd3eb5.blend",
+      "sha256": "8f5609bb30cf75ec4f6cf40a112d08e405552ef9f09ccb48c3d720a5467bcd76",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 22,
+      "bounds": [
+        [
+          -300.0321,
+          -344.0524,
+          -0.02
+        ],
+        [
+          -260.5763,
+          -277.1624,
+          12.16
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_marriot_hall_7cd3eb5"
+      ],
+      "rank": 41,
+      "lfs_match": true
+    },
+    {
+      "asset": "modular/buildings/student_health_center_push_1200c3b.blend",
+      "sha256": "9cfc91b9d29a3ac83fdad86b6528e5b0f36365b754819faadcd287897a188542",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 19,
+      "bounds": [
+        [
+          -229.5036,
+          294.0197,
+          -0.0014
+        ],
+        [
+          -165.5057,
+          365.219,
+          17.44
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_student_health_center_push_1200c3b"
+      ],
+      "rank": 43,
+      "lfs_match": true
+    },
+    {
+      "asset": "modular/buildings/krannert_building.blend",
+      "sha256": "57539a671a1423b3d47e4e3d880e823987223b52be2785c83ed50ca43b838f54",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 549,
+      "bounds": [
+        [
+          -38.53,
+          -25.4,
+          -0.2
+        ],
+        [
+          40.94,
+          24.4,
+          37.0
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_krannert_building"
+      ],
+      "rank": 45,
+      "lfs_match": true
+    },
+    {
+      "asset": "modular/buildings/st_thomas_aquinas_5535390.blend",
+      "sha256": "751e8578e16f4661084cd1eb8c8cf9e262583b24a38fece443b4d09749f64d9a",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 64,
+      "bounds": [
+        [
+          -19.84,
+          -34.825,
+          0.0
+        ],
+        [
+          22.9,
+          32.3387,
+          20.1
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_st_thomas_aquinas_5535390"
+      ],
+      "rank": 47,
+      "lfs_match": true
+    },
+    {
+      "asset": "modular/buildings/pi_kappa_phi_50e4645.blend",
+      "sha256": "977670a82e7082f1b7c1e79089109373b502cd4326b2d770b74e000f4e1ae867",
+      "stable": true,
+      "version": "5.3.1",
+      "meshes": 156,
+      "bounds": [
+        [
+          300.0027,
+          -89.3995,
+          -2.79
+        ],
+        [
+          318.5401,
+          -65.5544,
+          10.55
+        ]
+      ],
+      "libraries": [],
+      "external": [],
+      "collections": [
+        "Asset_pi_kappa_phi_50e4645"
+      ],
+      "rank": 49,
+      "lfs_match": true
+    }
+  ]
+}
