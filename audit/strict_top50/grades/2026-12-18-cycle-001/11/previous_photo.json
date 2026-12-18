@@ -1,0 +1,30 @@
+{
+  "rank": 11,
+  "name": "Beering Hall",
+  "asset_sha256": "19e5b5029ffbe4cddbe9567ae3531f643008e8c1b892fc1274dba21d83b804fe",
+  "exterior": 9.2,
+  "interior": 9.2,
+  "status": "official",
+  "finding": "The reopened shell retains the long office wings, brick and stone rhythm, glazed return, semicircular auditorium, roof lantern and penthouse. Four elevations and the roof obliques show the unchanged massing. Purdue’s seating chart shows 130 stations in BRNG 2280. The previous mesh contained 150. Rebuilt seven stepped rows with two banks per row and a central aisle. The view from the stage checks the new arrangement. The reverse view shows both screens and writing surface. A new document camera sits on the lectern. The rotunda, reception, west classroom and second tiered room were also checked. The station counts and equipment list follow the registrar. Precise desk radii, chair upholstery, camera hardware and the angle of the central aisle are inferred. Each chair has a sit target. The contact check samples all four feet but does not simulate an avatar.",
+  "previous": "**[10.0/10 ext · 10.0/10 int (r07)](audit/beering_hall/second_pass/review_r07/result.json)** · [Gallery](finished_buildings/beering_hall/)",
+  "views": [
+    "audit/campus_photo_review/revisions/11/19e5b5029ffb/views.jpg",
+    "audit/campus_photo_review/revisions/11/19e5b5029ffb/section.jpg"
+  ],
+  "references": [
+    "research/second_pass/buildings/beering_hall/sources/DJI_0527-1024x768.jpg",
+    "research/second_pass/buildings/beering_hall/sources/streetview_northwest_2019.png",
+    "research/second_pass/buildings/beering_hall/sources/bcr_detail_0527.jpg",
+    "research/second_pass/buildings/beering_hall/sources/streetview_west_2019.png",
+    "audit/beering_hall/second_pass/sources/aerial_calibrated_grid.png",
+    "research/second_pass/buildings/beering_hall/sources/DJI_0561-scaled.jpg",
+    "research/second_pass/buildings/beering_hall/sources/aerial_world_imagery.png",
+    "research/second_pass/buildings/beering_hall/sources/bcr_aerial_0561.jpg",
+    "research/second_pass/buildings/beering_hall/sources/streetview_southwest_context_2023.png",
+    "https://i.imgur.com/KqLXnna.jpg",
+    "https://www.reddit.com/r/Purdue/comments/21csgd/in_case_you_wondered_what_the_inside_of_the_jedi/",
+    "https://www.purdue.edu/registrar/faculty-staff/scheduling/seating-charts/brng-2280/",
+    "https://www.purdue.edu/registrar/wp-content/uploads/2026/07/BRNG-2280-seating-chart.png"
+  ],
+  "report": "audit/campus_photo_review/revisions/11/19e5b5029ffb/README.md"
+}

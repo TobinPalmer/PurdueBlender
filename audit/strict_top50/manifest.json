@@ -666,12 +666,12 @@
       "name": "Beering Hall",
       "owner": "Tobin",
       "asset": "modular/buildings/beering_hall.blend",
-      "official_cell": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/11/19e5b5029ffb/README.md) · official",
-      "strict_cell": "[8.6/10](audit/strict_top50/reviews/rank-11-beering-hall.md)",
-      "game_cell": "Partial · 1663 tested",
+      "official_cell": "[8.9/10 ext · 8.4/10 int](audit/strict_top50/reviews/rank-11-beering-hall.md) · official",
+      "strict_cell": "[8.7/10](audit/strict_top50/reviews/rank-11-beering-hall.md)",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "19e5b5029ffbe4cddbe9567ae3531f643008e8c1b892fc1274dba21d83b804fe",
+      "asset_sha256": "ed6a497dc49266cca42c9ba3da263c19d81ce88d089f0496957e3d72b7002c88",
       "official_baseline": "[9.2/10 ext · 9.2/10 int](audit/campus_photo_review/revisions/11/19e5b5029ffb/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/11/19e5b5029ffb/README.md",
@@ -688,8 +688,8 @@
       },
       "status": "completed",
       "strict_exterior": 8.9,
-      "strict_interior": 8.2,
-      "strict_combined": 8.6,
+      "strict_interior": 8.4,
+      "strict_combined": 8.7,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -703,7 +703,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/11.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/11.json",
       "review_packet": "audit/strict_top50/reviews/rank-11-beering-hall.md"
     },
     {

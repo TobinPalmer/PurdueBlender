@@ -851,24 +851,50 @@ elif rank == "26":
         box(8.45,y,7.21,.34,.34,.12,"paper",radius=.054)
 elif rank == "11":
     frame()
-    # Vision 21 has a divided dark table with a recessed planted center.
-    palette.update(espresso="392e29")
+    # Vision 21. Four satin sections and a dark planted core (R10).
+    palette.update(sapele="44312c", leaf="103321", bud="354827", shade="0d2019",
+                   soil="2e2420")
     x,y=33.357,8.519
-    for j in range(96):
-        a=j*math.tau/96
-        b=(j+1)*math.tau/96
-        if j%16==0:
-            a+=.008
-        verts=[bm.verts.new((x+r*math.cos(t),y+r*math.sin(t),25.688))
-               for r,t in ((.719,a),(1.80,a),(1.80,b),(.719,b))]
-        if j==0:
-            box(x,y,25.682,1.03,1.03,.009,"espresso")
-        bm.faces.new(verts).material_index=slots["espresso"]
-        box(x+.703*math.cos(a),y+.703*math.sin(a),25.698,.036,.048,.052,"walnut",math.degrees(a))
-    for j in range(64):
-        a=j*2.4
-        r=.64*math.sqrt(j/64)
-        box(x+r*math.cos(a),y+r*math.sin(a),25.718,.105,.04,.14,"moss",math.degrees(a),.015,35)
+    finish=finish_slot("sapele")
+    shader=mesh.materials[finish].node_tree.nodes.get("Principled BSDF")
+    shader.inputs["Roughness"].default_value=.295
+
+    def polar(r,a,z):
+        return bm.verts.new((x+r*math.cos(a),y+r*math.sin(a),z))
+
+    for q in range(4):
+        strip=[]
+        for k in range(33):
+            a=q*math.pi/2+.002+k*(math.pi/2-.004)/32
+            strip.append([polar(r,a,z) for r,z in (
+                (.749,25.66),(1.799,25.66),(1.799,25.683),
+                (1.795,25.687),(.752,25.687),(.749,25.684))])
+        for l,r in zip(strip,strip[1:]):
+            for k in range(6):
+                bm.faces.new([l[k-1],r[k-1],r[k],l[k]]).material_index=finish
+        bm.faces.new(strip[0]).material_index=finish
+        bm.faces.new(strip[-1][::-1]).material_index=finish
+    disk=bmesh.ops.create_cone(bm,segments=64,cap_ends=True,radius1=.675,radius2=.675,
+                               depth=.006,matrix=Matrix.Translation((x,y,25.679)))
+    soil=finish_slot("soil")
+    for vert in disk['verts']:
+        for face in vert.link_faces:
+            face.material_index=soil
+    for i in range(115):
+        theta=i*2.39996
+        rad=.598*math.sqrt(i/115)
+        base=Vector((x+rad*math.cos(theta),y+rad*math.sin(theta),25.682))
+        for k in range(5):
+            a=theta+k*math.tau/5
+            along=Vector((math.cos(a),math.sin(a),0))
+            across=Vector((-math.sin(a),math.cos(a),0))
+            height=(.065+.12*(1-rad)+.03*math.sin(7*i+k))*(1-.11*k)
+            mid=base+along*(.024+.009*k)+Vector((0,0,height))
+            tip=mid+along*.063-Vector((0,0,.012*k))
+            pts=[bm.verts.new(v) for v in (base,mid-.021*across,mid+Vector((0,0,.008)),mid+.021*across,tip)]
+            mat=finish_slot(("leaf","shade","bud","leaf")[(i+k)%4])
+            for tri in ((0,1,2),(0,2,3),(1,4,2),(2,4,3)):
+                bm.faces.new([pts[j] for j in tri]).material_index=mat
     # Projection housings, metal pull bars and a continuous chalk tray.
     for y in (-22.58,-12.48):
         box(-6.49,y,8.76,.19,3.55,.14,"coal",radius=.024)
