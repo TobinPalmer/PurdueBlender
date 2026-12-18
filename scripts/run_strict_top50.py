@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
 OUT = ROOT / "audit/strict_top50/manifest.json"
+PACKETS = ROOT / "audit/strict_top50/reviews"
 COMPLETED = {
     "modular/buildings/lambertus_hall.blend": "audit/lambertus_hall/strict_grade_20261217.json",
     "modular/buildings/wiley_hall.blend": "audit/wiley_hall/strict_grade_20261217.json",
@@ -55,12 +56,95 @@ def source_inventory(asset: str, report_cell: str):
     local_sources = sorted(str(p.relative_to(ROOT)) for p in folder.rglob("*") if p.is_file() and ("source" in p.parts or p.suffix.lower() in {".jpg", ".jpeg", ".png", ".pdf", ".html", ".svg"})) if folder.exists() else []
     return {"report": str(report.relative_to(ROOT)) if report and report.is_file() else None, "report_exists": bool(report and report.is_file()), "public_url_count": len(urls), "public_urls": urls[:100], "local_source_count": len(local_sources), "local_sources": local_sources[:200]}
 
+def packet_slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+def write_packet(record: dict) -> str:
+    path = PACKETS / f"rank-{record['rank']:02d}-{packet_slug(record['name'])}.md"
+    evidence = record["evidence"]
+    score_rows = "\n".join(f"| {label} | {points} | — | — |" for label, points in [
+        ("Openings, rhythm, frames, glazing", "3.0"),
+        ("Entrances and defining architecture", "2.5"),
+        ("Proportions, wings, setbacks, roof", "2.0"),
+        ("Materials, trim, depth", "1.5"),
+        ("Consistency across elevations/obliques", "1.0"),
+    ])
+    interior_rows = "\n".join(f"| {label} | {points} | — | — |" for label, points in [
+        ("Spatial layout, levels, circulation", "3.0"),
+        ("Distinctive rooms, purpose, features", "2.5"),
+        ("Furniture, equipment, fixtures", "2.0"),
+        ("Materials, finishes, lighting", "1.5"),
+        ("Consistency through walkthrough/floors", "1.0"),
+    ])
+    urls = "\n".join(f"- {u}" for u in evidence["public_urls"]) or "- No public URL was recorded in the existing report. Add attributable sources before scoring."
+    report = evidence["report"] or "No current report link"
+    text = f"""# Strict review packet · Rank {record['rank']} · {record['name']}
+
+**Status:** `{record['status']}`
+**Asset:** [`{record['asset']}`](../../../{record['asset']})
+**SHA-256 at inventory:** `{record['asset_sha256'] or 'missing asset'}`
+**Existing official baseline:** {record['official_baseline']}
+**Existing report:** `{report}`
+
+This packet is actionable working space under [`STRICT_GRADING_STANDARD.md`](../../../STRICT_GRADING_STANDARD.md). It intentionally has no strict score until the cited public evidence, exact-file reopen, and discrepancy review are complete.
+
+## Evidence inventory
+
+- Public URLs indexed: **{evidence['public_url_count']}**
+- Local evidence files indexed: **{evidence['local_source_count']}**
+
+### Public sources to verify and expand
+
+{urls}
+
+## Required actions
+
+1. Confirm the Purdue identity, address, construction phase, and GIS footprint against a current public source.
+2. Add dated public photographs for every accessible elevation, corners, entrances, roof, and service side. Mark unavailable views explicitly.
+3. Add official plans, room schedules, or public interior photographs for each floor, stair, bathroom/service zone, and signature room. Do not infer hidden rooms from exterior imagery.
+4. Reopen the exact saved `.blend` with scripts disabled. Record bounds, dependencies, collection name, and a fresh SHA-256.
+5. Render matched exterior obliques and interior walkthrough views. For every mismatch record source URL, model view, severity, confidence, and a corrective modeling task.
+6. Apply only evidence-supported corrections, save the asset, refresh the hash, and repeat the gates before entering scores.
+
+## Exterior score sheet
+
+| Criterion | Points | Award | Evidence and discrepancy notes |
+|---|---:|---:|---|
+{score_rows}
+| **Exterior total** | **10.0** | **—** | **Do not round until all five awards are justified.** |
+
+## Interior score sheet
+
+| Criterion | Points | Award | Evidence and discrepancy notes |
+|---|---:|---:|---|
+{interior_rows}
+| **Interior total** | **10.0** | **—** | **A missing or unjudgeable area remains incomplete.** |
+
+## Gates
+
+- [ ] Identity
+- [ ] Coverage of exterior and interior
+- [ ] Evidence quality for every awarded criterion
+- [ ] Exact-file reopen and stable hash
+- [ ] Discrepancy log with corrective decisions
+- [ ] Portable repository-relative links
+
+## Correction log
+
+| Source / model view | Observed difference | Severity | Action | Result |
+|---|---|---|---|---|
+| — | Begin with the required actions above. | — | — | Open |
+"""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+    return str(path.relative_to(ROOT))
+
 def main():
     records = []
     for row in rows():
         path = ROOT / row["asset"]
         evidence = source_inventory(row["asset"], row["official_cell"])
-        record = {**row, "reviewed_at": str(date.today()), "model_exists": path.is_file(), "asset_sha256": sha256(path) if path.is_file() else None, "official_baseline": row["official_cell"], "evidence": evidence, "status": "queued", "strict_exterior": None, "strict_interior": None, "strict_combined": None, "gates": {"identity": False, "coverage": False, "evidence_quality": False, "exact_file": False, "discrepancy_log": False, "portability": False}, "limitations": ["Strict criterion-by-criterion review has not yet been completed."]}
+        record = {**row, "reviewed_at": str(date.today()), "model_exists": path.is_file(), "asset_sha256": sha256(path) if path.is_file() else None, "official_baseline": row["official_cell"], "evidence": evidence, "status": "in_progress", "strict_exterior": None, "strict_interior": None, "strict_combined": None, "gates": {"identity": False, "coverage": False, "evidence_quality": False, "exact_file": False, "discrepancy_log": False, "portability": False}, "limitations": ["Strict criterion-by-criterion review has not yet been completed."]}
         if row["asset"] in COMPLETED:
             p = ROOT / COMPLETED[row["asset"]]
             if p.is_file():
@@ -68,8 +152,10 @@ def main():
                 record.update({"status": "completed", "strict_exterior": completed.get("exterior", completed.get("exterior_score")), "strict_interior": completed.get("interior", completed.get("interior_score")), "strict_combined": completed.get("combined", completed.get("combined_score", completed.get("strict_combined")))})
                 record["gates"] = {k: True for k in record["gates"]}
                 record["limitations"] = ["See the dated building report for criterion-level findings and remaining evidence gaps."]
+        if record["status"] != "completed":
+            record["review_packet"] = write_packet(record)
         records.append(record)
-    out = {"standard": "STRICT_GRADING_STANDARD.md", "generated_at": str(date.today()), "scope": "README ranks 1-50", "goal": "complete every record with passing gates and evidence-backed component scores", "records": records, "summary": {"total": len(records), "completed": sum(r["status"] == "completed" for r in records), "queued": sum(r["status"] == "queued" for r in records)}}
+    out = {"standard": "STRICT_GRADING_STANDARD.md", "generated_at": str(date.today()), "scope": "README ranks 1-50", "goal": "complete every record with passing gates and evidence-backed component scores", "records": records, "summary": {"total": len(records), "completed": sum(r["status"] == "completed" for r in records), "in_progress": sum(r["status"] == "in_progress" for r in records)}}
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps(out["summary"], indent=2))
 
