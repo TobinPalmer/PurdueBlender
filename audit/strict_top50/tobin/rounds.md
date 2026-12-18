@@ -9,7 +9,7 @@ All ten models reopened in Blender. Each comparison uses matching cameras and li
 | Rank | Building and review | Baseline | Exterior | Interior | Combined | Comparison | Next check |
 |---:|---|---:|---:|---:|---:|---|---|
 | 3 | [Bell Tower](../grades/2026-12-18-cycle-002/03/prior.md) | [8.0](../grades/2026-12-18/03.json) | 8.5 | 7.7 | [8.1](../grades/2026-12-18-cycle-001/03.json) | [Images](../grades/2026-12-18-cycle-001/03/comparison.jpg) | Bell lettering and casting wear |
-| 5 | [University Hall](../reviews/rank-05-university-hall.md) | [8.4](../grades/2026-12-18/05.json) | 8.8 | 8.2 | [8.5](../grades/2026-12-18-cycle-001/05.json) | [Images](../grades/2026-12-18-cycle-001/05/comparison.jpg) | Commons furniture and lectern hardware |
+| 5 | [University Hall](../grades/2026-12-18-cycle-002/05/prior.md) | [8.4](../grades/2026-12-18/05.json) | 8.8 | 8.2 | [8.5](../grades/2026-12-18-cycle-001/05.json) | [Images](../grades/2026-12-18-cycle-001/05/comparison.jpg) | Commons furniture and lectern hardware |
 | 7 | [Electrical Engineering](../reviews/rank-07-electrical-engineering.md) | [8.2](../grades/2026-12-18/07.json) | 8.6 | 7.9 | [8.3](../grades/2026-12-18-cycle-001/07.json) | [Images](../grades/2026-12-18-cycle-001/07/comparison.jpg) | Bench instruments and chair backs |
 | 9 | [Stanley Coulter Hall](../reviews/rank-09-stanley-coulter-hall.md) | [8.1](../grades/2026-12-18/09.json) | 8.8 | 7.5 | [8.2](../grades/2026-12-18-cycle-001/09.json) | [Images](../grades/2026-12-18-cycle-001/09/comparison.jpg) | Main entrance capitals and jamb widths |
 | 39 | [University Lutheran Church](../reviews/rank-39-university-lutheran-church.md) | [8.2](../grades/2026-12-18/39.json) | 8.5 | 8.1 | [8.3](../grades/2026-12-18-cycle-001/39.json) | [Images](../grades/2026-12-18-cycle-001/39/comparison.jpg) | Café backrest pattern and lighting |
@@ -24,5 +24,6 @@ All ten models reopened in Blender. Each comparison uses matching cameras and li
 | Rank | Building and review | Round 1 | Exterior | Interior | Combined | Comparison | Next check |
 |---:|---|---:|---:|---:|---:|---|---|
 | 3 | [Bell Tower](../reviews/rank-03-bell-tower.md) | 8.1 | 8.6 | 7.8 | [8.2](../grades/2026-12-18-cycle-002/03.json) | [Images](../grades/2026-12-18-cycle-002/03/comparison.jpg) | Numeral weights, inscriptions and night lighting |
+| 5 | [University Hall](../reviews/rank-05-university-hall.md) | 8.5 | 8.8 | 8.4 | [8.6](../grades/2026-12-18-cycle-002/05.json) | [Images](../grades/2026-12-18-cycle-002/05/comparison.jpg) | Commons furniture, lectern orientation and window trim |
 
-University Hall is next. All ten buildings remain below target.
+Electrical Engineering is next. All ten buildings remain below target.

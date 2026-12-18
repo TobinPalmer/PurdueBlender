@@ -397,12 +397,12 @@
       "name": "University Hall",
       "owner": "Tobin",
       "asset": "modular/buildings/university_hall.blend",
-      "official_cell": "[8.8/10 ext · 8.2/10 int](audit/strict_top50/reviews/rank-05-university-hall.md) · official",
-      "strict_cell": "[8.5/10](audit/strict_top50/reviews/rank-05-university-hall.md)",
+      "official_cell": "[8.8/10 ext · 8.4/10 int](audit/strict_top50/reviews/rank-05-university-hall.md) · official",
+      "strict_cell": "[8.6/10](audit/strict_top50/reviews/rank-05-university-hall.md)",
       "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "3334abfd40ebc35dd1566ea4e2f8e57d6c5876b30794a7a4a807ac0f6bcd6d26",
+      "asset_sha256": "fd8f0fc8c33200366b0fbeceb54c78e5500e94b985d2c851e126a01b34c6f1c9",
       "official_baseline": "[9.3/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/5/ad41554a5e97/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/5/ad41554a5e97/README.md",
@@ -417,8 +417,8 @@
       },
       "status": "completed",
       "strict_exterior": 8.8,
-      "strict_interior": 8.2,
-      "strict_combined": 8.5,
+      "strict_interior": 8.4,
+      "strict_combined": 8.6,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -434,7 +434,7 @@
       "grader": "Tobin",
       "grade_basis": "independent_strict_review",
       "review_packet": "audit/strict_top50/reviews/rank-05-university-hall.md",
-      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/05.json"
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-002/05.json"
     },
     {
       "rank": 6,
