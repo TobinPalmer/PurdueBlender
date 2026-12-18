@@ -1,0 +1,26 @@
+{
+  "asset": "modular/buildings/american_railway_building.blend",
+  "sha256": "a8c1faa9996d0c43c73351c91f652789ebaa118c6ad206b42b14ebf9178f4aa9",
+  "stable": true,
+  "version": "5.3.1",
+  "meshes": 364,
+  "bounds": [
+    [
+      -9.9487,
+      -9.5651,
+      -2.4169
+    ],
+    [
+      11.455,
+      9.9122,
+      9.66
+    ]
+  ],
+  "libraries": [],
+  "external": [],
+  "collections": [
+    "Asset_american_railway_building"
+  ],
+  "rank": 22,
+  "lfs_match": true
+}

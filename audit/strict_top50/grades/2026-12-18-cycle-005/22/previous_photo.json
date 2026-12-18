@@ -1,0 +1,37 @@
+{
+  "rank": 22,
+  "name": "American Railway Building",
+  "asset_sha256": "02b7bb8900a72deb954ca093e56b3bd318003e881a37072002cf937f9c5ec6be",
+  "exterior": 9.0,
+  "interior": 9.0,
+  "status": "official",
+  "finding": "Frosted returns, articulated arms, staggered acoustic panels and table-facing seats match the renovation gallery. Pod glazing is dark and support partitions are estimates.",
+  "previous": "[9.62/10 ext · 9.1/10 int (r03)](audit/american_railway_building/second_pass/review_r03/result.json)",
+  "views": [
+    "audit/campus_photo_review/revisions/22/studio/S21a_graduate_studio.jpg",
+    "audit/campus_photo_review/revisions/22/studio/S21b_graduate_studio.jpg",
+    "audit/campus_photo_review/revisions/22/studio/S21c_from_teaming_room.jpg",
+    "audit/campus_photo_review/revisions/22/studio/S21d_cafe_and_stair.jpg",
+    "audit/campus_photo_review/revisions/22/studio/S22a_glass_pods.jpg",
+    "audit/campus_photo_review/revisions/22/studio/S22b_northwest_aisle.jpg",
+    "audit/campus_photo_review/revisions/22/studio/cafe.jpg",
+    "audit/campus_photo_review/revisions/22/studio/east.jpg",
+    "audit/campus_photo_review/revisions/22/studio/entry.jpg",
+    "audit/campus_photo_review/revisions/22/studio/first_floor_cut.jpg",
+    "audit/campus_photo_review/revisions/22/studio/nw.jpg",
+    "audit/campus_photo_review/revisions/22/studio/roof.jpg",
+    "audit/campus_photo_review/revisions/22/studio/se.jpg",
+    "audit/campus_photo_review/revisions/22/studio/second_floor_cut.jpg",
+    "audit/campus_photo_review/revisions/22/studio/section.jpg",
+    "audit/campus_photo_review/revisions/22/studio/task.jpg",
+    "audit/campus_photo_review/revisions/22/studio/west_entry.jpg"
+  ],
+  "references": [
+    "audit/american_railway_building/second_pass/sources/interior_structurepoint_00_2f_looking_sw.jpg",
+    "audit/american_railway_building/second_pass/sources/interior_structurepoint_01_1f_teaming_to_sw.jpg",
+    "audit/american_railway_building/second_pass/sources/photo_elevated_obliques_ecn_walc.jpg",
+    "audit/american_railway_building/second_pass/sources/interior_purdue_reenvisioning_2018_pods_and_2f.jpg",
+    "https://www.structurepoint.com/product-page/purdue-university-american-railway-building-renovations"
+  ],
+  "report": "audit/campus_photo_review/revisions/22/studio/README.md"
+}

@@ -1205,12 +1205,12 @@
       "name": "American Railway Building",
       "owner": "Rossen",
       "asset": "modular/buildings/american_railway_building.blend",
-      "official_cell": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/22/studio/README.md) · official",
+      "official_cell": "[8.9/10 ext · 8.5/10 int](audit/strict_top50/reviews/rank-22-american-railway-building.md) · official",
       "strict_cell": "[8.7/10](audit/strict_top50/reviews/rank-22-american-railway-building.md)",
-      "game_cell": "Partial · 37 tested",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "02b7bb8900a72deb954ca093e56b3bd318003e881a37072002cf937f9c5ec6be",
+      "asset_sha256": "a8c1faa9996d0c43c73351c91f652789ebaa118c6ad206b42b14ebf9178f4aa9",
       "official_baseline": "[9.0/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/22/studio/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/22/studio/README.md",
@@ -1241,7 +1241,7 @@
         ]
       },
       "status": "completed",
-      "strict_exterior": 8.8,
+      "strict_exterior": 8.9,
       "strict_interior": 8.5,
       "strict_combined": 8.7,
       "gates": {
@@ -1259,7 +1259,7 @@
       "grader": "Tobin",
       "grade_basis": "independent_strict_review",
       "review_packet": "audit/strict_top50/reviews/rank-22-american-railway-building.md",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/22.json"
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-005/22.json"
     },
     {
       "rank": 23,
