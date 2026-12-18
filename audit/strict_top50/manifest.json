@@ -1578,12 +1578,12 @@
       "name": "Helen B. Schleman Hall",
       "owner": "Tobin",
       "asset": "modular/buildings/schleman_hall_schm_ad4b05b.blend",
-      "official_cell": "[9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/29/teaching/README.md) · official",
-      "strict_cell": "[7.9/10](audit/strict_top50/reviews/rank-29-helen-b-schleman-hall.md)",
-      "game_cell": "Partial · 113 tested",
+      "official_cell": "[8.7/10 ext · 7.2/10 int](audit/strict_top50/reviews/rank-29-helen-b-schleman-hall.md) · official",
+      "strict_cell": "[8.0/10](audit/strict_top50/reviews/rank-29-helen-b-schleman-hall.md)",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "ac65b922c1b1b76128eb91427b341b9068f697bbfcdb301c045906ab2ffd81ba",
+      "asset_sha256": "5512cc77281d6c1ca1eb8297f0f2304e22e98ad21ca896ce619baaa172e7b6f4",
       "official_baseline": "[9.0/10 ext · 8.8/10 int](audit/campus_photo_review/revisions/29/teaching/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/29/teaching/README.md",
@@ -1623,9 +1623,9 @@
         ]
       },
       "status": "completed",
-      "strict_exterior": 8.6,
+      "strict_exterior": 8.7,
       "strict_interior": 7.2,
-      "strict_combined": 7.9,
+      "strict_combined": 8.0,
       "gates": {
         "identity": true,
         "coverage": true,
@@ -1639,7 +1639,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/29.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/29.json",
       "review_packet": "audit/strict_top50/reviews/rank-29-helen-b-schleman-hall.md"
     },
     {

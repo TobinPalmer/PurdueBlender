@@ -4410,6 +4410,19 @@ elif rank=="29":
     for x in (-9.2,-5.2):
         lamp(x+.44,-17.12,5.222)
         journal(x-.23,-17.25,5.222,"rust",12)
+    # Current-name east portico photograph: fine glazing joints visible
+    # behind the applied lettering. Opposite matching portal inferred.
+    palette["schm_divider"]="756c5d"
+    for v in (-12.35,12.4):
+        for offset in (-.49,0,.49):
+            box(9.645,v+offset,3.315,.004,.014,.89,"schm_divider")
+        for side in (-1,1):
+            mid = v+side*.4925
+            box(9.666,mid,1.70,.006,.013,1.94,"schm_divider")
+            for z in (1.09,1.52,2.39):
+                box(9.672,mid,z,.006,.735,.014,"schm_divider")
+            for z in (1.436,1.735):
+                box(9.772,v+side*.08,z,.018,.052,.067,"schm_divider",radius=.006)
 elif rank=="151":
     frame(-750.4582,495.4768,33.0383)
     # Two wheeled equipment trunks beside the rehearsal room piano.

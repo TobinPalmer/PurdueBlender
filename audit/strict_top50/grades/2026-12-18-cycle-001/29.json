@@ -1,0 +1,745 @@
+{
+  "rank": 29,
+  "asset": "modular/buildings/schleman_hall_schm_ad4b05b.blend",
+  "asset_sha256": "5512cc77281d6c1ca1eb8297f0f2304e22e98ad21ca896ce619baaa172e7b6f4",
+  "identity": "SCHM · Helen B. Schleman Hall · 656 Oval Drive",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D225&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.7,
+  "interior": 7.2,
+  "combined": 8.0,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.8,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R2",
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "23",
+          "24",
+          "section"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R2",
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "23",
+          "24",
+          "section"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.7,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R2",
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "23",
+          "24",
+          "section"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R2",
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "23",
+          "24",
+          "section"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R2",
+          "R4",
+          "R5"
+        ],
+        "views": [
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "23",
+          "24",
+          "section"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.2,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R13"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "section"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 1.9,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R13"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "section"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.3,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R13"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "section"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R13"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "section"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.7,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R13"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "section"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R2": "audit/schleman_hall_schm_ad4b05b/second_pass/sources/Schleman_Hall_portico_current_unknown_date.jpg",
+    "R4": "research/second_pass/buildings/schleman_hall_schm_ad4b05b/sources/Schleman_green_roof_north2_2019_original.jpg",
+    "R5": "audit/schleman_hall_schm_ad4b05b/second_pass/sources/aerial_schm_zoom.png",
+    "R13": "https://www.purdue.edu/odos/sls/images/_hero/sls-10-year-anniversary-hero.jpg"
+  },
+  "publishers": "Purdue campus imagery and Student Legal Services",
+  "views": {
+    "00": "audit/strict_top50/grades/2026-12-18-cycle-001/29/00.jpg",
+    "01": "audit/strict_top50/grades/2026-12-18-cycle-001/29/01.jpg",
+    "02": "audit/strict_top50/grades/2026-12-18-cycle-001/29/02.jpg",
+    "03": "audit/strict_top50/grades/2026-12-18-cycle-001/29/03.jpg",
+    "04": "audit/strict_top50/grades/2026-12-18-cycle-001/29/04.jpg",
+    "05": "audit/strict_top50/grades/2026-12-18-cycle-001/29/05.jpg",
+    "06": "audit/strict_top50/grades/2026-12-18-cycle-001/29/06.jpg",
+    "07": "audit/strict_top50/grades/2026-12-18-cycle-001/29/07.jpg",
+    "08": "audit/strict_top50/grades/2026-12-18-cycle-001/29/08.jpg",
+    "09": "audit/strict_top50/grades/2026-12-18-cycle-001/29/09.jpg",
+    "10": "audit/strict_top50/grades/2026-12-18-cycle-001/29/10.jpg",
+    "11": "audit/strict_top50/grades/2026-12-18-cycle-001/29/11.jpg",
+    "12": "audit/strict_top50/grades/2026-12-18-cycle-001/29/12.jpg",
+    "13": "audit/strict_top50/grades/2026-12-18-cycle-001/29/13.jpg",
+    "14": "audit/strict_top50/grades/2026-12-18-cycle-001/29/14.jpg",
+    "15": "audit/strict_top50/grades/2026-12-18-cycle-001/29/15.jpg",
+    "16": "audit/strict_top50/grades/2026-12-18-cycle-001/29/16.jpg",
+    "17": "audit/strict_top50/grades/2026-12-18-cycle-001/29/17.jpg",
+    "18": "audit/strict_top50/grades/2026-12-18-cycle-001/29/18.jpg",
+    "19": "audit/strict_top50/grades/2026-12-18-cycle-001/29/19.jpg",
+    "20": "audit/strict_top50/grades/2026-12-18-cycle-001/29/20.jpg",
+    "21": "audit/strict_top50/grades/2026-12-18-cycle-001/29/21.jpg",
+    "22": "audit/strict_top50/grades/2026-12-18-cycle-001/29/22.jpg",
+    "23": "audit/strict_top50/grades/2026-12-18-cycle-001/29/23.jpg",
+    "24": "audit/strict_top50/grades/2026-12-18-cycle-001/29/24.jpg",
+    "section": "audit/strict_top50/grades/2026-12-18-cycle-001/29/section.jpg"
+  },
+  "limitations": [
+    "Former Recitation at Oval Drive. Event photographs do not locate a particular classroom. Room 112 furnishings, roof garden access and library arrangement are estimates."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R2",
+        "R4",
+        "R5"
+      ],
+      "views": [
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "23",
+        "24"
+      ],
+      "severity": "minor",
+      "confidence": "medium",
+      "observation_and_action": "R2 supports the four upper panes and divided door lights visible in 08 and 23–24. The lettering remains faint against the interior and the glazing lacks the blue reflection. Check glass response under sky lighting. The axial roof in 06 agrees with R5. R4 does not establish the extent of terrace access."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R13"
+      ],
+      "views": [
+        "00",
+        "01",
+        "02",
+        "03",
+        "04",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22"
+      ],
+      "severity": "minor",
+      "confidence": "low",
+      "observation_and_action": "R13 shows a red handle graphic above dark LEGAL lettering on white. Views 03 and 18 reverse the text contrast, omit the handle and simplify the icon grid. Rebuild the banner face. The event backdrop does not verify counter placement."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/schleman_hall_schm_ad4b05b.blend",
+    "sha256": "5512cc77281d6c1ca1eb8297f0f2304e22e98ad21ca896ce619baaa172e7b6f4",
+    "version": "5.3.1",
+    "collection": "Asset_schleman_hall_schm_ad4b05b",
+    "meshes": 50,
+    "bounds": [
+      [
+        -141.8705,
+        -204.8494,
+        -0.15
+      ],
+      [
+        -113.7104,
+        -148.6808,
+        16.73
+      ]
+    ],
+    "packed": 0,
+    "libraries": [],
+    "unpacked": [],
+    "missing": [],
+    "invalid": [],
+    "views": [
+      [
+        "in_seminar.jpg",
+        [
+          -124.21945190429688,
+          -196.71044921875,
+          2.0399999618530273
+        ],
+        [
+          -122.2826919555664,
+          -191.16586303710938,
+          2.130000114440918
+        ],
+        29
+      ],
+      [
+        "in_rear.jpg",
+        [
+          -121.84880828857422,
+          -202.53900146484375,
+          2.0199999809265137
+        ],
+        [
+          -122.30973815917969,
+          -191.74659729003906,
+          1.7999999523162842
+        ],
+        23
+      ],
+      [
+        "in_audience.jpg",
+        [
+          -123.30614471435547,
+          -191.91888427734375,
+          2.0899999141693115
+        ],
+        [
+          -122.06571197509766,
+          -199.54310607910156,
+          1.2400000095367432
+        ],
+        21
+      ],
+      [
+        "in_sls.jpg",
+        [
+          -123.54012298583984,
+          -177.85060119628906,
+          6.010000228881836
+        ],
+        [
+          -124.63502502441406,
+          -174.95431518554688,
+          5.53000020980835
+        ],
+        26
+      ],
+      [
+        "in_hall.jpg",
+        [
+          -128.32089233398438,
+          -173.83627319335938,
+          6.0
+        ],
+        [
+          -126.13326263427734,
+          -175.4978790283203,
+          5.980000019073486
+        ],
+        34
+      ],
+      [
+        "planter.jpg",
+        [
+          -113.3181381225586,
+          -167.06982421875,
+          1.4600000381469727
+        ],
+        [
+          -117.96585845947266,
+          -164.98301696777344,
+          1.1200000047683716
+        ],
+        26
+      ],
+      [
+        "roof.jpg",
+        [
+          -70.46693420410156,
+          -146.478515625,
+          70.0
+        ],
+        [
+          -127.8053970336914,
+          -176.7655029296875,
+          7.0
+        ],
+        33
+      ],
+      [
+        "ext_01_se_oval_hero.jpg",
+        [
+          -81.94636122134982,
+          -214.75166277407155,
+          2.8
+        ],
+        [
+          -124.2616435980354,
+          -178.68690327977626,
+          7.0
+        ],
+        34.0
+      ],
+      [
+        "ext_02_east_portal_detail.jpg",
+        [
+          -109.58223617123451,
+          -164.15572997553193,
+          2.3
+        ],
+        [
+          -118.28453277264198,
+          -164.14991094363725,
+          3.1
+        ],
+        38.0
+      ],
+      [
+        "ext_03_south_end.jpg",
+        [
+          -112.82707299585597,
+          -220.4421495985776,
+          2.2
+        ],
+        [
+          -128.71370743660108,
+          -203.292372744457,
+          6.2
+        ],
+        30.0
+      ],
+      [
+        "ext_04_west_founders_hero.jpg",
+        [
+          -174.55262015359585,
+          -143.8004062201965,
+          2.8
+        ],
+        [
+          -131.81556101711203,
+          -176.35488020403906,
+          7.0
+        ],
+        34.0
+      ],
+      [
+        "ext_05_sw_arch_detail.jpg",
+        [
+          -149.95393192071404,
+          -192.76370407911813,
+          2.6
+        ],
+        [
+          -138.75938953751609,
+          -187.9127020351292,
+          6.2
+        ],
+        32.0
+      ],
+      [
+        "ext_06_ne_north_oblique.jpg",
+        [
+          -90.75204645622335,
+          -133.92802818898048,
+          4.5
+        ],
+        [
+          -126.89490469737973,
+          -172.7441820190507,
+          7.2
+        ],
+        32.0
+      ],
+      [
+        "in_int_01_f1_east_vestibule.jpg",
+        [
+          -125.1293048648701,
+          -189.1088591387326,
+          2.05
+        ],
+        [
+          -117.93221326535932,
+          -188.89821130880955,
+          1.95
+        ],
+        24.0
+      ],
+      [
+        "in_int_02_f1_corridor.jpg",
+        [
+          -127.52647590406748,
+          -189.26238766648353,
+          2.05
+        ],
+        [
+          -128.02853927674602,
+          -166.76798986681317,
+          1.95
+        ],
+        24.0
+      ],
+      [
+        "in_int_03_f1_classroom_112.jpg",
+        [
+          -116.74570338275387,
+          -201.72492929504747,
+          2.1
+        ],
+        [
+          -124.97131355158427,
+          -191.70598038059373,
+          1.7
+        ],
+        24.0
+      ],
+      [
+        "in_int_04_f1_sw_lounge_108.jpg",
+        [
+          -137.74493744798113,
+          -201.99357157355038,
+          2.1
+        ],
+        [
+          -130.258836958336,
+          -192.32411970392846,
+          1.7
+        ],
+        24.0
+      ],
+      [
+        "in_int_05_west_arched_stairwell.jpg",
+        [
+          -134.0282045797901,
+          -189.25746554437063,
+          7.65
+        ],
+        [
+          -138.5094517841864,
+          -187.90712355321054,
+          8.95
+        ],
+        20.0
+      ],
+      [
+        "in_int_06_f2_odos_207.jpg",
+        [
+          -124.72804821318286,
+          -180.1976867635916,
+          6.05
+        ],
+        [
+          -122.10502540451989,
+          -172.2371747608851,
+          6.0
+        ],
+        24.0
+      ],
+      [
+        "in_int_07_f2_osrr_216.jpg",
+        [
+          -116.44577807875828,
+          -201.7182351167451,
+          6.1
+        ],
+        [
+          -124.66692546205374,
+          -191.8992364049551,
+          5.65
+        ],
+        24.0
+      ],
+      [
+        "in_int_08_f2_sls_library.jpg",
+        [
+          -138.25461367211798,
+          -192.60260622665714,
+          6.05
+        ],
+        [
+          -130.28027573960293,
+          -200.32659059601284,
+          5.6
+        ],
+        24.0
+      ],
+      [
+        "in_int_09_f3_classroom_and_hub.jpg",
+        [
+          -117.86586255201888,
+          -151.53742842644962,
+          10.1
+        ],
+        [
+          -125.64073138182232,
+          -161.71344998103328,
+          9.7
+        ],
+        24.0
+      ],
+      [
+        "in_int_10_f3_corridor_and_hub.jpg",
+        [
+          -135.21427688919172,
+          -180.93185851083425,
+          10.05
+        ],
+        [
+          -130.43866109934433,
+          -170.8227787392744,
+          9.75
+        ],
+        24.0
+      ],
+      [
+        "north glazing",
+        [
+          -114.86,
+          -164.16,
+          2.15
+        ],
+        [
+          -118.41,
+          -164.16,
+          2.15
+        ],
+        23
+      ],
+      [
+        "south glazing",
+        [
+          -113.62,
+          -189.22,
+          2.66
+        ],
+        [
+          -117.86,
+          -188.9,
+          2.66
+        ],
+        26
+      ]
+    ],
+    "stable": true,
+    "lighting": "Cycles 3 spp denoised, AgX, world RGB .82 .88 1, 1.4m camera fill 550W interior / 60W detail / off exterior"
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The cut preserves the central spine and flanking rooms. The door subdivisions earn one additional tenth for openings. No change to interior estimates.",
+  "change": "Added fine glazing divisions and handle fittings at the two east portals. R2 shows the current name over the doors. The matching second entrance and the exact widths are inferred.",
+  "previous_report": "audit/strict_top50/grades/2026-12-18/29.json",
+  "cycle": 1
+}
