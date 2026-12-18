@@ -1,74 +1,135 @@
 # 27 · Grissom Hall
 
-**8.8 exterior · 7.5 interior · 8.2 combined**
+**8.9 exterior · 7.5 interior · 8.2 combined**
 
-Codex · Tobin Mac · 2026-12-18 · [Structured review](../../../audit/strict_top50/grades/2026-12-18/27.json)
+Cycle 1 · Codex · Tobin Mac · 2026-12-18 · [Evidence and scoring](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27.json) · [Prior review](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/prior.md)
 
-[Purdue GIS](https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D236&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json) · GRIS · Grissom Hall · 315 N Grant Street
+[GRIS · Grissom Hall · 315 N Grant Street](https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D236&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json)
 
-[Saved model](../../../modular/buildings/grissom_hall_01fd0e0.blend) · SHA-256 `2d42854d9728eb1edf9961e6836e29f012090589cc980001d0ef6873a89dfd99`
+[Model](../../../modular/buildings/grissom_hall_01fd0e0.blend) · SHA-256 `d49b6aba1f988fc74bcfdffa96c9b0eb7e6a7ec18fa470db94919db32cacf57c`
 
-## Exterior · 8.8/10
+## Revision
 
-The paired columns, central inset and high window band match. The fixture between the columns reads as a small bright patch compared with the hanging lantern. Check bracket and drop length.
+Added six tapered ribs, bronze bands, canopy, stem collars and a base finial to the east lantern. Reduced its daylight emission to reveal the frame. Ornament profiles are estimates from R5.
 
-Compare R1, R5 with V14, V16. Severity minor. Confidence medium.
+## Exterior
 
-## Interior · 7.5/10
+The lantern, pale pane divisions and suspension now read against the inset brick field in 04 and 19, closer to R5. The stem still lacks fine ironwork and the capitals lack carved scrolls. Use a closer portal survey to resolve the ornament. R1 supports the colonnade and upper window rhythm.
 
-The glass work areas and blue accents are present. The photographed booths have open white beams and exposed brick behind clear partitions. The model shows long opaque bands and a regular closed ceiling. Locate the pictured booths before revising them.
+## Interior
 
-Compare R3 with V8, V10. Severity moderate. Confidence low.
+Views 14–17 show glass partitions and team tables. R3 has exposed white beams, brick and clear booth doors. The model still has broad opaque stripes and closed ceiling panels. Confirm room identity before moving partitions or changing finishes.
 
-## Criterion estimates
+## Scoring
 
 Exterior | Points | Interior | Points
 ---|---:|---|---:
 Openings and glazing | 2.7/3.0 | Layout and circulation | 2.3/3.0
-Entrances and architecture | 2.3/2.5 | Distinctive spaces | 2.0/2.5
+Entrances and architecture | 2.4/2.5 | Distinctive spaces | 2.0/2.5
 Proportions and roof | 1.8/2.0 | Furniture and equipment | 1.4/2.0
 Materials and depth | 1.2/1.5 | Finishes and lighting | 1.1/1.5
 Elevation consistency | 0.8/1.0 | Floor consistency | 0.7/1.0
 
-Each column uses the source and model views cited above. Layout, unseen surfaces and consistency across floors are estimates. The combined mean is rounded half up. Both sides must reach 9.0.
-
-## Coverage and limitations
-
-The inner elbow is much more open at the lower cut. The upper wing resolves into narrow repeated rooms along a passage.
+The cut retains both wings around the courtyard. One tenth gained for the defining entrance fixture. No interior or roof increase.
 
 The adjacent plant photo cannot establish this roof. Room 103 orientation and the mural wall remain unresolved. Other floor links are estimated.
 
-![Two plan cuts and two vertical sections](../../../audit/strict_top50/grades/2026-12-18/27.png)
+## Inspection
 
-## File checks
+Blender 5.3.1 · 69 exported meshes · bounds [[212.7836, -140.3412, -0.07], [258.3257, -74.4298, 20.6]] m. The isolated file retained its hash and no mesh required repairs. Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.
 
-Blender 5.3.1 · 69 mesh objects · bounds in meters [212.7836, -140.3412, -0.07] to [258.3257, -74.4298, 20.6]. Hash matched before and after inspection. Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.
+Cycles 3 spp denoised, AgX, world RGB .82 .88 1, 1.4m camera fill 550W interior / 60W detail / off exterior
 
 ## Evidence
 
-Purdue Engineering, Purdue Archives and reenv_imgs archive (individual photographer unconfirmed). Accessed 2026-12-18. Repository paths identify archived copies.
+Purdue Engineering, Purdue Archives and reenv_imgs archive (individual photographer unconfirmed). Rechecked 2026-12-18.
 
 - [R1 · purdue_exterior_g1.jpg](../../../audit/grissom_hall_01fd0e0/sources/purdue_exterior_g1.jpg)
 - [R5 · pbuildings_1115.jpg](../../../audit/grissom_hall_01fd0e0/second_pass/sources/earchives/pbuildings_1115.jpg)
 - [R3 · reenv_imgs_23.jpg](../../../audit/grissom_hall_01fd0e0/second_pass/sources/reenv_imgs/reenv_imgs_23.jpg)
-- [V1 · in_int_f1_advising_hightop.jpg](../../../audit/campus_photo_review/revisions/27/learning/in_int_f1_advising_hightop.jpg)
-- [V2 · in_int_f1_corridor_alcove.jpg](../../../audit/campus_photo_review/revisions/27/learning/in_int_f1_corridor_alcove.jpg)
-- [V3 · in_int_f1_gris103_class.jpg](../../../audit/campus_photo_review/revisions/27/learning/in_int_f1_gris103_class.jpg)
-- [V4 · in_int_f1_restroom.jpg](../../../audit/campus_photo_review/revisions/27/learning/in_int_f1_restroom.jpg)
-- [V5 · in_int_f1_student_center.jpg](../../../audit/campus_photo_review/revisions/27/learning/in_int_f1_student_center.jpg)
-- [V6 · in_int_f1_work_cafe.jpg](../../../audit/campus_photo_review/revisions/27/learning/in_int_f1_work_cafe.jpg)
-- [V7 · in_int_f2_courtyard_team.jpg](../../../audit/campus_photo_review/revisions/27/learning/in_int_f2_courtyard_team.jpg)
-- [V8 · in_int_f2_grad_hub.jpg](../../../audit/campus_photo_review/revisions/27/learning/in_int_f2_grad_hub.jpg)
-- [V9 · in_int_f2_gris225_conf.jpg](../../../audit/campus_photo_review/revisions/27/learning/in_int_f2_gris225_conf.jpg)
-- [V10 · in_int_f3_faculty_corridor.jpg](../../../audit/campus_photo_review/revisions/27/learning/in_int_f3_faculty_corridor.jpg)
-- [V11 · in_tompkins.jpg](../../../audit/campus_photo_review/revisions/27/learning/in_tompkins.jpg)
-- [V12 · in_wall_east.jpg](../../../audit/campus_photo_review/revisions/27/learning/in_wall_east.jpg)
-- [V13 · in_wall_west.jpg](../../../audit/campus_photo_review/revisions/27/learning/in_wall_west.jpg)
-- [V14 · matched_east_colonnade.jpg](../../../audit/campus_photo_review/revisions/27/learning/matched_east_colonnade.jpg)
-- [V15 · matched_nw_courtyard.jpg](../../../audit/campus_photo_review/revisions/27/learning/matched_nw_courtyard.jpg)
-- [V16 · matched_se_grant_hero.jpg](../../../audit/campus_photo_review/revisions/27/learning/matched_se_grant_hero.jpg)
-- [V17 · matched_south_1906.jpg](../../../audit/campus_photo_review/revisions/27/learning/matched_south_1906.jpg)
-- [V18 · matched_sw_oblique.jpg](../../../audit/campus_photo_review/revisions/27/learning/matched_sw_oblique.jpg)
-- [V19 · roof.jpg](../../../audit/campus_photo_review/revisions/27/learning/roof.jpg)
-- [V20 · section.jpg](../../../audit/campus_photo_review/revisions/27/learning/section.jpg)
-- [S · 27.png](../../../audit/strict_top50/grades/2026-12-18/27.png)
+
+## New views
+
+00 · in_tompkins.jpg
+
+![in_tompkins.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/00.jpg)
+
+01 · in_wall_west.jpg
+
+![in_wall_west.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/01.jpg)
+
+02 · in_wall_east.jpg
+
+![in_wall_east.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/02.jpg)
+
+03 · roof.jpg
+
+![roof.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/03.jpg)
+
+04 · matched_east_colonnade.jpg
+
+![matched_east_colonnade.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/04.jpg)
+
+05 · matched_se_grant_hero.jpg
+
+![matched_se_grant_hero.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/05.jpg)
+
+06 · matched_south_1906.jpg
+
+![matched_south_1906.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/06.jpg)
+
+07 · matched_sw_oblique.jpg
+
+![matched_sw_oblique.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/07.jpg)
+
+08 · matched_nw_courtyard.jpg
+
+![matched_nw_courtyard.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/08.jpg)
+
+09 · in_int_f1_student_center.jpg
+
+![in_int_f1_student_center.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/09.jpg)
+
+10 · in_int_f1_advising_hightop.jpg
+
+![in_int_f1_advising_hightop.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/10.jpg)
+
+11 · in_int_f1_corridor_alcove.jpg
+
+![in_int_f1_corridor_alcove.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/11.jpg)
+
+12 · in_int_f1_gris103_class.jpg
+
+![in_int_f1_gris103_class.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/12.jpg)
+
+13 · in_int_f1_work_cafe.jpg
+
+![in_int_f1_work_cafe.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/13.jpg)
+
+14 · in_int_f2_grad_hub.jpg
+
+![in_int_f2_grad_hub.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/14.jpg)
+
+15 · in_int_f2_gris225_conf.jpg
+
+![in_int_f2_gris225_conf.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/15.jpg)
+
+16 · in_int_f2_courtyard_team.jpg
+
+![in_int_f2_courtyard_team.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/16.jpg)
+
+17 · in_int_f3_faculty_corridor.jpg
+
+![in_int_f3_faculty_corridor.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/17.jpg)
+
+18 · in_int_f1_restroom.jpg
+
+![in_int_f1_restroom.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/18.jpg)
+
+19 · lantern
+
+![lantern](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/19.jpg)
+
+section · Plan and elevations
+
+![Plan and elevations](../../../audit/strict_top50/grades/2026-12-18-cycle-001/27/section.jpg)

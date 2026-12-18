@@ -1,0 +1,633 @@
+{
+  "rank": 27,
+  "asset": "modular/buildings/grissom_hall_01fd0e0.blend",
+  "asset_sha256": "d49b6aba1f988fc74bcfdffa96c9b0eb7e6a7ec18fa470db94919db32cacf57c",
+  "identity": "GRIS · Grissom Hall · 315 N Grant Street",
+  "identity_source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D236&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json",
+  "phase": "Saved December review version, compared with dated source states where known",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin Mac",
+  "status": "completed",
+  "exterior": 8.9,
+  "interior": 7.5,
+  "combined": 8.2,
+  "criteria": {
+    "exterior": {
+      "Openings and glazing": {
+        "score": 2.7,
+        "maximum": 3.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R5"
+        ],
+        "views": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "19",
+          "section"
+        ]
+      },
+      "Entrances and architecture": {
+        "score": 2.4,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R5"
+        ],
+        "views": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "19",
+          "section"
+        ]
+      },
+      "Proportions and roof": {
+        "score": 1.8,
+        "maximum": 2.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R5"
+        ],
+        "views": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "19",
+          "section"
+        ]
+      },
+      "Materials and depth": {
+        "score": 1.2,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R1",
+          "R5"
+        ],
+        "views": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "19",
+          "section"
+        ]
+      },
+      "Elevation consistency": {
+        "score": 0.8,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R1",
+          "R5"
+        ],
+        "views": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "19",
+          "section"
+        ]
+      }
+    },
+    "interior": {
+      "Layout and circulation": {
+        "score": 2.3,
+        "maximum": 3.0,
+        "basis": "estimate",
+        "sources": [
+          "R3"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "section"
+        ]
+      },
+      "Distinctive spaces": {
+        "score": 2.0,
+        "maximum": 2.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R3"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "section"
+        ]
+      },
+      "Furniture and equipment": {
+        "score": 1.4,
+        "maximum": 2.0,
+        "basis": "visual estimate",
+        "sources": [
+          "R3"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "section"
+        ]
+      },
+      "Finishes and lighting": {
+        "score": 1.1,
+        "maximum": 1.5,
+        "basis": "visual estimate",
+        "sources": [
+          "R3"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "section"
+        ]
+      },
+      "Floor consistency": {
+        "score": 0.7,
+        "maximum": 1.0,
+        "basis": "estimate",
+        "sources": [
+          "R3"
+        ],
+        "views": [
+          "00",
+          "01",
+          "02",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "section"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "R1": "audit/grissom_hall_01fd0e0/sources/purdue_exterior_g1.jpg",
+    "R5": "audit/grissom_hall_01fd0e0/second_pass/sources/earchives/pbuildings_1115.jpg",
+    "R3": "audit/grissom_hall_01fd0e0/second_pass/sources/reenv_imgs/reenv_imgs_23.jpg"
+  },
+  "publishers": "Purdue Engineering, Purdue Archives and reenv_imgs archive (individual photographer unconfirmed)",
+  "views": {
+    "00": "audit/strict_top50/grades/2026-12-18-cycle-001/27/00.jpg",
+    "01": "audit/strict_top50/grades/2026-12-18-cycle-001/27/01.jpg",
+    "02": "audit/strict_top50/grades/2026-12-18-cycle-001/27/02.jpg",
+    "03": "audit/strict_top50/grades/2026-12-18-cycle-001/27/03.jpg",
+    "04": "audit/strict_top50/grades/2026-12-18-cycle-001/27/04.jpg",
+    "05": "audit/strict_top50/grades/2026-12-18-cycle-001/27/05.jpg",
+    "06": "audit/strict_top50/grades/2026-12-18-cycle-001/27/06.jpg",
+    "07": "audit/strict_top50/grades/2026-12-18-cycle-001/27/07.jpg",
+    "08": "audit/strict_top50/grades/2026-12-18-cycle-001/27/08.jpg",
+    "09": "audit/strict_top50/grades/2026-12-18-cycle-001/27/09.jpg",
+    "10": "audit/strict_top50/grades/2026-12-18-cycle-001/27/10.jpg",
+    "11": "audit/strict_top50/grades/2026-12-18-cycle-001/27/11.jpg",
+    "12": "audit/strict_top50/grades/2026-12-18-cycle-001/27/12.jpg",
+    "13": "audit/strict_top50/grades/2026-12-18-cycle-001/27/13.jpg",
+    "14": "audit/strict_top50/grades/2026-12-18-cycle-001/27/14.jpg",
+    "15": "audit/strict_top50/grades/2026-12-18-cycle-001/27/15.jpg",
+    "16": "audit/strict_top50/grades/2026-12-18-cycle-001/27/16.jpg",
+    "17": "audit/strict_top50/grades/2026-12-18-cycle-001/27/17.jpg",
+    "18": "audit/strict_top50/grades/2026-12-18-cycle-001/27/18.jpg",
+    "19": "audit/strict_top50/grades/2026-12-18-cycle-001/27/19.jpg",
+    "section": "audit/strict_top50/grades/2026-12-18-cycle-001/27/section.jpg"
+  },
+  "limitations": [
+    "The adjacent plant photo cannot establish this roof. Room 103 orientation and the mural wall remain unresolved. Other floor links are estimated."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "R1",
+        "R5"
+      ],
+      "views": [
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "19"
+      ],
+      "severity": "minor",
+      "confidence": "medium",
+      "observation_and_action": "The lantern, pale pane divisions and suspension now read against the inset brick field in 04 and 19, closer to R5. The stem still lacks fine ironwork and the capitals lack carved scrolls. Use a closer portal survey to resolve the ornament. R1 supports the colonnade and upper window rhythm."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "R3"
+      ],
+      "views": [
+        "00",
+        "01",
+        "02",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "severity": "moderate",
+      "confidence": "low",
+      "observation_and_action": "Views 14–17 show glass partitions and team tables. R3 has exposed white beams, brick and clear booth doors. The model still has broad opaque stripes and closed ceiling panels. Confirm room identity before moving partitions or changing finishes."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/grissom_hall_01fd0e0.blend",
+    "sha256": "d49b6aba1f988fc74bcfdffa96c9b0eb7e6a7ec18fa470db94919db32cacf57c",
+    "version": "5.3.1",
+    "collection": "Asset_grissom_hall_01fd0e0",
+    "meshes": 69,
+    "bounds": [
+      [
+        212.7836,
+        -140.3412,
+        -0.07
+      ],
+      [
+        258.3257,
+        -74.4298,
+        20.6
+      ]
+    ],
+    "packed": 2,
+    "libraries": [],
+    "unpacked": [],
+    "missing": [],
+    "invalid": [],
+    "views": [
+      [
+        "in_tompkins.jpg",
+        [
+          244.91314697265625,
+          -126.03770446777344,
+          1.7300000190734863
+        ],
+        [
+          244.08221435546875,
+          -123.14640808105469,
+          1.7000000476837158
+        ],
+        17
+      ],
+      [
+        "in_wall_west.jpg",
+        [
+          218.98641967773438,
+          -123.67449188232422,
+          1.6799999475479126
+        ],
+        [
+          223.31820678710938,
+          -126.6283950805664,
+          1.6100000143051147
+        ],
+        19
+      ],
+      [
+        "in_wall_east.jpg",
+        [
+          231.5860137939453,
+          -123.56990814208984,
+          1.7699999809265137
+        ],
+        [
+          227.01800537109375,
+          -126.58887481689453,
+          1.6200000047683716
+        ],
+        20
+      ],
+      [
+        "roof.jpg",
+        [
+          259.58551025390625,
+          -160.82296752929688,
+          88.0
+        ],
+        [
+          236.02073669433594,
+          -108.0716552734375,
+          6.0
+        ],
+        26
+      ],
+      [
+        "matched_east_colonnade.jpg",
+        [
+          275.52061975319896,
+          -107.84973027906169,
+          4.2
+        ],
+        [
+          256.5217036228491,
+          -108.05267330538173,
+          7.6
+        ],
+        34.0
+      ],
+      [
+        "matched_se_grant_hero.jpg",
+        [
+          280.4882001289564,
+          -151.59916622068715,
+          4.5
+        ],
+        [
+          250.06266302562497,
+          -111.92188440887699,
+          8.8
+        ],
+        32.0
+      ],
+      [
+        "matched_south_1906.jpg",
+        [
+          238.35424025559243,
+          -172.05037462972138,
+          3.2
+        ],
+        [
+          237.99107905059867,
+          -138.05231418593743,
+          7.8
+        ],
+        30.0
+      ],
+      [
+        "matched_sw_oblique.jpg",
+        [
+          196.59980409284125,
+          -162.49581756354934,
+          5.0
+        ],
+        [
+          232.1491395447967,
+          -120.11368985711695,
+          7.5
+        ],
+        32.0
+      ],
+      [
+        "matched_nw_courtyard.jpg",
+        [
+          201.68087759381893,
+          -76.43663622839102,
+          12.0
+        ],
+        [
+          239.99914621186608,
+          -106.02903880261914,
+          7.5
+        ],
+        34.0
+      ],
+      [
+        "in_int_f1_student_center.jpg",
+        [
+          241.29734490652737,
+          -115.2156965272315,
+          1.75
+        ],
+        [
+          250.49320662531414,
+          -105.41691460043307,
+          2.25
+        ],
+        20.0
+      ],
+      [
+        "in_int_f1_advising_hightop.jpg",
+        [
+          247.00088313385098,
+          -106.15425891008387,
+          1.65
+        ],
+        [
+          245.72938746896867,
+          -99.46745857104386,
+          1.65
+        ],
+        21.0
+      ],
+      [
+        "in_int_f1_corridor_alcove.jpg",
+        [
+          237.00654426941813,
+          -125.46211199277765,
+          1.65
+        ],
+        [
+          228.6728378712009,
+          -122.35094859811115,
+          1.55
+        ],
+        21.0
+      ],
+      [
+        "in_int_f1_gris103_class.jpg",
+        [
+          242.80662250049195,
+          -134.80069285463367,
+          1.65
+        ],
+        [
+          252.26015135444712,
+          -130.3994666382892,
+          1.5
+        ],
+        21.0
+      ],
+      [
+        "in_int_f1_work_cafe.jpg",
+        [
+          244.40062235630978,
+          -96.7814981701108,
+          1.65
+        ],
+        [
+          250.28492299303832,
+          -85.91802699296875,
+          1.55
+        ],
+        21.0
+      ],
+      [
+        "in_int_f2_grad_hub.jpg",
+        [
+          248.61401841145712,
+          -116.73763240704326,
+          7.25
+        ],
+        [
+          250.4237787478889,
+          -98.91728539794497,
+          7.15
+        ],
+        21.0
+      ],
+      [
+        "in_int_f2_gris225_conf.jpg",
+        [
+          243.3065939776064,
+          -134.7953522486779,
+          7.15
+        ],
+        [
+          251.7633842409061,
+          -130.7047901305137,
+          6.85
+        ],
+        21.0
+      ],
+      [
+        "in_int_f2_courtyard_team.jpg",
+        [
+          235.36818317977014,
+          -121.87940729661199,
+          7.15
+        ],
+        [
+          230.31933483383216,
+          -117.33307576671677,
+          6.95
+        ],
+        20.0
+      ],
+      [
+        "in_int_f3_faculty_corridor.jpg",
+        [
+          246.67140195077585,
+          -112.75815489275952,
+          12.15
+        ],
+        [
+          242.43491632596894,
+          -100.00267804746656,
+          12.0
+        ],
+        21.0
+      ],
+      [
+        "in_int_f1_restroom.jpg",
+        [
+          227.37077578832094,
+          -122.16484558275042,
+          1.6
+        ],
+        [
+          224.31754086607623,
+          -117.19717444734046,
+          1.35
+        ],
+        20.0
+      ],
+      [
+        "lantern",
+        [
+          261.6,
+          -108.8,
+          6.61
+        ],
+        [
+          257.1,
+          -107.965,
+          8.17
+        ],
+        28
+      ]
+    ],
+    "stable": true,
+    "lighting": "Cycles 3 spp denoised, AgX, world RGB .82 .88 1, 1.4m camera fill 550W interior / 60W detail / off exterior"
+  },
+  "portability": "Isolated copy opened with scripts disabled. No linked libraries or unpacked dependencies.",
+  "section_reading": "The cut retains both wings around the courtyard. One tenth gained for the defining entrance fixture. No interior or roof increase.",
+  "change": "Added six tapered ribs, bronze bands, canopy, stem collars and a base finial to the east lantern. Reduced its daylight emission to reveal the frame. Ornament profiles are estimates from R5.",
+  "previous_report": "audit/strict_top50/grades/2026-12-18/27.json",
+  "cycle": 1
+}

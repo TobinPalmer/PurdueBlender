@@ -4330,6 +4330,24 @@ elif rank=="27":
                 box(u,v+side*(.064-.032*k),z+.026,.301,.019,.004,"coal")
                 box(u,v+side*.097,z+.19-k*.023,.21-.021*k,.002,.007,"sky")
             journal(x-side*.117,v,z,"teal" if side>0 else "rust",7*side)
+    # East portal in Purdue Archives pbuildings_1115, daylight.
+    palette.update(bronze27="54412a",brass27="9a773e")
+    glow = bpy.data.materials["GRIS_Lantern_Glow"]
+    bsdf = next(n for n in glow.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
+    bsdf.inputs["Emission Strength"].default_value = .16
+    bsdf.inputs["Base Color"].default_value = (.63,.61,.5,1)
+    x,y=39.08,29.88
+    for j in range(6):
+        a=math.tau*j/6
+        box(x+.18*math.cos(a),y+.18*math.sin(a),7.225,.035,.035,.568,
+            "bronze27",60*j,tilt=3.1)
+        for z,r,h,c in ((6.954,.153,.065,"bronze27"),(7.48,.176,.055,"brass27"),
+                        (7.536,.188,.04,"bronze27"),(9.807,.164,.087,"bronze27")):
+            box(x+r*math.cos(a+math.pi/6),y+r*math.sin(a+math.pi/6),z,
+                .031,1.157*r,h,c,60*j+30)
+    for z,r in ((7.712,.139),(7.85,.057),(8.065,.108),(8.43,.047),(9.68,.075),(9.754,.118)):
+        box(x,y,z,2*r,2*r,.068,"bronze27",radius=.021)
+    box(x,y,6.789,.078,.078,.098,"brass27",radius=.029)
 elif rank=="109":
     frame(-492.66,-319.39,.55)
     palette.update(espressoFH="372321", chestnutFH="754737")
