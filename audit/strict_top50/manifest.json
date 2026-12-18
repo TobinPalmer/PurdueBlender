@@ -580,7 +580,7 @@
       "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "0292628b845063e47cd606f2835f8a9bedfda1d0ae355ab67bfdb2281d9328e3",
+      "asset_sha256": "39d496990fcbbb81448c803bdd33f2e3ea4019051a6f0b47158d3c068059f7e9",
       "official_baseline": "[9.2/10 ext · 9.1/10 int](audit/campus_photo_review/revisions/9/ad6c53efe074/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/9/ad6c53efe074/README.md",
@@ -617,7 +617,7 @@
       "grader": "Tobin",
       "grade_basis": "independent_strict_review",
       "review_packet": "audit/strict_top50/reviews/rank-09-stanley-coulter-hall.md",
-      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-004/09.json"
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-005/09.json"
     },
     {
       "rank": 10,

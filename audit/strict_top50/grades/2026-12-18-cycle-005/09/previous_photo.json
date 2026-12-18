@@ -1,0 +1,27 @@
+{
+  "rank": 9,
+  "name": "Stanley Coulter Hall",
+  "asset_sha256": "0292628b845063e47cd606f2835f8a9bedfda1d0ae355ab67bfdb2281d9328e3",
+  "exterior": 9.1,
+  "interior": 7.5,
+  "status": "official",
+  "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Entrance molding and lettering improved. The capital relief, base color and teaching room details remain uncertain.",
+  "previous": "audit/strict_top50/grades/2026-12-18-cycle-004/09/prior.md",
+  "views": [
+    "audit/strict_top50/grades/2026-12-18-cycle-004/09/views.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-004/09/section.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-004/09/11.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-004/09/12.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-004/09/comparison.jpg"
+  ],
+  "references": [
+    "audit/stanley_coulter_hall/second_pass/sources/purdue_english_front.jpg",
+    "audit/stanley_coulter_hall/second_pass/sources/streetview_north_close_2017.png",
+    "audit/stanley_coulter_hall/second_pass/sources/garden_southward_2004.jpg",
+    "audit/stanley_coulter_hall/second_pass/sources/streetview_south_front_2019.png",
+    "audit/stanley_coulter_hall/second_pass/sources/plan_p13_img1_Im1.png",
+    "audit/stanley_coulter_hall/second_pass/sources/plan_p14_img1_Im1.png",
+    "audit/stanley_coulter_hall/second_pass/sources/purdue_footprint.json"
+  ],
+  "report": "audit/strict_top50/reviews/rank-09-stanley-coulter-hall.md"
+}

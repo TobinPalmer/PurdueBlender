@@ -244,18 +244,18 @@
   "modular/buildings/stanley_coulter_hall.blend": {
     "rank": 9,
     "name": "Stanley Coulter Hall",
-    "asset_sha256": "0292628b845063e47cd606f2835f8a9bedfda1d0ae355ab67bfdb2281d9328e3",
+    "asset_sha256": "39d496990fcbbb81448c803bdd33f2e3ea4019051a6f0b47158d3c068059f7e9",
     "exterior": 9.1,
     "interior": 7.5,
     "status": "official",
-    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Entrance molding and lettering improved. The capital relief, base color and teaching room details remain uncertain.",
-    "previous": "audit/strict_top50/grades/2026-12-18-cycle-004/09/prior.md",
+    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Shallow modeled relief now joins the neck rings and upper lips. The capital relief, base color and teaching room details remain uncertain.",
+    "previous": "audit/strict_top50/grades/2026-12-18-cycle-005/09/prior.md",
     "views": [
-      "audit/strict_top50/grades/2026-12-18-cycle-004/09/views.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-004/09/section.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-004/09/11.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-004/09/12.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-004/09/comparison.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-005/09/views.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/09/section.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/09/11.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/09/12.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-005/09/comparison.jpg"
     ],
     "references": [
       "audit/stanley_coulter_hall/second_pass/sources/purdue_english_front.jpg",
