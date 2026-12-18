@@ -1,72 +1,124 @@
 # 37 · Heine Pharmacy
 
-**8.8 exterior · 8.3 interior · 8.6 combined**
+**8.8 exterior · 8.4 interior · 8.6 combined**
 
-Codex · Tobin Mac · 2026-12-18 · [Structured review](../../../audit/strict_top50/grades/2026-12-18/37.json)
+Cycle 1 · Codex · Tobin Mac · 2026-12-18 · [Evidence and scoring](../../../audit/strict_top50/grades/2026-12-18-cycle-001/37.json) · [Prior review](../../../audit/strict_top50/grades/2026-12-18-cycle-001/37/prior.md)
 
-[Purdue GIS](https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D461&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json) · RHPH · Robert E. Heine Pharmacy Building · 575 Stadium Mall Drive
+[RHPH · Robert E. Heine Pharmacy Building · 575 Stadium Mall Drive](https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D461&outFields=FID,BLDG_ABBR,BUILDING_N,ADDRESS&returnGeometry=false&f=json)
 
-[Saved model](../../../modular/buildings/heine_pharmacy.blend) · SHA-256 `d44756531a6712ba9dc22b125c9db5f3fbdeec8dcca30d5fab85bedf9e04f36d`
+[Model](../../../modular/buildings/heine_pharmacy.blend) · SHA-256 `3b1982bd34fd1908bae9b8ac8a1b9189f8c94efa92a7106b981f288bbc88225f`
 
-## Exterior · 8.8/10
+## Revision
 
-The five arches and narrow vertical lights are convincing. The slots extend as strong dark bands where the photograph shows a heavier brick field. Check alignment of blank panels above the arches.
+Added the freestanding HopeStems campaign sign beside the pharmacy chairs. The headline follows R3. The small patterned block is decorative and the sponsor marks are color approximations. Removed two unused font references.
 
-Compare R2 with V1, V2, V4. Severity moderate. Confidence low.
+## Exterior
 
-## Interior · 8.3/10
+The entrance arches and vertical openings in 00–02 follow R2. Dark continuous strips still dominate the brick field. Check the spandrels and upper masonry from a second facade angle.
 
-The molecular motif and teal chairs are close. The model sets a round table between the chairs and simplifies the freestanding sign and carpet accents. Restore the sign and check desk density in the classroom.
+## Interior
 
-Compare R1, R3, R4 with V8, V9, V10. Severity minor. Confidence high.
+R3 and R4 support the wall graphic and freestanding panel in 07–08. View 16 confirms the campaign message. The left chair should turn toward the other seat and the table should sit farther back. The classroom in 09 remains sparsely fitted compared with R1.
 
-## Criterion estimates
+## Scoring
 
 Exterior | Points | Interior | Points
 ---|---:|---|---:
 Openings and glazing | 2.7/3.0 | Layout and circulation | 2.5/3.0
 Entrances and architecture | 2.3/2.5 | Distinctive spaces | 2.2/2.5
-Proportions and roof | 1.8/2.0 | Furniture and equipment | 1.6/2.0
+Proportions and roof | 1.8/2.0 | Furniture and equipment | 1.7/2.0
 Materials and depth | 1.2/1.5 | Finishes and lighting | 1.2/1.5
 Elevation consistency | 0.8/1.0 | Floor consistency | 0.8/1.0
 
-Each column uses the source and model views cited above. Layout, unseen surfaces and consistency across floors are estimates. The combined mean is rounded half up. Both sides must reach 9.0.
-
-## Coverage and limitations
-
-An angled wing joins the rectangular block beside a curved seating fan. The upper slice loses the auditorium rake.
+The cut and views 06 and 15 retain the atrium and stair. The documented campaign fixture earns one tenth for equipment. No additional layout or exterior credit.
 
 A single frontal photograph constrains only the main elevation. Rear auditorium form, dispensary and stair routes remain estimates.
 
-![Two plan cuts and two vertical sections](../../../audit/strict_top50/grades/2026-12-18/37.png)
+## Inspection
 
-## File checks
+Blender 5.3.1 · 16 exported meshes · bounds [[-36.45, -34.1456, -0.25], [36.2955, 34.1176, 23.35]] m. The isolated file retained its hash and no mesh required repairs. Reopened with scripts disabled. Removed two unused Windows font references. The lettering is mesh geometry. No missing external files.
 
-Blender 5.3.1 · 15 mesh objects · bounds in meters [-36.45, -34.1456, -0.25] to [36.2955, 34.1176, 23.35]. Hash matched before and after inspection. Isolated copy opened with scripts disabled. Arial Bold and Times New Roman Bold point to missing Windows files. Both have zero users and no text objects exist. No active external dependency.
+Cycles 3 spp denoised, AgX, world RGB .82 .88 1, 1.4m camera fill 550W interior / 60W detail / off exterior
 
 ## Evidence
 
-Purdue Events and Design Collaborative. Accessed 2026-12-18. Repository paths identify archived copies.
+Purdue Events and Design Collaborative. Rechecked 2026-12-18.
 
 - [R2 · purdue_events_heine.jpg](../../../research/second_pass/buildings/heine_pharmacy/sources/purdue_events_heine.jpg)
 - [R1 · dc_interior_00.jpg](../../../audit/heine_pharmacy/second_pass/sources/dc_interior_00.jpg)
 - [R3 · dc_interior_05.jpg](../../../audit/heine_pharmacy/second_pass/sources/dc_interior_05.jpg)
 - [R4 · dc_interior_06.jpg](../../../audit/heine_pharmacy/second_pass/sources/dc_interior_06.jpg)
-- [V1 · ext_entry.jpg](../../../audit/campus_photo_review/revisions/37/hall/ext_entry.jpg)
-- [V2 · ext_ne_facade.jpg](../../../audit/campus_photo_review/revisions/37/hall/ext_ne_facade.jpg)
-- [V3 · ext_roof_full.jpg](../../../audit/campus_photo_review/revisions/37/hall/ext_roof_full.jpg)
-- [V4 · ext_se_mall.jpg](../../../audit/campus_photo_review/revisions/37/hall/ext_se_mall.jpg)
-- [V5 · ext_sw_auditorium.jpg](../../../audit/campus_photo_review/revisions/37/hall/ext_sw_auditorium.jpg)
-- [V6 · ext_west_wing.jpg](../../../audit/campus_photo_review/revisions/37/hall/ext_west_wing.jpg)
-- [V7 · probe_01_commons_atrium.jpg](../../../audit/campus_photo_review/revisions/37/hall/probe_01_commons_atrium.jpg)
-- [V8 · probe_02_commons_branding.jpg](../../../audit/campus_photo_review/revisions/37/hall/probe_02_commons_branding.jpg)
-- [V9 · probe_02_commons_front.jpg](../../../audit/campus_photo_review/revisions/37/hall/probe_02_commons_front.jpg)
-- [V10 · probe_03_f2_classroom.jpg](../../../audit/campus_photo_review/revisions/37/hall/probe_03_f2_classroom.jpg)
-- [V11 · probe_04_f1_lobby.jpg](../../../audit/campus_photo_review/revisions/37/hall/probe_04_f1_lobby.jpg)
-- [V12 · probe_05_f1_pharmacy_118.jpg](../../../audit/campus_photo_review/revisions/37/hall/probe_05_f1_pharmacy_118.jpg)
-- [V13 · probe_06_f1_auditorium_172.jpg](../../../audit/campus_photo_review/revisions/37/hall/probe_06_f1_auditorium_172.jpg)
-- [V14 · probe_07_f1_lecture_164.jpg](../../../audit/campus_photo_review/revisions/37/hall/probe_07_f1_lecture_164.jpg)
-- [V15 · probe_08_f4_chem_lab.jpg](../../../audit/campus_photo_review/revisions/37/hall/probe_08_f4_chem_lab.jpg)
-- [V16 · probe_09_stairwell_1s03.jpg](../../../audit/campus_photo_review/revisions/37/hall/probe_09_stairwell_1s03.jpg)
-- [V17 · section.jpg](../../../audit/campus_photo_review/revisions/37/hall/section.jpg)
-- [S · 37.png](../../../audit/strict_top50/grades/2026-12-18/37.png)
+
+## New views
+
+00 · ext_entry.jpg
+
+![ext_entry.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/37/00.jpg)
+
+01 · ext_ne_facade.jpg
+
+![ext_ne_facade.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/37/01.jpg)
+
+02 · ext_se_mall.jpg
+
+![ext_se_mall.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/37/02.jpg)
+
+03 · ext_sw_auditorium.jpg
+
+![ext_sw_auditorium.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/37/03.jpg)
+
+04 · ext_west_wing.jpg
+
+![ext_west_wing.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/37/04.jpg)
+
+05 · ext_roof_full.jpg
+
+![ext_roof_full.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/37/05.jpg)
+
+06 · in probe_01_commons_atrium.jpg
+
+![in probe_01_commons_atrium.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/37/06.jpg)
+
+07 · in probe_02_commons_front.jpg
+
+![in probe_02_commons_front.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/37/07.jpg)
+
+08 · in probe_02_commons_branding.jpg
+
+![in probe_02_commons_branding.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/37/08.jpg)
+
+09 · in probe_03_f2_classroom.jpg
+
+![in probe_03_f2_classroom.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/37/09.jpg)
+
+10 · in probe_04_f1_lobby.jpg
+
+![in probe_04_f1_lobby.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/37/10.jpg)
+
+11 · in probe_05_f1_pharmacy_118.jpg
+
+![in probe_05_f1_pharmacy_118.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/37/11.jpg)
+
+12 · in probe_06_f1_auditorium_172.jpg
+
+![in probe_06_f1_auditorium_172.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/37/12.jpg)
+
+13 · in probe_07_f1_lecture_164.jpg
+
+![in probe_07_f1_lecture_164.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/37/13.jpg)
+
+14 · in probe_08_f4_chem_lab.jpg
+
+![in probe_08_f4_chem_lab.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/37/14.jpg)
+
+15 · in probe_09_stairwell_1s03.jpg
+
+![in probe_09_stairwell_1s03.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-001/37/15.jpg)
+
+16 · in detail sign
+
+![in detail sign](../../../audit/strict_top50/grades/2026-12-18-cycle-001/37/16.jpg)
+
+section · Plan and elevations
+
+![Plan and elevations](../../../audit/strict_top50/grades/2026-12-18-cycle-001/37/section.jpg)

@@ -4500,6 +4500,47 @@ elif rank=="29":
                 box(9.672,mid,z,.006,.735,.014,"schm_divider")
             for z in (1.436,1.735):
                 box(9.772,v+side*.08,z,.018,.052,.067,"schm_divider",radius=.006)
+elif rank=="37":
+    # Design Collaborative, dc_interior_05. The campaign pedestal sits to
+    # the right of the chairs. Reproduce only the legible headline.
+    for font in list(bpy.data.fonts):
+        if not font.users and font.filepath in ("C:/Windows/Fonts/arialbd.ttf","C:/Windows/Fonts/timesbd.ttf"):
+            bpy.data.fonts.remove(font)
+    frame(-3.77,.48,-14)
+    palette.update(cloud37="e7ebed",red37="bb294b",ink37="27324d",mist37="d9dee1")
+    box(0,0,4.283,.582,.347,1.126,"cloud37",radius=.006)
+    box(0,-.175,4.301,.566,.004,1.067,"paper")
+    for j in range(3):
+        for i in range(4):
+            box(-.203+i*.036,-.18,4.76-j*.041,.024,.004,.035,
+                ("red37","ink37","steel","teal")[(i+j*3)%4],tilt=8*(i-1))
+    for j,w in enumerate((.205,.174,.146)):
+        box(.055+w/2,-.18,4.75-j*.022,w,.003,.009,"steel")
+    for i,c in enumerate(("teal","navy","sky","steel")):
+        box(-.176+.132*(i%2),-.18,3.978-.076*(i//2),.102,.003,.028,c)
+    for r in (.093,.141,.186):
+        for j in range(36):
+            a=j*math.tau/36
+            if .155+r*math.cos(a)<.271 and 3.961+r*math.sin(a)>3.78:
+                box(.155+r*math.cos(a),-.18,3.961+r*math.sin(a),.006,.002,.164*r,
+                    "mist37",tilt=-math.degrees(a))
+    for i,line in enumerate(("#HopeStems","from treatment,","not judgment","Learn more at","KnowTheOFacts.org")):
+        font=bpy.data.curves.new('Campaign type','FONT')
+        font.body=line
+        font.size=.064 if i<3 else .034
+        font.offset=.00085
+        ob=bpy.data.objects.new('Campaign lettering',font)
+        collection.objects.link(ob)
+        bpy.context.view_layer.update()
+        letters=bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+        letters.transform(pose @ Matrix.Translation((-.246,-.183,(4.558,4.492,4.426,4.26,4.215)[i]))
+                          @ Matrix.Rotation(math.pi/2,4,'X'))
+        for f in letters.polygons:
+            f.material_index=finish_slot("red37" if i in (0,3,4) else "ink37")
+        bm.from_mesh(letters)
+        bpy.data.meshes.remove(letters)
+        bpy.data.objects.remove(ob,do_unlink=True)
+        bpy.data.curves.remove(font)
 elif rank=="151":
     frame(-750.4582,495.4768,33.0383)
     # Two wheeled equipment trunks beside the rehearsal room piano.

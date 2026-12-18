@@ -2210,12 +2210,12 @@
       "name": "Heine Pharmacy",
       "owner": "Tobin",
       "asset": "modular/buildings/heine_pharmacy.blend",
-      "official_cell": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/37/hall/README.md) · official",
+      "official_cell": "[8.8/10 ext · 8.4/10 int](audit/strict_top50/reviews/rank-37-heine-pharmacy.md) · official",
       "strict_cell": "[8.6/10](audit/strict_top50/reviews/rank-37-heine-pharmacy.md)",
-      "game_cell": "Partial · 420 tested",
+      "game_cell": "Retest required",
       "reviewed_at": "2026-12-18",
       "model_exists": true,
-      "asset_sha256": "d44756531a6712ba9dc22b125c9db5f3fbdeec8dcca30d5fab85bedf9e04f36d",
+      "asset_sha256": "3b1982bd34fd1908bae9b8ac8a1b9189f8c94efa92a7106b981f288bbc88225f",
       "official_baseline": "[9.2/10 ext · 9.0/10 int](audit/campus_photo_review/revisions/37/hall/README.md) · official",
       "evidence": {
         "report": "audit/campus_photo_review/revisions/37/hall/README.md",
@@ -2247,7 +2247,7 @@
       },
       "status": "completed",
       "strict_exterior": 8.8,
-      "strict_interior": 8.3,
+      "strict_interior": 8.4,
       "strict_combined": 8.6,
       "gates": {
         "identity": true,
@@ -2262,7 +2262,7 @@
       ],
       "grader": "Tobin Mac",
       "grade_basis": "independent_strict_review",
-      "strict_report": "audit/strict_top50/grades/2026-12-18/37.json",
+      "strict_report": "audit/strict_top50/grades/2026-12-18-cycle-001/37.json",
       "review_packet": "audit/strict_top50/reviews/rank-37-heine-pharmacy.md"
     },
     {
