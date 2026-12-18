@@ -1600,18 +1600,18 @@
   "modular/buildings/pi_kappa_phi_50e4645.blend": {
     "rank": 49,
     "name": "Pi Kappa Phi (Omega)",
-    "asset_sha256": "fe797301f73fe5d917d0b72d8c397f5f6590fd53b385a7e0f4c13c77997b7ec9",
-    "exterior": 8.8,
+    "asset_sha256": "5e639d7a2b86052162404e818241bdb917ed727cc049a0f3866aed4b0fddd8c5",
+    "exterior": 8.9,
     "interior": 7.0,
     "status": "official",
-    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Stepped dormer surrounds closed visible gaps. Basement circulation, seating schedule and rear cladding remain uncertain.",
-    "previous": "audit/strict_top50/grades/2026-12-18-cycle-003/49/prior.md",
+    "finding": "Fresh photographic review uses the conservative component scores in the linked packet. The shallower dormer crowns match the chapter photograph more closely. Basement circulation, seating schedule and rear cladding remain uncertain.",
+    "previous": "audit/strict_top50/grades/2026-12-18-cycle-004/49/prior.md",
     "views": [
-      "audit/strict_top50/grades/2026-12-18-cycle-003/49/views.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-003/49/section.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-003/49/19.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-003/49/20.jpg",
-      "audit/strict_top50/grades/2026-12-18-cycle-003/49/comparison.jpg"
+      "audit/strict_top50/grades/2026-12-18-cycle-004/49/views.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-004/49/section.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-004/49/19.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-004/49/20.jpg",
+      "audit/strict_top50/grades/2026-12-18-cycle-004/49/comparison.jpg"
     ],
     "references": [
       "audit/pi_kappa_phi_50e4645/second_pass/sources/chapter_house_front_2019.jpg",

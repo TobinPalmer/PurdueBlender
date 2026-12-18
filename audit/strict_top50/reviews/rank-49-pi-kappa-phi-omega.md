@@ -1,21 +1,21 @@
-# Pi Kappa Phi (Omega) · Round 3
+# Pi Kappa Phi (Omega) · Round 4
 
-**8.8 exterior · 7.0 interior · 7.9 combined** · 2026-12-18 · Codex, Tobin
+**8.9 exterior · 7.0 interior · 8.0 combined** · 2026-12-18 · Codex, Tobin
 
 Pi Kappa Phi · Omega chapter · 330 N Grant Street · GIS 799
 
-[Library](../../../modular/buildings/pi_kappa_phi_50e4645.blend) · SHA-256 `fe797301f73fe5d917d0b72d8c397f5f6590fd53b385a7e0f4c13c77997b7ec9`
+[Library](../../../modular/buildings/pi_kappa_phi_50e4645.blend) · SHA-256 `5e639d7a2b86052162404e818241bdb917ed727cc049a0f3866aed4b0fddd8c5`
 
-[Score record](../grades/2026-12-18-cycle-003/49.json) · [Round 2](../grades/2026-12-18-cycle-002/49.json) · [Baseline](../grades/2026-12-18/49.json) · [Inspection](../grades/2026-12-18-cycle-003/49/inspection.json) · [Section settings](../grades/2026-12-18-cycle-003/49/sections.json)
+[Score record](../grades/2026-12-18-cycle-004/49.json) · [Round 3](../grades/2026-12-18-cycle-003/49.json) · [Baseline](../grades/2026-12-18/49.json) · [Inspection](../grades/2026-12-18-cycle-004/49/inspection.json) · [Section settings](../grades/2026-12-18-cycle-004/49/sections.json)
 
-C shows three dark paired windows in pale dormer surrounds. The new bronze frames follow the existing glass normals. Both comparison pairs use identical cameras and lights. On each edge, nine stations at 90 mm intervals were sampled from the pane boundary outward in ten 10 mm steps. Previously 159 of 1,080 rays reached interior objects. On reopening, all 1,080 rays hit casing and six pane samples reached glass. The new edges were manifold with consistent winding. The profile is estimated. The dining room and site marker were left unchanged.
+The middle crown in C rises roughly 6 pixels over a 50 pixel span. This is a perspective estimate. The modeled rise across the 1.68 m stone face changed from 0.440 m to 0.211 m, keeping the apex fixed. M uses matched lights and cameras. A trial exposed roof shingles above the interior cheeks. After extending the lining, all 6,552 rays reached plaster (both sides of three bays, 28 positions from 0.30 to 3.00 m inward at 0.10 m intervals, vertical components 0.52 to 0.90 in 0.01 steps against ±0.60 along Y from pane center height). The 1,080 casing checks and six glass checks still passed. No new evidence supports changing the interior grade.
 
 Blender 5.3.1 reopened the saved file. Mesh copies validated, bounds and asset collection remained unchanged, and no external paths or linked libraries were found.
 Section S shows the main-floor common spaces. The landing, descent and dining views in V show the guarded flight and basement. F confirms basement meals but does not verify table count or stair placement.
 
 ## Comparison
 
-![Earlier and revised dormer surrounds](../grades/2026-12-18-cycle-003/49/comparison.jpg)
+![Earlier and revised dormer profiles](../grades/2026-12-18-cycle-004/49/comparison.jpg)
 
 ## Exterior
 
@@ -23,7 +23,7 @@ Section S shows the main-floor common spaces. The landing, descent and dining vi
 |---|---:|---|---|
 | Openings and glazing | 2.8/3 | A,B,C → V,K,L,M | Three dark frames surround the paired dormer panes as in C. The gaps at the jambs are closed. Interior furnishings are still more visible through the glazing than in A and C. |
 | Entry and character | 2.2/2.5 | A,B,C → V | Triple arched recess and central crest are present. The foreground stone marker from A is outside the reviewed approach. |
-| Massing and roof | 1.8/2 | C,D → V | Front gables and long rear block fit the aerial. Roof vent detail is approximate. |
+| Massing and roof | 1.9/2 | C,D → V,K,L,M | The three shallow crowns now follow C above the long central stone band. Gable placement agrees with D. Vent details and rear roof junctions remain estimates. |
 | Materials and relief | 1.3/1.5 | A,B,C → V,K,L | The coursed stone is warmer and more varied under the neutral review light. Existing dark casings remain readable. The side and rear stones are not regraded from the front evidence. |
 | Elevation consistency | 0.7/1 | A,B,D,E → V | Front and side are represented. Current rear wall details have weak coverage. |
 
@@ -39,7 +39,7 @@ Section S shows the main-floor common spaces. The landing, descent and dining vi
 
 ## Remaining findings
 
-- Moderate · medium confidence · A,B,C → V,K,L,M · Check the dormer arch heights and glass reflections against C and locate the curved marker relative to the walk from a measured site view. Obtain a rear photograph before revising cladding.
+- Moderate · medium confidence · A,B,C → V,K,L,M · Check the faint overlap at the crown edges in L, compare glass reflections with C and locate the curved marker relative to the walk from a measured site view. Obtain a rear photograph before revising cladding.
 - Major · low confidence · F → V · Keep the dining room below grade. Verify the flight orientation and kitchen connection from an attributable plan before altering circulation.
 - Moderate · low confidence · F,H → V · The schedule cannot verify seating capacity. Obtain a current public dining view before changing the repeated tables or place settings.
 
@@ -61,11 +61,11 @@ Private rooms, bath fixtures and the furniture arrangement are estimates. Exteri
 
 ### Views
 
-- [V · views.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-003/49/views.jpg)
-- [S · section.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-003/49/section.jpg)
-- [K · 19.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-003/49/19.jpg)
-- [L · 20.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-003/49/20.jpg)
-- [M · comparison.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-003/49/comparison.jpg)
+- [V · views.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-004/49/views.jpg)
+- [S · section.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-004/49/section.jpg)
+- [K · 19.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-004/49/19.jpg)
+- [L · 20.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-004/49/20.jpg)
+- [M · comparison.jpg](../../../audit/strict_top50/grades/2026-12-18-cycle-004/49/comparison.jpg)
 
 - Chapter house exterior photographs, Esri aerial and 2023 recruitment gathering. See chapter second_pass/sources/source_index.json.
 - Pi Kappa Phi alumni events schedule and Purdue-hosted Omega composite 1999–2000. Accessed 2026-12-18.
