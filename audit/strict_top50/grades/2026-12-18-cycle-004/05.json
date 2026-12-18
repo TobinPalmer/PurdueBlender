@@ -1,0 +1,449 @@
+{
+  "rank": 5,
+  "asset": "modular/buildings/university_hall.blend",
+  "asset_sha256": "38ce94c4cc0bb406a59bb2358db512e361ae14ed729e6c647a5c08f548fe4ff0",
+  "identity": "University Hall · 672 Oval Drive · Purdue GIS FID 213",
+  "identity_source": "research/second_pass/buildings/university_hall/sources/purdue_footprint.json",
+  "phase": "Round 4 · Gallery ceiling and lighting",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "Codex · Tobin",
+  "status": "completed",
+  "exterior": 8.9,
+  "interior": 8.5,
+  "combined": 8.7,
+  "criteria": {
+    "exterior": {
+      "Openings": {
+        "score": 2.7,
+        "maximum": 3,
+        "basis": "Paired bays, arched upper windows and square lower windows align. Sash divisions lose contrast on the narrow ends.",
+        "sources": [
+          "A",
+          "J"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      },
+      "Entries and tower": {
+        "score": 2.2,
+        "maximum": 2.5,
+        "basis": "The twin raised approaches and offset spire read well. Fine handrails and the lanterns flanking the doors are hard to distinguish.",
+        "sources": [
+          "A",
+          "J"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Massing": {
+        "score": 1.9,
+        "maximum": 2,
+        "basis": "The central mansard, projecting bays and lower end roofs agree in oblique views. Rooftop boxes are estimates.",
+        "sources": [
+          "A",
+          "J"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      },
+      "Material and trim": {
+        "score": 1.3,
+        "maximum": 1.5,
+        "basis": "The four stepped lobes and swept return cast distinct shadows as in A. The side carving and fascia molding are simpler, and the brick joints appear heavier.",
+        "sources": [
+          "A",
+          "J"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Coverage": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "Both long elevations follow the same rhythm. The reverse and roof are less well supported.",
+        "sources": [
+          "A",
+          "J"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      }
+    },
+    "interior": {
+      "Layout": {
+        "score": 2.5,
+        "maximum": 3,
+        "basis": "Gallery, stair void and glazed seminar approach correspond. Section cannot establish every office partition.",
+        "sources": [
+          "B",
+          "C",
+          "D",
+          "G",
+          "H"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      },
+      "Distinctive rooms": {
+        "score": 2.1,
+        "maximum": 2.5,
+        "basis": "Display grid, oval rail inserts and teal teaching wall are recognizable. The commons graphic and framed artwork still lack detail.",
+        "sources": [
+          "B",
+          "C",
+          "D",
+          "F"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Equipment and furniture": {
+        "score": 1.7,
+        "maximum": 2,
+        "basis": "Curved dark shells and the additional control surface now match F more closely. Rectangular seat pads, chair bases and the commons lounge furniture remain simplified.",
+        "sources": [
+          "B",
+          "C",
+          "F",
+          "I"
+        ],
+        "views": [
+          "V"
+        ]
+      },
+      "Finishes and light": {
+        "score": 1.4,
+        "maximum": 1.5,
+        "basis": "The paired transverse light strips, inset squares and thin ribs follow D. The pale gallery and warm wall lighting in C and D still read brighter. Oak grain and carpet pattern remain approximate.",
+        "sources": [
+          "B",
+          "C",
+          "D"
+        ],
+        "views": [
+          "V",
+          "K",
+          "L",
+          "M"
+        ]
+      },
+      "Consistency": {
+        "score": 0.8,
+        "maximum": 1,
+        "basis": "Rail, column and stair views connect plausibly. Secondary corridors and offices remain estimates.",
+        "sources": [
+          "B",
+          "G",
+          "H"
+        ],
+        "views": [
+          "V",
+          "S"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "A": "audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v1-1.jpg",
+    "B": "audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v14.jpg",
+    "C": "audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v16.jpg",
+    "D": "audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v12.jpg",
+    "E": "audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v19-1.jpg",
+    "F": "audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v110.jpg",
+    "G": "audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v111-1.jpg",
+    "H": "audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v112.jpg",
+    "I": "audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v213.jpg",
+    "J": "research/second_pass/buildings/university_hall/sources/purdue_2025_hero.jpg",
+    "Gis": "research/second_pass/buildings/university_hall/sources/purdue_footprint.json"
+  },
+  "publishers": {
+    "A–I": "MSKTD & Associates, retrieved 2026-12-07. See audit/university_hall/second_pass/sources/msktd_interiors/index.json",
+    "J": "Purdue University, retrieved 2026-10-28. See research/second_pass/buildings/university_hall/sources/photo_download_index.json",
+    "Gis": "Purdue GIS snapshot consulted 2026-12-18"
+  },
+  "views": {
+    "V": "audit/strict_top50/grades/2026-12-18-cycle-004/05/views.jpg",
+    "S": "audit/strict_top50/grades/2026-12-18-cycle-004/05/section.jpg",
+    "K": "audit/strict_top50/grades/2026-12-18-cycle-004/05/10.jpg",
+    "L": "audit/strict_top50/grades/2026-12-18-cycle-004/05/11.jpg",
+    "M": "audit/strict_top50/grades/2026-12-18-cycle-004/05/comparison.jpg"
+  },
+  "limitations": [
+    "Roof services and reverse facade lack close coverage.",
+    "Office layout and movable classroom equipment are estimates.",
+    "Two transverse light strips follow D. Recess depths, rib widths, bay counts and fixture centers are estimated."
+  ],
+  "gates": {
+    "identity": true,
+    "coverage": true,
+    "evidence_quality": true,
+    "exact_file": true,
+    "discrepancy_log": true,
+    "portability": true
+  },
+  "findings": [
+    {
+      "side": "Exterior",
+      "sources": [
+        "A",
+        "J"
+      ],
+      "views": [
+        "V"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Check the bracket side carving, fascia layers and mortar width against A. Verify spacing on the reverse facade before moving any pairs."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "B"
+      ],
+      "views": [
+        "V"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "The closer view shows the existing marble base and frame. Refine the oak grain and frame profile against B. Verify the location before identifying the portrait."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "C",
+        "D"
+      ],
+      "views": [
+        "V",
+        "K",
+        "L",
+        "M"
+      ],
+      "severity": "moderate",
+      "confidence": "high",
+      "observation_and_action": "Verify the number of fixtures and bay spacing against a reflected ceiling plan. Check the dark end of the gallery against D and the light on the display against C."
+    },
+    {
+      "side": "Interior",
+      "sources": [
+        "C",
+        "F"
+      ],
+      "views": [
+        "V"
+      ],
+      "severity": "moderate",
+      "confidence": "medium",
+      "observation_and_action": "Compare the shell supports, caster frames and writing surfaces with F. Recheck lectern orientation using a room-specific photograph. Match the varied lounge chairs in C."
+    }
+  ],
+  "inspection": {
+    "asset": "modular/buildings/university_hall.blend",
+    "sha256": "38ce94c4cc0bb406a59bb2358db512e361ae14ed729e6c647a5c08f548fe4ff0",
+    "version": "5.3.1",
+    "meshes": 67,
+    "faces": 116408,
+    "invalid": [],
+    "bounds": [
+      [
+        -19.5254,
+        -22.2273,
+        -0.0039
+      ],
+      [
+        9.9039,
+        23.0073,
+        30.45
+      ]
+    ],
+    "external": [],
+    "libraries": [],
+    "collection": "Asset_university_hall",
+    "views": [
+      [
+        "approach",
+        [
+          33.74113641253782,
+          -56.564177188488074,
+          30
+        ],
+        [
+          -7.53,
+          0.39,
+          12.6
+        ],
+        31
+      ],
+      [
+        "reverse",
+        [
+          -53.59968310609063,
+          49.54889338160886,
+          42.0
+        ],
+        [
+          -7.53,
+          0.39,
+          12.6
+        ],
+        32
+      ],
+      [
+        "front",
+        [
+          -6.058152861314976,
+          -74.89561393785897,
+          10.799999999999999
+        ],
+        [
+          -7.53,
+          0.39,
+          12.6
+        ],
+        31
+      ],
+      [
+        "roof",
+        [
+          1.2129488392572065,
+          -24.74390828331581,
+          101.75
+        ],
+        [
+          -7.53,
+          0.39,
+          12.6
+        ],
+        29
+      ],
+      [
+        "in int_gallery_overlook",
+        [
+          -0.6550680130370178,
+          -3.376339094483291,
+          8.55
+        ],
+        [
+          -8.811865799573809,
+          4.56574185886568,
+          5.6
+        ],
+        20.0
+      ],
+      [
+        "in int_student_commons",
+        [
+          -2.944855376751933,
+          -3.921200387815364,
+          4.35
+        ],
+        [
+          -6.631832552235101,
+          5.608552982942253,
+          5.6
+        ],
+        21.0
+      ],
+      [
+        "in int_ground_reception",
+        [
+          -5.640430253305482,
+          -4.173937573233974,
+          1.45
+        ],
+        [
+          -5.38515034960197,
+          3.232467234144916,
+          1.25
+        ],
+        21.0
+      ],
+      [
+        "in int_seminar_245",
+        [
+          -7.504001550421314,
+          9.292208943886878,
+          8.45
+        ],
+        [
+          0.49056076133346327,
+          9.648542275853039,
+          8.25
+        ],
+        22.0
+      ],
+      [
+        "in int_classroom_162",
+        [
+          -6.7133395377529315,
+          20.009711152037955,
+          4.25
+        ],
+        [
+          -2.577278638387313,
+          13.089234272751462,
+          4.05
+        ],
+        22.0
+      ],
+      [
+        "in int_south_stairwell",
+        [
+          -12.202031082340907,
+          -6.202581100421932,
+          4.65
+        ],
+        [
+          -16.948338647112138,
+          -8.995888190699585,
+          3.65
+        ],
+        20.0
+      ],
+      [
+        "in upper gallery",
+        [
+          -1.41,
+          -3.6,
+          8.56
+        ],
+        [
+          -8.24,
+          4.4,
+          8.39
+        ],
+        18
+      ],
+      [
+        "in ceiling",
+        [
+          -2.1,
+          -1.4,
+          8.36
+        ],
+        [
+          -6.4,
+          0.9,
+          10.33
+        ],
+        20
+      ]
+    ],
+    "stable": true,
+    "lighting": "Review world RGB 0.70 0.76 0.84, sun 2.6 at Euler XYZ (0.83,-0.35,-0.15), 37 W camera fill for interior views only. Cycles 8 samples, denoised."
+  },
+  "portability": "Blender 5.3.1 reopened the saved file. Mesh copies validated, bounds and asset collection remained unchanged, and no external paths or linked libraries were found.",
+  "section_reading": "The long central plan and end blocks are visible in section. Compare the gallery opening with D and the stair well with H before adjusting partitions.",
+  "previous_sha256": "7ad427adfca1519b045a67c5a9129de1c2e2e2430a1fd7c1968627dd5b9b7bab"
+}

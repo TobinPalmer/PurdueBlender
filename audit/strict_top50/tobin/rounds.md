@@ -39,7 +39,7 @@ All ten models reopened in Blender. Each comparison uses matching cameras and li
 | Rank | Building and review | Round 2 | Exterior | Interior | Combined | Comparison | Next check |
 |---:|---|---:|---:|---:|---:|---|---|
 | 3 | [Bell Tower](../grades/2026-12-18-cycle-004/03/prior.md) | 8.2 | 8.7 | 7.8 | [8.3](../grades/2026-12-18-cycle-003/03.json) | [Images](../grades/2026-12-18-cycle-003/03/comparison.jpg) | Hub and tip profile, bell lettering, service route and night lighting |
-| 5 | [University Hall](../reviews/rank-05-university-hall.md) | 8.6 | 8.9 | 8.4 | [8.7](../grades/2026-12-18-cycle-003/05.json) | [Images](../grades/2026-12-18-cycle-003/05/comparison.jpg) | Fascia layers, mortar, gallery lighting and commons seating |
+| 5 | [University Hall](../grades/2026-12-18-cycle-004/05/prior.md) | 8.6 | 8.9 | 8.4 | [8.7](../grades/2026-12-18-cycle-003/05.json) | [Images](../grades/2026-12-18-cycle-003/05/comparison.jpg) | Fascia layers, mortar, gallery lighting and commons seating |
 | 7 | [Electrical Engineering](../reviews/rank-07-electrical-engineering.md) | 8.3 | 8.6 | 8.1 | [8.4](../grades/2026-12-18-cycle-003/07.json) | [Images](../grades/2026-12-18-cycle-003/07/comparison.jpg) | Instrument size variety, exposed ducts, entrance fascia and green-room finish |
 | 9 | [Stanley Coulter Hall](../reviews/rank-09-stanley-coulter-hall.md) | 8.2 | 9.0 | 7.5 | [8.3](../grades/2026-12-18-cycle-003/09.json) | [Images](../grades/2026-12-18-cycle-003/09/comparison.jpg) | Jamb widths, inscription height, room-specific photographs and teaching-room finishes |
 | 39 | [University Lutheran Church](../reviews/rank-39-university-lutheran-church.md) | 8.4 | 8.6 | 8.3 | [8.5](../grades/2026-12-18-cycle-003/39.json) | [Images](../grades/2026-12-18-cycle-003/39/comparison.jpg) | Letter weight, canopy supports, cream upholstery and pendant spacing |
@@ -54,5 +54,6 @@ All ten models reopened in Blender. Each comparison uses matching cameras and li
 | Rank | Building and review | Round 3 | Exterior | Interior | Combined | Comparison | Next check |
 |---:|---|---:|---:|---:|---:|---|---|
 | 3 | [Bell Tower](../reviews/rank-03-bell-tower.md) | 8.3 | 8.8 | 7.8 | [8.3](../grades/2026-12-18-cycle-004/03.json) | [Images](../grades/2026-12-18-cycle-004/03/comparison.jpg) | Course joints, clock hub, bell inscriptions and service route photographs |
+| 5 | [University Hall](../reviews/rank-05-university-hall.md) | 8.7 | 8.9 | 8.5 | [8.7](../grades/2026-12-18-cycle-004/05.json) | [Images](../grades/2026-12-18-cycle-004/05/comparison.jpg) | Verify fixture spacing, gallery brightness, commons seating and fascia details |
 
-University Hall is next in round 4. All ten buildings remain below target.
+Electrical Engineering is next in round 4. All ten buildings remain below target.
