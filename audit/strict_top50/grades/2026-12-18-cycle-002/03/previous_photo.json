@@ -1,0 +1,26 @@
+{
+  "rank": 3,
+  "name": "Bell Tower",
+  "asset_sha256": "50b9708e7a43f67749f1f79186cce69666e116de376f85a681392958b444ba8b",
+  "exterior": 8.5,
+  "interior": 7.7,
+  "status": "official",
+  "finding": "Fresh photographic review uses the conservative component scores in the linked packet. Granite and casting relief improved. Service routing, inscriptions and clock detail have limited evidence.",
+  "previous": "audit/campus_photo_review/revisions/3/13f52ccb99ff/README.md",
+  "views": [
+    "audit/strict_top50/grades/2026-12-18-cycle-001/03/views.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-001/03/section.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-001/03/raking.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-001/03/12.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-001/03/comparison.jpg",
+    "audit/strict_top50/grades/2026-12-18-cycle-001/03/11.jpg"
+  ],
+  "references": [
+    "research/second_pass/buildings/bell_tower/sources/purdue_base_arch.webp",
+    "research/second_pass/buildings/bell_tower/sources/purdue_belfry_close.webp",
+    "research/second_pass/buildings/bell_tower/sources/alumnus_four_bells.jpg",
+    "research/second_pass/buildings/bell_tower/sources/purdue_elevated_ese.webp",
+    "research/second_pass/buildings/bell_tower/sources/purdue_footprint.json"
+  ],
+  "report": "audit/strict_top50/reviews/rank-03-bell-tower.md"
+}

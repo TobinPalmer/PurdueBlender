@@ -8,7 +8,7 @@ All ten models reopened in Blender. Each comparison uses matching cameras and li
 
 | Rank | Building and review | Baseline | Exterior | Interior | Combined | Comparison | Next check |
 |---:|---|---:|---:|---:|---:|---|---|
-| 3 | [Bell Tower](../reviews/rank-03-bell-tower.md) | [8.0](../grades/2026-12-18/03.json) | 8.5 | 7.7 | [8.1](../grades/2026-12-18-cycle-001/03.json) | [Images](../grades/2026-12-18-cycle-001/03/comparison.jpg) | Bell lettering and casting wear |
+| 3 | [Bell Tower](../grades/2026-12-18-cycle-002/03/prior.md) | [8.0](../grades/2026-12-18/03.json) | 8.5 | 7.7 | [8.1](../grades/2026-12-18-cycle-001/03.json) | [Images](../grades/2026-12-18-cycle-001/03/comparison.jpg) | Bell lettering and casting wear |
 | 5 | [University Hall](../reviews/rank-05-university-hall.md) | [8.4](../grades/2026-12-18/05.json) | 8.8 | 8.2 | [8.5](../grades/2026-12-18-cycle-001/05.json) | [Images](../grades/2026-12-18-cycle-001/05/comparison.jpg) | Commons furniture and lectern hardware |
 | 7 | [Electrical Engineering](../reviews/rank-07-electrical-engineering.md) | [8.2](../grades/2026-12-18/07.json) | 8.6 | 7.9 | [8.3](../grades/2026-12-18-cycle-001/07.json) | [Images](../grades/2026-12-18-cycle-001/07/comparison.jpg) | Bench instruments and chair backs |
 | 9 | [Stanley Coulter Hall](../reviews/rank-09-stanley-coulter-hall.md) | [8.1](../grades/2026-12-18/09.json) | 8.8 | 7.5 | [8.2](../grades/2026-12-18-cycle-001/09.json) | [Images](../grades/2026-12-18-cycle-001/09/comparison.jpg) | Main entrance capitals and jamb widths |
@@ -19,4 +19,10 @@ All ten models reopened in Blender. Each comparison uses matching cameras and li
 | 47 | [St. Thomas Aquinas Center](../reviews/rank-47-st-thomas-aquinas-center.md) | [8.2](../grades/2026-12-18/47.json) | 8.8 | 7.7 | [8.3](../grades/2026-12-18-cycle-001/47.json) | [Images](../grades/2026-12-18-cycle-001/47/comparison.jpg) | Ramp route and plaque positions |
 | 49 | [Pi Kappa Phi (Omega)](../reviews/rank-49-pi-kappa-phi-omega.md) | [7.8](../grades/2026-12-18/49.json) | 8.6 | 7.0 | [7.8](../grades/2026-12-18-cycle-001/49.json) | [Images](../grades/2026-12-18-cycle-001/49/comparison.jpg) | Front marker placement and stair evidence |
 
-Round 2 starts with Bell Tower. All ten buildings remain below target.
+## Round 2 · 2026-12-18
+
+| Rank | Building and review | Round 1 | Exterior | Interior | Combined | Comparison | Next check |
+|---:|---|---:|---:|---:|---:|---|---|
+| 3 | [Bell Tower](../reviews/rank-03-bell-tower.md) | 8.1 | 8.6 | 7.8 | [8.2](../grades/2026-12-18-cycle-002/03.json) | [Images](../grades/2026-12-18-cycle-002/03/comparison.jpg) | Numeral weights, inscriptions and night lighting |
+
+University Hall is next. All ten buildings remain below target.
