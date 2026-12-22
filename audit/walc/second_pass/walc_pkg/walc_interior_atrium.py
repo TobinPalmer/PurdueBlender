@@ -279,28 +279,26 @@ def build_reading_room(mb):
     mb.poly("painting", [(mx1, y1 - 0.21, mz0), (mx0, y1 - 0.21, mz0), (mx0, y1 - 0.21, mz1), (mx1, y1 - 0.21, mz1)],
             uvs=[(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)])
 
-    # Two long columns of rich wooden study tables with continuous glowing linear table lamps + 3D reading chairs
-    for cx in (-6.8, -1.6):
-        yy = y0 + 2.6
-        while yy < y1 - 3.2:
-            ty0, ty1 = yy, yy + 3.8
-            ym = (ty0 + ty1) / 2.0
+    # Two rows of study tables rotated ninety degrees in plan. The long table edge now runs
+    # parallel to the north mural, which gives the camera a clean lateral flight across the room.
+    for cy in (-12.9, -8.2, -3.5, 1.2, 5.9, 10.6):
+        for cx in (-5.0, 0.0):
+            tx0, tx1 = cx - 1.9, cx + 1.9
             # Rich wood study table with pedestal end panels
-            mb.abox("tablewood", cx - 0.72, cx + 0.72, ty0, ty1, L2 + 0.73, L2 + 0.79)
-            mb.abox("tablewood", cx - 0.65, cx + 0.65, ty0 + 0.08, ty0 + 0.18, L2, L2 + 0.73)
-            mb.abox("tablewood", cx - 0.65, cx + 0.65, ty1 - 0.18, ty1 - 0.08, L2, L2 + 0.73)
-            mb.abox("tablewood", cx - 0.08, cx + 0.08, ty0 + 0.18, ty1 - 0.18, L2 + 0.18, L2 + 0.73)
-            # Continuous linear frosted table lamp bar (bsa_N103.jpg)
-            for py in (ty0 + 0.45, ym, ty1 - 0.45):
-                mb.cyl("steel", cx, py, 0.018, L2 + 0.79, L2 + 1.16, n=8)
-            mb.abox("steel", cx - 0.07, cx + 0.07, ty0 + 0.35, ty1 - 0.35, L2 + 1.16, L2 + 1.22)
-            mb.abox("lampshade", cx - 0.06, cx + 0.06, ty0 + 0.38, ty1 - 0.38, L2 + 1.12, L2 + 1.17)
-            # Real 3D wooden-framed reading armchairs on both sides
-            for ky in range(4):
-                cy = ty0 + 0.48 + ky * 0.94
-                reading_chair_3d(mb, cx - 1.05, cy, L2, 0.0)
-                reading_chair_3d(mb, cx + 1.05, cy, L2, math.pi)
-            yy += 4.7
+            mb.abox("tablewood", tx0, tx1, cy - 0.72, cy + 0.72, L2 + 0.73, L2 + 0.79)
+            mb.abox("tablewood", tx0 + 0.08, tx0 + 0.18, cy - 0.65, cy + 0.65, L2, L2 + 0.73)
+            mb.abox("tablewood", tx1 - 0.18, tx1 - 0.08, cy - 0.65, cy + 0.65, L2, L2 + 0.73)
+            mb.abox("tablewood", tx0 + 0.18, tx1 - 0.18, cy - 0.08, cy + 0.08, L2 + 0.18, L2 + 0.73)
+            # Continuous linear frosted table lamp bar follows the new long axis
+            for px in (tx0 + 0.45, (tx0 + tx1) / 2.0, tx1 - 0.45):
+                mb.cyl("steel", px, cy, 0.018, L2 + 0.79, L2 + 1.16, n=8)
+            mb.abox("steel", tx0 + 0.35, tx1 - 0.35, cy - 0.07, cy + 0.07, L2 + 1.16, L2 + 1.22)
+            mb.abox("lampshade", tx0 + 0.38, tx1 - 0.38, cy - 0.06, cy + 0.06, L2 + 1.12, L2 + 1.17)
+            # Chairs now sit on the two long sides, facing the mural at the north end
+            for kx in range(4):
+                px = tx0 + 0.48 + kx * 0.94
+                reading_chair_3d(mb, px, cy - 1.05, L2, math.pi / 2)
+                reading_chair_3d(mb, px, cy + 1.05, L2, -math.pi / 2)
 
 
 def build_west_commons_l1(mb):

@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "sequence": "campus-interiors-to-bell-tower",
+  "notes": "Scroll camera path for the portfolio flight. Coordinates are normalized shot intents for the Blender scene directors.",
+  "shots": [
+    {"id":"walc-reading-room","start":0.10,"end":0.34,"move":"lateral_dolly","look":"north_mural","speed":"steady","detail":"Cross the long edge of the horizontally flipped study tables. Keep the mural centered on the exit axis."},
+    {"id":"pmu-great-hall","start":0.30,"end":0.52,"move":"cinematic_push","look":"balcony_to_hall","speed":"quick_clean","detail":"One continuous push through the Great Hall with a short 4-frame wipe between buildings."},
+    {"id":"mackey-arena","start":0.48,"end":0.76,"move":"fpv_dive","look":"upper_stands_to_court","speed":"accelerating","detail":"Dive down the seating bowl, pitch toward the court, then bank out toward the Bell Tower approach."},
+    {"id":"bell-tower","start":0.76,"end":1.0,"move":"original_descent","look":"tower_arches","speed":"continuous","detail":"Preserve the established Bell Tower descent and campus context."}
+  ]
+}
