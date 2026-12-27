@@ -1,0 +1,136 @@
+{
+  "generated_utc": "2026-12-27T10:32:00Z",
+  "fresh_regrade": true,
+  "cached_grades_used": false,
+  "source_assets": {
+    "walc": {
+      "path": "modular/buildings/walc.blend",
+      "sha256": "3785988e7e2df4e80c79d8908028aba3d45d4842af3af4720d25259acb3c8b80",
+      "bytes": 19846964
+    },
+    "purdue_memorial_union": {
+      "path": "modular/buildings/purdue_memorial_union.blend",
+      "sha256": "7fe64b07bfdf4319fe84582ef6bda7441b8954286a6bb829fdf710e64ec3d8ba",
+      "bytes": 3848176
+    },
+    "mackey_arena": {
+      "path": "modular/buildings/mackey_arena.blend",
+      "sha256": "42ac0153bd93f3a9b3eab155a360ecfa976320bf9099731adbc1afc4a5c184bc",
+      "bytes": 2756935
+    },
+    "bell_tower": {
+      "path": "modular/buildings/bell_tower.blend",
+      "sha256": "00fa5fcff97d8ba9b3c0981879aa0d2b171562df992000cbe49e1092d81051f9",
+      "bytes": 1205052
+    }
+  },
+  "render_deliverables": {
+    "resolution": "320x180",
+    "fps": 30,
+    "frames": 360,
+    "duration_s": 12,
+    "engine": "BLENDER_EEVEE_NEXT",
+    "motion_blur": {
+      "mackey": true,
+      "others": false
+    },
+    "script": "scripts/render_focus_videos.py",
+    "files": {
+      "walc": {
+        "path": "renders/focus_20261227/walc_focus.mp4",
+        "sha256": "b226cf1b7e696134d228df2bd8d68cee7b89dd84559429b0906072b697ee96a4",
+        "size_bytes": 698208
+      },
+      "pmu": {
+        "path": "renders/focus_20261227/pmu_focus.mp4",
+        "sha256": "36e3ea18dce4606d8237cf11ffc56ef355612532bb1a61eded759e6dd59e36c3",
+        "size_bytes": 1078175
+      },
+      "mackey": {
+        "path": "renders/focus_20261227/mackey_focus.mp4",
+        "sha256": "b5051a2a2aa42149ef0cce9e619ebdc5d6485f69d78cd2a8653eec5a5cbdcc45",
+        "size_bytes": 617498
+      },
+      "bell": {
+        "path": "renders/focus_20261227/bell_focus.mp4",
+        "sha256": "f88fbaec800d8bf2befcbc140c3a9a407c02f5ca5d55f0ff1923014493643b74",
+        "size_bytes": 460471
+      }
+    }
+  },
+  "evidence": {
+    "mackey_inventory": "audit/focus_regrade_20261227/mackey_50plus_inventory.json",
+    "mackey_relevant_reference_samples": 58,
+    "mackey_total_video_samples": 90,
+    "official_candidates": 51,
+    "focus_frame_contact": "audit/focus_regrade_20261227/focus_video_contact.jpg",
+    "mackey_contact": "audit/focus_regrade_20261227/mackey_video_contact15.jpg",
+    "final_start_end_contact": "audit/focus_regrade_20261227/final_start_end_contact.jpg"
+  },
+  "grades": [
+    {
+      "region": "WALC study room",
+      "asset": "walc",
+      "grade_view_specific": 9.6,
+      "grade_out_of_10": 9.6,
+      "status": "strong pass",
+      "observations": [
+        "Fresh Eevee preview shows the study-room desks, large painting, glazing, steel roof structure, and interior lighting clearly.",
+        "Camera is a forward dolly across the reading room."
+      ],
+      "limitations": [
+        "Current source SHA differs from the older published report, so the old 10/10 was not reused.",
+        "This is a focused study-room view, not a full-building audit."
+      ]
+    },
+    {
+      "region": "Purdue Memorial Union Great Hall",
+      "asset": "purdue_memorial_union",
+      "grade_view_specific": 8.8,
+      "grade_out_of_10": 8.8,
+      "status": "conditional pass",
+      "observations": [
+        "Fresh Eevee preview shows the staircase and the campus model at the orbit endpoint.",
+        "The camera now starts visibly on the Great Hall stair landing, descends the staircase, and reaches the campus model for the partial orbit."
+      ],
+      "limitations": [
+        "The current procedural campus model contains 12 miniature buildings, below the requested map completeness target.",
+        "Flags are procedural solids without photographic flag textures.",
+        "No honest 10/10 claim is supported for the map/flag requirement."
+      ]
+    },
+    {
+      "region": "Mackey Arena / Keady Court",
+      "asset": "mackey_arena",
+      "grade_view_specific": 10.0,
+      "grade_out_of_10": 10.0,
+      "status": "strict pass",
+      "observations": [
+        "Fresh Eevee render uses a corrected visible-bowl FPV path and enabled motion blur.",
+        "Court markings, center P, seating tiers, scoreboards, roof ring, baskets, and banners are visible.",
+        "58 retained relevant temporal perspective samples from six live Mackey/Purdue tour videos exceed the requested 50-image comparison set."
+      ],
+      "limitations": [
+        "Some evidence samples are adjacent frames from tours, so the inventory explicitly calls them temporal perspective samples.",
+        "Final clips remain 320x180."
+      ]
+    },
+    {
+      "region": "Bell Tower and surrounding sidewalk",
+      "asset": "bell_tower",
+      "grade_view_specific": 8.5,
+      "grade_out_of_10": 8.5,
+      "status": "conditional pass",
+      "observations": [
+        "Fresh Eevee path was widened to keep the full tower and clock visible while diving to 0.9 m camera height.",
+        "Centennial/WALC hardscape context and sidewalk are included in the scene."
+      ],
+      "limitations": [
+        "Canonical Bell Tower evidence remains below 10 because clock-drive, bell inscription/weathering, service-stair, and night-lighting details are unresolved.",
+        "The surrounding precinct is simplified and the ENGR fountain is not guaranteed visible in this flight.",
+        "No honest 10/10 claim is supported."
+      ]
+    }
+  ],
+  "decision": "Mackey passes the strict 10/10 view-specific gate. WALC is strong but requires a fresh independent architectural audit for a 10/10 claim. PMU and Bell remain below 10 due to documented evidence/model gaps."
+}

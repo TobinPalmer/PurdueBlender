@@ -1,0 +1,49 @@
+Create a clean Bell Tower campus background render for the Purdue portfolio project.
+
+Use the real master scene
+
+/Users/tobin/Documents/Code/Blender/PurdueMap/purdue_campus_master.blend
+
+Known locations
+
+- Bell Tower placement is approximately (-31.12, -12.98, 0)
+- WALC is the large PurdueMap asset near the Bell Tower precinct
+- Engineering Fountain and surrounding campus buildings are already present in the master scene
+
+Requirements
+
+1. Load the master blend file.
+2. Use the actual Bell Tower plaza camera area and the real PurdueMap geometry.
+3. Keep WALC clearly visible in the frame, along with roads, plazas, sidewalks, lawn, nearby buildings, and the Engineering Fountain context.
+4. Hide only the Bell Tower collection from the background render so the detailed Bell Tower asset can be composited separately.
+5. Keep the real PurdueMap roads, sidewalks, plazas, and terrain.
+6. Find the authoritative road and terrain collections and hide duplicate overlapping surface layers that cause z-fighting.
+7. Do not replace the campus ground with one featureless plane.
+8. Use Workbench material-color shading.
+9. Disable Workbench shadows and cavity to prevent moving white and gray streaks.
+10. Preserve clear material colors for lawn, brick plazas, concrete paths, and asphalt roads.
+11. Match this Bell Tower camera path exactly
+
+   - Start at the top of the Bell Tower
+   - Descend continuously for 6 seconds
+   - Use 360 frames at 60 FPS
+   - Preserve the slight curved motion in the original camera path
+   - Apply the Bell Tower world offset to the background camera
+   - Keep the Bell Tower and background registered frame by frame
+
+12. Render only one opening frame first at 960x540.
+13. Save the preview as
+
+/tmp/purdue_bell_tower_background_preview.png
+
+14. Inspect the preview for these specific issues
+
+   - WALC must be clearly visible
+   - The ground must show real roads, plazas, sidewalks, and lawn
+   - No invisible ground
+   - No white or gray flickering streaks
+   - No large flat matte replacement plane
+   - Bell Tower framing must leave top margin
+   - Campus buildings must remain in their real locations
+
+Stop after the first-frame preview. Do not render the full animation until the preview is approved.

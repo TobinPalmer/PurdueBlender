@@ -1,0 +1,200 @@
+{
+  "generated_utc": "2026-12-27T10:32:00Z",
+  "criterion": "Only frames showing Mackey Arena architecture, court, seating, concourse, locker/trophy areas, or exterior were retained. Interviews, title cards, logos, unrelated sports/page imagery, and construction-only shots were excluded.",
+  "videos": [
+    {
+      "id": "-83aqCx_fQg",
+      "title": "Purdue lights up Mackey Arena with new app",
+      "url": "https://www.youtube.com/watch?v=-83aqCx_fQg",
+      "duration_s": 98.0,
+      "sample_grid": 15,
+      "retained_frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        13,
+        14
+      ],
+      "retained_relevant_frames": 11,
+      "retained_timestamps_s": [
+        3.267,
+        9.8,
+        16.333,
+        22.867,
+        29.4,
+        35.933,
+        55.533,
+        62.067,
+        68.6,
+        88.2,
+        94.733
+      ]
+    },
+    {
+      "id": "2Ts09ESwz44",
+      "title": "Purdue University's Mackey Arena : What Makes This Basketball Arena So Epic?",
+      "url": "https://www.youtube.com/watch?v=2Ts09ESwz44",
+      "duration_s": 201.0,
+      "sample_grid": 15,
+      "retained_frame_indices": [
+        0,
+        1,
+        3,
+        6,
+        8,
+        10,
+        11,
+        12
+      ],
+      "retained_relevant_frames": 8,
+      "retained_timestamps_s": [
+        6.7,
+        20.1,
+        46.9,
+        87.1,
+        113.9,
+        140.7,
+        154.1,
+        167.5
+      ]
+    },
+    {
+      "id": "AqK3_wtZgAA",
+      "title": "Purdue Gives Us All Access Inside Mackey Arena!",
+      "url": "https://www.youtube.com/watch?v=AqK3_wtZgAA",
+      "duration_s": 817.0,
+      "sample_grid": 15,
+      "retained_frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10,
+        11,
+        12,
+        13
+      ],
+      "retained_relevant_frames": 11,
+      "retained_timestamps_s": [
+        27.233,
+        81.7,
+        136.167,
+        190.633,
+        245.1,
+        299.567,
+        354.033,
+        571.9,
+        626.367,
+        680.833,
+        735.3
+      ]
+    },
+    {
+      "id": "BDPzyB_4eoU",
+      "title": "Tuesday Tour | Mackey Arena",
+      "url": "https://www.youtube.com/watch?v=BDPzyB_4eoU",
+      "duration_s": 1036.0,
+      "sample_grid": 15,
+      "retained_frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "retained_relevant_frames": 15,
+      "retained_timestamps_s": [
+        34.533,
+        103.6,
+        172.667,
+        241.733,
+        310.8,
+        379.867,
+        448.933,
+        518.0,
+        587.067,
+        656.133,
+        725.2,
+        794.267,
+        863.333,
+        932.4,
+        1001.467
+      ]
+    },
+    {
+      "id": "_ksEZUR0ays",
+      "title": "The Purdue Exponent - Mackey Arena Tour",
+      "url": "https://www.youtube.com/watch?v=_ksEZUR0ays",
+      "duration_s": 180.0,
+      "sample_grid": 15,
+      "retained_frame_indices": [
+        0
+      ],
+      "retained_relevant_frames": 1,
+      "retained_timestamps_s": [
+        6.0
+      ]
+    },
+    {
+      "id": "dFHjK3wpVpw",
+      "title": "Pete Around Purdue | Mackey Arena",
+      "url": "https://www.youtube.com/watch?v=dFHjK3wpVpw",
+      "duration_s": 44.0,
+      "sample_grid": 15,
+      "retained_frame_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13
+      ],
+      "retained_relevant_frames": 12,
+      "retained_timestamps_s": [
+        4.4,
+        7.333,
+        10.267,
+        13.2,
+        16.133,
+        19.067,
+        22.0,
+        24.933,
+        30.8,
+        33.733,
+        36.667,
+        39.6
+      ]
+    }
+  ],
+  "total_sampled_frames": 90,
+  "total_retained_relevant_frames": 58,
+  "official_page_candidates": 51,
+  "official_page_relevant_estimate": "27 image candidates were visually relevant, with the rest excluded as logos, unrelated sports/page imagery, or non-Mackey content.",
+  "local_dossier_images": 14,
+  "notes": "The 58 retained frames are temporal perspective samples across six independent videos and are used as a 50+ image evidence set. Several frames are adjacent views from the same tour and are marked as samples rather than unique locations."
+}
