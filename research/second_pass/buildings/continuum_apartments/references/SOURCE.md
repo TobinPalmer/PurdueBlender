@@ -33,3 +33,14 @@ File = source file
 - Continuum_Apartments_unit_plan_undated_24.jpg = efbe4ab0-554f-495b-9109-1811b501c04b.jpg
 - Continuum_Apartments_unit_plan_undated_25.jpg = f2e61f3e-9f86-4abd-bf6b-5504071fb3c5.jpg
 - Continuum_Apartments_unit_plan_undated_26.jpg = f4bfd87c-5532-4278-a904-33377eddda61.jpg
+
+# Continuum Apartments
+
+
+
+## (link only, no file uploaded)
+- Origin URL: https://www.homeiscontinuum.com/floor-plans (pages under https://www.homeiscontinuum.com/floorplans/studio-apartments-1 , /one-bedroom-apartments-2 , /two-bedroom-apartments-1)
+- Collection: Continuum Apartments leasing website
+- Date accessed: 2027-01-01
+- Rights: Copyright the property owner/operator; commercial leasing material with no redistribution permission
+- Notes: 26 unit floor plans (studio, 1 and 2 bedroom) with square footage. Not a whole-building plan.
