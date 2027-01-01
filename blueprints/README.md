@@ -9,6 +9,7 @@ Architectural blueprints, floor plans and construction drawings of buildings on 
       INDEX.md
       <Building_Name>/
         SOURCE.md
+        TOURS.md
         <drawing files>
 
 - One folder per building. Use the building's full name with underscores between words, for example `Neil_Armstrong_Hall_of_Engineering`.
@@ -29,4 +30,4 @@ Every building folder needs one, with an entry for each file:
 
 - Actual plans, elevations, sections and construction drawings. Photos, artist renderings and campus maps do not count.
 - Only material that anyone can open publicly. Nothing from behind a login, and nothing marked confidential or restricted. This repository is public.
-- If a source says "All rights reserved" or expressly forbids copying, do not upload the file. Record the link in SOURCE.md instead. (Interim rule until Tobin decides otherwise.)
+- Upload the image files themselves, including scans whose source says "All rights reserved" (owner decision, 2027-01-01). Always record the rights line in SOURCE.md.
