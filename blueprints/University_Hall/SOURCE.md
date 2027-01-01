@@ -37,3 +37,11 @@ Photographs of the evacuation plan signs posted in the building. Current floor p
 - Collection: Purdue University Office of Emergency Preparedness, Building Emergency Plan
 - Date accessed: 2027-01-01
 - Rights or usage statement: Purdue-published, no open license stated
+
+## university_hall_floor_plans_2022.pdf
+
+- Shows: ground, first, second and third floors (Exhibit A, pages 4-7 of the packet, extracted unchanged), dated 2022-09-28. Proposed renovation plans.
+- Origin URL: https://www.purdue.edu/bot/meetings/past-meetings/2022/09.%20oct/pfc/University%20Hall%20Related%20Renovations.pdf
+- Collection: Purdue University Board of Trustees meeting materials
+- Date accessed: 2027-01-01
+- Rights or usage statement: Purdue-published, no open license stated
