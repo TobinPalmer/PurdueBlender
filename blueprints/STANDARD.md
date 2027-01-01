@@ -32,3 +32,11 @@ One sheet per building, showing the whole building, every floor, drawn the same 
 ## Index
 
 INDEX.md has a `standard` column: `found`, `made` or `none`. A blank means not yet assessed.
+
+## Interior tours (TOURS.md)
+
+Every building folder also gets a `TOURS.md`, including folders committed earlier (add it on the next pass).
+
+- The best interior tour videos for that building: YouTube walkthroughs, official Purdue tours, dorm tours, department tours, whatever shows the interior best.
+- One URL per line, followed by a few words on what it shows.
+- Only list a video that actually shows that building's interior. The goal is accurate interior modeling.
