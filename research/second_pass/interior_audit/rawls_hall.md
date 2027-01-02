@@ -68,3 +68,9 @@ Built by `modular/buildings/plan_interiors/rawls.py`. Floors 2-4 are extruded fr
 - Where the sheets and the existing shell disagree (interior squeezed to fit, shell kept): the SW wing shell is about 3.8 m narrower than the sheets, and the NE block (rooms 2091-2097 and above) is about 4.5 m shallower.
 - Approximate: stair direction, tread counts and landings; hall tier heights and chair positions; floor heights (kept from the old model). Restroom fixtures are simple blocks. No furniture in offices or labs. The floor 1 "DN" steps west of 1086 are not modelled.
 - Below grade: basement geometry sits under z=0, which `sp_render.py`'s ground plane does not expect. Old beauty renders 07, 09 and 11 are stale.
+
+Follow-up (2027-01-01, requested by the owner):
+- Door openings: openings (no door leaves) were cut into rooms that were still sealed; positions are assumed, not from plans, and a few small enclosures on floors 2-4 remain closed. Also fixed: stroked room numbers and "RAMP UP" lettering had been extruded as full-height walls; numbers now lie flat on the floor.
+- Textures: brick, stone and noise shaders were baked to packed image textures (colours and brick sizes taken from the
+  existing materials) so they show in viewports and glTF exports. Interior floors, walls, stairs and wood use generic
+  finishes that are not sourced from photos. Script: `modular/buildings/plan_interiors/texture.py`.
