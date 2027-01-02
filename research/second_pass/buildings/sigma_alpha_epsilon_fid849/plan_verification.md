@@ -18,3 +18,10 @@ The .blend was not opened. The existing grade (interior 8.9) was given without t
 
 Next step: rebuild the interior partitions, stairs and wet rooms from the plans and add the basement,
 after confirming the renovation was built as drawn.
+
+## As-built evidence (added 2027-01-01)
+Chapter newsletters say the renovation was carried out: phases one and two complete by summer/fall 2018,
+third and final phase planned for summer 2019 (completion of phase three not yet confirmed).
+They do not confirm that every room matches the drawings.
+- https://saepurdue.com/wp-content/uploads/2025/10/spring-2018-newsletter.pdf
+- https://saepurdue.com/wp-content/uploads/2025/10/fall-2018-newsletter-2.pdf
