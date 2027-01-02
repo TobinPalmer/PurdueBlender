@@ -87,3 +87,17 @@ Follow-up (2027-01-01, requested by the owner):
 - Textures: brick, stone and noise shaders were baked to packed image textures (colours and brick sizes taken from the
   existing materials) so they show in viewports and glTF exports. Interior floors, walls, stairs and wood use generic
   finishes that are not sourced from photos. Script: `modular/buildings/plan_interiors/texture.py`.
+
+## Second fix pass (not re-graded)
+
+Added from the phys-4, phys-ab, phys-b and phys-gr sheets (`plan_interiors/phys.py`):
+- Attic: rooms 401-410, 450/460/490, air intake, attic stairs, F1 lift extension. Walls are clipped to the roof.
+- Sub-basement S03x rooms and S176 T.
+- PRIME wing: sub-basement and basement B151-B184, open over the diamond vault. The sheets tie it to the building, so the earlier "no tie / not modelled" note is superseded.
+- Room 086 / 086A.
+
+Approximate: sources are 1990s-era Maps & Records scans, hand-traced (about 1-2 m). PRIME basement is registered to the sub-basement on stairs and vault. Floor heights, stair directions and door gaps are approximate. PRIME tank and vault areas are unlabelled and not subdivided.
+
+Left out: 162A, 143A, 173A/B, 169/171, 12A, 118A, 114B-D, 217A-F, 220A-D, 290A-D, 265C, B012A-H. The 2015 department plans do not list these numbers, so they are not confirmably current.
+
+Exterior meshes unchanged.
