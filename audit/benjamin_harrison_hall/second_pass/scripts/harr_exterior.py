@@ -260,39 +260,51 @@ def _build_breeze_block_screen(mb):
     # Ground-level limestone curb plinth under screen
     mb.add_box(xs0 - 0.06, xs1 + 0.06, CEN_Y0 + 0.70, CEN_Y1 - 0.70, 0.0, z_bot, "HARR_Limestone")
 
-    n_bays = 8
-    y_span_0, y_span_1 = -18.60, 18.60
-    bay_len = (y_span_1 - y_span_0) / n_bays  # 4.65 m per bay
-    # 9 vertical dark-teal architectural steel mullions framing the 8 bays (proud of concrete ribs -> 0 SAT!)
-    for bi in range(n_bays + 1):
-        ym = y_span_0 + bi * bay_len
-        mb.add_box(xs0 - 0.05, xs1 + 0.04, ym - 0.14, ym + 0.14, z_bot, z_top, "HARR_DarkTealSteel")
+    _build_screen_panels(mb)
 
-    # Inside each bay: 4 columns x 6 rows of sculpted 3D perforated breeze-block frames (depth-staggered -> 0 SAT!)
-    for bi in range(n_bays):
-        by0 = y_span_0 + bi * bay_len + 0.21
-        by1 = y_span_0 + (bi + 1) * bay_len - 0.21
-        bw = (by1 - by0) / 4.0
-        bh = (z_top - z_bot) / 6.0
-        # 5 vertical concrete ribs per bay (full depth xs0..xs1) + 7 horizontal concrete shelves (inset 1.5cm -> 0 SAT!)
-        for ci in range(5):
-            yc = by0 + ci * bw
-            t = 0.09 if ci in (0, 4) else 0.11
-            mb.add_box(xs0, xs1, yc - t * 0.5, yc + t * 0.5, z_bot, z_top, "HARR_BreezeConcrete")
-        for ri in range(7):
-            zc = z_bot + ri * bh
-            t = 0.09 if ri in (0, 6) else 0.11
-            za_r, zb_r = max(z_bot + 0.01, zc - t * 0.5), min(z_top - 0.01, zc + t * 0.5)
-            mb.add_box(xs0 + 0.015, xs1 - 0.015, by0 + 0.05, by1 - 0.05, za_r, zb_r, "HARR_BreezeConcrete")
-        # Inner stepped geometric L-baffle inside each breeze-block cell (inset 3cm -> 0 SAT!)
-        for ci in range(4):
-            for ri in range(6):
-                cy0 = by0 + ci * bw + 0.18
-                cy1 = by0 + (ci + 1) * bw - 0.18
-                cz0 = z_bot + ri * bh + 0.18
-                cz1 = z_bot + (ri + 1) * bh - 0.18
-                mb.add_box(xs0 + 0.035, xs1 - 0.035, cy0, cy0 + 0.14, cz0, cz1, "HARR_BreezeConcrete")
-                mb.add_box(xs0 + 0.045, xs1 - 0.045, cy0 + 0.14, cy1, cz1 - 0.14, cz1, "HARR_BreezeConcrete")
+
+def _build_screen_panels(mb):
+    """8 separate perforated block panels with a blue window slot and a brick pier between each.
+
+    Traced from purdue_harrison_exterior_hero.jpg: each panel is 4 blocks wide by 6 high, and the
+    gap between panels is about 0.37 of a panel. Each block has a middle bar with a stub up on one
+    side and down on the other.
+    """
+    xs0, xs1 = 29.00, 29.24
+    z_bot, z_top = 0.65, 5.95
+    n, gap = 8, 1.30
+    y0 = -18.70
+    width = (37.40 - (n - 1) * gap) / n
+    mat = "HARR_BreezeConcrete"
+    for i in range(n):
+        a = y0 + i * (width + gap)
+        cw, ch = width / 4.0, (z_top - z_bot) / 6.0
+        for c in range(5):  # upright ribs, thinner at the panel edges
+            yc = a + c * cw
+            mb.add_box(xs0, xs1, max(a, yc - 0.07), min(a + width, yc + 0.07), z_bot, z_top, mat)
+        for r in range(7):  # shelves, set back slightly from the ribs
+            zc = z_bot + r * ch
+            mb.add_box(xs0, xs1 - 0.012, a, a + width, max(z_bot, zc - 0.07), min(z_top, zc + 0.07), mat)
+        for c in range(4):
+            for r in range(6):
+                left, right = a + c * cw + 0.07, a + (c + 1) * cw - 0.07
+                bot, top = z_bot + r * ch + 0.07, z_bot + (r + 1) * ch - 0.07
+                mid = 0.5 * (bot + top)
+                mb.add_box(xs0 + 0.05, xs1 - 0.03, left, right, mid - 0.06, mid + 0.06, mat)
+                up = left + 0.62 * (right - left)
+                down = left + 0.38 * (right - left)
+                mb.add_box(xs0 + 0.05, xs1 + 0.015, up - 0.065, up + 0.065, mid - 0.06, top, mat)
+                mb.add_box(xs0 + 0.05, xs1 + 0.015, down - 0.065, down + 0.065, bot, mid + 0.06, mat)
+    # what shows through each gap, on the face of the recessed wall (X = 28.45)
+    for i in range(1, n):
+        b = y0 + i * (width + gap)
+        a = b - gap
+        s = a + 0.55
+        mb.add_box(28.45, 28.56, s, b, z_bot, z_top, "HARR_Brick")
+        mb.add_box(28.45, 28.50, a, s, z_bot, 2.30, "HARR_SlotBlue")
+        mb.add_box(28.45, 28.48, a, s, 2.30, z_top, "HARR_DarkGlass")
+        for z in (2.30, 3.55, 4.75):
+            mb.add_box(28.45, 28.52, a, s, z - 0.035, z + 0.035, "HARR_AlumFrame")
 
 
 def _build_center_pavilion_and_connectors(mb):
