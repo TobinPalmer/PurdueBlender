@@ -60,3 +60,12 @@ Renders 06 to 11 are polished but show rooms and a stair the plans don't support
 3. Lay out G to 3 from their own sheets.
 4. Re-place the President's and Trustees' rooms.
 5. Add the basement.
+
+## Follow-up, January 1, 2027
+
+Interior rebuilt from the six floor sheets (`modular/buildings/build_hovde_hall_plan_interior.py`). The grade above is for the old interior and has not been re-scored.
+
+- Basement and floors G to 3: walls traced from the sheets' vector linework; stairs S01, S02, S03, BS02 and lift E01 at plan positions, with slab openings.
+- Invented imperial stair, second secondary stair and period-room fittings removed. Exterior meshes are unchanged.
+- Estimates: basement depth (3.6 m), wall heights, stair directions for S02/S03, desks and restroom fixtures. Door leaves, the Music Hall passage, basement tunnel rooms south of the footprint and the attic room are not modelled.
+- Room-number labels are not re-added yet.
