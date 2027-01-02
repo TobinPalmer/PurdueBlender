@@ -20,3 +20,21 @@ Footprint dimensions: not retrieved.
 - Date accessed: 2027-01-01
 - Rights: Purdue-published, no open license stated.
 - Notes: Photo of a posted lobby/study area plan (rooms 1D01 to 1H05). Partial floor.
+
+## Materials_Science_and_Electrical_Engineering_evacuation_plan_2010_01.pdf
+
+- Origin URL: https://engineering.purdue.edu/Intranet/Groups/Administration/FO/Safety/ClassroomEmergencyPlanning/MSEE
+- Direct file: https://engineering.purdue.edu/Intranet/Groups/Administration/FO/Safety/ClassroomEmergencyPlanning/MSEE/MSEE%20B010.pdf
+- Collection: Purdue Engineering classroom emergency plans (opens without sign-in)
+- Date accessed: 2027-01-01
+- Rights: Purdue-published, no open license stated. No confidential or restricted marking on the sheet.
+- Notes: Whole basement floor plan, room B010 highlighted.
+
+## Materials_Science_and_Electrical_Engineering_evacuation_plan_2010_02.pdf
+
+- Origin URL: https://engineering.purdue.edu/Intranet/Groups/Administration/FO/Safety/ClassroomEmergencyPlanning/MSEE
+- Direct file: https://engineering.purdue.edu/Intranet/Groups/Administration/FO/Safety/ClassroomEmergencyPlanning/MSEE/MSEE%20B012.pdf
+- Collection: Purdue Engineering classroom emergency plans (opens without sign-in)
+- Date accessed: 2027-01-01
+- Rights: Purdue-published, no open license stated. No confidential or restricted marking on the sheet.
+- Notes: Whole basement floor plan, room B012 highlighted.
