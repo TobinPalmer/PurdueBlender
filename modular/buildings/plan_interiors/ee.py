@@ -68,7 +68,7 @@ def sheet(level, name, tf=lambda p: p, keep=lambda b: True):
         if level < 0 or (inbuilding(a) and not perimeter(a) and not any(inpoly(a, v) for v in VOID.get(level, []) if level != 1)): sc.wall(m(a), m(b), FFL[level], FFL[level]+0.015, 'bench', 0.05, f'BHEE_Int_L{level}_RoomNumbers')
 
 sheet(1, '1'); sheet(2, '2'); sheet(3, '3')
-sheet(-1, 'b', tf=lambda p: (1.16*p[0]-102, 1.16*p[1]-67), keep=lambda b: b[0] < 566 and b[2] < 575 and not (b[0] > 414 and b[1] > 343))
+sheet(-1, 'b', tf=lambda p: (1.16*p[0]-102, 1.16*p[1]-67), keep=lambda b: b[0] < 566 and b[2] < 575 and not (b[2] < 180 and b[1] > 615) and not (b[0] > 414 and b[1] > 343))
 
 # ground floor: traced from the MSKTD 2015 ground plan (1471 px wide view of the embedded image)
 def g(p): return (380 + (p[0]-570)*1.0965, 136 + (p[1]-88)*1.093)
