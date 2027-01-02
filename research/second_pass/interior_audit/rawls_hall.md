@@ -59,3 +59,12 @@ Graded: 2027-01-01. Nothing was changed in the model.
 
 ## Fix order (for whoever takes it on)
 Elevators and egress stairs, SW core with restrooms, the nine tiered halls, slab openings per floor, office floors, basement.
+
+## Fix pass, 2027-01-01 (plan-based interior rebuild, not re-graded)
+
+Built by `modular/buildings/plan_interiors/rawls.py`. Floors 2-4 are extruded from the CAD linework of `drive_rawl-2/3/4.pdf`; floor 1 and the basement are hand-traced from `drive_rawl-1/b.pdf`. Exterior, glazing and site objects are unchanged.
+
+- Addressed: elevators E01/E02; stairs S01, S02, S03 and the open atrium stairs; tiered halls 1011, 1057, 1062, 1086, 2058, 2070, 2082, 3058, 3082; restrooms stacked in the SW core; office floors; per-floor atrium openings; floor 4 boardroom removed; basement added.
+- Where the sheets and the existing shell disagree (interior squeezed to fit, shell kept): the SW wing shell is about 3.8 m narrower than the sheets, and the NE block (rooms 2091-2097 and above) is about 4.5 m shallower.
+- Approximate: stair direction, tread counts and landings; hall tier heights and chair positions; floor heights (kept from the old model). Restroom fixtures are simple blocks. No furniture in offices or labs. The floor 1 "DN" steps west of 1086 are not modelled.
+- Below grade: basement geometry sits under z=0, which `sp_render.py`'s ground plane does not expect. Old beauty renders 07, 09 and 11 are stale.
