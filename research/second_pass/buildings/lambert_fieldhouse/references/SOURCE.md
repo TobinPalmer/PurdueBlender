@@ -61,3 +61,8 @@ Directory floor plans dated April 2026 (Jon T. Laswell). Current floor plans, no
 - Public Buildings (PWA, 1939), p. 289
 - Origin: https://archive.org/download/publicbuildingss00unitrich/page/n322_w2000.jpg
 - Rights: US federal publication, believed public domain
+
+## Building size
+
+- Gross area: 183,767 sq ft
+- Source: https://www.purdue.edu/treasurer/finance/wp-content/uploads/2023/03/Space-Report_1.13.1HE_Buiding_List_Oct2021.pdf
