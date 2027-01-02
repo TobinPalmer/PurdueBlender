@@ -29,6 +29,13 @@ for o in objs:
     tmp.objects.link(o)
 bpy.context.view_layer.update()
 for o in objs: world[o.name]=o.matrix_world.copy()
+# drop architecture faces that share an object with furniture
+MEXC=re.compile(cfg['mexc'],re.I) if cfg.get('mexc') else None
+if MEXC:
+    for o in objs:
+        bm=bmesh.new();bm.from_mesh(o.data)
+        dead=[f for f in bm.faces if f.material_index<len(o.data.materials) and o.data.materials[f.material_index] and MEXC.search(o.data.materials[f.material_index].name.split('_',1)[-1])]
+        bmesh.ops.delete(bm,geom=dead,context='FACES');bm.to_mesh(o.data);bm.free()
 # islands
 isl=[]
 for o in objs:
