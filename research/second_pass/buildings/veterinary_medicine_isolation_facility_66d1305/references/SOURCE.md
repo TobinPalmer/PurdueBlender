@@ -18,3 +18,8 @@ Gross area: 5,323.99 sq ft (Purdue space report, Oct 2021, https://www.purdue.ed
 - Rights: none stated by the Drive; no license. No confidential or restricted marking seen.
 
 - VMIF_drive_vmif-1.pdf: https://drive.google.com/file/d/1YKY7sqkdgPjUDghVLyRTGpIyjyXVPznN/view
+
+## Emergency exit plan (added 2027-01-01)
+
+- VMIF-EXITS.jpg: https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/VMIF-EXITS.jpg
+- Rights: published by Purdue's Office of Emergency Preparedness. No reuse license stated; assume Purdue University, all rights reserved.
