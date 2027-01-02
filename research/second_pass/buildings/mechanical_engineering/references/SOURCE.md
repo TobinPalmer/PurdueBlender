@@ -50,3 +50,24 @@ Campus database (https://collections.lib.purdue.edu/campus/buildings/249): 34,85
 - Collection: Purdue Board of Trustees exhibit, 2022-11-23, pages 3-6: ground to third floor
 - Date accessed: 2027-01-01
 - Rights: Purdue-published, no open license stated
+
+## Mechanical_Engineering_floor_plan_2011_01.pdf
+
+- Origin URL: https://engineering.purdue.edu/Intranet/Groups/Administration/FO/Safety/ClassroomEmergencyPlanning/ME/ME%201130.pdf
+- Collection: Purdue Engineering classroom emergency plans (first floor, whole-floor plan, updated Fall 2011; no confidential or restricted marking found)
+- Date accessed: 2027-01-01
+- Rights: Purdue-published, no open license stated
+
+## Mechanical_Engineering_floor_plan_2011_02.pdf
+
+- Origin URL: https://engineering.purdue.edu/Intranet/Groups/Administration/FO/Safety/ClassroomEmergencyPlanning/ME/ME%202004.pdf
+- Collection: Purdue Engineering classroom emergency plans (second floor, whole-floor plan, updated Fall 2011; no confidential or restricted marking found)
+- Date accessed: 2027-01-01
+- Rights: Purdue-published, no open license stated
+
+## Mechanical_Engineering_floor_plan_2011_03.pdf
+
+- Origin URL: https://engineering.purdue.edu/Intranet/Groups/Administration/FO/Safety/ClassroomEmergencyPlanning/ME/ME%203006.pdf
+- Collection: Purdue Engineering classroom emergency plans (third floor, whole-floor plan, updated Fall 2011; no confidential or restricted marking found)
+- Date accessed: 2027-01-01
+- Rights: Purdue-published, no open license stated
