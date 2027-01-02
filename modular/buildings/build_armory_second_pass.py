@@ -1362,7 +1362,28 @@ def build_stepped_gable_wall(mg: MeshGroup, y_out, y_in, is_north: bool):
         mt = 0.062 if k in (2, 5, 8) else 0.038
         mg.box(mx - mt, mx + mt, y_wf - 0.048, y_wf + 0.048, win_z0 + 0.135, z_top, sash_m)
     n_rows = 4 if is_north else 2
-    for r in range(1, n_rows):
+    if is_north:
+        # Small-pane steel sash, per gsv_nw_northface.jpg: one heavy transom, fine muntins.
+        def top_at(mx):
+            return zc_arch + math.sqrt(max(0.0, R * R - (mx - CX) ** 2)) - 0.125
+        mid_z = win_z0 + (win_zcrown - win_z0) * (2 / (n_rows + 0.25))
+        hw_mid = win_hw - 0.125
+        if mid_z > win_zspring:
+            hw_mid = math.sqrt(R * R - (mid_z - zc_arch) ** 2) - 0.125
+        mg.box(CX - hw_mid, CX + hw_mid, y_wg + 0.008, y_wg + 0.060, mid_z - 0.075, mid_z + 0.075, sash_m)
+        for k in range(n_bays):
+            for j in (1, 2):
+                mx = CX - win_hw + 2.0 * win_hw * ((k + j / 3) / n_bays)
+                mg.box(mx - 0.011, mx + 0.011, y_wg + 0.006, y_wg + 0.022, win_z0 + 0.135, top_at(mx), sash_m)
+        mz = win_z0 + 0.52
+        while mz < win_zcrown - 0.35:
+            if abs(mz - mid_z) > 0.18:
+                hw_r = win_hw - 0.125
+                if mz > win_zspring:
+                    hw_r = min(hw_r, math.sqrt(max(0.0, R * R - (mz - zc_arch) ** 2)) - 0.125)
+                mg.box(CX - hw_r, CX + hw_r, y_wg + 0.006, y_wg + 0.018, mz - 0.009, mz + 0.009, sash_m)
+            mz += 0.39
+    for r in range(1, n_rows if not is_north else 1):
         mz = win_z0 + (win_zcrown - win_z0) * (r / (n_rows + 0.25))
         hw_r = (win_hw - 0.125) if mz <= win_zspring else max(0.2, math.sqrt(max(0.0, R * R - (mz - zc_arch) ** 2)) - 0.125)
         mg.box(CX - hw_r, CX + hw_r, y_wg + 0.008, y_wg + 0.038, mz - 0.036, mz + 0.036, sash_m)
