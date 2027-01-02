@@ -91,3 +91,9 @@ Approximate or open:
 - Classroom 05 raked floor is not modelled. Stray roof outline lines may remain as walls on 2F.
 - Plans date from 2015/2017 and predate the 2022+ renovation.
 - Saved renders of this building are out of date.
+
+Follow-up (2027-01-01, requested by the owner):
+- Door openings: openings (no door leaves) were cut into sealed rooms, mostly on the ground floor; positions are assumed, not from plans. A few small enclosures on the third floor and basement may remain closed.
+- Textures: brick, stone and noise shaders were baked to packed image textures (colours and brick sizes taken from the
+  existing materials) so they show in viewports and glTF exports. Interior floors, walls, stairs and wood use generic
+  finishes that are not sourced from photos. Script: `modular/buildings/plan_interiors/texture.py`.
