@@ -4,14 +4,15 @@ import numpy as np, pymupdf
 from scipy import ndimage
 from planlib import inpoly
 
-def ink(pdf, dpi=200, open3=False, min_dim=30, threshold=150):
+def ink(pdf, dpi=200, open3=False, min_dim=30, threshold=150, text=None):
     p = pymupdf.open(pdf)[0].get_pixmap(dpi=dpi, colorspace=pymupdf.csGRAY)
     a = np.frombuffer(p.samples, np.uint8).reshape(p.height, p.stride)[:, :p.width] < threshold
     if open3: a = ndimage.binary_opening(a, np.ones((3, 3)))
     lab, n = ndimage.label(a, np.ones((3, 3)))
     keep = np.zeros(n + 1, bool)
     for i, s in enumerate(ndimage.find_objects(lab)):
-        keep[i + 1] = max(s[0].stop - s[0].start, s[1].stop - s[1].start) >= min_dim
+        h, w = s[0].stop - s[0].start, s[1].stop - s[1].start
+        keep[i + 1] = max(h, w) >= min_dim and not (text and h <= text[0] and w <= text[1])
     return keep[lab]
 
 def cells(mask, xf, envelope, cell=0.1):
