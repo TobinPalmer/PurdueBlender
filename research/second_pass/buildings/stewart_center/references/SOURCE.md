@@ -10,3 +10,17 @@
 - `Stewart_Center_floors_1-3.pdf`: Floors 1-3. Collection: Purdue Road School event maps. Page: https://www.roadschool.purdue.edu/maps/2024%20Stewart%20Center%20Maps.pdf
 - `Stewart_Center_floor_plan_undated_01.jpg`: Partial plan (AED location, room 130A area). Collection: Purdue Office of Emergency Preparedness building page. Page: https://www.purdue.edu/operations/emergency-preparedness/stew/
 - `Stewart_Center_floor_plan_undated_02.jpg`: Partial first floor plan (AED location). Collection: Purdue Office of Emergency Preparedness building page. Page: https://www.purdue.edu/operations/emergency-preparedness/stew/
+
+## Drive floor plans (STEW)
+
+- Collection: public Google Drive folder of Purdue building floor plans, folder STEW: https://drive.google.com/drive/folders/1iW6eSGNMMh8FsjnJ40zAfQigLlgR9n8r
+- Date accessed: 2027-01-01
+- Rights: none stated. Third-party rehost of what appear to be Purdue Maps and Records drawings, no license. Provenance and currency not verified.
+
+- `Stewart_Center_floor_plan_drive_1.pdf` (Drive name stew-1.pdf): https://drive.google.com/file/d/1eqgiL1kHtXqe5jwHK-7CvAGBnIHNSmS8/view
+- `Stewart_Center_floor_plan_drive_2.pdf` (Drive name stew-2.pdf): https://drive.google.com/file/d/15tcNxUOkKdwstALh7yHqqKkTRHgVIJmp/view
+- `Stewart_Center_floor_plan_drive_3.pdf` (Drive name stew-3.pdf): https://drive.google.com/file/d/1MxLLRRIzNLhfy7ONXKOohiflJc61dGha/view
+- `Stewart_Center_floor_plan_drive_4.pdf` (Drive name stew-4.pdf): https://drive.google.com/file/d/19Ahyu9LPLbE4h3yidk2HF4KZE15OUPgi/view
+- `Stewart_Center_floor_plan_drive_5.pdf` (Drive name stew-5.pdf): https://drive.google.com/file/d/1gJzQeNG8dkgYgm3NmtkfrrLeGZKdCTxU/view
+- `Stewart_Center_floor_plan_drive_b.pdf` (Drive name stew-b.pdf): https://drive.google.com/file/d/1IA8CbzYXIbPh_ngwLXIxnN4n_2VAPOcg/view
+- `Stewart_Center_floor_plan_drive_gr.pdf` (Drive name stew-gr.pdf): https://drive.google.com/file/d/1lf3BhEPbf4bNr-K949QOPPa3Ly4Gd0KW/view
