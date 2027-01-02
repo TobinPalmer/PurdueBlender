@@ -27,3 +27,12 @@
 
 ## Fix order
 1. Lower level. 2. Mezzanine. 3. South-west stair. 4. Small rooms and shafts.
+
+## Follow-up, January 1, 2027
+
+Added by `modular/buildings/build_potter_engineering_lower_level.py` (not re-scored):
+
+- Lower level, walls from the straight lines of `references/potr-b.pdf`, with tower stairs BS01 to BS05.
+- Mezzanine M060 over B60A, and the missing south-west stair (lower level to mezzanine to floor 1).
+- Floor 1 slab opened above the stairs. Exterior meshes unchanged.
+- Estimates: heights (lower level -4.6 m, mezzanine -2.3 m, no section drawing), registration about 0.5 m, library stacks and study desks. Door leaves, toilet fixtures and the small floor 1 to 3 rooms and shafts listed above are not done.
