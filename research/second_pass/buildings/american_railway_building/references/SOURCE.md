@@ -11,3 +11,23 @@ Footprint dimensions: not retrieved.
 - Date accessed: 2027-01-01
 - Rights: Purdue-published, no open license stated.
 - Notes: Existing first and second floor plans, whole building.
+
+## Floor plans from a third-party Google Drive
+
+Provenance caveat: unofficial rehost of Purdue drawings, found through a link on r/Purdue (https://www.reddit.com/r/Purdue/comments/1l6hamb/first_street_towers_room_layout/). Not published by Purdue. No license or rights line. Drawing dates unknown, so the current layout may differ. No confidential or restricted marking seen.
+
+### American_Railway_Building_floor_01_undated_01.pdf
+
+- Origin URL: https://drive.google.com/drive/folders/1iW6eSGNMMh8FsjnJ40zAfQigLlgR9n8r (RAIL/rail-1.pdf)
+- Direct file: https://drive.google.com/file/d/1J1Q7mQcZ82pMdXdwGBMVJ0VlpcOhl2cK/view
+- Collection: third-party Google Drive of Purdue floor plans
+- Date accessed: 2027-01-01
+- Rights: none stated; Purdue drawings, no license.
+
+### American_Railway_Building_floor_02_undated_01.pdf
+
+- Origin URL: https://drive.google.com/drive/folders/1iW6eSGNMMh8FsjnJ40zAfQigLlgR9n8r (RAIL/rail-2.pdf)
+- Direct file: https://drive.google.com/file/d/1ZOPhRMIQqbHgvCYt5hrc-FCo59zgVuT-/view
+- Collection: third-party Google Drive of Purdue floor plans
+- Date accessed: 2027-01-01
+- Rights: none stated; Purdue drawings, no license.
