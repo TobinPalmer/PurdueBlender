@@ -11,7 +11,7 @@
 ## Evidence
 - **A. Current, official.** Purdue emergency plan for CL50, revision 04/13/2026, with its first-floor drawing and four exits (two south, one north, one west): https://www.purdue.edu/operations/emergency-preparedness/cl50/
 - **A. Room data.** Registrar lists CL50 224 at 470 stations, 248 for exams: https://www.purdue.edu/registrar/location/west-lafayette/page/5/ . Seat-by-seat chart (rows A to O, four blocks), a copy on a Purdue faculty page: https://engineering.purdue.edu/~smidkiff/ece30862/tests/CL50-224.pdf
-- **B. Floor plans, floors 1 to 3.** Unlicensed third-party copies of Purdue drawings, file date May 2008, used for reading only and not published. Floor 1 matches the drawing in the 2026 emergency plan. Floors 2 and 3 have no equally current check.
+- **B. Floor plans, floors 1 to 3.** Unlicensed third-party copies of Purdue drawings, file date May 2008, used as the grading reference. Floor 1 matches the drawing in the 2026 emergency plan. Floors 2 and 3 have no equally current check.
 
 ## Discrepancies
 
