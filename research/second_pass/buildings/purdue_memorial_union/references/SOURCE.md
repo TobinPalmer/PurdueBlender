@@ -70,3 +70,48 @@ Listed as "Purdue Student Union" in purdue_campus_buildings.json. Gross area (sq
 - Date accessed: 2027-01-01
 - Rights: Purdue-published, no open license stated. Hosted by IEEE.
 - Notes: First and second floors, clean copy.
+
+## Floor plans from a third-party Google Drive
+
+Provenance caveat: unofficial rehost of Purdue drawings, found through a link on r/Purdue (https://www.reddit.com/r/Purdue/comments/1l6hamb/first_street_towers_room_layout/). Not published by Purdue. No license or rights line. Drawing dates unknown, so the current layout may differ. No confidential or restricted marking seen.
+
+### Purdue_Memorial_Union_Club_floor_01_undated_01.pdf
+
+- Origin URL: https://drive.google.com/drive/folders/1iW6eSGNMMh8FsjnJ40zAfQigLlgR9n8r (PMUC/pmuc-1.pdf)
+- Direct file: https://drive.google.com/file/d/1yUkw60qIoygC0hZgx8YXTOAPmfv608gT/view
+- Collection: third-party Google Drive of Purdue floor plans
+- Date accessed: 2027-01-01
+- Rights: none stated; Purdue drawings, no license.
+
+### Purdue_Memorial_Union_Club_floor_02_undated_01.pdf
+
+- Origin URL: https://drive.google.com/drive/folders/1iW6eSGNMMh8FsjnJ40zAfQigLlgR9n8r (PMUC/pmuc-2.pdf)
+- Direct file: https://drive.google.com/file/d/1UF8Gy1wVlKS2HkP10VNMAUEssDyavR5d/view
+- Collection: third-party Google Drive of Purdue floor plans
+- Date accessed: 2027-01-01
+- Rights: none stated; Purdue drawings, no license.
+
+### Purdue_Memorial_Union_Club_floor_03_undated_01.pdf
+
+- Origin URL: https://drive.google.com/drive/folders/1iW6eSGNMMh8FsjnJ40zAfQigLlgR9n8r (PMUC/pmuc-3.pdf)
+- Direct file: https://drive.google.com/file/d/19XdEGDM4q3ewWT5STJBBRlYHv3O2DhjV/view
+- Collection: third-party Google Drive of Purdue floor plans
+- Date accessed: 2027-01-01
+- Rights: none stated; Purdue drawings, no license.
+
+### Purdue_Memorial_Union_Club_floor_06_undated_01.pdf
+
+- Origin URL: https://drive.google.com/drive/folders/1iW6eSGNMMh8FsjnJ40zAfQigLlgR9n8r (PMUC/pmuc-6.pdf)
+- Direct file: https://drive.google.com/file/d/10d1tk9d_uQzyRV8L8tdCNBOqzB-Z1n0V/view
+- Collection: third-party Google Drive of Purdue floor plans
+- Date accessed: 2027-01-01
+- Rights: none stated; Purdue drawings, no license.
+- Sheet footer: pmuc-6.dgn 12/9/2015 12:56:29 PM PURDUE UNIVERSITY - MAPS & RECORDS
+
+### Purdue_Memorial_Union_Club_floor_basement_undated_01.pdf
+
+- Origin URL: https://drive.google.com/drive/folders/1iW6eSGNMMh8FsjnJ40zAfQigLlgR9n8r (PMUC/pmuc-b.pdf)
+- Direct file: https://drive.google.com/file/d/1-zrh6tYCqGTLwI9HTV_qB_Qx-FW95UHf/view
+- Collection: third-party Google Drive of Purdue floor plans
+- Date accessed: 2027-01-01
+- Rights: none stated; Purdue drawings, no license.
