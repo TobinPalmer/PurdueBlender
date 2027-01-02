@@ -10,7 +10,7 @@ One sheet per building, showing the whole building, every floor, drawn the same 
 
 ## File
 
-- `<Building_Name>/<Building_Name>_standard.svg` (PNG only if vector drawing is not possible).
+- `research/second_pass/buildings/<building_id>/references/<Building_Name>_standard.svg` (PNG only if vector drawing is not possible).
 - 1 SVG unit = 1 metre. One panel per floor, all at the same scale and orientation.
 - Each floor is a group with an id (`basement`, `ground`, `level1`, ...) and `data-origin`, the panel's top-left corner, so floors can be stacked.
 

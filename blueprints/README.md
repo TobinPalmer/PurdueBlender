@@ -6,19 +6,21 @@ Architectural blueprints, floor plans and construction drawings of buildings on 
 
     blueprints/
       README.md
-      INDEX.md
-      <Building_Name>/
-        SOURCE.md
-        TOURS.md
-        <drawing files>
+      INDEX.md       one row per building, with links
+      STANDARD.md    the standard plan format
+    research/second_pass/buildings/<building_id>/references/
+      SOURCE.md
+      TOURS.md
+      <drawing files>
+    research/second_pass/interior_audit/<building_id>.md
 
-- One folder per building. Use the building's full name with underscores between words, for example `Neil_Armstrong_Hall_of_Engineering`.
+- All collected material goes in the building's `references/` folder, not under `blueprints/`. Use the existing `<building_id>` folder if there is one.
 - File names: descriptive, with underscores, naming the building and what the drawing shows, plus the year if known.
 - Keep the original file as downloaded. Do not upscale or redraw it.
 
 ## SOURCE.md
 
-Every building folder needs one, with an entry for each file:
+Every references folder needs one, with an entry for each file:
 
 - File name
 - Origin URL (the page where the item is described, plus the direct file link if different)
