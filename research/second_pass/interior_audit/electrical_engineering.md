@@ -97,3 +97,16 @@ Follow-up (2027-01-01, requested by the owner):
 - Textures: brick, stone and noise shaders were baked to packed image textures (colours and brick sizes taken from the
   existing materials) so they show in viewports and glTF exports. Interior floors, walls, stairs and wood use generic
   finishes that are not sourced from photos. Script: `modular/buildings/plan_interiors/texture.py`.
+
+## Second fix pass, 2027-01-01 (not re-graded)
+
+- Addressed: room 168's glazed wall to lobby 1H10; basement rooms B056M/N; the ground floor is now extracted from the MSKTD
+  sheet image (the earlier hand trace used a wrong sheet transform and sat several metres off); classroom 05 / EE129 has a
+  raked floor with seat rows.
+- Exterior change: the connector's courtyard face (BHEE_Ext_Conn*) was moved 8.4 m out, from ~13.5 m to ~22 m deep, to
+  match the 2017 sheets and the aerial imagery in sources/ (~21 m). The 2015 plan and GIS polygon said 13.5 m. No other
+  exterior object changed. Script: `modular/buildings/plan_interiors/conn.py`.
+- Approximate: rake direction and step heights in classroom 05; ground floor has no room numbers and sparse small rooms
+  may be missing where the sheet is unclear.
+- Currency: modelled from the pre-renovation 2015/2017 sheets. The 2022 BOT exhibit marks most of the main EE block for
+  renovation, so the built layout may differ today; no post-renovation plan is available here.
