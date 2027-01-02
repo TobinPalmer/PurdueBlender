@@ -8,3 +8,8 @@ Proposed first floor renovation plan (Exhibit A, page 3). A 2018 proposal, not a
 - Collection: Purdue University Board of Trustees, Physical Facilities Committee, February 9, 2018
 - Date accessed: 2027-01-01
 - Rights or usage statement: Purdue-published, no open license stated
+
+## Building size
+
+- Gross area: 61,085 sq ft
+- Source: https://collections.lib.purdue.edu/campus/buildings/86
