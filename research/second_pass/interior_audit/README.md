@@ -2,3 +2,10 @@
 
 One report per building: `research/second_pass/interior_audit/<building_id>.md`.
 Keep all interior audit reports in this folder. Do not add `interior_audit.md` files inside building folders.
+
+## Ungraded (evidence checks, not scores)
+
+Do not count these in any ranked or scored list. The available plans are too old or not dimensioned.
+
+- [elliott_hall_of_music.md](elliott_hall_of_music.md)
+- - [lilly_hall.md](lilly_hall.md)
