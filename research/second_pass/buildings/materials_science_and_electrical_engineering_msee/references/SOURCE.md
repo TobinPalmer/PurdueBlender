@@ -38,3 +38,47 @@ Footprint dimensions: not retrieved.
 - Date accessed: 2027-01-01
 - Rights: Purdue-published, no open license stated. No confidential or restricted marking on the sheet.
 - Notes: Whole basement floor plan, room B012 highlighted.
+
+## Floor plans from a third-party Google Drive
+
+Provenance caveat: unofficial rehost of Purdue drawings, found through a link on r/Purdue (https://www.reddit.com/r/Purdue/comments/1l6hamb/first_street_towers_room_layout/). Not published by Purdue. No license or rights line. Drawing dates unknown, so the current layout may differ. No confidential or restricted marking seen.
+
+### Materials_Science_and_Electrical_Engineering_floor_01_undated_01.pdf
+
+- Origin URL: https://drive.google.com/drive/folders/1iW6eSGNMMh8FsjnJ40zAfQigLlgR9n8r (MSEE/msee-1.pdf)
+- Direct file: https://drive.google.com/file/d/1LohAtmuV1-D-CDMFYqfOwHhLN1FxN2MP/view
+- Collection: third-party Google Drive of Purdue floor plans
+- Date accessed: 2027-01-01
+- Rights: none stated; Purdue drawings, no license.
+
+### Materials_Science_and_Electrical_Engineering_floor_02_undated_01.pdf
+
+- Origin URL: https://drive.google.com/drive/folders/1iW6eSGNMMh8FsjnJ40zAfQigLlgR9n8r (MSEE/msee-2.pdf)
+- Direct file: https://drive.google.com/file/d/1RWATart0zdzHEkx6VpbiE8MQQBcYK626/view
+- Collection: third-party Google Drive of Purdue floor plans
+- Date accessed: 2027-01-01
+- Rights: none stated; Purdue drawings, no license.
+
+### Materials_Science_and_Electrical_Engineering_floor_03_undated_01.pdf
+
+- Origin URL: https://drive.google.com/drive/folders/1iW6eSGNMMh8FsjnJ40zAfQigLlgR9n8r (MSEE/msee-3.pdf)
+- Direct file: https://drive.google.com/file/d/1YS1HlrrV6b8hVQZ_nvkkyDAvVA9p67NL/view
+- Collection: third-party Google Drive of Purdue floor plans
+- Date accessed: 2027-01-01
+- Rights: none stated; Purdue drawings, no license.
+
+### Materials_Science_and_Electrical_Engineering_floor_04_undated_01.pdf
+
+- Origin URL: https://drive.google.com/drive/folders/1iW6eSGNMMh8FsjnJ40zAfQigLlgR9n8r (MSEE/msee-4.pdf)
+- Direct file: https://drive.google.com/file/d/1sfXJe4MNlmXC3ct62jPp2wjZbe5KC8Hr/view
+- Collection: third-party Google Drive of Purdue floor plans
+- Date accessed: 2027-01-01
+- Rights: none stated; Purdue drawings, no license.
+
+### Materials_Science_and_Electrical_Engineering_floor_basement_undated_01.pdf
+
+- Origin URL: https://drive.google.com/drive/folders/1iW6eSGNMMh8FsjnJ40zAfQigLlgR9n8r (MSEE/msee-b.pdf)
+- Direct file: https://drive.google.com/file/d/1hYWW-fO1OmcmtIqLCc0rnWqPn2B9Sb5U/view
+- Collection: third-party Google Drive of Purdue floor plans
+- Date accessed: 2027-01-01
+- Rights: none stated; Purdue drawings, no license.
