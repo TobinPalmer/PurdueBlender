@@ -8,8 +8,10 @@ Keep all interior audit reports in this folder. Do not add `interior_audit.md` f
 Do not count these in any ranked or scored list. The available plans are too old or not dimensioned.
 
 - [elliott_hall_of_music.md](elliott_hall_of_music.md)
-- - [lilly_hall.md](lilly_hall.md)
+- [lilly_hall.md](lilly_hall.md)
 
 ## Notes for the later sweep
 
 - Several buildings lack real basements. The below-grade render rule may be the cause (raised in the Forney Hall audit).
+- The HAAS ground sheet (`haas-g.pdf`) is a network cabling drawing (closets, conduit, access point locations). It is permanently excluded from any commit, whatever is decided about the other Drive sheets.
+- Knoy and Mann were graded against Drive sheets only (older scans, no repo blueprints).
