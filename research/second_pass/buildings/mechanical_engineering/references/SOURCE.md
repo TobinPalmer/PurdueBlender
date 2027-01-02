@@ -71,3 +71,17 @@ Campus database (https://collections.lib.purdue.edu/campus/buildings/249): 34,85
 - Collection: Purdue Engineering classroom emergency plans (third floor, whole-floor plan, updated Fall 2011; no confidential or restricted marking found)
 - Date accessed: 2027-01-01
 - Rights: Purdue-published, no open license stated
+
+## Drive-sourced sheets (ME)
+
+- Source folder: https://drive.google.com/drive/folders/1iW6eSGNMMh8FsjnJ40zAfQigLlgR9n8r (subfolder ME)
+- Provenance caveat: third-party public Google Drive rehosting of Purdue Maps & Records drawings. No license stated. Sheet dates and currency not verified.
+- Markings: no confidential/restricted marking found (text and OCR check)
+- Date accessed: 2027-01-01
+
+- `ME_drive_floor_plan_1.pdf`: https://drive.usercontent.google.com/download?id=1VmStDOygn1QTbYH106i6coU8DPIVnMHM&export=download (original name me-1.pdf)
+- `ME_drive_floor_plan_2.pdf`: https://drive.usercontent.google.com/download?id=1ZWAujBIcXdABEFKDbB1pHtHm0Ji5seJm&export=download (original name me-2.pdf)
+- `ME_drive_floor_plan_3.pdf`: https://drive.usercontent.google.com/download?id=168rvjXJticGTg-OGZ3FasGAspLFg6U7l&export=download (original name me-3.pdf)
+- `ME_drive_floor_plan_4.pdf`: https://drive.usercontent.google.com/download?id=10hJJKdNSoaGxH6eAjx6xWSypnXC4ObTQ&export=download (original name me-4.pdf)
+- `ME_drive_floor_plan_b.pdf`: https://drive.usercontent.google.com/download?id=1z6IadgsVyDnjxbY0w3qO2mpuCiEYzZ_e&export=download (original name me-b.pdf)
+- `ME_drive_floor_plan_gr.pdf`: https://drive.usercontent.google.com/download?id=1JAlKjB39DNXSEp5uKCL9eMXvyGm9EjZt&export=download (original name me-gr.pdf)
