@@ -7,7 +7,7 @@
 - Blueprint: `research/second_pass/buildings/neil_armstrong_hall/references/ARMS_floor_plans_basement_to_3rd.pdf` (Building ARMS-1393; Basement, 1st, 2nd, 3rd). The large gray dots on the sheets are the sender's collection points, not building features. The sheets carry no date.
 - Model: `modular/buildings/neil_armstrong_hall.blend` on master, read on 2027-01-01 (opened in Blender 5.2.6; the file was saved by 5.3, so a newer-version warning appears).
 - Horizontal cuts of the model at z = 1.3, 7.3, 9.3 and 13.1 m were laid over the plans. Scale is 28 plan pixels per metre at 600 dpi, derived from the sheet's 1st-floor Exterior Gross Area (54,565 sq ft) and cross-checked on main-bar depth (plan 29.0 m, model 29.3 m). Anchor: north-west apex of the main bar. Treat positions as good to a few metres, not centimetres.
-- Overlays: `arms_audit_overlay_L1.jpg`, `arms_audit_overlay_L2.jpg`, `arms_audit_overlay_L3.jpg` in `research/second_pass/buildings/neil_armstrong_hall/`.
+- Plan-vs-model overlay images were produced for levels 1 to 3 and passed to the coordinator; they are not committed here.
 - Model coordinates below are asset-local metres (x east, y north).
 - `research/second_pass/buildings/neil_armstrong_hall/interior_layout.md` (written before these plans were in the repo) says there were no room-by-room drawings and most room lines are estimates. The comparison confirms it. That file and the builder should now be treated as superseded for layout.
 
