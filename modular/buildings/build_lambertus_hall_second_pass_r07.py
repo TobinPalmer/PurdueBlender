@@ -573,7 +573,7 @@ def make_materials():
     M["frame_int"] = mat_basic("LMBS int partition mullions, clear anodised", (0.62, 0.62, 0.61), 0.35, 0.8)
     M["frame"] = mat_basic("LMBS frames and fins, dark bronze", (0.035, 0.032, 0.030), 0.40, 0.6)
     M["sill"] = mat_basic("LMBS metal sill, aluminium", (0.42, 0.42, 0.41), 0.35, 0.8)
-    M["letters"] = mat_basic("LMBS letters, patinated bronze", (0.105, 0.072, 0.043), 0.43, 0.67)
+    M["letters"] = mat_basic("LMBS letters, brushed aluminium", (0.72, 0.72, 0.70), 0.30, 1.0)
     M["membrane"] = mat_basic("LMBS roof membrane, dark grey", (0.042, 0.044, 0.047), 0.90, 0.0, 0.3, 0.25, 2.0)
     M["cricket"] = mat_basic("LMBS roof cricket strip, membrane seam", (0.16, 0.16, 0.16), 0.85)
     M["silver"] = mat_basic("LMBS satin silver entrance rainscreen", (.53, .58, .61), .41, .34)
