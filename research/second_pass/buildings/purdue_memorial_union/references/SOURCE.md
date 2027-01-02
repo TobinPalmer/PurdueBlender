@@ -1,6 +1,6 @@
 # Purdue Memorial Union
 
-Listed as "Purdue Student Union" in purdue_campus_buildings.json. Gross square footage and footprint: not located in the campus database.
+Listed as "Purdue Student Union" in purdue_campus_buildings.json. Gross area (sq ft): PMU 266,464.82, Union Club PMUC 112,697.14 (Purdue space report building list, Oct 2021, https://www.purdue.edu/treasurer/finance/wp-content/uploads/2023/03/Space-Report_1.13.1HE_Buiding_List_Oct2021.pdf). Footprint dimensions: not retrieved.
 
 ## Purdue_Memorial_Union_floor_plan_2026_01.pdf
 
@@ -43,3 +43,30 @@ Listed as "Purdue Student Union" in purdue_campus_buildings.json. Gross square f
 - Collection: Purdue Office of Emergency Preparedness building page, partial second floor plan showing AED location
 - Date accessed: 2027-01-01
 - Rights: Purdue-published, no open license stated
+
+## Purdue_Memorial_Union_floor_plan_2019_01.pdf
+
+- Origin URL: https://www.purdue.edu/bot/meetings/past-meetings/2019/01.%20feb/pfc/uch%20renovation.pdf
+- Direct file: same
+- Collection: Purdue Board of Trustees, Physical Facilities Committee, February 2019
+- Date accessed: 2027-01-01
+- Rights: Purdue-published, no open license stated.
+- Notes: Exhibit A, Union Club Hotel floor plans, levels 1 to 5, dated 01/28/2019 (pages 5-9).
+
+## Purdue_Memorial_Union_floor_plan_2020_01.pdf
+
+- Origin URL: https://www.purdue.edu/bot/meetings/past-meetings/2020/02.%20apr/pfc/pmu%20ground%20floor%20renovation.pdf
+- Direct file: same
+- Collection: Purdue Board of Trustees, Physical Facilities Committee, April 2020
+- Date accessed: 2027-01-01
+- Rights: Purdue-published, no open license stated.
+- Notes: Exhibit A (page 4), whole ground floor plan with renovation area, dated 03/23/20.
+
+## Purdue_Memorial_Union_floor_plan_2023_01.pdf
+
+- Origin URL: https://attend.ieee.org/ethics-2023/wp-content/uploads/sites/475/2023/04/PMU-Floor-Plan.pdf
+- Direct file: same
+- Collection: IEEE ETHICS 2023 site copy of the Purdue Memorial Union floor maps
+- Date accessed: 2027-01-01
+- Rights: Purdue-published, no open license stated. Hosted by IEEE.
+- Notes: First and second floors, clean copy.
