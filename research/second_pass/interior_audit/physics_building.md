@@ -57,3 +57,27 @@
 3. Turn 112 and 114.
 4. Rebuild corridors and rooms floor by floor from the 2015 plans.
 5. Stairs, elevators, restrooms, tiered rooms 203/223.
+
+## Fix pass (not re-graded)
+
+`modular/buildings/physics_building_phys_3bf42f3.blend` was rebuilt from the 2015 department plans
+(`modular/buildings/plan_interiors/phys.py`, `px.py`, `extra_phys.py`). The master campus file was not touched.
+
+Addressed:
+- NW block on floors 2 and 3 extended to the plan line (library 290/390, rooms 298/394/398). The old face, its windows
+  and the annex roof parts inside the new block were removed.
+- Basement added. PRIME accelerator removed from the ground floor.
+- PHYS 112 and 114 turned to the plan, with raked seating facing northwest.
+- Corridors and rooms on basement to third floor from the plan room outlines, with room labels as floor strips.
+- Stairs and elevators at the plan icon positions. Restroom locations marked.
+
+Approximate or open:
+- PRIME Lab basement and sub-basement are not modelled: the plan pages have no north arrow or clear tie to the building.
+- The evacuation plans show no doors, so room walls are solid and rooms are not walkable.
+- Stair and elevator sizes and directions, floor heights, lecture hall tiers and seats are estimates.
+- Rooms 203 and 223 are flat (tier direction not shown). No furniture or restroom fixtures.
+- New NW block exterior walls are plain brick with no windows. The old roof slope along the former edge remains.
+- The old interior, including the CMS mural, lobby levels and help room furniture, was removed. Skybridge and the
+  ground entrance stonework were kept.
+- Saved renders and the old build script `build_physics_building_second_pass.py` are out of date; re-running that
+  script would undo this fix.
