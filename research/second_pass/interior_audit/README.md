@@ -15,3 +15,5 @@ Do not count these in any ranked or scored list. The available plans are too old
 - Several buildings lack real basements. The below-grade render rule may be the cause (raised in the Forney Hall audit).
 - The HAAS ground sheet (`haas-g.pdf`) is a network cabling drawing (closets, conduit, access point locations). It is permanently excluded from any commit, whatever is decided about the other Drive sheets.
 - Knoy and Mann were graded against Drive sheets only (older scans, no repo blueprints).
+- Police building sheets are excluded from any commit (user decision). Dorm sheets may be committed.
+- The HAAS model file contains a hidden archive of what looks like an earlier plan-based interior. Its accuracy is unchecked.
