@@ -81,3 +81,9 @@ Approximate or open:
   ground entrance stonework were kept.
 - Saved renders and the old build script `build_physics_building_second_pass.py` are out of date; re-running that
   script would undo this fix.
+
+Follow-up (2027-01-01, requested by the owner):
+- Door openings: standard 1.1 m openings (no door leaves) were cut so rooms are reachable. Their positions are assumed, not from plans. This replaces the "rooms are not walkable" line above.
+- Textures: brick, stone and noise shaders were baked to packed image textures (colours and brick sizes taken from the
+  existing materials) so they show in viewports and glTF exports. Interior floors, walls, stairs and wood use generic
+  finishes that are not sourced from photos. Script: `modular/buildings/plan_interiors/texture.py`.
