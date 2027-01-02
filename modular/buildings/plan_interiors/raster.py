@@ -4,9 +4,9 @@ import numpy as np, pymupdf
 from scipy import ndimage
 from planlib import inpoly
 
-def ink(pdf, dpi=200, open3=False, min_dim=30):
+def ink(pdf, dpi=200, open3=False, min_dim=30, threshold=150):
     p = pymupdf.open(pdf)[0].get_pixmap(dpi=dpi, colorspace=pymupdf.csGRAY)
-    a = np.frombuffer(p.samples, np.uint8).reshape(p.height, p.stride)[:, :p.width] < 150
+    a = np.frombuffer(p.samples, np.uint8).reshape(p.height, p.stride)[:, :p.width] < threshold
     if open3: a = ndimage.binary_opening(a, np.ones((3, 3)))
     lab, n = ndimage.label(a, np.ones((3, 3)))
     keep = np.zeros(n + 1, bool)
