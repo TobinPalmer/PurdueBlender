@@ -121,9 +121,7 @@ banner=install('SCHM_207_Student_Legal_Services',(3.036,1.74,4.464))
 banner.rotation_euler.z+=.22
 banner['campus_id']='schleman_hall_schm_ad4b05b/207/sls'
 banner['campus_action'],banner['campus_role']='inspect','information'
-text(banner,'STUDENT',0,1.83,.119,0)
-text(banner,'LEGAL',0,1.55,.186,0)
-text(banner,'S E R V I C E S',0,1.291,.076,2)
+exec((__import__('pathlib').Path(__file__).with_name('schm_sls_banner.py')).read_text())
 # Recessed desk signage is hard to see on approach. Identify the shared suite outside.
 bm=bmesh.new()
 box(0,0,0,.54,.033,.32,2)
