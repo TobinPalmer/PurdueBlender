@@ -21,7 +21,8 @@ def diag(a, b, off):
 skip = side + [lift] + [diag(*m) for m in MAIN]
 VOID = [pt(x, y, 1333) for x, y in ((1588, 300), (1625, 232), (1760, 232), (1760, 292), (1650, 300))]
 for n, z in Z.items():
-    floor(sc, f'BIDC_Plan_L{n}', R + f'BIDC-{n}_1_.pdf', xf, ENV, z, z + 3.5, skip, slab=False, perimeter=PERIM[n],
+    floor(sc, f'BIDC_Plan_L{n}', R + f'BIDC-{n}_1_.pdf', xf, ENV, z, z + 3.5, skip + ([(-16.0, 7.4, 3.3, 15.6)] if n == '2' else []), slab=False, perimeter=PERIM[n],   # L2 skip box = mechanical room ductwork, not walls
+         
           dpi=100, min_dim=30, threshold=235, text=(32, 120))
     from raster import merge
     from planlib import inpoly
