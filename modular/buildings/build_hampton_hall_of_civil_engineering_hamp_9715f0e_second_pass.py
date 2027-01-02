@@ -2308,7 +2308,7 @@ def build_interior(coll):
     mb.sign_panel("sign_wood_commons", -11.14, -11.14, -8.4, -3.2, 1.55, 3.05, '-u')
     mb.sign_panel("sign_directory", -26.80, -26.80, -14.8, -12.4, 1.10, 2.45, '+u')
     # Structural limestone/oak columns supporting Floor 1 mezzanine edge at u = -11.0 (wide clear span framing Wood Commons plaque!)
-    for cv in (-13.2, -9.2, -1.2, 1.6):
+    for cv in (-13.67, -9.2, -1.2, 1.6):  # first column sits just outside the atrium stair
         mb.box("oak_wood", -11.25, -10.75, cv - 0.25, cv + 0.25, 0.048, 7.40)
     # Wrap interior faces of BOTH NW (+v) and SW (-v) portal return piers AND Zone B/D corner jambs in smooth plaster (INT-R04-2: eliminates ALL vertical brick slivers!)
     mb.box("plaster_wall", -27.24, -26.012, 1.78, 1.84, 0.05, 7.42)
@@ -2318,9 +2318,9 @@ def build_interior(coll):
     mb.box("plaster_wall", -27.24, -26.032, -15.66, -15.60, 0.05, 7.42)
     mb.box("plaster_wall", -26.028, -25.972, -16.505, -15.66, 0.05, 7.42)
     # Floor 1 Mezzanine glass & oak balustrade overlooking Wood Commons (east edge u=-11.0 AND north edge v=+2.15!)
-    mb.box("oak_wood", -11.12, -10.94, -13.6, 2.0, 5.02, 5.10)
-    mb.box("glass", -11.05, -11.01, -13.5, 1.9, 4.08, 5.00)
-    for pv in (-13.0, -10.5, -8.0, -5.5, -3.0, -0.5, 1.8):
+    mb.box("oak_wood", -11.12, -10.94, -11.30, 2.0, 5.02, 5.10)  # open at the stair head (v < -11.3)
+    mb.box("glass", -11.05, -11.01, -11.27, 1.9, 4.08, 5.00)
+    for pv in (-11.27, -10.5, -8.0, -5.5, -3.0, -0.5, 1.8):
         mb.box("stainless", -11.06, -11.00, pv - 0.03, pv + 0.03, 4.00, 5.02)
     # South edge F1 mezzanine guardrail (INT-2: closes the 4m atrium drop-off on the right side of Wood Commons!)
     mb.box("oak_wood", -25.80, -11.12, -13.86, -13.72, 5.02, 5.10)
