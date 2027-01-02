@@ -35,3 +35,16 @@ The audit compares corresponding exterior corners, wings and the south axial ent
 | Moderate | Upper tower interfaces, A p. 3 #13/#14 | Separate south-tower access 320 and West Tower/Amateur Radio Club 370. | South tower boardroom is represented above the main hall. The second-floor access geometry and independent West Tower room layout are not reproduced. No current measured tower plan was available to judge boardroom furniture or dimensions. |
 
 **Scoring:** levels and destinations 0.6/2.0; room boundaries and adjacencies 1.2/3.5; stairs, lifts and circulation 0.8/2.5; defining spaces and their plan shape 1.4/2.0. Exact finishes, ceiling heights, egress compliance, furniture counts that the plans do not document, and the hotel interior are outside this score. No fixes made.
+
+## Follow-up, January 1, 2027
+
+Changes made after the audit above. The 4.0/10 grade has not been re-scored.
+
+- Basement added (`modular/buildings/build_purdue_memorial_union_basement.py`, commit 054ae40). Depth is assumed.
+- Ground north block: bowling hall removed and replaced with the dining hall (`build_purdue_memorial_union_north_hall.py`).
+  Source choice: the layout follows the **2026 visitor map**, not the 10/87 ground sheet. The 1987 sheet shows the
+  pre-renovation kitchen and small dining rooms there; the 2020 facilities exhibit marks the area for renovation.
+  Counter fit-out, tables and the lift door are schematic. Map registration is good to about 0.5 m.
+- Marketplace south of the north block, and the other rows above, are unchanged.
+- Note: the saved library carries a "Photographic revision 13" that the second-pass builder does not reproduce.
+  Use the append scripts on the saved file; a full rebuild would lose that revision.
