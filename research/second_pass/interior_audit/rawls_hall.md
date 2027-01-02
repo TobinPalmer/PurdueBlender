@@ -74,3 +74,13 @@ Follow-up (2027-01-01, requested by the owner):
 - Textures: brick, stone and noise shaders were baked to packed image textures (colours and brick sizes taken from the
   existing materials) so they show in viewports and glTF exports. Interior floors, walls, stairs and wood use generic
   finishes that are not sourced from photos. Script: `modular/buildings/plan_interiors/texture.py`.
+
+## Second fix pass, 2027-01-01 (not re-graded)
+
+- Addressed on floor 1: 1011A/1011B walls; vestibules 1H02/1H03 with entry doors; 1054 series casework; 1055 and 1066
+  enclosed; 1098/1098A walls; the short DN flight west of 1086. Basement: door openings cut where drive_rawl-b shows doors.
+- Floor 4 walkway 4H04: already present as the Ext_Skywalk/Int_Skywalk objects (x -48 to -29), so nothing was added. The
+  exterior stairs at its far west end lie outside this building and are not modelled.
+- Approximate: vestibule and 1098 walls are pulled up to ~0.8 m inside the existing shell so they are not lost in it;
+  direction and 1 m drop of the DN flight are read from the sheet, not dimensioned; casework heights are assumed.
+- Exterior unchanged. SW wing and NE block squeeze from the first pass remains.
