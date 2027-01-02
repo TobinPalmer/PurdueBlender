@@ -24,3 +24,11 @@
 - `Stewart_Center_floor_plan_drive_5.pdf` (Drive name stew-5.pdf): https://drive.google.com/file/d/1gJzQeNG8dkgYgm3NmtkfrrLeGZKdCTxU/view
 - `Stewart_Center_floor_plan_drive_b.pdf` (Drive name stew-b.pdf): https://drive.google.com/file/d/1IA8CbzYXIbPh_ngwLXIxnN4n_2VAPOcg/view
 - `Stewart_Center_floor_plan_drive_gr.pdf` (Drive name stew-gr.pdf): https://drive.google.com/file/d/1lf3BhEPbf4bNr-K949QOPPa3Ly4Gd0KW/view
+
+## Stewart_Center_plan_*_2023.jpg (basement, ground, first, second, third)
+
+- Source: Purdue Memorial Union venue maps, plans dated 02/2023
+- Page: https://www.purdue.edu/operations/pmu/events/venues/stew/
+- Files: https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/Images/Maps/stew-basement-0223.jpg and .../2026/02/stew-{ground,first,second,third}-0223.jpg
+- Retrieved: 2026-12-07 (copied from audit/stewart_center/second_pass/sources)
+- Rights: (c) Purdue University, reference only.
