@@ -61,7 +61,7 @@ One row per building with a references folder, maintained by the collection coor
 | [krannert_building](../research/second_pass/buildings/krannert_building/references/) | 0 |  |  | yes |  |
 | [lambert_fieldhouse](../research/second_pass/buildings/lambert_fieldhouse/references/) | 7 | [www.purdue.edu](https://www.purdue.edu/operations/emergency-preparedness/lamb/) |  | yes |  |
 | [latino_cultural_center_lcc_9cc71b3](../research/second_pass/buildings/latino_cultural_center_lcc_9cc71b3/references/) | 0 |  |  | yes |  |
-| [lawson_hall](../research/second_pass/buildings/lawson_hall/references/) | 0 |  |  | yes |  |
+| [lawson_hall](../research/second_pass/buildings/lawson_hall/references/) | 0 |  |  | yes | [report](../research/second_pass/interior_audit/lawson_hall.md) |
 | [lilly_hall_e7fc13e](../research/second_pass/buildings/lilly_hall_e7fc13e/references/) | 0 |  |  | yes |  |
 | [lyles_porter_hall](../research/second_pass/buildings/lyles_porter_hall/references/) | 5 | [www.purdue.edu](https://www.purdue.edu/operations/emergency-preparedness/lyle/) |  | yes |  |
 | [marc_and_sharon_hagle_hall_hagl_071ffd6](../research/second_pass/buildings/marc_and_sharon_hagle_hall_hagl_071ffd6/references/) | 0 |  |  | yes |  |
