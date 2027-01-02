@@ -47,6 +47,10 @@ EL = D["elevator"]; BS02 = (544, 361, 606, 383)
 WALL, FLOOR, CEIL = "HOVD2_Plaster_Wall", "HOVD2_Floor_Linoleum_Tile", "HOVD2_Ceiling_Plaster"
 for key, rects in D["floors"].items():
     for x0, y0, x1, y1 in rects:
+        # keep long wall lines inside the shell
+        lo, hi = (290, 562) if 325 < (x0 + x1) / 2 < 1005 else (276, 574)
+        x0, y0, x1, y1 = max(x0, 154), max(y0, lo), min(x1, 1176), min(y1, hi)
+        if x1 <= x0 or y1 <= y0: continue
         box(WALL, x0, y0, x1, y1, LEVEL[key], TOP[key])
 
 # ---- slabs with real stair and lift openings
