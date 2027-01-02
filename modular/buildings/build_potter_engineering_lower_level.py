@@ -71,15 +71,6 @@ def switchback(r, z0, z1, n=13):
 for k in ("BS01", "BS02", "BS03"): switchback(STAIR[k], FL, 0.2)
 for k in ("BS04", "BS05"):
     switchback(STAIR[k], FL, MZ, 7); switchback(STAIR[k], MZ, 0.2, 7)
-# library stacks (B60, M060 and B60A) and study-cell desks, schematic
-def stack(a, b, c, d, z):
-    pbox("stack", a, b, c, d, z, z + 1.9)
-for px in range(360, 680, 34):
-    stack(px, 730, px + 8, 800, FL)
-for py in range(640, 960, 30):
-    stack(195, py, 285, py + 7, FL); stack(195, py, 285, py + 7, MZ)
-for px in (425, 461, 497, 532, 567, 602, 637, 672, 708):
-    pbox("desk", px, 850, px + 20, 861, FL + 0.72, FL + 0.77)
 # openings in the floor 1 slab above the basement stairs (edited inside its own mesh; nothing left to cut on re-run)
 slab = bpy.data.objects.get("POTR_SP_Interior_F1_Floor_Slab")
 if slab:
