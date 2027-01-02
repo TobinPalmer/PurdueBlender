@@ -30,7 +30,14 @@ def m(f2, above=True):
             Y = Y + w * ((9.7 + (Y - 9.7) * 4.2 / 9.1) - Y)
     return (X, Y)
 
-def M(level, p): return m(TO2[level](*p), above=level > 0)
+def M(level, p):
+    X, Y = m(TO2[level](*p), above=level > 0)
+    if level == 1:  # pull perimeter rooms (vestibules 1H02/1H03, 1098) just inside the shell instead of dropping their walls
+        if -21.2 < X < -20.72 and Y > 11.6: X = -20.72
+        if 19.45 < Y < 20.3 and X < -15: Y = 19.45
+        if 40.2 < X < 41.3 and 14.2 < Y < 19.3: X = 40.2
+        if 47.6 < X < 48.8 and 3.9 < Y < 13.9: X = 47.6
+    return (X, Y)
 
 ENV = [(-21.0, 19.8), (33.6, 20.4), (33.6, 19.3), (40.5, 19.3), (40.5, 14.0), (47.9, 14.0), (47.9, 4.1), (41.1, 3.8),
        (42.7, -2.5), (0.9, -16.2), (-3.1, -12.9), (-3.3, -23.8), (-16.0, -23.8), (-16.0, -3.9), (-29.1, -3.8), (-29.1, 11.3), (-21.0, 11.5)]
@@ -114,8 +121,16 @@ for lvl, n, small in ((2, 2, 6.5), (3, 3, 6.5), (4, 4, 5.0)):
     paths = vector_paths(R + f'drive_rawl-{n}.pdf', 1220, clip=(70, 135, 1180, 765))
     if lvl == 4: paths = [g for g in paths if not (g['box'][2] < 363) and not (g['box'][0] > 830 and g['box'][1] > 590)]
     else: paths = [g for g in paths if not (g['box'][0] > 740 and g['box'][1] > 655)]
-    labels = []
+    # room numbers are stroked as large multi-glyph paths (pen 1.08); keep them flat on the floor, not as walls
+    text = [g for g in paths if g['width'] == 1.08 and len(g['items']) > 30 and max(math.dist(q[0], q[-1]) for _, q in g['items']) < small * 1.45]
+    paths = [g for g in paths if g not in text]
+    labels = [(q[0], q[-1]) for g in text for _, q in g['items']]
     parts = split_doors(paths, small, labels)
+    if lvl in (2, 3):  # drop the stroked 'RAMP UP' lettering
+        def ramp_text(a, b):
+            x, y = TO2[lvl]((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+            return math.dist(a, b) < 16 and any(x0 < x < x1 and y0 < y < y1 for x0, y0, x1, y1 in ((632, 460, 662, 530), (820, 398, 856, 476)))
+        parts = ([s_ for s_ in parts[0] if not ramp_text(*s_)],) + tuple(parts[1:])
     add_plan(lvl, *parts)
     for a, b in labels:
         A, B = M(lvl, a), M(lvl, b)
@@ -216,7 +231,36 @@ for f, p in ((c1,(590,340)),(c1,(767,340)),(c2,(373,337)),(c2,(548,337)),(c2,(37
     for a, b in (((-4,-4),(4,-4)),((4,-4),(4,4)),((4,4),(-4,4)),((-4,4),(-4,-4))): G.append(((x+a[0], y+a[1]), (x+b[0], y+b[1])))
 curves = [[(x, y)] * 4 for x, y in [c3(325 + 24 * i, 418) for i in range(7)] + [c3(325 + 24 * i, 455) for i in range(7)]
           + [c3(410 + 22 * i, 315) for i in range(4)] + [c3(410 + 22 * i, 535) for i in range(4)]]
+# fix pass: small rooms traced from drive_rawl-1 (floor-1 source px)
+def run1(*pts, out=W): out.extend(zip(pts, pts[1:]))
+# 1011A partition, 1011B
+run1((104,259),(104,297)); run1((160,232),(160,259)); run1((240,242),(240,282)); run1((222,265),(225,285),(240,284))
+# 1055, 1066 (with its duct)
+run1((396,392),(397,420),(441,407),(440,404)); run1((396,392),(438,391))
+run1((623,389),(680,373),(683,388)); run1((623,389),(623,392),(705,434),(698,413)); run1((687,408),(698,406))
+run1((650,392),(661,392),(662,404),(651,404),(650,392),(662,404))
+# 1098 / 1098A
+run1((1092,272),(1122,272)); run1((1140,272),(1151,272),(1151,390),(1047,390)); run1((1092,272),(1092,390)); run1((1092,359),(1130,359)); run1((1147,359),(1151,359)); run1((1108,359),(1108,390))
+# vestibule entry doors (1H02 outer and inner banks, 1H03 banks and south pair, 1S03 east pair)
+for x in (161, 231):
+    for ya, yb in ((166,194),(197,223)): D.append(((x, ya), (x, yb)))
+for a, b in (((963,188),(977,188)),((963,213),(977,213)),((1047,188),(1061,188)),((1047,213),(1061,213)),((978,229),(978,243)),((1018,232),(1018,246)),
+             ((1077,233),(1077,219)),((1105,236),(1105,222)),((682,388),(697,385)),((352,398),(352,386))): D.append((a, b))
+run1((961,157),(961,188)); run1((961,214),(961,228)); run1((1047,157),(1047,188)); run1((1047,214),(1047,232)); run1((961,157),(1047,157))
+# 1054 / 1054A / 1054B casework shown on the sheet
+def case(a, b, width, h): sc.wall(M(1, a), M(1, b), FFL[1], FFL[1] + h, 'shelf' if h > 1.2 else 'bench', width, 'Int_L1_Casework')
+case((449,557), (466,608), 0.7, 1.8)    # 1054 lockers
+case((524,586), (537,628), 0.75, 2.0)   # 1054B tall units
+case((568,627), (620,611), 0.65, 0.9)   # 1054B counter
+case((555,598), (585,590), 0.9, 0.9)    # 1054B table
+case((541,560), (556,556), 0.9, 0.9)
+case((542,546), (558,556), 0.6, 0.9)
+case((64,295), (92,282), 1.2, 0.9)      # 1011A bench
 add_plan(1, W, D, curves, G)
+# short flight marked DN west of 1086 (direction and drop read from the sheet, approximate)
+DN = [M(1, p) for p in ((877,262),(898,262),(898,308),(877,308))]
+dnx = [p[0] for p in DN]; dny = [p[1] for p in DN]
+DN = [(min(dnx), min(dny)), (max(dnx), min(dny)), (max(dnx), max(dny)), (min(dnx), max(dny))]
 
 # basement: traced from the scanned sheet (rotated upright)
 B = []
@@ -236,6 +280,21 @@ bp((865,432),(988,395),(1015,465),(895,505),(865,432)); bp((888,505),(1015,465))
 bg = []
 for x, y in [(112,253),(134,328),(134,387),(223,253),(312,253),(313,387),(402,251),(492,251),(582,251),(670,306),(410,432),(438,525),(521,501),(610,474),(699,447),(789,419),(877,393),(959,367),(581,380),(670,352),(760,325),(848,298),(930,273),(938,221),(849,250),(760,250),(276,556),(402,556),(1012,249),(1105,248),(491,359),(491,407)]:
     for a, b in (((-4,-4),(4,-4)),((4,-4),(4,4)),((4,4),(-4,4)),((-4,4),(-4,-4))): bg.append(((x+a[0], y+a[1]), (x+b[0], y+b[1])))
+# door openings shown on drive_rawl-b: (centre x, centre y, half width) in basement source px
+def cut(segs, gaps):
+    for cx, cy, h in gaps:
+        out = []
+        for a, b in segs:
+            L = math.dist(a, b)
+            if not L or segdist((cx, cy), a, b) > 4: out.append((a, b)); continue
+            u = ((b[0]-a[0])/L, (b[1]-a[1])/L); t = (cx-a[0])*u[0] + (cy-a[1])*u[1]
+            if t - h > 0.5: out.append((a, (a[0]+u[0]*min(t-h, L), a[1]+u[1]*min(t-h, L))))
+            if L - (t + h) > 0.5: out.append(((a[0]+u[0]*max(t+h, 0), a[1]+u[1]*max(t+h, 0)), b))
+        segs = out
+    return segs
+B = cut(B, [(220,310,13),(251,310,13),(251,373,25),(346,400,14),(262,423,14),(418,400,10),(369,440,12),(352,531,10),
+            (549,164,12),(220,603,14),(236,682,8),(856,138,13),(894,157,9),(918,170,9),(716,164,7),(1073,216,8),(1057,236,7),
+            (987,389,13),(1006,465,13),(885,514,13)])
 add_plan(0, B, (), (), bg)
 bslab = [M(0, p) for p in [(150,108),(933,108),(935,128),(1058,135),(1058,208),(1162,208),(1162,358),(1062,362),(1084,452),(1017,468),(1060,594),(930,634),(905,552),(780,595),(760,548),(692,570),(715,647),(568,667),(548,610),(466,639),(446,580),(410,587),(412,744),(222,744),(218,622),(40,622),(5,590),(40,580),(218,580),(218,452),(33,452),(33,235),(148,230)]]
 
@@ -262,13 +321,19 @@ VOID = {2: [hole(2, [(286,296),(398,296),(398,410),(286,410)])],
         3: [hole(3, [(269,301),(478,301),(497,358),(520,353),(575,340),(575,362),(425,412),(370,424),(312,408),(269,365)])],
         4: [hole(4, [(366,323),(586,323),(586,408),(366,408)]), hole(4, [(617,323),(742,323),(742,371),(617,408)]), hole(4, [(762,323),(838,323),(838,344),(762,364)])]}
 sc.slab(bslab, [], FFL[0] - 0.3, FFL[0], 'slab', 'Int_L0_Slab')
-sc.slab(ENV, [rh(S01), rh(S03), rh(E1), rh(E2)], FFL[1] - 0.24, FFL[1], 'slab', 'Int_L1_Slab')
+zdn = FFL[1] - 1.0
+ymid = (min(dny) + max(dny)) / 2
+sc.flight((max(dnx), ymid), (min(dnx), ymid), max(dny) - min(dny) - 0.1, zdn, FFL[1])
+sc.rect(min(dnx), min(dny), max(dnx), max(dny), zdn - 0.2, zdn, 'stair', 'Int_Stairs')
+sc.slab(ENV, [rh(S01), rh(S03), rh(E1), rh(E2), DN], FFL[1] - 0.24, FFL[1], 'slab', 'Int_L1_Slab')
 for l in (2, 3, 4):
     sc.slab(ENV, cores + VOID[l], FFL[l] - 0.28, FFL[l], 'slab', f'Int_L{l}_Slab')
     for v in VOID[l]:
         for a, b in zip(v, v[1:] + v[:1]):
             sc.wall(a, b, FFL[l], FFL[l] + 1.0, 'glass', 0.04, f'Int_L{l}_Rails'); sc.wall(a, b, FFL[l] + 1.0, FFL[l] + 1.07, 'rail', 0.09, f'Int_L{l}_Rails')
 
+import doors as D
+print('openings', D.cut_walls(sc, [(FFL[0], bslab, [])] + [(FFL[l], ENV, VOID.get(l, [])) for l in (1, 2, 3, 4)]))
 sc.dump('rawls.json', collection='Asset_rawls_hall', root='AssetRoot_rawls',
         delete=['Int_', 'PlanInt'], keep=['Int_Skywalk', 'Int_AtriumArchRib', 'Int_TopCeil'])
 print(len(sc.boxes), 'boxes')

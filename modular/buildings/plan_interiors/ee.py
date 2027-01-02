@@ -5,8 +5,6 @@ S = 0.095; C = (-0.8, 12.35); A = (-0.628, 0.778); Bv = (0.774, 0.634)   # sheet
 FFL = {-1: -3.5, 0: 0.0, 1: 3.5, 2: 7.75, 3: 11.6}; TOP = {-1: -0.25, 0: 3.25, 1: 7.45, 2: 11.3, 3: 15.0}
 def m(p):
     px, py = p
-    if 248 < px < 380 and py > 196:  # connector: existing shell is ~13.5 m deep, sheets draw ~22 m
-        w = min(1, (px - 248) / 8, (380 - px) / 8); py = py + w * (196 + (py - 196) * 0.62 - py)
     u, v = (px - 738) * S, (py - 429.5) * S
     return (C[0] + u * A[0] + v * Bv[0], C[1] + u * A[1] + v * Bv[1])
 def box(x0, y0, x1, y1): return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
@@ -68,28 +66,43 @@ def sheet(level, name, tf=lambda p: p, keep=lambda b: True):
         if level < 0 or (inbuilding(a) and not perimeter(a) and not any(inpoly(a, v) for v in VOID.get(level, []) if level != 1)): sc.wall(m(a), m(b), FFL[level], FFL[level]+0.015, 'bench', 0.05, f'BHEE_Int_L{level}_RoomNumbers')
 
 sheet(1, '1'); sheet(2, '2'); sheet(3, '3')
-sheet(-1, 'b', tf=lambda p: (1.16*p[0]-102, 1.16*p[1]-67), keep=lambda b: b[0] < 566 and b[2] < 575 and not (b[2] < 180 and b[1] > 615) and not (b[0] > 414 and b[1] > 343))
+sheet(-1, 'b', tf=lambda p: (1.16*p[0]-102, 1.16*p[1]-67), keep=lambda b: b[0] < 566 and b[2] < 575 and not (b[2] < 180 and b[1] > 615) and not (b[0] > 414 and b[1] > 378))
 
-# ground floor: traced from the MSKTD 2015 ground plan (1471 px wide view of the embedded image)
-def g(p): return (380 + (p[0]-570)*1.0965, 136 + (p[1]-88)*1.093)
-W, D = [], []
-def H(y, x0, x1): W.append((g((x0, y)), g((x1, y))))
-def V(x, y0, y1): W.append((g((x, y0)), g((x, y1))))
-# annex + connector
-for y,a,b in ((147,306,450),(210,376,450),(268,306,362),(268,376,450),(296,376,450),(330,376,450),(390,376,450),(445,376,450),(236,453,554),(292,453,505),(318,453,570),(343,453,570),(440,276,306)): H(y,a,b)
-for x,a,b in ((306,147,268),(362,147,268),(376,268,500),(306,330,500),(450,147,500),(453,147,343),(510,236,292),(554,147,318),(402,268,296),(426,268,296),(500,318,343),(522,312,343)): V(x,a,b)
-# SW bar
-for y,a,b in ((150,574,720),(150,1163,1220),(122,1135,1220),(272,574,722),(250,724,912),(250,914,1134),(150,785,935),(216,1063,1134),(122,574,720),(121,760,785)): H(y,a,b)
-for x,a,b in ((612,93,122),(646,93,150),(720,93,272),(724,150,250),(760,93,150),(785,93,150),(819,150,250),(913,150,250),(950,150,250),(935,93,150),(1063,93,250),(1134,93,272),(1163,122,272),(650,150,272)): V(x,a,b)
-H(150,1064,1134); H(216,1163,1220)
-# corridors, courts, wings
-for y,a,b in ((312,660,798),(376,660,754),(413,660,754),(522,660,754),(282,798,995),(402,798,995),(458,866,893),(466,893,995),(519,662,700),(492,727,754),
-              (315,1068,1124),(342,1068,1124),(378,1068,1124),(435,1068,1124),(465,1068,1124),(495,1068,1124),
-              (315,1158,1220),(338,1158,1220),(377,1158,1220),(408,1158,1220),(437,1158,1220),(470,1158,1220),(498,1158,1220),(533,1158,1220),(555,1068,1220),(556,574,795),(556,800,1000),(624,574,1220),
-              (347,574,632),(378,574,632),(440,574,632),(471,574,632),(526,574,632),(404,798,1000)): H(y,a,b)
-for x,a,b in ((660,312,522),(754,312,522),(758,312,556),(795,282,556),(798,282,402),(995,282,556),(1000,312,556),(700,456,519),(866,404,466),(895,404,466),(940,404,466),
-              (1068,278,556),(1124,278,556),(1158,278,624),(1220,88,624),(632,347,556),(636,556,624),(720,560,624),(784,560,624),(856,560,624),(938,560,624),(973,560,624),(1007,560,624),(1037,560,624),(1067,560,624),(1158,556,624),(1100,495,520),(1186,315,338),(662,395,413)): V(x,a,b)
-add(0, W, D)
+# 1F room 168: its glazed wall to lobby 1H10 is drawn as tiny mullion strokes that the glyph filter drops
+for x0, x1 in ((251, 299), (309, 378)): sc.wall(m((x0, 340.5)), m((x1, 340.5)), FFL[1], TOP[1], 'wall', 0.1, 'BHEE_Int_L1_Walls')
+
+# ground floor: wall runs read from the thick linework of the MSKTD 2015 ground plan image
+import io, numpy as np, pymupdf
+from PIL import Image
+from scipy import ndimage
+def ground_image():
+    d = pymupdf.open(R + 'BHEE_existing_floor_plans_MSKTD.pdf'); pg = d[1]
+    xr = [x for x in pg.get_images() if x[2] == 1473][0][0]; r = pg.get_image_rects(xr)[0]; k = 1471 / r.width
+    pm = pg.get_pixmap(matrix=pymupdf.Matrix(k, k), clip=r)
+    return np.array(Image.open(io.BytesIO(pm.tobytes('png'))).convert('L'))
+def g(p): return (380 + (p[0]-512)*1.012, 136 + (p[1]-167)*1.01)
+dark = ground_image() < 90
+dark[:, :175] = False; dark[:, 1228:] = False; dark[:85] = False; dark[760:] = False
+W = []
+for axis in (0, 1):  # horizontal runs, then vertical runs
+    b_ = dark if axis == 0 else dark.T
+    lab, n = ndimage.label(ndimage.binary_opening(b_, structure=np.ones((1, 13))))
+    for sl in ndimage.find_objects(lab):
+        h, w = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+        if h > 14 or w < 13: continue
+        c = (sl[0].start + sl[0].stop) / 2
+        p, q = (sl[1].start, c), (sl[1].stop, c)
+        if axis: p, q = (p[1], p[0]), (q[1], q[0])
+        W.append((g(p), g(q)))
+print('ground wall runs', len(W))
+add(0, W)
+# classroom 05 (40 tablet arm chairs): raked floor at the step lines drawn on the ground plan
+for i, (y0, y1) in enumerate(((448, 478), (435, 448), (423, 435), (409, 423))):
+    z = FFL[0] + 0.18 * i
+    if i: sc.slab([m(p) for p in (g((610, y0)), g((707, y0)), g((707, y1)), g((610, y1)))], [], FFL[0], z, 'slab', 'BHEE_Int_L0_Classroom05_Tiers')
+    y = (y0 + y1) / 2 if i else 455
+    sc.wall(m(g((620, y))), m(g((697, y))), z + .45, z + .95, 'chair', .08, 'BHEE_Int_L0_Classroom05_Seats')
+    sc.wall(m(g((620, y - 3))), m(g((697, y - 3))), z, z + .45, 'chair', .4, 'BHEE_Int_L0_Classroom05_Seats')
 
 # vertical circulation
 def rect(r):
@@ -162,6 +175,16 @@ for l in (0, 1, 2):
 for area in (box(135,200,303,560), box(415,178,562,345)):  # basement floor, excavated parts only
     pts = [(1.16*x-102, 1.16*y-67) for x, y in area]
     sc.slab([m(p) for p in pts], [], FFL[-1]-.25, FFL[-1], 'slab', 'BHEE_Int_L-1_Slab')
+import doors as D
+def P_(pts): return [m(p) for p in pts]
+def B_(pts): return [m((1.16*x-102, 1.16*y-67)) for x, y in pts]
+court = {0: [], 1: [box(848,340,920,608)], 2: [], 3: []}
+regions = []
+for l, main in ((0, inset(MAIN)), (1, inset(MAIN)), (2, u2), (3, u3)):
+    regions.append((FFL[l], P_(main), [P_(v) for v in court[l]]))
+    if l < 3: regions += [(FFL[l], P_(inset(ANNEX)), []), (FFL[l], P_(connin), [])]
+regions += [(FFL[-1], B_(a), []) for a in (box(135,200,303,560), box(415,178,562,345))]
+print('openings', D.cut_walls(sc, regions))
 sc.dump('/tmp/work/ee.json', collection='Asset_electrical_engineering', root='AssetRoot_electrical_engineering',
         delete=['BHEE_Int', 'BHEE_GreenRoom', 'BHEE adjustable lab chairs', 'BHEE instrument panels', 'Photographic revision 7'], keep=[])
 print(len(sc.boxes), 'boxes')
