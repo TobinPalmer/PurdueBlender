@@ -2932,6 +2932,7 @@ def main():
     runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_purdue_memorial_union_basement.py"))
     # Ground north block per the 2026 visitor map (replaces the bowling hall built above)
     runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_purdue_memorial_union_north_hall.py"))
+    runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_purdue_memorial_union_west_tower.py"))
 
     # Compute stats & reopen verification
     sha = compute_sha256(out_abs)

@@ -48,3 +48,7 @@ Changes made after the audit above. The 4.0/10 grade has not been re-scored.
 - Marketplace south of the north block, and the other rows above, are unchanged.
 - Note: the saved library carries a "Photographic revision 13" that the second-pass builder does not reproduce.
   Use the append scripts on the saved file; a full rebuild would lose that revision.
+- West Tower 370 (W9YB): added (`build_purdue_memorial_union_west_tower.py`). No measured plan of the room exists in the
+  references, so size follows the modelled West Entrance Tower, and the stair position and fit-out are estimates from public
+  club photos (https://k9xn.org/2013/08/24/w9yb-purdue-university-amateur-radio-club/, https://w9yb.org/). The floor 2
+  ceiling was cut for the stair.
