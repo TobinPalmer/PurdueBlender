@@ -70,3 +70,24 @@ Graded: 2027-01-01. Nothing was changed in the model.
 
 ## Fix order (for whoever takes it on)
 Stairs and elevators, annex 2F, per-floor partitions from the sheets, restrooms, basement, EE129 width, connector depth.
+
+## Fix pass (not re-graded)
+
+The interior in `modular/buildings/electrical_engineering.blend` was rebuilt from the plan sheets
+(`modular/buildings/plan_interiors/ee.py`). The old `BHEE_Int_*` objects, the green room trim, lab chairs and
+instrument panels were removed. Exterior meshes are unchanged. The master campus file was not touched.
+
+Addressed:
+- Floors 1-3 partitions and doors from the EE-1/2/3 vector sheets; basement from EE-B (excavated parts only).
+- Ground floor partitions traced by hand from the MSKTD existing ground plan.
+- Stairs S01-S05 and S07-S09 at plan positions, elevators E01-E03, restroom partitions on floors 1-3.
+- Annex 2F is a full floor again (atrium removed). 2F roof with mechanical penthouse; 3F without wings that are roof.
+- Classrooms 117 and 170 have tiered rows. EE129 uses the plan width.
+
+Approximate or open:
+- Ground floor: hand traced (about 1 m), no room numbers, no door swings, no restroom fixtures.
+- Connector: sheets draw it about 22 m deep, the shell is about 13.5 m, so connector rooms are squeezed. Needs a decision.
+- Stair runs, tier heights, floor heights and seating are estimates. Rooms are unfurnished.
+- Classroom 05 raked floor is not modelled. Stray roof outline lines may remain as walls on 2F.
+- Plans date from 2015/2017 and predate the 2022+ renovation.
+- Saved renders of this building are out of date.
