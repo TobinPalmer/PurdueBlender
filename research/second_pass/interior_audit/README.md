@@ -9,6 +9,7 @@ Do not count these in any ranked or scored list. The available plans are too old
 
 - [elliott_hall_of_music.md](elliott_hall_of_music.md)
 - [lilly_hall.md](lilly_hall.md)
+- [recitation_building.md](recitation_building.md)
 
 ## Notes for the later sweep
 
