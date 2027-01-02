@@ -10,14 +10,13 @@
        
       - - `owen_rmlayout_1.svg`: https://www.housing.purdue.edu/images/measurements/layouts/svgs/owen_rmlayout_1.svg
 
-## Drive-sourced sheets (OWEN)
+## Drive floor plans (OWEN)
 
-- Source folder: https://drive.google.com/drive/folders/1iW6eSGNMMh8FsjnJ40zAfQigLlgR9n8r (subfolder OWEN)
-- Provenance caveat: third-party public Google Drive rehosting of Purdue Maps & Records drawings. No license stated. Sheet dates and currency not verified.
-- Markings: no confidential/restricted marking found (text and OCR check)
+- Collection: public Google Drive folder of Purdue building floor plans, folder OWEN: https://drive.google.com/drive/folders/1iW6eSGNMMh8FsjnJ40zAfQigLlgR9n8r
 - Date accessed: 2027-01-01
+- Rights: none stated. Third-party rehost of what appear to be Purdue Maps and Records drawings, no license. Provenance and currency not verified.
 
-- `OWEN_drive_floor_plan_1.pdf`: https://drive.usercontent.google.com/download?id=19P20uVKuorCwEkm5fl07h5gKyO2A1Ckn&export=download (original name owen-1.pdf)
-- `OWEN_drive_floor_plan_2.pdf`: https://drive.usercontent.google.com/download?id=1W0ruAZwQtFSUm6EshG-k-wB5ZMXUKqhE&export=download (original name owen-2.pdf)
-- `OWEN_drive_floor_plan_3.pdf`: https://drive.usercontent.google.com/download?id=1UISzrQnOCCoU50eQYY-zgxV_LvSeeu1A&export=download (original name owen-3.pdf)
-- `OWEN_drive_floor_plan_4.pdf`: https://drive.usercontent.google.com/download?id=1VyV3Rw6XVpc3_OpSDeXFc6MtC8fPdXNo&export=download (original name owen-4.pdf)
+- `Owen_Residence_Hall_floor_plan_drive_1.pdf` (Drive name owen-1.pdf): https://drive.google.com/file/d/19P20uVKuorCwEkm5fl07h5gKyO2A1Ckn/view
+- `Owen_Residence_Hall_floor_plan_drive_2.pdf` (Drive name owen-2.pdf): https://drive.google.com/file/d/1W0ruAZwQtFSUm6EshG-k-wB5ZMXUKqhE/view
+- `Owen_Residence_Hall_floor_plan_drive_3.pdf` (Drive name owen-3.pdf): https://drive.google.com/file/d/1UISzrQnOCCoU50eQYY-zgxV_LvSeeu1A/view
+- `Owen_Residence_Hall_floor_plan_drive_4.pdf` (Drive name owen-4.pdf): https://drive.google.com/file/d/1VyV3Rw6XVpc3_OpSDeXFc6MtC8fPdXNo/view
