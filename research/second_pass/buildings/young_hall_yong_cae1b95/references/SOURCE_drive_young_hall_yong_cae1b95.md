@@ -16,4 +16,6 @@
 - [yong-9.pdf](https://drive.google.com/file/d/1OuvAVQUwpOX7hyVoSPv4SrdA6pCEz5u7/view?usp=drive_web) | no restriction keyword hit in text/OCR; no obvious marking in the overview screen
 - [yong-b.pdf](https://drive.google.com/file/d/1VuLJpL4FrG1GCW_PxQFWNPp9I6YuCUlI/view?usp=drive_web) | no restriction keyword hit in text/OCR; no obvious marking in the overview screen
 
-Floors 2 and 3 are excluded from this repository: those sheets carry an all-rights-reserved notice.
+yong-2 and yong-3 (floors 2 and 3) carry a C-O-X Business Furniture title block claiming the property of that firm, all rights reserved. They were held at first and added on 2027-01-01 after the repository owner asked to include more plans; he had earlier said to keep the image files.
+- [yong-2.pdf](https://drive.google.com/file/d/1AY0pO9c7xhgUyiUkDQ87Vd1yVixURgJ3/view)
+- [yong-3.pdf](https://drive.google.com/file/d/1BZpNsFz5HFTHSDW16ijJPRdQ_zGrc9Dm/view)
