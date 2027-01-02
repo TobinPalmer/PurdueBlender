@@ -59,6 +59,7 @@ Z_VEST_PARA = 4.46    # West Entry Vestibule parapet top (limestone coping 4.47.
 Z_EAVE_N = 5.18       # North Phase III standing-seam eave height
 Z_RIDGE_N = 5.96      # North Phase III standing-seam E-W ridge height (at v = +18.60)
 V_RIDGE = 18.60
+NORTH_EXIT_U = (-4.2, 7.2, 18.7)
 
 
 def W(u, v, z):
@@ -983,15 +984,18 @@ def build_exterior_and_site(mg):
     # Edge N: North Wall (u: U_EAST -> U_NW at v = V_NORTH, L = 38.00 m, inward -V)
     n_wins = []
     n_louv = []
-    for cx_w in (-14.2, -9.2, -4.6, 4.6, 9.8, 15.2):
+    for cx_w in (-14.2, -9.2, 0.4, 4.6, 9.8, 15.2):
         s = U_EAST - cx_w
         n_wins.append((s - 1.35, s + 1.35, 2.04, 2.86, "window"))
     for cx_l in (-11.7, -6.9, 7.2, 12.5):
         s = U_EAST - cx_l
         n_louv.append((s - 1.10, s + 1.10, 3.74, 4.78))
-    # Central North double biosecurity egress door at u = 0.0 (s = 20.08)
-    n_wins.append((U_EAST - 1.05, U_EAST + 1.05, 0.04, 2.30, "door_double"))
-    n_pil = [U_EAST - u for u in (-16.6, -11.7, -6.9, 7.2, 12.5, 17.6)]
+    # Three north egress doors, placed from Purdue's AHF-01 emergency-exits plan
+    # (corridors 1H08, 1H07, 1H05). Positions approximate; door finish assumed.
+    for cx_d in NORTH_EXIT_U:
+        s = U_EAST - cx_d
+        n_wins.append((s - 0.55, s + 0.55, 0.04, 2.30, "door_single"))
+    n_pil = [U_EAST - u for u in (-16.6, -11.7, -6.9, 12.5, 17.6)]
     build_punched_wall(mg, "AHF_Ext_Walls", "AHF_Int_Liner", "AHF_Win_Frames", "AHF_Glass_Ext",
                        (U_EAST, V_NORTH), (U_NW, V_NORTH), 0.00, Z_EAVE_N, n_wins, n_louv, n_pil,
                        brick_mat="brick", int_trim_s=0.38, int_trim_e=0.38)
@@ -1316,15 +1320,15 @@ def build_exterior_and_site(mg):
     mg.box("AHF_Site_Details", "safety_yellow", -3.90, -3.75, V_COURT_S + 0.65, V_COURT_S + 7.20, 0.004, 0.010)
 
     # 8c. North Entry Canopy & Large Purdue AHF Plaque (facing Lynn Hall!)
-    mg.box("AHF_Canopies", "bronze_dark", -2.20, 2.20, V_NORTH + 0.02, V_NORTH + 1.45, 2.48, 2.64)
-    for tu in (-2.00, 2.00):
+    mg.box("AHF_Canopies", "bronze_dark", 6.10, 8.30, V_NORTH + 0.02, V_NORTH + 1.45, 2.48, 2.64)
+    for tu in (6.40, 8.00):
         mg.pipe("AHF_Canopies", "bronze_dark", (tu, V_NORTH + 0.04, 3.24), (tu, V_NORTH + 1.35, 2.64), 0.022, segs=8)
     mg.box("AHF_Signage", "bronze_dark", 2.35, 4.15, V_NORTH + 0.012, V_NORTH + 0.062, 1.24, 1.92)
     mg.quad_uv("AHF_Signage", "tex_plaque",
                (4.11, V_NORTH + 0.074, 1.28), (2.39, V_NORTH + 0.074, 1.28),
                (2.39, V_NORTH + 0.074, 1.88), (4.11, V_NORTH + 0.074, 1.88))
-    _add_wall_sconce(mg, "AHF_Canopies", -2.45, V_NORTH + 0.002, 2.15, "+V")
-    _add_wall_sconce(mg, "AHF_Canopies", 2.45, V_NORTH + 0.002, 2.15, "+V")
+    _add_wall_sconce(mg, "AHF_Canopies", NORTH_EXIT_U[1] - 0.90, V_NORTH + 0.002, 2.15, "+V")
+    _add_wall_sconce(mg, "AHF_Canopies", NORTH_EXIT_U[1] + 0.90, V_NORTH + 0.002, 2.15, "+V")
 
     # 8d. South Large-Animal Turnout Double Door Canopy & Bollards (u ≈ +12.0, v = V_SOUTH)
     mg.box("AHF_Canopies", "bronze_dark", 10.20, 14.00, V_SOUTH - 1.45, V_SOUTH - 0.02, 2.52, 2.68)
