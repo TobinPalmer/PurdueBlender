@@ -10,16 +10,16 @@ Only numbers that could be read with confidence on a committed floor plan are in
 
 ## Label store: never lose a number
 
-- `labels.csv` is the master copy of every label placed so far (1,212 rows, 13 buildings): building, floor, room,
+- `labels.csv` is the master copy of every label placed so far (13 buildings): building, floor, room,
   model position (x, y, z in metres), text size, plan sheet and the commit that added it. Do not delete rows.
   Add rows when new buildings are labelled.
 - `<building_id>.json` ties the same numbers to positions on the plan sheet, so they can be re-added after a remodel.
 
-Labels pulled while the interior is remodelled (failed the plan check on 2027-01-01, 916 labels):
-lawson_hall, walc, hovde_hall, potter_engineering, wetherill_laboratory_of_chemistry,
+Labels pulled while the interior is remodelled (failed the plan check on 2027-01-01), still waiting (256 labels):
 massing_yue_kong_pao_hall_a3cb766, massing_matthews_hall_mthw_9326885, heine_pharmacy,
 native_american_educational_and_cultural_center_nacc, peirce_hall.
-Still labelled (296): stanley_coulter_hall, american_railway_building, stewart_center
+Re-added on 2027-01-02 after rebuilds: lawson_hall, walc, hovde_hall, potter_engineering,
+wetherill_laboratory_of_chemistry. Also labelled: stanley_coulter_hall, american_railway_building, stewart_center
 (Stewart was rebuilt after labelling and has not been re-checked room by room).
 
 ## Re-adding after a building is fixed and passes the plan check
