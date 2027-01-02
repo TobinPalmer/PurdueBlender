@@ -152,7 +152,8 @@ for y in [-.7,.7]:cube(f'Bell_Support_Beam_{y}',(0,y,40.6),(3.7,.13,.20),steel)
 h=47.35;z=42.77;a=2.92
 mesh('Pyramidal_Metal_Roof',[(-a,-a,z),(a,-a,z),(a,a,z),(-a,a,z),(0,0,h)],[(0,1,4),(1,2,4),(2,3,4),(3,0,4),(3,2,1,0)],roof)
 for s in range(4):
- for u in [-a,-a*.66,-a*.33,0,a*.33,a*.66,a]:rod(f'Roof_Standing_Seam_{s}_{u}',face_coords(s,u,a,z+.02),(0,0,h+.01),.018,stone)
+ rod(f'Roof_Hip_{s}',face_coords(s,a,a,z+.02),(0,0,h+.01),.018,stone)
+ for u in [-a*2/3,-a/3,0,a/3,a*2/3]:rod(f'Roof_Standing_Seam_{s}_{u}',face_coords(s,u,a,z+.02),face_coords(s,u,abs(u),z+(h-z)*(1-abs(u)/a)+.01),.018,stone)  # parallel, stop at the hips
 rod('Finial_Lower',(0,0,h),(0,0,48.15),.045,stone);rod('Finial_Tip',(0,0,48.15),(0,0,48.768),.018,stone)
 for z in [47.65,47.9,48.13]:cyl(f'Finial_Collar_{z}',(0,0,z),.075,.045,stone)
 cyl('Under_Tower_Memorial_Plaque',(0,0,.03),.85,.045,bronze)
