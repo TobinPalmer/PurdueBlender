@@ -2927,6 +2927,10 @@ def main():
     os.makedirs(os.path.dirname(out_abs), exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=out_abs)
 
+    # Basement level (appends to the saved library and saves again)
+    import runpy
+    runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_purdue_memorial_union_basement.py"))
+
     # Compute stats & reopen verification
     sha = compute_sha256(out_abs)
     total_v = sum(len(o.data.vertices) for o in col.objects if o.type == "MESH")
