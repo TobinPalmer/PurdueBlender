@@ -10,3 +10,8 @@ First/ground floor exit plan. Current floor plans, not historical construction b
 - Collection: Purdue University Office of Emergency Preparedness, Building Emergency Plan
 - Date accessed: 2027-01-01
 - Rights or usage statement: Purdue-published, no open license stated
+
+## Building size
+
+- Gross area: 37,018 sq ft
+- Source: https://collections.lib.purdue.edu/campus/buildings/164
