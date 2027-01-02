@@ -46,3 +46,8 @@ Floor plans with AED marks; one view labels the original building and the new ad
 - Collection: Purdue University Office of Emergency Preparedness, Building Emergency Plan
 - Date accessed: 2027-01-01
 - Rights or usage statement: Purdue-published, no open license stated
+
+## Building size
+
+- Gross area: 189,546 sq ft (2018 to present building)
+- Source: https://collections.lib.purdue.edu/campus/buildings/244
