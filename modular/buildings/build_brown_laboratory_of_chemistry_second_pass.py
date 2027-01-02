@@ -2436,6 +2436,31 @@ def build_native_interior_lights(col, root):
 # ---------------------------------------------------------------------------
 # Main Build, Export, and Verification Routine
 # ---------------------------------------------------------------------------
+def darken_exterior_ribbon_glass(obj):
+    """Street photos (gsv_north_entrance.jpg) show dark reflective strips, not pale panes.
+    Only the outward pane face changes, so daylight shadows and views from inside do not."""
+    base = obj.data.materials["BRWN_Vision_Glass"]
+    glass = base.copy()
+    glass.name = "BRWN_Ribbon_Glass_Exterior"
+    nt = glass.node_tree
+    dark = nt.nodes.new("ShaderNodeBsdfTransparent")
+    dark.inputs["Color"].default_value = (0.20, 0.24, 0.29, 1.0)
+    nt.links.new(dark.outputs["BSDF"], nt.nodes["Mix Shader"].inputs[1])
+    mr = nt.nodes["Map Range"]
+    mr.inputs["To Min"].default_value = 0.12
+    mr.inputs["To Max"].default_value = 0.45
+    glass.diffuse_color = (0.07, 0.10, 0.14, 0.8)
+    slot = obj.data.materials.find("BRWN_Vision_Glass")
+    obj.data.materials.append(glass)
+    rot = obj.matrix_world.to_3x3()
+    for poly in obj.data.polygons:
+        normal = (rot @ poly.normal).normalized()
+        centre = obj.matrix_world @ poly.center
+        outward = abs(normal.z) < 0.5 and normal.x * centre.x + normal.y * centre.y > 0
+        if poly.material_index == slot and outward and poly.area > 0.1:
+            poly.material_index = len(obj.data.materials) - 1
+
+
 def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
@@ -2472,6 +2497,7 @@ def main():
     bpy.ops.file.pack_all()
     out_path = os.path.abspath(ASSET_REL)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    darken_exterior_ribbon_glass(bpy.data.objects["BRWN_Exterior_Main"])
     bpy.ops.wm.save_as_mainfile(filepath=out_path, compress=True)
 
     dg = bpy.context.evaluated_depsgraph_get()
