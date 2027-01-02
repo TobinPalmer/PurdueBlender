@@ -34,3 +34,9 @@ L-shaped exterior and curved bay, atrium between the street wing and addition, e
 ## Limits
 
 Visual comparison only. No current survey. Furniture, lab equipment, doors and code matters were not graded. The dossier's statement that no public floor plans exist is out of date.
+
+## Follow-up, January 1, 2027
+
+`modular/buildings/build_forney_hall_of_chemical_engineering_frny_d94ba3a_plan_lower.py` adds the basement (walls from `drive_frny-b.pdf`, five stair flights) and restroom cores on the ground and next two floors. Not re-scored.
+
+Still open: auditorium level, teaching lab wing, floor 1 to 3 partitions, elevator shafts. Basement height (-4.3 m) is an estimate, auditorium tiers and curved walls are not modeled, and the ground slab is not opened above the new stairs.
